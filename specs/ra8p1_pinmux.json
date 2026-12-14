@@ -1,0 +1,5162 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "RA8HW-78",
+  "phase": "phase0",
+  "updated_date": "2026-12-14",
+  "purchasing_authorized": false,
+  "mcu": {
+    "part_number": "R7KA8P1KFLCAC#UC0",
+    "package": "PLBG0289JA-A (P-LFBGA289-12x12-0.65)",
+    "total_balls": 289,
+    "port_balls": 199,
+    "dedicated_balls": 90,
+    "authority_file": "docs/reference/ra8p1_bga289_mipi.txt"
+  },
+  "rev1_reclaimed_signals": {
+    "dead_ceu_front_camera": {
+      "notes": "Front-facing CEU camera dropped in Rev 1; all 11 archived CEU_* singleton nets reclaimed.",
+      "reclaimed": [
+        {
+          "ball": "B15",
+          "port": "P206",
+          "old_signal": "CEU_D0",
+          "new_signal": "FLASH_STROBE"
+        },
+        {
+          "ball": "E9",
+          "port": "P902",
+          "old_signal": "CEU_D1",
+          "new_signal": "EPD_D3"
+        },
+        {
+          "ball": "B14",
+          "port": "P909",
+          "old_signal": "CEU_D2",
+          "new_signal": "FLASH_TORCH_EN"
+        },
+        {
+          "ball": "B13",
+          "port": "P908",
+          "old_signal": "CEU_D3",
+          "new_signal": "FLASH_HWEN"
+        },
+        {
+          "ball": "A15",
+          "port": "P907",
+          "old_signal": "CEU_D4",
+          "new_signal": "EPD_VCOM_CTRL"
+        },
+        {
+          "ball": "A13",
+          "port": "P906",
+          "old_signal": "CEU_D5",
+          "new_signal": "EPD_PWRUP"
+        },
+        {
+          "ball": "A14",
+          "port": "P905",
+          "old_signal": "CEU_D6",
+          "new_signal": "EPD_WAKEUP"
+        },
+        {
+          "ball": "G14",
+          "port": "P703",
+          "old_signal": "CEU_D7",
+          "new_signal": "TP_XRES_N"
+        },
+        {
+          "ball": "D16",
+          "port": "PB03",
+          "old_signal": "CEU_HREF",
+          "new_signal": "BT_UART_TX"
+        },
+        {
+          "ball": "D13",
+          "port": "PB04",
+          "old_signal": "CEU_PCLK",
+          "new_signal": "BT_RESET_N"
+        },
+        {
+          "ball": "E13",
+          "port": "PB02",
+          "old_signal": "CEU_VSYNC",
+          "new_signal": "BT_UART_RX"
+        }
+      ]
+    },
+    "dead_spi_nand_sci4_c": {
+      "notes": "256 MiB SPI NAND (W25N02KVZEIR + 74AUP1T34 / SCI4_C reservation) dropped in Rev 1; zero NAND_* signals remain and P514/P515/P714/P715 are reclaimed for direct-drive EPD timing.",
+      "reclaimed": [
+        {
+          "ball": "P15",
+          "port": "P515",
+          "old_signal": "NAND_CS_N_RESERVATION",
+          "new_signal": "EPD_CKH"
+        },
+        {
+          "ball": "R14",
+          "port": "P514",
+          "old_signal": "NAND_SCK_RESERVATION",
+          "new_signal": "EPD_OEH"
+        },
+        {
+          "ball": "N14",
+          "port": "P714",
+          "old_signal": "NAND_MOSI_RESERVATION",
+          "new_signal": "EPD_XON"
+        },
+        {
+          "ball": "T15",
+          "port": "P715",
+          "old_signal": "NAND_MISO_RESERVATION",
+          "new_signal": "EPD_OEV"
+        }
+      ]
+    }
+  },
+  "voltage_domains": {
+    "+3V3_MCU": {
+      "nominal_v": 3.3,
+      "min_v": 3.2,
+      "max_v": 3.4,
+      "ra8p1_pins": [
+        "VCC_01..10",
+        "VCC2_11..15",
+        "VCC_DCDC",
+        "AVCC0",
+        "VREFH",
+        "VREFH0",
+        "VCC_USB",
+        "VCC_USBHS",
+        "AVCC_USBHS",
+        "AVCC_MIPI"
+      ],
+      "notes": "Both VCC and VCC2 MUST stay >=3.00 V for 32-bit SDRAM (RA8P1 Datasheet Table 2.2/2.4). 1.8V touch (TT21100) translates externally."
+    },
+    "+1V8_MIPI_HOST": {
+      "nominal_v": 1.8,
+      "min_v": 1.75,
+      "max_v": 1.85,
+      "ra8p1_pins": [
+        "VCC18_MIPI"
+      ],
+      "notes": "Ball R2, sourced from LT3042IMSE#PBF gated by CAM_PWR_EN."
+    },
+    "+3V3_AON": {
+      "nominal_v": 3.3,
+      "min_v": 3.2,
+      "max_v": 3.4,
+      "ra8p1_pins": [
+        "VBATT"
+      ],
+      "notes": "Ball M16, preserves RTC & SOMCR.SODRV state across main rail power-off."
+    }
+  },
+  "i2c_buses": {
+    "I2C_PWR": {
+      "mcu_peripheral": "IIC2_A",
+      "scl": {
+        "port": "P709",
+        "ball": "P16",
+        "function": "SCL2_A*1"
+      },
+      "sda": {
+        "port": "P708",
+        "ball": "N12",
+        "function": "SDA2_A*1"
+      },
+      "speed_khz": 400,
+      "smbus_note": "100 kHz compatible / hardware IIC clock-stretching enabled for BQ28Z610 SMBus",
+      "pullup_domain_v": 3.3,
+      "pullup_rail": "+3V3_MCU",
+      "pullup_ohm": 2200,
+      "arbitration_note": "TPS25751 I2Cm connects to BQ25798 (0x6B); hardware multi-master IIC2 + TPS25751 I2Cr/I2Cw proxy or bus switch prevents contention.",
+      "devices": [
+        {
+          "device": "TPS25751SRSMR (USB-PD + Wet Port)",
+          "address_7bit": "0x20",
+          "alt_addresses_7bit": [],
+          "voltage_v": 3.3
+        },
+        {
+          "device": "BQ28Z610DRZR-R1 (2S Fuel Gauge & Protector)",
+          "address_7bit": "0x55",
+          "alt_addresses_7bit": [
+            "0x36"
+          ],
+          "voltage_v": 3.3,
+          "notes": "Alt MAX17261METD+T uses 0x36"
+        },
+        {
+          "device": "LM3644YFFR (Rear Flash/Torch LED Driver)",
+          "address_7bit": "0x63",
+          "alt_addresses_7bit": [],
+          "voltage_v": 3.3
+        },
+        {
+          "device": "TPS651851RSLR (EPD HV PMIC)",
+          "address_7bit": "0x68",
+          "alt_addresses_7bit": [
+            "0x48"
+          ],
+          "voltage_v": 3.3,
+          "notes": "Default 0x68 (alt 0x48 not used)"
+        },
+        {
+          "device": "BQ25798RQMR (2S Buck-Boost Charger)",
+          "address_7bit": "0x6B",
+          "alt_addresses_7bit": [],
+          "voltage_v": 3.3
+        }
+      ]
+    },
+    "I2C_SENS": {
+      "mcu_peripheral": "IIC0_A",
+      "scl": {
+        "port": "P410",
+        "ball": "K13",
+        "function": "SCL0_A*1"
+      },
+      "sda": {
+        "port": "P409",
+        "ball": "R16",
+        "function": "SDA0_A*1"
+      },
+      "speed_khz": 400,
+      "pullup_domain_v": 3.3,
+      "pullup_rail": "+3V3_MCU",
+      "pullup_ohm": 3300,
+      "level_translation": "TT21100 (0x24) sits behind bidirectional 1.8V <-> 3.3V I2C translator (4.7k PU to +1V8_SYS on touch side)",
+      "devices": [
+        {
+          "device": "LIS2DTW12TR (3-axis Accel)",
+          "address_7bit": "0x18",
+          "alt_addresses_7bit": [],
+          "voltage_v": 3.3
+        },
+        {
+          "device": "TT21100-56LQI44 (Capacitive Touch)",
+          "address_7bit": "0x24",
+          "alt_addresses_7bit": [],
+          "voltage_v": 1.8
+        },
+        {
+          "device": "XU316-1024-QF60B-C24 (Control I2C Target, fw-defined)",
+          "address_7bit": "0x42",
+          "alt_addresses_7bit": [],
+          "voltage_v": 3.3,
+          "notes": "Firmware-assigned I2C target address; isolated via level translator/buffer when +0V9/+1V8/+3V3_AUDIO_DIG off"
+        },
+        {
+          "device": "OPT4001DTSR (Ambient Light Sensor)",
+          "address_7bit": "0x44",
+          "alt_addresses_7bit": [],
+          "voltage_v": 3.3
+        },
+        {
+          "device": "ES9039Q2M (Stereo Audio DAC)",
+          "address_7bit": "0x48",
+          "alt_addresses_7bit": [],
+          "voltage_v": 3.3
+        }
+      ]
+    },
+    "IIC1_CAM": {
+      "mcu_peripheral": "IIC1_A",
+      "scl": {
+        "port": "P512",
+        "ball": "P13",
+        "function": "SCL1_A*1"
+      },
+      "sda": {
+        "port": "P511",
+        "ball": "U15",
+        "function": "SDA1_A*1"
+      },
+      "speed_khz": 400,
+      "pullup_domain_v": 3.3,
+      "pullup_rail": "+3V3_MCU",
+      "pullup_ohm": 1500,
+      "icfer_fmpe": true,
+      "notes": "Dedicated IIC1 with ICFER.FMPE=1 (15mA sink) per Pcam 5C 1.5k pull-ups + GTL2002 isolation",
+      "devices": [
+        {
+          "device": "OV5640 / Pcam 5C (Rear Camera)",
+          "address_7bit": "0x3C",
+          "alt_addresses_7bit": [],
+          "voltage_v": 3.3
+        }
+      ]
+    }
+  },
+  "clock_tree": {
+    "main_oscillator_24mhz": {
+      "part": "Murata XRCGB24M000F3M19R0",
+      "frequency_mhz": 24.0,
+      "pins": {
+        "extal": "P212/K17",
+        "xtal": "P213/K16"
+      },
+      "load_capacitance_pf": 6.0,
+      "external_caps_pf": [
+        8.0,
+        8.0
+      ],
+      "cap_part": "TDK C1005NP01H080D050BA",
+      "stray_assumed_pf": 2.0,
+      "esr_max_ohm": 100.0,
+      "drive_max_uw": 300.0,
+      "pll_consumers": [
+        "CPU0/CPU1",
+        "MRAM",
+        "SDRAMC (SDCLK PA15)",
+        "OSPI0 (P808)",
+        "GLCDC (EPD_CKH P515)",
+        "SDHI0/SDHI1",
+        "USBHS",
+        "IIC0/1/2",
+        "SCI0/SCI5",
+        "GPT10"
+      ]
+    },
+    "sub_oscillator_32768hz": {
+      "part": "Abracon ABS07-LR-32.768KHZ-6-1-T",
+      "frequency_hz": 32768,
+      "pins": {
+        "xcin": "P215/L17",
+        "xcout": "P214/L16"
+      },
+      "domain": "+3V3_AON (VBATT M16)",
+      "load_capacitance_pf": 6.0,
+      "external_caps_pf": [
+        4.0,
+        4.0
+      ],
+      "cap_part": "TDK C1005NP01H040C050BA",
+      "stray_assumed_pf": 4.0,
+      "somcr_sodrv": "10b (low-power mode 2)"
+    },
+    "audio_master_clocks": {
+      "frequencies_mhz": [
+        45.1584,
+        49.152
+      ],
+      "supply_rail": "+3V3_AUDIO_DIG",
+      "selector_signal": "XU_CLK_SEL (P711/N15)",
+      "consumers": [
+        "XMOS XU316-1024-QF60B-C24",
+        "ES9039Q2M XI/MCLK"
+      ],
+      "ra8p1_ssi_note": "RA8P1 SSI1_B (P700/P701/P702) operates in I2S slave mode clocked by XU316/audio clock bank for <=192 kHz local playback (respecting 12.5 MHz SSI limit); PCM384/768 & DSD512 stream over USBHS -> XU316."
+    },
+    "camera_clock": {
+      "source": "Onboard 12.000 MHz XVCLK on Digilent Pcam 5C (410-358)",
+      "host_mclk_required": false,
+      "mipi_csi2_bitrate_mbps_per_lane": 672.0,
+      "ov5640_pll_note": "Camera firmware MUST program OV5640 PLL for 12.000 MHz XVCLK (not 24 MHz EK-RA8P1 CU450 config)."
+    }
+  },
+  "pinmux": [
+    {
+      "ball": "G2",
+      "port": "PA03",
+      "signal": "SDRAM_A0",
+      "subsystem": "sdram",
+      "function": "A2",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A2",
+        "IRQ20",
+        "TXD2_C",
+        "SDA2_C",
+        "MOSI2_C",
+        "SD0DAT4_A",
+        "GTIV",
+        "GTCPPO10",
+        "ADST1",
+        "VIO_D8"
+      ],
+      "notes": "AS4C16M32SC-7TIN A0 (32-bit word-shifted EXBUS A2)"
+    },
+    {
+      "ball": "F1",
+      "port": "PA02",
+      "signal": "SDRAM_A1",
+      "subsystem": "sdram",
+      "function": "A3",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A3",
+        "IRQ31",
+        "RXD2_C",
+        "SCL2_C",
+        "MISO2_C",
+        "SD0DAT5_A",
+        "GTIW",
+        "GTCPPO9",
+        "ADSYNC",
+        "VIO_D7"
+      ],
+      "notes": "AS4C16M32SC-7TIN A1 (EXBUS A3)"
+    },
+    {
+      "ball": "H4",
+      "port": "PA01",
+      "signal": "SDRAM_A2",
+      "subsystem": "sdram",
+      "function": "A4",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A4",
+        "IRQ21",
+        "CTS5_B",
+        "SD0DAT6_A",
+        "GTOVUP",
+        "GTCPPO8",
+        "AD0FLAG1",
+        "LCD_TCON0_A",
+        "VIO_D6"
+      ],
+      "notes": "AS4C16M32SC-7TIN A2 (EXBUS A4)"
+    },
+    {
+      "ball": "G1",
+      "port": "PA00",
+      "signal": "SDRAM_A3",
+      "subsystem": "sdram",
+      "function": "A5",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A5",
+        "IRQ22",
+        "CTS_RTS5_B",
+        "SS5_B",
+        "DE5",
+        "SD0DAT7_A",
+        "GTOVLO",
+        "GTCPPO7",
+        "AD1FLAG1",
+        "LCD_CLK_A",
+        "VIO_D5"
+      ],
+      "notes": "AS4C16M32SC-7TIN A3 (EXBUS A5)"
+    },
+    {
+      "ball": "H2",
+      "port": "P503",
+      "signal": "SDRAM_A4",
+      "subsystem": "sdram",
+      "function": "A6",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A6",
+        "IRQ6",
+        "SD0CD",
+        "GTOUUP",
+        "GTCPPO6",
+        "VIO_D4"
+      ],
+      "notes": "AS4C16M32SC-7TIN A4 (EXBUS A6)"
+    },
+    {
+      "ball": "H1",
+      "port": "P504",
+      "signal": "SDRAM_A5",
+      "subsystem": "sdram",
+      "function": "A7",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A7",
+        "IRQ7",
+        "SD0WP",
+        "GTOULO",
+        "GTCPPO1",
+        "VIO_D3"
+      ],
+      "notes": "AS4C16M32SC-7TIN A5 (EXBUS A7)"
+    },
+    {
+      "ball": "H3",
+      "port": "P505",
+      "signal": "SDRAM_A6",
+      "subsystem": "sdram",
+      "function": "A8",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A8",
+        "IRQ8",
+        "SD0CLK_A",
+        "GTOWUP",
+        "GTCPPO2",
+        "VIO_D2"
+      ],
+      "notes": "AS4C16M32SC-7TIN A6 (EXBUS A8)"
+    },
+    {
+      "ball": "J1",
+      "port": "P506",
+      "signal": "SDRAM_A7",
+      "subsystem": "sdram",
+      "function": "A9",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A9",
+        "IRQ9",
+        "SD0CMD_A",
+        "GTOWLO",
+        "GTCPPO3",
+        "VIO_D1"
+      ],
+      "notes": "AS4C16M32SC-7TIN A7 (EXBUS A9)"
+    },
+    {
+      "ball": "J2",
+      "port": "P507",
+      "signal": "SDRAM_A8",
+      "subsystem": "sdram",
+      "function": "A10",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A10",
+        "IRQ10",
+        "CTS_RTS7_A",
+        "SS7_A",
+        "DE7",
+        "ET_TAS_STA0",
+        "GTADSM0",
+        "GTIOC0A",
+        "LCD_EXTCLK_A",
+        "VIO_D0"
+      ],
+      "notes": "AS4C16M32SC-7TIN A8 (EXBUS A10)"
+    },
+    {
+      "ball": "J3",
+      "port": "P508",
+      "signal": "SDRAM_A9",
+      "subsystem": "sdram",
+      "function": "A11",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A11",
+        "IRQ1",
+        "CTS5_A",
+        "ET_TAS_STA1",
+        "GTADSM1",
+        "GTIOC0B",
+        "VIO_VD"
+      ],
+      "notes": "AS4C16M32SC-7TIN A9 (EXBUS A11)"
+    },
+    {
+      "ball": "J4",
+      "port": "P509",
+      "signal": "SDRAM_A10",
+      "subsystem": "sdram",
+      "function": "A12",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A12",
+        "IRQ2",
+        "CTS_RTS5_A",
+        "SS5_A",
+        "DE5",
+        "ET_TAS_STA2",
+        "GTIOC1A",
+        "ULPTEVI1",
+        "VIO_HD"
+      ],
+      "notes": "AS4C16M32SC-7TIN A10 (EXBUS A12)"
+    },
+    {
+      "ball": "K3",
+      "port": "P510",
+      "signal": "SDRAM_A11",
+      "subsystem": "sdram",
+      "function": "A13",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A13",
+        "IRQ3",
+        "RXD5_A",
+        "SCL5_A",
+        "MISO5_A",
+        "ET_TAS_STA3",
+        "GTIOC1B",
+        "ULPTEVI0",
+        "VIO_CLK"
+      ],
+      "notes": "AS4C16M32SC-7TIN A11 (EXBUS A13)"
+    },
+    {
+      "ball": "K2",
+      "port": "P608",
+      "signal": "SDRAM_A12",
+      "subsystem": "sdram",
+      "function": "A14",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CACREF",
+        "A14",
+        "IRQ22",
+        "TXD5_A",
+        "SDA5_A",
+        "MOSI5_A",
+        "GTOWUP",
+        "GTCPPO4",
+        "VIO_FLD"
+      ],
+      "notes": "AS4C16M32SC-7TIN A12 (EXBUS A14)"
+    },
+    {
+      "ball": "K4",
+      "port": "PD00",
+      "signal": "SDRAM_BA0",
+      "subsystem": "sdram",
+      "function": "A15",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A15",
+        "IRQ23",
+        "SCK5_A",
+        "DE5",
+        "CTX1",
+        "GTOWLO",
+        "GTCPPO5"
+      ],
+      "notes": "AS4C16M32SC-7TIN BA0 (EXBUS A15)"
+    },
+    {
+      "ball": "K1",
+      "port": "PC15",
+      "signal": "SDRAM_BA1",
+      "subsystem": "sdram",
+      "function": "A16",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A16",
+        "IRQ30",
+        "CTS6_C",
+        "CRX1",
+        "GTADSM0"
+      ],
+      "notes": "AS4C16M32SC-7TIN BA1 (EXBUS A16)"
+    },
+    {
+      "ball": "A5",
+      "port": "P302",
+      "signal": "SDRAM_DQ0",
+      "subsystem": "sdram",
+      "function": "DQ0",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D0",
+        "DQ0",
+        "IRQ5",
+        "RXD6_B",
+        "SCL6_B",
+        "MISO6_B",
+        "SD0DAT1_B",
+        "GTOUUP",
+        "GTIOC4A",
+        "ULPTO0-DS",
+        "LCD_DATA13_A"
+      ],
+      "notes": "SDRAM data bit 0 (VCC bank)"
+    },
+    {
+      "ball": "C4",
+      "port": "P301",
+      "signal": "SDRAM_DQ1",
+      "subsystem": "sdram",
+      "function": "DQ1",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D1",
+        "DQ1",
+        "IRQ6",
+        "TXD6_B",
+        "SDA6_B",
+        "MOSI6_B",
+        "SD0DAT2_B",
+        "GTOULO",
+        "GTIOC4B",
+        "AGTIO0",
+        "ULPTEE0-DS",
+        "LCD_DATA12_A"
+      ],
+      "notes": "SDRAM data bit 1 (VCC bank)"
+    },
+    {
+      "ball": "B5",
+      "port": "P300",
+      "signal": "SDRAM_DQ2",
+      "subsystem": "sdram",
+      "function": "DQ2",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D2",
+        "DQ2",
+        "IRQ4",
+        "SCK0_A",
+        "DE0",
+        "SSLA3_B",
+        "SD0DAT3_B",
+        "GTIOC3A",
+        "ULPTEVI0-DS",
+        "LCD_DATA11_A"
+      ],
+      "notes": "SDRAM data bit 2 (VCC bank)"
+    },
+    {
+      "ball": "A4",
+      "port": "P112",
+      "signal": "SDRAM_DQ3",
+      "subsystem": "sdram",
+      "function": "DQ3",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D3",
+        "DQ3",
+        "IRQ27",
+        "TXD0_A",
+        "SDA0_A",
+        "MOSI0_A",
+        "SSLA2_B",
+        "SSIBCK0_B",
+        "SD0DAT4_B",
+        "GTETRGA",
+        "GTIOC3B",
+        "ULPTOB0-DS",
+        "ADST0",
+        "LCD_DATA10_A"
+      ],
+      "notes": "SDRAM data bit 3 (VCC bank)"
+    },
+    {
+      "ball": "A2",
+      "port": "P113",
+      "signal": "SDRAM_DQ4",
+      "subsystem": "sdram",
+      "function": "DQ4",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D4",
+        "DQ4",
+        "IRQ28",
+        "RXD0_A",
+        "SCL0_A",
+        "MISO0_A",
+        "SSLA1_B",
+        "SSILRCK0_B",
+        "SSIFS0_B",
+        "SD0DAT5_B",
+        "GTETRGB",
+        "GTIOC2A",
+        "ULPTOA0-DS",
+        "ADST1",
+        "LCD_DATA9_A"
+      ],
+      "notes": "SDRAM data bit 4 (VCC bank)"
+    },
+    {
+      "ball": "B3",
+      "port": "P114",
+      "signal": "SDRAM_DQ5",
+      "subsystem": "sdram",
+      "function": "DQ5",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D5",
+        "DQ5",
+        "IRQ30-DS",
+        "CTS_RTS0_A",
+        "SS0_A",
+        "DE0",
+        "SSLA0_B",
+        "SSIRXD0_B",
+        "SD0DAT6_B",
+        "GTETRGC",
+        "GTIOC2B",
+        "ADSYNC",
+        "LCD_DATA8_A"
+      ],
+      "notes": "SDRAM data bit 5 (VCC bank)"
+    },
+    {
+      "ball": "A3",
+      "port": "P115",
+      "signal": "SDRAM_DQ6",
+      "subsystem": "sdram",
+      "function": "DQ6",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D6",
+        "DQ6",
+        "IRQ31-DS",
+        "CTS0_A",
+        "MOSIA_B",
+        "SSITXD0_B",
+        "SD0DAT7_B",
+        "GTETRGD",
+        "GTIOC5A",
+        "AD0FLAG1",
+        "LCD_DATA7_A"
+      ],
+      "notes": "SDRAM data bit 6 (VCC bank)"
+    },
+    {
+      "ball": "A1",
+      "port": "P609",
+      "signal": "SDRAM_DQ7",
+      "subsystem": "sdram",
+      "function": "DQ7",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D7",
+        "DQ7",
+        "IRQ29",
+        "TXD0_C",
+        "SDA0_C",
+        "MOSI0_C",
+        "MISOA_B",
+        "CTX1",
+        "GTIU",
+        "GTIOC5B",
+        "ULPTOA1-DS",
+        "AD1FLAG1",
+        "LCD_DATA6_A"
+      ],
+      "notes": "SDRAM data bit 7 (VCC bank)"
+    },
+    {
+      "ball": "B4",
+      "port": "PA11",
+      "signal": "SDRAM_DQ8",
+      "subsystem": "sdram",
+      "function": "DQ8",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D8",
+        "DQ8",
+        "IRQ10",
+        "SCK9_C",
+        "DE9",
+        "GTIV",
+        "GTIOC6A"
+      ],
+      "notes": "SDRAM data bit 8 (VCC bank)"
+    },
+    {
+      "ball": "B2",
+      "port": "PA12",
+      "signal": "SDRAM_DQ9",
+      "subsystem": "sdram",
+      "function": "DQ9",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D9",
+        "DQ9",
+        "IRQ11",
+        "RXD9_C",
+        "SCL9_C",
+        "MISO9_C",
+        "GTIW",
+        "GTIOC6B"
+      ],
+      "notes": "SDRAM data bit 9 (VCC bank)"
+    },
+    {
+      "ball": "C3",
+      "port": "PA13",
+      "signal": "SDRAM_DQ10",
+      "subsystem": "sdram",
+      "function": "DQ10",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D10",
+        "DQ10",
+        "IRQ12",
+        "CTS_RTS9_C",
+        "SS9_C",
+        "DE9",
+        "GTOVUP",
+        "GTIOC10A"
+      ],
+      "notes": "SDRAM data bit 10 (VCC bank)"
+    },
+    {
+      "ball": "D4",
+      "port": "PA14",
+      "signal": "SDRAM_DQ11",
+      "subsystem": "sdram",
+      "function": "DQ11",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D11",
+        "DQ11",
+        "IRQ13",
+        "TXD9_C",
+        "SDA9_C",
+        "MOSI9_C",
+        "GTOVLO",
+        "GTIOC10B"
+      ],
+      "notes": "SDRAM data bit 11 (VCC bank)"
+    },
+    {
+      "ball": "D3",
+      "port": "P610",
+      "signal": "SDRAM_DQ12",
+      "subsystem": "sdram",
+      "function": "DQ12",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D12",
+        "DQ12",
+        "IRQ16",
+        "RXD0_C",
+        "SCL0_C",
+        "MISO0_C",
+        "RSPCKA_B",
+        "CRX1",
+        "GTOUUP",
+        "GTIOC4A",
+        "ULPTOB1-DS",
+        "LCD_DATA5_A"
+      ],
+      "notes": "SDRAM data bit 12 (VCC bank)"
+    },
+    {
+      "ball": "D2",
+      "port": "P611",
+      "signal": "SDRAM_DQ13",
+      "subsystem": "sdram",
+      "function": "DQ13",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CACREF",
+        "CLKOUT",
+        "D13",
+        "DQ13",
+        "IRQ17",
+        "SCK0_C",
+        "DE0",
+        "MOSIA_B",
+        "USBHS_VBUSEN",
+        "GTOULO",
+        "GTIOC4B",
+        "LCD_DATA4_A"
+      ],
+      "notes": "SDRAM data bit 13 (VCC bank)"
+    },
+    {
+      "ball": "E4",
+      "port": "P612",
+      "signal": "SDRAM_DQ14",
+      "subsystem": "sdram",
+      "function": "DQ14",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D14",
+        "DQ14",
+        "IRQ18",
+        "CTS_RTS0_C",
+        "SS0_C",
+        "DE0",
+        "SSLA0_B",
+        "USBHS_OVRCURA",
+        "GTIOC9A",
+        "LCD_DATA3_A"
+      ],
+      "notes": "SDRAM data bit 14 (VCC bank)"
+    },
+    {
+      "ball": "C2",
+      "port": "P613",
+      "signal": "SDRAM_DQ15",
+      "subsystem": "sdram",
+      "function": "DQ15",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D15",
+        "DQ15",
+        "IRQ19",
+        "CTS0_C",
+        "USBHS_OVRCURB",
+        "GTETRGA",
+        "GTIOC9B",
+        "AGTO1",
+        "LCD_DATA2_A"
+      ],
+      "notes": "SDRAM data bit 15 (VCC bank)"
+    },
+    {
+      "ball": "F5",
+      "port": "PC14",
+      "signal": "SDRAM_DQ16",
+      "subsystem": "sdram",
+      "function": "DQ16",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D16",
+        "DQ16",
+        "IRQ0",
+        "TXD6_C",
+        "SDA6_C",
+        "MOSI6_C",
+        "ET0_WOL",
+        "GTADSM1",
+        "GTCPPO9"
+      ],
+      "notes": "SDRAM data bit 16 (VCC bank)"
+    },
+    {
+      "ball": "J5",
+      "port": "PC13",
+      "signal": "SDRAM_DQ17",
+      "subsystem": "sdram",
+      "function": "DQ17",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D17",
+        "DQ17",
+        "IRQ1",
+        "RXD6_C",
+        "SCL6_C",
+        "MISO6_C",
+        "ET0_INT",
+        "GTCPPO10"
+      ],
+      "notes": "SDRAM data bit 17 (VCC bank)"
+    },
+    {
+      "ball": "G5",
+      "port": "PC12",
+      "signal": "SDRAM_DQ18",
+      "subsystem": "sdram",
+      "function": "DQ18",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D18",
+        "DQ18",
+        "IRQ2",
+        "SCK6_C",
+        "DE6",
+        "ET0_MDIO",
+        "GTCPPO11"
+      ],
+      "notes": "SDRAM data bit 18 (VCC bank)"
+    },
+    {
+      "ball": "H5",
+      "port": "PC11",
+      "signal": "SDRAM_DQ19",
+      "subsystem": "sdram",
+      "function": "DQ19",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D19",
+        "DQ19",
+        "IRQ3",
+        "CTS_RTS6_C",
+        "SS6_C",
+        "DE6",
+        "ET0_MDC",
+        "GTCPPO12"
+      ],
+      "notes": "SDRAM data bit 19 (VCC bank)"
+    },
+    {
+      "ball": "M5",
+      "port": "PC10",
+      "signal": "SDRAM_DQ20",
+      "subsystem": "sdram",
+      "function": "DQ20",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D20",
+        "DQ20",
+        "IRQ4",
+        "OM_1_WP1",
+        "GTCPPO13"
+      ],
+      "notes": "SDRAM data bit 20 (VCC2 bank >=3.0V req)"
+    },
+    {
+      "ball": "L4",
+      "port": "PC09",
+      "signal": "SDRAM_DQ21",
+      "subsystem": "sdram",
+      "function": "DQ21",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D21",
+        "DQ21",
+        "IRQ5",
+        "OM_1_RSTO1"
+      ],
+      "notes": "SDRAM data bit 21 (VCC2 bank >=3.0V req)"
+    },
+    {
+      "ball": "M4",
+      "port": "PC08",
+      "signal": "SDRAM_DQ22",
+      "subsystem": "sdram",
+      "function": "DQ22",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D22",
+        "DQ22",
+        "IRQ29",
+        "OM_1_CS0",
+        "GTCPPO8"
+      ],
+      "notes": "SDRAM data bit 22 (VCC2 bank >=3.0V req)"
+    },
+    {
+      "ball": "K5",
+      "port": "PC07",
+      "signal": "SDRAM_DQ23",
+      "subsystem": "sdram",
+      "function": "DQ23",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D23",
+        "DQ23",
+        "IRQ21",
+        "OM_1_RESET",
+        "GTCPPO0"
+      ],
+      "notes": "SDRAM data bit 23 (VCC2 bank >=3.0V req)"
+    },
+    {
+      "ball": "N4",
+      "port": "PC06",
+      "signal": "SDRAM_DQ24",
+      "subsystem": "sdram",
+      "function": "DQ24",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D24",
+        "DQ24",
+        "IRQ22",
+        "OM_1_ECSINT1",
+        "GTCPPO1"
+      ],
+      "notes": "SDRAM data bit 24 (VCC2 bank >=3.0V req)"
+    },
+    {
+      "ball": "L5",
+      "port": "PC05",
+      "signal": "SDRAM_DQ25",
+      "subsystem": "sdram",
+      "function": "DQ25",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D25",
+        "DQ25",
+        "IRQ23",
+        "OM_1_CS1",
+        "GTCPPO2"
+      ],
+      "notes": "SDRAM data bit 25 (VCC2 bank >=3.0V req)"
+    },
+    {
+      "ball": "L3",
+      "port": "PC04",
+      "signal": "SDRAM_DQ26",
+      "subsystem": "sdram",
+      "function": "DQ26",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D26",
+        "DQ26",
+        "IRQ24",
+        "RXD7_C",
+        "SCL7_C",
+        "MISO7_C",
+        "OM_1_SIO2",
+        "GTCPPO3"
+      ],
+      "notes": "SDRAM data bit 26 (VCC2 bank >=3.0V req)"
+    },
+    {
+      "ball": "L1",
+      "port": "PC03",
+      "signal": "SDRAM_DQ27",
+      "subsystem": "sdram",
+      "function": "DQ27",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D27",
+        "DQ27",
+        "IRQ25",
+        "TXD7_C",
+        "SDA7_C",
+        "MOSI7_C",
+        "OM_1_SIO4",
+        "GTCPPO4"
+      ],
+      "notes": "SDRAM data bit 27 (VCC2 bank >=3.0V req)"
+    },
+    {
+      "ball": "L2",
+      "port": "PC02",
+      "signal": "SDRAM_DQ28",
+      "subsystem": "sdram",
+      "function": "DQ28",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D28",
+        "DQ28",
+        "IRQ26",
+        "SCK7_C",
+        "DE7",
+        "OM_1_SIO3",
+        "GTCPPO5"
+      ],
+      "notes": "SDRAM data bit 28 (VCC2 bank >=3.0V req)"
+    },
+    {
+      "ball": "M3",
+      "port": "PC01",
+      "signal": "SDRAM_DQ29",
+      "subsystem": "sdram",
+      "function": "DQ29",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D29",
+        "DQ29",
+        "IRQ27",
+        "CTS7_C",
+        "OM_1_SIO0",
+        "GTCPPO6"
+      ],
+      "notes": "SDRAM data bit 29 (VCC2 bank >=3.0V req)"
+    },
+    {
+      "ball": "M1",
+      "port": "PC00",
+      "signal": "SDRAM_DQ30",
+      "subsystem": "sdram",
+      "function": "DQ30",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D30",
+        "DQ30",
+        "IRQ28",
+        "CTS_RTS7_C",
+        "SS7_C",
+        "DE7",
+        "OM_1_SIO5",
+        "GTCPPO7"
+      ],
+      "notes": "SDRAM data bit 30 (VCC2 bank >=3.0V req)"
+    },
+    {
+      "ball": "M2",
+      "port": "P607",
+      "signal": "SDRAM_DQ31",
+      "subsystem": "sdram",
+      "function": "DQ31",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "D31",
+        "DQ31",
+        "IRQ23",
+        "OM_1_DQS"
+      ],
+      "notes": "SDRAM data bit 31 (VCC2 bank >=3.0V req)"
+    },
+    {
+      "ball": "C1",
+      "port": "PA06",
+      "signal": "SDRAM_CKE",
+      "subsystem": "sdram",
+      "function": "CKE",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CS1",
+        "CKE",
+        "IRQ17",
+        "CTS2_C",
+        "SD0DAT1_A",
+        "PDMDAT1",
+        "GTETRGC",
+        "GTIOC7B",
+        "VIO_D11"
+      ],
+      "notes": "SDRAM clock enable"
+    },
+    {
+      "ball": "E1",
+      "port": "PA15",
+      "signal": "SDRAM_CLK",
+      "subsystem": "sdram",
+      "function": "SDCLK",
+      "direction": "clock",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "EBCLK",
+        "SDCLK",
+        "IRQ14",
+        "CTS9_C",
+        "PDMCLK1",
+        "GTIOC7A",
+        "VIO_D14"
+      ],
+      "notes": "SDRAM clock output (series damping R43)"
+    },
+    {
+      "ball": "E3",
+      "port": "P614",
+      "signal": "SDRAM_DQM0",
+      "subsystem": "sdram",
+      "function": "DQM0",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "WR",
+        "WR0",
+        "DQM0",
+        "IRQ20",
+        "RXD7_A",
+        "SCL7_A",
+        "MISO7_A",
+        "USBHS_ID",
+        "GTETRGB",
+        "GTCPPO9",
+        "AGTO0",
+        "LCD_DATA1_A"
+      ],
+      "notes": "SDRAM byte mask 0"
+    },
+    {
+      "ball": "G3",
+      "port": "PA05",
+      "signal": "SDRAM_DQM1",
+      "subsystem": "sdram",
+      "function": "DQM1",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A0",
+        "BC0",
+        "DQM1",
+        "IRQ18",
+        "CTS_RTS2_C",
+        "SS2_C",
+        "DE2",
+        "SD0DAT2_A",
+        "PDMDAT2",
+        "GTETRGD",
+        "GTIOC4A",
+        "VIO_D10"
+      ],
+      "notes": "SDRAM byte mask 1"
+    },
+    {
+      "ball": "E2",
+      "port": "P615",
+      "signal": "SDRAM_DQM2",
+      "subsystem": "sdram",
+      "function": "DQM2",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "WR2",
+        "BC2",
+        "DQM2",
+        "IRQ7",
+        "TXD7_A",
+        "SDA7_A",
+        "MOSI7_A",
+        "USBHS_EXICEN",
+        "GTETRGC",
+        "GTCPPO10",
+        "LCD_DATA0_A"
+      ],
+      "notes": "SDRAM byte mask 2"
+    },
+    {
+      "ball": "D1",
+      "port": "PA04",
+      "signal": "SDRAM_DQM3",
+      "subsystem": "sdram",
+      "function": "DQM3",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A1",
+        "DQM3",
+        "IRQ19",
+        "SCK2_C",
+        "DE2",
+        "SD0DAT3_A",
+        "GTIU",
+        "GTIOC4B",
+        "ADST0",
+        "VIO_D9"
+      ],
+      "notes": "SDRAM byte mask 3"
+    },
+    {
+      "ball": "F3",
+      "port": "PA08",
+      "signal": "SDRAM_WE_N",
+      "subsystem": "sdram",
+      "function": "WE",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CS0",
+        "WE",
+        "IRQ6",
+        "RXD5_B",
+        "SCL5_B",
+        "MISO5_B",
+        "GTETRGD",
+        "GTCPPO11",
+        "LCD_TCON3_A"
+      ],
+      "notes": "SDRAM write enable"
+    },
+    {
+      "ball": "F4",
+      "port": "PA09",
+      "signal": "SDRAM_CAS_N",
+      "subsystem": "sdram",
+      "function": "CAS",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CS3",
+        "CAS",
+        "IRQ5",
+        "TXD5_B",
+        "SDA5_B",
+        "MOSI5_B",
+        "GTCPPO12",
+        "LCD_TCON2_A"
+      ],
+      "notes": "SDRAM CAS#"
+    },
+    {
+      "ball": "F2",
+      "port": "PA10",
+      "signal": "SDRAM_RAS_N",
+      "subsystem": "sdram",
+      "function": "RAS",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CS2",
+        "RAS",
+        "IRQ4",
+        "SCK5_B",
+        "DE5",
+        "PDMCLK0",
+        "GTCPPO13",
+        "LCD_TCON1_A",
+        "VIO_D15"
+      ],
+      "notes": "SDRAM RAS#"
+    },
+    {
+      "ball": "B1",
+      "port": "P813",
+      "signal": "SDRAM_CS_N",
+      "subsystem": "sdram",
+      "function": "SDCS",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "SDCS",
+        "IRQ15",
+        "SCK7_A",
+        "DE7",
+        "PDMCLK2",
+        "GTETRGA",
+        "GTIOC7B",
+        "VIO_D13"
+      ],
+      "notes": "SDRAM CS#"
+    },
+    {
+      "ball": "M6",
+      "port": "P104",
+      "signal": "NOR_CS_N",
+      "subsystem": "nor",
+      "function": "OM_0_CS1",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ1",
+        "CTS9_A",
+        "SSLB1_A",
+        "OM_0_CS1",
+        "GPTP_MATCH0",
+        "GTETRGB",
+        "GTIOC1B",
+        "AD0FLAG1"
+      ],
+      "notes": "S28HL01GTFPBHI030 CS# (OM_0_CS1)"
+    },
+    {
+      "ball": "U5",
+      "port": "P808",
+      "signal": "NOR_CK_HOST",
+      "subsystem": "nor",
+      "function": "OM_0_SCLK",
+      "direction": "clock",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ15",
+        "RXD7_B",
+        "SCL7_B",
+        "MISO7_B",
+        "OM_0_SCLK",
+        "GTIOC13B"
+      ],
+      "notes": "Octal NOR clock (30R series damping)"
+    },
+    {
+      "ball": "P6",
+      "port": "P801",
+      "signal": "NOR_DS_HOST",
+      "subsystem": "nor",
+      "function": "OM_0_DQS",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ12",
+        "TXD2_A",
+        "SDA2_A",
+        "MOSI2_A",
+        "OM_0_DQS",
+        "GPTP_PPS1",
+        "GTIV",
+        "GTIOC11B",
+        "AGTOB0"
+      ],
+      "notes": "Octal NOR RWDS/DQS (30R series)"
+    },
+    {
+      "ball": "U6",
+      "port": "P100",
+      "signal": "NOR_DQ_HOST0",
+      "subsystem": "nor",
+      "function": "OM_0_SIO0",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ2",
+        "SCK9_A",
+        "DE9",
+        "MISOB_A",
+        "OM_0_SIO0",
+        "GPTP_MATCH1",
+        "GTETRGA",
+        "GTIOC8B",
+        "AGTIO0"
+      ],
+      "notes": "Octal NOR IO0 (30R series)"
+    },
+    {
+      "ball": "P7",
+      "port": "P803",
+      "signal": "NOR_DQ_HOST1",
+      "subsystem": "nor",
+      "function": "OM_0_SIO1",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ19",
+        "SCK2_A",
+        "DE2",
+        "OM_0_SIO1",
+        "GTETRGC",
+        "GTIOC12B"
+      ],
+      "notes": "Octal NOR IO1 (30R series)"
+    },
+    {
+      "ball": "R4",
+      "port": "P103",
+      "signal": "NOR_DQ_HOST2",
+      "subsystem": "nor",
+      "function": "OM_0_SIO2",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ16",
+        "CTS_RTS9_A",
+        "SS9_A",
+        "DE9",
+        "SSLB0_A",
+        "CTX0",
+        "OM_0_SIO2",
+        "GPTP_PPS0",
+        "GTOWUP",
+        "GTIOC2A",
+        "AD1FLAG1"
+      ],
+      "notes": "Octal NOR IO2 (30R series)"
+    },
+    {
+      "ball": "R5",
+      "port": "P101",
+      "signal": "NOR_DQ_HOST3",
+      "subsystem": "nor",
+      "function": "OM_0_SIO3",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ1",
+        "RXD9_A",
+        "SCL9_A",
+        "MISO9_A",
+        "MOSIB_A",
+        "OM_0_SIO3",
+        "GPTP_CAPTURE1",
+        "GTETRGB",
+        "GTIOC8A",
+        "AGTEE0"
+      ],
+      "notes": "Octal NOR IO3 (30R series)"
+    },
+    {
+      "ball": "P5",
+      "port": "P102",
+      "signal": "NOR_DQ_HOST4",
+      "subsystem": "nor",
+      "function": "OM_0_SIO4",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ17",
+        "TXD9_A",
+        "SDA9_A",
+        "MOSI9_A",
+        "RSPCKB_A",
+        "CRX0",
+        "OM_0_SIO4",
+        "GTOWLO",
+        "GTIOC2B",
+        "AGTO0",
+        "ADTRG0"
+      ],
+      "notes": "Octal NOR IO4 (30R series)"
+    },
+    {
+      "ball": "T6",
+      "port": "P800",
+      "signal": "NOR_DQ_HOST5",
+      "subsystem": "nor",
+      "function": "OM_0_SIO5",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ11",
+        "CTS2_A",
+        "OM_0_SIO5",
+        "GTIU",
+        "GTIOC11A",
+        "AGTOA0"
+      ],
+      "notes": "Octal NOR IO5 (30R series)"
+    },
+    {
+      "ball": "R6",
+      "port": "P802",
+      "signal": "NOR_DQ_HOST6",
+      "subsystem": "nor",
+      "function": "OM_0_SIO6",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ18",
+        "RXD2_A",
+        "SCL2_A",
+        "MISO2_A",
+        "OM_0_SIO6",
+        "GTIW",
+        "GTIOC12A"
+      ],
+      "notes": "Octal NOR IO6 (30R series)"
+    },
+    {
+      "ball": "R7",
+      "port": "P804",
+      "signal": "NOR_DQ_HOST7",
+      "subsystem": "nor",
+      "function": "OM_0_SIO7",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ14",
+        "CTS_RTS2_A",
+        "SS2_A",
+        "DE2",
+        "OM_0_SIO7",
+        "GTETRGD",
+        "GTIOC13A",
+        "DSI_TE"
+      ],
+      "notes": "Octal NOR IO7 (30R series)"
+    },
+    {
+      "ball": "N7",
+      "port": "P105",
+      "signal": "NOR_INT_N",
+      "subsystem": "nor",
+      "function": "IRQ0",
+      "direction": "input_irq",
+      "irq": "IRQ0",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ0",
+        "CTS_RTS8_B",
+        "SS8_B",
+        "DE8",
+        "SSLB2_A",
+        "OM_0_ECSINT1",
+        "GPTP_CAPTURE0",
+        "GTIOC1A",
+        "ULPTO1-DS",
+        "ADSYNC"
+      ],
+      "notes": "Octal NOR INT# GPIO/IRQ0 input"
+    },
+    {
+      "ball": "P17",
+      "port": "P400",
+      "signal": "SD_CLK",
+      "subsystem": "microsd",
+      "function": "SD1CLK_B",
+      "direction": "clock",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ0",
+        "TXD1_A",
+        "SDA1_A",
+        "MOSI1_A",
+        "I3C_SCL0",
+        "AUDIO_CLK",
+        "SD1CLK_B",
+        "GTIOC6A",
+        "AGTIO1",
+        "ADTRG1",
+        "VIO_D0"
+      ],
+      "notes": "SDHI1_B CLK via TMUX1511 isolation"
+    },
+    {
+      "ball": "N17",
+      "port": "P401",
+      "signal": "SD_CMD",
+      "subsystem": "microsd",
+      "function": "SD1CMD_B",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ5-DS",
+        "RXD1_A",
+        "SCL1_A",
+        "MISO1_A",
+        "I3C_SDA0",
+        "CTX0",
+        "SD1CMD_B",
+        "GTETRGA",
+        "GTIOC6B",
+        "VIO_D1"
+      ],
+      "notes": "SDHI1_B CMD via TMUX1511 isolation"
+    },
+    {
+      "ball": "L14",
+      "port": "P402",
+      "signal": "SD_DAT0",
+      "subsystem": "microsd",
+      "function": "SD1DAT0_B",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CACREF",
+        "IRQ4-DS",
+        "SCK1_A",
+        "DE1",
+        "CRX0",
+        "AUDIO_CLK",
+        "SD1DAT0_B",
+        "ET0_LINKSTA",
+        "RTCIC0"
+      ],
+      "notes": "SDHI1_B DAT0 via TMUX1511 isolation"
+    },
+    {
+      "ball": "H13",
+      "port": "P403",
+      "signal": "SD_DAT1",
+      "subsystem": "microsd",
+      "function": "SD1DAT1_B",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ14-DS",
+        "CTS_RTS1_A",
+        "SS1_A",
+        "DE1",
+        "SSIBCK0_A",
+        "SD1DAT1_B",
+        "ET1_WOL",
+        "GTIOC3A",
+        "RTCIC1",
+        "AD0FLAG1"
+      ],
+      "notes": "SDHI1_B DAT1 via TMUX1511 isolation"
+    },
+    {
+      "ball": "J13",
+      "port": "P404",
+      "signal": "SD_DAT2",
+      "subsystem": "microsd",
+      "function": "SD1DAT2_B",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ15-DS",
+        "CTS1_A",
+        "SSILRCK0_A",
+        "SSIFS0_A",
+        "SD1DAT2_B",
+        "ET0_WOL",
+        "GTIOC3B",
+        "RTCIC2",
+        "AD1FLAG1"
+      ],
+      "notes": "SDHI1_B DAT2 via TMUX1511 isolation"
+    },
+    {
+      "ball": "G12",
+      "port": "P405",
+      "signal": "SD_DAT3",
+      "subsystem": "microsd",
+      "function": "SD1DAT3_B",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ30",
+        "SCK2_B",
+        "DE2",
+        "SSITXD0_A",
+        "SD1DAT3_B",
+        "ET0_RX_DV",
+        "RGMII0_RX_CTL",
+        "RMII0_CRS_DV",
+        "GTIOC1A",
+        "AGTIO1",
+        "VIO_D2"
+      ],
+      "notes": "SDHI1_B DAT3 via TMUX1511 isolation"
+    },
+    {
+      "ball": "F14",
+      "port": "P406",
+      "signal": "SD_CD_N",
+      "subsystem": "microsd",
+      "function": "SD1CD",
+      "direction": "input_irq",
+      "irq": "IRQ31",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ31",
+        "TXD2_B",
+        "SDA2_B",
+        "MOSI2_B",
+        "SSLA3_C",
+        "SSIRXD0_A",
+        "SD1CD",
+        "ET0_RXD3",
+        "RGMII0_RXD3",
+        "GTIOC1B",
+        "VIO_D3"
+      ],
+      "notes": "Mechanical card detect switch (IRQ31 / SD1CD)"
+    },
+    {
+      "ball": "N6",
+      "port": "P106",
+      "signal": "SD_PWR_EN",
+      "subsystem": "microsd",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ16",
+        "CTS8_B",
+        "SSLB3_A",
+        "OM_0_RESET",
+        "ET1_LINKSTA",
+        "GTOWLO",
+        "GTIOC8B",
+        "AGTOB0",
+        "ULPTEE1-DS",
+        "ADST1"
+      ],
+      "notes": "TPS22950 +3V3_SD load switch EN (archive SD_PWR_REQ)"
+    },
+    {
+      "ball": "L13",
+      "port": "P414",
+      "signal": "SD_IO_REQ",
+      "subsystem": "microsd",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A23",
+        "IRQ9",
+        "RXD4_B",
+        "SCL4_B",
+        "MISO4_B",
+        "SSLB0_B",
+        "CRX1",
+        "ET1_MDIO",
+        "GTIOC0B",
+        "VIO_CLK"
+      ],
+      "notes": "microSD TMUX1511 isolation enable (relocated from P708 to unlock IIC2_A)"
+    },
+    {
+      "ball": "R17",
+      "port": "P407",
+      "signal": "SD_READY",
+      "subsystem": "microsd",
+      "function": "GPIO_IN",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CS6",
+        "IRQ22",
+        "SCK1_C",
+        "DE1",
+        "SDA0_B*1",
+        "USB_VBUS",
+        "USBHS_VBUSEN",
+        "GPTP_PTPOUT3",
+        "GTIOC10B",
+        "AGTIO0",
+        "RTCOUT",
+        "ADTRG0"
+      ],
+      "notes": "microSD power-good / isolation ready status"
+    },
+    {
+      "ball": "K17",
+      "port": "P212",
+      "signal": "OSC_EXTAL",
+      "subsystem": "clocks_debug",
+      "function": "EXTAL",
+      "direction": "clock",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "EXTAL",
+        "IRQ3",
+        "RXD1_C",
+        "SCL1_C",
+        "MISO1_C",
+        "GTETRGD",
+        "GTIOC0B",
+        "AGTEE1"
+      ],
+      "notes": "24 MHz Murata XRCGB24M000F3M19R0 (C35=8pF NP0)"
+    },
+    {
+      "ball": "K16",
+      "port": "P213",
+      "signal": "OSC_XTAL",
+      "subsystem": "clocks_debug",
+      "function": "XTAL",
+      "direction": "clock",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "XTAL",
+        "IRQ2",
+        "TXD1_C",
+        "SDA1_C",
+        "MOSI1_C",
+        "GTETRGC",
+        "GTIOC0A",
+        "ULPTEE0",
+        "ADTRG1"
+      ],
+      "notes": "24 MHz Murata XRCGB24M000F3M19R0 (C36=8pF NP0)"
+    },
+    {
+      "ball": "L17",
+      "port": "P215",
+      "signal": "RTC_XCIN",
+      "subsystem": "clocks_debug",
+      "function": "XCIN",
+      "direction": "clock",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "XCIN",
+        "EXCIN",
+        "IRQ20"
+      ],
+      "notes": "32.768 kHz Abracon ABS07-LR-32.768KHZ-6-1-T (C37=4pF NP0)"
+    },
+    {
+      "ball": "L16",
+      "port": "P214",
+      "signal": "RTC_XCOUT",
+      "subsystem": "clocks_debug",
+      "function": "XCOUT",
+      "direction": "clock",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "XCOUT",
+        "IRQ21"
+      ],
+      "notes": "32.768 kHz Abracon ABS07-LR-32.768KHZ-6-1-T (C38=4pF NP0)"
+    },
+    {
+      "ball": "C6",
+      "port": "P210",
+      "signal": "DBG_SWDIO",
+      "subsystem": "clocks_debug",
+      "function": "TMS",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "TMS",
+        "SWDIO",
+        "IRQ24",
+        "CTS_RTS9_B",
+        "SS9_B",
+        "DE9",
+        "GTOULO",
+        "GTIOC0B"
+      ],
+      "notes": "SWD/JTAG TMS/SWDIO (J1.2, 10k PU)"
+    },
+    {
+      "ball": "D6",
+      "port": "P211",
+      "signal": "DBG_SWCLK",
+      "subsystem": "clocks_debug",
+      "function": "TCK",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "TCK",
+        "SWCLK",
+        "IRQ23",
+        "SCK9_B",
+        "DE9",
+        "GTOUUP",
+        "GTIOC0A"
+      ],
+      "notes": "SWD/JTAG TCK/SWCLK (J1.4, 10k PU)"
+    },
+    {
+      "ball": "C7",
+      "port": "P208",
+      "signal": "DBG_TDI",
+      "subsystem": "clocks_debug",
+      "function": "TDI",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "TDI",
+        "IRQ3",
+        "RXD9_B",
+        "SCL9_B",
+        "MISO9_B",
+        "CRX1",
+        "GTOVLO",
+        "GTIOC1B",
+        "VCOUT"
+      ],
+      "notes": "JTAG TDI (J1.8, 10k PU)"
+    },
+    {
+      "ball": "E7",
+      "port": "P209",
+      "signal": "DBG_TDO_SWO",
+      "subsystem": "clocks_debug",
+      "function": "TDO",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "TDO",
+        "SWO",
+        "CLKOUT",
+        "IRQ25",
+        "TXD9_B",
+        "SDA9_B",
+        "MOSI9_B",
+        "CTX1",
+        "GTOVUP",
+        "GTIOC1A"
+      ],
+      "notes": "JTAG TDO / SWO (J1.6)"
+    },
+    {
+      "ball": "E6",
+      "port": "P201",
+      "signal": "MCU_BOOT_MD",
+      "subsystem": "clocks_debug",
+      "function": "MD",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "MD",
+        "IRQ4"
+      ],
+      "notes": "Boot mode pin (10k PU + TP2 BOOT_SERVICE)"
+    },
+    {
+      "ball": "E5",
+      "port": "P914",
+      "signal": "EPD_D0",
+      "subsystem": "epd",
+      "function": "LCD_DATA0_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ9",
+        "CTS_RTS6_B",
+        "SS6_B",
+        "DE6",
+        "GTIOC5B",
+        "LCD_DATA0_B"
+      ],
+      "notes": "ED060KHE pin 13 D0 (GLCDC_B / Port 9)"
+    },
+    {
+      "ball": "A6",
+      "port": "P915",
+      "signal": "EPD_D1",
+      "subsystem": "epd",
+      "function": "LCD_DATA1_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ8",
+        "CTS6_B",
+        "GTIOC5A",
+        "LCD_DATA1_B"
+      ],
+      "notes": "ED060KHE pin 14 D1 (GLCDC_B / Port 9)"
+    },
+    {
+      "ball": "D9",
+      "port": "P903",
+      "signal": "EPD_D2",
+      "subsystem": "epd",
+      "function": "LCD_DATA2_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ1",
+        "GTIOC11A",
+        "LCD_DATA2_B"
+      ],
+      "notes": "ED060KHE pin 15 D2 (GLCDC_B / Port 9; POWER_KILL_N moved to P207)"
+    },
+    {
+      "ball": "E9",
+      "port": "P902",
+      "signal": "EPD_D3",
+      "subsystem": "epd",
+      "function": "LCD_DATA3_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "ALE",
+        "IRQ0",
+        "AUDIO_CLK",
+        "ETHPHYCLK",
+        "GTCPPO13",
+        "LCD_DATA3_B",
+        "VIO_D1"
+      ],
+      "notes": "ED060KHE pin 16 D3 (reclaimed from dead CEU_D1)"
+    },
+    {
+      "ball": "E11",
+      "port": "P910",
+      "signal": "EPD_D4",
+      "subsystem": "epd",
+      "function": "LCD_DATA4_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ7",
+        "ET1_TXD4",
+        "GTCPPO12",
+        "LCD_DATA4_B"
+      ],
+      "notes": "ED060KHE pin 17 D4 (GLCDC_B / Port 9)"
+    },
+    {
+      "ball": "C12",
+      "port": "P911",
+      "signal": "EPD_D5",
+      "subsystem": "epd",
+      "function": "LCD_DATA5_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ6",
+        "ET1_TXD5",
+        "GTIOC3B",
+        "LCD_DATA5_B"
+      ],
+      "notes": "ED060KHE pin 18 D5 (GLCDC_B / Port 9)"
+    },
+    {
+      "ball": "D12",
+      "port": "P912",
+      "signal": "EPD_D6",
+      "subsystem": "epd",
+      "function": "LCD_DATA6_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ5",
+        "ET1_TXD6",
+        "GTIOC3A",
+        "LCD_DATA6_B"
+      ],
+      "notes": "ED060KHE pin 19 D6 (GLCDC_B / Port 9)"
+    },
+    {
+      "ball": "E12",
+      "port": "P913",
+      "signal": "EPD_D7",
+      "subsystem": "epd",
+      "function": "LCD_DATA7_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CLKOUT",
+        "IRQ3",
+        "ET1_TXD7",
+        "GTCPPO11",
+        "LCD_DATA7_B"
+      ],
+      "notes": "ED060KHE pin 20 D7 (GLCDC_B / Port 9)"
+    },
+    {
+      "ball": "P15",
+      "port": "P515",
+      "signal": "EPD_CKH",
+      "subsystem": "epd",
+      "function": "LCD_CLK_B",
+      "direction": "clock",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ12",
+        "CTS_RTS4_C",
+        "SS4_C",
+        "DE4",
+        "SCL2_B*1",
+        "ET_TAS_STA0",
+        "GTIOC13A",
+        "LCD_CLK_B"
+      ],
+      "notes": "ED060KHE pin 8 CKH source shift clock"
+    },
+    {
+      "ball": "T14",
+      "port": "P806",
+      "signal": "EPD_SPH",
+      "subsystem": "epd",
+      "function": "LCD_TCON0_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ0",
+        "RXD8_A",
+        "SCL8_A",
+        "MISO8_A",
+        "ET1_MDC",
+        "AN018",
+        "LCD_TCON0_B",
+        "VIO_D14"
+      ],
+      "notes": "ED060KHE pin 12 SPH source start pulse"
+    },
+    {
+      "ball": "P12",
+      "port": "P805",
+      "signal": "EPD_LEH",
+      "subsystem": "epd",
+      "function": "LCD_TCON1_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ30",
+        "TXD8_A",
+        "SDA8_A",
+        "MOSI8_A",
+        "ET1_MDIO",
+        "AN017",
+        "IVCMP0",
+        "LCD_TCON1_B",
+        "VIO_D15"
+      ],
+      "notes": "ED060KHE pin 10 LEH source latch enable"
+    },
+    {
+      "ball": "N11",
+      "port": "P807",
+      "signal": "EPD_CKV",
+      "subsystem": "epd",
+      "function": "LCD_TCON2_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ11",
+        "GTIOC13A",
+        "LCD_TCON2_B"
+      ],
+      "notes": "ED060KHE pin 28 CKV gate shift clock"
+    },
+    {
+      "ball": "R13",
+      "port": "P513",
+      "signal": "EPD_SPV",
+      "subsystem": "epd",
+      "function": "LCD_TCON3_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ31",
+        "SCK8_A",
+        "DE8",
+        "ET0_INT",
+        "GTIOC13B",
+        "AN016",
+        "IVCMP0",
+        "LCD_TCON3_B",
+        "VIO_FLD"
+      ],
+      "notes": "ED060KHE pin 29 SPV gate start pulse"
+    },
+    {
+      "ball": "R14",
+      "port": "P514",
+      "signal": "EPD_OEH",
+      "subsystem": "epd",
+      "function": "GTIOC13B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ13",
+        "SCK4_C",
+        "DE4",
+        "SDA2_B*1",
+        "ET_TAS_STA1",
+        "GTIOC13B",
+        "LCD_EXTCLK_B"
+      ],
+      "notes": "ED060KHE pin 11 OEH source output enable (GPT/GPIO)"
+    },
+    {
+      "ball": "T15",
+      "port": "P715",
+      "signal": "EPD_OEV",
+      "subsystem": "epd",
+      "function": "GTIOC12A",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ12",
+        "RXD4_C",
+        "SCL4_C",
+        "MISO4_C",
+        "ET_TAS_STA2",
+        "GTIOC12A",
+        "LCD_DATA23_B"
+      ],
+      "notes": "ED060KHE pin 27 OEV gate output enable (GPT/GPIO)"
+    },
+    {
+      "ball": "N14",
+      "port": "P714",
+      "signal": "EPD_XON",
+      "subsystem": "epd",
+      "function": "GTIOC12B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ13",
+        "TXD4_C",
+        "SDA4_C",
+        "MOSI4_C",
+        "GPTP_PPS1",
+        "GTIOC12B",
+        "DSI_TE",
+        "LCD_DATA22_B"
+      ],
+      "notes": "ED060KHE pin 25 XON all-gate-on / Eclipse strap"
+    },
+    {
+      "ball": "N16",
+      "port": "P713",
+      "signal": "EPD_BORDER",
+      "subsystem": "epd",
+      "function": "GTIOC2A",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ14",
+        "CTS4_C",
+        "GPTP_MATCH1",
+        "GTIOC2A",
+        "AGTOA0",
+        "LCD_DATA21_B"
+      ],
+      "notes": "ED060KHE pin 31 Border voltage control"
+    },
+    {
+      "ball": "A14",
+      "port": "P905",
+      "signal": "EPD_WAKEUP",
+      "subsystem": "epd",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ8",
+        "RXD3_B",
+        "SCL3_B",
+        "MISO3_B",
+        "ET1_RX_CLK",
+        "RGMII1_RXC",
+        "RMII1_REF50CK",
+        "PDMDAT1",
+        "GTCPPO13",
+        "AD1FLAG1",
+        "LCD_DATA19_A",
+        "VIO_D6"
+      ],
+      "notes": "TPS651851 WAKEUP (reclaimed from dead CEU_D6)"
+    },
+    {
+      "ball": "A13",
+      "port": "P906",
+      "signal": "EPD_PWRUP",
+      "subsystem": "epd",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ9",
+        "CTS6_A",
+        "USB_ID",
+        "SSILRCK1_A",
+        "SSIFS1_A",
+        "ET1_RXD0",
+        "RGMII1_RXD0",
+        "RMII1_RXD0",
+        "PDMDAT0",
+        "GTIOC13B",
+        "ULPTO1",
+        "AD0FLAG1",
+        "LCD_DATA20_A",
+        "VIO_D5"
+      ],
+      "notes": "TPS651851 PWRUP (reclaimed from dead CEU_D5)"
+    },
+    {
+      "ball": "A15",
+      "port": "P907",
+      "signal": "EPD_VCOM_CTRL",
+      "subsystem": "epd",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ10",
+        "SCK6_A",
+        "DE6",
+        "USB_EXICEN",
+        "SSIBCK1_A",
+        "ET1_RXD1",
+        "RGMII1_RXD1",
+        "RMII1_RXD1",
+        "PDMCLK2",
+        "GTIOC13A",
+        "ULPTEE1",
+        "ADSYNC",
+        "LCD_DATA21_A",
+        "VIO_D4"
+      ],
+      "notes": "TPS651851 VCOM_CTRL (reclaimed from dead CEU_D4)"
+    },
+    {
+      "ball": "U7",
+      "port": "P500",
+      "signal": "EPD_PWRGOOD",
+      "subsystem": "epd",
+      "function": "GPIO_IN",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CACREF",
+        "IRQ24",
+        "RXD8_B",
+        "SCL8_B",
+        "MISO8_B",
+        "USB_VBUSEN",
+        "SD1DAT5_A",
+        "PDMDAT0",
+        "GTIOC11B",
+        "AN021"
+      ],
+      "notes": "TPS651851 PWRGOOD status input"
+    },
+    {
+      "ball": "T13",
+      "port": "P001",
+      "signal": "EPD_INT_N",
+      "subsystem": "epd",
+      "function": "IRQ7-DS",
+      "direction": "input_irq_ds",
+      "irq": "IRQ7-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ7-DS",
+        "AN001",
+        "IVCMP3"
+      ],
+      "notes": "TPS651851 INT# alert input"
+    },
+    {
+      "ball": "T7",
+      "port": "P502",
+      "signal": "TP_PWR_EN",
+      "subsystem": "touch",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ26",
+        "SCK8_B",
+        "DE8",
+        "USB_OVRCURB",
+        "SD1DAT7_A",
+        "PDMDAT2",
+        "GTIOC12B",
+        "AN019"
+      ],
+      "notes": "TT21100 1.8V/3.3V load switches EN"
+    },
+    {
+      "ball": "G14",
+      "port": "P703",
+      "signal": "TP_XRES_N",
+      "subsystem": "touch",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "1.8V_translated",
+      "table_1_17_tokens": [
+        "IRQ19-DS",
+        "SSLA0_C",
+        "SD1DAT6_B",
+        "ET0_RX_CLK",
+        "RGMII0_RXC",
+        "RMII0_REF50CK",
+        "PDMCLK0",
+        "GTIOC6B",
+        "AGTO1",
+        "VCOUT",
+        "VIO_D7"
+      ],
+      "notes": "TT21100 XRES via 3.3V->1.8V translator (reclaimed CEU_D7)"
+    },
+    {
+      "ball": "U13",
+      "port": "P000",
+      "signal": "TP_INT_N",
+      "subsystem": "touch",
+      "function": "IRQ6-DS",
+      "direction": "input_irq_ds",
+      "irq": "IRQ6-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "1.8V_translated",
+      "table_1_17_tokens": [
+        "IRQ6-DS",
+        "AN000",
+        "IVCMP2"
+      ],
+      "notes": "TT21100 INT# via 1.8V->3.3V translator"
+    },
+    {
+      "ball": "M9",
+      "port": "P810",
+      "signal": "FL_COOL_PWM",
+      "subsystem": "frontlight",
+      "function": "GTIOC10A",
+      "direction": "output_pwm",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ21",
+        "SCK7_B",
+        "DE7",
+        "SD1DAT2_A",
+        "PDMCLK0",
+        "GTIOC10A",
+        "ULPTOA0"
+      ],
+      "notes": "Cool frontlight TPS61165 CTRL PWM/EN (7 LEDs, 100k PD)"
+    },
+    {
+      "ball": "N8",
+      "port": "P811",
+      "signal": "FL_WARM_PWM",
+      "subsystem": "frontlight",
+      "function": "GTIOC10B",
+      "direction": "output_pwm",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ22",
+        "CTS7_B",
+        "USB_ID",
+        "SD1DAT3_A",
+        "PDMCLK1",
+        "GTIOC10B",
+        "ULPTOB0"
+      ],
+      "notes": "Warm frontlight TPS61165 CTRL PWM/EN (6 LEDs, 100k PD)"
+    },
+    {
+      "ball": "P13",
+      "port": "P512",
+      "signal": "CAM_SCL",
+      "subsystem": "camera",
+      "function": "SCL1_A*1",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ14",
+        "CTS8_A",
+        "SCL1_A*1",
+        "CTX1",
+        "ET1_INT",
+        "GTIOC0A"
+      ],
+      "notes": "Dedicated IIC1_CAM SCL (ICFER.FMPE=1, 1.5k PU)"
+    },
+    {
+      "ball": "U15",
+      "port": "P511",
+      "signal": "CAM_SDA",
+      "subsystem": "camera",
+      "function": "SDA1_A*1",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ15",
+        "CTS_RTS8_A",
+        "SS8_A",
+        "DE8",
+        "SDA1_A*1",
+        "CRX1",
+        "ET1_LINKSTA",
+        "GTIOC0B"
+      ],
+      "notes": "Dedicated IIC1_CAM SDA (ICFER.FMPE=1, 1.5k PU)"
+    },
+    {
+      "ball": "R15",
+      "port": "P415",
+      "signal": "CAM_PWR_EN",
+      "subsystem": "camera",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "WAIT",
+        "IRQ8",
+        "TXD4_B",
+        "SDA4_B",
+        "MOSI4_B",
+        "RSPCKB_B",
+        "CTX1",
+        "ET1_MDC",
+        "GTIOC0A",
+        "VIO_HD"
+      ],
+      "notes": "CAM_3V3 + +1V8_MIPI_HOST LDO EN & SN74LVC1G97 PWUP gate (moved from P709)"
+    },
+    {
+      "ball": "B13",
+      "port": "P908",
+      "signal": "FLASH_HWEN",
+      "subsystem": "camera",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ11",
+        "TXD6_A",
+        "SDA6_A",
+        "MOSI6_A",
+        "CRX1",
+        "USB_OVRCURB",
+        "USBHS_ID",
+        "ET1_RXD2",
+        "RGMII1_RXD2",
+        "PDMCLK1",
+        "GTIOC12B",
+        "ULPTEVI1",
+        "ADST1",
+        "LCD_DATA22_A",
+        "VIO_D3"
+      ],
+      "notes": "LM3644YFFR HWEN (100k PD; reclaimed CEU_D3)"
+    },
+    {
+      "ball": "B14",
+      "port": "P909",
+      "signal": "FLASH_TORCH_EN",
+      "subsystem": "camera",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ21-DS",
+        "RXD6_A",
+        "SCL6_A",
+        "MISO6_A",
+        "CTX1",
+        "USB_OVRCURA",
+        "USBHS_EXICEN",
+        "ET1_RXD3",
+        "RGMII1_RXD3",
+        "PDMCLK0",
+        "GTIOC12A",
+        "ULPTOA1",
+        "ADST0",
+        "LCD_DATA23_A",
+        "VIO_D2"
+      ],
+      "notes": "LM3644YFFR TORCH (100k PD; reclaimed CEU_D2)"
+    },
+    {
+      "ball": "B15",
+      "port": "P206",
+      "signal": "FLASH_STROBE",
+      "subsystem": "camera",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CLKOUT",
+        "CS7",
+        "IRQ0-DS",
+        "USB_VBUSEN",
+        "SSIDATA1_A",
+        "SD0DAT7_C",
+        "ET1_RX_DV",
+        "RGMII1_RX_CTL",
+        "RMII1_CRS_DV",
+        "GTIU",
+        "GTCPPO0",
+        "ULPTOB1",
+        "VIO_D0"
+      ],
+      "notes": "LM3644YFFR STROBE (100k PD; reclaimed CEU_D0)"
+    },
+    {
+      "ball": "C16",
+      "port": "PD05",
+      "signal": "RADIO_SDIO_CLK",
+      "subsystem": "radio_esp32",
+      "function": "SD0CLK_C",
+      "direction": "clock",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ19",
+        "CTS8_C",
+        "USBHS_OVRCURB",
+        "SD0CLK_C",
+        "ET0_RXD6",
+        "GTIOC2B"
+      ],
+      "notes": "ESP32-C6 GPIO19/pin 17 via bilateral isolation"
+    },
+    {
+      "ball": "C14",
+      "port": "PD04",
+      "signal": "RADIO_SDIO_CMD",
+      "subsystem": "radio_esp32",
+      "function": "SD0CMD_C",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ20",
+        "CTS_RTS8_C",
+        "SS8_C",
+        "DE8",
+        "USBHS_ID",
+        "SD0CMD_C",
+        "ET0_RXD5",
+        "GTIOC3A"
+      ],
+      "notes": "ESP32-C6 GPIO18/pin 16 via bilateral isolation"
+    },
+    {
+      "ball": "C15",
+      "port": "PD03",
+      "signal": "RADIO_SDIO_D0",
+      "subsystem": "radio_esp32",
+      "function": "SD0DAT0_C",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ21",
+        "RXD8_C",
+        "SCL8_C",
+        "MISO8_C",
+        "USBHS_EXICEN",
+        "SD0DAT0_C",
+        "ET0_RXD4",
+        "GTIOC3B"
+      ],
+      "notes": "ESP32-C6 GPIO20/pin 18 via bilateral isolation"
+    },
+    {
+      "ball": "B17",
+      "port": "PD02",
+      "signal": "RADIO_SDIO_D1",
+      "subsystem": "radio_esp32",
+      "function": "SD0DAT1_C",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ21",
+        "TXD8_C",
+        "SDA8_C",
+        "MOSI8_C",
+        "SD0DAT1_C",
+        "ET1_RXD7",
+        "GTCPPO1"
+      ],
+      "notes": "ESP32-C6 GPIO21/pin 19 (also SDIO DAT1 IRQ)"
+    },
+    {
+      "ball": "B16",
+      "port": "PD01",
+      "signal": "RADIO_SDIO_D2",
+      "subsystem": "radio_esp32",
+      "function": "SD0DAT2_C",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ22",
+        "SCK8_C",
+        "DE8",
+        "SD0DAT2_C",
+        "ET1_RXD6",
+        "GTCPPO2"
+      ],
+      "notes": "ESP32-C6 GPIO22/pin 20 via bilateral isolation"
+    },
+    {
+      "ball": "E8",
+      "port": "P111",
+      "signal": "RADIO_SDIO_D3",
+      "subsystem": "radio_esp32",
+      "function": "SD0DAT3_C",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ19",
+        "SD0DAT3_C",
+        "GTIOC9A"
+      ],
+      "notes": "ESP32-C6 GPIO23/pin 21 via bilateral isolation"
+    },
+    {
+      "ball": "P1",
+      "port": "P603",
+      "signal": "RADIO_UART_TX",
+      "subsystem": "radio_esp32",
+      "function": "TXD0_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ27",
+        "TXD0_B",
+        "SDA0_B",
+        "MOSI0_B",
+        "OM_1_SCLK",
+        "GTIOC7A",
+        "ULPTO0"
+      ],
+      "notes": "ESP32-C6 RXD0 service/AT UART TX"
+    },
+    {
+      "ball": "P2",
+      "port": "P602",
+      "signal": "RADIO_UART_RX",
+      "subsystem": "radio_esp32",
+      "function": "RXD0_B",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ28",
+        "RXD0_B",
+        "SCL0_B",
+        "MISO0_B",
+        "OM_1_SCLKN",
+        "GTIOC7B",
+        "ULPTEE0"
+      ],
+      "notes": "ESP32-C6 TXD0 service/AT UART RX"
+    },
+    {
+      "ball": "N2",
+      "port": "P604",
+      "signal": "RADIO_UART_RTS",
+      "subsystem": "radio_esp32",
+      "function": "CTS_RTS0_B",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ26",
+        "CTS_RTS0_B",
+        "SS0_B",
+        "DE0",
+        "OM_1_SIO7",
+        "GTIOC8B"
+      ],
+      "notes": "ESP32-C6 UART RTS"
+    },
+    {
+      "ball": "N1",
+      "port": "P605",
+      "signal": "RADIO_UART_CTS",
+      "subsystem": "radio_esp32",
+      "function": "CTS0_B",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ25",
+        "CTS0_B",
+        "OM_1_SIO1",
+        "GTIOC8A"
+      ],
+      "notes": "ESP32-C6 UART CTS"
+    },
+    {
+      "ball": "F16",
+      "port": "P707",
+      "signal": "WIFI_PWR_EN",
+      "subsystem": "radio_esp32",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ8",
+        "TXD1_B",
+        "SDA1_B",
+        "MOSI1_B",
+        "USBHS_OVRCURA-DS",
+        "ET0_TX_ER",
+        "ETHPHYCLK",
+        "PDMDAT1",
+        "GTCPPO3",
+        "LCD_DATA18_B",
+        "VIO_D11"
+      ],
+      "notes": "TPS22964 +3V3_RADIO EN (archive RADIO_PWR_EN)"
+    },
+    {
+      "ball": "E17",
+      "port": "P706",
+      "signal": "RADIO_RESET_REQ_N",
+      "subsystem": "radio_esp32",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ7",
+        "RXD1_B",
+        "SCL1_B",
+        "MISO1_B",
+        "USBHS_OVRCURB-DS",
+        "ET0_GTX_CLK",
+        "RGMII0_TXC",
+        "ETHPHYCLK",
+        "PDMDAT0",
+        "GTCPPO2",
+        "AGTIO0",
+        "VIO_D10"
+      ],
+      "notes": "ESP32-C6 EN reset request"
+    },
+    {
+      "ball": "P4",
+      "port": "P601",
+      "signal": "RADIO_BOOT",
+      "subsystem": "radio_esp32",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ29",
+        "SCK0_B",
+        "DE0",
+        "OM_0_WP1",
+        "GTIOC6A",
+        "ULPTEVI0",
+        "RTCOUT"
+      ],
+      "notes": "ESP32-C6 GPIO9 boot strap (10k PU on +3V3_RADIO)"
+    },
+    {
+      "ball": "G13",
+      "port": "P704",
+      "signal": "RADIO_DATA_READY",
+      "subsystem": "radio_esp32",
+      "function": "IRQ26",
+      "direction": "input_irq",
+      "irq": "IRQ26",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ26",
+        "SSLA1_C",
+        "CTX0",
+        "SD1DAT7_B",
+        "ET0_RX_ER",
+        "RMII0_RX_ER",
+        "PDMCLK1",
+        "GTADSM0",
+        "GTCPPO0",
+        "AGTO0",
+        "VIO_D8"
+      ],
+      "notes": "ESP32-C6 hosted data-ready / status IRQ26"
+    },
+    {
+      "ball": "F17",
+      "port": "P705",
+      "signal": "RADIO_HANDSHAKE",
+      "subsystem": "radio_esp32",
+      "function": "GPIO_OUT",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ19",
+        "CTS1_B",
+        "SSLA2_C",
+        "CRX0",
+        "ET0_TX_EN",
+        "RGMII0_TX_CTL",
+        "RMII0_TX_EN",
+        "PDMCLK2",
+        "GTADSM1",
+        "GTCPPO1",
+        "AGTIO0",
+        "VIO_D9"
+      ],
+      "notes": "ESP32-C6 hosted handshake"
+    },
+    {
+      "ball": "F12",
+      "port": "P700",
+      "signal": "AUDIO_SSI_DATA",
+      "subsystem": "audio",
+      "function": "SSIDATA1_B",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ16-DS",
+        "RXD2_B",
+        "SCL2_B",
+        "MISO2_B",
+        "MISOA_C",
+        "SSIDATA1_B",
+        "SD1WP",
+        "ET0_RXD2",
+        "RGMII0_RXD2",
+        "GTIOC5A",
+        "VIO_D4"
+      ],
+      "notes": "RA8P1 local SSI1_B I2S data (slave mode <=192 kHz)"
+    },
+    {
+      "ball": "F15",
+      "port": "P701",
+      "signal": "AUDIO_SSI_LRCLK",
+      "subsystem": "audio",
+      "function": "SSILRCK1_B",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ17-DS",
+        "CTS_RTS2_B",
+        "SS2_B",
+        "DE2",
+        "MOSIA_C",
+        "SSILRCK1_B",
+        "SSIFS1_B",
+        "SD1DAT4_B",
+        "ET0_RXD1",
+        "RGMII0_RXD1",
+        "RMII0_RXD1",
+        "GTIOC5B",
+        "ULPTO1",
+        "VIO_D5"
+      ],
+      "notes": "RA8P1 local SSI1_B I2S LRCLK/WS"
+    },
+    {
+      "ball": "F13",
+      "port": "P702",
+      "signal": "AUDIO_SSI_BCLK",
+      "subsystem": "audio",
+      "function": "SSIBCK1_B",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ18-DS",
+        "CTS2_B",
+        "RSPCKA_C",
+        "SSIBCK1_B",
+        "SD1DAT5_B",
+        "ET0_RXD0",
+        "RGMII0_RXD0",
+        "RMII0_RXD0",
+        "GTIOC6A",
+        "ULPTO0",
+        "VIO_D6"
+      ],
+      "notes": "RA8P1 local SSI1_B I2S BCLK"
+    },
+    {
+      "ball": "D16",
+      "port": "PB03",
+      "signal": "BT_UART_TX",
+      "subsystem": "audio",
+      "function": "TXD5_C",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ13",
+        "TXD5_C",
+        "SDA5_C",
+        "MOSI5_C",
+        "ET0_TXD2",
+        "RGMII0_TXD2",
+        "GTCPPO1",
+        "ADSYNC",
+        "LCD_DATA15_B",
+        "VIO_HD"
+      ],
+      "notes": "FSC-BT1058 pin 14 BT_RX (0R DNP fallback isolation; reclaimed CEU_HREF)"
+    },
+    {
+      "ball": "E13",
+      "port": "PB02",
+      "signal": "BT_UART_RX",
+      "subsystem": "audio",
+      "function": "RXD5_C",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ11",
+        "RXD5_C",
+        "SCL5_C",
+        "MISO5_C",
+        "ET0_TXD1",
+        "RGMII0_TXD1",
+        "RMII0_TXD1",
+        "GTCPPO0",
+        "ADST1",
+        "LCD_DATA16_B",
+        "VIO_VD"
+      ],
+      "notes": "FSC-BT1058 pin 13 BT_TX (0R DNP fallback isolation; reclaimed CEU_VSYNC)"
+    },
+    {
+      "ball": "E14",
+      "port": "PB06",
+      "signal": "BT_UART_RTS",
+      "subsystem": "audio",
+      "function": "CTS_RTS5_C",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ0",
+        "CTS_RTS5_C",
+        "SS5_C",
+        "DE5",
+        "ET0_TXD6",
+        "GTIOC9A",
+        "LCD_DATA11_B"
+      ],
+      "notes": "FSC-BT1058 pin 15 BT_CTS (HW flow control)"
+    },
+    {
+      "ball": "D15",
+      "port": "PB05",
+      "signal": "BT_UART_CTS",
+      "subsystem": "audio",
+      "function": "CTS5_C",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ15",
+        "CTS5_C",
+        "ET0_TXD7",
+        "GTCPPO4",
+        "LCD_DATA12_B"
+      ],
+      "notes": "FSC-BT1058 pin 16 BT_RTS (HW flow control)"
+    },
+    {
+      "ball": "D14",
+      "port": "PB07",
+      "signal": "BT_PWR_EN",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ1",
+        "ET0_TXD5",
+        "GTIOC9B",
+        "LCD_DATA10_B"
+      ],
+      "notes": "BT_VBAT_IN TPS7A2033 LDO EN"
+    },
+    {
+      "ball": "D13",
+      "port": "PB04",
+      "signal": "BT_RESET_N",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ9",
+        "SCK5_C",
+        "DE5",
+        "ET0_TXD3",
+        "RGMII0_TXD3",
+        "GTCPPO3",
+        "AD0FLAG1",
+        "LCD_DATA14_B",
+        "VIO_CLK"
+      ],
+      "notes": "FSC-BT1058 pin 8 RESET# (reclaimed CEU_PCLK)"
+    },
+    {
+      "ball": "D17",
+      "port": "PB01",
+      "signal": "BT_SYS_CTRL",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "ALE",
+        "IRQ12",
+        "CTS_RTS1_B",
+        "SS1_B",
+        "DE1",
+        "ET0_TX_CLK",
+        "GTCPPO2",
+        "AD1FLAG1",
+        "LCD_DATA13_B",
+        "VIO_FLD"
+      ],
+      "notes": "FSC-BT1058 pin 34 SYS_CTRL (100k PD, assert >=100ms post-power)"
+    },
+    {
+      "ball": "E16",
+      "port": "PB00",
+      "signal": "XU_CORE_EN",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ10",
+        "SCK1_B",
+        "DE1",
+        "USBHS_VBUSEN",
+        "ET0_TXD0",
+        "RGMII0_TXD0",
+        "RMII0_TXD0",
+        "PDMDAT2",
+        "GTCPPO4",
+        "ADST0",
+        "LCD_DATA17_B"
+      ],
+      "notes": "TPS62825 +0V9_XU316 core buck EN (sequenced after +1V8_SYS)"
+    },
+    {
+      "ball": "M13",
+      "port": "P710",
+      "signal": "XU_RESET_N",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CS5",
+        "IRQ17",
+        "CTS4_B",
+        "SSLB3_B",
+        "ET0_LINKSTA",
+        "GTIOC11B",
+        "LCD_EXTCLK_B",
+        "VIO_D12"
+      ],
+      "notes": "XMOS XU316 RST_N"
+    },
+    {
+      "ball": "N15",
+      "port": "P711",
+      "signal": "XU_CLK_SEL",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ3",
+        "CTS_RTS1_C",
+        "SS1_C",
+        "DE1",
+        "SSLB2_B",
+        "GPTP_PPS0",
+        "GTIOC11A",
+        "AGTEE0",
+        "LCD_DATA19_B"
+      ],
+      "notes": "Audio MCLK osc family select (0=45.1584 MHz, 1=49.152 MHz)"
+    },
+    {
+      "ball": "P9",
+      "port": "P012",
+      "signal": "XU_INT_N",
+      "subsystem": "audio",
+      "function": "IRQ15",
+      "direction": "input_irq",
+      "irq": "IRQ15",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ15",
+        "AN012"
+      ],
+      "notes": "XMOS XU316 host interrupt"
+    },
+    {
+      "ball": "N13",
+      "port": "P712",
+      "signal": "AUDIO_DIG_EN",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ2",
+        "CTS1_C",
+        "SSLB1_B",
+        "GPTP_CAPTURE1",
+        "GTIOC2B",
+        "AGTOB0",
+        "LCD_DATA20_B"
+      ],
+      "notes": "TPS22950 +3V3_AUDIO_DIG EN (ES9039Q2M DVDD/osc/BT_VDD_IO)"
+    },
+    {
+      "ball": "N5",
+      "port": "P107",
+      "signal": "AUDIO_AUX_EN",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ31",
+        "CTS4_A",
+        "OM_0_CS0",
+        "ET1_INT",
+        "GTOWUP",
+        "GTIOC8A",
+        "AGTOA0",
+        "ADST0"
+      ],
+      "notes": "\u00b15V_AUDIO pre-reg & LT3042/LT3094 EN (HW gated by MAIN_PWR_EN)"
+    },
+    {
+      "ball": "A16",
+      "port": "P904",
+      "signal": "AUDIO_AUX_PG",
+      "subsystem": "audio",
+      "function": "GPIO_IN",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ2",
+        "ET1_RXD4",
+        "GTIOC11B",
+        "LCD_DATA8_B"
+      ],
+      "notes": "Quiet \u00b15V_AUDIO power-good input (proven archive ball)"
+    },
+    {
+      "ball": "T5",
+      "port": "P809",
+      "signal": "AUDIO_DESK_EN",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ20",
+        "TXD7_B",
+        "SDA7_B",
+        "MOSI7_B",
+        "OM_0_SCLKN"
+      ],
+      "notes": "LT8582 \u00b112V_HP EN (HW ANDed w/ PD_PWR_GOOD & MAIN_PWR_EN)"
+    },
+    {
+      "ball": "P8",
+      "port": "P812",
+      "signal": "AUDIO_HP_RAIL_SEL",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ23",
+        "CTS_RTS7_B",
+        "SS7_B",
+        "DE7",
+        "USB_EXICEN",
+        "SD1DAT4_A",
+        "PDMCLK2",
+        "GTIOC11A",
+        "AN022"
+      ],
+      "notes": "LT8582 FB divider switch (Low=\u00b18.5V low-Z, High=\u00b112V high-Z)"
+    },
+    {
+      "ball": "N3",
+      "port": "P606",
+      "signal": "AUDIO_GAIN_SEL",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "WR3",
+        "BC3",
+        "IRQ24",
+        "OM_1_SIO6"
+      ],
+      "notes": "Headphone amp gain stage select"
+    },
+    {
+      "ball": "P3",
+      "port": "P600",
+      "signal": "AUDIO_MUTE_RELAY_N",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CACREF",
+        "IRQ30",
+        "OM_0_RSTO1",
+        "ET1_WOL",
+        "GTIOC6B",
+        "ULPTEVI1-DS"
+      ],
+      "notes": "Headphone output anti-pop relay / mute control"
+    },
+    {
+      "ball": "D10",
+      "port": "P304",
+      "signal": "AUDIO_SRC_SEL0",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "TDATA3",
+        "IRQ9",
+        "SD0DAT0_B",
+        "ET1_TXD3",
+        "RGMII1_TXD3",
+        "GTOVLO",
+        "GTIOC7A",
+        "ULPTO1",
+        "VIO_D15"
+      ],
+      "notes": "Digital I2S mux bit 0 (XU316 / FSC-BT1058 / RA8P1 SSI1_B)"
+    },
+    {
+      "ball": "C10",
+      "port": "P305",
+      "signal": "AUDIO_SRC_SEL1",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "TDATA2",
+        "IRQ8",
+        "SD0WP",
+        "ET1_TXD2",
+        "RGMII1_TXD2",
+        "GTOVUP",
+        "GTCPPO12",
+        "ULPTEE1",
+        "VIO_D14"
+      ],
+      "notes": "Digital I2S mux bit 1"
+    },
+    {
+      "ball": "P11",
+      "port": "P009",
+      "signal": "HP_JACK_DET_35_N",
+      "subsystem": "audio",
+      "function": "IRQ13-DS",
+      "direction": "input_irq",
+      "irq": "IRQ13-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ13-DS",
+        "AN009",
+        "IVREF1"
+      ],
+      "notes": "3.5 mm SE IEM jack detect"
+    },
+    {
+      "ball": "P10",
+      "port": "P010",
+      "signal": "HP_JACK_DET_44_N",
+      "subsystem": "audio",
+      "function": "IRQ14",
+      "direction": "input_irq",
+      "irq": "IRQ14",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ14",
+        "AN010"
+      ],
+      "notes": "4.4 mm balanced desktop jack detect"
+    },
+    {
+      "ball": "U11",
+      "port": "P008",
+      "signal": "AUDIO_FAULT_N",
+      "subsystem": "audio",
+      "function": "IRQ12-DS",
+      "direction": "input_irq",
+      "irq": "IRQ12-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ12-DS",
+        "AN008",
+        "IVREF0"
+      ],
+      "notes": "Headphone DC-offset / OCP / thermal fault input"
+    },
+    {
+      "ball": "P16",
+      "port": "P709",
+      "signal": "I2C_PWR_SCL",
+      "subsystem": "i2c_pwr",
+      "function": "SCL2_A*1",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CS4",
+        "IRQ10",
+        "CTS_RTS4_B",
+        "SS4_B",
+        "DE4",
+        "SCL2_A*1",
+        "MISOB_B",
+        "ET0_MDIO",
+        "GTCPPO5",
+        "VIO_D13"
+      ],
+      "notes": "IIC2_A SCL -> TPS25751(0x20), BQ28Z610(0x55), LM3644(0x63), TPS651851(0x68), BQ25798(0x6B)"
+    },
+    {
+      "ball": "N12",
+      "port": "P708",
+      "signal": "I2C_PWR_SDA",
+      "subsystem": "i2c_pwr",
+      "function": "SDA2_A*1",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CACREF",
+        "WR1",
+        "BC1",
+        "IRQ11",
+        "SCK4_B",
+        "DE4",
+        "SDA2_A*1",
+        "MOSIB_B",
+        "AUDIO_CLK",
+        "ET0_MDC",
+        "GTCPPO6",
+        "VIO_VD"
+      ],
+      "notes": "IIC2_A SDA (hardware IIC supports SMBus clock stretch & multi-master)"
+    },
+    {
+      "ball": "K13",
+      "port": "P410",
+      "signal": "I2C_SENS_SCL",
+      "subsystem": "i2c_sens",
+      "function": "SCL0_A*1",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A19",
+        "IRQ5",
+        "SCK3_A",
+        "DE3",
+        "SCL0_A*1",
+        "USB_OVRCURB-DS",
+        "USBHS_OVRCURB",
+        "GPTP_MATCH0",
+        "GTOVLO",
+        "GTIOC9B",
+        "AGTOB1",
+        "ADST0"
+      ],
+      "notes": "IIC0_A SCL -> LIS2DTW12(0x18), TT21100(0x24 via 1.8V xlate), XU316(0x42), OPT4001(0x44), ES9039Q2M(0x48)"
+    },
+    {
+      "ball": "R16",
+      "port": "P409",
+      "signal": "I2C_SENS_SDA",
+      "subsystem": "i2c_sens",
+      "function": "SDA0_A*1",
+      "direction": "bidirectional",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A18",
+        "IRQ6",
+        "TXD3_A",
+        "SDA3_A",
+        "MOSI3_A",
+        "SDA0_A*1",
+        "USB_OVRCURA-DS",
+        "USBHS_OVRCURA",
+        "GPTP_CAPTURE0",
+        "GTOWUP",
+        "ULPTOA0",
+        "ADST1"
+      ],
+      "notes": "IIC0_A SDA (proven archive ball)"
+    },
+    {
+      "ball": "A17",
+      "port": "P207",
+      "signal": "POWER_KILL_N",
+      "subsystem": "power_2s",
+      "function": "GPIO_OD",
+      "direction": "output_od",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ25",
+        "ET1_RXD5",
+        "GTCPPO3",
+        "LCD_DATA9_B"
+      ],
+      "notes": "LTC2954ITS8-1 KILL# open-drain output (moved from P903 to keep EPD_D2 on LCD_DATA2_B)"
+    },
+    {
+      "ball": "U14",
+      "port": "P002",
+      "signal": "PD_INT_N",
+      "subsystem": "power_2s",
+      "function": "IRQ8-DS",
+      "direction": "input_irq",
+      "irq": "IRQ8-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ8-DS",
+        "AN002",
+        "IVCMP2"
+      ],
+      "notes": "TPS25751SRSMR I2Ct_IRQ#"
+    },
+    {
+      "ball": "U12",
+      "port": "P006",
+      "signal": "WET_PORT_FAULT_N",
+      "subsystem": "power_2s",
+      "function": "IRQ11-DS",
+      "direction": "input_irq",
+      "irq": "IRQ11-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ11-DS",
+        "AN006",
+        "IVCMP2"
+      ],
+      "notes": "Hardware wet-port latch / TPS25751 SBU liquid detect (active low)"
+    },
+    {
+      "ball": "M14",
+      "port": "P411",
+      "signal": "PD_PWR_GOOD",
+      "subsystem": "power_2s",
+      "function": "GPIO_IN",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "CACREF",
+        "A20",
+        "IRQ4",
+        "CTS_RTS3_A",
+        "SS3_A",
+        "DE3",
+        "USB_ID",
+        "USBHS_ID",
+        "GPTP_PTPOUT1",
+        "GTOVUP",
+        "GTIOC9A",
+        "AGTOA1",
+        "DSI_TE"
+      ],
+      "notes": "TPS25751 GPIO (>=15V / 30W+ PD contract valid)"
+    },
+    {
+      "ball": "T11",
+      "port": "P004",
+      "signal": "CHG_INT_N",
+      "subsystem": "power_2s",
+      "function": "IRQ9-DS",
+      "direction": "input_irq",
+      "irq": "IRQ9-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ9-DS",
+        "AN004",
+        "IVCMP2"
+      ],
+      "notes": "BQ25798RQMR INT#"
+    },
+    {
+      "ball": "M15",
+      "port": "P408",
+      "signal": "CHG_CE_N",
+      "subsystem": "power_2s",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A17",
+        "IRQ7",
+        "RXD3_A",
+        "SCL3_A",
+        "MISO3_A",
+        "SCL0_B*1",
+        "USB_VBUSEN",
+        "USBHS_VBUS",
+        "GPTP_PTPOUT2",
+        "GTOWLO",
+        "GTIOC10A",
+        "ULPTOB0",
+        "ADSYNC"
+      ],
+      "notes": "BQ25798RQMR CE# (HW PU / wet-inhibited)"
+    },
+    {
+      "ball": "P14",
+      "port": "P413",
+      "signal": "CHG_STAT",
+      "subsystem": "power_2s",
+      "function": "GPIO_IN",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A22",
+        "IRQ18",
+        "ET_TAS_STA3",
+        "GTOUUP",
+        "GTCPPO7",
+        "ULPTEE1"
+      ],
+      "notes": "BQ25798RQMR STAT open-drain input w/ PU"
+    },
+    {
+      "ball": "R11",
+      "port": "P005",
+      "signal": "GAUGE_ALERT_N",
+      "subsystem": "power_2s",
+      "function": "IRQ10-DS",
+      "direction": "input_irq",
+      "irq": "IRQ10-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ10-DS",
+        "AN005",
+        "IVCMP3"
+      ],
+      "notes": "BQ28Z610DRZR-R1 ALERT / SOC_INT#"
+    },
+    {
+      "ball": "R8",
+      "port": "P501",
+      "signal": "PERIPH_5V_EN",
+      "subsystem": "power_2s",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ25",
+        "TXD8_B",
+        "SDA8_B",
+        "MOSI8_B",
+        "USB_OVRCURA",
+        "SD1DAT6_A",
+        "PDMDAT1",
+        "GTIOC12A",
+        "AN020"
+      ],
+      "notes": "TPS629210DRLR +5V0_PERIPH EN"
+    },
+    {
+      "ball": "E15",
+      "port": "PD07",
+      "signal": "USB_MUX_SEL",
+      "subsystem": "usb",
+      "function": "GPIO_OUT",
+      "direction": "output",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ17",
+        "USBHS_VBUSEN",
+        "SD0CD",
+        "ET0_TXD4",
+        "GTCPPO0"
+      ],
+      "notes": "USB 2.0 HS 1:2 switch select (XU316 host vs USB-C DFU/device)"
+    },
+    {
+      "ball": "C17",
+      "port": "PD06",
+      "signal": "USBHS_OVRCURA",
+      "subsystem": "usb",
+      "function": "USBHS_OVRCURA",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ18",
+        "USBHS_OVRCURA",
+        "SD0WP",
+        "ET0_RXD7",
+        "GTIOC2A"
+      ],
+      "notes": "USBHS overcurrent detect (reserved per RADIO-024)"
+    },
+    {
+      "ball": "B6",
+      "port": "P303",
+      "signal": "POWER_BUTTON_N",
+      "subsystem": "buttons_sensors",
+      "function": "IRQ29-DS",
+      "direction": "input_irq_ds",
+      "irq": "IRQ29-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ29-DS",
+        "SCK6_B",
+        "DE6",
+        "GTIOC7B",
+        "LCD_DATA14_A"
+      ],
+      "notes": "LTC2954ITS8-1 INT# (5V-tol, DPSIER5.DIRQ29E deep-standby wake)"
+    },
+    {
+      "ball": "A12",
+      "port": "P309",
+      "signal": "PAGE_PREV_N",
+      "subsystem": "buttons_sensors",
+      "function": "IRQ25-DS",
+      "direction": "input_irq_ds",
+      "irq": "IRQ25-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ25-DS",
+        "CTS9_B",
+        "ET1_GTX_CLK",
+        "RGMII1_TXC",
+        "GTCPPO8",
+        "VCOUT",
+        "LCD_DATA15_A",
+        "VIO_D10"
+      ],
+      "notes": "SW2 Page Prev (DPSIER5.DIRQ25E deep-standby wake)"
+    },
+    {
+      "ball": "E10",
+      "port": "P310",
+      "signal": "PAGE_NEXT_N",
+      "subsystem": "buttons_sensors",
+      "function": "IRQ24-DS",
+      "direction": "input_irq_ds",
+      "irq": "IRQ24-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ24-DS",
+        "TXD3_B",
+        "SDA3_B",
+        "MOSI3_B",
+        "ET1_TX_EN",
+        "RGMII1_TX_CTL",
+        "RMII1_TX_EN",
+        "GTCPPO7",
+        "AGTEE1",
+        "LCD_DATA16_A",
+        "VIO_D9"
+      ],
+      "notes": "SW3 Page Next (DPSIER5.DIRQ24E deep-standby wake)"
+    },
+    {
+      "ball": "B12",
+      "port": "P311",
+      "signal": "VOL_DOWN_N",
+      "subsystem": "buttons_sensors",
+      "function": "IRQ23-DS",
+      "direction": "input_irq_ds",
+      "irq": "IRQ23-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ23-DS",
+        "SCK3_B",
+        "DE3",
+        "CRX0",
+        "ET1_TX_CLK",
+        "GTADSM1",
+        "GTCPPO6",
+        "AGTOB1",
+        "LCD_DATA17_A",
+        "VIO_D8"
+      ],
+      "notes": "SW4 Vol Down (DPSIER4.DIRQ23E deep-standby wake)"
+    },
+    {
+      "ball": "C11",
+      "port": "P307",
+      "signal": "VOL_UP_N",
+      "subsystem": "buttons_sensors",
+      "function": "IRQ27-DS",
+      "direction": "input_irq_ds",
+      "irq": "IRQ27-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "TDATA0",
+        "IRQ27-DS",
+        "CTS_RTS6_A",
+        "SS6_A",
+        "DE6",
+        "SD0CMD_B",
+        "ET1_TXD0",
+        "RGMII1_TXD0",
+        "RMII1_TXD0",
+        "GTIV",
+        "GTCPPO10",
+        "ULPTOA1",
+        "VIO_D12"
+      ],
+      "notes": "SW5 Vol Up (DPSIER5.DIRQ27E deep-standby wake)"
+    },
+    {
+      "ball": "M12",
+      "port": "P412",
+      "signal": "COVER_INT_N",
+      "subsystem": "buttons_sensors",
+      "function": "IRQ20-DS",
+      "direction": "input_irq_ds",
+      "irq": "IRQ20-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "A21",
+        "IRQ20-DS",
+        "CTS3_A",
+        "USB_EXICEN",
+        "USBHS_EXICEN",
+        "GPTP_PTPOUT0",
+        "GTOULO",
+        "GTCPPO8",
+        "AGTEE1"
+      ],
+      "notes": "DRV5032FADBZR Hall cover sensor (DPSIER4.DIRQ20E deep-standby wake)"
+    },
+    {
+      "ball": "D11",
+      "port": "P306",
+      "signal": "SENS_INT1",
+      "subsystem": "buttons_sensors",
+      "function": "IRQ28-DS",
+      "direction": "input_irq_ds",
+      "irq": "IRQ28-DS",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "TDATA1",
+        "IRQ28-DS",
+        "SD0CD",
+        "ET1_TXD1",
+        "RGMII1_TXD1",
+        "RMII1_TXD1",
+        "GTIW",
+        "GTCPPO11",
+        "ULPTEVI1",
+        "VIO_D13"
+      ],
+      "notes": "LIS2DTW12TR accelerometer INT1 (DPSIER5.DIRQ28E)"
+    },
+    {
+      "ball": "N10",
+      "port": "P011",
+      "signal": "ALS_INT_N",
+      "subsystem": "buttons_sensors",
+      "function": "IRQ16",
+      "direction": "input_irq",
+      "irq": "IRQ16",
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ16",
+        "AN011"
+      ],
+      "notes": "OPT4001DTSR ambient light sensor INT# (optional w/ PU)"
+    },
+    {
+      "ball": "C5",
+      "port": "P200",
+      "signal": "MCU_NMI",
+      "subsystem": "clocks_debug",
+      "function": "NMI",
+      "direction": "input",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "NMI"
+      ],
+      "notes": "Dedicated NMI input; 10k PU to +3V3_MCU"
+    },
+    {
+      "ball": "U16",
+      "port": "P814",
+      "signal": "SPARE_USBFS_DP",
+      "subsystem": "spare",
+      "function": "USB_DP",
+      "direction": "spare",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ16",
+        "CRX0",
+        "USB_DP",
+        "GTIOC8B"
+      ],
+      "notes": "USBFS DP unrouted spare (USBHS handles HS data)"
+    },
+    {
+      "ball": "T16",
+      "port": "P815",
+      "signal": "SPARE_USBFS_DM",
+      "subsystem": "spare",
+      "function": "USB_DM",
+      "direction": "spare",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ15",
+        "CTX0",
+        "USB_DM",
+        "GTIOC8A"
+      ],
+      "notes": "USBFS DM unrouted spare"
+    },
+    {
+      "ball": "C9",
+      "port": "P308",
+      "signal": "SPARE_P308",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "spare",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "TCLK",
+        "IRQ26-DS",
+        "CTS3_B",
+        "SD0CLK_B",
+        "ET1_TX_ER",
+        "ETHPHYCLK",
+        "GTIU",
+        "GTCPPO9",
+        "ULPTOB1",
+        "VIO_D11"
+      ],
+      "notes": "Spare GPIO / TCLK trace option"
+    },
+    {
+      "ball": "C13",
+      "port": "P312",
+      "signal": "SPARE_P312",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "spare",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ22-DS",
+        "CTS_RTS3_B",
+        "SS3_B",
+        "DE3",
+        "CTX0",
+        "ET1_RX_ER",
+        "RMII1_RX_ER",
+        "PDMDAT2",
+        "GTADSM0",
+        "GTCPPO5",
+        "AGTOA1",
+        "LCD_DATA18_A",
+        "VIO_D7"
+      ],
+      "notes": "Spare (IRQ22-DS unavailable on MIPI289 per HUM Table 21.10)"
+    },
+    {
+      "ball": "D8",
+      "port": "P108",
+      "signal": "SPARE_P108",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "spare",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ24",
+        "SD0DAT6_C",
+        "GTIOC10B"
+      ],
+      "notes": "Spare (eMMC DAT6 dropped in Rev 1)"
+    },
+    {
+      "ball": "D7",
+      "port": "P109",
+      "signal": "SPARE_P109",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "spare",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ23",
+        "SD0DAT5_C",
+        "GTIOC10A"
+      ],
+      "notes": "Spare (eMMC DAT5 dropped in Rev 1)"
+    },
+    {
+      "ball": "C8",
+      "port": "P110",
+      "signal": "SPARE_P110",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "spare",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ20",
+        "SD0DAT4_C",
+        "GTIOC9B"
+      ],
+      "notes": "Spare (eMMC DAT4 dropped in Rev 1)"
+    },
+    {
+      "ball": "G4",
+      "port": "PA07",
+      "signal": "SPARE_PA07",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "spare",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "RD",
+        "IRQ16",
+        "CTS7_A",
+        "SD0DAT0_A",
+        "PDMDAT0",
+        "GTETRGB",
+        "GTIOC7A",
+        "VCOUT",
+        "VIO_D12"
+      ],
+      "notes": "Spare EXBUS RD / GTIOC7A pin (unconnected in archive)"
+    },
+    {
+      "ball": "R12",
+      "port": "P003",
+      "signal": "SPARE_P003",
+      "subsystem": "spare",
+      "function": "ANALOG/SPARE",
+      "direction": "spare",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ29",
+        "AN003",
+        "IVCMP3"
+      ],
+      "notes": "Spare AN003 analog/GPIO"
+    },
+    {
+      "ball": "T12",
+      "port": "P007",
+      "signal": "SPARE_P007",
+      "subsystem": "spare",
+      "function": "ANALOG/SPARE",
+      "direction": "spare",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ28",
+        "AN007",
+        "IVCMP3"
+      ],
+      "notes": "Spare AN007 analog/GPIO"
+    },
+    {
+      "ball": "N9",
+      "port": "P013",
+      "signal": "SPARE_P013",
+      "subsystem": "spare",
+      "function": "ANALOG/SPARE",
+      "direction": "spare",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ14",
+        "AN013"
+      ],
+      "notes": "Spare AN013 analog/GPIO"
+    },
+    {
+      "ball": "T8",
+      "port": "P014",
+      "signal": "SPARE_P014",
+      "subsystem": "spare",
+      "function": "ANALOG/SPARE",
+      "direction": "spare",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ27",
+        "AN014",
+        "DA0",
+        "IVCMP0"
+      ],
+      "notes": "Spare AN014/DA0 analog/GPIO"
+    },
+    {
+      "ball": "U8",
+      "port": "P015",
+      "signal": "SPARE_P015",
+      "subsystem": "spare",
+      "function": "ANALOG/SPARE",
+      "direction": "spare",
+      "irq": null,
+      "io_domain": "+3V3_MCU",
+      "external_domain": "3.3V",
+      "table_1_17_tokens": [
+        "IRQ13",
+        "AN015",
+        "DA1",
+        "IVCMP0"
+      ],
+      "notes": "Spare AN015/DA1 analog/GPIO"
+    }
+  ],
+  "power_and_dedicated_balls": [
+    {
+      "ball": "A7",
+      "function": "VLO",
+      "domain": "DCDC_IND"
+    },
+    {
+      "ball": "A8",
+      "function": "VLO",
+      "domain": "DCDC_IND"
+    },
+    {
+      "ball": "A9",
+      "function": "VSS_DCDC",
+      "domain": "GND"
+    },
+    {
+      "ball": "A10",
+      "function": "VCC_DCDC",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "A11",
+      "function": "VCC_DCDC",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "B7",
+      "function": "VLO",
+      "domain": "DCDC_IND"
+    },
+    {
+      "ball": "B8",
+      "function": "VLO",
+      "domain": "DCDC_IND"
+    },
+    {
+      "ball": "B9",
+      "function": "VSS_DCDC",
+      "domain": "GND"
+    },
+    {
+      "ball": "B10",
+      "function": "VCC_DCDC",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "B11",
+      "function": "VCC_DCDC",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "D5",
+      "function": "RES",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "F6",
+      "function": "VCC_08",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "F7",
+      "function": "VSS_08",
+      "domain": "GND"
+    },
+    {
+      "ball": "F8",
+      "function": "VSS3",
+      "domain": "GND"
+    },
+    {
+      "ball": "F9",
+      "function": "VCL3",
+      "domain": "CORE_CAP"
+    },
+    {
+      "ball": "F10",
+      "function": "VSS_07",
+      "domain": "GND"
+    },
+    {
+      "ball": "F11",
+      "function": "VCC_07",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "G6",
+      "function": "VCC_09",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "G7",
+      "function": "VSS_09",
+      "domain": "GND"
+    },
+    {
+      "ball": "G8",
+      "function": "VSS4",
+      "domain": "GND"
+    },
+    {
+      "ball": "G9",
+      "function": "VCL4",
+      "domain": "CORE_CAP"
+    },
+    {
+      "ball": "G10",
+      "function": "VSS_06",
+      "domain": "GND"
+    },
+    {
+      "ball": "G11",
+      "function": "VCC_06",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "G15",
+      "function": "VSS_03",
+      "domain": "GND"
+    },
+    {
+      "ball": "G16",
+      "function": "VCC_05",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "G17",
+      "function": "VSS_05",
+      "domain": "GND"
+    },
+    {
+      "ball": "H6",
+      "function": "VCC_10",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "H7",
+      "function": "VSS_10",
+      "domain": "GND"
+    },
+    {
+      "ball": "H8",
+      "function": "VSS7",
+      "domain": "GND"
+    },
+    {
+      "ball": "H9",
+      "function": "VCL5",
+      "domain": "CORE_CAP"
+    },
+    {
+      "ball": "H10",
+      "function": "VSS5",
+      "domain": "GND"
+    },
+    {
+      "ball": "H11",
+      "function": "VCC_04",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "H12",
+      "function": "VSS_04",
+      "domain": "GND"
+    },
+    {
+      "ball": "H14",
+      "function": "VCC_03",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "H15",
+      "function": "VCC_USBHS",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "H16",
+      "function": "USBHS_DP",
+      "domain": "USBHS_PHY"
+    },
+    {
+      "ball": "H17",
+      "function": "USBHS_DM",
+      "domain": "USBHS_PHY"
+    },
+    {
+      "ball": "J6",
+      "function": "VCC2_11",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "J7",
+      "function": "VSS_11",
+      "domain": "GND"
+    },
+    {
+      "ball": "J8",
+      "function": "VCL7",
+      "domain": "CORE_CAP"
+    },
+    {
+      "ball": "J9",
+      "function": "VCL6",
+      "domain": "CORE_CAP"
+    },
+    {
+      "ball": "J10",
+      "function": "VSS6",
+      "domain": "GND"
+    },
+    {
+      "ball": "J11",
+      "function": "VCL2",
+      "domain": "CORE_CAP"
+    },
+    {
+      "ball": "J12",
+      "function": "VSS2",
+      "domain": "GND"
+    },
+    {
+      "ball": "J14",
+      "function": "VSS_02",
+      "domain": "GND"
+    },
+    {
+      "ball": "J15",
+      "function": "USBHS_RREF",
+      "domain": "USBHS_PHY"
+    },
+    {
+      "ball": "J16",
+      "function": "VSS2_USBHS",
+      "domain": "GND"
+    },
+    {
+      "ball": "J17",
+      "function": "VSS1_USBHS",
+      "domain": "GND"
+    },
+    {
+      "ball": "K6",
+      "function": "VSS_12",
+      "domain": "GND"
+    },
+    {
+      "ball": "K7",
+      "function": "VSS9",
+      "domain": "GND"
+    },
+    {
+      "ball": "K8",
+      "function": "VCL9",
+      "domain": "CORE_CAP"
+    },
+    {
+      "ball": "K9",
+      "function": "VCL8",
+      "domain": "CORE_CAP"
+    },
+    {
+      "ball": "K10",
+      "function": "VSS8",
+      "domain": "GND"
+    },
+    {
+      "ball": "K11",
+      "function": "VCL1",
+      "domain": "CORE_CAP"
+    },
+    {
+      "ball": "K12",
+      "function": "VSS1",
+      "domain": "GND"
+    },
+    {
+      "ball": "K14",
+      "function": "VCC_02",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "K15",
+      "function": "AVCC_USBHS",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "L6",
+      "function": "VCC2_12",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "L7",
+      "function": "VSS_14",
+      "domain": "GND"
+    },
+    {
+      "ball": "L8",
+      "function": "VSS_15",
+      "domain": "GND"
+    },
+    {
+      "ball": "L9",
+      "function": "VSS10",
+      "domain": "GND"
+    },
+    {
+      "ball": "L10",
+      "function": "VCL10",
+      "domain": "CORE_CAP"
+    },
+    {
+      "ball": "L11",
+      "function": "VCL0",
+      "domain": "CORE_CAP"
+    },
+    {
+      "ball": "L12",
+      "function": "VSS0",
+      "domain": "GND"
+    },
+    {
+      "ball": "L15",
+      "function": "VCC_01",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "M7",
+      "function": "VCC2_14",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "M8",
+      "function": "VCC2_15",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "M10",
+      "function": "VSS11",
+      "domain": "GND"
+    },
+    {
+      "ball": "M11",
+      "function": "VCL11",
+      "domain": "CORE_CAP"
+    },
+    {
+      "ball": "M16",
+      "function": "VBATT",
+      "domain": "+3V3_AON"
+    },
+    {
+      "ball": "M17",
+      "function": "VSS_01",
+      "domain": "GND"
+    },
+    {
+      "ball": "R1",
+      "function": "VCC2_13",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "R2",
+      "function": "VCC18_MIPI",
+      "domain": "+1V8_MIPI_HOST"
+    },
+    {
+      "ball": "R3",
+      "function": "VSS_MIPI",
+      "domain": "GND"
+    },
+    {
+      "ball": "R9",
+      "function": "AVCC0",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "R10",
+      "function": "AVSS0",
+      "domain": "GND"
+    },
+    {
+      "ball": "T1",
+      "function": "MIPI_DL0_P",
+      "domain": "MIPI_PHY"
+    },
+    {
+      "ball": "T2",
+      "function": "MIPI_CL_P",
+      "domain": "MIPI_PHY"
+    },
+    {
+      "ball": "T3",
+      "function": "MIPI_DL1_P",
+      "domain": "MIPI_PHY"
+    },
+    {
+      "ball": "T4",
+      "function": "AVCC_MIPI",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "T9",
+      "function": "VREFL",
+      "domain": "GND"
+    },
+    {
+      "ball": "T10",
+      "function": "VREFL0",
+      "domain": "GND"
+    },
+    {
+      "ball": "T17",
+      "function": "VSS_USB",
+      "domain": "GND"
+    },
+    {
+      "ball": "U1",
+      "function": "MIPI_DL0_N",
+      "domain": "MIPI_PHY"
+    },
+    {
+      "ball": "U2",
+      "function": "MIPI_CL_N",
+      "domain": "MIPI_PHY"
+    },
+    {
+      "ball": "U3",
+      "function": "MIPI_DL1_N",
+      "domain": "MIPI_PHY"
+    },
+    {
+      "ball": "U4",
+      "function": "VSS_13",
+      "domain": "GND"
+    },
+    {
+      "ball": "U9",
+      "function": "VREFH",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "U10",
+      "function": "VREFH0",
+      "domain": "+3V3_MCU"
+    },
+    {
+      "ball": "U17",
+      "function": "VCC_USB",
+      "domain": "+3V3_MCU"
+    }
+  ]
+}
