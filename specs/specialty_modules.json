@@ -1,0 +1,487 @@
+{
+  "schema_version": "1.0.0",
+  "issue": "RA8HW-76",
+  "phase": "phase0",
+  "updated_date": "2026-12-14",
+  "purchasing_authorized": false,
+  "modules": {
+    "display_epd_touch_frontlight": {
+      "role": "Primary 6-inch parallel e-paper display with factory-laminated capacitive touch and dual-channel warm/cool frontlight",
+      "selected_mpn": "VD1405-FOH (ED060KHE)",
+      "manufacturer": "E Ink Holdings Inc.",
+      "retail_assembly_mpn": "X-N365-NTX-EPD-0",
+      "retail_sku": "IF200-010-2",
+      "retail_description": "Kobo Clara BW N365 Screen Assembly - Genuine (includes ED060KHE Carta 1300 panel, laminated touch, warm/cool frontlight, and internal frame)",
+      "qty1_buy_verified": true,
+      "qty1_unit_price_usd": 104.99,
+      "qty1_buy_urls": [
+        "https://www.ifixit.com/products/kobo-clara-bw-n365-screen-assembly-genuine",
+        "https://www.ifixit.com/products/kobo-clara-bw-n365b-screen-assembly-genuine",
+        "https://www.ifixit.com/products/kobo-clara-bw-p365-screen-assembly-genuine"
+      ],
+      "datasheet_sources": [
+        "ra8p1-ereader-kicad-archive/resources/datasheets/E-Ink_ED060KHE_Display_Simplified_Specification.pdf",
+        "YouTrack KB RA8HW-A-67"
+      ],
+      "good_display_market_status": {
+        "evaluated_skus": [
+          "GDE060BAFL-T (800x600, parallel, frontlight + touch)",
+          "GDE060F3-FT01 (1024x758, parallel, frontlight + touch)"
+        ],
+        "status": "EOL / discontinued from self-serve qty-1 retail in 2026 on good-display.com, buy-lcd.com, and buyepaper.com (current retail Touch+Frontlight bundles are SPI up to 4.26-inch GDEY0426T82-FT01C)",
+        "fallback_channel": "Direct B2B inquiry to sales@good-display.com / buyepaper@good-display.com for deadstock or custom assembly"
+      },
+      "display_panel": {
+        "technology": "E Ink Carta 1300 reflective monochrome AM-EPD with FastGLR and Eclipse mode",
+        "diagonal_inch": 6.0,
+        "resolution": {
+          "width_px": 1072,
+          "height_px": 1448,
+          "grayscale_levels": 16,
+          "pixel_pitch_mm": [0.0845, 0.0845]
+        },
+        "active_area_mm": [90.584, 122.356],
+        "outline_mm": [101.8, 138.4, 1.94],
+        "interface": "8-bit parallel direct-drive (no internal TCON/IT8951)",
+        "fpc_pin_count": 34,
+        "fpc_pitch_mm": 0.5,
+        "recommended_host_connector": "Hirose FH34S-34S-0.5SH(50)",
+        "logic_voltage_v": 3.3,
+        "host_pmic": {
+          "mpn": "TPS651851",
+          "manufacturer": "Texas Instruments",
+          "i2c_address_7bit": "0x68",
+          "i2c_address_7bit_alt_factory": "0x48",
+          "vin_range_v": [3.0, 6.0],
+          "vin_full_200ma_min_v": 3.6,
+          "tps651851_compatibility": "Compatible rail set (VPOS->VSH, VNEG->VSL, VDDH->VGH, VEE->VGL, VCOM->VCOM); exact panel glass rail targets/currents open_for_sample_receipt"
+        },
+        "rails": [
+          {
+            "name": "EPD_VDD",
+            "voltage_v": 3.3,
+            "voltage_min_v": 3.0,
+            "voltage_max_v": 3.6,
+            "max_current_ma": 25.0,
+            "current_basis": "Conservative digital driver logic allocation; exact glass IDD open_for_sample_receipt"
+          },
+          {
+            "name": "EPD_VSH_VPOS",
+            "voltage_v": 15.0,
+            "max_current_ma": 200.0,
+            "current_basis": "TPS651851 VPOS LDO1 capability cap (exact ED060KHE glass current open_for_sample_receipt)"
+          },
+          {
+            "name": "EPD_VSL_VNEG",
+            "voltage_v": -15.0,
+            "max_current_ma": 200.0,
+            "current_basis": "TPS651851 VNEG LDO2 capability cap (exact ED060KHE glass current open_for_sample_receipt)"
+          },
+          {
+            "name": "EPD_VGH_VDDH",
+            "voltage_v": 22.0,
+            "max_current_ma": 15.0,
+            "current_basis": "TPS651851 VDDH CP1 capability cap (exact ED060KHE gate high current open_for_sample_receipt)"
+          },
+          {
+            "name": "EPD_VGL_VEE",
+            "voltage_v": -20.0,
+            "max_current_ma": 15.0,
+            "current_basis": "TPS651851 VEE CP2 capability cap (exact ED060KHE gate low current open_for_sample_receipt)"
+          },
+          {
+            "name": "EPD_VCOM",
+            "voltage_v": -2.0,
+            "voltage_min_v": -5.11,
+            "voltage_max_v": 0.0,
+            "max_current_ma": 1.0,
+            "current_basis": "TPS651851 9-bit I2C DAC range; exact VCOM value printed on sample panel label"
+          }
+        ],
+        "pinout": {
+          "1": "VSL",
+          "2": "VGL",
+          "3": "VSS",
+          "4": "NC",
+          "5": "NC",
+          "6": "VDD",
+          "7": "VSS",
+          "8": "CKH",
+          "9": "VSS",
+          "10": "LEH",
+          "11": "OEH",
+          "12": "SPH",
+          "13": "D0",
+          "14": "D1",
+          "15": "D2",
+          "16": "D3",
+          "17": "D4",
+          "18": "D5",
+          "19": "D6",
+          "20": "D7",
+          "21": "VCOM",
+          "22": "NC",
+          "23": "NC",
+          "24": "NC",
+          "25": "XON",
+          "26": "VSS",
+          "27": "OEV",
+          "28": "CKV",
+          "29": "SPV",
+          "30": "NC",
+          "31": "Border",
+          "32": "VSS",
+          "33": "VSH",
+          "34": "VGH"
+        },
+        "host_signal_counts": {
+          "parallel_data_bits": 8,
+          "source_control_pins": 4,
+          "gate_control_pins": 3,
+          "mode_border_pins": 2,
+          "total_mcu_epd_signals": 17
+        }
+      },
+      "touch_panel": {
+        "controller_ic": "Parade TT21100-56LQI44",
+        "interface": "I2C",
+        "i2c_address_7bit": "0x24",
+        "i2c_max_freq_khz": 400,
+        "recommended_host_connector": "Hirose FH34SRJ-10S-0.5SH(50)",
+        "recommended_connector_pin_count": 10,
+        "proto_fpc_pin_count": 8,
+        "fpc_pitch_mm": 0.5,
+        "logic_io_voltage_v": 1.8,
+        "level_translation_required_for_3v3_host": true,
+        "pullup_requirements_to_1v8": {
+          "SCL_ohm": 4700,
+          "SDA_ohm": 4700,
+          "XRES_ohm": 10000,
+          "INT": "Pre-layout pull-up pad to 1.8V requested"
+        },
+        "rails": [
+          {
+            "name": "VDD_TOUCH_1V8",
+            "pin_name": "VDDD",
+            "voltage_v": 1.8,
+            "voltage_min_v": 1.71,
+            "voltage_max_v": 1.95,
+            "typ_current_ma": 20.0,
+            "max_current_ma": 50.0,
+            "deep_sleep_current_ua": 3.0,
+            "reset_current_ua": 5.0
+          },
+          {
+            "name": "VDDA_TP",
+            "pin_name": "VDDA",
+            "voltage_v": 3.3,
+            "voltage_min_v": 2.7,
+            "voltage_max_v": 3.5,
+            "ic_abs_range_v": [2.65, 4.7],
+            "typ_current_ma": 15.0,
+            "max_current_ma": 18.0,
+            "deep_sleep_current_ua": 2.0,
+            "reset_current_ua": 25.0
+          }
+        ],
+        "pinout_proto_8pin": {
+          "1": "GND",
+          "2": "VDD_TOUCH_1V8",
+          "3": "XRES",
+          "4": "INT",
+          "5": "SDA",
+          "6": "SCL",
+          "7": "NC",
+          "8": "VDDA_TP"
+        },
+        "host_signal_counts": {
+          "i2c_pins": 2,
+          "int_pins": 1,
+          "rst_pins": 1,
+          "total_mcu_touch_signals": 4
+        }
+      },
+      "frontlight": {
+        "fpc_pin_count": 6,
+        "fpc_pitch_mm": 0.5,
+        "channels": [
+          {
+            "name": "Cool 1",
+            "led_count": 7,
+            "anode_pins": [1, 2],
+            "cathode_pins": [5, 6],
+            "string_topology": "open_for_sample_receipt",
+            "vf_v": "open_for_sample_receipt",
+            "if_max_ma": "open_for_sample_receipt"
+          },
+          {
+            "name": "Warm 1",
+            "led_count": 6,
+            "anode_pins": [3],
+            "cathode_pins": [4],
+            "string_topology": "open_for_sample_receipt",
+            "vf_v": "open_for_sample_receipt",
+            "if_max_ma": "open_for_sample_receipt"
+          }
+        ],
+        "pinout": {
+          "1": "Cool 1+",
+          "2": "Cool 1+",
+          "3": "Warm 1+",
+          "4": "Warm 1-",
+          "5": "Cool 1-",
+          "6": "Cool 1-"
+        },
+        "provisional_driver_budget": {
+          "note": "Simplified spec does not specify series vs parallel LED topology or Vf/If; provisional budget assumes boost LED driver capable of up to 25-30V string compliance and <=25mA/channel (~1.2W peak worst-case) pending bench curve-trace",
+          "max_power_mw_provisional": 1200.0,
+          "pwm_control_channels": 2
+        }
+      },
+      "open_for_sample_receipt": [
+        "Confirm physical FPC connectors on iFixit X-N365-NTX-EPD-0 match ED060KHE simplified spec verbatim (34-pin 0.5mm EPD, 8-contact/10-pin 0.5mm TP, 6-pin 0.5mm FL) vs any Netronix pigtail consolidation.",
+        "Read panel-specific VCOM calibration voltage from barcode label on received ED060KHE sample.",
+        "Bench curve-trace Cool (7-LED) and Warm (6-LED) frontlight strings starting at 1mA current-limited compliance to lock exact Vf, series/parallel topology, and safe If_max before locking LED driver Rsense/OVP.",
+        "Confirm Parade TT21100 I2C 7-bit address 0x24 ACK and verify whether VDD_TOUCH_1V8 requires external 1.8V supply or uses internal LDO from VDDA_TP on the received assembly.",
+        "Obtain full E Ink ED060KHE electrical datasheet and Carta 1300 .wbf waveform file (and confirm XON Eclipse mode strap polarity)."
+      ]
+    },
+    "bluetooth_audio_sink": {
+      "role": "Optional lossless/HD Bluetooth 5.3 dual-mode audio sink feeding I2S digital audio mux",
+      "selected_mpn": "FSC-BT1058",
+      "manufacturer": "Shenzhen Feasycom Co., Ltd.",
+      "chipset": "Qualcomm QCC5181",
+      "qty1_buy_verified": true,
+      "qty1_unit_price_usd": 13.90,
+      "qty1_buy_urls": [
+        "https://www.feasystore.com/product/fsc-bt1058/",
+        "https://www.aliexpress.com/store/5145059",
+        "https://www.feasycom.com/product/fsc-bt1058/"
+      ],
+      "datasheet_sources": [
+        "https://document.feasycom.com/docs/datasheet/BT1058/FSC-BT1058_Datasheet_EN.pdf",
+        "https://document.feasycom.com/docs/audio/BT1058_EN/latest/_downloads/7180088450bb78ac84f71b268c5e9d52/FSC-BT1058_AT_Command_Set.pdf",
+        "https://document.feasycom.com/docs/fsc-audio/EN/latest/bt1058/index.html"
+      ],
+      "package": {
+        "pin_count": 52,
+        "type": "Castellated stamp module (LGA/edge pads)",
+        "dimensions_mm": [13.0, 26.9, 2.2],
+        "pad_pitch_mm": 1.0,
+        "msl": "MSL 3"
+      },
+      "logic_voltage_v": 3.3,
+      "rails": [
+        {
+          "name": "BT_VBAT_IN",
+          "pin": 33,
+          "voltage_v": 3.3,
+          "voltage_min_v": 2.8,
+          "voltage_max_v": 4.3,
+          "abs_max_v": 4.8,
+          "datasheet_avg_play_ma": 5.0,
+          "datasheet_off_ua": 100.0,
+          "max_current_ma": 150.0,
+          "current_basis": "Datasheet Table 2-1 reports <5mA avg Play (10k analog load, 3.3V) and <5mA avg Pairing, but does NOT tabulate +15dBm Class 1 RF TX + dual Kalimba DSP peak; 150mA conservative LDO budget allocated pending sample measurement",
+          "regulator_requirement": "LDO transient response <=20us (datasheet 4.1.1); NEVER connect directly to 2S VSYS (6.0-8.8V)"
+        },
+        {
+          "name": "BT_VDD_IO",
+          "pin": 36,
+          "voltage_v": 3.3,
+          "voltage_min_v": 1.7,
+          "voltage_max_v": 3.6,
+          "max_current_ma": 10.0,
+          "current_basis": "3.3V I/O rail for UART/I2S CMOS compatibility with RA8P1 and XU316"
+        }
+      ],
+      "interfaces": {
+        "i2s_pcm": {
+          "PCM_CLK_PIO16": 4,
+          "PCM_IN_PIO19": 5,
+          "PCM_OUT_PIO18": 6,
+          "PCM_SYNC_PIO17": 7,
+          "PCM_MCLK_OUT_PIO15": 9,
+          "optional_PCM_DOUT1_PIO20": 27,
+          "optional_PCM_DOUT2_PIO21": 28,
+          "max_sample_rate_hz": 384000,
+          "resampling_note": "AT+A2DPRES defaults to 1 (fixed 44.1/48kHz); set AT+A2DPRES=0 for native stream rate"
+        },
+        "uart_control": {
+          "BT_TX_PIO5": 13,
+          "BT_RX_PIO4": 14,
+          "BT_CTS_PIO3": 15,
+          "BT_RTS_PIO2": 16,
+          "RESET_N": 8,
+          "SYS_CTRL": 34,
+          "default_baud": 115200,
+          "max_baud": 4000000,
+          "flow_control": "RTS/CTS hardware flow control strongly recommended (datasheet 4.8.1)",
+          "sys_ctrl_note": "VBAT-tolerant (4.25V rec / 4.8V abs max); no internal pull-down (external 100k pull-down required); assert high >=100ms after VBAT_IN/VDD_IO stable"
+        },
+        "debug_spi": {
+          "TBR_MOSI0_PIO6": 10,
+          "TBR_MISO0_PIO7": 11,
+          "TBR_CLK_PIO8": 12
+        },
+        "i2c_master_optional": {
+          "note": "Configurable Bit Serializer on PIO20/PIO21 (pins 27/28); external pull-ups required if used (unused in sink UART+I2S design)",
+          "i2c_address_7bit": null
+        }
+      },
+      "rf_and_antenna": {
+        "default_antenna": "On-board PCB meander trace antenna",
+        "external_antenna_pin": 51,
+        "external_antenna_selection": "0-ohm resistor swap disconnects on-board antenna and routes RF_OUT (50 ohm)",
+        "tx_power_max_dbm": 15,
+        "keepout_mm": {
+          "width": 13.0,
+          "length": 10.1,
+          "protrusion_overhang_mm": 5.1,
+          "side_clearance_mm": 5.0,
+          "rule": "No copper, planes, traces, vias, or components on any PCB layer under antenna keepout (Fig 8-1 & 9-1)"
+        }
+      },
+      "firmware_codec_status": {
+        "sink_mode_default_supported": ["SBC", "AAC", "aptX", "aptX-HD", "LDAC"],
+        "sink_mode_license_required": ["aptX Adaptive", "aptX Lossless", "cVc"],
+        "sink_mode_unsupported": ["aptX-LL"],
+        "source_mode_supported": ["SBC", "aptX", "aptX-HD"],
+        "at_command_set_gap": "AT+A2DPCFG in AT Command Set V1.0.1 exposes AAC/APTX/APTX-LL/APTX-HD/APTX-AD/LDAC but does not yet list an aptX Lossless toggle bit; confirm licensed firmware build with Feasycom before Phase 4/5"
+      },
+      "dnp_bypass_fallback": {
+        "trigger": "If omitted (DigiKey-only BOM or lead-time issue)",
+        "hardware_strapping": [
+          "Mark FSC-BT1058, dedicated 3.3V LDO, and decoupling/pull-down passives DNP.",
+          "Isolate I2S_OUT/CLK/WS to digital audio mux/XU316 via 0-ohm DNP series resistors with 10k-100k pull-downs on muxed inputs so no CMOS inputs float.",
+          "Isolate RA8P1 UART (TX/RX/CTS/RTS), RESET#, and SYS_CTRL via 0-ohm DNP series resistors so MCU GPIOs remain cleanly unloaded.",
+          "Audio path falls back to XMOS XU316 (USB-HS UAC2) + RA8P1 SSI1_B local playback; ESP32-C6 provides Wi-Fi + BLE control only (no Classic BT A2DP)."
+        ]
+      },
+      "open_for_sample_receipt": [
+        "Measure peak 3.3V VBAT_IN current during active +15 dBm Class 1 BT RF TX + 96 kHz LDAC / aptX Adaptive decode + I2S output.",
+        "Query AT+VER and AT+A2DPCFG on shipped module to verify whether Qualcomm aptX Adaptive / aptX Lossless license keys are preloaded or require factory licensed SKU.",
+        "Verify AT+I2SCFG clock master/slave behavior and MCLK/BCLK/LRCLK phase against XMOS XU316 and ASRC/mux."
+      ]
+    },
+    "rear_camera_csi2": {
+      "role": "Rear-facing 2-lane MIPI CSI-2 color camera module (RA8P1 VIN0)",
+      "selected_mpn": "410-358",
+      "manufacturer": "Digilent Inc.",
+      "module_name": "Pcam 5C (5 MP Fixed-Focus Color Camera Module)",
+      "image_sensor": "OmniVision OV5640",
+      "qty1_buy_verified": true,
+      "qty1_unit_price_usd": 55.00,
+      "qty1_buy_urls": [
+        "https://www.digikey.com/en/products/detail/digilent-inc/410-358/8111762",
+        "https://www.mouser.com/ProductDetail/Digilent/410-358",
+        "https://digilent.com/shop/pcam-5c-5-mp-fixed-focus-color-camera-module/"
+      ],
+      "digikey_part_number": "1286-1191-ND",
+      "datasheet_sources": [
+        "https://media.digikey.com/pdf/Data%20Sheets/Digilent%20PDFs/Pcam_5C_RefManual_Web.pdf",
+        "https://digilent.com/reference/_media/reference/add-ons/pcam-5c/pcam_5c_sch.pdf",
+        "YouTrack KB RA8HW-A-40 (CMS-014, CMS-015)"
+      ],
+      "host_connector_and_cable": {
+        "host_connector_ref": "J3",
+        "host_connector_mpn": "1-1734248-5",
+        "host_connector_manufacturer": "TE Connectivity",
+        "host_connector_digikey": "A101418CT-ND",
+        "host_connector_url": "https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-1734248-5/2272380",
+        "pin_count": 15,
+        "pitch_mm": 1.0,
+        "flex_thickness_mm": "0.30 +/- 0.05",
+        "mating_cable_mpn": "Wurth 686715100001 (100mm, 15-pin, 1.0mm pitch, Type 2 opposite exposed ends; Pcam 5C also ships with 10cm cable)"
+      },
+      "interface": {
+        "mipi_csi2_lanes": 2,
+        "mipi_clk_typ_mhz": 672.0,
+        "onboard_xvclk_mhz": 12.0,
+        "host_mclk_required": false,
+        "i2c_sccb": {
+          "i2c_address_7bit": "0x3C",
+          "i2c_address_8bit_write_in_manual": "0x78",
+          "max_freq_khz": 400,
+          "host_pullups_ohm": 1500,
+          "pullup_rail_v": 3.3,
+          "mcu_peripheral_requirement": "Dedicated RA8P1 IIC1 with ICFER.FMPE=1 (15mA sink rating) due to combined ~3.0mA sink across GTL2002 + onboard 1.5k 1.8V pull-ups"
+        },
+        "pwup_timing": {
+          "logic_voltage_v": 3.3,
+          "host_gate": "SN74LVC1G97DBVR (PWUP = CAM_PWR_REQ AND MCU_RESET_N)",
+          "low_reset_min_ms": 100,
+          "high_before_sccb_min_ms": 50
+        }
+      },
+      "rails": [
+        {
+          "name": "CAM_3V3",
+          "pin": 15,
+          "voltage_v": 3.3,
+          "voltage_min_v": 3.0,
+          "voltage_max_v": 3.6,
+          "max_current_ma": 200.0,
+          "current_basis": "Pcam 5C Reference Manual p.3 max power supply current consumption (onboard LP5907 LDOs generate 1.8V and 2.8V for OV5640)",
+          "ldo_recommendation": "Ultra-low-noise LDO (e.g. TPS7A2033) for imaging noise isolation"
+        },
+        {
+          "name": "VCC18_MIPI_HOST",
+          "voltage_v": 1.8,
+          "voltage_min_v": 1.65,
+          "voltage_max_v": 1.95,
+          "max_current_ma": 30.0,
+          "current_basis": "RA8P1 MIPI PHY host rail (ball R2); required on host MCU alongside AVCC_MIPI (ball T4, 3.3V)"
+        }
+      ],
+      "pinout": {
+        "1": "GND",
+        "2": "LANE0_N",
+        "3": "LANE0_P",
+        "4": "GND",
+        "5": "LANE1_N",
+        "6": "LANE1_P",
+        "7": "GND",
+        "8": "MIPI_CLK_N",
+        "9": "MIPI_CLK_P",
+        "10": "GND",
+        "11": "PWUP",
+        "12": "NC",
+        "13": "SCL",
+        "14": "SDA",
+        "15": "VCC3V3"
+      },
+      "compatibility_warning": "Raspberry Pi Camera Module v2 (IMX219) and Arducam RPi 15-pin modules use a DIFFERENT pinout (clock/lane order and pins 11-14) and are NOT drop-in compatible with J3.",
+      "open_for_sample_receipt": [
+        "Confirm FFC contact orientation (bottom-mounted connector on Pcam 5C PCB, exposed contacts facing Pcam PCB) against final PCB placement of TE 1-1734248-5 J3.",
+        "Confirm OV5640 PLL register configuration for 12.000 MHz onboard XVCLK (NOT 24 MHz) against RA8P1 VIN0 / MIPI CSI-2 receiver clock limits."
+      ]
+    }
+  },
+  "i2c_devices_summary": [
+    {
+      "device": "Capacitive Touch (Parade TT21100-56LQI44)",
+      "module": "display_epd_touch_frontlight",
+      "i2c_address_7bit": "0x24",
+      "bus_voltage_v": 1.8,
+      "max_freq_khz": 400,
+      "notes": "Requires 1.8V <-> 3.3V level translation if connected to 3.3V MCU I2C bus"
+    },
+    {
+      "device": "Rear Camera OV5640 (Digilent Pcam 5C)",
+      "module": "rear_camera_csi2",
+      "i2c_address_7bit": "0x3C",
+      "bus_voltage_v": 3.3,
+      "max_freq_khz": 400,
+      "notes": "Dedicated IIC1 with ICFER.FMPE=1 and 1.5k pull-ups per Pcam 5C manual; 0x3C collides with other OV5640s (single rear camera in Rev 1 avoids collision)"
+    },
+    {
+      "device": "EPD HV PMIC (TI TPS651851)",
+      "module": "display_epd_touch_frontlight (host PMIC)",
+      "i2c_address_7bit": "0x68",
+      "bus_voltage_v": 3.3,
+      "max_freq_khz": 400,
+      "notes": "Controls VPOS/VNEG/VDDH/VEE/VCOM sequencing and thermistor readback"
+    }
+  ]
+}
