@@ -1,0 +1,24 @@
+# KiCad machine-local state, lock files, and backups
+*.kicad_prl
+*.lck
+*.bak
+*-backups/
+fp-info-cache
+.history/
+*-cache.lib
+exports/.export-*/
+
+# Python environments and bytecode
+__pycache__/
+*.pyc
+.venv/
+
+# ngspice and simulation artifacts
+sim/.venv/
+sim/out/
+sim/models/
+*.raw
+
+# OS metadata
+.DS_Store
+Thumbs.db
