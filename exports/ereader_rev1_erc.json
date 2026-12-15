@@ -1,0 +1,2788 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-14T18:33:43",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166",
+            "violations": [
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'USBHS_DM'",
+                            "pos": {
+                                "x": 29.21,
+                                "y": 203.2
+                            },
+                            "uuid": "62e6d796-1f84-4d38-b6c5-99e57f8fd443"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'USBHS_DP'",
+                            "pos": {
+                                "x": 29.21,
+                                "y": 205.74
+                            },
+                            "uuid": "2a7cf305-17ca-4957-b3e5-fcfb9a607ac0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'AUDIO_MUTE_RELAY_N'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 121.92
+                            },
+                            "uuid": "f0e6a7d2-f0ea-4c46-a637-7e3bb5e1f49c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_BOOT'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 124.46
+                            },
+                            "uuid": "0a443696-966c-431b-ba75-79b667869833"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_UART_RX'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 127.0
+                            },
+                            "uuid": "9c0b00e2-239a-4228-9838-5928269e38fe"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_UART_TX'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 129.54
+                            },
+                            "uuid": "e949c5c4-4a30-406a-8a65-30ca16ade18d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_UART_RTS'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 132.08
+                            },
+                            "uuid": "baba75b7-e8a6-4f84-9469-7bd229a7ed18"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_UART_CTS'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 134.62
+                            },
+                            "uuid": "389fa4b8-b391-4e5a-b290-78bbd8ba325a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'AUDIO_GAIN_SEL'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 137.16
+                            },
+                            "uuid": "60c4ffa4-ad3f-4439-9019-3bb05e8c0b50"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ31'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 139.7
+                            },
+                            "uuid": "c7a6b175-fdbd-469f-8209-5b8cc59a69e9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_A12'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 142.24
+                            },
+                            "uuid": "c5b51ee3-6b17-4bb0-a983-54309529d045"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ7'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 144.78
+                            },
+                            "uuid": "be3dd959-c601-4233-83b8-d03e3a60135d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ12'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 147.32
+                            },
+                            "uuid": "c46d03c1-e6c5-4fbc-9c15-7d36e2f385e4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ13'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 149.86
+                            },
+                            "uuid": "a0d05f37-b96e-4de8-a3ff-b597e2fb2e45"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ14'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 152.4
+                            },
+                            "uuid": "96991692-0d51-4020-9a8c-9abf70726976"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ15'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 154.94
+                            },
+                            "uuid": "7a9ab560-dbfd-4dfe-a00d-6a54ed841660"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQM0'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 157.48
+                            },
+                            "uuid": "0383049c-c92c-4b22-8dba-8b0036c57299"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQM2'",
+                            "pos": {
+                                "x": 35.56,
+                                "y": 160.02
+                            },
+                            "uuid": "6a668fc7-8341-494e-b77c-1d56a5af6ca6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'AUDIO_SSI_DATA'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 121.92
+                            },
+                            "uuid": "14739ac7-9de3-4169-908b-4e6d37effba4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'AUDIO_SSI_LRCLK'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 124.46
+                            },
+                            "uuid": "419b9aa2-769e-4f5f-a928-10e12a5e0361"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'AUDIO_SSI_BCLK'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 127.0
+                            },
+                            "uuid": "322dc530-21e0-46c0-9638-d8087fe105f8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'TP_XRES_N'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 129.54
+                            },
+                            "uuid": "58c726dc-7c27-421d-b6a2-8c77f5db9501"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_DATA_READY'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 132.08
+                            },
+                            "uuid": "39b08d83-9ee0-4d31-b3b9-172ffe2285c4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_HANDSHAKE'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 134.62
+                            },
+                            "uuid": "ff43b45d-56c6-49e5-b913-25b40643bb83"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_RESET_REQ_N'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 137.16
+                            },
+                            "uuid": "ef236cc7-2b0b-4838-8477-b31cc30aaf02"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'WIFI_PWR_EN'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 139.7
+                            },
+                            "uuid": "fafdac14-e739-45c3-b1c8-c53e03222408"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'I2C_PWR_SDA'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 142.24
+                            },
+                            "uuid": "4ade3ad0-38b6-40ba-835b-b569561417e6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'I2C_PWR_SCL'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 144.78
+                            },
+                            "uuid": "1ead233c-e194-493b-9a02-a63f1b04573d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'XU_RESET_N'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 147.32
+                            },
+                            "uuid": "ef570c54-6369-47d0-a9f1-51f0adbb4454"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'XU_CLK_SEL'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 149.86
+                            },
+                            "uuid": "479b6d36-1169-472a-8054-1ad13f4bc980"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'AUDIO_DIG_EN'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 152.4
+                            },
+                            "uuid": "125f430e-8929-402b-a1c6-f0322981dd10"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_BORDER'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 154.94
+                            },
+                            "uuid": "9213ed5b-ff07-4315-988a-3916646b7d11"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_XON'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 157.48
+                            },
+                            "uuid": "c75c268b-f9b3-42cc-8fed-cd635411af6c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_OEV'",
+                            "pos": {
+                                "x": 76.2,
+                                "y": 160.02
+                            },
+                            "uuid": "dfccb845-f699-44cd-8e8d-145c45325c68"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CAM_CLK_N'",
+                            "pos": {
+                                "x": 90.17,
+                                "y": 198.12
+                            },
+                            "uuid": "b830f188-dc09-483d-a1b8-88acdc752f07"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CAM_CLK_P'",
+                            "pos": {
+                                "x": 90.17,
+                                "y": 200.66
+                            },
+                            "uuid": "450fef0e-33f8-403f-8adf-8cbf298d5980"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CAM_D0_N'",
+                            "pos": {
+                                "x": 90.17,
+                                "y": 203.2
+                            },
+                            "uuid": "93776152-ec24-4e1a-858d-6b327bb405a9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CAM_D0_P'",
+                            "pos": {
+                                "x": 90.17,
+                                "y": 205.74
+                            },
+                            "uuid": "51b117cc-64ad-42aa-b163-bcbd25084acb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CAM_D1_N'",
+                            "pos": {
+                                "x": 90.17,
+                                "y": 208.28
+                            },
+                            "uuid": "5a2d649d-300c-44a7-b211-f493bbdc71d1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CAM_D1_P'",
+                            "pos": {
+                                "x": 90.17,
+                                "y": 210.82
+                            },
+                            "uuid": "d490a4ce-a697-4242-b3ed-41429c585eb8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'TP_INT_N'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 48.26
+                            },
+                            "uuid": "6dbdaaad-68f6-4faa-af8e-224898f715a6"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_INT_N'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 50.8
+                            },
+                            "uuid": "425b8ac9-7082-4fdc-8ac4-0d791d9b1945"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'PD_INT_N'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 53.34
+                            },
+                            "uuid": "b721f921-d736-4002-b754-83e457e42148"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CHG_INT_N'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 58.42
+                            },
+                            "uuid": "12c76c0c-24c3-44c4-8173-1be4b245cebd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'GAUGE_ALERT_N'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 60.96
+                            },
+                            "uuid": "99e0a55e-befa-4b3d-a53f-b695ec91dc1e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'WET_PORT_FAULT_N'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 63.5
+                            },
+                            "uuid": "93ca1300-2c8b-49ef-9991-316c7e2bd693"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'AUDIO_FAULT_N'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 68.58
+                            },
+                            "uuid": "cebf6a32-5f12-40a7-9f61-c6ce1f592ca4"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'HP_JACK_DET_35_N'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 71.12
+                            },
+                            "uuid": "611e15d9-9ecb-447b-bd64-1723ba53283b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'HP_JACK_DET_44_N'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 73.66
+                            },
+                            "uuid": "7c60f405-3f4b-4d2b-92d3-47e6c129adcd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'ALS_INT_N'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 76.2
+                            },
+                            "uuid": "fb9e726f-03fd-4930-834d-47713d0d3fb1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'XU_INT_N'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 78.74
+                            },
+                            "uuid": "d2208252-be0d-487e-963d-ba0eb5ebc065"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'NOR_DQ_HOST5'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 121.92
+                            },
+                            "uuid": "5bb7a0e3-923d-4bce-b834-f8e93252ed22"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'NOR_DS_HOST'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 124.46
+                            },
+                            "uuid": "8127f563-ae7b-4306-a8c5-b69a82078ffc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'NOR_DQ_HOST6'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 127.0
+                            },
+                            "uuid": "9c54e224-0417-4d63-97b1-1245cc223592"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'NOR_DQ_HOST1'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 129.54
+                            },
+                            "uuid": "1d3df200-dbcc-469b-a4ac-a0ecc427ec2e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'NOR_DQ_HOST7'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 132.08
+                            },
+                            "uuid": "1c7fe816-25aa-4443-b421-db28f0135609"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_LEH'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 134.62
+                            },
+                            "uuid": "4feaddb0-4873-4d02-9478-aafe715c1332"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_SPH'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 137.16
+                            },
+                            "uuid": "3479b2f8-c75f-4ea1-ac39-7d6a01e9a28c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_CKV'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 139.7
+                            },
+                            "uuid": "1a541d0a-d40f-4772-beac-4c7f38e45943"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'NOR_CK_HOST'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 142.24
+                            },
+                            "uuid": "dceacf03-7bb6-4a4d-b556-b315791beaea"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'AUDIO_DESK_EN'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 144.78
+                            },
+                            "uuid": "f85bb278-30a0-41db-ad54-b64324dcf601"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'FL_COOL_PWM'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 147.32
+                            },
+                            "uuid": "7159914c-0c08-48b5-b129-f7c20c0f71b7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'FL_WARM_PWM'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 149.86
+                            },
+                            "uuid": "70522324-0f1a-4e0f-afd5-828d28d04a80"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'AUDIO_HP_RAIL_SEL'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 152.4
+                            },
+                            "uuid": "2fc775e9-c467-4804-a714-38c230018a2b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_CS_N'",
+                            "pos": {
+                                "x": 132.08,
+                                "y": 154.94
+                            },
+                            "uuid": "593b12a4-0c81-4e43-815c-bb3247eb8aba"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'NOR_DQ_HOST0'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 48.26
+                            },
+                            "uuid": "07ed3b95-609b-4508-8ad1-569421c83f65"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'NOR_DQ_HOST3'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 50.8
+                            },
+                            "uuid": "d5cf1c48-aa96-419c-9703-b99d48fcff34"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'NOR_DQ_HOST4'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 53.34
+                            },
+                            "uuid": "62962ff8-919c-43fd-9cfd-717711f6347c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'NOR_DQ_HOST2'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 55.88
+                            },
+                            "uuid": "35b14c09-2c9c-424a-8b05-ec3247933108"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'NOR_CS_N'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 58.42
+                            },
+                            "uuid": "0d857435-41f2-46c7-b348-00e8d1aa1baf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'NOR_INT_N'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 60.96
+                            },
+                            "uuid": "60921979-eede-4e35-af65-3c7e3d0dc6b5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SD_PWR_EN'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 63.5
+                            },
+                            "uuid": "a2a0bd9e-e5a4-4169-9cd3-9924de92364f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'AUDIO_AUX_EN'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 66.04
+                            },
+                            "uuid": "d6b6a20d-5364-480a-9ad0-3489c57ec560"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_SDIO_D3'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 76.2
+                            },
+                            "uuid": "ca0ef642-fe37-48ae-95f6-843094019ae0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ3'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 78.74
+                            },
+                            "uuid": "20c30888-d8ee-42a1-a1ec-f6809d834020"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ4'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 81.28
+                            },
+                            "uuid": "c7f441e7-00c7-43cd-9712-7852609ad716"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ5'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 83.82
+                            },
+                            "uuid": "f1302b49-cb74-4c5c-a98b-36aeb439050b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ6'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 86.36
+                            },
+                            "uuid": "bf65ddb0-e750-43c4-a9f1-bea87b8ae2e7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_D3'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 121.92
+                            },
+                            "uuid": "4b4628bb-b548-4c2b-942d-e0c54a982ca1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_D2'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 124.46
+                            },
+                            "uuid": "d86cd1a3-06e6-4d3b-bd3d-0f969983ff9a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'AUDIO_AUX_PG'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 127.0
+                            },
+                            "uuid": "0dcc03e4-6465-4141-aa4c-b51fb09c4ca1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_WAKEUP'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 129.54
+                            },
+                            "uuid": "ecfccd87-792f-488c-8e7f-8ba33236a704"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_PWRUP'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 132.08
+                            },
+                            "uuid": "a36ba6b8-53de-455b-8b67-e008516d958a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_VCOM_CTRL'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 134.62
+                            },
+                            "uuid": "653610d2-43c8-4433-91b0-94ed3ee9e74f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_D4'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 142.24
+                            },
+                            "uuid": "3438b984-57da-4bcc-b962-aac326f95702"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_D5'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 144.78
+                            },
+                            "uuid": "128f416c-9bf4-4ece-8ece-ee19cf7a8bbf"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_D6'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 147.32
+                            },
+                            "uuid": "d2f62688-0f62-415a-96b1-3f66cb880df1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_D7'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 149.86
+                            },
+                            "uuid": "2fa33e4e-c630-482b-8734-9a814ca5f3bb"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_D0'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 152.4
+                            },
+                            "uuid": "2cf87de2-6213-4590-a672-d5cd378bb27a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_D1'",
+                            "pos": {
+                                "x": 172.72,
+                                "y": 154.94
+                            },
+                            "uuid": "61a8b4c9-2547-4b14-92fa-3d70cce0a622"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_CLK'",
+                            "pos": {
+                                "x": 210.82,
+                                "y": 170.18
+                            },
+                            "uuid": "6099d0ad-e4cd-4463-9056-47505bd89a25"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'FLASH_STROBE'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 50.8
+                            },
+                            "uuid": "a8c36deb-db5f-44b8-b69e-45e28089da68"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'POWER_KILL_N'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 53.34
+                            },
+                            "uuid": "89f4b5d3-4f7d-4b22-83c7-1ee4359d3269"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_A3'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 121.92
+                            },
+                            "uuid": "b4ce9330-e5f7-4837-a547-dfe2300d9f6d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_A2'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 124.46
+                            },
+                            "uuid": "6889c659-07ae-47ae-8ac7-ee188fbf5261"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_A1'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 127.0
+                            },
+                            "uuid": "5cac6d6e-665a-4ec7-a711-8b9c97a8b58c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_A0'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 129.54
+                            },
+                            "uuid": "ee8be43d-1214-40bf-a9fa-c560f7060900"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQM3'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 132.08
+                            },
+                            "uuid": "5bfbd9f0-783c-444c-ad25-c3acae3258b8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQM1'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 134.62
+                            },
+                            "uuid": "f01387c1-4473-4631-b8b4-8dfb9d8210c1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_CKE'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 137.16
+                            },
+                            "uuid": "90b5b983-6fa8-4188-8e56-6c2c7b6dcc64"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_WE_N'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 142.24
+                            },
+                            "uuid": "67a21bc2-27dd-4fb7-af63-671145e3e34d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_CAS_N'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 144.78
+                            },
+                            "uuid": "10d63a50-ed39-4e8d-9fce-829e8bd1577f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_RAS_N'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 147.32
+                            },
+                            "uuid": "448bda92-692c-4856-b631-4e9eaaf6a029"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ8'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 149.86
+                            },
+                            "uuid": "36c2573a-9569-4852-9878-1dc7606b4752"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ9'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 152.4
+                            },
+                            "uuid": "424aac9e-38bd-4220-ae4b-b2ef0c6e6be3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ10'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 154.94
+                            },
+                            "uuid": "8db9ff09-db60-49b4-b58c-38cf73b3c0ea"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ11'",
+                            "pos": {
+                                "x": 228.6,
+                                "y": 157.48
+                            },
+                            "uuid": "58be9098-ffb8-4a4f-ba78-58cc335dfbc9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ2'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 48.26
+                            },
+                            "uuid": "58de5d20-8d64-4c81-bdc8-292a9a39e274"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ1'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 50.8
+                            },
+                            "uuid": "ffebdf32-da2c-4aef-a821-28fc284d63af"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ0'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 53.34
+                            },
+                            "uuid": "670ab3f9-8ec6-4d69-96ff-6d59742450e0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'POWER_BUTTON_N'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 55.88
+                            },
+                            "uuid": "cf0da919-2453-46e6-bf7d-386efdeacee1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'AUDIO_SRC_SEL0'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 58.42
+                            },
+                            "uuid": "24142018-d6d4-4e15-b662-e2bd9d2b3439"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'AUDIO_SRC_SEL1'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 60.96
+                            },
+                            "uuid": "f849308b-d48b-4d42-a116-589acff2a11d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SENS_INT1'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 63.5
+                            },
+                            "uuid": "dfbd0996-f275-4463-a4f3-e05fa31f57d0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'VOL_UP_N'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 66.04
+                            },
+                            "uuid": "3b690f0b-9fb8-495d-816e-7b197b0abaab"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'PAGE_PREV_N'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 71.12
+                            },
+                            "uuid": "1164e2f6-341d-4a72-b808-4ebd6fd4ae9e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'PAGE_NEXT_N'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 73.66
+                            },
+                            "uuid": "c76a5f4e-8a81-47c3-b148-ab930efe86d8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'VOL_DOWN_N'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 76.2
+                            },
+                            "uuid": "abcc741f-52ed-43f8-865a-282ab14c3384"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'XU_CORE_EN'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 121.92
+                            },
+                            "uuid": "c37f92c3-b808-4733-a011-86f6c7085b0a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'BT_SYS_CTRL'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 124.46
+                            },
+                            "uuid": "651deb8c-1dc9-43f5-adf8-3568a42547c5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'BT_UART_RX'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 127.0
+                            },
+                            "uuid": "9a47016d-7257-470e-80fd-fcc4d78796c8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'BT_UART_TX'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 129.54
+                            },
+                            "uuid": "330fa56d-423b-40ff-bd43-19543319ef5b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'BT_RESET_N'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 132.08
+                            },
+                            "uuid": "defc02bd-728d-470b-a2e9-819304f4ed6c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'BT_UART_CTS'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 134.62
+                            },
+                            "uuid": "8c1529ae-c29e-4f97-8732-3a12e941d22c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'BT_UART_RTS'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 137.16
+                            },
+                            "uuid": "a4122ec7-f580-48d7-9c73-895cb4f7deaa"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'BT_PWR_EN'",
+                            "pos": {
+                                "x": 269.24,
+                                "y": 139.7
+                            },
+                            "uuid": "93441fdf-eec7-4df0-ab00-243d1e869b58"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SD_CLK'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 48.26
+                            },
+                            "uuid": "82929b33-d08f-46e5-a6c4-b9b44a132601"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SD_CMD'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 50.8
+                            },
+                            "uuid": "e6b59f52-11ed-4ef9-8704-993d5819be17"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SD_DAT0'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 53.34
+                            },
+                            "uuid": "c15f3890-41e8-4f5c-a512-a38b32e0b6c8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SD_DAT1'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 55.88
+                            },
+                            "uuid": "129c19ef-5761-4c8c-b9e7-ad386cbd095d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SD_DAT2'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 58.42
+                            },
+                            "uuid": "0c981860-8d03-485e-9856-7a845a25058a"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SD_DAT3'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 60.96
+                            },
+                            "uuid": "d35badac-d93e-4356-9d99-42680e2bc5d3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SD_CD_N'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 63.5
+                            },
+                            "uuid": "3b6db80d-11ae-4d4c-a65c-f25ea33555c3"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SD_READY'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 66.04
+                            },
+                            "uuid": "2b529c12-4453-4d03-b8d8-2cbb429d692d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CHG_CE_N'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 68.58
+                            },
+                            "uuid": "036c6544-e6a6-41fb-9714-d5ad23781fbe"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'I2C_SENS_SDA'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 71.12
+                            },
+                            "uuid": "d34e3f03-4091-4f56-a39e-6d7a1ecf58d7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'I2C_SENS_SCL'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 73.66
+                            },
+                            "uuid": "0ff29f79-e6bd-4555-a1f1-d9b17faee500"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'PD_PWR_GOOD'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 76.2
+                            },
+                            "uuid": "f3ca7ed2-1eb3-4fd7-9cf2-cc63f8de756f"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'COVER_INT_N'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 78.74
+                            },
+                            "uuid": "9eec31e1-64d0-44ee-a0b3-5440f443bc37"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CHG_STAT'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 81.28
+                            },
+                            "uuid": "1f42bbc3-ce84-46a1-89a4-44abc5a4b963"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SD_IO_REQ'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 83.82
+                            },
+                            "uuid": "a95c0e4c-26f7-45b5-b71f-1b626e535bbd"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CAM_PWR_EN'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 86.36
+                            },
+                            "uuid": "11c44de7-58c4-4189-93d7-fd20d35f02bc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ30'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 121.92
+                            },
+                            "uuid": "64e1feb9-4dae-4f2b-b4a0-b2c0e852c3e7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ29'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 124.46
+                            },
+                            "uuid": "0d7f0fc1-d747-4a0a-b58c-9f0e059cee3c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ28'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 127.0
+                            },
+                            "uuid": "f3ee6c1a-fca0-40ee-a133-69b698c9f30c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ27'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 129.54
+                            },
+                            "uuid": "9d1a3631-9296-4e45-b480-b365d7204ec0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ26'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 132.08
+                            },
+                            "uuid": "5a0e806a-8811-423f-a480-0142b0bd24be"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ25'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 134.62
+                            },
+                            "uuid": "bd8f1ac0-1701-4524-aa84-86d68baa33e5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ24'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 137.16
+                            },
+                            "uuid": "4ed29329-0912-4086-ad3f-2549fb10664c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ23'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 139.7
+                            },
+                            "uuid": "d4a4129d-4c7a-4133-a659-b017b8f25960"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ22'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 142.24
+                            },
+                            "uuid": "bae4932d-fa8c-4748-9f8b-e8bc76f12b6d"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ21'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 144.78
+                            },
+                            "uuid": "3abcc64c-c492-411f-98ec-cea937e931f1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ20'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 147.32
+                            },
+                            "uuid": "a9a95d0f-0911-4bec-99bd-a1e77764e8d7"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ19'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 149.86
+                            },
+                            "uuid": "f37b0bc5-9a26-4c0c-9792-7b445de1ffc9"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ18'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 152.4
+                            },
+                            "uuid": "b3088372-00be-4d16-b00a-60f730a5b7aa"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ17'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 154.94
+                            },
+                            "uuid": "ab652e89-4ea1-4f98-b7dd-3001177c34ca"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_DQ16'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 157.48
+                            },
+                            "uuid": "6c46f571-8889-4639-871f-235ed4031135"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_BA1'",
+                            "pos": {
+                                "x": 325.12,
+                                "y": 160.02
+                            },
+                            "uuid": "7a56d397-38df-4042-b4a8-00a029989b5c"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_PWRGOOD'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 48.26
+                            },
+                            "uuid": "a6e54312-7def-4f3a-b5c6-5a5764148041"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'PERIPH_5V_EN'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 50.8
+                            },
+                            "uuid": "9d76f1f5-9b20-4ba8-b166-2c642a3f3355"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'TP_PWR_EN'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 53.34
+                            },
+                            "uuid": "b83be250-77e4-417d-a8d1-6262da1757b8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_A4'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 55.88
+                            },
+                            "uuid": "728696b1-689b-4bcf-b437-0589aec91c5b"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_A5'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 58.42
+                            },
+                            "uuid": "aa9edf00-7b7b-4506-aeb5-fe7dbc8b04d8"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_A6'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 60.96
+                            },
+                            "uuid": "aa13ff98-9e9b-4c73-82bf-e1d3b70e413e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_A7'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 63.5
+                            },
+                            "uuid": "274b9a1e-2c70-4df2-9903-3f1d5edbbb4e"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_A8'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 66.04
+                            },
+                            "uuid": "6de5cbdf-13e4-46ac-9420-2b3d9829e0e1"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_A9'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 68.58
+                            },
+                            "uuid": "8f1abc6c-32d0-41e9-9ca2-9640bcdddb21"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_A10'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 71.12
+                            },
+                            "uuid": "a309a9b9-1822-4a55-b39e-a40909f3c122"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_A11'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 73.66
+                            },
+                            "uuid": "85779928-3566-4d7a-952b-505080169b31"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CAM_SDA'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 76.2
+                            },
+                            "uuid": "eb265b9e-954f-4636-b368-c1b489952b76"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'CAM_SCL'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 78.74
+                            },
+                            "uuid": "2791bae1-be7f-498e-8c58-4f989f35c6d5"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_SPV'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 81.28
+                            },
+                            "uuid": "5d82b8ec-1d0a-4000-b7b3-6e554919b496"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_OEH'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 83.82
+                            },
+                            "uuid": "b58688bf-666f-4ae7-9ce6-781e06101455"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'EPD_CKH'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 86.36
+                            },
+                            "uuid": "86b56afe-d2ae-4667-8006-de797d96bae2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'SDRAM_BA0'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 121.92
+                            },
+                            "uuid": "8e2de680-0cbd-4962-8ea3-28cd2440e0c0"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_SDIO_D2'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 124.46
+                            },
+                            "uuid": "9655a3a2-eb9e-47ec-bcfb-b923af660d83"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_SDIO_D1'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 127.0
+                            },
+                            "uuid": "c2673d7e-37b8-4321-a951-44f7f2cc20fc"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_SDIO_D0'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 129.54
+                            },
+                            "uuid": "1668a651-c0f1-4d0c-b8ce-647f939c09de"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_SDIO_CMD'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 132.08
+                            },
+                            "uuid": "64806762-1497-46ff-b861-b7873da0aa05"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'RADIO_SDIO_CLK'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 134.62
+                            },
+                            "uuid": "0ef5efa2-01c2-47f4-a3b0-0b1c7f775031"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'USBHS_OVRCURA'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 137.16
+                            },
+                            "uuid": "ad15ac75-c55d-4d6d-a35d-866c1ba728a2"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'USB_HUB_RESET_N'",
+                            "pos": {
+                                "x": 365.76,
+                                "y": 139.7
+                            },
+                            "uuid": "3de0f2c9-5819-4782-8b6c-25df2ff73824"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                }
+            ]
+        },
+        {
+            "path": "/RA8P1 internal core regulator/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/959e090e-e670-4625-b284-7df7298868e8",
+            "violations": []
+        },
+        {
+            "path": "/RA8P1 I/O and analog supplies/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413",
+            "violations": []
+        },
+        {
+            "path": "/RA8P1 clocks, reset and debug/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/29d11a66-d141-4e93-8408-b9f3c692a4bc",
+            "violations": []
+        },
+        {
+            "path": "/RA8P1 IO allocation/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/33c39500-46ef-4bfe-91bb-bf0f803ca6e5",
+            "violations": []
+        }
+    ],
+    "source": "ereader_rev1.kicad_sch"
+}

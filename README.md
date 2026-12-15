@@ -14,23 +14,29 @@ All schematic sheets, math verification scripts, `ngspice` testbenches, and PCB 
   - [`ra8p1_pinmux_and_clocks.md`](docs/phase0/ra8p1_pinmux_and_clocks.md) — Complete 289-BGA `R7KA8P1KFLCAC#UC0` pinmux, 4-bus I2C map, and clock tree (`RA8HW-78`)
   - [`audit_pinmux_and_interfaces.md`](docs/phase0/audit_pinmux_and_interfaces.md) — GLCDC/DMA EPD drive verification, private `I2C_PD_LOCAL`, and unpowered I2C bus isolation audit (`RA8HW-78`)
 - `docs/reference/` — Verbatim Renesas Table 1.17 BGA289 pinout authority ([`ra8p1_bga289_mipi.txt`](docs/reference/ra8p1_bga289_mipi.txt)).
+- `ereader/` — KiCad 10 root schematic (`ereader_rev1.kicad_sch`), project settings (`ereader_rev1.kicad_pro`), library tables, and Phase 1.1 MCU sheets (`mcu_core_power`, `mcu_supply_power`, `mcu_clocks_debug`, `mcu_interfaces`).
+- `libs/` — Project-local symbols (`libs/symbols/`), custom footprints (`libs/footprints/` including `BGA289C65P17X17_1200X1200X138`, `ABS07`, `TDK_SPM5020`), and STEP 3D models (`libs/3dmodels/`).
+- `exports/` — Generated KiCad ERC JSON (`ereader_rev1_erc.json`), BOM CSV (`ereader_rev1_bom.csv`), XML netlist (`ereader_rev1_netlist.xml`), and schematic PDF (`ereader_rev1.pdf`).
 - `specs/` — Machine-readable design contracts (`specialty_modules.json`, `power_budget.json`, `ra8p1_pinmux.json`) cross-checked automatically.
 - `scripts/` — Reproducible verification scripts:
   - `python scripts/check_power_budget.py`
   - `python scripts/check_pinmux.py`
+  - `python scripts/check_mcu_core.py`
 - `sim/` — `ngspice` batch simulation harness (`python sim/run_all.py`).
 
 ## Verification
 
-Run all Phase 0 checks from the repository root:
+Run all repository checks from the repository root:
 
 ```sh
 python scripts/check_power_budget.py
 python scripts/check_pinmux.py
+python scripts/check_mcu_core.py
 python sim/run_all.py
 ```
 
 ## Phase Status
 
-- **Phase 0 (`RA8HW-70`):** `RA8HW-76`, `RA8HW-77`, and `RA8HW-78` complete and staged in `Peer Review`.
-- **Phases 1–5 (`RA8HW-79`..`RA8HW-98`):** Not started (`To Do`) pending Phase 0 review sign-off.
+- **Phase 0 (`RA8HW-70`):** `Completed` (`RA8HW-76`, `RA8HW-77`, and `RA8HW-78` approved).
+- **Phase 1 (`RA8HW-71`):** `In Progress` — `RA8HW-79` (T1.1 MCU core power, supplies, clocks/SWD debug, & 289-BGA IO sheets) is staged in `Peer Review`; `RA8HW-80`..`RA8HW-81` remain `To Do`.
+- **Phases 2–5 (`RA8HW-82`..`RA8HW-98`):** `To Do`.
