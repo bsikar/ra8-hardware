@@ -31,6 +31,9 @@ from pathlib import Path
 from typing import Callable
 
 SIM = Path(__file__).resolve().parent
+if str(SIM) not in sys.path:
+    sys.path.insert(0, str(SIM))
+from bench_phase1_memory import test_microsd_power_cycle  # noqa: E402
 OUT = SIM / "out"
 
 WINDOWS_CANDIDATES = (
@@ -460,6 +463,7 @@ TESTS: dict[str, Callable[[str], dict[str, object]]] = {
     "wetport_ovp_and_sbu_detect": test_wetport_ovp_and_sbu_detect,
     "handheld_thermal_rc_transient": test_handheld_thermal_rc_transient,
     "mcu_reset_and_lt3042_startup": test_mcu_reset_and_lt3042_startup,
+    "microsd_power_cycle": test_microsd_power_cycle,
 }
 
 

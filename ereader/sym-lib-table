@@ -7,4 +7,5 @@
 	(lib (name "Device") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym") (options "") (descr "Standard KiCad 10 symbols"))
 	(lib (name "power") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/power.kicad_sym") (options "") (descr "Standard KiCad 10 symbols"))
 	(lib (name "Connector") (type "KiCad") (uri "${KICAD10_SYMBOL_DIR}/Connector.kicad_sym") (options "") (descr "Standard KiCad 10 symbols"))
+	(lib (name "Phase1_Memory") (type "KiCad") (uri "${KIPRJMOD}/../libs/symbols/Phase1_Memory.kicad_sym") (options "") (descr "Phase 1 Memory & microSD symbols"))
 )
