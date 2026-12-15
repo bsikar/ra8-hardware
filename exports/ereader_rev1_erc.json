@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-15T08:08:24",
+    "date": "2026-12-15T17:02:13",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -37,7 +37,7 @@
                         {
                             "description": "Global Label 'USBHS_DM'",
                             "pos": {
-                                "x": 29.21,
+                                "x": 25.4,
                                 "y": 203.2
                             },
                             "uuid": "62e6d796-1f84-4d38-b6c5-99e57f8fd443"
@@ -52,7 +52,7 @@
                         {
                             "description": "Global Label 'USBHS_DP'",
                             "pos": {
-                                "x": 29.21,
+                                "x": 25.4,
                                 "y": 205.74
                             },
                             "uuid": "2a7cf305-17ca-4957-b3e5-fcfb9a607ac0"
