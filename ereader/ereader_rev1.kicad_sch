@@ -7,11 +7,11 @@
 	(title_block
 		(title "RA8P1 E-Reader & Audiophile DAP - Rev 1 Schematic Index")
 		(date "2026-12-14")
-		(rev "1.0-P1.1")
+		(rev "1.0-P3")
 		(company "ra8-hardware")
 	)
 	(lib_symbols)
-	(text "RA8P1 E-READER & AUDIOPHILE DAP — REV 1 (EPIC 2 / PHASES 1–2: RA8HW-72)"
+	(text "RA8P1 E-READER & AUDIOPHILE DAP — REV 1 (EPIC 3 / PHASES 1–3: RA8HW-73)"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects
@@ -23,7 +23,7 @@
 		)
 		(uuid "023f4914-df49-4ef4-b2e2-f8b0e743c5f5")
 	)
-	(text "Phases 1-2 Scope (RA8HW-71..72): MCU + SDRAM + NOR + microSD + USB-C PD 3.1 / Wet-Port Inhibit + USB2512B + 2S Pack/BQ25798/MAX17261 + 2S Buck/LDO Tree + TPS3700 UVLO.\nPhase 1 temporary PWR_FLAGs on +3V3_MCU, +3V3_AON, and +3V3_SYS have been retired; real Phase 2 power rails are live.\nDownstream Phase 3-4 subsystem sheets stack in Epic 3 & 4 PRs."
+	(text "Phases 1-3 Scope (RA8HW-71..73): Core MCU/Memory/microSD + 2S PD/Battery/Supplies + Direct-Drive EPD (ED060KHE), Capacitive Touch/FL, ESP32-C6 Wi-Fi, Pcam 5C CSI-2 & Flash, and Switches/Sensors.\nDownstream Phase 4 Audiophile DAC/BT/Headphone Amp sheets stack in Epic 4 (RA8HW-74)."
 		(exclude_from_sim no)
 		(at 20.32 30.48 0)
 		(effects
@@ -36,40 +36,25 @@
 	)
 	(sheet
 		(at 25.4 55.88)
-		(size 111.76 30.48)
+		(size 86.36 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "959e090e-e670-4625-b284-7df7298868e8")
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "54d783e1-4b99-4022-8488-16692793f6ae")
 		(property "Sheetname" "RA8P1 internal core regulator"
 			(at 25.4 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Sheetfile" "mcu_core_power.kicad_sch"
-			(at 25.4 87.63 0)
+			(at 25.4 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(instances
 			(project "ereader_rev1"
@@ -80,41 +65,26 @@
 		)
 	)
 	(sheet
-		(at 157.48 55.88)
-		(size 111.76 30.48)
+		(at 121.92 55.88)
+		(size 86.36 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "fa5f4067-b129-4b01-a2ba-614d12811413")
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "198cc37d-6c5c-468c-9fd6-b5d3ced7957b")
 		(property "Sheetname" "RA8P1 I/O and analog supplies"
-			(at 157.48 54.61 0)
+			(at 121.92 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Sheetfile" "mcu_supply_power.kicad_sch"
-			(at 157.48 87.63 0)
+			(at 121.92 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(instances
 			(project "ereader_rev1"
@@ -125,41 +95,26 @@
 		)
 	)
 	(sheet
-		(at 25.4 106.68)
-		(size 111.76 30.48)
+		(at 218.44 55.88)
+		(size 86.36 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "29d11a66-d141-4e93-8408-b9f3c692a4bc")
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "6dce6b5a-c81c-4dc3-ac97-61fe42b6daf0")
 		(property "Sheetname" "RA8P1 clocks, reset and debug"
-			(at 25.4 105.41 0)
+			(at 218.44 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Sheetfile" "mcu_clocks_debug.kicad_sch"
-			(at 25.4 138.43 0)
+			(at 218.44 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(instances
 			(project "ereader_rev1"
@@ -170,41 +125,26 @@
 		)
 	)
 	(sheet
-		(at 157.48 106.68)
-		(size 111.76 30.48)
+		(at 314.96 55.88)
+		(size 86.36 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "33c39500-46ef-4bfe-91bb-bf0f803ca6e5")
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "d7bc3faf-d3e9-4239-859b-3950f24bf571")
 		(property "Sheetname" "RA8P1 IO allocation"
-			(at 157.48 105.41 0)
+			(at 314.96 54.61 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Sheetfile" "mcu_interfaces.kicad_sch"
-			(at 157.48 138.43 0)
+			(at 314.96 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
+			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(instances
 			(project "ereader_rev1"
@@ -215,23 +155,23 @@
 		)
 	)
 	(sheet
-		(at 289.56 55.88)
-		(size 111.76 30.48)
+		(at 25.4 91.44)
+		(size 86.36 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
-		(uuid "72aa1696-cab6-4c25-b9eb-ca39c4eac171")
+		(uuid "bdd9e120-c294-4af7-af9d-22e9276b8118")
 		(property "Sheetname" "External 64 MiB 32-bit SDRAM"
-			(at 289.56 54.61 0)
+			(at 25.4 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Sheetfile" "sdram.kicad_sch"
-			(at 289.56 87.63 0)
+			(at 25.4 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
@@ -245,23 +185,23 @@
 		)
 	)
 	(sheet
-		(at 289.56 106.68)
-		(size 111.76 30.48)
+		(at 121.92 91.44)
+		(size 86.36 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
-		(uuid "1921b298-6284-4a65-b589-43d568716983")
+		(uuid "a609cdd1-f97d-4f5e-9a0e-7ded243f5c99")
 		(property "Sheetname" "External 128 MiB Octal NOR Flash"
-			(at 289.56 105.41 0)
+			(at 121.92 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Sheetfile" "nor_flash.kicad_sch"
-			(at 289.56 138.43 0)
+			(at 121.92 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
@@ -275,23 +215,23 @@
 		)
 	)
 	(sheet
-		(at 25.4 157.48)
-		(size 111.76 30.48)
+		(at 218.44 91.44)
+		(size 86.36 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
-		(uuid "a31f12cb-9be8-47c2-8390-d2c7fbcdc6ba")
+		(uuid "d692980d-88f9-4247-a793-922025c8647f")
 		(property "Sheetname" "Removable microSD Storage"
-			(at 25.4 156.21 0)
+			(at 218.44 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Sheetfile" "microsd.kicad_sch"
-			(at 25.4 189.23 0)
+			(at 218.44 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
@@ -305,23 +245,23 @@
 		)
 	)
 	(sheet
-		(at 157.48 157.48)
-		(size 111.76 30.48)
+		(at 314.96 91.44)
+		(size 86.36 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
-		(uuid "62880272-e650-4ea5-9857-5c3bc6ce7202")
+		(uuid "d210a06e-943e-451c-b275-d537489a4069")
 		(property "Sheetname" "USB-C PD 3.1, Wet-Port & USB Hub"
-			(at 157.48 156.21 0)
+			(at 314.96 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Sheetfile" "usb_c_pd_wetport.kicad_sch"
-			(at 157.48 189.23 0)
+			(at 314.96 115.57 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
@@ -335,23 +275,23 @@
 		)
 	)
 	(sheet
-		(at 289.56 157.48)
-		(size 111.76 30.48)
+		(at 25.4 127)
+		(size 86.36 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
-		(uuid "5a531305-9d98-445b-9f06-823c795ef0f7")
+		(uuid "89ce909c-24d1-4f81-aba1-363984ed465b")
 		(property "Sheetname" "2S LiPo Pack, Gauge & Charger"
-			(at 289.56 156.21 0)
+			(at 25.4 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Sheetfile" "battery_charger_2s.kicad_sch"
-			(at 289.56 189.23 0)
+			(at 25.4 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
@@ -365,23 +305,23 @@
 		)
 	)
 	(sheet
-		(at 25.4 208.28)
-		(size 111.76 30.48)
+		(at 121.92 127)
+		(size 86.36 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
-		(uuid "0b936dac-83e1-4e71-b403-3c5dcb83aa88")
+		(uuid "5fc3c792-8629-44ea-83c9-fa4b1867195b")
 		(property "Sheetname" "2S Main 3.3V / 1.8V / 5.0V Supplies"
-			(at 25.4 207.01 0)
+			(at 121.92 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Sheetfile" "main_3v3_supply.kicad_sch"
-			(at 25.4 240.03 0)
+			(at 121.92 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
@@ -395,23 +335,23 @@
 		)
 	)
 	(sheet
-		(at 157.48 208.28)
-		(size 111.76 30.48)
+		(at 218.44 127)
+		(size 86.36 22.86)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
-		(uuid "226ff822-5a7d-403a-bad0-dc8dd2c74862")
+		(uuid "f963c3e1-4bf0-4772-8611-f72fa334a059")
 		(property "Sheetname" "Power Button & TPS3700 UVLO"
-			(at 157.48 207.01 0)
+			(at 218.44 125.73 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Sheetfile" "power_button.kicad_sch"
-			(at 157.48 240.03 0)
+			(at 218.44 151.13 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
@@ -420,6 +360,186 @@
 			(project "ereader_rev1"
 				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
 					(page "12")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 314.96 127)
+		(size 86.36 22.86)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "c1eb9dc0-61da-4ac8-ac77-0164861b11c4")
+		(property "Sheetname" "Direct-Drive EPD & TPS651851"
+			(at 314.96 125.73 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "display_epd.kicad_sch"
+			(at 314.96 151.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "13")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 162.56)
+		(size 86.36 22.86)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "5b62e3e7-7e8c-4c30-bf92-751b77e82f7e")
+		(property "Sheetname" "Capacitive Touch & Frontlight"
+			(at 25.4 161.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "display_touch_frontlight.kicad_sch"
+			(at 25.4 186.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "14")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 121.92 162.56)
+		(size 86.36 22.86)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "baa62e99-01c2-4f28-a82b-7a2ba31134c7")
+		(property "Sheetname" "ESP32-C6 Wi-Fi 6 / BLE Radio"
+			(at 121.92 161.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "radio_esp32.kicad_sch"
+			(at 121.92 186.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "15")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 218.44 162.56)
+		(size 86.36 22.86)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "ae3a48cf-d759-412f-a6bb-486d2e0826e9")
+		(property "Sheetname" "Rear Pcam 5C & Flash LED"
+			(at 218.44 161.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "camera.kicad_sch"
+			(at 218.44 186.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "16")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 314.96 162.56)
+		(size 86.36 22.86)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "dbe0da87-bd51-4317-8829-d03d5996934f")
+		(property "Sheetname" "Physical Controls & Switches"
+			(at 314.96 161.29 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "user_controls.kicad_sch"
+			(at 314.96 186.69 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "17")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 198.12)
+		(size 86.36 22.86)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "e1607c56-5716-4c63-a6ff-c35ec0c377a0")
+		(property "Sheetname" "Motion, ALS & Hall Cover Sensors"
+			(at 25.4 196.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "orientation_sensor.kicad_sch"
+			(at 25.4 222.25 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "18")
 				)
 			)
 		)
