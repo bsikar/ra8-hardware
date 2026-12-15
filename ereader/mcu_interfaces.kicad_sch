@@ -6655,7 +6655,7 @@
 		)
 		(uuid "125bcc62-4110-41c9-8533-c2109d511e34")
 	)
-	(text "CMS-010 | R43: 0R source clock link.\nSI tuning position; damping and timing remain unqualified."
+	(text "CMS-010 | R43: 22R series source termination (RC0603FR-0722RL) on SDRAM_CLK,\nmatching NOR/SDIO series damping."
 		(exclude_from_sim no)
 		(at 203.2 180.34 0)
 		(effects
@@ -14204,7 +14204,7 @@
 				)
 			)
 		)
-		(property "Value" "0R"
+		(property "Value" "22R"
 			(at 223.52 166.37 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14225,7 +14225,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.yageogroup.com/component-documentation/download/specsheet/RC0603JR-070RL"
+		(property "Datasheet" "https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0722RL"
 			(at 223.52 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -14236,7 +14236,7 @@
 				)
 			)
 		)
-		(property "Description" "0 ohm jumper, <50 mOhm initial; 1 A rated; 0603 candidate"
+		(property "Description" "RES 22 OHM 1% 1/10W 0603, thick film series source termination for SDRAM_CLK"
 			(at 223.52 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -14269,7 +14269,7 @@
 				)
 			)
 		)
-		(property "DigiKey_Part_Number" "311-0.0GRCT-ND"
+		(property "DigiKey_Part_Number" "311-22.0HRCT-ND"
 			(at 223.52 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -14280,7 +14280,7 @@
 				)
 			)
 		)
-		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/yageo/RC0603JR-070RL/726675"
+		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/yageo/RC0603FR-0722RL/726710"
 			(at 223.52 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -14291,7 +14291,7 @@
 				)
 			)
 		)
-		(property "Procurement_Status" "Sourced candidate; CMS-010 SI and timing qualification pending; footprint deferred"
+		(property "Procurement_Status" "Sourced; 22R series source termination for SDRAM_CLK"
 			(at 223.52 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -14302,7 +14302,7 @@
 				)
 			)
 		)
-		(property "Sourcing_Snapshot" "2026-09-08; DigiKey stock 7899620; USD qty1 0.10; qty10 0.011; qty100 0.0066"
+		(property "Sourcing_Snapshot" "2026-09-08; YAGEO RC0603FR-0722RL active"
 			(at 223.52 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -14324,7 +14324,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0603JR-070RL"
+		(property "Manufacturer_Part_Number" "RC0603FR-0722RL"
 			(at 223.52 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -14335,7 +14335,7 @@
 				)
 			)
 		)
-		(property "Selection_Basis" "CMS-010; populated source-side SDCLK tuning link; 0R is not validated damping or timing closure"
+		(property "Selection_Basis" "CMS-010; 22R series source termination on SDRAM_CLK matching NOR/SDIO"
 			(at 223.52 170.18 0)
 			(hide yes)
 			(show_name no)
@@ -20972,8 +20972,124 @@
 	)
 	(text "NMI pull-up (P200/C5 is input-only)"
 		(exclude_from_sim no)
-		(at 223.52 20.32 0)
-		(effects (font (size 1.143 1.143)) (justify left top))
+		(at 212.09 25.4 0)
+		(effects (font (size 1.143 1.143)) (justify right top))
 		(uuid "ee333a5a-3b95-4cce-bb07-3b61481f65db")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 236.22 24.13 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c6b4d0ef-ae0d-4854-94d4-61cd25bffc93")
+		(property "Reference" "R97"
+			(at 238.252 22.86 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "10k"
+			(at 236.22 24.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 236.22 24.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" "https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL"
+			(at 236.22 24.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 236.22 24.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Manufacturer_Part_Number" "RC0603FR-0710KL"
+			(at 236.22 24.13 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "8ff42f3b-014d-4c6c-995e-5d39091bf90e"))
+		(pin "2" (uuid "64f0d0f7-6006-45b0-84d8-38f265ab596e"))
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 236.22 17.78 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bd1c23cf-cf1e-430c-a796-4a08e6401df6")
+		(property "Reference" "#PWR0907"
+			(at 236.22 12.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3_MCU"
+			(at 236.22 14.224 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 236.22 17.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 236.22 17.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "4fd2d572-4572-4b07-a88b-8b2bb719c12c"))
+	)
+	(wire
+		(pts (xy 236.22 17.78) (xy 236.22 20.32))
+		(stroke (width 0) (type default))
+		(uuid "cfe46037-c258-4c38-a9f4-cbab024dfa55")
+	)
+	(wire
+		(pts (xy 236.22 27.94) (xy 236.22 31.75))
+		(stroke (width 0) (type default))
+		(uuid "ce23d24d-3f36-416d-8b65-27b4ce87d928")
+	)
+	(global_label "USBHS_OVRCURA"
+		(shape input)
+		(at 236.22 31.75 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "f05ebc2a-85f5-49f1-bc8e-c71876a0da51")
+	)
+	(text "Overcurrent flag inactive-high pull-up behind USB2512B"
+		(exclude_from_sim no)
+		(at 243.84 25.4 0)
+		(effects (font (size 1.143 1.143)) (justify left top))
+		(uuid "388834db-0a1c-4e29-8d17-b44b49b02385")
 	)
 )

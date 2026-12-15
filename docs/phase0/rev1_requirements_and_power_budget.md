@@ -47,10 +47,10 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
 | USB-PD Patch EEPROM (Mandatory) | `CAT24C512WI-GT3` | 512 Kbit I2C EEPROM, `0x50` on private `I2C_PD_LOCAL` | In Stock (DK; `~$0.86`) |
 | USB 2.0 HS 2-Port Hub | `USB2512B-AEZG` | 36-VQFN, `3.3 V / 70 mA max`, `RA8P1` + `XU316` | In Stock (DK ~9.4k; Mouser ~26.8k; `$1.76–$1.89`) |
 | USB-C Port ESD/OVP | `TPD6S300ARUKR` | CC1/CC2/SBU1/SBU2/D+/D- OVP & ESD | In Stock (DK ~28,988) |
-| VBUS OVP / Wet-Inhibit FETs | `SiS412DN-T1-GE3` (x2) | 30 V N-FET, `<= 13.5 mOhm` back-to-back | In Stock (DK ~49,000+) |
+| VBUS OVP / Wet-Inhibit FETs | `SiS412DN-T1-GE3` (x2) | 30 V N-FET, `24 mOhm @ 10V / 30 mOhm @ 4.5V` (`48–60 mOhm` back-to-back) | In Stock (DK ~49,000+) |
 | 2S Buck-Boost PD Charger | `BQ25798RQMR` | 3.6–24 V in, 1–4S (`2S` PROG), `0x6B` on `I2C_PD_LOCAL` | In Stock (DK ~14,400+; Mouser in stock) |
 | 2S Fuel Gauge (Zero-Prog Primary) | `MAX17261METD+T` | 14-TDFN, ModelGauge m5 EZ, `0x36` (no EV2400) | In Stock (DK ~5,080; Mouser ~1,000–5,000+; `$5.85`) |
-| 2S Primary Protector (Zero-Prog) | `S-8252AAG-M6T1U` | SOT-23-6, 4.30 V OV / 2.80 V UV / 0.15 V OCD / SCD | In Stock (DK; `$2.36`) |
+| 2S Primary Protector (Zero-Prog) | `S-8252AAG-M6T1U` + `SiS406DN-T1-GE3` (x2) | SOT-23-6 + dual `11/14.5 mOhm` N-FETs (`~5.2–6.8 A` OCD) | In Stock (DK; `$2.36`) |
 | 2S Secondary OV + Cell Balancer | `BQ29209DRBR` | 8-VSON, 4.30 V secondary OV + 15 mA auto balance | In Stock (DK ~3,116; Mouser ~14,000+; `$1.07`) |
 | Alt. 2S Gauge+Protector (Prod) | `BQ28Z610DRZR-R1` | `0x55` Impedance Track (needs EV2400 + bqStudio) | In Stock (DK ~1,633; Mouser ~4,967; `$4.56`) |
 | Always-On 3.3 V LDO (`+3V3_AON`) | `TPS7A1633DGNR` | 3.0–60 V in, 3.3 V / 100 mA, `5 uA` Iq | In Stock (DK ~3,068) |
@@ -62,7 +62,7 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
 | EPD HV PMIC | `TPS651851RSLR` | 3.0–6.0 V in (`+5V0_PERIPH`), `±15/+22/-20 V`, `0x68` | In Stock (DK ~4,891; Mouser ~1,275) |
 | Frontlight LED Boost Drivers | `TPS61165DBVR` (x2) | 3.0–18 V in (`VSYS`), up to 38 V OVP, PWM | In Stock (DK ~390) |
 | Rear Flash/Torch LED Driver | `TPS61052DRCT` | 10-VSON 3x3 mm, `2.5–6.0 V` in, `0x33`, 1.2 A max | In Stock (DK ~313; Mouser ~106; `$2.08`) |
-| Quiet Audio `±5 V` Rails | `TPS63710DRRR` + `LT3042IMSE#PBF` + `LT3094EMSE#TRPBF` | `-5.5 V` inv buck-boost + `±5.0 V` ultralow-noise LDOs | In Stock (DK ~2,400+ / ~345+) |
+| Quiet Audio `±5 V` Rails | `TPS63700DRCR` + `LT3042IMSE#PBF` + `LT3094EMSE#TRPBF` | `+5.436V / -5.495V` inv + `±5.0 V` ultralow-noise LDOs | In Stock (DK `296-31989-1-ND` ~18.7k+) |
 | Desktop Balanced `±8.5..12 V` | `LT8582EDKD#TRPBF` | Dual 2.5–22 V in, 3 A Boost + Inverting (`$12.94`) | In Stock (DK ~3,080) |
 
 ---
@@ -99,7 +99,7 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
   - **`+1V8_SYS`** (`TPS629210DRLR`, 3–17 V in, `1.0 A`, `88%` eff) -> `TT21100` `VDD_TOUCH_1V8` (`50 mA` max) + `XU316` `VDDIO_1V8` (`150 mA` alloc).
   - **`+5V0_PERIPH`** (`TPS629210DRLR`, 3–17 V in, `1.0 A`, `92%` eff) -> `TPS651851RSLR` `VIN` (5.0 V unlocks full `200 mA` `VPOS`/`VNEG` rating; `VGH - VGL = 42 V <= 45 V` abs max), `CAM_3V3` (`TPS7A2033PDBVR`, `200 mA` max -> `Pcam 5C`), and `BT_VBAT_IN` (`TPS7A2033PDBVR`, `150 mA` max, `<= 20 us` transient -> `FSC-BT1058`).
   - **`FL_LED_STRINGS`** (`2x TPS61165DBVR`, 3–18 V in from `VSYS`, up to 38 V OVP, `<= 1.2 W` provisional budget).
-  - **`±5V0_AUDIO`** (`TPS629210DRLR` `+5V5_AUDIO_PRE` + `TPS63710DRRR` `-5V5_AUDIO_PRE` -> `LT3042IMSE#PBF` `+5V0_AUDIO` + `LT3094EMSE#TRPBF` `-5V0_AUDIO`, `140 mA` peak) -> `ES9039Q2M` analog, `OPA1612` I/V & LPF, and quiet IEM `OPA1622`.
+  - **`±5V0_AUDIO`** (`TPS629210DRLR` `+5.436V` `80.6k/10k` + `TPS63700DRCR` `-5.495V` -> `LT3042IMSE#PBF` `+5V0_AUDIO` + `LT3094EMSE#TRPBF` `-5V0_AUDIO`, `140 mA` peak) -> `ES9039Q2M` analog, `OPA1612` I/V & LPF, and quiet IEM `OPA1622`.
   - **`±8.5 V / ±12.0 V` (`±12V0_HP`)** (`LT8582EDKD#TRPBF` dual boost + inverting from `VSYS`, enabled ONLY when `AUDIO_DESK_EN` AND `PD_PWR_GOOD` confirm `>= 9 V/15 V` PD contract; `AUDIO_HP_RAIL_SEL` selects `±8.5 V` for `16–32 ohm` low-Z and `±12.0 V` for `>= 100 ohm` high-Z).
 
 ---

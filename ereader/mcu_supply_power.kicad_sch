@@ -6934,7 +6934,7 @@
 		)
 		(uuid "9dbad046-064a-407d-b0b4-4205077b7c2b")
 	)
-	(text "CMS-013 sourcing / value review - 2026-10-05\nU23 LT3042 remains installed; circuit qualification open.\nLT3060-1.8 candidate: $4.79 qty-one CT, reverse protected.\nExisting 100n implies ~60ms typical startup: do not reuse blindly.\nStartup/reset, PHY noise and native integration remain HOLD.\nSee design/mipi_ldo_selection.md; no purchase release."
+	(text "CMS-013 sourcing / value review - 2026-10-05\nU23 LT3042 remains installed; circuit qualification open.\nLT3060-1.8 candidate: $4.79 qty-one CT, reverse protected.\nC110=100nF C0G sets tau=1.8ms (10-90% = 3.956ms in ngspice).\nStartup/reset, PHY noise and native integration remain HOLD.\nSee design/mipi_ldo_selection.md; no purchase release."
 		(exclude_from_sim no)
 		(at 379.73 216.916 0)
 		(effects
@@ -17487,11 +17487,5 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1" (uuid "cd7a046c-364e-484f-a0d8-a8c04ba61677"))
-	)
-	(text "Phase 1.1 temporary PWR_FLAG on +3V3_AON\n(Removed when Phase 2 TPS7A1633 is added)"
-		(exclude_from_sim no)
-		(at 322.58 55.88 0)
-		(effects (font (size 1.143 1.143)) (justify left top))
-		(uuid "bb0b07c7-5407-46ee-8630-5f0874a61c89")
 	)
 )

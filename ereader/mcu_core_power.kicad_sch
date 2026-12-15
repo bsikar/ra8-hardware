@@ -11842,7 +11842,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 152.4 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -11853,7 +11853,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM31CR70J226KE19-01CA.pdf"
+		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL32B226MOJNNN.do"
 			(at 152.4 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -11864,17 +11864,7 @@
 				)
 			)
 		)
-		(property "Description" ""
-			(at 152.4 218.44 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DigiKey_Part_Number" "490-6515-1-ND"
+		(property "Description" "Samsung CL32B226MOJNNNE; 22uF, 16V, X7R, +/-20%, 1210. VCC_DCDC bulk bypass on +3V3_MCU (consolidated with C108/C109/C139)."
 			(at 152.4 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -11885,7 +11875,7 @@
 				)
 			)
 		)
-		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/murata-electronics/GRM31CR70J226KE19L/3845712"
+		(property "DigiKey_Part_Number" "1276-3395-1-ND"
 			(at 152.4 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -11896,7 +11886,7 @@
 				)
 			)
 		)
-		(property "Procurement_Status" "Candidate - validate DC bias, temperature and lifecycle before release"
+		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL32B226MOJNNNE/3891481"
 			(at 152.4 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -11907,7 +11897,18 @@
 				)
 			)
 		)
-		(property "Sourcing_Snapshot" "2026-09-05 DigiKey indexed stock110912; Active;17wk;USD1:1.00,10:0.636,100:0.4468"
+		(property "Procurement_Status" "Sourced; consolidated 16V X7R 1210 bulk cap with C108/C109/C139"
+			(at 152.4 218.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sourcing_Snapshot" "2026-09-12: DigiKey Active; 162494 in stock; USD 1:0.52, 10:0.318, 100:0.2122."
 			(at 152.4 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -11929,7 +11930,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Murata Electronics"
+		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
 			(at 152.4 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -11940,7 +11941,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "GRM31CR70J226KE19L"
+		(property "Manufacturer_Part_Number" "CL32B226MOJNNNE"
 			(at 152.4 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -11951,7 +11952,7 @@
 				)
 			)
 		)
-		(property "Selection_Basis" "Renesas Quick Design Guide Table3 recommended family; 22uF +/-10% 6.3V X7R; effective capacitance and lifecycle approval pending"
+		(property "Selection_Basis" "Upgraded from 6.3V 1206 to 16V X7R 1210 (CL32B226MOJNNNE) for superior DC-bias headroom at 3.3V and BOM consolidation with C108/C109/C139."
 			(at 152.4 218.44 0)
 			(hide yes)
 			(show_name no)
@@ -13814,89 +13815,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 314.96 152.4 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "86665538-f159-452b-a385-5c1a0060154a")
-		(property "Reference" "#PWR0901"
-			(at 314.96 147.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "+3V3_MCU"
-			(at 314.96 148.844 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" ""
-			(at 314.96 152.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Datasheet" ""
-			(at 314.96 152.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(pin "1" (uuid "ad564b96-7a7c-4c3c-b7cf-4a4680779288"))
-	)
-	(wire
-		(pts (xy 314.96 152.4) (xy 314.96 157.48))
-		(stroke (width 0) (type default))
-		(uuid "363f562c-aac9-4cc0-88ee-cc49fab1f14f")
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 314.96 157.48 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "37ece528-322c-43ff-856d-ae17c369e59b")
-		(property "Reference" "#FLG0901"
-			(at 314.96 152.4 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "PWR_FLAG"
-			(at 314.96 154.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" ""
-			(at 314.96 157.48 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Datasheet" ""
-			(at 314.96 157.48 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(pin "1" (uuid "11240502-a8b1-49ee-a754-28f35228be35"))
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 314.96 177.8 0)
 		(unit 1)
@@ -13979,10 +13897,93 @@
 		)
 		(pin "1" (uuid "e7c92509-1a28-4812-8a86-228af83104c4"))
 	)
-	(text "Phase 1.1 temporary PWR_FLAGs on +3V3_MCU and GND\n(Removed when Phase 2 main_3v3_supply is integrated)"
+	(text "GND reference PWR_FLAG; +3V3_MCU driven by TPS62933 (main_3v3_supply)."
 		(exclude_from_sim no)
 		(at 322.58 152.4 0)
 		(effects (font (size 1.143 1.143)) (justify left top))
 		(uuid "67982dbe-e368-4821-9466-629cd6677313")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 314.96 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "86665538-f159-452b-a385-5c1a0060154a")
+		(property "Reference" "#PWR0901"
+			(at 314.96 147.32 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "+3V3_MCU"
+			(at 314.96 148.844 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 314.96 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 314.96 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "ad564b96-7a7c-4c3c-b7cf-4a4680779288"))
+	)
+	(wire
+		(pts (xy 314.96 152.4) (xy 314.96 157.48))
+		(stroke (width 0) (type default))
+		(uuid "363f562c-aac9-4cc0-88ee-cc49fab1f14f")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 314.96 157.48 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "37ece528-322c-43ff-856d-ae17c369e59b")
+		(property "Reference" "#FLG0901"
+			(at 314.96 152.4 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "PWR_FLAG"
+			(at 314.96 154.94 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 314.96 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 314.96 157.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "11240502-a8b1-49ee-a754-28f35228be35"))
 	)
 )

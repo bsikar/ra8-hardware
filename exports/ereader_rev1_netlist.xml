@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>ereader/ereader_rev1.kicad_sch</source>
-    <date>2026-12-14T22:05:03</date>
+    <date>2026-12-15T08:08:59</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -234,30 +234,31 @@
     </comp>
     <comp ref="C3">
       <value>22u</value>
-      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
-      <datasheet>https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM31CR70J226KE19-01CA.pdf</datasheet>
+      <footprint>Capacitor_SMD:C_1210_3225Metric</footprint>
+      <datasheet>https://product.samsungsem.com/mlcc/CL32B226MOJNNN.do</datasheet>
+      <description>Samsung CL32B226MOJNNNE; 22uF, 16V, X7R, +/-20%, 1210. VCC_DCDC bulk bypass on +3V3_MCU (consolidated with C108/C109/C139).</description>
       <fields>
-        <field name="DigiKey_Part_Number">490-6515-1-ND</field>
-        <field name="DigiKey_URL">https://www.digikey.com/en/products/detail/murata-electronics/GRM31CR70J226KE19L/3845712</field>
-        <field name="Procurement_Status">Candidate - validate DC bias, temperature and lifecycle before release</field>
-        <field name="Sourcing_Snapshot">2026-09-05 DigiKey indexed stock110912; Active;17wk;USD1:1.00,10:0.636,100:0.4468</field>
+        <field name="DigiKey_Part_Number">1276-3395-1-ND</field>
+        <field name="DigiKey_URL">https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL32B226MOJNNNE/3891481</field>
+        <field name="Procurement_Status">Sourced; consolidated 16V X7R 1210 bulk cap with C108/C109/C139</field>
+        <field name="Sourcing_Snapshot">2026-09-12: DigiKey Active; 162494 in stock; USD 1:0.52, 10:0.318, 100:0.2122.</field>
         <field name="Mouser_URL"/>
-        <field name="Manufacturer_Name">Murata Electronics</field>
-        <field name="Manufacturer_Part_Number">GRM31CR70J226KE19L</field>
-        <field name="Selection_Basis">Renesas Quick Design Guide Table3 recommended family; 22uF +/-10% 6.3V X7R; effective capacitance and lifecycle approval pending</field>
-        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
-        <field name="Datasheet">https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM31CR70J226KE19-01CA.pdf</field>
-        <field name="Description"/>
+        <field name="Manufacturer_Name">Samsung Electro-Mechanics</field>
+        <field name="Manufacturer_Part_Number">CL32B226MOJNNNE</field>
+        <field name="Selection_Basis">Upgraded from 6.3V 1206 to 16V X7R 1210 (CL32B226MOJNNNE) for superior DC-bias headroom at 3.3V and BOM consolidation with C108/C109/C139.</field>
+        <field name="Footprint">Capacitor_SMD:C_1210_3225Metric</field>
+        <field name="Datasheet">https://product.samsungsem.com/mlcc/CL32B226MOJNNN.do</field>
+        <field name="Description">Samsung CL32B226MOJNNNE; 22uF, 16V, X7R, +/-20%, 1210. VCC_DCDC bulk bypass on +3V3_MCU (consolidated with C108/C109/C139).</field>
       </fields>
       <libsource lib="Device" part="C" description="Unpolarized capacitor"/>
-      <property name="DigiKey_Part_Number" value="490-6515-1-ND"/>
-      <property name="DigiKey_URL" value="https://www.digikey.com/en/products/detail/murata-electronics/GRM31CR70J226KE19L/3845712"/>
-      <property name="Procurement_Status" value="Candidate - validate DC bias, temperature and lifecycle before release"/>
-      <property name="Sourcing_Snapshot" value="2026-09-05 DigiKey indexed stock110912; Active;17wk;USD1:1.00,10:0.636,100:0.4468"/>
+      <property name="DigiKey_Part_Number" value="1276-3395-1-ND"/>
+      <property name="DigiKey_URL" value="https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL32B226MOJNNNE/3891481"/>
+      <property name="Procurement_Status" value="Sourced; consolidated 16V X7R 1210 bulk cap with C108/C109/C139"/>
+      <property name="Sourcing_Snapshot" value="2026-09-12: DigiKey Active; 162494 in stock; USD 1:0.52, 10:0.318, 100:0.2122."/>
       <property name="Mouser_URL" value=""/>
-      <property name="Manufacturer_Name" value="Murata Electronics"/>
-      <property name="Manufacturer_Part_Number" value="GRM31CR70J226KE19L"/>
-      <property name="Selection_Basis" value="Renesas Quick Design Guide Table3 recommended family; 22uF +/-10% 6.3V X7R; effective capacitance and lifecycle approval pending"/>
+      <property name="Manufacturer_Name" value="Samsung Electro-Mechanics"/>
+      <property name="Manufacturer_Part_Number" value="CL32B226MOJNNNE"/>
+      <property name="Selection_Basis" value="Upgraded from 6.3V 1206 to 16V X7R 1210 (CL32B226MOJNNNE) for superior DC-bias headroom at 3.3V and BOM consolidation with C108/C109/C139."/>
       <property name="Sheetname" value="RA8P1 internal core regulator"/>
       <property name="Sheetfile" value="mcu_core_power.kicad_sch"/>
       <property name="ki_keywords" value="cap capacitor"/>
@@ -3407,35 +3408,35 @@
       </units>
     </comp>
     <comp ref="R43">
-      <value>0R</value>
+      <value>22R</value>
       <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <datasheet>https://www.yageogroup.com/component-documentation/download/specsheet/RC0603JR-070RL</datasheet>
-      <description>0 ohm jumper, &lt;50 mOhm initial; 1 A rated; 0603 candidate</description>
+      <datasheet>https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0722RL</datasheet>
+      <description>RES 22 OHM 1% 1/10W 0603, thick film series source termination for SDRAM_CLK</description>
       <fields>
         <field name="ki_keywords">R res resistor</field>
         <field name="ki_fp_filters">R_*</field>
-        <field name="DigiKey_Part_Number">311-0.0GRCT-ND</field>
-        <field name="DigiKey_URL">https://www.digikey.com/en/products/detail/yageo/RC0603JR-070RL/726675</field>
-        <field name="Procurement_Status">Sourced candidate; CMS-010 SI and timing qualification pending; footprint deferred</field>
-        <field name="Sourcing_Snapshot">2026-09-08; DigiKey stock 7899620; USD qty1 0.10; qty10 0.011; qty100 0.0066</field>
+        <field name="DigiKey_Part_Number">311-22.0HRCT-ND</field>
+        <field name="DigiKey_URL">https://www.digikey.com/en/products/detail/yageo/RC0603FR-0722RL/726710</field>
+        <field name="Procurement_Status">Sourced; 22R series source termination for SDRAM_CLK</field>
+        <field name="Sourcing_Snapshot">2026-09-08; YAGEO RC0603FR-0722RL active</field>
         <field name="Manufacturer_Name">YAGEO</field>
-        <field name="Manufacturer_Part_Number">RC0603JR-070RL</field>
-        <field name="Selection_Basis">CMS-010; populated source-side SDCLK tuning link; 0R is not validated damping or timing closure</field>
+        <field name="Manufacturer_Part_Number">RC0603FR-0722RL</field>
+        <field name="Selection_Basis">CMS-010; 22R series source termination on SDRAM_CLK matching NOR/SDIO</field>
         <field name="Mouser_URL"/>
         <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
-        <field name="Datasheet">https://www.yageogroup.com/component-documentation/download/specsheet/RC0603JR-070RL</field>
-        <field name="Description">0 ohm jumper, &lt;50 mOhm initial; 1 A rated; 0603 candidate</field>
+        <field name="Datasheet">https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0722RL</field>
+        <field name="Description">RES 22 OHM 1% 1/10W 0603, thick film series source termination for SDRAM_CLK</field>
       </fields>
       <libsource lib="Device" part="R" description="Resistor"/>
       <property name="ki_keywords" value="R res resistor"/>
       <property name="ki_fp_filters" value="R_*"/>
-      <property name="DigiKey_Part_Number" value="311-0.0GRCT-ND"/>
-      <property name="DigiKey_URL" value="https://www.digikey.com/en/products/detail/yageo/RC0603JR-070RL/726675"/>
-      <property name="Procurement_Status" value="Sourced candidate; CMS-010 SI and timing qualification pending; footprint deferred"/>
-      <property name="Sourcing_Snapshot" value="2026-09-08; DigiKey stock 7899620; USD qty1 0.10; qty10 0.011; qty100 0.0066"/>
+      <property name="DigiKey_Part_Number" value="311-22.0HRCT-ND"/>
+      <property name="DigiKey_URL" value="https://www.digikey.com/en/products/detail/yageo/RC0603FR-0722RL/726710"/>
+      <property name="Procurement_Status" value="Sourced; 22R series source termination for SDRAM_CLK"/>
+      <property name="Sourcing_Snapshot" value="2026-09-08; YAGEO RC0603FR-0722RL active"/>
       <property name="Manufacturer_Name" value="YAGEO"/>
-      <property name="Manufacturer_Part_Number" value="RC0603JR-070RL"/>
-      <property name="Selection_Basis" value="CMS-010; populated source-side SDCLK tuning link; 0R is not validated damping or timing closure"/>
+      <property name="Manufacturer_Part_Number" value="RC0603FR-0722RL"/>
+      <property name="Selection_Basis" value="CMS-010; 22R series source termination on SDRAM_CLK matching NOR/SDIO"/>
       <property name="Mouser_URL" value=""/>
       <property name="Sheetname" value="RA8P1 IO allocation"/>
       <property name="Sheetfile" value="mcu_interfaces.kicad_sch"/>
@@ -3472,6 +3473,35 @@
       <property name="ki_fp_filters" value="R_*"/>
       <sheetpath names="/RA8P1 IO allocation/" tstamps="/33c39500-46ef-4bfe-91bb-bf0f803ca6e5/"/>
       <tstamps>47e8041f-f016-4d42-9eb3-489378cddafc</tstamps>
+      <units>
+        <unit name="A">
+          <pins>
+            <pin num="1"/>
+            <pin num="2"/>
+          </pins>
+        </unit>
+      </units>
+    </comp>
+    <comp ref="R97">
+      <value>10k</value>
+      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
+      <datasheet>https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL</datasheet>
+      <fields>
+        <field name="Manufacturer_Name">YAGEO</field>
+        <field name="Manufacturer_Part_Number">RC0603FR-0710KL</field>
+        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
+        <field name="Datasheet">https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL</field>
+        <field name="Description"/>
+      </fields>
+      <libsource lib="Device" part="R" description="Resistor"/>
+      <property name="Manufacturer_Name" value="YAGEO"/>
+      <property name="Manufacturer_Part_Number" value="RC0603FR-0710KL"/>
+      <property name="Sheetname" value="RA8P1 IO allocation"/>
+      <property name="Sheetfile" value="mcu_interfaces.kicad_sch"/>
+      <property name="ki_keywords" value="R res resistor"/>
+      <property name="ki_fp_filters" value="R_*"/>
+      <sheetpath names="/RA8P1 IO allocation/" tstamps="/33c39500-46ef-4bfe-91bb-bf0f803ca6e5/"/>
+      <tstamps>c6b4d0ef-ae0d-4854-94d4-61cd25bffc93</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -4097,34 +4127,6 @@
         </unit>
       </units>
     </comp>
-    <comp ref="R129">
-      <value>10k</value>
-      <footprint>Resistor_SMD:R_0603_1608Metric</footprint>
-      <fields>
-        <field name="Manufacturer_Name">YAGEO</field>
-        <field name="Manufacturer_Part_Number">RC0603FR-0710KL</field>
-        <field name="Footprint">Resistor_SMD:R_0603_1608Metric</field>
-        <field name="Datasheet"/>
-        <field name="Description"/>
-      </fields>
-      <libsource lib="Device" part="R" description="Resistor"/>
-      <property name="Manufacturer_Name" value="YAGEO"/>
-      <property name="Manufacturer_Part_Number" value="RC0603FR-0710KL"/>
-      <property name="Sheetname" value="External 64 MiB 32-bit SDRAM"/>
-      <property name="Sheetfile" value="sdram.kicad_sch"/>
-      <property name="ki_keywords" value="R res resistor"/>
-      <property name="ki_fp_filters" value="R_*"/>
-      <sheetpath names="/External 64 MiB 32-bit SDRAM/" tstamps="/72aa1696-cab6-4c25-b9eb-ca39c4eac171/"/>
-      <tstamps>18511c45-ff68-54ba-83af-1bfdd9067ccb</tstamps>
-      <units>
-        <unit name="A">
-          <pins>
-            <pin num="1"/>
-            <pin num="2"/>
-          </pins>
-        </unit>
-      </units>
-    </comp>
     <comp ref="U100">
       <value>AS4C16M32SC-7TIN</value>
       <footprint>Phase1_Memory:SOP50P1176X120-86N</footprint>
@@ -4142,7 +4144,7 @@
       <property name="Sheetfile" value="sdram.kicad_sch"/>
       <property name="ki_keywords" value="SDRAM memory 512Mbit 64MiB x32 Alliance industrial"/>
       <sheetpath names="/External 64 MiB 32-bit SDRAM/" tstamps="/72aa1696-cab6-4c25-b9eb-ca39c4eac171/"/>
-      <tstamps>d91da56d-8479-5795-845e-9e761a9ebb18 d7698740-b913-581c-87ba-d81b5e97fa7b d6e3e241-15cc-5203-9a76-392dec153b3f 4290fcca-6700-5ea5-8d4d-0fe40f86b55f</tstamps>
+      <tstamps>d6e3e241-15cc-5203-9a76-392dec153b3f d91da56d-8479-5795-845e-9e761a9ebb18 d7698740-b913-581c-87ba-d81b5e97fa7b 4290fcca-6700-5ea5-8d4d-0fe40f86b55f</tstamps>
       <units>
         <unit name="A">
           <pins>
@@ -6430,7 +6432,7 @@
         <pin num="3" name="IN0" type="input"/>
         <pin num="4" name="Y" type="output"/>
         <pin num="5" name="VCC" type="power_in"/>
-        <pin num="6" name="IN2" type="passive"/>
+        <pin num="6" name="IN2" type="input"/>
       </pins>
     </libpart>
     <libpart lib="Phase1_Memory" part="TMUX1511RSVR">
@@ -7000,7 +7002,6 @@
       <node ref="FB1" pin="1" pintype="passive"/>
       <node ref="J1" pin="1" pinfunction="VTref_1" pintype="power_in"/>
       <node ref="R1" pin="1" pintype="passive"/>
-      <node ref="R120" pin="1" pintype="passive"/>
       <node ref="R121" pin="1" pintype="passive"/>
       <node ref="R122" pin="1" pintype="passive"/>
       <node ref="R123" pin="1" pintype="passive"/>
@@ -7009,7 +7010,6 @@
       <node ref="R126" pin="1" pintype="passive"/>
       <node ref="R127" pin="1" pintype="passive"/>
       <node ref="R128" pin="1" pintype="passive"/>
-      <node ref="R129" pin="1" pintype="passive"/>
       <node ref="R140" pin="1" pintype="passive"/>
       <node ref="R141" pin="1" pintype="passive"/>
       <node ref="R145" pin="1" pintype="passive"/>
@@ -7021,6 +7021,7 @@
       <node ref="R67" pin="1" pintype="passive"/>
       <node ref="R75" pin="1" pintype="passive"/>
       <node ref="R96" pin="1" pintype="passive"/>
+      <node ref="R97" pin="1" pintype="passive"/>
       <node ref="U1" pin="A10" pinfunction="VCC_DCDC_A10" pintype="power_in"/>
       <node ref="U1" pin="A11" pinfunction="VCC_DCDC_A11" pintype="power_in"/>
       <node ref="U1" pin="B10" pinfunction="VCC_DCDC_B10" pintype="power_in"/>
@@ -7554,6 +7555,7 @@
       <node ref="J100" pin="MP4" pinfunction="CD_A_MP4" pintype="passive"/>
       <node ref="J100" pin="MP5" pinfunction="SHIELD3_MP5" pintype="passive"/>
       <node ref="J100" pin="MP6" pinfunction="SHIELD4_MP6" pintype="passive"/>
+      <node ref="R120" pin="2" pintype="passive"/>
       <node ref="R142" pin="2" pintype="passive"/>
       <node ref="R143" pin="2" pintype="passive"/>
       <node ref="R144" pin="2" pintype="passive"/>
@@ -7655,7 +7657,7 @@
       <node ref="R1" pin="2" pintype="passive"/>
       <node ref="U1" pin="D5" pinfunction="~{RES}_D5" pintype="input"/>
       <node ref="U101" pin="A4" pinfunction="~{RESET}_A4" pintype="passive"/>
-      <node ref="U104" pin="6" pinfunction="IN2_6" pintype="passive"/>
+      <node ref="U104" pin="6" pinfunction="IN2_6" pintype="input"/>
       <node ref="U2" pin="6" pinfunction="~{RESET}_6" pintype="open_collector"/>
     </net>
     <net code="108" name="NOR_CK_HOST" class="Default">
@@ -7885,12 +7887,11 @@
       <node ref="U100" pin="18" pinfunction="~{CAS}_18" pintype="input"/>
     </net>
     <net code="168" name="SDRAM_CKE" class="Default">
-      <node ref="R120" pin="2" pintype="passive"/>
+      <node ref="R120" pin="1" pintype="passive"/>
       <node ref="U1" pin="C1" pinfunction="PA06_C1" pintype="output"/>
       <node ref="U100" pin="67" pinfunction="CKE_67" pintype="input"/>
     </net>
     <net code="169" name="SDRAM_CLK" class="Default">
-      <node ref="R129" pin="2" pintype="passive"/>
       <node ref="R43" pin="1" pintype="passive"/>
       <node ref="U100" pin="68" pinfunction="CLK_68" pintype="input"/>
     </net>
@@ -8099,7 +8100,7 @@
       <node ref="R145" pin="2" pintype="passive"/>
       <node ref="U1" pin="R17" pinfunction="P407_R17" pintype="bidirectional"/>
       <node ref="U103" pin="1" pinfunction="~{RESET}_1" pintype="open_collector"/>
-      <node ref="U105" pin="6" pinfunction="IN2_6" pintype="passive"/>
+      <node ref="U105" pin="6" pinfunction="IN2_6" pintype="input"/>
     </net>
     <net code="219" name="SENS_INT1" class="Default">
       <node ref="U1" pin="D11" pinfunction="P306_D11" pintype="bidirectional"/>
@@ -8120,6 +8121,7 @@
       <node ref="U1" pin="H16" pinfunction="USBHS_DP_H16" pintype="bidirectional"/>
     </net>
     <net code="225" name="USBHS_OVRCURA" class="Default">
+      <node ref="R97" pin="2" pintype="passive"/>
       <node ref="U1" pin="C17" pinfunction="PD06_C17" pintype="bidirectional"/>
     </net>
     <net code="226" name="USB_HUB_RESET_N" class="Default">
