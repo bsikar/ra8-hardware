@@ -3696,7 +3696,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 142.24 101.60 0)
+		(at 167.64 101.60 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3704,21 +3704,21 @@
 		(dnp no)
 		(uuid "4fba4cef-8cbb-5ba9-8626-255564f74a28")
 		(property "Reference" "#PWR1000"
-			(at 142.24 101.60 0)
+			(at 167.64 101.60 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Value" "+3V3_MCU"
-			(at 142.24 98.04 0)
+			(at 167.64 98.04 0)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
-			(at 142.24 101.60 0)
+			(at 167.64 101.60 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" ""
-			(at 142.24 101.60 0)
+			(at 167.64 101.60 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -3734,10 +3734,28 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 101.60) (xy 142.24 106.68)
+			(xy 167.64 101.60) (xy 167.64 106.68)
 		)
 		(stroke (width 0) (type default))
 		(uuid "fd5d48c3-a1e5-5cc0-8d05-1216507b6411")
+	)
+	(global_label "SDRAM_CKE"
+		(shape input)
+		(at 142.24 109.22 90)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "9c780224-b681-53e4-8eae-82f085cb86b0")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 0 0 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+	)
+	(wire
+		(pts
+			(xy 142.24 109.22) (xy 142.24 114.30)
+		)
+		(stroke (width 0) (type default))
+		(uuid "553d944f-2e5d-5468-a5be-100777f4d55b")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -3789,33 +3807,47 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 106.68) (xy 142.24 114.30)
-		)
-		(stroke (width 0) (type default))
-		(uuid "553d944f-2e5d-5468-a5be-100777f4d55b")
-	)
-	(junction
-		(at 142.24 106.68)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "c2dd0a81-89a1-5db8-87c0-4133c4f3b4b3")
-	)
-	(wire
-		(pts
 			(xy 142.24 121.92) (xy 142.24 127.00)
 		)
 		(stroke (width 0) (type default))
 		(uuid "8bc15260-1cb6-5e86-a7b0-6709c029528f")
 	)
-	(global_label "SDRAM_CKE"
-		(shape input)
-		(at 142.24 127.00 270)
-		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "9c780224-b681-53e4-8eae-82f085cb86b0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+	(symbol
+		(lib_id "power:GND")
+		(at 142.24 127.00 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "6f4b3e5d-11c7-4d9d-9a4b-45c1b80f1200")
+		(property "Reference" "#PWR1007"
+			(at 142.24 127.00 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 142.24 130.81 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 142.24 127.00 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 142.24 127.00 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1" (uuid "a81a4e5c-21c7-48b3-9d0e-9404b8f10007"))
+		(instances
+			(project ""
+				(path "/73cc20d4-9cd1-5bab-8d9c-84ba9d8aac7d"
+					(reference "#PWR1007")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(symbol
@@ -3872,13 +3904,6 @@
 		)
 		(stroke (width 0) (type default))
 		(uuid "52f700b8-4625-51ac-9795-3b6e719e8f92")
-	)
-	(wire
-		(pts
-			(xy 142.24 106.68) (xy 167.64 106.68)
-		)
-		(stroke (width 0) (type default))
-		(uuid "1bcea925-53ed-5391-87d1-d9fdde057c63")
 	)
 	(junction
 		(at 167.64 106.68)
@@ -4482,12 +4507,6 @@
 		(stroke (width 0) (type default))
 		(uuid "50c4d057-3daf-5af2-83bc-d16ad37472bd")
 	)
-	(junction
-		(at 345.44 106.68)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "79b0a2a9-5f61-5b1f-81c3-f3215a1e9bdf")
-	)
 	(wire
 		(pts
 			(xy 345.44 121.92) (xy 345.44 127.00)
@@ -4500,86 +4519,6 @@
 		(at 345.44 127.00 270)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "4d2c0072-01c6-5c0f-bd7a-708334a87c5b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 370.84 118.11 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "18511c45-ff68-54ba-83af-1bfdd9067ccb")
-		(property "Reference" "R129"
-			(at 373.38 116.84 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "10k"
-			(at 373.38 120.14 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 370.84 118.11 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Datasheet" ""
-			(at 370.84 118.11 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Manufacturer_Name" "YAGEO"
-			(at 370.84 118.11 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Manufacturer_Part_Number" "RC0603FR-0710KL"
-			(at 370.84 118.11 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(pin "1" (uuid "71957486-7ac1-52cf-8407-ea1201bba430"))
-		(pin "2" (uuid "56669528-6251-5912-8c51-b9f259f0b854"))
-		(instances
-			(project ""
-				(path "/73cc20d4-9cd1-5bab-8d9c-84ba9d8aac7d"
-					(reference "R129")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 370.84 106.68) (xy 370.84 114.30)
-		)
-		(stroke (width 0) (type default))
-		(uuid "572299e1-835e-5aa0-87be-5997feabe362")
-	)
-	(wire
-		(pts
-			(xy 345.44 106.68) (xy 370.84 106.68)
-		)
-		(stroke (width 0) (type default))
-		(uuid "33793a29-e195-5878-971b-79e1b2da853a")
-	)
-	(wire
-		(pts
-			(xy 370.84 121.92) (xy 370.84 127.00)
-		)
-		(stroke (width 0) (type default))
-		(uuid "5132406d-21d4-5954-a8e6-bcff2d6d9dfa")
-	)
-	(global_label "SDRAM_CLK"
-		(shape input)
-		(at 370.84 127.00 270)
-		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "7ee57f93-4291-556c-89fa-e9811bd1f67f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
@@ -6349,7 +6288,7 @@
 		(effects (font (size 1.27 1.27)) (justify left top))
 		(uuid "ffc47fa8-7fe7-5e52-84bc-984af94dd56c")
 	)
-	(text "CMS-010 | Pull-Up & Idle Power Math\nR120..R129: 10k 1% 100ppm/C (9801..10201 ohm @ +/-100C).\nI_leak = 5uA SDRAM + 1uA MCU + 1uA board = 7uA.\nV_HIGH_min = 3.0 - 7uA*10201 = 2.929 V (> 2.0 V VIH).\nAll 10 LOW max = 10*(3.6/9801 + 6uA) = 3.733 mA (< 4 mA alloc)."
+	(text "CMS-010 | Pull-Up / Pull-Down & Idle Power Math\nR121..R128: 8x 10k PUs to +3V3_MCU (DQM0..3, CS#, RAS#, CAS#, WE#);\nR120: 10k PD to GND on SDRAM_CKE (keeps CKE LOW in reset); R129 removed.\nI_leak = 5uA SDRAM + 1uA MCU + 1uA board = 7uA; R = 9801..10201 ohm @ +/-100C.\nV_HIGH_min = 3.0 - 7uA*10201 = 2.929 V (> 2.0 V VIH).\nAll 8 PUs LOW max = 8*(3.6/9801 + 6uA) = 2.986 mA (< 4 mA alloc); CKE=1 adds 0.367 mA."
 		(exclude_from_sim no)
 		(at 259.08 238.76 0)
 		(effects (font (size 1.27 1.27)) (justify left top))

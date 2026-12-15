@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-14T22:05:02",
+    "date": "2026-12-15T08:08:24",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -1541,21 +1541,6 @@
                                 "y": 134.62
                             },
                             "uuid": "0ef5efa2-01c2-47f4-a3b0-0b1c7f775031"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
-                            "description": "Global Label 'USBHS_OVRCURA'",
-                            "pos": {
-                                "x": 365.76,
-                                "y": 137.16
-                            },
-                            "uuid": "ad15ac75-c55d-4d6d-a35d-866c1ba728a2"
                         }
                     ],
                     "severity": "warning",

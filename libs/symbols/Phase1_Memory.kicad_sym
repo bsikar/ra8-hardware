@@ -3060,7 +3060,7 @@
 					)
 				)
 			)
-			(pin passive line
+			(pin input line
 				(at -12.7 -5.08 0)
 				(length 5.08)
 				(name "IN2"

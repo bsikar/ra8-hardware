@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import os
@@ -53,6 +54,7 @@ LOCAL_CLOCK_DEBUG_SIGNALS = frozenset(
 
 EXPECTED_KEY_PARTS = {
     "U1": ("R7KA8P1KFLCAC#UC0", "Processors:BGA289C65P17X17_1200X1200X138"),
+    "C3": ("CL32B226MOJNNNE", "Capacitor_SMD:C_1210_3225Metric"),
     "C9": ("GRM32ER71A476KE15K", "Capacitor_SMD:C_1210_3225Metric"),
     "J1": ("20021121-00010T4LF", "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD"),
     "L1": ("SPM5020T-2R2M-LR", "Inductors:TDK_SPM5020"),
@@ -60,6 +62,7 @@ EXPECTED_KEY_PARTS = {
     "U23": ("LT3042IMSE#PBF", "Package_SO:MSOP-10-1EP_3x3mm_P0.5mm_EP1.68x1.88mm"),
     "Y1": ("XRCGB24M000F3M19R0", "Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm"),
     "Y2": ("ABS07-LR-32.768KHZ-6-1-T", "Timing:ABS07"),
+    "R43": ("RC0603FR-0722RL", "Resistor_SMD:R_0603_1608Metric"),
     "R96": ("RC0603FR-0710KL", "Resistor_SMD:R_0603_1608Metric"),
 }
 
@@ -151,6 +154,7 @@ def check_bom_and_footprints(netlist_root: ET.Element) -> dict[str, object]:
         assert row["Footprint"] == exp_fp, (
             f"{ref} footprint mismatch: expected {exp_fp}, got {row['Footprint']}"
         )
+    assert by_ref["R43"]["Value"] == "22R", f"R43 Value mismatch: expected '22R', got {by_ref['R43']['Value']!r}"
 
     sys_fp_dir = find_kicad_sys_fp_dir()
     checked_fps: set[str] = set()
@@ -370,7 +374,16 @@ def check_netlist_289_balls(netlist_root: ET.Element) -> dict[str, object]:
     }
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
+    global ROOT, SPECS, EXPORTS, LIBS_FP
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="Repo root")
+    args = parser.parse_args(argv)
+    ROOT = args.root.resolve()
+    SPECS = ROOT / "specs"
+    EXPORTS = ROOT / "exports"
+    LIBS_FP = ROOT / "libs" / "footprints"
+
     erc_res = check_erc()
     netlist_root = ET.parse(EXPORTS / "ereader_rev1_netlist.xml").getroot()
     bom_res = check_bom_and_footprints(netlist_root)

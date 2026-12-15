@@ -2195,7 +2195,7 @@
 						)
 					)
 				)
-				(pin passive line
+				(pin input line
 					(at -12.7 -5.08 0)
 					(length 5.08)
 					(name "IN2"
@@ -9232,6 +9232,24 @@
 			)
 		)
 	)
+	(text "SD-001 | Power Switch, Supervisor & Bus Isolation\nU102 TPS22950CDDCR: +3V3_SYS -> +3V3_SD, R142=2.21k (Ilim=0.38..0.62A, 0.50A typ).\nCard+support=0.27A -> Vmin=3.15 - 0.27*(0.116+0.1) = 3.09 V > G30 2.90 V rise.\nU104 ANDs SD_PWR_EN & MCU_RESET_N; U105 ANDs SD_IO_REQ & SD_READY -> SD_IO_EN.\nU106/U107 TMUX1511RSVR isolate all 6 SDIO lines when SD_IO_EN=0 (Ioff Hi-Z)."
+		(exclude_from_sim no)
+		(at 264.16 198.12 0)
+		(effects (font (size 1.27 1.27)) (justify left top))
+		(uuid "f3f29c97-161b-59ef-ba17-d566651732e1")
+	)
+	(text "SD-002 / CMS-012 | Bleed Discharge & Mechanical Card Detect\nR143=330R bleed on +3V3_SD: C_island <= 40.5 uF (22.1 uF board + card) ->\ndischarges < 0.3 V in <= 45 ms (< 50 ms re-power spec). Firmware waits >= 1us\nafter SD_IO_REQ=0 before SD_PWR_EN=0. J100 MP2/MP4 open=no card, closed=GND.\nR150=10k PU, R151=1k series, D100..D106=ESD441DPYR (0.29pF). >=20ms debounce."
+		(exclude_from_sim no)
+		(at 264.16 243.84 0)
+		(effects (font (size 1.27 1.27)) (justify left top))
+		(uuid "59d1c672-f546-5e33-91d5-0d0374cc52de")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
 	(symbol
 		(lib_id "power:+3V3")
 		(at 314.96 162.56 0)
@@ -9314,22 +9332,4 @@
 		(effects (font (size 1.27 1.27)) (justify left top))
 		(uuid "f0de7af6-d2c4-5281-b0ff-08995f08e4af")
 	)
-	(text "SD-001 | Power Switch, Supervisor & Bus Isolation\nU102 TPS22950CDDCR: +3V3_SYS -> +3V3_SD, R142=2.21k (Ilim=0.38..0.62A, 0.50A typ).\nCard+support=0.27A -> Vmin=3.15 - 0.27*(0.116+0.1) = 3.09 V > G30 2.90 V rise.\nU104 ANDs SD_PWR_EN & MCU_RESET_N; U105 ANDs SD_IO_REQ & SD_READY -> SD_IO_EN.\nU106/U107 TMUX1511RSVR isolate all 6 SDIO lines when SD_IO_EN=0 (Ioff Hi-Z)."
-		(exclude_from_sim no)
-		(at 264.16 198.12 0)
-		(effects (font (size 1.27 1.27)) (justify left top))
-		(uuid "f3f29c97-161b-59ef-ba17-d566651732e1")
-	)
-	(text "SD-002 / CMS-012 | Bleed Discharge & Mechanical Card Detect\nR143=330R bleed on +3V3_SD: C_island <= 40.5 uF (22.1 uF board + card) ->\ndischarges < 0.3 V in <= 45 ms (< 50 ms re-power spec). Firmware waits >= 1us\nafter SD_IO_REQ=0 before SD_PWR_EN=0. J100 MP2/MP4 open=no card, closed=GND.\nR150=10k PU, R151=1k series, D100..D106=ESD441DPYR (0.29pF). >=20ms debounce."
-		(exclude_from_sim no)
-		(at 264.16 243.84 0)
-		(effects (font (size 1.27 1.27)) (justify left top))
-		(uuid "59d1c672-f546-5e33-91d5-0d0374cc52de")
-	)
-	(sheet_instances
-		(path "/"
-			(page "1")
-		)
-	)
-	(embedded_fonts no)
 )

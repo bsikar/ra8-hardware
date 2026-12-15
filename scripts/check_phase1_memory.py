@@ -214,6 +214,96 @@ def check_refdes_and_bom(root: Path, libs_fp_dir: Path) -> dict[str, object]:
         assert by_ref[ref]["mpn"] == exp_mpn, f"{ref} MPN mismatch: {by_ref[ref]['mpn']} != {exp_mpn}"
         assert by_ref[ref]["fp"] == exp_fp, f"{ref} FP mismatch: {by_ref[ref]['fp']} != {exp_fp}"
 
+    # Audit Pass 1 mandatory checks:
+    # 1. R129 (SDRAM_CLK pull-up stub) must be removed/absent
+    assert "R129" not in by_ref, "R129 (SDRAM_CLK pull-up) must be removed"
+
+    # 2. R120 (SDRAM_CKE) must be connected to GND (pull-down), NOT +3V3_MCU
+    sdram_txt = (ereader / "sdram.kicad_sch").read_text(encoding="utf-8")
+    r120_pin2_xy = None
+    r120_pin1_xy = None
+    m_r120 = re.search(
+        r'\(symbol\s+\(lib_id "Device:R"\)\s+\(at ([0-9.-]+) ([0-9.-]+) ([0-9.-]+)\).*?\(property "Reference" "R120"',
+        sdram_txt,
+        re.S,
+    )
+    assert m_r120, "Missing R120 instance in sdram.kicad_sch"
+    rx, ry = round(float(m_r120.group(1)), 2), round(float(m_r120.group(2)), 2)
+    r120_pin1_xy = (rx, round(ry - 3.81, 2))
+    r120_pin2_xy = (rx, round(ry + 3.81, 2))
+    sdram_body = re.sub(r"\(lib_symbols\b.*?\n\t\)", "", sdram_txt, count=1, flags=re.S)
+    edges: dict[tuple[float, float], list[tuple[float, float]]] = {}
+    for wm in re.finditer(r"\(wire\s+\(pts\s+\(xy ([0-9.-]+) ([0-9.-]+)\)\s+\(xy ([0-9.-]+) ([0-9.-]+)\)", sdram_body):
+        p1 = (round(float(wm.group(1)), 2), round(float(wm.group(2)), 2))
+        p2 = (round(float(wm.group(3)), 2), round(float(wm.group(4)), 2))
+        edges.setdefault(p1, []).append(p2)
+        edges.setdefault(p2, []).append(p1)
+
+    def reachable_pts(start: tuple[float, float]) -> set[tuple[float, float]]:
+        seen = {start}
+        stack = [start]
+        while stack:
+            cur = stack.pop()
+            for nxt in edges.get(cur, ()):
+                if nxt not in seen:
+                    seen.add(nxt)
+                    stack.append(nxt)
+        return seen
+
+    pwr_at_pt: dict[tuple[float, float], str] = {}
+    for pm_m in re.finditer(r'\(symbol\s+\(lib_id "(power:[^"]+)"\)\s+\(at ([0-9.-]+) ([0-9.-]+) [0-9.-]+\).*?\(property "Value" "([^"]+)"', sdram_body, re.S):
+        pwr_at_pt[(round(float(pm_m.group(2)), 2), round(float(pm_m.group(3)), 2))] = pm_m.group(4)
+    glabel_at_pt: dict[tuple[float, float], str] = {}
+    for gm in re.finditer(r'\(global_label "([^"]+)"\s+\(shape [^)]+\)\s+\(at ([0-9.-]+) ([0-9.-]+) [0-9.-]+\)', sdram_body):
+        glabel_at_pt[(round(float(gm.group(2)), 2), round(float(gm.group(3)), 2))] = gm.group(1)
+
+    pts_p1 = reachable_pts(r120_pin1_xy)
+    pts_p2 = reachable_pts(r120_pin2_xy)
+    r120_nets = {pwr_at_pt[p] for p in (pts_p1 | pts_p2) if p in pwr_at_pt} | {
+        glabel_at_pt[p] for p in (pts_p1 | pts_p2) if p in glabel_at_pt
+    }
+    assert r120_nets == {"SDRAM_CKE", "GND"}, f"R120 must bridge SDRAM_CKE and GND only, got {r120_nets}"
+
+    # 3. Check R43 in mcu_interfaces.kicad_sch and C3 in mcu_core_power.kicad_sch if present
+    mcu_if_sch = ereader / "mcu_interfaces.kicad_sch"
+    if mcu_if_sch.is_file():
+        if_comps, _, _ = parse_sheet_instances(mcu_if_sch)
+        r43 = next((c for c in if_comps if c["ref"] == "R43"), None)
+        assert r43 is not None, "R43 missing from mcu_interfaces.kicad_sch"
+        assert r43["val"] == "22R", f"R43 value must be '22R', got {r43['val']!r}"
+        assert r43["mpn"] == "RC0603FR-0722RL", f"R43 MPN must be RC0603FR-0722RL, got {r43['mpn']!r}"
+
+    mcu_core_sch = ereader / "mcu_core_power.kicad_sch"
+    if mcu_core_sch.is_file():
+        core_comps, _, _ = parse_sheet_instances(mcu_core_sch)
+        c3 = next((c for c in core_comps if c["ref"] == "C3"), None)
+        assert c3 is not None, "C3 missing from mcu_core_power.kicad_sch"
+        assert c3["mpn"] == "CL32B226MOJNNNE", f"C3 MPN must be CL32B226MOJNNNE, got {c3['mpn']!r}"
+        assert c3["fp"] == "Capacitor_SMD:C_1210_3225Metric", f"C3 FP must be C_1210_3225Metric, got {c3['fp']!r}"
+
+    # 4. Check SN74LVC1G97DBVR pin 6 (IN2) is 'input' in both Phase1_Memory.kicad_sym and microsd.kicad_sch
+    microsd_txt = (ereader / "microsd.kicad_sch").read_text(encoding="utf-8")
+    m_emb = re.search(
+        r'\(symbol "Phase1_Memory:SN74LVC1G97DBVR".*?\(symbol "SN74LVC1G97DBVR_1_1"(.*?)\)\s*\(embedded_fonts',
+        microsd_txt,
+        re.S,
+    )
+    assert m_emb and re.search(r'\(pin input line\s+\(at [^)]+\)\s+\(length [^)]+\)\s+\(name "IN2"', m_emb.group(1)), (
+        "SN74LVC1G97DBVR pin 6 (IN2) must have pintype 'input' in microsd.kicad_sch lib_symbols"
+    )
+    sym_lib = root / "libs" / "symbols" / "Phase1_Memory.kicad_sym"
+    if not sym_lib.is_file():
+        sym_lib = Path(__file__).resolve().parent.parent / "libs" / "symbols" / "Phase1_Memory.kicad_sym"
+    sym_txt = sym_lib.read_text(encoding="utf-8")
+    m_sym = re.search(
+        r'\(symbol "SN74LVC1G97DBVR".*?\(symbol "SN74LVC1G97DBVR_1_1"(.*?)\)\s*\(embedded_fonts',
+        sym_txt,
+        re.S,
+    )
+    assert m_sym and re.search(r'\(pin input line\s+\(at [^)]+\)\s+\(length [^)]+\)\s+\(name "IN2"', m_sym.group(1)), (
+        "SN74LVC1G97DBVR pin 6 (IN2) must have pintype 'input' in Phase1_Memory.kicad_sym"
+    )
+
     # Verify global labels and power rails against specs (if specs dir is reachable)
     specs_dir = root / "specs"
     if not specs_dir.is_dir():
@@ -248,13 +338,13 @@ def check_refdes_and_bom(root: Path, libs_fp_dir: Path) -> dict[str, object]:
 
 
 def check_design_math() -> dict[str, object]:
-    # 1. SDRAM CMS-010: 10x 10k 1% 100ppm/C @ +/-100C, 12x 100n + 10u = 11.2 uF
+    # 1. SDRAM CMS-010: 8x 10k 1% 100ppm/C PUs (R121..R128) + 1x 10k PD on CKE (R120); R129 removed; 12x 100n + 10u = 11.2 uF
     r_pu_min = 10_000 * 0.99 * 0.99
     r_pu_max = 10_000 * 1.01 * 1.01
     assert r_pu_min == 9801.0 and r_pu_max == 10201.0
     v_high_min = 3.0 - 7e-6 * r_pu_max
     assert v_high_min > 2.0, f"SDRAM VIH margin failed: {v_high_min}"
-    i_all_low_ma = 10 * (3.6 / r_pu_min + 6e-6) * 1e3
+    i_all_low_ma = 8 * (3.6 / r_pu_min + 6e-6) * 1e3
     assert i_all_low_ma < 4.0, f"SDRAM pull-up static load >= 4 mA: {i_all_low_ma}"
     sdram_cnom_uf = float(12 * Fraction(1, 10) + 10)
     assert sdram_cnom_uf == 11.2
@@ -347,6 +437,10 @@ def check_integrated_netlist_if_present(root: Path) -> dict[str, object] | None:
     assert {"U1", "U100"}.issubset(net_to_refs["SDRAM_A0"])
     assert {"U1", "U100"}.issubset(net_to_refs["SDRAM_DQ0"])
     assert {"U1", "U100"}.issubset(net_to_refs["SDRAM_DQ31"])
+    assert "R129" not in refs, "R129 must be absent from integrated netlist"
+    assert {"U1", "U100", "R120"}.issubset(net_to_refs["SDRAM_CKE"])
+    assert "R120" in net_to_refs["GND"] and "R120" not in net_to_refs["+3V3_MCU"]
+    assert "R43" in net_to_refs["SDRAM_CLK_SRC"] and "R43" in net_to_refs["SDRAM_CLK"]
     assert {"U1", "U101"}.issubset(net_to_refs["NOR_CS_N"])
     assert {"U1", "U104"}.issubset(net_to_refs["SD_PWR_EN"])
     assert {"U1", "U103", "U105"}.issubset(net_to_refs["SD_READY"])
