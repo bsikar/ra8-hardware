@@ -1,0 +1,223 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "0586cc51-9c57-495b-a0c9-c29ba0d48166")
+	(paper "A3")
+	(title_block
+		(title "RA8P1 E-Reader & Audiophile DAP - Rev 1 Schematic Index")
+		(date "2026-12-14")
+		(rev "1.0-P1.1")
+		(company "ra8-hardware")
+	)
+	(lib_symbols)
+	(text "RA8P1 E-READER & AUDIOPHILE DAP — REV 1 (PHASE 1.1: RA8HW-79)"
+		(exclude_from_sim no)
+		(at 20.32 20.32 0)
+		(effects
+			(font
+				(size 3.048 3.048)
+				(bold yes)
+			)
+			(justify left)
+		)
+		(uuid "023f4914-df49-4ef4-b2e2-f8b0e743c5f5")
+	)
+	(text "Phase 1.1 Scope (RA8HW-79): MCU Core Power, I/O & Analog Supplies, Clocks/Reset/SWD Debug, and Full 289-BGA Pinmux.\nTemporary PWR_FLAG markers are placed on +3V3_MCU, +3V3_AON, and GND until Phase 2 (RA8HW-82..84) power sheets are added.\nDownstream Phase 1.2-4 subsystem sheets (SDRAM, NOR, microSD, 2S Power, EPD, Touch, FL, Radio, Camera, Audio) are staged in YouTrack RA8HW-80..92."
+		(exclude_from_sim no)
+		(at 20.32 30.48 0)
+		(effects
+			(font
+				(size 1.524 1.524)
+			)
+			(justify left)
+		)
+		(uuid "1c8a1a1d-5f5f-493a-881c-b63a58841aba")
+	)
+	(sheet
+		(at 25.4 55.88)
+		(size 111.76 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "959e090e-e670-4625-b284-7df7298868e8")
+		(property "Sheetname" "RA8P1 internal core regulator"
+			(at 25.4 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "mcu_core_power.kicad_sch"
+			(at 25.4 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 157.48 55.88)
+		(size 111.76 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "fa5f4067-b129-4b01-a2ba-614d12811413")
+		(property "Sheetname" "RA8P1 I/O and analog supplies"
+			(at 157.48 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "mcu_supply_power.kicad_sch"
+			(at 157.48 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 106.68)
+		(size 111.76 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "29d11a66-d141-4e93-8408-b9f3c692a4bc")
+		(property "Sheetname" "RA8P1 clocks, reset and debug"
+			(at 25.4 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "mcu_clocks_debug.kicad_sch"
+			(at 25.4 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 157.48 106.68)
+		(size 111.76 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "33c39500-46ef-4bfe-91bb-bf0f803ca6e5")
+		(property "Sheetname" "RA8P1 IO allocation"
+			(at 157.48 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Sheetfile" "mcu_interfaces.kicad_sch"
+			(at 157.48 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

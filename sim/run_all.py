@@ -359,12 +359,107 @@ meas tran t_fb_ss find v(t_fb) at=2990
     }
 
 
+def test_mcu_reset_and_lt3042_startup(ngspice_bin: str) -> dict[str, object]:
+    """Phase 1.1: Verify TPS389001 reset delay + brownout trip and LT3042 MIPI 1.8V startup."""
+    rst_netlist = """* TPS389001DSET Reset Supervisor (U2): R67=33k, R74=20k, C95=10nF, R1=10k
+.model m_comp sw(vt=1.1535 vh=0.0035 ron=1 roff=1e9)
+.model m_dis sw(vt=0.5 vh=0.1 ron=20 roff=1e9)
+.model m_clamp d(is=1e-14 n=1 rs=10)
+
+V3V3 v3v3 0 pwl(0 0 2m 3.3 25m 3.3 28m 2.8 32m 2.8)
+VREF1 vref1 0 dc 1.0
+VCLAMP vclamp 0 dc 1.0
+
+R67 v3v3 sense 33k
+R74 sense 0 20k
+
+* Comparator output comp_raw = 1 when V(sense) < V_IT, 0 when V(sense) > V_IT
+R_PU vref1 comp_raw 10k
+S_COMP comp_raw 0 sense 0 m_comp
+
+* CT capacitor C95=10nF charged at 1.12uA when sense OK, discharged when comp_raw=1
+B_CT_CHG 0 ct i = (1 - v(comp_raw)) * 1.12u
+C95 ct 0 10n ic=0
+S_CT_DIS ct 0 comp_raw 0 m_dis
+D_CLAMP ct vclamp m_clamp
+
+* Open-drain MCU_RESET_N with R1=10k pull-up to +3V3_MCU; low until comp_raw<0.5 and V(ct)>=1.23V
+R1 v3v3 mcu_reset_n 10k
+S_RST1 mcu_reset_n 0 comp_raw 0 m_dis
+B_CT_LOW ct_low 0 v = 0.5 * (1 + tanh(500 * (1.23 - v(ct))))
+S_RST2 mcu_reset_n 0 ct_low 0 m_dis
+
+.control
+tran 20u 32m 0 20u uic
+meas tran t_v3v3_rise when v(v3v3)=3.066 rise=1
+meas tran t_rst_rel when v(mcu_reset_n)=2.0 rise=1
+meas tran v_rst_fall when v(mcu_reset_n)=1.65 fall=1
+meas tran v3v3_at_fall find v(v3v3) at=v_rst_fall
+meas tran v3v3_settled find v(v3v3) at=24m
+.endc
+.end
+"""
+    rst_vals = run_spice(ngspice_bin, "mcu_reset_supervisor", rst_netlist)
+    t_delay_ms = (rst_vals["t_rst_rel"] - rst_vals["t_v3v3_rise"]) * 1e3
+    v3v3_fall = rst_vals["v3v3_at_fall"]
+
+    assert 8.0 <= t_delay_ms <= 15.0, f"TPS389001 reset delay out of range: {t_delay_ms:.3f} ms"
+    assert 3.00 < v3v3_fall <= 3.12, f"TPS389001 brownout fall trip out of spec: {v3v3_fall:.4f} V"
+
+    ldo_netlist = """* LT3042IMSE#PBF MIPI 1.8V LDO (U23): R95=18k, C110=100nF C0G, R94=1k, C109=22uF
+V3V3 v3v3 0 pwl(0 0 200u 3.3 25m 3.3)
+B_ISET 0 vset i = 100u * 0.5 * (1 + tanh(20 * (v(v3v3) - 1.0)))
+R95 vset 0 18k
+C110 vset 0 100n ic=0
+
+* Unity-gain output buffer enabled when VIN >= 1.5V, R_out=20 mOhm
+B_OUT ldo_drv 0 v = v(vset) * 0.5 * (1 + tanh(20 * (v(v3v3) - 1.4)))
+R_OUT ldo_drv v1v8 20m
+R94 v1v8 0 1k
+C109 v1v8 c109e 22u ic=0
+R_ESR c109e 0 5m
+
+* Dynamic CSI MIPI branch load step (2 mA idle -> 20 mA active burst at 15 ms)
+I_MIPI v1v8 0 pulse(2m 20m 15m 10u 10u 3m 20m)
+
+.control
+tran 10u 25m 0 10u uic
+meas tran vout_ss find v(v1v8) at=14.9m
+meas tran vout_max max v(v1v8)
+meas tran vout_step_min min v(v1v8) from=14.9m to=20m
+meas tran trise_10_90 trig v(v1v8) val=0.18 rise=1 targ v(v1v8) val=1.62 rise=1
+.endc
+.end
+"""
+    ldo_vals = run_spice(ngspice_bin, "lt3042_mipi_startup", ldo_netlist)
+    vout_ss = ldo_vals["vout_ss"]
+    vout_max = ldo_vals["vout_max"]
+    vout_step_min = ldo_vals["vout_step_min"]
+    trise_ms = ldo_vals["trise_10_90"] * 1e3
+
+    assert 1.77 <= vout_ss <= 1.83, f"LT3042 steady Vout out of target: {vout_ss:.4f} V"
+    assert vout_max <= 1.85, f"LT3042 startup overshoot exceeded 1.85 V: {vout_max:.4f} V"
+    assert vout_step_min >= 1.75, f"LT3042 load-step droop below 1.75 V: {vout_step_min:.4f} V"
+    assert trise_ms >= 1.0, f"LT3042 10-90% rise time too fast (< 1 ms): {trise_ms:.3f} ms"
+
+    return {
+        "pass": True,
+        "tps389001_reset_delay_ms": round(t_delay_ms, 3),
+        "tps389001_fall_trip_v": round(v3v3_fall, 4),
+        "lt3042_vout_ss_v": round(vout_ss, 4),
+        "lt3042_vout_max_v": round(vout_max, 4),
+        "lt3042_vout_step_min_v": round(vout_step_min, 4),
+        "lt3042_trise_10_90_ms": round(trise_ms, 3),
+    }
+
+
 TESTS: dict[str, Callable[[str], dict[str, object]]] = {
     "lc_power_filter_smoke": test_lc_power_filter_smoke,
     "rc_inrush_smoke": test_rc_inrush_smoke,
     "uvlo_divider_bias_audit": test_uvlo_divider_bias_audit,
     "wetport_ovp_and_sbu_detect": test_wetport_ovp_and_sbu_detect,
     "handheld_thermal_rc_transient": test_handheld_thermal_rc_transient,
+    "mcu_reset_and_lt3042_startup": test_mcu_reset_and_lt3042_startup,
 }
 
 
