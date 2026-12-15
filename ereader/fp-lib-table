@@ -42,4 +42,11 @@
 		(options "")
 		(descr "Phase 3 Peripherals footprints")
 	)
+	(lib
+		(name "Phase4_Audio")
+		(type "KiCad")
+		(uri "${KIPRJMOD}/../libs/footprints/Phase4_Audio.pretty")
+		(options "")
+		(descr "Phase 4 Audio footprints")
+	)
 )
