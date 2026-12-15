@@ -28,4 +28,11 @@
 		(options "")
 		(descr "Phase 1 Memory & microSD footprints")
 	)
+	(lib
+		(name "Phase2_Power")
+		(type "KiCad")
+		(uri "${KIPRJMOD}/../libs/footprints/Phase2_Power.pretty")
+		(options "")
+		(descr "Phase 2 Power footprints")
+	)
 )

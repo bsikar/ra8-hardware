@@ -34,6 +34,7 @@ SIM = Path(__file__).resolve().parent
 if str(SIM) not in sys.path:
     sys.path.insert(0, str(SIM))
 from bench_phase1_memory import test_microsd_power_cycle  # noqa: E402
+from bench_phase2_power import test_power_button_and_2s_sequencing  # noqa: E402
 OUT = SIM / "out"
 
 WINDOWS_CANDIDATES = (
@@ -464,6 +465,7 @@ TESTS: dict[str, Callable[[str], dict[str, object]]] = {
     "handheld_thermal_rc_transient": test_handheld_thermal_rc_transient,
     "mcu_reset_and_lt3042_startup": test_mcu_reset_and_lt3042_startup,
     "microsd_power_cycle": test_microsd_power_cycle,
+    "power_button_and_2s_sequencing": test_power_button_and_2s_sequencing,
 }
 
 

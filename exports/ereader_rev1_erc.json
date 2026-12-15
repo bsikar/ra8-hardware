@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-15T17:02:13",
+    "date": "2026-12-15T17:03:55",
     "ignored_checks": [
         {
             "description": "Global label only appears once in the schematic",
@@ -31,36 +31,6 @@
             "path": "/",
             "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166",
             "violations": [
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
-                            "description": "Global Label 'USBHS_DM'",
-                            "pos": {
-                                "x": 25.4,
-                                "y": 203.2
-                            },
-                            "uuid": "62e6d796-1f84-4d38-b6c5-99e57f8fd443"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
-                            "description": "Global Label 'USBHS_DP'",
-                            "pos": {
-                                "x": 25.4,
-                                "y": 205.74
-                            },
-                            "uuid": "2a7cf305-17ca-4957-b3e5-fcfb9a607ac0"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
                 {
                     "description": "Label connected to only one pin",
                     "items": [
@@ -290,36 +260,6 @@
                     "description": "Label connected to only one pin",
                     "items": [
                         {
-                            "description": "Global Label 'I2C_PWR_SDA'",
-                            "pos": {
-                                "x": 76.2,
-                                "y": 142.24
-                            },
-                            "uuid": "4ade3ad0-38b6-40ba-835b-b569561417e6"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
-                            "description": "Global Label 'I2C_PWR_SCL'",
-                            "pos": {
-                                "x": 76.2,
-                                "y": 144.78
-                            },
-                            "uuid": "1ead233c-e194-493b-9a02-a63f1b04573d"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
                             "description": "Global Label 'XU_RESET_N'",
                             "pos": {
                                 "x": 76.2,
@@ -521,66 +461,6 @@
                                 "y": 50.8
                             },
                             "uuid": "425b8ac9-7082-4fdc-8ac4-0d791d9b1945"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
-                            "description": "Global Label 'PD_INT_N'",
-                            "pos": {
-                                "x": 132.08,
-                                "y": 53.34
-                            },
-                            "uuid": "b721f921-d736-4002-b754-83e457e42148"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
-                            "description": "Global Label 'CHG_INT_N'",
-                            "pos": {
-                                "x": 132.08,
-                                "y": 58.42
-                            },
-                            "uuid": "12c76c0c-24c3-44c4-8173-1be4b245cebd"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
-                            "description": "Global Label 'GAUGE_ALERT_N'",
-                            "pos": {
-                                "x": 132.08,
-                                "y": 60.96
-                            },
-                            "uuid": "99e0a55e-befa-4b3d-a53f-b695ec91dc1e"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
-                            "description": "Global Label 'WET_PORT_FAULT_N'",
-                            "pos": {
-                                "x": 132.08,
-                                "y": 63.5
-                            },
-                            "uuid": "93ca1300-2c8b-49ef-9991-316c7e2bd693"
                         }
                     ],
                     "severity": "warning",
@@ -995,36 +875,6 @@
                     "description": "Label connected to only one pin",
                     "items": [
                         {
-                            "description": "Global Label 'POWER_KILL_N'",
-                            "pos": {
-                                "x": 228.6,
-                                "y": 53.34
-                            },
-                            "uuid": "89f4b5d3-4f7d-4b22-83c7-1ee4359d3269"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
-                            "description": "Global Label 'POWER_BUTTON_N'",
-                            "pos": {
-                                "x": 269.24,
-                                "y": 55.88
-                            },
-                            "uuid": "cf0da919-2453-46e6-bf7d-386efdeacee1"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
                             "description": "Global Label 'AUDIO_SRC_SEL0'",
                             "pos": {
                                 "x": 269.24,
@@ -1250,21 +1100,6 @@
                     "description": "Label connected to only one pin",
                     "items": [
                         {
-                            "description": "Global Label 'CHG_CE_N'",
-                            "pos": {
-                                "x": 325.12,
-                                "y": 68.58
-                            },
-                            "uuid": "036c6544-e6a6-41fb-9714-d5ad23781fbe"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
                             "description": "Global Label 'I2C_SENS_SDA'",
                             "pos": {
                                 "x": 325.12,
@@ -1295,42 +1130,12 @@
                     "description": "Label connected to only one pin",
                     "items": [
                         {
-                            "description": "Global Label 'PD_PWR_GOOD'",
-                            "pos": {
-                                "x": 325.12,
-                                "y": 76.2
-                            },
-                            "uuid": "f3ca7ed2-1eb3-4fd7-9cf2-cc63f8de756f"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
                             "description": "Global Label 'COVER_INT_N'",
                             "pos": {
                                 "x": 325.12,
                                 "y": 78.74
                             },
                             "uuid": "9eec31e1-64d0-44ee-a0b3-5440f443bc37"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
-                            "description": "Global Label 'CHG_STAT'",
-                            "pos": {
-                                "x": 325.12,
-                                "y": 81.28
-                            },
-                            "uuid": "1f42bbc3-ce84-46a1-89a4-44abc5a4b963"
                         }
                     ],
                     "severity": "warning",
@@ -1361,21 +1166,6 @@
                                 "y": 48.26
                             },
                             "uuid": "a6e54312-7def-4f3a-b5c6-5a5764148041"
-                        }
-                    ],
-                    "severity": "warning",
-                    "type": "isolated_pin_label"
-                },
-                {
-                    "description": "Label connected to only one pin",
-                    "items": [
-                        {
-                            "description": "Global Label 'PERIPH_5V_EN'",
-                            "pos": {
-                                "x": 365.76,
-                                "y": 50.8
-                            },
-                            "uuid": "9d76f1f5-9b20-4ba8-b166-2c642a3f3355"
                         }
                     ],
                     "severity": "warning",
@@ -1550,12 +1340,27 @@
                     "description": "Label connected to only one pin",
                     "items": [
                         {
-                            "description": "Global Label 'USB_HUB_RESET_N'",
+                            "description": "Global Label 'USB_HUB_P2_DP'",
                             "pos": {
-                                "x": 365.76,
-                                "y": 139.7
+                                "x": 541.02,
+                                "y": 88.9
                             },
-                            "uuid": "3de0f2c9-5819-4782-8b6c-25df2ff73824"
+                            "uuid": "1d0f6bac-539e-555d-9b1a-a66f73040031"
+                        }
+                    ],
+                    "severity": "warning",
+                    "type": "isolated_pin_label"
+                },
+                {
+                    "description": "Label connected to only one pin",
+                    "items": [
+                        {
+                            "description": "Global Label 'USB_HUB_P2_DM'",
+                            "pos": {
+                                "x": 541.02,
+                                "y": 91.44
+                            },
+                            "uuid": "a380e42b-c79e-539e-b075-39e6171ce8f3"
                         }
                     ],
                     "severity": "warning",
@@ -1596,6 +1401,26 @@
         {
             "path": "/Removable microSD Storage/",
             "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/a31f12cb-9be8-47c2-8390-d2c7fbcdc6ba",
+            "violations": []
+        },
+        {
+            "path": "/USB-C PD 3.1, Wet-Port & USB Hub/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/62880272-e650-4ea5-9857-5c3bc6ce7202",
+            "violations": []
+        },
+        {
+            "path": "/2S LiPo Pack, Gauge & Charger/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5a531305-9d98-445b-9f06-823c795ef0f7",
+            "violations": []
+        },
+        {
+            "path": "/2S Main 3.3V / 1.8V / 5.0V Supplies/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/0b936dac-83e1-4e71-b403-3c5dcb83aa88",
+            "violations": []
+        },
+        {
+            "path": "/Power Button & TPS3700 UVLO/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/226ff822-5a7d-403a-bad0-dc8dd2c74862",
             "violations": []
         }
     ],
