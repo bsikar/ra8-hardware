@@ -197,9 +197,174 @@ meas tran vout_900u find v(vout) at=900u
     }
 
 
+def test_uvlo_divider_bias_audit(ngspice_bin: str) -> dict[str, object]:
+    """Compare old 1.47 MOhm / 100 kOhm vs fixed 154 kOhm / 10 kOhm VSYS UVLO under bias + PCB leakage."""
+    netlist = """* Rev 1 2S VSYS UVLO divider bias-current & PCB surface-leakage audit
+* Sweeps VSYS 5.5 V -> 7.0 V to find exact trip crossing for old vs fixed dividers.
+* Worst-case downward-trip shift: I_SENSE = -25 nA (out of pin) + 50 MOhm PCB flux path across R_top.
+VSYS vsys 0 dc 6.0
+
+* Old 1.47 MOhm / 100 kOhm (TPS3808G01 Vref_fall = 0.405*0.985 = 0.3989 V)
+RTOP_OLD vsys sense_old 1.47meg
+RBOT_OLD sense_old 0 100k
+RFLUX_OLD vsys sense_old 50meg
+IBIAS_OLD 0 sense_old dc 25n
+
+* Ideal old (zero leakage)
+RTOP_OLD0 vsys sense_old0 1.47meg
+RBOT_OLD0 sense_old0 0 100k
+
+* Fixed 154 kOhm / 10 kOhm (TPS3700DDCR Vref_fall_typ = 0.3945 V)
+RTOP_NEW vsys sense_new 154k
+RBOT_NEW sense_new 0 10k
+RFLUX_NEW vsys sense_new 50meg
+IBIAS_NEW 0 sense_new dc 25n
+
+* Ideal fixed (zero leakage)
+RTOP_NEW0 vsys sense_new0 154k
+RBOT_NEW0 sense_new0 0 10k
+.control
+dc VSYS 5.5 7.0 1m
+meas dc vtrip_old_ideal find v(vsys) when v(sense_old0)=0.3989
+meas dc vtrip_old_leak find v(vsys) when v(sense_old)=0.3989
+meas dc vtrip_new_ideal find v(vsys) when v(sense_new0)=0.3945
+meas dc vtrip_new_leak find v(vsys) when v(sense_new)=0.3945
+.endc
+.end
+"""
+    vals = run_spice(ngspice_bin, "uvlo_divider_bias_audit", netlist)
+    v_old0 = vals["vtrip_old_ideal"]
+    v_old_leak = vals["vtrip_old_leak"]
+    v_new0 = vals["vtrip_new_ideal"]
+    v_new_leak = vals["vtrip_new_leak"]
+    shift_old = v_old_leak - v_old0
+    shift_new = v_new_leak - v_new0
+
+    assert abs(shift_old) > 0.15, f"Expected old 1.47M divider shift >0.15 V, got {shift_old} V"
+    assert abs(shift_new) < 0.03, f"Fixed 154k divider shift too large: {shift_new} V"
+    assert v_new_leak > 6.20, f"Fixed 154k divider leaky trip too low: {v_new_leak} V"
+
+    return {
+        "pass": True,
+        "old_1m47_ideal_trip_v": v_old0,
+        "old_1m47_leaky_trip_v": v_old_leak,
+        "old_1m47_shift_v": shift_old,
+        "fixed_154k_ideal_trip_v": v_new0,
+        "fixed_154k_leaky_trip_v": v_new_leak,
+        "fixed_154k_shift_v": shift_new,
+    }
+
+
+def test_wetport_ovp_and_sbu_detect(ngspice_bin: str) -> dict[str, object]:
+    """Verify TPS25751 SBU liquid-detection divider margin & back-to-back SiS412DN inhibit."""
+    netlist = """* Rev 1 Wet-port SBU moisture divider (100k PU to 3.3V, 1M PD to GND) + SiS412DN inhibit
+* Case 1: Dry port (100 Meg insulation) -> SBU ~ 3.00 V
+* Case 2: Wet port (20 kohm conductive water to GND) -> SBU < 0.60 V
+VLDO ldo3v3 0 dc 3.3
+RPU_DRY ldo3v3 sbu_dry 100k
+RPD_DRY sbu_dry 0 1meg
+RLEAK_DRY sbu_dry 0 100meg
+
+RPU_WET ldo3v3 sbu_wet 100k
+RPD_WET sbu_wet 0 1meg
+RWATER sbu_wet 0 20k
+
+* Back-to-back SiS412DN VBUS path (2x 13.5 mOhm when ON, 10 Meg when inhibited)
+VBUS vbus_in 0 pwl(0 20.0 1m 20.0 1.01m 20.0 3m 20.0)
+* Time-controlled switch resistance: ON (27 mOhm) for t<1ms, OFF (10 Meg) for t>=1ms
+S_OVP vbus_in vbus_prot ctrl 0 SW_FET
+VCTRL ctrl 0 pwl(0 5 1m 5 1.01m 0 3m 0)
+.model SW_FET sw(ron=27m roff=10meg vt=2.5 vh=0.2)
+CBUS vbus_prot 0 10u
+RLOAD vbus_prot 0 20
+.control
+op
+let v_sbu_dry = v(sbu_dry)
+let v_sbu_wet = v(sbu_wet)
+print v_sbu_dry v_sbu_wet
+tran 5u 3m 0 5u
+meas tran vbus_on find v(vbus_prot) at=0.8m
+meas tran vbus_inhibit find v(vbus_prot) at=2.8m
+.endc
+.end
+"""
+    vals = run_spice(ngspice_bin, "wetport_ovp_and_sbu_detect", netlist)
+    v_sbu_dry = vals["v_sbu_dry"]
+    v_sbu_wet = vals["v_sbu_wet"]
+    vbus_on = vals["vbus_on"]
+    vbus_inhibit = vals["vbus_inhibit"]
+
+    assert v_sbu_dry >= 2.90, f"Dry SBU voltage too low: {v_sbu_dry} V"
+    assert v_sbu_wet <= 0.60, f"Wet SBU voltage did not drop enough: {v_sbu_wet} V"
+    assert vbus_on >= 19.90, f"Dry VBUS path drop excessive: {vbus_on} V"
+    assert vbus_inhibit <= 0.05, f"Inhibited VBUS failed to collapse: {vbus_inhibit} V"
+
+    return {
+        "pass": True,
+        "v_sbu_dry_v": v_sbu_dry,
+        "v_sbu_wet_20k_v": v_sbu_wet,
+        "vbus_20v_pass_v": vbus_on,
+        "vbus_inhibit_v": vbus_inhibit,
+    }
+
+
+def test_handheld_thermal_rc_transient(ngspice_bin: str) -> dict[str, object]:
+    """Verify 4.8 K/W handheld enclosure RC thermal transient: uncapped 0 dBFS sine vs music + foldback."""
+    netlist = """* Rev 1 6-inch handheld enclosure thermal RC network (R_theta_ca = 4.8 K/W, C_th = 100 J/K, Tamb = 35 C)
+* Thermal-electrical analogy: 1 A = 1 W heat, 1 V = 1 C temperature, R = 4.8 Ohm, C = 100 F (tau = 480 s)
+VAMB amb 0 dc 35.0
+
+* Case A: Uncapped continuous 0 dBFS sine @ 1.5 W/ch 32 ohm (±8.5V, Pheat = 7.44 W) -> exceeds 55 C!
+IP_SINE 0 t_sine dc 7.44
+RTH_SINE t_sine amb 4.8
+CTH_SINE t_sine 0 100 ic=35.0
+
+* Case B: Real 12 dB crest-factor music @ 1.5 W/ch peak 32 ohm (Pheat = 4.15 W) -> stays <= 55 C!
+IP_MUSIC 0 t_music dc 4.15
+RTH_MUSIC t_music amb 4.8
+CTH_MUSIC t_music 0 100 ic=35.0
+
+* Case C: Continuous 0 dBFS sine with thermal foldback at t=300s (7.44 W -> ±5V 3.10 W) -> recovers < 55 C!
+IP_FB 0 t_fb pwl(0 7.44 300 7.44 301 3.10 3000 3.10)
+RTH_FB t_fb amb 4.8
+CTH_FB t_fb 0 100 ic=35.0
+.control
+tran 5 3000 0 5 uic
+meas tran t_sine_ss find v(t_sine) at=2990
+meas tran t_music_ss find v(t_music) at=2990
+meas tran t_fb_peak max v(t_fb)
+meas tran t_fb_ss find v(t_fb) at=2990
+.endc
+.end
+"""
+    vals = run_spice(ngspice_bin, "handheld_thermal_rc_transient", netlist)
+    t_sine_ss = vals["t_sine_ss"]
+    t_music_ss = vals["t_music_ss"]
+    t_fb_peak = vals["t_fb_peak"]
+    t_fb_ss = vals["t_fb_ss"]
+
+    assert t_sine_ss > 65.0, f"Uncapped sine should exceed 65 C at 4.8 K/W, got {t_sine_ss} C"
+    assert t_music_ss <= 55.0, f"12 dB music steady-state exceeded 55 C: {t_music_ss} C"
+    assert t_fb_peak <= 55.0, f"Foldback peak exceeded 55 C: {t_fb_peak} C"
+    assert t_fb_ss <= 51.0, f"Foldback steady-state too high: {t_fb_ss} C"
+
+    return {
+        "pass": True,
+        "r_theta_ca_k_per_w": 4.8,
+        "t_amb_c": 35.0,
+        "t_sine_uncapped_ss_c": t_sine_ss,
+        "t_music_12db_ss_c": t_music_ss,
+        "t_foldback_peak_c": t_fb_peak,
+        "t_foldback_ss_c": t_fb_ss,
+    }
+
+
 TESTS: dict[str, Callable[[str], dict[str, object]]] = {
     "lc_power_filter_smoke": test_lc_power_filter_smoke,
     "rc_inrush_smoke": test_rc_inrush_smoke,
+    "uvlo_divider_bias_audit": test_uvlo_divider_bias_audit,
+    "wetport_ovp_and_sbu_detect": test_wetport_ovp_and_sbu_detect,
+    "handheld_thermal_rc_transient": test_handheld_thermal_rc_transient,
 }
 
 

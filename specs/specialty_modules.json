@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "issue": "RA8HW-76",
   "phase": "phase0",
   "updated_date": "2026-12-14",
@@ -23,13 +23,19 @@
         "ra8p1-ereader-kicad-archive/resources/datasheets/E-Ink_ED060KHE_Display_Simplified_Specification.pdf",
         "YouTrack KB RA8HW-A-67"
       ],
-      "good_display_market_status": {
-        "evaluated_skus": [
-          "GDE060BAFL-T (800x600, parallel, frontlight + touch)",
-          "GDE060F3-FT01 (1024x758, parallel, frontlight + touch)"
-        ],
-        "status": "EOL / discontinued from self-serve qty-1 retail in 2026 on good-display.com, buy-lcd.com, and buyepaper.com (current retail Touch+Frontlight bundles are SPI up to 4.26-inch GDEY0426T82-FT01C)",
-        "fallback_channel": "Direct B2B inquiry to sales@good-display.com / buyepaper@good-display.com for deadstock or custom assembly"
+      "teardown_verification": {
+        "ifixit_guide_evidence": "Public iFixit Kobo Clara BW (N365/N365B/P365) repair guides confirm 6.0-inch 300 PPI Carta 1300 assembly with 3 separate FPC cables (display, digitizer, backlight) in ZIF connectors coated with waterproof gel.",
+        "unverified_online_details": "Public teardown text does not publish exact FPC pin counts, pinout order, VCOM value, or LED series/parallel string topology; gated under open_for_sample_receipt prior to PCB lock."
+      },
+      "alternatives_comparison": {
+        "good_display_status": "GDE060BAFL-T (800x600) and GDE060F3-FT01 (1024x758) EOL / removed from self-serve qty-1 retail on good-display.com, buy-lcd.com, and buyepaper.com (B2B inquiry only)",
+        "pervasive_displays_status": "No 6-inch qty-1 capacitive touch + dual-temp frontlight parallel bundle (iTC touch lines are 2.71/3.70-inch SPI)",
+        "waveshare_6in_hd_status": "Raw 1448x1072 Carta panel lacks integrated capacitive touch and frontlight"
+      },
+      "waveform_strategy": {
+        "tier1_open_bringup": "Generate 4-bit grayscale C LUTs via epdiy waveform_hdrgen.py from open 300 PPI Carta profiles (e.g. ED060XC3/ED060KC1) for initial bring-up.",
+        "tier2_empirical_tuning": "Calibrate per-panel VCOM, +/-15V drive pulses, and temperature bands optically on received X-N365-NTX-EPD-0 sample.",
+        "tier3_vendor_wbf": "Request full ED060KHE datasheet and batch-matched .wbf file from E Ink / Netronix."
       },
       "display_panel": {
         "technology": "E Ink Carta 1300 reflective monochrome AM-EPD with FastGLR and Eclipse mode",
@@ -153,6 +159,10 @@
         "fpc_pitch_mm": 0.5,
         "logic_io_voltage_v": 1.8,
         "level_translation_required_for_3v3_host": true,
+        "recommended_isolators": {
+          "i2c": "TI PCA9306DCUR (EN=TP_PWR_EN)",
+          "gpio_int_xres": "2x TI SN74AXC1T45DBVR (Ioff-rated)"
+        },
         "pullup_requirements_to_1v8": {
           "SCL_ohm": 4700,
           "SDA_ohm": 4700,
@@ -233,7 +243,7 @@
           "6": "Cool 1-"
         },
         "provisional_driver_budget": {
-          "note": "Simplified spec does not specify series vs parallel LED topology or Vf/If; provisional budget assumes boost LED driver capable of up to 25-30V string compliance and <=25mA/channel (~1.2W peak worst-case) pending bench curve-trace",
+          "note": "Simplified spec does not specify series vs parallel LED topology or Vf/If; provisional budget assumes 2x TPS61165DBVR boost LED drivers capable of up to 25-30V string compliance and <=25mA/channel (~1.2W peak worst-case) pending bench curve-trace",
           "max_power_mw_provisional": 1200.0,
           "pwm_control_channels": 2
         }
@@ -243,7 +253,7 @@
         "Read panel-specific VCOM calibration voltage from barcode label on received ED060KHE sample.",
         "Bench curve-trace Cool (7-LED) and Warm (6-LED) frontlight strings starting at 1mA current-limited compliance to lock exact Vf, series/parallel topology, and safe If_max before locking LED driver Rsense/OVP.",
         "Confirm Parade TT21100 I2C 7-bit address 0x24 ACK and verify whether VDD_TOUCH_1V8 requires external 1.8V supply or uses internal LDO from VDDA_TP on the received assembly.",
-        "Obtain full E Ink ED060KHE electrical datasheet and Carta 1300 .wbf waveform file (and confirm XON Eclipse mode strap polarity)."
+        "Obtain full E Ink ED060KHE electrical datasheet and Carta 1300 .wbf waveform file (and complete Tier 2 optical LUT calibration)."
       ]
     },
     "bluetooth_audio_sink": {
@@ -258,6 +268,13 @@
         "https://www.aliexpress.com/store/5145059",
         "https://www.feasycom.com/product/fsc-bt1058/"
       ],
+      "evaluated_alternate_mpn": "FSC-BT1038A",
+      "evaluated_alternate_details": {
+        "chipset": "Qualcomm QCC3083 (BT 5.4)",
+        "qty1_unit_price_usd": 10.90,
+        "qty1_url": "https://www.feasystore.com/product/fsc-bt1038a/",
+        "package_note": "52-pin 13.0 x 26.9 mm stamp; advertises LDAC + aptX Lossless + aptX Adaptive + LC3 (FSC-BT1038B QCC3084 omits LDAC). Kept secondary vs flagship QCC5181 S5 Gen 2 wider voltage margins and Class 1 +15 dBm TX."
+      },
       "datasheet_sources": [
         "https://document.feasycom.com/docs/datasheet/BT1058/FSC-BT1058_Datasheet_EN.pdf",
         "https://document.feasycom.com/docs/audio/BT1058_EN/latest/_downloads/7180088450bb78ac84f71b268c5e9d52/FSC-BT1058_AT_Command_Set.pdf",
@@ -347,7 +364,7 @@
         "sink_mode_license_required": ["aptX Adaptive", "aptX Lossless", "cVc"],
         "sink_mode_unsupported": ["aptX-LL"],
         "source_mode_supported": ["SBC", "aptX", "aptX-HD"],
-        "at_command_set_gap": "AT+A2DPCFG in AT Command Set V1.0.1 exposes AAC/APTX/APTX-LL/APTX-HD/APTX-AD/LDAC but does not yet list an aptX Lossless toggle bit; confirm licensed firmware build with Feasycom before Phase 4/5"
+        "at_command_set_gap": "AT+A2DPCFG in AT Command Set V1.0.1 exposes AAC/APTX/APTX-LL/APTX-HD/APTX-AD/LDAC but does not yet list an aptX Lossless toggle bit; confirm licensed firmware build with Feasycom (or evaluate FSC-BT1038A) before Phase 4/5"
       },
       "dnp_bypass_fallback": {
         "trigger": "If omitted (DigiKey-only BOM or lead-time issue)",
@@ -360,7 +377,7 @@
       },
       "open_for_sample_receipt": [
         "Measure peak 3.3V VBAT_IN current during active +15 dBm Class 1 BT RF TX + 96 kHz LDAC / aptX Adaptive decode + I2S output.",
-        "Query AT+VER and AT+A2DPCFG on shipped module to verify whether Qualcomm aptX Adaptive / aptX Lossless license keys are preloaded or require factory licensed SKU.",
+        "Query AT+VER and AT+A2DPCFG on shipped module to verify whether Qualcomm aptX Adaptive / aptX Lossless license keys are preloaded (and compare against FSC-BT1038A).",
         "Verify AT+I2SCFG clock master/slave behavior and MCLK/BCLK/LRCLK phase against XMOS XU316 and ASRC/mux."
       ]
     },
@@ -383,6 +400,17 @@
         "https://digilent.com/reference/_media/reference/add-ons/pcam-5c/pcam_5c_sch.pdf",
         "YouTrack KB RA8HW-A-40 (CMS-014, CMS-015)"
       ],
+      "ra8p1_vin0_isp_audit": {
+        "hardware_bayer_isp_present": false,
+        "vin0_supported_operations": ["MIPI CSI-2 capture", "Pre-clipping", "2x/3x scaling", "YCbCr-422 <-> RGB CSC", "RGB -> ARGB", "RAW8 passthrough"],
+        "implication": "Raw Bayer sensors (IMX219, RPi Cam 3 IMX708) require CPU software demosaic/AE/AWB (Simple ISP) and NDA Sony PDAF init tables; OV5640 onboard ISP is architecturally optimal for bare-metal/RTOS RA8P1.",
+        "alternatives_evaluated": [
+          "Leopard Imaging LI-OV5640-MIPI-AF ($60 DK 2289-LI-OV5640-MIPI-AF-ND, AF OV5640, rejected due to 24-pin FPC + 4 separate rails + no onboard osc)",
+          "Raspberry Pi Camera Module 3 (IMX708, $25 DK SC1223, rejected due to no onboard ISP and NDA PDAF calibration)",
+          "3rd-party 15-pin OV5640 AF modules (rejected as primary due to zero DigiKey/Mouser qty-1 stock and missing schematics; J3 pinout compatible if evaluated later)"
+        ],
+        "focus_note": "Pcam 5C ships with fixed-focus M12 lens SJ2718-650 (2.78 mm, f/2.0, 50 cm M.O.D.); M12 thread allows manual close-focus tuning or lens swap."
+      },
       "host_connector_and_cable": {
         "host_connector_ref": "J3",
         "host_connector_mpn": "1-1734248-5",
@@ -402,6 +430,7 @@
         "i2c_sccb": {
           "i2c_address_7bit": "0x3C",
           "i2c_address_8bit_write_in_manual": "0x78",
+          "optional_vcm_reserved_7bit": "0x0C",
           "max_freq_khz": 400,
           "host_pullups_ohm": 1500,
           "pullup_rail_v": 3.3,
@@ -451,11 +480,122 @@
         "14": "SDA",
         "15": "VCC3V3"
       },
-      "compatibility_warning": "Raspberry Pi Camera Module v2 (IMX219) and Arducam RPi 15-pin modules use a DIFFERENT pinout (clock/lane order and pins 11-14) and are NOT drop-in compatible with J3.",
+      "pin_compatibility_note": "Pcam 5C 15-pin 1.0mm FFC pinout IS pin-for-pin aligned with standard Raspberry Pi 15-pin CSI-2 (pins 1-15 match). Note that RPi raw Bayer sensors (IMX219/IMX708) lack an onboard ISP required by RA8P1 VIN0; 0x0C is reserved on IIC1_CAM for future 15-pin AF OV5640 evaluation.",
       "open_for_sample_receipt": [
         "Confirm FFC contact orientation (bottom-mounted connector on Pcam 5C PCB, exposed contacts facing Pcam PCB) against final PCB placement of TE 1-1734248-5 J3.",
         "Confirm OV5640 PLL register configuration for 12.000 MHz onboard XVCLK (NOT 24 MHz) against RA8P1 VIN0 / MIPI CSI-2 receiver clock limits."
       ]
+    },
+    "usb_c_hs_hub": {
+      "role": "2-port USB 2.0 High-Speed Hub enabling simultaneous RA8P1 USBHS and XMOS XU316 operation over one USB-C cable (supersedes TS3USB221 mux)",
+      "selected_mpn": "USB2512B-AEZG",
+      "manufacturer": "Microchip Technology",
+      "package": "36-VQFN (6x6 mm)",
+      "qty1_buy_verified": true,
+      "qty1_unit_price_usd": 1.89,
+      "qty1_buy_urls": [
+        "https://www.digikey.com/en/products/detail/microchip-technology/USB2512B-AEZG/2060442",
+        "https://www.mouser.com/ProductDetail/Microchip-Technology/USB2512B-AEZG"
+      ],
+      "alternatives_rejected": [
+        "TI TUSB4020BIPHPR ($5.09-$6.83 qty-1; requires dual 3.3V + 1.1V supplies and 1M XTAL feedback resistor)",
+        "TI TS3USB221ARSER ($0.91 qty-1 1:2 HS mux; retired because it forces USB disconnect between MCU and DAC)"
+      ],
+      "clock_mhz": 24.0,
+      "configuration": "CFG_SEL[1:0]=00 (internal self-powered defaults, zero external EEPROM or I2C needed); VBUS_DET via 100k/100k divider from VBUS_PROT",
+      "downstream_ports": {
+        "port_1": "RA8P1 USBHS (USB-HS device: CDC/MSC/file sync/debug)",
+        "port_2": "XMOS XU316-1024-QF60B-C24 (UAC2 PCM768 / native DSD512 DAC)"
+      },
+      "control_signals": {
+        "USB_HUB_RESET_N": "Active-low reset from RA8P1 (replaces retired USB_MUX_SEL on PD07/E15)"
+      },
+      "rails": [
+        {
+          "name": "USB_HUB_3V3",
+          "source_rail": "+3V3_SYS",
+          "voltage_v": 3.3,
+          "voltage_min_v": 3.0,
+          "voltage_max_v": 3.6,
+          "typ_current_ma": 60.0,
+          "max_current_ma": 70.0,
+          "suspend_current_ma": 1.0,
+          "current_basis": "Microchip USB2512B datasheet max active supply current with 2 HS ports active (internal 1.2V core regulator integrated)"
+        }
+      ]
+    },
+    "headphone_amplifier_stage": {
+      "role": "Hybrid dual-stage balanced/SE headphone amplifier: ultra-quiet IEM portable mode (+/-5V) + thermal-safe balanced desktop mode (+/-8.5V / +/-12.0V)",
+      "portable_iem_stage": {
+        "mpn": "OPA1622IDRCR",
+        "quantity": 2,
+        "package": "VSON-10 (R_theta_JA = 47.6 C/W)",
+        "qty1_unit_price_usd": 7.43,
+        "qty1_stock_verified": "In stock DigiKey & Mouser (>2,000 units)",
+        "rails": "+/-5.0V quiet (LT3042IMSE#PBF / LT3094EMSE#TRPBF)",
+        "iq_per_channel_ma": 2.6,
+        "total_btl_iq_ma": 10.4,
+        "idle_power_w": 0.104,
+        "shutdown_current_per_ch_ua": 5.0,
+        "noise_density_nv_rthz": 2.8,
+        "integrated_noise_20hz_20khz_uvrms": {
+          "single_ended_g1": 0.40,
+          "balanced_btl_g1": 0.56
+        },
+        "max_output_current_ma": "+145 / -130",
+        "max_32ohm_btl_power_w": 0.27,
+        "note": "Dedicated to Portable/IEM mode (< 2 uVrms floor); hardware EN disables OPA1622 when Desktop Balanced stage is active."
+      },
+      "desktop_balanced_stage": {
+        "opamp_mpn": "OPA1656IDR",
+        "opamp_quantity": 2,
+        "opamp_package": "8-SOIC",
+        "opamp_qty1_price_usd": 2.99,
+        "opamp_dk_stock": 4044,
+        "buffer_mpn": "BUF634AIDR",
+        "buffer_quantity": 8,
+        "buffer_per_btl_leg": 2,
+        "buffer_package": "8-SOIC (R_theta_JA = 122.9 C/W)",
+        "buffer_qty1_price_usd": 4.63,
+        "buffer_dk_stock": 7769,
+        "buffer_mouser_stock": 3310,
+        "topology": "Own-output unity-gain OPA1656 composite loop around 2x paralleled BUF634AIDR per BTL leg with 0.22 ohm ballast resistors (0.44 ohm total BTL Rout, DF > 72 @ 32 ohm); BW pin floating (35 MHz, 1.5 mA/buf).",
+        "iq_breakdown_ma": {
+          "opa1656_per_ch": 3.9,
+          "buf634a_per_ic_bw_float": 1.5,
+          "per_btl_leg": 6.9,
+          "total_4_legs": 27.6
+        },
+        "idle_power_w": {
+          "at_pm_8v5": 0.469,
+          "at_pm_12v0": 0.662
+        },
+        "max_linear_current_per_leg_ma": 500.0,
+        "rated_desktop_targets": {
+          "load_32ohm": {
+            "rails_v": 8.5,
+            "target_power_w_per_ch": 1.5,
+            "vrms_diff": 6.93,
+            "i_leg_peak_ma": 306.2,
+            "i_per_buf_peak_ma": 153.1,
+            "amp_heat_sine_w": 4.10,
+            "amp_heat_music_10db_w": 1.72,
+            "note": "Continuous 0 dBFS sine dissipates 0.49 W/IC (Tj=95 C < 150 C) and triggers thermal foldback to +/-5V if enclosure approaches thermal ceiling; 10 dB crest music runs <= 54 C at 35 C ambient (R_theta_ca 4.5-5.0 K/W)."
+          },
+          "load_300ohm": {
+            "rails_v": 12.0,
+            "target_power_mw_per_ch": [400.0, 500.0],
+            "vrms_diff": [10.95, 12.25],
+            "i_leg_peak_ma": [51.6, 57.7]
+          }
+        },
+        "rejected_alternatives": [
+          "BUF634AIDDAR / BUF634AIDRBR: 0 in stock at DigiKey (2027 factory restock)",
+          "TPA6120A2RGYR / THS6012IDWP: requires >=10 ohm series output resistors (38% voltage/power heat loss in BTL, DF=1.6) and ~60 mA BTL Iq; THS6012 has 26-wk LT",
+          "LME49600TS/NOPB: $11.54/ea ($92 for 8x), large DDPAK-5 footprint, 7.3-13.2 mA Iq",
+          "Standalone OPA1622 / INA1620: 130 mA peak current limits 32 ohm BTL to 0.27 W/ch"
+        ]
+      }
     }
   },
   "i2c_devices_summary": [
@@ -465,7 +605,7 @@
       "i2c_address_7bit": "0x24",
       "bus_voltage_v": 1.8,
       "max_freq_khz": 400,
-      "notes": "Requires 1.8V <-> 3.3V level translation if connected to 3.3V MCU I2C bus"
+      "notes": "Isolated behind PCA9306DCUR (EN=TP_PWR_EN) 1.8V <-> 3.3V translator to prevent unpowered bus clamping"
     },
     {
       "device": "Rear Camera OV5640 (Digilent Pcam 5C)",
@@ -473,7 +613,7 @@
       "i2c_address_7bit": "0x3C",
       "bus_voltage_v": 3.3,
       "max_freq_khz": 400,
-      "notes": "Dedicated IIC1 with ICFER.FMPE=1 and 1.5k pull-ups per Pcam 5C manual; 0x3C collides with other OV5640s (single rear camera in Rev 1 avoids collision)"
+      "notes": "Dedicated IIC1 with ICFER.FMPE=1 and 1.5k pull-ups per Pcam 5C manual; 0x0C reserved for optional VCM AF camera evaluation"
     },
     {
       "device": "EPD HV PMIC (TI TPS651851)",

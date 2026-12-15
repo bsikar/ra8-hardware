@@ -22,9 +22,9 @@ All 199 I/O port pins operate in the switched `+3V3_MCU` (3.3 V nominal, 3.20–
 | `CORE_CAP` | ~1.1 V | — | `VCL0..11` | Core decoupling capacitors to `VSS` per hardware manual. |
 | `DCDC_IND` | — | — | `VLO` (`A7,A8,B7,B8`) | Internal buck DCDC inductor output node. |
 | `MIPI_PHY` | 1.2 V D-PHY | — | `MIPI_DL0_P/N` (`T1/U1`), `MIPI_DL1_P/N` (`T3/U3`), `MIPI_CL_P/N` (`T2/U2`) | Dedicated 2-lane MIPI CSI-2 `VIN0` to Pcam 5C (`J3`). |
-| `USBHS_PHY` | 3.3 V HS | — | `USBHS_DP` (`H16`), `USBHS_DM` (`H17`), `USBHS_RREF` (`J15`) | Dedicated 480 Mbps USB-HS to XU316 / USB-C 1:2 HS mux (`USB_MUX_SEL`). |
+| `USBHS_PHY` | 3.3 V HS | — | `USBHS_DP` (`H16`), `USBHS_DM` (`H17`), `USBHS_RREF` (`J15`) | Dedicated 480 Mbps USB-HS to `USB2512B-AEZG` 2-port HS hub Port 1 (Port 2 -> `XU316`; `USB_HUB_RESET_N` on `PD07/E15`). |
 
-**External 1.8 V Level Translation:** `TT21100-56LQI44` capacitive touch operates at 1.8 V I/O (`VDD_TOUCH_1V8`) and requires external bidirectional translation (`1.8 V <-> 3.3 V`) on `I2C_SENS` (`SDA`/`SCL`), `TP_INT_N`, and `TP_XRES_N`.
+**External 1.8 V Level Translation & Power-Off Isolation:** `TT21100-56LQI44` capacitive touch operates at 1.8 V I/O (`VDD_TOUCH_1V8`) and requires `Ioff`-rated external isolation (`TI PCA9306DCUR` gated by `EN = TP_PWR_EN` on `I2C_SENS`, plus `2x TI SN74AXC1T45DBVR` on `TP_INT_N` and `TP_XRES_N`) so powered-off touch rails (`0 V`) never clamp `I2C_SENS` or suffer ESD backfeed.
 
 ---
 
@@ -34,7 +34,7 @@ All dead Rev 1 reservations from the archived `ereader_rev1` schematic (`RA8HW-A
 
 | Dropped Archive Interface | Archived Balls / Ports | Rev 1 Reassignment |
 | --- | --- | --- |
-| Front CEU Camera (`CEU_D0..D7`, `HREF`, `PCLK`, `VSYNC`) | `P206/B15`, `P902/E9`, `P909/B14`, `P908/B13`, `P907/A15`, `P906/A13`, `P905/A14`, `P703/G14`, `PB03/D16`, `PB04/D13`, `PB02/E13` | `FLASH_STROBE`, `EPD_D3`, `FLASH_TORCH_EN`, `FLASH_HWEN`, `EPD_VCOM_CTRL`, `EPD_PWRUP`, `EPD_WAKEUP`, `TP_XRES_N`, `BT_UART_TX`, `BT_RESET_N`, `BT_UART_RX` |
+| Front CEU Camera (`CEU_D0..D7`, `HREF`, `PCLK`, `VSYNC`) | `P206/B15`, `P902/E9`, `P909/B14`, `P908/B13`, `P907/A15`, `P906/A13`, `P905/A14`, `P703/G14`, `PB03/D16`, `PB04/D13`, `PB02/E13` | `FLASH_STROBE` (`TPS61052 FLASH_SYNC`), `EPD_D3`, `SPARE_P909` (`FLASH_TORCH_EN` retired), `SPARE_P908` (`FLASH_HWEN` retired), `EPD_VCOM_CTRL`, `EPD_PWRUP`, `EPD_WAKEUP`, `TP_XRES_N`, `BT_UART_TX`, `BT_RESET_N`, `BT_UART_RX` |
 | 256 MiB SPI NAND (`W25N02KVZEIR`, `SCI4_C` reservation) | `P515/P15`, `P514/R14`, `P714/N14`, `P715/T15` | `EPD_CKH` (`LCD_CLK_B`), `EPD_OEH`, `EPD_XON`, `EPD_OEV` |
 | Relocated singletons for contiguous EPD & `IIC2_A` | `P903/D9` (`POWER_KILL_N`), `P708/N12` (`SD_IO_REQ`), `P709/P16` (`CAM_PWR_REQ`) | `P903/D9` -> `EPD_D2` (`LCD_DATA2_B`), `POWER_KILL_N` -> `P207/A17`; `P709/P708` -> `IIC2_A` (`I2C_PWR`), `SD_IO_REQ` -> `P414/L13`, `CAM_PWR_EN` -> `P415/R15` |
 
@@ -57,16 +57,16 @@ All dead Rev 1 reservations from the archived `ereader_rev1` schematic (`RA8HW-A
   - `SD_CLK` `P400/P17 (SD1CLK_B)`, `SD_CMD` `P401/N17 (SD1CMD_B)`, `SD_DAT0..3` `P402/L14`, `P403/H13`, `P404/J13`, `P405/G12`, `SD_CD_N` `P406/F14 (SD1CD/IRQ31)`, `SD_PWR_EN` `P106/N6 (GPIO_OUT)`, `SD_IO_REQ` `P414/L13 (GPIO_OUT)`, `SD_READY` `P407/R17 (GPIO_IN)`.
 
 ### 3.2 Direct-Drive 8-bit Parallel EPD (`VD1405-FOH / ED060KHE`) & `TPS651851` (22 Balls)
-Zero SDRAM conflicts — uses GLCDC `_B` group on Port 9 (`LCD_DATA0_B..7_B`) + `LCD_CLK_B` + `LCD_TCON0_B..3_B` + GPT/GPIO timing:
+Zero SDRAM conflicts — supports **both** `GLCDC + GPT` hybrid drive (`LCD_DATA0_B..7_B` on Port 9 + `LCD_CLK_B` + `LCD_TCON0/1/3_B` + `GPT13/GPT12/GPT2`) and `epdiy`-style `GPT + DMAC` atomic `PORT9.PCNTR3` DMA-to-port fallback (`P515/GTIOC13A` + `PORT9.PCNTR3` 32-bit writes):
 
 | Signal | Port / Ball | Table 1.17 Function | ED060KHE / TPS651851 Pin | Notes |
 | --- | --- | --- | --- | --- |
-| `EPD_D0..D7` | `P914/E5`, `P915/A6`, `P903/D9`, `P902/E9`, `P910/E11`, `P911/C12`, `P912/D12`, `P913/E12` | `LCD_DATA0_B..LCD_DATA7_B` | `FH34S` pins 13..20 | Contiguous Port 9 / GLCDC `_B` 8-bit data bus |
-| `EPD_CKH` | `P515/P15` | `LCD_CLK_B` | `FH34S` pin 8 | Source driver shift clock |
-| `EPD_SPH` | `P806/T14` | `LCD_TCON0_B` | `FH34S` pin 12 | Source start pulse |
-| `EPD_LEH` | `P805/P12` | `LCD_TCON1_B` | `FH34S` pin 10 | Source latch enable |
-| `EPD_CKV` | `P807/N11` | `LCD_TCON2_B` | `FH34S` pin 28 | Gate driver shift clock |
-| `EPD_SPV` | `P513/R13` | `LCD_TCON3_B` | `FH34S` pin 29 | Gate start pulse |
+| `EPD_D0..D7` | `P914/E5`, `P915/A6`, `P903/D9`, `P902/E9`, `P910/E11`, `P911/C12`, `P912/D12`, `P913/E12` | `LCD_DATA0_B..LCD_DATA7_B` | `FH34S` pins 13..20 | All on Port 9 (GLCDC `CLUT8` -> Parallel RGB888 `B[7:0]`, or atomic `PORT9.PCNTR3` LUT DMA) |
+| `EPD_CKH` | `P515/P15` | `LCD_CLK_B` | `FH34S` pin 8 | Source driver shift clock (`GTIOC13A` in DMA-to-port fallback) |
+| `EPD_SPH` | `P806/T14` | `LCD_TCON0_B` | `FH34S` pin 12 | Source start pulse (`STHA` in GLCDC; `GPIO_OUT` in DMA fallback) |
+| `EPD_LEH` | `P805/P12` | `LCD_TCON1_B` | `FH34S` pin 10 | Source latch enable (`STHB` in GLCDC; `GPIO_OUT` in DMA fallback) |
+| `EPD_CKV` | `P807/N11` | `GTIOC13A` | `FH34S` pin 28 | Gate shift clock (`GPT13A` in `GLCDC+GPT` mode since GLCDC only has 2 H-TCONs; `GPIO_OUT` in DMA fallback) |
+| `EPD_SPV` | `P513/R13` | `LCD_TCON3_B` | `FH34S` pin 29 | Gate start pulse (`STVA` in GLCDC; `GPIO_OUT` in DMA fallback) |
 | `EPD_OEH` | `P514/R14` | `GTIOC13B` | `FH34S` pin 11 | Source output enable (GPT/GPIO) |
 | `EPD_OEV` | `P715/T15` | `GTIOC12A` | `FH34S` pin 27 | Gate output enable (GPT/GPIO) |
 | `EPD_XON` | `P714/N14` | `GTIOC12B` | `FH34S` pin 25 | All-gate-on / Eclipse strap |
@@ -78,18 +78,18 @@ Zero SDRAM conflicts — uses GLCDC `_B` group on Port 9 (`LCD_DATA0_B..7_B`) + 
 | `EPD_INT_N` | `P001/T13` | `IRQ7-DS` | `TPS651851 INT#` | Thermal/fault interrupt |
 
 ### 3.3 Capacitive Touch (`TT21100`) & Frontlight (`Dual TPS61165`) (5 Balls + `I2C_SENS`)
-- `TP_PWR_EN`: `P502/T7` (`GPIO_OUT`) — enables `VDD_TOUCH_1V8` + `VDDA_TP` load switches.
-- `TP_XRES_N`: `P703/G14` (`GPIO_OUT`, 3.3 V -> 1.8 V translated) — `TT21100` pin 3 `XRES`.
-- `TP_INT_N`: `P000/U13` (`IRQ6-DS`, 1.8 V -> 3.3 V translated) — `TT21100` pin 4 `INT#`.
-- `I2C_SENS` (`0x24`, `P410/K13` & `P409/R16`): behind bidirectional 1.8 V <-> 3.3 V translator.
+- `TP_PWR_EN`: `P502/T7` (`GPIO_OUT`) — enables `VDD_TOUCH_1V8` + `VDDA_TP` load switches and `PCA9306DCUR` `EN`.
+- `TP_XRES_N`: `P703/G14` (`GPIO_OUT`, via `SN74AXC1T45DBVR` `Ioff`-rated 3.3 V -> 1.8 V) — `TT21100` pin 3 `XRES`.
+- `TP_INT_N`: `P000/U13` (`IRQ6-DS`, via `SN74AXC1T45DBVR` `Ioff`-rated 1.8 V -> 3.3 V) — `TT21100` pin 4 `INT#`.
+- `I2C_SENS` (`0x24`, `P410/K13` & `P409/R16`): isolated behind `TI PCA9306DCUR` (`EN = TP_PWR_EN`, 4.7k PU to `VDD_TOUCH_1V8`).
 - `FL_COOL_PWM`: `P810/M9` (`GTIOC10A`, 100k PD) — Cool 7-LED `TPS61165 CTRL`.
 - `FL_WARM_PWM`: `P811/N8` (`GTIOC10B`, 100k PD) — Warm 6-LED `TPS61165 CTRL`.
 
-### 3.4 Rear Camera (`Digilent Pcam 5C / OV5640`) & Flash/Torch (`LM3644YFFR`)
+### 3.4 Rear Camera (`Digilent Pcam 5C / OV5640`) & Flash/Torch (`TPS61052DRCT`)
 - **MIPI CSI-2 (`VIN0`):** `MIPI_DL0_P/N` (`T1/U1`), `MIPI_DL1_P/N` (`T3/U3`), `MIPI_CL_P/N` (`T2/U2`) -> `J3` (`TE 1-1734248-5`).
-- **`IIC1_CAM` (`0x3C`):** `CAM_SCL` `P512/P13` (`SCL1_A*1`), `CAM_SDA` `P511/U15` (`SDA1_A*1`), `ICFER.FMPE=1` for 1.5k pull-ups.
+- **`IIC1_CAM` (`0x3C`, optional `0x0C` VCM reserved):** `CAM_SCL` `P512/P13` (`SCL1_A*1`), `CAM_SDA` `P511/U15` (`SDA1_A*1`), `ICFER.FMPE=1` for 1.5k pull-ups + onboard `GTL2002` isolation.
 - **`CAM_PWR_EN`:** `P415/R15` (`GPIO_OUT`) -> enables `CAM_3V3` + `+1V8_MIPI_HOST` LDOs and `SN74LVC1G97DBVR` (`PWUP = CAM_PWR_EN AND MCU_RESET_N`). No host MCLK needed (onboard 12.000 MHz XVCLK).
-- **Rear Flash/Torch (`LM3644YFFR`, `I2C_PWR 0x63`):** `FLASH_HWEN` `P908/B13` (100k PD), `FLASH_TORCH_EN` `P909/B14` (100k PD), `FLASH_STROBE` `P206/B15` (100k PD).
+- **Rear Flash/Torch (`TPS61052DRCT` 10-VSON 3x3 mm, `I2C_PWR 0x33`):** `FLASH_STROBE` `P206/B15` -> `FLASH_SYNC` (`100k` PD; `LOW`=torch, `HIGH`=flash; `ENVM` `100k` PD; POR shutdown `0.3 uA`). (`P908/B13` & `P909/B14` returned to `SPARE`.)
 
 ### 3.5 Radio (`ESP32-C6-WROOM-1-N8`, 15 Balls)
 - **4-bit `SDHI0_C` (via 3.3 V bilateral isolation):** `RADIO_SDIO_CLK` `PD05/C16 (SD0CLK_C)`, `RADIO_SDIO_CMD` `PD04/C14 (SD0CMD_C)`, `RADIO_SDIO_D0..D3` `PD03/C15`, `PD02/B17`, `PD01/B16`, `P111/E8`.
@@ -97,10 +97,10 @@ Zero SDRAM conflicts — uses GLCDC `_B` group on Port 9 (`LCD_DATA0_B..7_B`) + 
 - **Control:** `WIFI_PWR_EN` `P707/F16`, `RADIO_RESET_REQ_N` `P706/E17` (`EN`), `RADIO_BOOT` `P601/P4` (`GPIO9`), `RADIO_DATA_READY` `P704/G13 (IRQ26)`, `RADIO_HANDSHAKE` `P705/F17`.
 
 ### 3.6 Audio (`XU316`, `FSC-BT1058`, `ES9039Q2M`, `SSI1_B`, Headphone Amp)
-- **XMOS `XU316-1024-QF60B-C24`:** `USBHS` (`H16/H17/J15`) + `USB_MUX_SEL` `PD07/E15` + `USBHS_OVRCURA` `PD06/C17`; `I2C_SENS` (`0x42` fw-defined); `XU_CORE_EN` `PB00/E16`, `XU_RESET_N` `P710/M13`, `XU_CLK_SEL` `P711/N15`, `XU_INT_N` `P012/P9 (IRQ15)`.
+- **XMOS `XU316-1024-QF60B-C24` & `USB2512B-AEZG` Hub:** `USBHS` (`H16/H17/J15`) -> `USB2512B-AEZG` Port 1 (Port 2 -> `XU316`) + `USB_HUB_RESET_N` `PD07/E15` (replaces `USB_MUX_SEL`) + `USBHS_OVRCURA` `PD06/C17`; `I2C_SENS` (`0x42` fw-defined, behind `TCA9517ADGKR`); `XU_CORE_EN` `PB00/E16`, `XU_RESET_N` `P710/M13`, `XU_CLK_SEL` `P711/N15`, `XU_INT_N` `P012/P9 (IRQ15)`.
 - **Feasycom `FSC-BT1058` (`QCC5181`, w/ 0-ohm DNP bypass option):** `SCI5_C` UART `BT_UART_TX` `PB03/D16`, `BT_UART_RX` `PB02/E13`, `BT_UART_RTS` `PB06/E14`, `BT_UART_CTS` `PB05/D15`; `BT_PWR_EN` `PB07/D14`, `BT_RESET_N` `PB04/D13`, `BT_SYS_CTRL` `PB01/D17` (100k PD). I2S lines route to digital audio mux.
 - **RA8P1 Local `SSI1_B`:** `AUDIO_SSI_DATA` `P700/F12 (SSIDATA1_B)`, `AUDIO_SSI_LRCLK` `P701/F15 (SSILRCK1_B)`, `AUDIO_SSI_BCLK` `P702/F13 (SSIBCK1_B)` (slave mode <=192 kHz).
-- **Audio Rails, Mux, Protection & Jacks:** `AUDIO_DIG_EN` `P712/N13`, `AUDIO_AUX_EN` `P107/N5`, `AUDIO_AUX_PG` `P904/A16`, `AUDIO_DESK_EN` `P809/T5` (HW ANDed w/ `PD_PWR_GOOD`), `AUDIO_HP_RAIL_SEL` `P812/P8` (Low=±8.5 V, High=±12 V), `AUDIO_GAIN_SEL` `P606/N3`, `AUDIO_MUTE_RELAY_N` `P600/P3`, `AUDIO_SRC_SEL0` `P304/D10`, `AUDIO_SRC_SEL1` `P305/C10`, `HP_JACK_DET_35_N` `P009/P11 (IRQ13-DS)`, `HP_JACK_DET_44_N` `P010/P10 (IRQ14)`, `AUDIO_FAULT_N` `P008/U11 (IRQ12-DS)`. `ES9039Q2M` controlled on `I2C_SENS` (`0x48`).
+- **Audio Rails, Mux, Protection & Jacks:** `AUDIO_DIG_EN` `P712/N13` (also enables `TCA9517ADGKR` I2C isolator), `AUDIO_AUX_EN` `P107/N5`, `AUDIO_AUX_PG` `P904/A16`, `AUDIO_DESK_EN` `P809/T5` (HW ANDed w/ `PD_PWR_GOOD` & `MAIN_PWR_EN`), `AUDIO_HP_RAIL_SEL` `P812/P8` (Low=±8.5 V, High=±12 V), `AUDIO_GAIN_SEL` `P606/N3`, `AUDIO_MUTE_RELAY_N` `P600/P3`, `AUDIO_SRC_SEL0` `P304/D10`, `AUDIO_SRC_SEL1` `P305/C10`, `HP_JACK_DET_35_N` `P009/P11 (IRQ13-DS)`, `HP_JACK_DET_44_N` `P010/P10 (IRQ14)`, `AUDIO_FAULT_N` `P008/U11 (IRQ12-DS)`. `ES9039Q2M` controlled on `I2C_SENS` (`0x48`, behind `TCA9517ADGKR`).
 
 ### 3.7 2S Power, USB-PD, Wet-Port & 5 Tactile Buttons + Sensors
 
@@ -117,26 +117,27 @@ Zero SDRAM conflicts — uses GLCDC `_B` group on Port 9 (`LCD_DATA0_B..7_B`) + 
 | `POWER_KILL_N` | `P207/A17` | `GPIO_OD` | — | `LTC2954ITS8-1 KILL#` |
 | `PD_INT_N` | `P002/U14` | `IRQ8-DS` | — | `TPS25751SRSMR I2Ct_IRQ#` |
 | `WET_PORT_FAULT_N` | `P006/U12` | `IRQ11-DS` | — | Wet-port latch / `TPS25751` SBU |
-| `PD_PWR_GOOD` | `P411/M14` | `GPIO_IN` | — | `TPS25751` >=15 V PD valid |
+| `PD_PWR_GOOD` | `P411/M14` | `GPIO_IN` | — | `TPS25751` >=9 V/15 V PD valid |
 | `CHG_INT_N` | `P004/T11` | `IRQ9-DS` | — | `BQ25798RQMR INT#` |
 | `CHG_CE_N` | `P408/M15` | `GPIO_OUT` | — | `BQ25798RQMR CE#` (wet-inhibited) |
 | `CHG_STAT` | `P413/P14` | `GPIO_IN` | — | `BQ25798RQMR STAT` |
-| `GAUGE_ALERT_N` | `P005/R11` | `IRQ10-DS` | — | `BQ28Z610DRZR-R1 ALERT#` |
+| `GAUGE_ALERT_N` | `P005/R11` | `IRQ10-DS` | — | `MAX17261METD+T ALRT#` (alt `BQ28Z610`) |
 | `PERIPH_5V_EN` | `P501/R8` | `GPIO_OUT` | — | `TPS629210DRLR +5V0_PERIPH EN` |
 
-*(Clocks/Debug/Boot: `P212/K17` EXTAL, `P213/K16` XTAL, `P215/L17` XCIN, `P214/L16` XCOUT, `P210/C6` SWDIO, `P211/D6` SWCLK, `P208/C7` TDI, `P209/E7` TDO/SWO, `P201/E6` MD, `P200/C5` NMI; 13 unassigned port balls remain explicitly marked `SPARE`.)*
+*(Clocks/Debug/Boot: `P212/K17` EXTAL, `P213/K16` XTAL, `P215/L17` XCIN, `P214/L16` XCOUT, `P210/C6` SWDIO, `P211/D6` SWCLK, `P208/C7` TDI, `P209/E7` TDO/SWO, `P201/E6` MD, `P200/C5` NMI; 15 unassigned port balls remain explicitly marked `SPARE`.)*
 
 ---
 
-## 4. Complete I2C Bus Map (Zero Collisions)
+## 4. Complete I2C Bus Map (Zero Multi-Master, Zero Collisions, Full Power-Off Isolation)
 
-All 21 active interrupt inputs use strictly unique `IRQn` channels (`0, 6..16, 20, 23..29, 31`), and all 3 hardware `IIC` buses have zero 7-bit address collisions:
+All 21 active interrupt inputs use strictly unique `IRQn` channels (`0, 6..16, 20, 23..29, 31`), and all 4 I2C buses (`I2C_PD_LOCAL` + 3 single-master MCU `IIC` buses) have zero 7-bit address collisions and explicit isolation on every power-gated target:
 
-| Bus | MCU Peripheral | Pins (SCL / SDA) | Speed | Pull-Up Rail / R | Devices (7-bit Address) |
+| Bus | Controller / Peripheral | Pins (SCL / SDA) | Speed | Pull-Up Rail / R | Devices (7-bit Address) & Isolation |
 | --- | --- | --- | --- | --- | --- |
-| `I2C_PWR` | `IIC2_A` | `P709/P16` (`SCL2_A*1`) / `P708/N12` (`SDA2_A*1`) | 400 kHz (100 kHz SMBus compat) | `+3V3_MCU` / 2.2k | `0x20` `TPS25751SRSMR`, `0x55` `BQ28Z610DRZR-R1` (alt `0x36` `MAX17261`), `0x63` `LM3644YFFR`, `0x68` `TPS651851RSLR` (alt `0x48`), `0x6B` `BQ25798RQMR` (shared w/ `TPS25751 I2Cm` via multi-master/proxy) |
-| `I2C_SENS` | `IIC0_A` | `P410/K13` (`SCL0_A*1`) / `P409/R16` (`SDA0_A*1`) | 400 kHz | `+3V3_MCU` / 3.3k (+ 1.8 V 4.7k on TP side) | `0x18` `LIS2DTW12TR`, `0x24` `TT21100-56LQI44` (1.8 V translated), `0x42` `XU316` (fw-defined target, isolated when off), `0x44` `OPT4001DTSR`, `0x48` `ES9039Q2M` |
-| `IIC1_CAM` | `IIC1_A` | `P512/P13` (`SCL1_A*1`) / `P511/U15` (`SDA1_A*1`) | 400 kHz (`ICFER.FMPE=1`) | `+3V3_MCU` / 1.5k (Pcam 5C) | `0x3C` `OV5640 / Pcam 5C` |
+| `I2C_PD_LOCAL` | `TPS25751SRSMR` (`I2Cc` only, private) | Local to PD + Chg + EEPROM | 400 kHz | `TPS25751 LDO_3V3` / 2.2k | `0x50` `CAT24C512WI-GT3` (patch EEPROM), `0x6B` `BQ25798RQMR` (RA8P1 uses `I2Cr`/`I2Cw` proxy via `0x20`) |
+| `I2C_PWR` | `RA8P1 IIC2_A` (single-master) | `P709/P16` (`SCL2_A*1`) / `P708/N12` (`SDA2_A*1`) | 400 kHz | `+3V3_MCU` / 2.2k | `0x20` `TPS25751SRSMR I2Ct`, `0x33` `TPS61052DRCT`, `0x36` `MAX17261METD+T` (alt `0x55` `BQ28Z610`), `0x68` `TPS651851RSLR` (isolated via `TCA9517ADGKR`, `EN=PERIPH_5V_EN`) |
+| `I2C_SENS` | `RA8P1 IIC0_A` (single-master) | `P410/K13` (`SCL0_A*1`) / `P409/R16` (`SDA0_A*1`) | 400 kHz | `+3V3_MCU` / 3.3k | `0x18` `LIS2DTW12TR`, `0x44` `OPT4001DTSR` (`+3V3_MCU` trunk); `0x24` `TT21100` (1.8 V behind `PCA9306DCUR`, `EN=TP_PWR_EN`); `0x42` `XU316` & `0x48` `ES9039Q2M` (`+3V3_AUDIO_DIG` behind `TCA9517ADGKR`, `EN=AUDIO_DIG_EN`) |
+| `IIC1_CAM` | `RA8P1 IIC1_A` (single-master) | `P512/P13` (`SCL1_A*1`) / `P511/U15` (`SDA1_A*1`) | 400 kHz (`ICFER.FMPE=1`) | `+3V3_MCU` / 1.5k (Pcam 5C) | `0x3C` `OV5640 / Pcam 5C` (onboard `GTL2002` isolation gated by `CAM_3V3`; optional `0x0C` VCM AF reserved) |
 
 ---
 
@@ -144,7 +145,8 @@ All 21 active interrupt inputs use strictly unique `IRQn` channels (`0, 6..16, 2
 
 1. **24.000 MHz Main Oscillator (`Y1`, Murata `XRCGB24M000F3M19R0`):**
    - Pins: `P212/K17` (`EXTAL`), `P213/K16` (`XTAL`); `CL = 6 pF`, `C35 = C36 = 8 pF` NP0 (`TDK C1005NP01H080D050BA`), assumed `C_stray = 2 pF`, `ESR <= 100 ohm`, `drive <= 300 uW`.
-   - Feeds RA8P1 `PLL1`/`PLL2` -> CPU0/CPU1, MRAM, `SDRAMC` (`PA15`), `OSPI0` (`P808`), `GLCDC` (`P515`), `SDHI0/SDHI1`, `USBHS`, `IIC0/1/2`, `SCI0/SCI5`, `GPT10`.
+   - Feeds RA8P1 `PLL1`/`PLL2` -> CPU0/CPU1, MRAM, `SDRAMC` (`PA15`), `OSPI0` (`P808`), `GLCDC` (`P515`), `SDHI0/SDHI1`, `USBHS`, `IIC0/1/2`, `SCI0/SCI5`, `GPT2/10/12/13`.
+   - Separate dedicated `24.000 MHz` crystal feeds `USB2512B-AEZG` (`+3V3_USB`).
 2. **32.768 kHz Sub-Oscillator (`Y2`, Abracon `ABS07-LR-32.768KHZ-6-1-T`):**
    - Pins: `P215/L17` (`XCIN`), `P214/L16` (`XCOUT`), `VBATT` (`M16`, `+3V3_AON`); `CL = 6 pF`, `C37 = C38 = 4 pF` NP0 (`TDK C1005NP01H040C050BA`), assumed `C_stray = 4 pF`, `SOMCR.SODRV = 10b` (low-power mode 2).
 3. **45.1584 MHz / 49.152 MHz Audio Master Clock Bank (`+3V3_AUDIO_DIG`):**
@@ -163,4 +165,4 @@ Run from the repository root:
 python scripts/check_pinmux.py
 ```
 
-Expected: exit code `0`, confirming 289/289 balls, Table 1.17 exact token compliance, 21 unique IRQs (6 `-DS` deep-standby wake), 3 I2C buses with 0 collisions, 0 dead Rev 1 drops, and 100% agreement with `specs/specialty_modules.json` and `specs/power_budget.json`.
+Expected: exit code `0`, confirming 289/289 balls, Table 1.17 exact token compliance, 21 unique IRQs (6 `-DS` deep-standby wake), 7 unique `GTIOC*` channels, 4 I2C buses (0 multi-master collisions, 5 power-gated targets explicitly isolated), 0 dead Rev 1 drops, and 100% bidirectional parity with `specs/specialty_modules.json` and `specs/power_budget.json`.

@@ -3,17 +3,22 @@
 
 Parses docs/reference/ra8p1_bga289_mipi.txt directly (Sections 1, 2, and 3)
 and enforces:
-  1. Exact 289-ball accounting (199 port balls + 90 dedicated/power balls), zero duplicates.
+  1. Exact 289-ball accounting (199 port balls + 90 dedicated/power balls), zero duplicates,
+     and exact Table 1.17 token list match.
   2. Exact ball <-> port mapping matching Sections 1, 2, and 3 of the authority file.
   3. Every claimed peripheral/timer/IRQ/video/exbus function token and IRQ channel
-     actually exists on that ball in Table 1.17.
+     actually exists on that ball in Table 1.17, with zero GTIOC timer collisions.
   4. Strictly unique IRQ channel numbers across all assigned interrupt inputs, and
      verified -DS deep-standby wake capability on Power, Page, Volume, and Hall Cover pins.
-  5. Zero 7-bit I2C address collisions per bus (including documented alt addresses).
-  6. Zero dead Rev 1 dropped interfaces (CEU front camera, SPI NAND / SCI4_C, IT8951,
-     speakers, or 5.5 V TPS63806).
-  7. 100% cross-spec consistency with specs/specialty_modules.json and
-     specs/power_budget.json.
+  5. GLCDC + GPT hybrid & epdiy-style DMA-to-port EPD feasibility (same port for D0..D7,
+     GTIOC13A on EPD_CKV instead of impossible LCD_TCON2_B, GTIOC fallback on EPD_CKH).
+  6. Zero multi-master I2C bus collisions (TPS25751 I2Cc isolated on I2C_PD_LOCAL with
+     CAT24C512 0x50 + BQ25798 0x6B; zero 7-bit address collisions per bus).
+  7. Every power-gated I2C target explicitly declares its bus isolator, power_domain,
+     and valid MCU enable_signal (preventing unpowered ~0.3V bus clamping).
+  8. Zero dead Rev 1 / retired interfaces (CEU, NAND, SCI4_C, IT8951, TPS63806,
+     SPEAKER, LM3644, TS3USB221, USB_MUX_SEL, FLASH_HWEN, FLASH_TORCH_EN).
+  9. Bidirectional parity with specs/specialty_modules.json and specs/power_budget.json.
 """
 
 from __future__ import annotations
@@ -118,6 +123,10 @@ def parse_bga289_authority(path: Path) -> tuple[dict[str, dict], dict[str, str]]
     return balls, p2b
 
 
+def norm_hex(addr: str) -> str:
+    return f"0x{int(addr, 16):02X}"
+
+
 def check_pinmux() -> int:
     errors: list[str] = []
 
@@ -129,10 +138,11 @@ def check_pinmux() -> int:
     port_entries = pinmux_doc.get("pinmux", [])
     ded_entries = pinmux_doc.get("power_and_dedicated_balls", [])
 
-    # 1. Exact ball & port coverage, zero duplicates
+    # 1. Exact ball & port coverage, zero duplicates, Table 1.17 token parity
     seen_balls: list[str] = []
     seen_ports: list[str] = []
     signal_map: dict[str, dict] = {}
+    gtioc_owners: dict[str, str] = {}
 
     for entry in port_entries:
         b = entry["ball"]
@@ -153,7 +163,13 @@ def check_pinmux() -> int:
         if p2b[p] != b:
             errors.append(f"Port-to-ball mismatch for '{sig}': {p} is ball {p2b[p]} in Table 1.17, got {b}")
 
-        valid_tokens = set(balls[b]["tokens"])
+        auth_tokens = balls[b]["tokens"]
+        valid_tokens = set(auth_tokens)
+        if "table_1_17_tokens" in entry and entry["table_1_17_tokens"] != auth_tokens:
+            errors.append(
+                f"Cached table_1_17_tokens mismatch on {sig} ({p}/{b}): "
+                f"json={entry['table_1_17_tokens']} vs Table 1.17={auth_tokens}"
+            )
         if func not in GPIO_GENERIC_FUNCTIONS and func not in valid_tokens:
             errors.append(
                 f"Function '{func}' for {sig} ({p}/{b}) NOT in Table 1.17 tokens {sorted(valid_tokens)}"
@@ -162,6 +178,10 @@ def check_pinmux() -> int:
             errors.append(
                 f"IRQ '{irq}' for {sig} ({p}/{b}) NOT in Table 1.17 tokens {sorted(valid_tokens)}"
             )
+        if func.startswith("GTIOC"):
+            if func in gtioc_owners:
+                errors.append(f"Duplicate GPT channel '{func}' on '{gtioc_owners[func]}' and '{sig}'")
+            gtioc_owners[func] = sig
 
     for entry in ded_entries:
         b = entry["ball"]
@@ -225,19 +245,33 @@ def check_pinmux() -> int:
                 f"Signal '{sig}' on {entry['port']}/{entry['ball']} lacks verified IRQ*-DS in Table 1.17"
             )
 
-    # 3. I2C bus checks: pin functions + zero 7-bit address collisions per bus
+    # 3. I2C bus checks: zero multi-master, private I2C_PD_LOCAL, isolation for power-gated targets
     i2c_buses = pinmux_doc.get("i2c_buses", {})
     pinmux_i2c_lookup: dict[tuple[str, str], dict] = {}
+
+    if "I2C_PD_LOCAL" not in i2c_buses:
+        errors.append("Missing private 'I2C_PD_LOCAL' bus for TPS25751 I2Cc <-> CAT24C512 + BQ25798")
+
     for bus_name, bus_info in i2c_buses.items():
-        for line_role in ("scl", "sda"):
-            pin = bus_info[line_role]
-            b = pin["ball"]
-            p = pin["port"]
-            fn = pin["function"]
-            if p2b.get(p) != b:
-                errors.append(f"I2C {bus_name} {line_role}: port {p} != ball {b}")
-            if fn not in balls[b]["tokens"]:
-                errors.append(f"I2C {bus_name} {line_role}: {fn} not in Table 1.17 for {p}/{b}")
+        if bus_info.get("multi_master") is not False:
+            errors.append(f"I2C bus '{bus_name}' must explicitly enforce multi_master=false")
+
+        bus_type = bus_info.get("bus_type")
+        if bus_type == "mcu_hardware_iic":
+            for line_role in ("scl", "sda"):
+                pin = bus_info[line_role]
+                b = pin["ball"]
+                p = pin["port"]
+                fn = pin["function"]
+                if p2b.get(p) != b:
+                    errors.append(f"I2C {bus_name} {line_role}: port {p} != ball {b}")
+                if fn not in balls[b]["tokens"]:
+                    errors.append(f"I2C {bus_name} {line_role}: {fn} not in Table 1.17 for {p}/{b}")
+        elif bus_type == "private_controller_local":
+            if bus_info.get("mcu_peripheral") is not None:
+                errors.append(f"Private local bus '{bus_name}' must not attach to an MCU peripheral")
+        else:
+            errors.append(f"I2C bus '{bus_name}' missing valid bus_type")
 
         used_addrs: dict[int, str] = {}
         for dev in bus_info.get("devices", []):
@@ -250,7 +284,8 @@ def check_pinmux() -> int:
                     f"({used_addrs[primary_addr]} vs {dev['device']})"
                 )
             used_addrs[primary_addr] = dev["device"]
-            pinmux_i2c_lookup[(bus_name, dev["address_7bit"].upper())] = dev
+            pinmux_i2c_lookup[(bus_name, norm_hex(dev["address_7bit"]))] = dev
+
             for alt in dev.get("alt_addresses_7bit", []):
                 alt_val = int(alt, 16)
                 if alt_val in used_addrs:
@@ -260,7 +295,54 @@ def check_pinmux() -> int:
                     )
                 used_addrs[alt_val] = f"{dev['device']} (alt)"
 
-    # 4. Zero dead Rev 1 drops in active pinmux
+            vcm_res = dev.get("reserved_optional_vcm_7bit")
+            if vcm_res:
+                vcm_val = int(vcm_res, 16)
+                if vcm_val in used_addrs:
+                    errors.append(
+                        f"I2C reserved VCM address collision on {bus_name}: {vcm_res}"
+                    )
+                used_addrs[vcm_val] = f"{dev['device']} (reserved VCM)"
+
+            # Power-gated target isolation enforcement
+            if "power_domain" not in dev or not isinstance(dev.get("power_gated"), bool):
+                errors.append(
+                    f"I2C device {dev['device']} on {bus_name} must declare 'power_domain' and boolean 'power_gated'"
+                )
+            elif dev["power_gated"]:
+                iso = dev.get("isolator")
+                en_sig = dev.get("enable_signal")
+                if not iso or str(iso).strip().lower() in ("none", "null"):
+                    errors.append(
+                        f"Power-gated I2C device {dev['device']} ({dev['address_7bit']}) on {bus_name} "
+                        "lacks an explicit 'isolator' to prevent unpowered bus clamping"
+                    )
+                if not en_sig or en_sig not in signal_map:
+                    errors.append(
+                        f"Power-gated I2C device {dev['device']} ({dev['address_7bit']}) on {bus_name} "
+                        f"enable_signal '{en_sig}' missing from active pinmux"
+                    )
+
+    # Enforce TPS25751 I2Cc isolation & no BQ25798/CAT24C512 on RA8P1 I2C_PWR
+    if ("I2C_PD_LOCAL", "0x50") not in pinmux_i2c_lookup or ("I2C_PD_LOCAL", "0x6B") not in pinmux_i2c_lookup:
+        errors.append("I2C_PD_LOCAL must host both CAT24C512 (0x50) and BQ25798 (0x6B)")
+    if ("I2C_PWR", "0x6B") in pinmux_i2c_lookup or ("I2C_PWR", "0x50") in pinmux_i2c_lookup:
+        errors.append("BQ25798 (0x6B) / EEPROM (0x50) must NOT sit on RA8P1 I2C_PWR (multi-master collision)")
+
+    # Enforce mandatory power-gated targets declare power_gated=True + isolator
+    mandatory_isolated = [
+        ("I2C_SENS", "0x24"),  # TT21100 1.8V
+        ("I2C_SENS", "0x42"),  # XU316 +3V3_AUDIO_DIG
+        ("I2C_SENS", "0x48"),  # ES9039Q2M +3V3_AUDIO_DIG
+        ("I2C_PWR", "0x68"),   # TPS651851 +5V0_PERIPH
+        ("IIC1_CAM", "0x3C"),  # OV5640 CAM_3V3
+    ]
+    for key in mandatory_isolated:
+        dev = pinmux_i2c_lookup.get(key)
+        if not dev or not dev.get("power_gated") or not dev.get("isolator"):
+            errors.append(f"Switched-domain I2C device {key} must be marked power_gated=true with isolator")
+
+    # 4. Zero dead Rev 1 drops / retired signals in active pinmux
     forbidden_patterns = [
         r"\bCEU_",
         r"\bNAND_",
@@ -269,6 +351,11 @@ def check_pinmux() -> int:
         r"\bIT8951\b",
         r"\bTPS63806\b",
         r"\bSPEAKER\b",
+        r"\bLM3644\b",
+        r"\bTS3USB221\b",
+        r"\bUSB_MUX_SEL\b",
+        r"\bFLASH_HWEN\b",
+        r"\bFLASH_TORCH_EN\b",
     ]
     for entry in port_entries:
         if entry["subsystem"] == "spare":
@@ -276,10 +363,11 @@ def check_pinmux() -> int:
         blob = f"{entry['signal']} {entry['function']} {entry['subsystem']}"
         for pat in forbidden_patterns:
             if re.search(pat, blob, re.IGNORECASE):
-                errors.append(f"Dead Rev 1 dropped signal/part matched '{pat}' in {entry['signal']}")
+                errors.append(f"Dead/retired Rev 1 signal or part matched '{pat}' in {entry['signal']}")
 
-    # 5. Cross-check specs/power_budget.json coverage
+    # 5. Bidirectional cross-check with specs/power_budget.json
     pb_gpios = power_doc["control_and_i2c_contract"]["gpio_signals"]
+    pb_gpio_names = {g["signal"] for g in pb_gpios}
     for g in pb_gpios:
         sig = g["signal"]
         if sig not in signal_map:
@@ -290,10 +378,24 @@ def check_pinmux() -> int:
             if g["direction"] == "output_pwm" and not signal_map[sig]["function"].startswith("GTIOC"):
                 errors.append(f"PWM signal '{sig}' must map to GTIOC*, got {signal_map[sig]['function']}")
 
+    # Reverse check: every power_2s / frontlight / TPS651851 / flash enable in pinmux is in power_budget
+    pm_power_sigs = {
+        e["signal"]
+        for e in port_entries
+        if e["subsystem"] in ("power_2s", "frontlight")
+        or e["signal"] in ("FLASH_STROBE", "CAM_PWR_EN", "TP_PWR_EN", "SD_PWR_EN", "WIFI_PWR_EN",
+                           "BT_PWR_EN", "XU_CORE_EN", "AUDIO_DIG_EN", "AUDIO_AUX_EN",
+                           "AUDIO_DESK_EN", "AUDIO_HP_RAIL_SEL",
+                           "EPD_WAKEUP", "EPD_PWRUP", "EPD_PWRGOOD", "EPD_INT_N", "EPD_VCOM_CTRL")
+    }
+    missing_in_pb = sorted(pm_power_sigs - pb_gpio_names)
+    if missing_in_pb:
+        errors.append(f"Power/control pinmux GPIOs missing from power_budget.json: {missing_in_pb}")
+
     pb_i2c = power_doc["control_and_i2c_contract"]["i2c_devices"]
     pb_i2c_lookup: dict[tuple[str, str], dict] = {}
     for dev in pb_i2c:
-        key = (dev["bus"], dev["i2c_address_7bit"].upper())
+        key = (dev["bus"], norm_hex(dev["i2c_address_7bit"]))
         if key in pb_i2c_lookup:
             errors.append(f"Duplicate I2C entry {key} in power_budget.json")
         pb_i2c_lookup[key] = dev
@@ -312,10 +414,10 @@ def check_pinmux() -> int:
                 f"ra8p1_pinmux.json I2C device {pm_dev['device']} {key} missing from power_budget.json"
             )
 
-    # 6. Cross-check specs/specialty_modules.json coverage
+    # 6. Bidirectional cross-check with specs/specialty_modules.json
     mods = specialty_doc["modules"]
 
-    # 6a. EPD 17 signals + TPS651851
+    # 6a. EPD 17 signals + GLCDC/GPT/epdiy DMA-to-port feasibility + TPS651851
     epd_panel = mods["display_epd_touch_frontlight"]["display_panel"]
     epd_expected = (
         [f"EPD_D{i}" for i in range(8)]
@@ -326,18 +428,31 @@ def check_pinmux() -> int:
     for sig in epd_expected:
         if sig not in signal_map:
             errors.append(f"Missing EPD signal '{sig}' required by ED060KHE")
+        else:
+            # Verify not input-only port (P200/P214/P215) so GPIO/DMA-to-port fallback works
+            if signal_map[sig]["port"] in ("P200", "P214", "P215"):
+                errors.append(f"EPD signal '{sig}' mapped to input-only port {signal_map[sig]['port']}")
+    d_ports = {signal_map[f"EPD_D{idx}"]["port"][:2] for idx in range(8) if f"EPD_D{idx}" in signal_map}
+    if d_ports != {"P9"}:
+        errors.append(f"EPD_D0..D7 must reside on Port 9 for atomic PCNTR3 DMA-to-port fallback, got {d_ports}")
     for idx in range(8):
         fn = signal_map[f"EPD_D{idx}"]["function"]
         if fn != f"LCD_DATA{idx}_B":
             errors.append(f"EPD_D{idx} expected LCD_DATA{idx}_B, got {fn}")
+    if "GTIOC13A" not in balls[signal_map["EPD_CKH"]["ball"]]["tokens"]:
+        errors.append("EPD_CKH ball must support GTIOC13A for epdiy DMA-to-port fallback")
+    if signal_map["EPD_CKV"]["function"] != "GTIOC13A":
+        errors.append(
+            f"EPD_CKV must use GTIOC13A (GLCDC only has STHA/STHB H-TCONs), got {signal_map['EPD_CKV']['function']}"
+        )
 
-    tps_addr = epd_panel["host_pmic"]["i2c_address_7bit"].upper()
+    tps_addr = norm_hex(epd_panel["host_pmic"]["i2c_address_7bit"])
     if ("I2C_PWR", tps_addr) not in pinmux_i2c_lookup:
         errors.append(f"TPS651851 ({tps_addr}) missing on I2C_PWR")
 
-    # 6b. Touch TT21100 (1.8V translated)
+    # 6b. Touch TT21100 (1.8V isolated + translated)
     tp = mods["display_epd_touch_frontlight"]["touch_panel"]
-    tp_addr = tp["i2c_address_7bit"].upper()
+    tp_addr = norm_hex(tp["i2c_address_7bit"])
     if ("I2C_SENS", tp_addr) not in pinmux_i2c_lookup:
         errors.append(f"Touch TT21100 ({tp_addr}) missing on I2C_SENS")
     if tp["level_translation_required_for_3v3_host"]:
@@ -357,11 +472,18 @@ def check_pinmux() -> int:
         if sig not in signal_map:
             errors.append(f"FSC-BT1058 required signal '{sig}' missing")
 
-    # 6e. Rear Camera Pcam 5C (OV5640)
+    # 6e. Rear Camera Pcam 5C (OV5640 + optional 0x0C VCM reservation)
     cam = mods["rear_camera_csi2"]
-    cam_addr = cam["interface"]["i2c_sccb"]["i2c_address_7bit"].upper()
+    cam_sccb = cam["interface"]["i2c_sccb"]
+    cam_addr = norm_hex(cam_sccb["i2c_address_7bit"])
     if ("IIC1_CAM", cam_addr) not in pinmux_i2c_lookup:
         errors.append(f"Rear camera ({cam_addr}) missing on IIC1_CAM")
+    elif cam_sccb.get("optional_vcm_reserved_7bit"):
+        pm_vcm = norm_hex(pinmux_i2c_lookup[("IIC1_CAM", cam_addr)].get("reserved_optional_vcm_7bit", "0x00"))
+        if pm_vcm != norm_hex(cam_sccb["optional_vcm_reserved_7bit"]):
+            errors.append(
+                f"Camera reserved VCM mismatch: pinmux={pm_vcm} vs specialty_modules={cam_sccb['optional_vcm_reserved_7bit']}"
+            )
     if not i2c_buses.get("IIC1_CAM", {}).get("icfer_fmpe"):
         errors.append("IIC1_CAM must set icfer_fmpe=true for Pcam 5C 1.5k pull-ups")
     if pinmux_doc["clock_tree"]["camera_clock"]["host_mclk_required"] != cam["interface"]["host_mclk_required"]:
@@ -373,6 +495,25 @@ def check_pinmux() -> int:
     if ded_fns.get("VCC18_MIPI") != "+1V8_MIPI_HOST":
         errors.append(f"VCC18_MIPI must be +1V8_MIPI_HOST, got {ded_fns.get('VCC18_MIPI')}")
 
+    # 6f. USB2512B-AEZG 2-port HS Hub & Headphone Amp stage
+    if "usb_c_hs_hub" in mods:
+        for hub_sig in mods["usb_c_hs_hub"].get("control_signals", {}):
+            if hub_sig not in signal_map:
+                errors.append(f"USB2512B hub signal '{hub_sig}' missing from pinmux")
+    if "headphone_amplifier_stage" in mods:
+        for amp_sig in ("AUDIO_DESK_EN", "AUDIO_HP_RAIL_SEL", "AUDIO_GAIN_SEL", "AUDIO_MUTE_RELAY_N", "AUDIO_FAULT_N"):
+            if amp_sig not in signal_map:
+                errors.append(f"Headphone amp control signal '{amp_sig}' missing from pinmux")
+
+    # 6g. specialty_modules.json i2c_devices_summary parity
+    sm_i2c_addrs = {norm_hex(d["i2c_address_7bit"]): d for d in specialty_doc.get("i2c_devices_summary", [])}
+    pm_all_addrs = {addr: dev for (_, addr), dev in pinmux_i2c_lookup.items()}
+    for addr, sm_dev in sm_i2c_addrs.items():
+        if addr not in pm_all_addrs:
+            errors.append(f"specialty_modules.json i2c_devices_summary {addr} missing from ra8p1_pinmux.json")
+        elif abs(pm_all_addrs[addr]["voltage_v"] - sm_dev["bus_voltage_v"]) > 0.01:
+            errors.append(f"specialty_modules.json voltage mismatch on {addr}")
+
     if errors:
         print(f"PINMUX VALIDATION FAILED ({len(errors)} errors):")
         for e in errors:
@@ -382,13 +523,17 @@ def check_pinmux() -> int:
     active_ports = sum(1 for e in port_entries if e["subsystem"] != "spare")
     spare_ports = sum(1 for e in port_entries if e["subsystem"] == "spare")
     total_i2c_devs = sum(len(b["devices"]) for b in i2c_buses.values())
+    isolated_cnt = sum(
+        1 for b in i2c_buses.values() for d in b.get("devices", []) if d.get("power_gated")
+    )
     print(
         "PINMUX VALIDATION PASS: "
         f"289/289 balls verified ({active_ports} active + {spare_ports} spare ports + {len(ded_entries)} dedicated), "
         f"{len(irq_owners)} unique IRQs ({len(mandatory_ds_wake)} -DS wake), "
-        f"{len(i2c_buses)} I2C buses / {total_i2c_devs} devices (0 collisions), "
+        f"{len(gtioc_owners)} unique GTIOCs, "
+        f"{len(i2c_buses)} I2C buses / {total_i2c_devs} devices (0 multi-master, 0 collisions, {isolated_cnt} power-gated isolated), "
         f"{len(pb_gpios)}/{len(pb_gpios)} power_budget GPIOs covered, "
-        f"100% specialty_modules.json & Table 1.17 match."
+        f"100% specialty_modules.json, power_budget.json & Table 1.17 match."
     )
     return 0
 

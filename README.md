@@ -6,10 +6,13 @@ All schematic sheets, math verification scripts, `ngspice` testbenches, and PCB 
 
 ## Repository Layout
 
-- `docs/phase0/` — Locked Phase 0 engineering specifications:
+- `docs/phase0/` — Locked Phase 0 engineering specifications & trade-study audits:
   - [`specialty_modules.md`](docs/phase0/specialty_modules.md) — Qty-1 module sourcing verification, datasheets, pinouts, and incoming-inspection gates (`RA8HW-76`)
+  - [`audit_modules_and_audio.md`](docs/phase0/audit_modules_and_audio.md) — Display, camera ISP/AF, lossless BT, USB 2.0 HS hub vs. mux, and headphone amp alternatives audit (`RA8HW-76`)
   - [`rev1_requirements_and_power_budget.md`](docs/phase0/rev1_requirements_and_power_budget.md) — Rev 1 electrical contract, 2S LiPo + USB-C PD rail tree, runtime, and thermal budget (`RA8HW-77`)
-  - [`ra8p1_pinmux_and_clocks.md`](docs/phase0/ra8p1_pinmux_and_clocks.md) — Complete 289-BGA `R7KA8P1KFLCAC#UC0` pinmux, 3-bus I2C map, and clock tree (`RA8HW-78`)
+  - [`audit_power_and_thermal.md`](docs/phase0/audit_power_and_thermal.md) — Handheld thermal model (`4.8 K/W`), `TPS3700` UVLO bias fix, `MAX17261` 2S gauge, `TPS25751` + `CAT24C512`, and `TPS61052` QFN flash audit (`RA8HW-77`)
+  - [`ra8p1_pinmux_and_clocks.md`](docs/phase0/ra8p1_pinmux_and_clocks.md) — Complete 289-BGA `R7KA8P1KFLCAC#UC0` pinmux, 4-bus I2C map, and clock tree (`RA8HW-78`)
+  - [`audit_pinmux_and_interfaces.md`](docs/phase0/audit_pinmux_and_interfaces.md) — GLCDC/DMA EPD drive verification, private `I2C_PD_LOCAL`, and unpowered I2C bus isolation audit (`RA8HW-78`)
 - `docs/reference/` — Verbatim Renesas Table 1.17 BGA289 pinout authority ([`ra8p1_bga289_mipi.txt`](docs/reference/ra8p1_bga289_mipi.txt)).
 - `specs/` — Machine-readable design contracts (`specialty_modules.json`, `power_budget.json`, `ra8p1_pinmux.json`) cross-checked automatically.
 - `scripts/` — Reproducible verification scripts:
