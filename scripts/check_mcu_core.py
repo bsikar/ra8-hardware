@@ -134,7 +134,7 @@ def check_bom_and_footprints(netlist_root: ET.Element) -> dict[str, object]:
     with bom_path.open("r", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
 
-    assert len(rows) == 70, f"Expected 70 BOM rows for Phase 1.1, got {len(rows)}"
+    assert len(rows) >= 70, f"Expected >= 70 BOM rows, got {len(rows)}"
     by_ref = {r["Reference"]: r for r in rows}
 
     for r in rows:

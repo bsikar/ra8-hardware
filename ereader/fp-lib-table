@@ -21,4 +21,11 @@
 		(options "")
 		(descr "Timing project-local footprints")
 	)
+	(lib
+		(name "Phase1_Memory")
+		(type "KiCad")
+		(uri "${KIPRJMOD}/../libs/footprints/Phase1_Memory.pretty")
+		(options "")
+		(descr "Phase 1 Memory & microSD footprints")
+	)
 )

@@ -11,7 +11,7 @@
 		(company "ra8-hardware")
 	)
 	(lib_symbols)
-	(text "RA8P1 E-READER & AUDIOPHILE DAP — REV 1 (PHASE 1.1: RA8HW-79)"
+	(text "RA8P1 E-READER & AUDIOPHILE DAP — REV 1 (EPIC 1 / PHASE 1: RA8HW-71)"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects
@@ -23,7 +23,7 @@
 		)
 		(uuid "023f4914-df49-4ef4-b2e2-f8b0e743c5f5")
 	)
-	(text "Phase 1.1 Scope (RA8HW-79): MCU Core Power, I/O & Analog Supplies, Clocks/Reset/SWD Debug, and Full 289-BGA Pinmux.\nTemporary PWR_FLAG markers are placed on +3V3_MCU, +3V3_AON, and GND until Phase 2 (RA8HW-82..84) power sheets are added.\nDownstream Phase 1.2-4 subsystem sheets (SDRAM, NOR, microSD, 2S Power, EPD, Touch, FL, Radio, Camera, Audio) are staged in YouTrack RA8HW-80..92."
+	(text "Phase 1 Scope (RA8HW-71 / RA8HW-79..81): MCU Core/Supplies/Clocks/Pinmux + 64 MiB SDRAM + 128 MiB Octal NOR + microSD.\nTemporary PWR_FLAG markers remain on +3V3_MCU, +3V3_AON, +3V3_SYS, and GND until Phase 2 (RA8HW-72) power sources arrive.\nDownstream Phase 2-4 subsystem sheets are stacked in subsequent Epic PRs (RA8HW-72..74)."
 		(exclude_from_sim no)
 		(at 20.32 30.48 0)
 		(effects
@@ -210,6 +210,96 @@
 			(project "ereader_rev1"
 				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
 					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 289.56 55.88)
+		(size 111.76 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "72aa1696-cab6-4c25-b9eb-ca39c4eac171")
+		(property "Sheetname" "External 64 MiB 32-bit SDRAM"
+			(at 289.56 54.61 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "sdram.kicad_sch"
+			(at 289.56 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 289.56 106.68)
+		(size 111.76 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "1921b298-6284-4a65-b589-43d568716983")
+		(property "Sheetname" "External 128 MiB Octal NOR Flash"
+			(at 289.56 105.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "nor_flash.kicad_sch"
+			(at 289.56 138.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "7")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 157.48)
+		(size 111.76 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "a31f12cb-9be8-47c2-8390-d2c7fbcdc6ba")
+		(property "Sheetname" "Removable microSD Storage"
+			(at 25.4 156.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "microsd.kicad_sch"
+			(at 25.4 189.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "8")
 				)
 			)
 		)
