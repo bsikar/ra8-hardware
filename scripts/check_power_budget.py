@@ -5,12 +5,15 @@ Cross-checks specs/power_budget.json against specs/specialty_modules.json and
 verifies:
   1. Zero 5.5 V-max regulators on 2S VSYS (6.0-8.8 V).
   2. Every rail's converter headroom, current cap, and cascade budget.
-  3. TPS3808G01 2S UVLO divider worst-case corners (> 6.0 V pack cutoff).
+  3. TPS3700DDCR 2S UVLO divider worst-case corners (> 6.0 V pack cutoff,
+     explicitly bounding I_SENSE <= +/-25 nA + PCB surface-leakage margin).
   4. TPS651851 EPD HV rail absolute-max span (VGH - VGL <= 45 V).
   5. Battery runtime math across all portable operating modes.
-  6. Class-AB balanced desktop audio math, PD wattage margins, charge-shedding,
-     and 35 C ambient enclosure thermal equilibrium.
-  7. Zero 7-bit I2C address collisions per bus and globally.
+  6. Class-AB balanced desktop audio math (2x OPA1656 + 8x BUF634A), PD wattage
+     margins, charge-shedding, realistic handheld R_theta_ca (4.5-6.0 K/W),
+     and continuous 0 dBFS sine vs real music crest-factor (10-12 dB) thermals.
+  7. Zero 7-bit I2C address collisions per bus and globally, plus private
+     I2C_PD_LOCAL separation for TPS25751 I2Cc <-> BQ25798 + CAT24C512.
 
 Usage:
     python scripts/check_power_budget.py
@@ -70,7 +73,18 @@ def check_specialty_module_alignment(pb: dict, sm: dict) -> None:
     assert rails["CAM_3V3"]["max_current_a"] * 1000.0 >= cam_rails["CAM_3V3"]["max_current_ma"]
     assert rails["+1V8_MIPI_HOST"]["max_current_a"] * 1000.0 >= cam_rails["VCC18_MIPI_HOST"]["max_current_ma"]
 
-    print("[PASS] Specialty module rail alignment (EPD, Touch, FL, BT, Camera)")
+    # USB 2.0 HS Hub (USB2512B-AEZG)
+    hub_rails = {r["name"]: r for r in mods["usb_c_hs_hub"]["rails"]}
+    assert rails["+3V3_USB"]["max_current_a"] * 1000.0 >= hub_rails["USB_HUB_3V3"]["max_current_ma"]
+    assert abs(rails["+3V3_USB"]["nominal_v"] - hub_rails["USB_HUB_3V3"]["voltage_v"]) < 1e-6
+
+    # Desktop Balanced Headphone Amp (2x OPA1656IDR + 8x BUF634AIDR)
+    desk_amp = mods["headphone_amplifier_stage"]["desktop_balanced_stage"]
+    desk_32 = next(m for m in pb["operating_modes"] if m["name"] == "desktop_balanced_32ohm_1p5w")
+    assert math.isclose(desk_32["bias_per_leg_ma"], desk_amp["iq_breakdown_ma"]["per_btl_leg"], abs_tol=0.1)
+    assert math.isclose(desk_32["pout_per_ch_w"], desk_amp["rated_desktop_targets"]["load_32ohm"]["target_power_w_per_ch"], abs_tol=0.01)
+
+    print("[PASS] Specialty module rail alignment (EPD, Touch, FL, BT, Camera, USB Hub, HP Amp)")
 
 
 def check_rails_and_headroom(pb: dict) -> None:
@@ -122,6 +136,7 @@ def check_rails_and_headroom(pb: dict) -> None:
     # Realistic worst simultaneous +3V3_SYS (without 200ms camera flash + max radio + max XU316 all at exact peak)
     sys33_typical_heavy_a = (
         rails["+3V3_MCU"]["allocated_peak_a"]
+        + rails["+3V3_USB"]["allocated_peak_a"]
         + rails["+3V3_SD"]["allocated_peak_a"]
         + rails["+3V3_RADIO"]["allocated_peak_a"]
         + rails["+3V3_EPD"]["allocated_peak_a"]
@@ -161,30 +176,61 @@ def check_rails_and_headroom(pb: dict) -> None:
 
 
 def check_2s_supervisor_corners(pb: dict) -> None:
-    """Verify TPS3808G01 2S UVLO trip corners exceed 6.0 V pack cutoff."""
+    """Verify TPS3700DDCR 2S UVLO divider worst-case corners with I_SENSE & PCB leakage."""
     sup = pb["control_and_i2c_contract"]["power_supervisor_divider"]
     r_top = sup["r_top_ohm"]
     r_bot = sup["r_bot_ohm"]
     vref = sup["vref_v"]
     vref_tol = sup["vref_tol"]
-    r_corner = ((1.0 - sup["r_tol"]) * (1.0 - sup["r_tc_ppm_c"] * 1e-6 * 100.0),
-                (1.0 + sup["r_tol"]) * (1.0 + sup["r_tc_ppm_c"] * 1e-6 * 100.0))
+    vhys_typ = sup["vhys_typ_v"]
+    vhys_max = sup["vhys_max_v"]
+    i_bias = sup["i_sense_max_a"]
+    r_pcb_leak = sup["pcb_leakage_margin_ohm"]
 
-    trips = [
-        vr * (1.0 + (r_top * ft) / (r_bot * fb)) + ileak * r_top * ft
-        for vr, ft, fb, ileak in product(
-            (vref * (1.0 - vref_tol), vref * (1.0 + vref_tol)),
-            r_corner,
-            r_corner,
-            (-25e-9, 25e-9),
-        )
-    ]
+    r_corner = (
+        (1.0 - sup["r_tol"]) * (1.0 - sup["r_tc_ppm_c"] * 1e-6 * 100.0),
+        (1.0 + sup["r_tol"]) * (1.0 + sup["r_tc_ppm_c"] * 1e-6 * 100.0),
+    )
+
+    # Divider current must be >= 1000x max IC bias current (10x above TI SLVA450 100x floor)
+    v_fall_nom = (vref - vhys_typ) * (1.0 + r_top / r_bot)
+    v_rise_nom = vref * (1.0 + r_top / r_bot)
+    i_div_nom = v_fall_nom / (r_top + r_bot)
+    assert i_div_nom >= 1000.0 * i_bias, (
+        f"Divider current {i_div_nom*1e6:.2f} uA < 1000x I_SENSE_max ({1000*i_bias*1e6:.2f} uA)"
+    )
+    assert i_bias * r_top <= 0.005, (
+        f"I_SENSE * R_top error {i_bias * r_top * 1e3:.2f} mV exceeds 5 mV ceiling"
+    )
+
+    trips = []
+    for vr, vhys, ft, fb, ileak, rflux in product(
+        (vref * (1.0 - vref_tol), vref * (1.0 + vref_tol)),
+        (0.003, vhys_max),
+        r_corner,
+        r_corner,
+        (-i_bias, i_bias),
+        (math.inf, r_pcb_leak),
+    ):
+        r_t_eff = r_top * ft
+        if math.isfinite(rflux):
+            r_t_eff = (r_t_eff * rflux) / (r_t_eff + rflux)
+        r_b_eff = r_bot * fb
+        v_trip = (vr - vhys) * (1.0 + r_t_eff / r_b_eff) + ileak * r_t_eff
+        trips.append(v_trip)
+
     vmin, vmax = min(trips), max(trips)
-    vnom = vref * (1.0 + r_top / r_bot)
-    assert math.isclose(vnom, sup["nominal_trip_v"], rel_tol=1e-6)
-    assert vmin > sup["pack_cutoff_v"], f"2S UVLO min {vmin:.4f} V <= pack cutoff {sup['pack_cutoff_v']} V"
+    assert math.isclose(v_rise_nom, sup["nominal_rising_v"], rel_tol=1e-4)
+    assert math.isclose(v_fall_nom, sup["nominal_trip_v"], rel_tol=1e-4)
+    assert vmin > sup["pack_cutoff_v"] + 0.15, (
+        f"2S UVLO min {vmin:.4f} V too close to pack cutoff {sup['pack_cutoff_v']} V"
+    )
     assert vmax < pb["battery_pack"]["nominal_voltage_v"] - 0.5, f"2S UVLO max {vmax:.4f} V too high"
-    print(f"[PASS] TPS3808G01 2S UVLO corners: nom={vnom:.4f} V, range=[{vmin:.4f}, {vmax:.4f}] V > 6.00 V")
+    print(
+        f"[PASS] {sup['ic']} 2S UVLO corners ({r_top/1e3:.0f}k/{r_bot/1e3:.0f}k, Idiv={i_div_nom*1e6:.1f}uA): "
+        f"fall_nom={v_fall_nom:.4f} V, range=[{vmin:.4f}, {vmax:.4f}] V > {sup['pack_cutoff_v']:.2f} V "
+        f"(I_SENSE*Rtop={i_bias*r_top*1e3:.2f} mV)"
+    )
 
 
 def check_battery_modes(pb: dict) -> None:
@@ -220,65 +266,90 @@ def check_battery_modes(pb: dict) -> None:
 
 
 def check_desktop_audio_pd_thermal(pb: dict) -> None:
-    """Validate Class-AB balanced audio math, PD margins, and 35 C thermal equilibrium."""
+    """Validate Class-AB balanced audio math, PD margins, and realistic handheld 35 C thermals."""
     therm = pb["thermal_model"]
+    rth = therm["enclosure_r_theta_ca_k_per_w"]
+    assert rth >= 4.5, f"Unrealistic handheld enclosure R_theta_ca={rth} K/W (< 4.5 K/W)"
     pd_profiles = {p["name"]: p for p in pb["usb_pd_and_wetport"]["pd_profiles"]}
 
-    print("  USB-PD Desktop Audio & Thermal Matrix (Tamb = 35 C):")
+    print(f"  USB-PD Desktop Audio & Thermal Matrix (R_theta_ca = {rth:.1f} K/W, Tamb = {therm['ambient_max_c']:.0f} C):")
     for mode in pb["operating_modes"]:
         if mode["power_source"] != "usb_pd_15v_or_20v":
             continue
         vs = mode["rail_magnitude_v"]
         rl = mode["load_ohm"]
         p_ch = mode["pout_per_ch_w"]
+        cf_db = mode["crest_factor_db"]
         iq_leg = mode["bias_per_leg_ma"] / 1000.0
         eta_hp = mode["amp_dc_eff_conv"]
         dig_vsys_w = mode["digital_and_dac_vsys_w"]
         eta_chg = mode["charger_eff"]
 
         vrms_diff = math.sqrt(p_ch * rl)
-        vpk_leg = vrms_diff * math.sqrt(2.0) / 2.0
-        ip_load = vrms_diff * math.sqrt(2.0) / rl
+        vpk_diff = vrms_diff * math.sqrt(2.0)
+        vpk_leg = vpk_diff / 2.0
+        ip_load = vpk_diff / rl
         headroom = vs - vpk_leg
         assert headroom >= 2.5, f"{mode['name']} leg headroom {headroom:.2f} V < 2.5 V"
 
-        # 4 BTL legs: Pdc_sig = 8 * Vs * Ip / pi; Pbias = 4 * 2 * Vs * Iq_leg
-        p_dc_sig = 8.0 * vs * ip_load / math.pi
         p_bias = 4.0 * 2.0 * vs * iq_leg
-        p_dc_amp = p_dc_sig + p_bias
-        p_heat_amp = p_dc_amp - 2.0 * p_ch
 
-        hp_vsys_w = p_dc_amp / eta_hp
-        total_vsys_w = hp_vsys_w + dig_vsys_w
-        pd_in_no_chg_w = total_vsys_w / eta_chg
+        # 1. Continuous 0 dBFS sine wave (3.01 dB CF)
+        p_dc_sig_sine = 8.0 * vs * ip_load / math.pi
+        p_dc_amp_sine = p_dc_sig_sine + p_bias
+        pd_in_sine_w = (p_dc_amp_sine / eta_hp + dig_vsys_w) / eta_chg
+        heat_sine_w = pd_in_sine_w - 2.0 * p_ch
+        t_case_sine_c = therm["ambient_max_c"] + heat_sine_w * rth
 
-        # Heat inside enclosure excludes 2 * p_ch delivered to external headphones
-        heat_total_w = pd_in_no_chg_w - 2.0 * p_ch
-        t_case_c = therm["ambient_max_c"] + heat_total_w * therm["enclosure_r_theta_ca_k_per_w"]
-        assert t_case_c <= therm["max_continuous_case_temp_c"], (
-            f"{mode['name']} case temp {t_case_c:.2f} C > {therm['max_continuous_case_temp_c']} C"
+        # 2. Real music program (crest_factor_db peak-to-RMS, Laplace audio PDF E[|i|] = Irms / sqrt(2))
+        cf_lin = 10.0 ** (cf_db / 20.0)
+        i_rms_music = ip_load / cf_lin
+        p_avg_ch_music = (i_rms_music ** 2) * rl
+        p_dc_sig_music = 4.0 * vs * (i_rms_music / math.sqrt(2.0))
+        p_dc_amp_music = p_dc_sig_music + p_bias
+        pd_in_music_w = (p_dc_amp_music / eta_hp + dig_vsys_w) / eta_chg
+        heat_music_w = pd_in_music_w - 2.0 * p_avg_ch_music
+        t_case_music_35c = therm["ambient_max_c"] + heat_music_w * rth
+        t_case_music_25c = therm["ambient_nominal_c"] + heat_music_w * rth
+
+        assert t_case_music_35c <= therm["max_continuous_case_temp_c"], (
+            f"{mode['name']} music T_case@35C {t_case_music_35c:.2f} C > {therm['max_continuous_case_temp_c']} C"
         )
+        if not mode["continuous_sine_requires_thermal_foldback"]:
+            assert t_case_sine_c <= therm["max_continuous_case_temp_c"], (
+                f"{mode['name']} sine T_case@35C {t_case_sine_c:.2f} C > {therm['max_continuous_case_temp_c']} C"
+            )
+        else:
+            # Verify thermal foldback to +/-5.0 V portable mode (~0.35 W/ch max sine) returns T_case <= 55 C
+            ip_fb = math.sqrt(2.0 * 0.35 / rl)
+            p_dc_fb = 8.0 * 5.0 * ip_fb / math.pi + 4.0 * 2.0 * 5.0 * 0.0026
+            pd_fb = (p_dc_fb / 0.85 + dig_vsys_w) / eta_chg
+            t_foldback_35c = therm["ambient_max_c"] + (pd_fb - 0.70) * rth
+            assert t_foldback_35c <= therm["max_continuous_case_temp_c"], (
+                f"{mode['name']} foldback T_case {t_foldback_35c:.2f} C > 55 C"
+            )
 
-        # Verify PD margins at 15V/3A (45W) with full charge, 20V/3A (60W), and 9V/3A (27W) shed
-        p45_margin = pd_profiles["PD_15V_3A"]["max_power_w"] - (pd_in_no_chg_w + pd_profiles["PD_15V_3A"]["max_charge_w"])
-        p60_margin = pd_profiles["PD_20V_3A"]["max_power_w"] - (pd_in_no_chg_w + pd_profiles["PD_20V_3A"]["max_charge_w"])
-        p27_margin = pd_profiles["PD_9V_3A"]["max_power_w"] - (pd_in_no_chg_w + pd_profiles["PD_9V_3A"]["max_charge_w"])
-        assert p45_margin > 3.0, f"{mode['name']} 45W PD margin too low: {p45_margin:.2f} W"
+        # Verify PD margins even against continuous sine peak envelope
+        p45_margin = pd_profiles["PD_15V_3A"]["max_power_w"] - (pd_in_sine_w + pd_profiles["PD_15V_3A"]["max_charge_w"])
+        p60_margin = pd_profiles["PD_20V_3A"]["max_power_w"] - (pd_in_sine_w + pd_profiles["PD_20V_3A"]["max_charge_w"])
+        p27_margin = pd_profiles["PD_9V_3A"]["max_power_w"] - (pd_in_sine_w + pd_profiles["PD_9V_3A"]["max_charge_w"])
+        assert p45_margin > 5.0, f"{mode['name']} 45W PD margin too low: {p45_margin:.2f} W"
         assert p60_margin > 10.0, f"{mode['name']} 60W PD margin too low: {p60_margin:.2f} W"
-        assert p27_margin > 1.0, f"{mode['name']} 27W PD shed margin too low: {p27_margin:.2f} W"
+        assert p27_margin > 5.0, f"{mode['name']} 27W PD shed margin too low: {p27_margin:.2f} W"
 
+        fb_tag = "foldback->±5V" if mode["continuous_sine_requires_thermal_foldback"] else "cont-safe"
         print(
             f"    - {mode['name']:28s}: ±{vs:4.1f}V, {vrms_diff:5.2f}Vrms, "
-            f"Pheat={heat_total_w:5.2f}W, Tcase={t_case_c:4.1f}C, "
-            f"PD_in={pd_in_no_chg_w:5.2f}W, 45W_marg={p45_margin:4.2f}W"
+            f"Music({cf_db:.0f}dB): Pht={heat_music_w:4.2f}W T35={t_case_music_35c:4.1f}C T25={t_case_music_25c:4.1f}C | "
+            f"Sine: Pht={heat_sine_w:4.2f}W T35={t_case_sine_c:4.1f}C ({fb_tag}), 45W_marg={p45_margin:4.2f}W"
         )
 
     assert pd_profiles["USB_5V_3A"]["desktop_hp_allowed"] is False
-    print("[PASS] Desktop balanced Class-AB, PD wattage margin, and 35 C thermal checks")
+    print("[PASS] Desktop balanced Class-AB, PD wattage margin, and realistic 4.8 K/W thermal checks")
 
 
 def check_i2c_and_drops(pb: dict) -> None:
-    """Verify zero 7-bit I2C collisions and explicit Rev 1 drop documentation."""
+    """Verify zero 7-bit I2C collisions, private I2C_PD_LOCAL separation, and Rev 1 drops."""
     devs = pb["control_and_i2c_contract"]["i2c_devices"]
     by_bus: dict[str, set[str]] = {}
     global_addrs: dict[str, str] = {}
@@ -293,12 +364,19 @@ def check_i2c_and_drops(pb: dict) -> None:
         )
         global_addrs[addr] = d["device"]
 
+    assert ("I2C_PD_LOCAL", "0x50") in {(d["bus"], d["i2c_address_7bit"].lower()) for d in devs}, (
+        "Mandatory TPS25751 boot EEPROM (0x50) missing from I2C_PD_LOCAL"
+    )
+    assert ("I2C_PD_LOCAL", "0x6b") in {(d["bus"], d["i2c_address_7bit"].lower()) for d in devs}, (
+        "BQ25798 (0x6B) must reside on private I2C_PD_LOCAL, not RA8P1 I2C_PWR"
+    )
+
     drops_text = " ".join(pb["rev1_drops"]).lower()
     for required_drop in ("speaker", "ceu", "nand", "it8951", "waveshare", "7.6 w", "tps63806"):
         assert required_drop in drops_text, f"Missing Rev 1 drop record for {required_drop!r}"
     assert pb["purchasing_authorized"] is False
 
-    print(f"[PASS] I2C map ({len(devs)} devices across {len(by_bus)} buses, zero collisions) & Rev 1 drops")
+    print(f"[PASS] I2C map ({len(devs)} devices across {len(by_bus)} buses, private I2C_PD_LOCAL, zero collisions) & Rev 1 drops")
 
 
 def main() -> int:

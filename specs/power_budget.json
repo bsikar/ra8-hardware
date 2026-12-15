@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "issue": "RA8HW-77",
   "phase": "phase0",
-  "updated_date": "2026-12-14",
+  "updated_date": "2026-12-15",
   "purchasing_authorized": false,
   "supersedes_articles": ["RA8HW-A-47", "RA8HW-A-29", "RA8HW-A-64"],
   "sourcing_rule": {
@@ -41,32 +41,76 @@
       "hardware_open_short_inhibit": true
     },
     "fuel_gauge_and_protector": {
-      "primary_ic": "BQ28Z610DRZR-R1",
-      "manufacturer": "Texas Instruments",
-      "role": "2S Impedance Track fuel gauge + primary 2S protector + cell balancing (high-side CHG/DSG FETs)",
-      "i2c_address_7bit": "0x55",
+      "primary_architecture": "Prototype-friendly zero-programmer 2S gauge + standalone primary 2S FET protector + secondary OV & cell balancer",
+      "primary_ic": "MAX17261METD+T",
+      "manufacturer": "Analog Devices / Maxim",
+      "package": "14-TDFN (3x3 mm)",
+      "role": "2S ModelGauge m5 EZ fuel gauge (host-configured over I2C 0x36; zero EV2400 or ChemID profiling required)",
+      "i2c_address_7bit": "0x36",
       "sense_resistor_mohm": 10.0,
-      "digikey_qty1_verified": true,
-      "alternative_pair": {
-        "fuel_gauge": "MAX17261METD+T",
-        "fuel_gauge_i2c_7bit": "0x36",
-        "protector": "BQ29209DRBR",
-        "digikey_qty1_verified": true
+      "digikey_mouser_qty1_verified": true,
+      "qty1_price_usd": 5.85,
+      "primary_protector": {
+        "mpn": "S-8252AAG-M6T1U",
+        "manufacturer": "ABLIC Inc.",
+        "package": "SOT-23-6",
+        "role": "Hardware 2S primary OV (4.300 V) / UV (2.800 V) / OCD (0.150 V across dual low-side N-FETs ~25-30 mOhm -> ~5.0-6.0 A) / SCD (0.500 V, 280 us)",
+        "zero_programmer_required": true,
+        "digikey_qty1_verified": true,
+        "qty1_price_usd": 2.36
+      },
+      "secondary_ov_and_balancer": {
+        "mpn": "BQ29209DRBR",
+        "manufacturer": "Texas Instruments",
+        "package": "8-VSON (3x3 mm)",
+        "role": "4.30 V secondary OV protection + automatic 15 mA passive 2S cell balancing (does NOT provide UV/OCD/SCD on its own)",
+        "digikey_mouser_qty1_verified": true,
+        "qty1_price_usd": 1.07
+      },
+      "production_alternative_single_chip": {
+        "mpn": "BQ28Z610DRZR-R1",
+        "manufacturer": "Texas Instruments",
+        "i2c_address_7bit": "0x55",
+        "notes": "Requires TI EV2400 + bqStudio ChemID/golden-image programming; retained as high-volume production alternative",
+        "digikey_mouser_qty1_verified": true,
+        "qty1_price_usd": 4.56
       }
     }
   },
   "usb_pd_and_wetport": {
-    "receptacle_standard": "USB Type-C (USB 2.0 HS data + USB-PD 3.x SPR sink)",
+    "receptacle_standard": "USB Type-C (USB 2.0 HS data via USB2512B-AEZG 2-port hub + USB-PD 3.x SPR sink)",
+    "usb_data_sharing": {
+      "mpn": "USB2512B-AEZG",
+      "manufacturer": "Microchip Technology",
+      "role": "2-port USB 2.0 HS hub allowing simultaneous RA8P1 USBHS (Port 1) + XMOS XU316 UAC2 (Port 2) over one USB-C cable (replaces TS3USB221 mux)",
+      "supply_rail": "+3V3_USB (+3V3_SYS)",
+      "max_current_ma": 70.0,
+      "digikey_mouser_qty1_verified": true,
+      "qty1_price_usd": 1.76
+    },
     "pd_controller": {
       "mpn": "TPS25751SRSMR",
       "manufacturer": "Texas Instruments",
       "package": "32-VQFN (4x4 mm)",
       "i2c_target_address_7bit": "0x20",
       "i2c_target_selectable_range": ["0x20", "0x21", "0x22", "0x23"],
-      "i2c_controller_target_device": "BQ25798RQMR (0x6B)",
+      "i2c_controller_bus": "I2C_PD_LOCAL (private I2Cc bus pulled up to TPS25751 LDO_3V3; multi-controller forbidden per datasheet)",
+      "i2c_controller_target_devices": ["CAT24C512WI-GT3 (0x50)", "BQ25798RQMR (0x6B)"],
+      "boot_patch_eeprom": {
+        "mpn": "CAT24C512WI-GT3",
+        "manufacturer": "onsemi",
+        "package": "8-SOIC",
+        "i2c_address_7bit": "0x50",
+        "bus": "I2C_PD_LOCAL",
+        "mandatory_for_dead_battery_and_wetport": true,
+        "digikey_qty1_verified": true,
+        "qty1_price_usd": 0.86
+      },
       "liquid_detection_pins": ["GPIO4/LD1", "GPIO5/LD2"],
       "liquid_detection_register": "0x98 (SLVUCR8 Rev B)",
-      "digikey_mouser_qty1_verified": true
+      "liquid_detection_external_network": "100 kOhm pull-up to LDO_3V3 + 1 MOhm pull-down to GND + external biasing FETs per SLVSH93/SLVUCR8",
+      "digikey_mouser_qty1_verified": true,
+      "qty1_price_usd": 2.66
     },
     "port_protection_ic": {
       "mpn": "TPD6S300ARUKR",
@@ -139,7 +183,7 @@
       "efficiency": 0.446,
       "iq_ua": 5.0,
       "always_on": true,
-      "consumers": ["LM66100DCKR -> AON_HOLD", "LTC2954ITS8-1", "TPS3808G01DBVR", "74LVC1G14GW,125", "TPS25751SRSMR VIN_3V3"]
+      "consumers": ["LM66100DCKR -> AON_HOLD", "LTC2954ITS8-1", "TPS3700DDCR (1.8-18V)", "74LVC1G14GW,125", "TPS25751SRSMR VIN_3V3"]
     },
     "+3V3_SYS": {
       "nominal_v": 3.3,
@@ -151,12 +195,12 @@
       "regulator_vin_min_v": 3.8,
       "regulator_vin_max_v": 30.0,
       "max_current_a": 3.0,
-      "allocated_peak_a": 2.15,
+      "allocated_peak_a": 2.22,
       "efficiency": 0.91,
       "iq_ua": 12.0,
       "enable_signal": "MAIN_PWR_EN",
       "replaces": "TPS63806YFFR (5.5 V max, incompatible with 2S VSYS)",
-      "consumers": ["+3V3_MCU", "+3V3_SD", "+3V3_RADIO", "+3V3_EPD", "+3V3_TP", "+3V3_AUDIO_DIG", "+0V9_XU316", "LM3644YFFR", "+1V8_MIPI_HOST"]
+      "consumers": ["+3V3_MCU", "+3V3_USB", "+3V3_SD", "+3V3_RADIO", "+3V3_EPD", "+3V3_TP", "+3V3_AUDIO_DIG", "+0V9_XU316", "TPS61052DRCT", "+1V8_MIPI_HOST"]
     },
     "+3V3_MCU": {
       "nominal_v": 3.3,
@@ -172,6 +216,21 @@
       "efficiency": 0.99,
       "iq_ua": 0.0,
       "consumers": ["RA8P1 (VCC/VCC2/VCC_DCDC/AVCC_MIPI/VCC_USB)", "AS4C16M32SC-7TIN SDRAM", "S28HL01GTFPBHI030 Octal NOR", "LIS2DTW12TR", "OPT4001DTSR", "DRV5032FADBZR", "5 Buttons"]
+    },
+    "+3V3_USB": {
+      "nominal_v": 3.3,
+      "min_v": 3.15,
+      "max_v": 3.45,
+      "source": "+3V3_SYS",
+      "regulator_mpn": "Direct / Ferrite",
+      "regulator_type": "Filtered_Domain",
+      "regulator_vin_min_v": 3.0,
+      "regulator_vin_max_v": 3.6,
+      "max_current_a": 0.15,
+      "allocated_peak_a": 0.070,
+      "efficiency": 0.99,
+      "iq_ua": 0.0,
+      "consumers": ["USB2512B-AEZG 2-port USB 2.0 HS Hub (60 mA typ / 70 mA max active)"]
     },
     "+3V3_SD": {
       "nominal_v": 3.3,
@@ -258,15 +317,15 @@
       "min_v": 3.10,
       "max_v": 3.45,
       "source": "+3V3_SYS",
-      "regulator_mpn": "LM3644YFFR (fed from +3V3_SYS, VIN 2.5-5.5 V)",
+      "regulator_mpn": "TPS61052DRCT (10-VSON 3x3mm, ACTIVE; replaces 0.4mm DSBGA LM3644YFFR)",
       "regulator_type": "Boost_LED_Driver",
       "regulator_vin_min_v": 2.5,
-      "regulator_vin_max_v": 5.5,
-      "max_current_a": 1.00,
+      "regulator_vin_max_v": 6.0,
+      "max_current_a": 1.20,
       "allocated_peak_a": 0.60,
-      "efficiency": 0.85,
-      "iq_ua": 1.0,
-      "enable_signal": "FLASH_HWEN / STROBE / TORCH (I2C 0x63)",
+      "efficiency": 0.88,
+      "iq_ua": 0.3,
+      "enable_signal": "FLASH_STROBE -> FLASH_SYNC (100k PD; ENVM 100k PD; I2C 0x33 POR default shutdown)",
       "consumers": ["Rear Flash/Torch High-CRI LED (100 mA torch, 500 mA 200ms flash)"]
     },
     "+1V8_SYS": {
@@ -452,7 +511,7 @@
       "efficiency": 0.909,
       "iq_ua": 2000.0,
       "enable_signal": "AUDIO_AUX_EN",
-      "consumers": ["ES9039Q2M AVCC/AVDD/VCCA (via 3.3V LDO)", "OPA1612 I/V & LPF (+5V)", "OPA1622 IEM stage (+5V)"]
+      "consumers": ["ES9039Q2M AVCC/AVDD/VCCA (via 3.3V LDO)", "OPA1612 I/V & LPF (+5V)", "2x OPA1622IDRCR IEM stage (+5V, 10.4 mA total)"]
     },
     "-5V0_AUDIO": {
       "nominal_v": -5.0,
@@ -468,7 +527,7 @@
       "efficiency": 0.909,
       "iq_ua": 2000.0,
       "enable_signal": "AUDIO_AUX_EN",
-      "consumers": ["OPA1612 I/V & LPF (-5V)", "OPA1622 IEM stage (-5V)"]
+      "consumers": ["OPA1612 I/V & LPF (-5V)", "2x OPA1622IDRCR IEM stage (-5V, 10.4 mA total)"]
     },
     "+12V0_HP": {
       "nominal_v": 12.0,
@@ -484,7 +543,7 @@
       "efficiency": 0.88,
       "iq_ua": 1500.0,
       "enable_signal": "AUDIO_DESK_EN (gated by PD_PWR_GOOD >= 9V/15V)",
-      "consumers": ["Desktop balanced headphone amp positive rail (selectable 8.5V low-Z / 12.0V high-Z)"]
+      "consumers": ["2x OPA1656IDR + 8x BUF634AIDR desktop balanced stage (+rail: ±8.5V low-Z / ±12.0V high-Z, 27.6 mA total Iq)"]
     },
     "-12V0_HP": {
       "nominal_v": -12.0,
@@ -500,7 +559,7 @@
       "efficiency": 0.86,
       "iq_ua": 1500.0,
       "enable_signal": "AUDIO_DESK_EN (gated by PD_PWR_GOOD >= 9V/15V)",
-      "consumers": ["Desktop balanced headphone amp negative rail (selectable -8.5V low-Z / -12.0V high-Z)"]
+      "consumers": ["2x OPA1656IDR + 8x BUF634AIDR desktop balanced stage (-rail: ±8.5V low-Z / ±12.0V high-Z, 27.6 mA total Iq)"]
     }
   },
   "operating_modes": [
@@ -640,77 +699,94 @@
       "min_runtime_hours": null
     },
     {
-      "name": "desktop_balanced_32ohm_2w",
-      "description": "USB-PD desktop balanced mode: 2.0 W/ch @ 32 ohm (both ch, ±8.5 V low-Z rail step, XU316 + ES9039Q2M)",
+      "name": "desktop_balanced_32ohm_1p5w",
+      "description": "USB-PD desktop balanced mode: 1.5 W/ch peak music @ 32 ohm (both ch, ±8.5 V low-Z rail step, 2x OPA1656 + 8x BUF634A, USB2512B + XU316 + ES9039Q2M; continuous 0 dBFS sine requires thermal foldback)",
       "power_source": "usb_pd_15v_or_20v",
       "min_pd_profile": "PD_15V_3A",
       "rail_magnitude_v": 8.5,
       "load_ohm": 32.0,
-      "pout_per_ch_w": 2.0,
-      "bias_per_leg_ma": 20.0,
+      "pout_per_ch_w": 1.5,
+      "crest_factor_db": 12.0,
+      "bias_per_leg_ma": 6.9,
       "amp_dc_eff_conv": 0.87,
-      "digital_and_dac_vsys_w": 2.25,
-      "charger_eff": 0.93
+      "digital_and_dac_vsys_w": 1.55,
+      "charger_eff": 0.93,
+      "continuous_sine_requires_thermal_foldback": true
     },
     {
       "name": "desktop_balanced_300ohm_400mw",
-      "description": "USB-PD desktop balanced mode: 400 mW/ch @ 300 ohm (both ch, ±12.0 V high-Z rail step, XU316 + ES9039Q2M)",
+      "description": "USB-PD desktop balanced mode: 400 mW/ch @ 300 ohm (both ch, ±12.0 V high-Z rail step, 2x OPA1656 + 8x BUF634A, USB2512B + XU316 + ES9039Q2M)",
       "power_source": "usb_pd_15v_or_20v",
       "min_pd_profile": "PD_15V_3A",
       "rail_magnitude_v": 12.0,
       "load_ohm": 300.0,
       "pout_per_ch_w": 0.40,
-      "bias_per_leg_ma": 20.0,
+      "crest_factor_db": 12.0,
+      "bias_per_leg_ma": 6.9,
       "amp_dc_eff_conv": 0.87,
-      "digital_and_dac_vsys_w": 2.25,
-      "charger_eff": 0.93
+      "digital_and_dac_vsys_w": 1.55,
+      "charger_eff": 0.93,
+      "continuous_sine_requires_thermal_foldback": false
     },
     {
       "name": "desktop_balanced_300ohm_500mw",
-      "description": "USB-PD desktop balanced mode: 500 mW/ch @ 300 ohm (both ch, ±12.0 V high-Z rail step, XU316 + ES9039Q2M)",
+      "description": "USB-PD desktop balanced mode: 500 mW/ch @ 300 ohm (both ch, ±12.0 V high-Z rail step, 2x OPA1656 + 8x BUF634A, USB2512B + XU316 + ES9039Q2M)",
       "power_source": "usb_pd_15v_or_20v",
       "min_pd_profile": "PD_15V_3A",
       "rail_magnitude_v": 12.0,
       "load_ohm": 300.0,
       "pout_per_ch_w": 0.50,
-      "bias_per_leg_ma": 20.0,
+      "crest_factor_db": 12.0,
+      "bias_per_leg_ma": 6.9,
       "amp_dc_eff_conv": 0.87,
-      "digital_and_dac_vsys_w": 2.25,
-      "charger_eff": 0.93
+      "digital_and_dac_vsys_w": 1.55,
+      "charger_eff": 0.93,
+      "continuous_sine_requires_thermal_foldback": false
     }
   ],
   "thermal_model": {
     "ambient_max_c": 35.0,
-    "enclosure_r_theta_ca_k_per_w": 2.0,
-    "max_continuous_case_temp_c": 56.0,
-    "max_silicon_junction_temp_c": 85.0,
+    "ambient_nominal_c": 25.0,
+    "enclosure_r_theta_ca_k_per_w": 4.8,
+    "enclosure_r_theta_ca_range_k_per_w": [4.5, 6.0],
+    "max_continuous_case_temp_c": 55.0,
+    "thermal_foldback_board_temp_c": 50.0,
+    "max_silicon_junction_temp_c": 125.0,
     "max_battery_charge_temp_c": 45.0,
-    "notes": "Assumes internal aluminum/copper heat-spreading chassis plate (~2.0 K/W case-to-ambient in still 35 C air). Continuous desktop 2.0 W/ch @ 32 ohm requires adaptive ±8.5 V low-Z rail step; fixed ±12 V at 32 ohm increases heat above 13 W (>60 C case) and triggers thermal step-back."
+    "music_program_crest_factor_db": 12.0,
+    "notes": "Realistic 6-inch handheld aluminum-backed enclosure (~112x154 mm, poorly conducting front E Ink glass stack) has R_theta_ca = 4.5-6.0 K/W (4.8 K/W nominal; replaces unrealistic 2.0 K/W). 300 ohm @ 400-500 mW/ch stays <= 52.6 C even on continuous 0 dBFS sine. 32 ohm @ 1.5 W/ch peak stays <= 54.9 C on 12 dB crest-factor music at 35 C ambient (<= 46.7 C at 25 C ambient for 10 dB CF), while sustained continuous 0 dBFS sine triggers automatic thermal foldback to ±5.0 V portable rails."
   },
   "control_and_i2c_contract": {
     "power_supervisor_divider": {
-      "ic": "TPS3808G01DBVR",
-      "vref_v": 0.405,
-      "vref_tol": 0.02,
-      "r_top_ohm": 1470000.0,
-      "r_bot_ohm": 100000.0,
+      "ic": "TPS3700DDCR",
+      "vref_v": 0.400,
+      "vref_tol": 0.010,
+      "vhys_typ_v": 0.0055,
+      "vhys_max_v": 0.010,
+      "i_sense_max_a": 25e-9,
+      "pcb_leakage_margin_ohm": 50000000.0,
+      "r_top_ohm": 154000.0,
+      "r_bot_ohm": 10000.0,
       "r_tol": 0.001,
       "r_tc_ppm_c": 25.0,
-      "nominal_trip_v": 6.3585,
-      "pack_cutoff_v": 6.0
+      "nominal_rising_v": 6.5600,
+      "nominal_trip_v": 6.4698,
+      "pack_cutoff_v": 6.0,
+      "notes": "Replaces TPS3808G01DBVR (0 shelf stock in live check) and 1.47 MOhm / 100 kOhm high-Z divider. 154k/10k draws 39.5 uA (>1500x 25 nA bias), bounding bias+PCB leakage shift to <25 mV."
     },
     "i2c_devices": [
-      {"device": "TPS25751SRSMR (USB-PD + Wet Port)", "bus": "I2C_PWR", "i2c_address_7bit": "0x20", "voltage_v": 3.3, "notes": "Target addr strapped via ADCIN1/ADCIN2; also acts as I2Cm master to BQ25798 0x6B"},
-      {"device": "BQ28Z610DRZR-R1 (2S Fuel Gauge & Protector)", "bus": "I2C_PWR", "i2c_address_7bit": "0x55", "voltage_v": 3.3, "notes": "Alternative MAX17261METD+T uses 0x36"},
-      {"device": "LM3644YFFR (Rear Flash/Torch LED Driver)", "bus": "I2C_PWR", "i2c_address_7bit": "0x63", "voltage_v": 3.3, "notes": "Hardware HWEN/TORCH/STROBE pull-downs for default-off"},
+      {"device": "CAT24C512WI-GT3 (TPS25751 Patch EEPROM)", "bus": "I2C_PD_LOCAL", "i2c_address_7bit": "0x50", "voltage_v": 3.3, "notes": "Private local bus to TPS25751 I2Cc (LDO_3V3 pull-up); mandatory for dead-battery & wet-port boot"},
+      {"device": "BQ25798RQMR (2S Buck-Boost Charger)", "bus": "I2C_PD_LOCAL", "i2c_address_7bit": "0x6B", "voltage_v": 3.3, "notes": "Private local bus to TPS25751 I2Cc (zero multi-master); RA8P1 accesses via TPS25751 I2Ct I2Cr/I2Cw 4CC proxy"},
+      {"device": "TPS25751SRSMR (USB-PD + Wet Port I2Ct)", "bus": "I2C_PWR", "i2c_address_7bit": "0x20", "voltage_v": 3.3, "notes": "Target addr strapped via ADCIN1/ADCIN2; proxies BQ25798 via I2Cr/I2Cw"},
+      {"device": "TPS61052DRCT (Rear Flash/Torch LED Driver)", "bus": "I2C_PWR", "i2c_address_7bit": "0x33", "voltage_v": 3.3, "notes": "10-VSON 3x3mm ACTIVE (replaces 0.4mm DSBGA LM3644YFFR 0x63); ENVM & FLASH_SYNC 100k PD"},
+      {"device": "MAX17261METD+T (2S ModelGauge m5 EZ Fuel Gauge)", "bus": "I2C_PWR", "i2c_address_7bit": "0x36", "voltage_v": 3.3, "notes": "Host-initialized over I2C (zero EV2400 needed); prod alt BQ28Z610 uses 0x55"},
       {"device": "TPS651851RSLR (EPD HV PMIC)", "bus": "I2C_PWR", "i2c_address_7bit": "0x68", "voltage_v": 3.3, "notes": "Also supports factory-alt 0x48; default 0x68"},
-      {"device": "BQ25798RQMR (2S Buck-Boost Charger)", "bus": "I2C_PWR", "i2c_address_7bit": "0x6B", "voltage_v": 3.3, "notes": "Shared with TPS25751 I2Cm; verify arbitration/muxing in pinmux"},
       {"device": "LIS2DTW12TR (3-axis Accel)", "bus": "I2C_SENS", "i2c_address_7bit": "0x18", "voltage_v": 3.3, "notes": "SA0=GND -> 0x18 (0x19 if VDD)"},
-      {"device": "TT21100-56LQI44 (Capacitive Touch)", "bus": "I2C_SENS", "i2c_address_7bit": "0x24", "voltage_v": 1.8, "notes": "Requires 1.8V <-> 3.3V bidirectional I2C translator"},
-      {"device": "XU316-1024-QF60B-C24 (Control I2C Target, fw-defined)", "bus": "I2C_SENS", "i2c_address_7bit": "0x42", "voltage_v": 3.3, "notes": "Firmware-assigned I2C target address; isolated via level translator/buffer when +0V9/+1V8/+3V3_AUDIO_DIG off"},
+      {"device": "TT21100-56LQI44 (Capacitive Touch)", "bus": "I2C_SENS", "i2c_address_7bit": "0x24", "voltage_v": 1.8, "notes": "Isolated behind PCA9306DCUR (1.8V <-> 3.3V, EN=TP_PWR_EN)"},
+      {"device": "XU316-1024-QF60B-C24 (Control I2C Target, fw-defined)", "bus": "I2C_SENS", "i2c_address_7bit": "0x42", "voltage_v": 3.3, "notes": "Isolated behind TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN)"},
       {"device": "OPT4001DTSR (Ambient Light Sensor)", "bus": "I2C_SENS", "i2c_address_7bit": "0x44", "voltage_v": 3.3, "notes": "ADDR=GND -> 0x44 (0x45..0x47 selectable)"},
-      {"device": "ES9039Q2M (Stereo Audio DAC)", "bus": "I2C_SENS", "i2c_address_7bit": "0x48", "voltage_v": 3.3, "notes": "ADDR1=GND, ADDR0=GND -> 0x48"},
-      {"device": "OV5640 / Pcam 5C (Rear Camera)", "bus": "IIC1_CAM", "i2c_address_7bit": "0x3C", "voltage_v": 3.3, "notes": "Dedicated IIC1 with ICFER.FMPE=1 per Pcam 5C 1.5k pull-ups"}
+      {"device": "ES9039Q2M (Stereo Audio DAC)", "bus": "I2C_SENS", "i2c_address_7bit": "0x48", "voltage_v": 3.3, "notes": "Isolated behind TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN)"},
+      {"device": "OV5640 / Pcam 5C (Rear Camera)", "bus": "IIC1_CAM", "i2c_address_7bit": "0x3C", "voltage_v": 3.3, "notes": "Dedicated IIC1 with ICFER.FMPE=1 per Pcam 5C 1.5k pull-ups; optional 0x0C AF VCM reserved"}
     ],
     "gpio_signals": [
       {"signal": "POWER_BUTTON_N", "direction": "input_irq_ds", "domain_v": 3.3, "source": "LTC2954ITS8-1 INT# (open-drain, pull-up +3V3_MCU)"},
@@ -720,7 +796,7 @@
       {"signal": "CHG_INT_N", "direction": "input_irq", "domain_v": 3.3, "source": "BQ25798RQMR INT#"},
       {"signal": "CHG_CE_N", "direction": "output", "domain_v": 3.3, "dest": "BQ25798RQMR CE# (hardware pull-up / wet-port inhibit; MCU pulls low only when safe)"},
       {"signal": "CHG_STAT", "direction": "input", "domain_v": 3.3, "source": "BQ25798RQMR STAT (open-drain)"},
-      {"signal": "GAUGE_ALERT_N", "direction": "input_irq", "domain_v": 3.3, "source": "BQ28Z610DRZR-R1 ALERT / SOC_INT#"},
+      {"signal": "GAUGE_ALERT_N", "direction": "input_irq", "domain_v": 3.3, "source": "MAX17261METD+T ALRT# (open-drain; alt BQ28Z610 ALERT#)"},
       {"signal": "PD_PWR_GOOD", "direction": "input", "domain_v": 3.3, "source": "TPS25751 GPIO (>= 9V/15V PD contract valid)"},
       {"signal": "PERIPH_5V_EN", "direction": "output", "domain_v": 3.3, "dest": "TPS629210DRLR (+5V0_PERIPH) EN"},
       {"signal": "SD_PWR_EN", "direction": "output", "domain_v": 3.3, "dest": "TPS22950 (+3V3_SD) EN"},
@@ -740,9 +816,7 @@
       {"signal": "EPD_PWRGOOD", "direction": "input", "domain_v": 3.3, "source": "TPS651851 PWRGOOD"},
       {"signal": "EPD_INT_N", "direction": "input", "domain_v": 3.3, "source": "TPS651851 INT#"},
       {"signal": "EPD_VCOM_CTRL", "direction": "output", "domain_v": 3.3, "dest": "TPS651851 VCOM_CTRL"},
-      {"signal": "FLASH_HWEN", "direction": "output", "domain_v": 3.3, "dest": "LM3644 HWEN (100k PD for hardware default-off)"},
-      {"signal": "FLASH_TORCH_EN", "direction": "output", "domain_v": 3.3, "dest": "LM3644 TORCH (100k PD)"},
-      {"signal": "FLASH_STROBE", "direction": "output", "domain_v": 3.3, "dest": "LM3644 STROBE (100k PD)"}
+      {"signal": "FLASH_STROBE", "direction": "output", "domain_v": 3.3, "dest": "TPS61052DRCT FLASH_SYNC (100k PD; LOW=torch, HIGH=flash; ENVM 100k PD)"}
     ]
   }
 }

@@ -1,8 +1,8 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "issue": "RA8HW-78",
   "phase": "phase0",
-  "updated_date": "2026-12-14",
+  "updated_date": "2026-12-15",
   "purchasing_authorized": false,
   "mcu": {
     "part_number": "R7KA8P1KFLCAC#UC0",
@@ -32,13 +32,13 @@
           "ball": "B14",
           "port": "P909",
           "old_signal": "CEU_D2",
-          "new_signal": "FLASH_TORCH_EN"
+          "new_signal": "SPARE_P909 (FLASH_TORCH_EN retired w/ TPS61052)"
         },
         {
           "ball": "B13",
           "port": "P908",
           "old_signal": "CEU_D3",
-          "new_signal": "FLASH_HWEN"
+          "new_signal": "SPARE_P908 (FLASH_HWEN retired w/ TPS61052)"
         },
         {
           "ball": "A15",
@@ -131,7 +131,7 @@
         "AVCC_USBHS",
         "AVCC_MIPI"
       ],
-      "notes": "Both VCC and VCC2 MUST stay >=3.00 V for 32-bit SDRAM (RA8P1 Datasheet Table 2.2/2.4). 1.8V touch (TT21100) translates externally."
+      "notes": "Both VCC and VCC2 MUST stay >=3.00 V for 32-bit SDRAM (RA8P1 Datasheet Table 2.2/2.4). 1.8V touch (TT21100) isolates/translates externally via PCA9306DCUR + 2x SN74AXC1T45DBVR (Ioff)."
     },
     "+1V8_MIPI_HOST": {
       "nominal_v": 1.8,
@@ -153,8 +153,43 @@
     }
   },
   "i2c_buses": {
+    "I2C_PD_LOCAL": {
+      "bus_type": "private_controller_local",
+      "mcu_peripheral": null,
+      "controller": "TPS25751SRSMR (I2Cc)",
+      "multi_master": false,
+      "speed_khz": 400,
+      "pullup_domain_v": 3.3,
+      "pullup_rail": "TPS25751 LDO_3V3",
+      "pullup_ohm": 2200,
+      "arbitration_note": "Strictly private local bus between TPS25751 I2Cc controller and CAT24C512 patch EEPROM (0x50) + BQ25798 charger (0x6B). Zero connection to RA8P1 IIC2_A (eliminates multi-master collisions and supports dead-battery/MCU-off boot); RA8P1 accesses BQ25798 via TPS25751 I2Ct (0x20) I2Cr/I2Cw 4CC proxy.",
+      "devices": [
+        {
+          "device": "CAT24C512WI-GT3 (TPS25751 Patch EEPROM)",
+          "address_7bit": "0x50",
+          "alt_addresses_7bit": [],
+          "voltage_v": 3.3,
+          "power_domain": "TPS25751 LDO_3V3",
+          "power_gated": false,
+          "isolator": null,
+          "notes": "Mandatory non-volatile patch bundle EEPROM for dead-battery & SBU wet-port liquid detection"
+        },
+        {
+          "device": "BQ25798RQMR (2S Buck-Boost Charger)",
+          "address_7bit": "0x6B",
+          "alt_addresses_7bit": [],
+          "voltage_v": 3.3,
+          "power_domain": "TPS25751 LDO_3V3 / VSYS",
+          "power_gated": false,
+          "isolator": null,
+          "notes": "Controlled autonomously by TPS25751 I2Cc; host MCU reads/writes via TPS25751 I2Cr/I2Cw 4CC proxy"
+        }
+      ]
+    },
     "I2C_PWR": {
+      "bus_type": "mcu_hardware_iic",
       "mcu_peripheral": "IIC2_A",
+      "multi_master": false,
       "scl": {
         "port": "P709",
         "ball": "P16",
@@ -166,32 +201,43 @@
         "function": "SDA2_A*1"
       },
       "speed_khz": 400,
-      "smbus_note": "100 kHz compatible / hardware IIC clock-stretching enabled for BQ28Z610 SMBus",
+      "smbus_note": "Single-master RA8P1 IIC2_A (100/400 kHz); TPS25751 I2Cc & BQ25798 isolated onto private I2C_PD_LOCAL.",
       "pullup_domain_v": 3.3,
       "pullup_rail": "+3V3_MCU",
       "pullup_ohm": 2200,
-      "arbitration_note": "TPS25751 I2Cm connects to BQ25798 (0x6B); hardware multi-master IIC2 + TPS25751 I2Cr/I2Cw proxy or bus switch prevents contention.",
+      "arbitration_note": "Single-master RA8P1 IIC2_A bus; BQ25798 (0x6B) moved to private I2C_PD_LOCAL (TPS25751 I2Cc), eliminating multi-master collision. TPS651851 (0x68) isolated via TCA9517ADGKR (EN=PERIPH_5V_EN) so +5V0_PERIPH=0V at boot cannot clamp I2C_PWR.",
       "devices": [
         {
-          "device": "TPS25751SRSMR (USB-PD + Wet Port)",
+          "device": "TPS25751SRSMR (USB-PD + Wet Port I2Ct)",
           "address_7bit": "0x20",
           "alt_addresses_7bit": [],
-          "voltage_v": 3.3
+          "voltage_v": 3.3,
+          "power_domain": "+3V3_AON",
+          "power_gated": false,
+          "isolator": null,
+          "notes": "Target addr strapped via ADCIN1/ADCIN2; proxies BQ25798 via I2Cr/I2Cw 4CC commands; open-drain I2Ct pulled up to +3V3_MCU"
         },
         {
-          "device": "BQ28Z610DRZR-R1 (2S Fuel Gauge & Protector)",
-          "address_7bit": "0x55",
+          "device": "TPS61052DRCT (Rear Flash/Torch LED Driver)",
+          "address_7bit": "0x33",
+          "alt_addresses_7bit": [],
+          "voltage_v": 3.3,
+          "power_domain": "+3V3_SYS",
+          "power_gated": false,
+          "isolator": null,
+          "notes": "10-VSON 3x3mm ACTIVE (replaces 0.4mm DSBGA LM3644YFFR 0x63); ENVM & FLASH_SYNC 100k PD"
+        },
+        {
+          "device": "MAX17261METD+T (2S ModelGauge m5 EZ Fuel Gauge)",
+          "address_7bit": "0x36",
           "alt_addresses_7bit": [
-            "0x36"
+            "0x55"
           ],
           "voltage_v": 3.3,
-          "notes": "Alt MAX17261METD+T uses 0x36"
-        },
-        {
-          "device": "LM3644YFFR (Rear Flash/Torch LED Driver)",
-          "address_7bit": "0x63",
-          "alt_addresses_7bit": [],
-          "voltage_v": 3.3
+          "power_domain": "2S_PACK_AON",
+          "power_gated": false,
+          "isolator": null,
+          "notes": "Zero-programmer ModelGauge m5 EZ primary; prod alt BQ28Z610 uses 0x55"
         },
         {
           "device": "TPS651851RSLR (EPD HV PMIC)",
@@ -200,18 +246,18 @@
             "0x48"
           ],
           "voltage_v": 3.3,
-          "notes": "Default 0x68 (alt 0x48 not used)"
-        },
-        {
-          "device": "BQ25798RQMR (2S Buck-Boost Charger)",
-          "address_7bit": "0x6B",
-          "alt_addresses_7bit": [],
-          "voltage_v": 3.3
+          "power_domain": "+5V0_PERIPH / +3V3_SYS",
+          "power_gated": true,
+          "enable_signal": "PERIPH_5V_EN",
+          "isolator": "TI TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_SYS, EN=PERIPH_5V_EN; Ioff Hi-Z when +5V0_PERIPH off)",
+          "notes": "Default 0x68 (alt 0x48 not used); isolated when PERIPH_5V_EN=0 to prevent SDA/SCL ESD clamping before +5V0_PERIPH rises"
         }
       ]
     },
     "I2C_SENS": {
+      "bus_type": "mcu_hardware_iic",
       "mcu_peripheral": "IIC0_A",
+      "multi_master": false,
       "scl": {
         "port": "P410",
         "ball": "K13",
@@ -226,43 +272,67 @@
       "pullup_domain_v": 3.3,
       "pullup_rail": "+3V3_MCU",
       "pullup_ohm": 3300,
-      "level_translation": "TT21100 (0x24) sits behind bidirectional 1.8V <-> 3.3V I2C translator (4.7k PU to +1V8_SYS on touch side)",
+      "level_translation": "TT21100 (0x24) sits behind TI PCA9306DCUR (VREF1=VDD_TOUCH_1V8, VREF2=+3V3_MCU, EN=TP_PWR_EN; 4.7k PU to VDD_TOUCH_1V8). XU316 (0x42) & ES9039Q2M (0x48) sit behind TI TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN; 3.3k PU to +3V3_AUDIO_DIG). Prevents unpowered-device ~0.3V clamping of LIS2DTW12/OPT4001.",
+      "isolators": {
+        "touch_1v8": "TI PCA9306DCUR (EN=TP_PWR_EN)",
+        "audio_3v3_dig": "TI TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN)"
+      },
       "devices": [
         {
           "device": "LIS2DTW12TR (3-axis Accel)",
           "address_7bit": "0x18",
           "alt_addresses_7bit": [],
-          "voltage_v": 3.3
+          "voltage_v": 3.3,
+          "power_domain": "+3V3_MCU",
+          "power_gated": false,
+          "isolator": null
         },
         {
           "device": "TT21100-56LQI44 (Capacitive Touch)",
           "address_7bit": "0x24",
           "alt_addresses_7bit": [],
-          "voltage_v": 1.8
+          "voltage_v": 1.8,
+          "power_domain": "VDD_TOUCH_1V8",
+          "power_gated": true,
+          "enable_signal": "TP_PWR_EN",
+          "isolator": "TI PCA9306DCUR (VREF1=VDD_TOUCH_1V8, VREF2=+3V3_MCU, EN=TP_PWR_EN)"
         },
         {
           "device": "XU316-1024-QF60B-C24 (Control I2C Target, fw-defined)",
           "address_7bit": "0x42",
           "alt_addresses_7bit": [],
           "voltage_v": 3.3,
-          "notes": "Firmware-assigned I2C target address; isolated via level translator/buffer when +0V9/+1V8/+3V3_AUDIO_DIG off"
+          "power_domain": "+3V3_AUDIO_DIG",
+          "power_gated": true,
+          "enable_signal": "AUDIO_DIG_EN",
+          "isolator": "TI TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN)",
+          "notes": "Firmware-assigned I2C target address; isolated via TCA9517ADGKR (Ioff Hi-Z) when +3V3_AUDIO_DIG off"
         },
         {
           "device": "OPT4001DTSR (Ambient Light Sensor)",
           "address_7bit": "0x44",
           "alt_addresses_7bit": [],
-          "voltage_v": 3.3
+          "voltage_v": 3.3,
+          "power_domain": "+3V3_MCU",
+          "power_gated": false,
+          "isolator": null
         },
         {
           "device": "ES9039Q2M (Stereo Audio DAC)",
           "address_7bit": "0x48",
           "alt_addresses_7bit": [],
-          "voltage_v": 3.3
+          "voltage_v": 3.3,
+          "power_domain": "+3V3_AUDIO_DIG",
+          "power_gated": true,
+          "enable_signal": "AUDIO_DIG_EN",
+          "isolator": "TI TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN)"
         }
       ]
     },
     "IIC1_CAM": {
+      "bus_type": "mcu_hardware_iic",
       "mcu_peripheral": "IIC1_A",
+      "multi_master": false,
       "scl": {
         "port": "P512",
         "ball": "P13",
@@ -278,13 +348,18 @@
       "pullup_rail": "+3V3_MCU",
       "pullup_ohm": 1500,
       "icfer_fmpe": true,
-      "notes": "Dedicated IIC1 with ICFER.FMPE=1 (15mA sink) per Pcam 5C 1.5k pull-ups + GTL2002 isolation",
+      "notes": "Dedicated IIC1 with ICFER.FMPE=1 (15mA sink) per Pcam 5C 1.5k pull-ups + onboard GTL2002 isolation; optional 0x0C VCM AF address reserved",
       "devices": [
         {
           "device": "OV5640 / Pcam 5C (Rear Camera)",
           "address_7bit": "0x3C",
           "alt_addresses_7bit": [],
-          "voltage_v": 3.3
+          "reserved_optional_vcm_7bit": "0x0C",
+          "voltage_v": 3.3,
+          "power_domain": "CAM_3V3",
+          "power_gated": true,
+          "enable_signal": "CAM_PWR_EN",
+          "isolator": "Onboard Pcam 5C GTL2002 FET translator/isolator (gated by CAM_3V3)"
         }
       ]
     }
@@ -316,8 +391,14 @@
         "USBHS",
         "IIC0/1/2",
         "SCI0/SCI5",
-        "GPT10"
+        "GPT2/GPT10/GPT12/GPT13"
       ]
+    },
+    "usb_hub_oscillator_24mhz": {
+      "part": "Dedicated 24.000 MHz crystal on USB2512B-AEZG",
+      "frequency_mhz": 24.0,
+      "supply_rail": "+3V3_USB (+3V3_SYS)",
+      "notes": "Dedicated crystal per Microchip USB2512B datasheet; zero external EEPROM or MCU clock dependency"
     },
     "sub_oscillator_32768hz": {
       "part": "Abracon ABS07-LR-32.768KHZ-6-1-T",
@@ -2510,7 +2591,7 @@
         "GTIOC13A",
         "LCD_CLK_B"
       ],
-      "notes": "ED060KHE pin 8 CKH source shift clock"
+      "notes": "ED060KHE pin 8 CKH source shift clock (GLCDC LCD_CLK_B; epdiy DMA-to-port fallback uses GTIOC13A)"
     },
     {
       "ball": "T14",
@@ -2532,7 +2613,7 @@
         "LCD_TCON0_B",
         "VIO_D14"
       ],
-      "notes": "ED060KHE pin 12 SPH source start pulse"
+      "notes": "ED060KHE pin 12 SPH source start pulse (GLCDC TCON STHA; GPIO_OUT in DMA-to-port fallback)"
     },
     {
       "ball": "P12",
@@ -2555,14 +2636,14 @@
         "LCD_TCON1_B",
         "VIO_D15"
       ],
-      "notes": "ED060KHE pin 10 LEH source latch enable"
+      "notes": "ED060KHE pin 10 LEH source latch enable (GLCDC TCON STHB; GPIO_OUT in DMA-to-port fallback)"
     },
     {
       "ball": "N11",
       "port": "P807",
       "signal": "EPD_CKV",
       "subsystem": "epd",
-      "function": "LCD_TCON2_B",
+      "function": "GTIOC13A",
       "direction": "output",
       "irq": null,
       "io_domain": "+3V3_MCU",
@@ -2572,7 +2653,7 @@
         "GTIOC13A",
         "LCD_TCON2_B"
       ],
-      "notes": "ED060KHE pin 28 CKV gate shift clock"
+      "notes": "ED060KHE pin 28 CKV gate shift clock (GPT13A in GLCDC+GPT mode since GLCDC has only STHA/STHB H-TCONs; GPIO_OUT in epdiy DMA-to-port fallback)"
     },
     {
       "ball": "R13",
@@ -2595,7 +2676,7 @@
         "LCD_TCON3_B",
         "VIO_FLD"
       ],
-      "notes": "ED060KHE pin 29 SPV gate start pulse"
+      "notes": "ED060KHE pin 29 SPV gate start pulse (GLCDC TCON STVA; GPIO_OUT in DMA-to-port fallback)"
     },
     {
       "ball": "R14",
@@ -2849,7 +2930,7 @@
         "VCOUT",
         "VIO_D7"
       ],
-      "notes": "TT21100 XRES via 3.3V->1.8V translator (reclaimed CEU_D7)"
+      "notes": "TT21100 XRES via SN74AXC1T45DBVR (Ioff-rated 3.3V->1.8V translator; Hi-Z when VDD_TOUCH_1V8=0)"
     },
     {
       "ball": "U13",
@@ -2866,7 +2947,7 @@
         "AN000",
         "IVCMP2"
       ],
-      "notes": "TT21100 INT# via 1.8V->3.3V translator"
+      "notes": "TT21100 INT# via SN74AXC1T45DBVR (Ioff-rated 1.8V->3.3V translator; Hi-Z when VDD_TOUCH_1V8=0)"
     },
     {
       "ball": "M9",
@@ -2979,10 +3060,10 @@
     {
       "ball": "B13",
       "port": "P908",
-      "signal": "FLASH_HWEN",
-      "subsystem": "camera",
-      "function": "GPIO_OUT",
-      "direction": "output",
+      "signal": "SPARE_P908",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -3003,15 +3084,15 @@
         "LCD_DATA22_A",
         "VIO_D3"
       ],
-      "notes": "LM3644YFFR HWEN (100k PD; reclaimed CEU_D3)"
+      "notes": "Spare GPIO (FLASH_HWEN retired after LM3644YFFR -> TPS61052DRCT upgrade)"
     },
     {
       "ball": "B14",
       "port": "P909",
-      "signal": "FLASH_TORCH_EN",
-      "subsystem": "camera",
-      "function": "GPIO_OUT",
-      "direction": "output",
+      "signal": "SPARE_P909",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -3032,7 +3113,7 @@
         "LCD_DATA23_A",
         "VIO_D2"
       ],
-      "notes": "LM3644YFFR TORCH (100k PD; reclaimed CEU_D2)"
+      "notes": "Spare GPIO (FLASH_TORCH_EN retired after LM3644YFFR -> TPS61052DRCT upgrade)"
     },
     {
       "ball": "B15",
@@ -3059,7 +3140,7 @@
         "ULPTOB1",
         "VIO_D0"
       ],
-      "notes": "LM3644YFFR STROBE (100k PD; reclaimed CEU_D0)"
+      "notes": "TPS61052DRCT FLASH_SYNC (100k PD; LOW=torch, HIGH=flash; ENVM 100k PD; I2C 0x33 POR shutdown)"
     },
     {
       "ball": "C16",
@@ -3963,7 +4044,7 @@
         "GTCPPO5",
         "VIO_D13"
       ],
-      "notes": "IIC2_A SCL -> TPS25751(0x20), BQ28Z610(0x55), LM3644(0x63), TPS651851(0x68), BQ25798(0x6B)"
+      "notes": "IIC2_A SCL -> TPS25751 I2Ct(0x20), TPS61052(0x33), MAX17261(0x36), TPS651851(0x68 via TCA9517ADGKR)"
     },
     {
       "ball": "N12",
@@ -3989,7 +4070,7 @@
         "GTCPPO6",
         "VIO_VD"
       ],
-      "notes": "IIC2_A SDA (hardware IIC supports SMBus clock stretch & multi-master)"
+      "notes": "IIC2_A SDA (single-master RA8P1; BQ25798 0x6B & EEPROM 0x50 isolated on private I2C_PD_LOCAL)"
     },
     {
       "ball": "K13",
@@ -4015,7 +4096,7 @@
         "AGTOB1",
         "ADST0"
       ],
-      "notes": "IIC0_A SCL -> LIS2DTW12(0x18), TT21100(0x24 via 1.8V xlate), XU316(0x42), OPT4001(0x44), ES9039Q2M(0x48)"
+      "notes": "IIC0_A SCL -> LIS2DTW12(0x18), TT21100(0x24 via PCA9306DCUR), XU316(0x42) & ES9039Q2M(0x48 via TCA9517ADGKR), OPT4001(0x44)"
     },
     {
       "ball": "R16",
@@ -4120,7 +4201,7 @@
         "AGTOA1",
         "DSI_TE"
       ],
-      "notes": "TPS25751 GPIO (>=15V / 30W+ PD contract valid)"
+      "notes": "TPS25751 GPIO (>=9V/15V PD contract valid)"
     },
     {
       "ball": "T11",
@@ -4201,7 +4282,7 @@
         "AN005",
         "IVCMP3"
       ],
-      "notes": "BQ28Z610DRZR-R1 ALERT / SOC_INT#"
+      "notes": "MAX17261METD+T ALRT# (open-drain 0x36; prod alt BQ28Z610 ALERT#)"
     },
     {
       "ball": "R8",
@@ -4229,7 +4310,7 @@
     {
       "ball": "E15",
       "port": "PD07",
-      "signal": "USB_MUX_SEL",
+      "signal": "USB_HUB_RESET_N",
       "subsystem": "usb",
       "function": "GPIO_OUT",
       "direction": "output",
@@ -4243,7 +4324,7 @@
         "ET0_TXD4",
         "GTCPPO0"
       ],
-      "notes": "USB 2.0 HS 1:2 switch select (XU316 host vs USB-C DFU/device)"
+      "notes": "Microchip USB2512B-AEZG 2-port USB 2.0 HS hub RESET_N (active-low; replaces retired USB_MUX_SEL)"
     },
     {
       "ball": "C17",
@@ -4262,7 +4343,7 @@
         "ET0_RXD7",
         "GTIOC2A"
       ],
-      "notes": "USBHS overcurrent detect (reserved per RADIO-024)"
+      "notes": "USBHS port overcurrent/fault monitor behind USB2512B Port 1"
     },
     {
       "ball": "B6",

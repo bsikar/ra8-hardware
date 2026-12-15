@@ -1,10 +1,11 @@
 # Rev 1 System Requirements, 2S Power/Thermal Budget & Verification Standard (`RA8HW-77`)
 
 - **Document ID / Issue:** `RA8HW-77` (Phase 0 Freeze)
-- **Date:** 2026-12-14
-- **Status:** Authoritative Rev 1 Phase 0 Electrical Contract (Design Only — **NO PURCHASING**, **NO KiCad EDITS**)
+- **Date:** 2026-12-15
+- **Status:** Authoritative Rev 1 Phase 0 Electrical Contract (Post-Adversarial Audit Upgrade; Design Only — **NO PURCHASING**, **NO KiCad EDITS**)
 - **Supersedes:** YouTrack KB `RA8HW-A-47` (prior e-reader requirements), `RA8HW-A-29` (7.6 W/ch @ 16 ohm / 63 W audio contract), and `RA8HW-A-64` (1S / `TPS63806` system-power basis).
 - **Machine-Readable Contract:** [`specs/power_budget.json`](../../specs/power_budget.json) and [`specs/specialty_modules.json`](../../specs/specialty_modules.json).
+- **Audit Report:** [`docs/phase0/audit_power_and_thermal.md`](audit_power_and_thermal.md).
 - **Automated Verification:** [`scripts/check_power_budget.py`](../../scripts/check_power_budget.py) and [`sim/run_all.py`](../../sim/run_all.py).
 
 ---
@@ -17,10 +18,11 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
 - **Host & Memory:** `R7KA8P1KFLCAC#UC0` (`289-BGA`), `64 MiB` 32-bit SDRAM (`AS4C16M32SC-7TIN`), `128 MiB` Octal NOR (`S28HL01GTFPBHI030`), `4-bit` microSD (`SDHI1_B`, `DM3AT-SF-PEJM5`).
 - **Direct-Drive Display, Touch & Frontlight (`RA8HW-76`):** E Ink `VD1405-FOH (ED060KHE)` 6.0" Carta 1300 (`1072x1448`) driven directly over RA8P1 8-bit parallel interface + `TPS651851RSLR` HV PMIC; laminated Parade `TT21100-56LQI44` capacitive touch (`1.8 V` I2C `0x24`, level-translated); dual-channel Cool (7 LED) / Warm (6 LED) frontlight (`2x TPS61165DBVR` boost drivers, `<= 1.2 W` provisional budget).
 - **Wireless:** `ESP32-C6-WROOM-1-N8` Wi-Fi (`SDIO0` + UART) for home-server streaming and sync; `Feasycom FSC-BT1058` (`QCC5181`) Bluetooth 5.3 lossless audio sink (`3.3 V` LDO, clean 0-ohm DNP bypass fallback).
-- **Rear Camera & Illumination:** Single rear `Digilent Pcam 5C` (`410-358`, `OV5640`, 15-pin 1.0 mm FFC `TE 1-1734248-5`, 2-lane MIPI CSI-2 `VIN0`, I2C `0x3C`) + `LM3644YFFR` hardware-default-off rear flash/torch (`0x63`).
-- **Audiophile Chain:** `XMOS XU316-1024-QF60B-C24` UAC2 bridge (PCM768 / native DSD512), `ES9039Q2M` stereo DAC (`0x48`), `OPA1612` I/V & LPF on `±5 V` quiet rails, dual-mode headphone stage:
-  - **Portable / IEM Mode (`±5.0 V`):** Ultra-quiet `OPA1622IDRCR` low-gain floor (`8–16 ohm`, `< 2 uVrms` noise floor) on `3.5 mm SE` + `4.4 mm balanced`.
-  - **USB-PD Desktop Balanced Mode (`±8.5 V / ±12.0 V` adaptive):** `~1.5–2.0 W/ch @ 32 ohm` (`8.0 Vrms` diff) and `~300–500 mW/ch @ 300 ohm` (`9.5–12.25 Vrms` diff) with `G6K-2F-Y` relay (`K1`) DC/rail/thermal disconnect.
+- **Rear Camera & Illumination:** Single rear `Digilent Pcam 5C` (`410-358`, `OV5640`, 15-pin 1.0 mm FFC `TE 1-1734248-5`, 2-lane MIPI CSI-2 `VIN0`, I2C `0x3C`) + `TPS61052DRCT` (`10-VSON 3x3 mm`, `0x33`, POR default shutdown; replaces 0.4 mm DSBGA `LM3644YFFR`) rear flash/torch.
+- **USB-C Data Sharing:** `Microchip USB2512B-AEZG` 2-port USB 2.0 HS hub (`+3V3_USB`, `70 mA max`) letting `RA8P1 USBHS` and `XMOS XU316` operate simultaneously over one USB-C cable (replaces `TS3USB221` mux).
+- **Audiophile Chain:** `XMOS XU316-1024-QF60B-C24` UAC2 bridge (PCM768 / native DSD512), `ES9039Q2M` stereo DAC (`0x48`), `OPA1612` I/V & LPF on `±5 V` quiet rails, hybrid dual-stage headphone amplifier:
+  - **Portable / IEM Mode (`±5.0 V`):** `2x OPA1622IDRCR` (`Iq = 10.4 mA` total, `< 1.0 uVrms` noise floor, `5 uA/ch` shutdown in desk mode) on `3.5 mm SE` + `4.4 mm balanced`.
+  - **USB-PD Desktop Balanced Mode (`±8.5 V / ±12.0 V` adaptive):** `2x OPA1656IDR + 8x BUF634AIDR` (`2x` paralleled/leg w/ `0.22 ohm` ballast, `BW` floating, `Iq = 27.6 mA` total = `6.9 mA/leg`), delivering **`1.5 W/ch` peak music @ `32 ohm`** (`6.93 Vrms` diff, `±8.5 V`, thermal foldback to `±5 V` on sustained `0 dBFS` sine) and **`400–500 mW/ch` @ `300 ohm`** (`10.95–12.25 Vrms` diff, `±12.0 V`, continuous-sine safe) with `G6K-2F-Y` relay (`K1`) DC/rail/thermal disconnect.
 - **Controls & Sensors:** 5 physical tactile switches (`Power`, `Page Prev`, `Page Next`, `Vol Down`, `Vol Up`), `LIS2DTW12TR` (`0x18`), `OPT4001DTSR` (`0x44`), `DRV5032FADBZR` Hall cover sensor.
 
 ### 1.2 Explicit Rev 1 Drops (Do Not Re-Add)
@@ -41,52 +43,58 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
 
 | Subsystem / Role | Selected Exact MPN | Key Rating / Spec | DigiKey / Mouser Qty-1 Status (2026-12-14) |
 | --- | --- | --- | --- |
-| USB-PD + Wet-Port Controller | `TPS25751SRSMR` | 32-VQFN, `0x20`, `PP_EXT` + SBU liquid detect | In Stock (DK ~4,526; Mouser ~4,717) |
+| USB-PD + Wet-Port Controller | `TPS25751SRSMR` | 32-VQFN, `0x20` (`I2Ct`), `PP_EXT` + SBU liquid detect | In Stock (DK ~4,526; Mouser ~4,717; `$2.66`) |
+| USB-PD Patch EEPROM (Mandatory) | `CAT24C512WI-GT3` | 512 Kbit I2C EEPROM, `0x50` on private `I2C_PD_LOCAL` | In Stock (DK; `~$0.86`) |
+| USB 2.0 HS 2-Port Hub | `USB2512B-AEZG` | 36-VQFN, `3.3 V / 70 mA max`, `RA8P1` + `XU316` | In Stock (DK ~9.4k; Mouser ~26.8k; `$1.76–$1.89`) |
 | USB-C Port ESD/OVP | `TPD6S300ARUKR` | CC1/CC2/SBU1/SBU2/D+/D- OVP & ESD | In Stock (DK ~28,988) |
 | VBUS OVP / Wet-Inhibit FETs | `SiS412DN-T1-GE3` (x2) | 30 V N-FET, `<= 13.5 mOhm` back-to-back | In Stock (DK ~49,000+) |
-| 2S Buck-Boost PD Charger | `BQ25798RQMR` | 3.6–24 V in, 1–4S (`2S` PROG), `0x6B` | In Stock (DK ~14,400+; Mouser in stock) |
-| 2S Fuel Gauge + Protector | `BQ28Z610DRZR-R1` | 2S Impedance Track + high-side CHG/DSG FETs, `0x55` | In Stock (DK ~1,633; `DRZT` ~8,363) |
-| Alt. 2S Gauge + Protector | `MAX17261METD+T` + `BQ29209DRBR` | `0x36` gauge + 2S cell-bal/protector | In Stock (DK ~5,080 / ~3,116) |
+| 2S Buck-Boost PD Charger | `BQ25798RQMR` | 3.6–24 V in, 1–4S (`2S` PROG), `0x6B` on `I2C_PD_LOCAL` | In Stock (DK ~14,400+; Mouser in stock) |
+| 2S Fuel Gauge (Zero-Prog Primary) | `MAX17261METD+T` | 14-TDFN, ModelGauge m5 EZ, `0x36` (no EV2400) | In Stock (DK ~5,080; Mouser ~1,000–5,000+; `$5.85`) |
+| 2S Primary Protector (Zero-Prog) | `S-8252AAG-M6T1U` | SOT-23-6, 4.30 V OV / 2.80 V UV / 0.15 V OCD / SCD | In Stock (DK; `$2.36`) |
+| 2S Secondary OV + Cell Balancer | `BQ29209DRBR` | 8-VSON, 4.30 V secondary OV + 15 mA auto balance | In Stock (DK ~3,116; Mouser ~14,000+; `$1.07`) |
+| Alt. 2S Gauge+Protector (Prod) | `BQ28Z610DRZR-R1` | `0x55` Impedance Track (needs EV2400 + bqStudio) | In Stock (DK ~1,633; Mouser ~4,967; `$4.56`) |
 | Always-On 3.3 V LDO (`+3V3_AON`) | `TPS7A1633DGNR` | 3.0–60 V in, 3.3 V / 100 mA, `5 uA` Iq | In Stock (DK ~3,068) |
-| Hold-Up / Pushbutton / UVLO | `LM66100DCKR` + `LTC2954ITS8-1#TRPBF` + `TPS3808G01DBVR` | Powered by `+3V3_AON`; `TPS3808` senses `VSYS` | Retained active DK parts |
+| Hold-Up / Pushbutton / UVLO | `LM66100DCKR` + `LTC2954ITS8-1#TRPBF` + `TPS3700DDCR` | `TPS3700` (`39.3k` DK, `$2.52`) w/ `154k/10k` divider | In Stock (DK) |
 | Main 2S 3.3 V Buck (`+3V3_SYS`) | `TPS62933DRLR` | 3.8–30 V in, 3.3 V / 3.0 A, `12 uA` Iq | In Stock (DK thousands; Mouser in stock) |
 | 1.8 V / 5.0 V / 5.5 V 2S Bucks | `TPS629210DRLR` (x3) | 3.0–17 V in, 1.0 A, `4 uA` Iq | In Stock (DK ~12,940) |
 | `0.9 V` XU316 Core Buck | `TPS62825DMQR` | 2.4–5.5 V in (from `+3V3_SYS`), 2.0 A | In Stock (DK ~18,963) |
 | Camera / BT Ultra-Low-Noise LDO | `TPS7A2033PDBVR` | 3.6–6.0 V in (`+5V0_PERIPH`), 300 mA | In Stock (DK thousands) |
 | EPD HV PMIC | `TPS651851RSLR` | 3.0–6.0 V in (`+5V0_PERIPH`), `±15/+22/-20 V`, `0x68` | In Stock (DK ~4,891; Mouser ~1,275) |
 | Frontlight LED Boost Drivers | `TPS61165DBVR` (x2) | 3.0–18 V in (`VSYS`), up to 38 V OVP, PWM | In Stock (DK ~390) |
-| Rear Flash/Torch LED Driver | `LM3644YFFR` | 2.5–5.5 V in (`+3V3_SYS`), `0x63`, HW pull-downs | In Stock (DK ~2,743) |
+| Rear Flash/Torch LED Driver | `TPS61052DRCT` | 10-VSON 3x3 mm, `2.5–6.0 V` in, `0x33`, 1.2 A max | In Stock (DK ~313; Mouser ~106; `$2.08`) |
 | Quiet Audio `±5 V` Rails | `TPS63710DRRR` + `LT3042IMSE#PBF` + `LT3094EMSE#TRPBF` | `-5.5 V` inv buck-boost + `±5.0 V` ultralow-noise LDOs | In Stock (DK ~2,400+ / ~345+) |
-| Desktop Balanced `±8.5..12 V` | `LT8582EDKD#TRPBF` | Dual 2.5–22 V in, 3 A Boost + Inverting | In Stock (DK thousands) |
+| Desktop Balanced `±8.5..12 V` | `LT8582EDKD#TRPBF` | Dual 2.5–22 V in, 3 A Boost + Inverting (`$12.94`) | In Stock (DK ~3,080) |
 
 ---
 
 ## 3. 2S LiPo + USB-C PD Rail Tree Architecture
 
 ### 3.1 Input Protection, Wet-Port Inhibit & 2S Power Path
-1. **External USB-C Port (`VBUS_RAW`):** Supports USB 2.0 HS data (`RA8P1` / `XU316` muxed) and USB-PD 3.x SPR Sink (`5 V / 3 A`, `9 V / 3 A`, `15 V / 3 A`, `20 V / 3 A`, up to `60 W`).
+1. **External USB-C Port (`VBUS_RAW`):** Supports USB 2.0 HS data via `USB2512B-AEZG` 2-port HS hub (simultaneous `RA8P1 USBHS` + `XU316`) and USB-PD 3.x SPR Sink (`5 V / 3 A`, `9 V / 3 A`, `15 V / 3 A`, `20 V / 3 A`, up to `60 W`).
 2. **Wet-Port Moisture & OVP/Inhibit (`VBUS_RAW -> VBUS_PROT`):**
    - `TPD6S300ARUKR` protects `CC1/CC2/SBU1/SBU2/D+/D-` against 20 V shorts and ESD.
-   - `TPS25751SRSMR` monitors `SBU1/SBU2` via `GPIO4/LD1` & `GPIO5/LD2` (TRM `SLVUCR8` reg `0x98`, liquid detection & corrosion mitigation **enabled** in non-volatile patch bundle).
-   - Back-to-back `SiS412DN-T1-GE3` N-FETs driven by `TPS25751S` `PP_EXT` (`HV_GATE`) and hardware wet-fault latch **physically block VBUS** into `BQ25798` whenever moisture or OVP (`> 22.5 V`) is present, **even when `RA8P1` is completely unpowered**.
+   - `TPS25751SRSMR` monitors `SBU1/SBU2` via `GPIO4/LD1` & `GPIO5/LD2` (TRM `SLVUCR8` reg `0x98`, liquid detection & corrosion mitigation **enabled** via external `100 kOhm / 1 MOhm` biasing network and FET switches).
+   - Mandatory **`CAT24C512WI-GT3` (`0x50`)** patch EEPROM on private **`I2C_PD_LOCAL`** (`TPS25751 I2Cc`, pulled up to `LDO_3V3`) enables autonomous dead-battery/MCU-off boot, wet-port inhibit, and `BQ25798` control (`0x6B`) without multi-master collision.
+   - Back-to-back `SiS412DN-T1-GE3` N-FETs driven by `TPS25751S` `PP_EXT` (`GATE_VBUS`/`GATE_VSYS`) and hardware wet-fault latch **physically block VBUS** into `BQ25798` whenever moisture or OVP (`> 22.5 V`) is present, **even when `RA8P1` is completely unpowered**.
 3. **2S Charger & NVDC System Bus (`BQ25798RQMR`):**
-   - `PROG` resistor strapped for **2S** (`1.5 MHz`). `VBUS_PROT` (`3.6–24 V`) -> `VSYS` (`6.0–8.8 V`) + `VBAT_PROT` (`6.0–8.4 V`).
-   - **2S Pack Basis:** `2S1P 3500 mAh` (`7.4 V` nom, `25.9 Wh` nameplate, `80%` usable = `20.72 Wh`), `3.5 A` continuous discharge allocation (`5.0 A` protector OCP), `2.0 A` max charge (`0–45 C` via cell-contact `104JT-025` NTC with hardware open/short charge inhibit).
-   - **Pack Gauge & Protection (`BQ28Z610DRZR-R1`, `0x55`):** High-side `CHG`/`DSG` N-FETs preserve uninterrupted `GND` so I2C telemetry remains live during any pack fault.
+   - `PROG` resistor strapped for **2S** (`1.5 MHz`). `VBUS_PROT` (`3.6–24 V`) -> `VSYS` (`6.0–8.8 V`) + `VBAT_PROT` (`6.0–8.4 V`). Controlled autonomously by `TPS25751 I2Cc` over private `I2C_PD_LOCAL`; `RA8P1` queries/overrides via `TPS25751 I2Ct` (`0x20`) `I2Cr`/`I2Cw` 4CC proxy commands.
+   - **2S Pack Basis:** `2S1P 3500 mAh` (`7.4 V` nom, `25.9 Wh` nameplate, `80%` usable = `20.72 Wh`), `3.5 A` continuous discharge allocation (`5.0–6.0 A` protector OCP), `2.0 A` max charge (`0–45 C` via cell-contact `104JT-025` NTC with hardware open/short charge inhibit).
+   - **Pack Gauge, Protector & Balancer (`MAX17261METD+T` `0x36` + `S-8252AAG-M6T1U` + `BQ29209DRBR`):** Zero-programmer prototype architecture (`MAX17261` ModelGauge m5 EZ configured by `RA8P1` via I2C; `S-8252AAG` provides hardware 2S OV/UV/OCD/SCD FET protection; `BQ29209DRBR` adds 4.30 V secondary OV + 15 mA passive cell balancing). Production alternative: `BQ28Z610DRZR-R1` (`0x55`, requires EV2400 + bqStudio).
    - **Desktop Full-Battery Isolation Policy:** When `USB-PD` (`>= 15 V`) is attached and `VBAT >= 8.35 V`, charging terminates (`IBAT = 0 mA`, recharge hysteresis `< 8.10 V`) while `BQ25798` supplies 100% of `VSYS` directly from `VBUS_PROT`, preventing battery micro-cycling. Power shedding priority: **(1) throttle/shed battery charging -> (2) step down desktop headphone rails**.
 
 ### 3.2 Complete 2S Rail Tree (Zero 5.5 V-Max ICs on `VSYS`)
 - **`VSYS` (`6.0–8.8 V`)** feeds ONLY converters rated `>= 17 V`:
-  - **`+3V3_AON`** (`TPS7A1633DGNR`, 3–60 V in, 100 mA, `5 uA` Iq) -> `LM66100DCKR` -> `AON_HOLD` -> `LTC2954ITS8-1`, `TPS3808G01DBVR` (monitors `VSYS` via `1.47 MOhm / 100 kOhm` 0.1% divider: `Vtrip_nom = 6.3585 V`, corner range `6.1540–6.5652 V > 6.00 V` pack cutoff), `74LVC1G14GW,125`, and `TPS25751` `VIN_3V3`.
+  - **`+3V3_AON`** (`TPS7A1633DGNR`, 3–60 V in, 100 mA, `5 uA` Iq) -> `LM66100DCKR` -> `AON_HOLD` -> `LTC2954ITS8-1`, `TPS3700DDCR` (`1.8–18 V` window supervisor monitoring `VSYS` via `154 kOhm / 10.0 kOhm` 0.1% divider: `I_div = 39.4 uA > 1500x` `±25 nA` bias, `V_fall_nom = 6.4698 V`, worst-case corner `[6.2670, 6.6236] V > 6.00 V` pack cutoff), `74LVC1G14GW,125`, and `TPS25751` `VIN_3V3`.
   - **`+3V3_SYS`** (`TPS62933DRLR`, 3.8–30 V in, `3.0 A` continuous, `91%` eff, `12 uA` Iq, enabled by `MAIN_PWR_EN`) -> replaces `5.5 V-max TPS63806`:
     - `+3V3_MCU` (`0.72 A` peak: `RA8P1`, `AS4C16M32SC-7TIN`, `S28HL01GTFPBHI030`, sensors/buttons)
+    - `+3V3_USB` (`70 mA` max -> `USB2512B-AEZG` 2-port USB 2.0 HS hub)
     - `+3V3_SD` (`TPS22950CDDCR`, `0.25 A` peak -> microSD)
     - `+3V3_RADIO` (`TPS22964CYZPT`, `0.50 A` TX peak -> `ESP32-C6-WROOM-1-N8`)
     - `+3V3_EPD` (`TPS651851` `V3P3` switch, `25 mA` -> `ED060KHE` `VDD`)
     - `+3V3_TP` (`TPS22950CDDCR`, `18 mA` max -> `TT21100` `VDDA_TP`)
     - `+3V3_AUDIO_DIG` (`TPS22950CDDCR`, `50 mA` max -> `ES9039Q2M` `DVDD`, `45.1584/49.152 MHz` XOs, `FSC-BT1058` `BT_VDD_IO` `10 mA`)
     - `+0V9_XU316` (`TPS62825DMQR`, `0.9 V / 2.0 A` buck from `+3V3_SYS`, `1.0 A` max `XU316` core)
-    - `+3V3_FLASH` (`LM3644YFFR` `VIN 2.5–5.5 V` fed from `+3V3_SYS`, `0x63`, `100 mA` torch / `500 mA` 200 ms flash)
+    - `+3V3_FLASH` (`TPS61052DRCT` `10-VSON 3x3 mm` fed from `+3V3_SYS`, `0x33`, `100 mA` torch / `500 mA` 200 ms flash)
     - `+1V8_MIPI_HOST` (`LT3042IMSE#PBF` from `+3V3_MCU`, `30 mA` max -> `RA8P1` `VCC18_MIPI`)
   - **`+1V8_SYS`** (`TPS629210DRLR`, 3–17 V in, `1.0 A`, `88%` eff) -> `TT21100` `VDD_TOUCH_1V8` (`50 mA` max) + `XU316` `VDDIO_1V8` (`150 mA` alloc).
   - **`+5V0_PERIPH`** (`TPS629210DRLR`, 3–17 V in, `1.0 A`, `92%` eff) -> `TPS651851RSLR` `VIN` (5.0 V unlocks full `200 mA` `VPOS`/`VNEG` rating; `VGH - VGL = 42 V <= 45 V` abs max), `CAM_3V3` (`TPS7A2033PDBVR`, `200 mA` max -> `Pcam 5C`), and `BT_VBAT_IN` (`TPS7A2033PDBVR`, `150 mA` max, `<= 20 us` transient -> `FSC-BT1058`).
@@ -114,16 +122,18 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
 | Rear Camera (`Pcam 5C`) + 100 mA Torch | 2.275 | 85% | 2.677 | 0.446 | 7.7 |
 | Rear Camera + 500 mA Flash Peak (200 ms) | 3.665 | 84% | 4.364 | 0.727 | *(pulsed)* |
 
-### 4.2 USB-PD Desktop Balanced Audio, Class-AB Heat & 35 C Thermal Budget
-For stereo BTL Class-AB (`4` driven legs, `20 mA/leg` quiescent allocation, `87%` `LT8582` efficiency, `2.25 W` digital/DAC `VSYS`, `93%` `BQ25798` efficiency, `R_theta_ca = 2.0 K/W` heat-spreading chassis at **`T_amb = 35.0 C`**):
+### 4.2 USB-PD Desktop Balanced Audio, Class-AB Heat & Realistic 4.8 K/W Thermal Budget
+For stereo BTL Class-AB (`2x OPA1656IDR + 8x BUF634AIDR`, `4` driven legs, `6.9 mA/leg` = `27.6 mA` total quiescent allocation, `87%` `LT8582` efficiency, `1.55 W` digital/USB-hub/DAC `VSYS`, `93%` `BQ25798` efficiency, realistic handheld **`R_theta_ca = 4.8 K/W`** at **`T_amb = 35.0 C`** max / **`25.0 C`** nominal):
 
-| Desktop Load Point | Rails | Vrms (diff) | Amp Heat (W) | Total Enclosure Heat (W) | T_case @ 35 C | PD Input (No Chg) | 45 W (15V/3A) Margin w/ 18.1 W Chg |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| `32 ohm @ 2.0 W/ch` (both ch) | `±8.5 V` | 8.00 V | 5.01 W | 9.56 W | **54.1 C** | 13.56 W | **+13.34 W** |
-| `300 ohm @ 400 mW/ch` (both ch) | `±12.0 V` | 10.95 V | 2.94 W | 5.94 W | **46.9 C** | 6.74 W | **+20.16 W** |
-| `300 ohm @ 500 mW/ch` (both ch) | `±12.0 V` | 12.25 V | 2.96 W | 5.97 W | **46.9 C** | 6.97 W | **+19.93 W** |
+| Desktop Load Point | Rails | Vrms (diff) | Music (12 dB CF) Heat / T_case @ 35 C | Cont. 0 dBFS Sine Heat / T_case @ 35 C | PD Input (Sine) | 45 W (15V/3A) Margin w/ 18.1 W Chg |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `32 ohm @ 1.5 W/ch` (both ch) | `±8.5 V` | 6.93 V | 4.15 W / **54.9 C** (`44.9 C @ 25 C`) | 7.44 W / **70.7 C** *(foldback -> ±5 V)* | 10.44 W | **+16.46 W** |
+| `300 ohm @ 400 mW/ch` (both ch) | `±12.0 V` | 10.95 V | 2.93 W / **49.1 C** (`39.1 C @ 25 C`) | 3.64 W / **52.5 C** *(cont-safe)* | 4.44 W | **+22.46 W** |
+| `300 ohm @ 500 mW/ch` (both ch) | `±12.0 V` | 12.25 V | 2.97 W / **49.2 C** (`39.2 C @ 25 C`) | 3.67 W / **52.6 C** *(cont-safe)* | 4.67 W | **+22.23 W** |
 
-- **Thermal Guardrail:** Why `±8.5 V` adaptive low-Z step is mandatory: running `32 ohm @ 2.0 W/ch` on fixed `±12.0 V` wastes `6.34 V` per leg, pushing amplifier + converter heat above `13 W` (`T_case > 61 C` at `35 C` ambient). Using `AUDIO_HP_RAIL_SEL` (`±8.5 V` low-Z / `±12.0 V` high-Z) keeps `T_case <= 54.1 C` continuous at `35 C` ambient while maintaining `>= 2.84 V` leg headroom.
+- **Thermal Guardrails:**
+  1. **Adaptive Rail Step (`±8.5 V` low-Z / `±12.0 V` high-Z):** Essential to keep `32 ohm` peak music dissipation `<= 55 C` (`3.60 V` headroom).
+  2. **Continuous Sine Thermal Foldback:** At realistic `R_theta_ca = 4.8 K/W` (`4.5–6.0 K/W`), sustained `0 dBFS` sine at `32 ohm` (`7.44 W` total heat -> `70.7 C`) exceeds the `55 C` case limit. Firmware monitors board NTC (`>= 50 C`) and sustained high RMS (`> 5 s`), stepping back to `±5.0 V` portable rails (`T_case <= 49.9 C` verified in `sim/run_all.py`). High-Z `300 ohm @ 400–500 mW/ch` stays `<= 52.6 C` even continuously.
 - **PD Profile Rules:** `20 V / 3 A (60 W)` and `15 V / 3 A (45 W)` run full desktop audio + `18–25 W` fast charging; `9 V / 3 A (27 W)` throttles charging to `<= 6.0 W`; `5 V / 3 A (15 W)` inhibits `±8.5/±12 V` rails and restricts audio to portable `±5 V` mode.
 
 ---
@@ -134,22 +144,23 @@ For stereo BTL Class-AB (`4` driven legs, `20 mA/leg` quiescent allocation, `87%
 
 | Bus | Domain | 7-bit Addr | Device | Notes |
 | --- | --- | --- | --- | --- |
-| `I2C_PWR` | 3.3 V | `0x20` | `TPS25751SRSMR` | Target addr via `ADCIN1/2`; also `I2Cm` master to `0x6B` |
-| `I2C_PWR` | 3.3 V | `0x55` | `BQ28Z610DRZR-R1` | 2S Fuel Gauge & Protector (alt `MAX17261` uses `0x36`) |
-| `I2C_PWR` | 3.3 V | `0x63` | `LM3644YFFR` | Rear Flash/Torch LED Driver |
+| `I2C_PD_LOCAL` | 3.3 V (`LDO_3V3`) | `0x50` | `CAT24C512WI-GT3` | Mandatory `TPS25751` dead-battery/wet-port boot EEPROM |
+| `I2C_PD_LOCAL` | 3.3 V (`LDO_3V3`) | `0x6B` | `BQ25798RQMR` | 2S Charger on private `I2Cc` (RA8P1 accesses via `I2Cr`/`I2Cw`) |
+| `I2C_PWR` | 3.3 V | `0x20` | `TPS25751SRSMR` (`I2Ct`) | Target addr strapped via `ADCIN1/2`; proxies `BQ25798` |
+| `I2C_PWR` | 3.3 V | `0x33` | `TPS61052DRCT` | Rear Flash/Torch (`10-VSON`; replaces `LM3644` `0x63`) |
+| `I2C_PWR` | 3.3 V | `0x36` | `MAX17261METD+T` | 2S ModelGauge m5 EZ (prod alt `BQ28Z610` uses `0x55`) |
 | `I2C_PWR` | 3.3 V | `0x68` | `TPS651851RSLR` | EPD HV PMIC (`0x48` factory alt) |
-| `I2C_PWR` | 3.3 V | `0x6B` | `BQ25798RQMR` | 2S Buck-Boost Charger |
 | `I2C_SENS` | 3.3 V | `0x18` | `LIS2DTW12TR` | 3-axis Accelerometer (`SA0=GND`) |
-| `I2C_SENS` | 1.8 V (xlated) | `0x24` | `TT21100-56LQI44` | Capacitive Touch (needs 1.8 V <-> 3.3 V I2C translator) |
-| `I2C_SENS` | 3.3 V | `0x42` | `XU316-1024-QF60B-C24` | Control I2C Target (fw-defined; isolated when audio rails off) |
+| `I2C_SENS` | 1.8 V (isolated) | `0x24` | `TT21100-56LQI44` | Behind `PCA9306DCUR` (`EN=TP_PWR_EN`) |
+| `I2C_SENS` | 3.3 V (isolated) | `0x42` | `XU316-1024-QF60B-C24` | Behind `TCA9517ADGKR` (`EN=AUDIO_DIG_EN`) |
 | `I2C_SENS` | 3.3 V | `0x44` | `OPT4001DTSR` | Ambient Light Sensor (`ADDR=GND`) |
-| `I2C_SENS` | 3.3 V | `0x48` | `ES9039Q2M` | Stereo Audio DAC (`ADDR1=0, ADDR0=0`) |
-| `IIC1_CAM` | 3.3 V | `0x3C` | `OV5640` (`Pcam 5C`) | Dedicated `IIC1` w/ `ICFER.FMPE=1` (`1.5k` pull-ups) |
+| `I2C_SENS` | 3.3 V (isolated) | `0x48` | `ES9039Q2M` | Behind `TCA9517ADGKR` (`EN=AUDIO_DIG_EN`) |
+| `IIC1_CAM` | 3.3 V | `0x3C` | `OV5640` (`Pcam 5C`) | Dedicated `IIC1` w/ `ICFER.FMPE=1` (`1.5k` pull-ups; `0x0C` AF VCM reserved) |
 
 ### 5.2 Power & Control GPIO Signals (3.3 V MCU Domain)
 - **Button / Sequencing:** `POWER_BUTTON_N` (`IRQ*-DS` wake input from `LTC2954 INT#`), `POWER_KILL_N` (open-drain output to `LTC2954 KILL#`).
-- **USB-PD / Wet-Port / Charger / Gauge:** `PD_INT_N` (`IRQ` input), `WET_PORT_FAULT_N` (input, low = wet/inhibited), `PD_PWR_GOOD` (input, high when `>= 9 V/15 V` PD contract active), `CHG_INT_N` (`IRQ` input), `CHG_CE_N` (output, HW pulled-up/wet-inhibited; MCU pulls low to permit charge), `CHG_STAT` (input), `GAUGE_ALERT_N` (`IRQ` input from `BQ28Z610`).
-- **Rail Enables & PWM:** `PERIPH_5V_EN`, `SD_PWR_EN`, `WIFI_PWR_EN`, `TP_PWR_EN`, `CAM_PWR_EN`, `BT_PWR_EN`, `XU_CORE_EN`, `AUDIO_DIG_EN`, `AUDIO_AUX_EN`, `AUDIO_DESK_EN` (HW AND-gated w/ `PD_PWR_GOOD`), `AUDIO_HP_RAIL_SEL`, `FL_COOL_PWM` (`GTIOC*`), `FL_WARM_PWM` (`GTIOC*`), `EPD_WAKEUP`, `EPD_PWRUP`, `EPD_PWRGOOD`, `EPD_INT_N`, `EPD_VCOM_CTRL`, `FLASH_HWEN`, `FLASH_TORCH_EN`, `FLASH_STROBE`.
+- **USB-PD / Wet-Port / Charger / Gauge:** `PD_INT_N` (`IRQ` input), `WET_PORT_FAULT_N` (input, low = wet/inhibited), `PD_PWR_GOOD` (input, high when `>= 9 V/15 V` PD contract active), `CHG_INT_N` (`IRQ` input), `CHG_CE_N` (output, HW pulled-up/wet-inhibited; MCU pulls low to permit charge), `CHG_STAT` (input), `GAUGE_ALERT_N` (`IRQ` input from `MAX17261 ALRT#`).
+- **Rail Enables & PWM:** `PERIPH_5V_EN`, `SD_PWR_EN`, `WIFI_PWR_EN`, `TP_PWR_EN`, `CAM_PWR_EN`, `BT_PWR_EN`, `XU_CORE_EN`, `AUDIO_DIG_EN`, `AUDIO_AUX_EN`, `AUDIO_DESK_EN` (HW AND-gated w/ `PD_PWR_GOOD`), `AUDIO_HP_RAIL_SEL`, `FL_COOL_PWM` (`GTIOC*`), `FL_WARM_PWM` (`GTIOC*`), `EPD_WAKEUP`, `EPD_PWRUP`, `EPD_PWRGOOD`, `EPD_INT_N`, `EPD_VCOM_CTRL`, `FLASH_STROBE` (`TPS61052 FLASH_SYNC` w/ 100k PD; `FLASH_HWEN`/`FLASH_TORCH_EN` retired to spare).
 
 ---
 
