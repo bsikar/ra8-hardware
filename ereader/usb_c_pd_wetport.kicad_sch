@@ -6679,7 +6679,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10R 1%"
+		(property "Value" "2.2R 1%"
 			(at 218.440 86.614 0)
 			(effects
 				(font (size 1.05 1.05))
@@ -6707,7 +6707,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0603FR-0710RL"
+		(property "Manufacturer_Part_Number" "RC0603FR-072R2L"
 			(at 215.900 85.090 0)
 			(hide yes)
 			(effects
@@ -6748,7 +6748,7 @@
 				(font (size 1.05 1.05))
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "4.7M 1%"
 			(at 207.010 66.040 90)
 			(effects
 				(font (size 1.05 1.05))
@@ -6775,7 +6775,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0603FR-07100KL"
+		(property "Manufacturer_Part_Number" "RC0603FR-074M7L"
 			(at 207.010 63.500 0)
 			(hide yes)
 			(effects
@@ -6808,7 +6808,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "10R 1%"
+		(property "Value" "2.2R 1%"
 			(at 267.970 85.090 0)
 			(effects
 				(font (size 1.05 1.05))
@@ -6836,7 +6836,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0603FR-0710RL"
+		(property "Manufacturer_Part_Number" "RC0603FR-072R2L"
 			(at 271.780 85.090 0)
 			(hide yes)
 			(effects
@@ -6877,7 +6877,7 @@
 				(font (size 1.05 1.05))
 			)
 		)
-		(property "Value" "100k 1%"
+		(property "Value" "4.7M 1%"
 			(at 280.670 66.040 90)
 			(effects
 				(font (size 1.05 1.05))
@@ -6904,7 +6904,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0603FR-07100KL"
+		(property "Manufacturer_Part_Number" "RC0603FR-074M7L"
 			(at 280.670 63.500 0)
 			(hide yes)
 			(effects
@@ -10501,7 +10501,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1.0u 16V X7R"
+		(property "Value" "100n 16V X7R"
 			(at 438.150 72.390 0)
 			(effects
 				(font (size 1.05 1.05))
@@ -10529,7 +10529,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "C0603C105K4RACTU"
+		(property "Manufacturer_Part_Number" "C0603C104K4RACTU"
 			(at 416.560 93.980 0)
 			(hide yes)
 			(effects
@@ -10608,7 +10608,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "1.0u 16V X7R"
+		(property "Value" "100n 16V X7R"
 			(at 405.130 90.170 0)
 			(effects
 				(font (size 1.05 1.05))
@@ -10636,7 +10636,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "C0603C105K4RACTU"
+		(property "Manufacturer_Part_Number" "C0603C104K4RACTU"
 			(at 408.940 88.900 0)
 			(hide yes)
 			(effects
@@ -11867,7 +11867,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k 1%"
+		(property "Value" "100k 1%"
 			(at 514.880 95.250 0)
 			(effects
 				(font (size 1.05 1.05))
@@ -11895,7 +11895,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0603FR-0710KL"
+		(property "Manufacturer_Part_Number" "RC0603FR-07100KL"
 			(at 513.080 93.980 0)
 			(hide yes)
 			(effects
@@ -12188,7 +12188,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10k 1%"
+		(property "Value" "100k 1%"
 			(at 565.680 102.870 0)
 			(effects
 				(font (size 1.05 1.05))
@@ -12216,7 +12216,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0603FR-0710KL"
+		(property "Manufacturer_Part_Number" "RC0603FR-07100KL"
 			(at 563.880 101.600 0)
 			(hide yes)
 			(effects
@@ -15873,7 +15873,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "220k 1%"
+		(property "Value" "4.7M 1%"
 			(at 198.120 101.854 0)
 			(effects
 				(font (size 1.05 1.05))
@@ -15901,7 +15901,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0603FR-07220KL"
+		(property "Manufacturer_Part_Number" "RC0603FR-074M7L"
 			(at 200.660 100.330 0)
 			(hide yes)
 			(effects
@@ -16092,32 +16092,6 @@
 			)
 		)
 	)
-	(wire
-		(pts
-			(xy 284.480 88.900)
-			(xy 284.480 83.820)
-		)
-		(stroke (width 0) (type default))
-		(uuid "d1517681-c643-5cb3-929b-e2b62fb6ffce")
-	)
-	(junction (at 284.480 83.820) (diameter 0) (color 0 0 0 0) (uuid "617c2827-c881-5b78-a7da-8295f3828cf4"))
-	(wire
-		(pts
-			(xy 284.480 99.060)
-			(xy 276.860 99.060)
-		)
-		(stroke (width 0) (type default))
-		(uuid "9327a32b-bbcd-520e-9729-bd5e270d448f")
-	)
-	(wire
-		(pts
-			(xy 276.860 99.060)
-			(xy 276.860 83.820)
-		)
-		(stroke (width 0) (type default))
-		(uuid "80ba9abd-910f-527f-8181-cd1c81a95642")
-	)
-	(junction (at 276.860 83.820) (diameter 0) (color 0 0 0 0) (uuid "18689564-76a4-56f7-9fde-cba360b7c980"))
 	(symbol
 		(lib_id "Device:D_Schottky")
 		(at 292.100 88.900 90)
@@ -16181,29 +16155,12 @@
 	)
 	(wire
 		(pts
-			(xy 292.100 85.090)
-			(xy 292.100 83.820)
-		)
-		(stroke (width 0) (type default))
-		(uuid "646d23d7-5e6d-5c86-974a-46ab8d1f9569")
-	)
-	(wire
-		(pts
-			(xy 292.100 83.820)
-			(xy 284.480 83.820)
-		)
-		(stroke (width 0) (type default))
-		(uuid "7a4e6a11-2da5-5702-b0b3-8bd372cbb7bf")
-	)
-	(wire
-		(pts
 			(xy 292.100 92.710)
 			(xy 292.100 93.980)
 		)
 		(stroke (width 0) (type default))
 		(uuid "23dccb68-3706-5ead-8d4f-d5b8caa17a6a")
 	)
-	(junction (at 276.860 93.980) (diameter 0) (color 0 0 0 0) (uuid "018af8db-4545-5446-8b11-b244efa621f7"))
 	(symbol
 		(lib_id "Device:R")
 		(at 292.100 104.140 90)
@@ -16220,7 +16177,7 @@
 				(font (size 1.05 1.05))
 			)
 		)
-		(property "Value" "220k 1%"
+		(property "Value" "4.7M 1%"
 			(at 292.100 106.680 90)
 			(effects
 				(font (size 1.05 1.05))
@@ -16247,7 +16204,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0603FR-07220KL"
+		(property "Manufacturer_Part_Number" "RC0603FR-074M7L"
 			(at 292.100 104.140 0)
 			(hide yes)
 			(effects
@@ -16287,23 +16244,6 @@
 		(stroke (width 0) (type default))
 		(uuid "7c6a7eab-6e9d-5156-8988-f4387b87e11c")
 	)
-	(wire
-		(pts
-			(xy 295.910 104.140)
-			(xy 295.910 99.060)
-		)
-		(stroke (width 0) (type default))
-		(uuid "606a35f8-bc06-5df5-be55-093357d4a316")
-	)
-	(wire
-		(pts
-			(xy 295.910 99.060)
-			(xy 284.480 99.060)
-		)
-		(stroke (width 0) (type default))
-		(uuid "024fb4ab-a0d9-5cfd-ad10-3545fbf1d31d")
-	)
-	(junction (at 284.480 99.060) (diameter 0) (color 0 0 0 0) (uuid "19feb506-5a2e-5444-a085-2f72a86da482"))
 	(symbol
 		(lib_id "Device:R")
 		(at 266.700 101.600 90)
@@ -17720,14 +17660,6 @@
 	)
 	(wire
 		(pts
-			(xy 295.910 99.060)
-			(xy 312.420 99.060)
-		)
-		(stroke (width 0) (type default))
-		(uuid "3cae67ed-4a31-4418-8f82-24730b5a5ebb")
-	)
-	(wire
-		(pts
 			(xy 203.200 68.580)
 			(xy 203.200 83.820)
 		)
@@ -18390,6 +18322,34 @@
 		(stroke (width 0) (type default))
 		(uuid "7f0eb2c6-6adc-49fd-8bf8-d19029a9bb62")
 	)
+	(wire (pts (xy 292.100 85.090) (xy 292.100 83.820)) (stroke (width 0) (type default)) (uuid "0ecbd2d7-f12d-495d-8c6a-2eb8ff586d56"))
+	(wire (pts (xy 292.100 83.820) (xy 284.480 83.820)) (stroke (width 0) (type default)) (uuid "5ef3cc3b-e540-4aff-855b-058667f599d9"))
+	(wire (pts (xy 284.480 99.060) (xy 284.480 107.950)) (stroke (width 0) (type default)) (uuid "113fd174-20c6-4e51-b659-090b6eec6278"))
+	(wire (pts (xy 284.480 107.950) (xy 299.720 107.950)) (stroke (width 0) (type default)) (uuid "f53d0658-7ce6-4504-9c5f-bddb3cac9114"))
+	(wire (pts (xy 299.720 107.950) (xy 299.720 104.140)) (stroke (width 0) (type default)) (uuid "714e7b36-5b24-435c-b47e-78045390d6c1"))
+	(junction (at 299.720 104.140) (diameter 0) (color 0 0 0 0) (uuid "989abe51-377f-4a8b-9273-fd777344e88a"))
+	(junction (at 274.320 104.140) (diameter 0) (color 0 0 0 0) (uuid "ea657660-c436-4bf2-90a4-5125a9577b54"))
+	(wire
+		(pts
+			(xy 295.910 104.140)
+			(xy 299.720 104.140)
+		)
+		(stroke (width 0) (type default))
+		(uuid "7a2ca3e2-638a-4a07-b855-927bc3b7f2aa")
+	)
+	(wire (pts (xy 299.720 104.140) (xy 299.720 80.010)) (stroke (width 0) (type default)) (uuid "ef11fd45-6bff-47a2-ab90-17801dd08911"))
+	(wire (pts (xy 299.720 80.010) (xy 276.860 80.010)) (stroke (width 0) (type default)) (uuid "e4158897-8107-47d2-895b-99674243c637"))
+	(junction (at 276.860 80.010) (diameter 0) (color 0 0 0 0) (uuid "06e5240b-dca4-43a6-b191-252e9159b7d4"))
+	(wire
+		(pts
+			(xy 304.800 99.060)
+			(xy 312.420 99.060)
+		)
+		(stroke (width 0) (type default))
+		(uuid "525956bd-f8aa-4d8f-930e-890c4d0e39d5")
+	)
+	(wire (pts (xy 284.480 88.900) (xy 284.480 83.820)) (stroke (width 0) (type default)) (uuid "78e0f64a-46f2-4a4b-a87e-6c46b99c369e"))
+	(junction (at 284.480 83.820) (diameter 0) (color 0 0 0 0) (uuid "f57af8b6-a8df-4301-bfee-3ef014383ba6"))
 	(sheet_instances
 		(path "/"
 			(page "1")

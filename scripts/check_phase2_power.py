@@ -360,8 +360,8 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
         ("D205", "MMSZ5245BT1G"),
         ("U204", "SN74LVC1G07DBVR"),
         ("U205", "SN74LVC1G08DBVR"),
-        ("C219", "C0603C105K4RACTU"),
-        ("C220", "C0603C105K4RACTU"),
+        ("C219", "C0603C104K4RACTU"),
+        ("C220", "C0603C104K4RACTU"),
         ("C221", "C1005NP01H080D050BA"),
         ("C222", "C1005NP01H080D050BA"),
         ("R226", "RC0603FR-07100KL"),
@@ -451,6 +451,10 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
             # Sheet 1: PD + wet port + USB hub
             assert_connected(n1, "usb_c_pd_wetport", "VBUS_IN", ["J200:A4", "Q200:1", "D200:4", "D201:2", "D204:2", "Q209:3", "U201:26"])
             assert_connected(n1, "usb_c_pd_wetport", "VBUS_PROT", ["Q201:1", "D202:2", "D205:2", "Q215:3", "U201:19", "R219:1"])
+            wet_nodes = n1.get("WET_INHIBIT_H", set())
+            for bad_node in ("Q201:4", "Q215:1", "Q215:2", "R203:1", "R204:1", "R208:1"):
+                if bad_node in wet_nodes:
+                    failures.append(f"usb_c_pd_wetport: WET_INHIBIT_H shorted to high-voltage node {bad_node}")
             assert_connected(n1, "usb_c_pd_wetport", "LDO_3V3", ["U201:1", "U200:10", "C203:1", "R200:1"])
             assert_connected(n1, "usb_c_pd_wetport", "TPD_FLT_N", ["U200:9", "U201:18", "R200:2"])
             assert_connected(n1, "usb_c_pd_wetport", "I2C_PD_LOCAL_SCL", ["U201:16", "U202:6", "R211:1"])

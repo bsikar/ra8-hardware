@@ -143,23 +143,23 @@ V_WET_CLK wet_clk 0 PULSE(0 1 2m 20u 20u 2m 4m)
 B_WATER sbu1_prot 0 I = (V(wet_clk) < 0.5) ? V(sbu1_prot)/10Meg : V(sbu1_prot)/500
 B_WET_INH wet_inhibit_h 0 V = 3.30 * 0.5*(1 - tanh((V(sbu1_prot)-1.5)*15))
 
-* TPS25751S charge pump pulling GATE_VBUS_PD to VBUS_IN + 10V (smooth 150uA)
-B_PUMP1 vbus_in gate_vbus_pd I = 150u * 0.5*(1 - tanh((V(gate_vbus_pd) - V(vbus_in) - 10.0)*5))
-R_PUMP_LEAK1 gate_vbus_pd vbus_in 10Meg
+* TPS25751S charge pump pulling GATE_VBUS_PD to VBUS_IN + 10V (exact TI SLVSH93A 10 uA Ig)
+B_PUMP1 vbus_in gate_vbus_pd I = 10u * 0.5*(1 - tanh((V(gate_vbus_pd) - V(vbus_in) - 10.0)*5))
+R_PUMP_LEAK1 gate_vbus_pd vbus_in 100Meg
 
-* R201=10R, R202=100k, D204=15V Zener, Q200 Ciss=1n
-R201 gate_vbus_pd q200_g 10
-R202 q200_g vbus_in 100k
+* R201=2.2R (<= 3 Ohm TI max), R202=4.7Meg, D204=15V Zener, Q200 Ciss=1n
+R201 gate_vbus_pd q200_g 2.2
+R202 q200_g vbus_in 4.7Meg
 C_G q200_g vbus_in 1n
 D204 vbus_in q200_g D_Z15
 .model D_Z15 D(IS=1e-12 BV=15.0 IBV=5m RS=5)
 
-* High-side clamp: Q209 BC857B (E=q200_g, C=vbus_in, B=b1), D201 BAT54 (A=vbus_in, K=b1), R207=220k, R205=33k, Q206 2N7002
+* High-side clamp: Q209 BC857B (E=q200_g, C=vbus_in, B=b1), D201 BAT54 (A=vbus_in, K=b1), R207=4.7Meg, R205=33k, Q206 2N7002
 Q209 vbus_in b1 q200_g PNP_BC857
 .model PNP_BC857 PNP(IS=1e-14 BF=250 VAF=60)
 D201 vbus_in b1 D_BAT54
 .model D_BAT54 D(IS=1e-8 N=1.05 RS=1.5 BV=30)
-R207 b1 q200_g 220k
+R207 b1 q200_g 4.7Meg
 R205 b1 q206_d 33k
 M_Q206 q206_d wet_inhibit_h 0 0 N_2N7002
 .model N_2N7002 NMOS(VTO=1.8 KP=0.5 RD=1.0 RS=1.0)

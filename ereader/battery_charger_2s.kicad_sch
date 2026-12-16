@@ -3992,7 +3992,7 @@
 				(font (size 1.05 1.05))
 			)
 		)
-		(property "Footprint" "Fuse:Fuse_1206_3216Metric"
+		(property "Footprint" "Fuse:Fuse_0603_1608Metric"
 			(at 63.500 60.960 0)
 			(hide yes)
 			(effects
@@ -4124,10 +4124,10 @@
 		(at 55.880 96.520 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "c3439148-7d57-50b5-bca9-4000cef8e6ab")
 		(property "Reference" "R250"
 			(at 57.680 95.250 0)
@@ -5677,52 +5677,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 218.440 86.360 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8a989cf4-77bb-524c-81c0-fc02a9690618")
-		(property "Reference" "#PWR2108"
-			(at 218.440 89.860 0)
-			(hide yes)
-			(effects
-				(font (size 1.15 1.15))
-			)
-		)
-		(property "Value" "GND"
-			(at 218.440 89.860 0)
-			(effects
-				(font (size 1.15 1.15))
-			)
-		)
-		(property "Footprint" ""
-			(at 218.440 86.360 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "Datasheet" ""
-			(at 218.440 86.360 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(instances
-			(project "ereader_rev1"
-				(path "/31705ff7-fd0f-5089-8b6f-5da2c0480d43"
-					(reference "#PWR2108")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C_Small")
 		(at 261.620 78.740 0)
 		(unit 1)
@@ -5891,7 +5845,7 @@
 				(font (size 1.05 1.05))
 			)
 		)
-		(property "Value" "1k 1%"
+		(property "Value" "10k 1%"
 			(at 264.160 68.580 90)
 			(effects
 				(font (size 1.05 1.05))
@@ -5918,7 +5872,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "RC0603FR-071KL"
+		(property "Manufacturer_Part_Number" "RC0603FR-0710KL"
 			(at 264.160 71.120 0)
 			(hide yes)
 			(effects
@@ -7052,10 +7006,10 @@
 		(at 264.160 228.600 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "4229d37c-5914-59b3-b40b-13499df847a8")
 		(property "Reference" "R258"
 			(at 265.960 227.330 0)
@@ -7176,10 +7130,10 @@
 		(at 274.320 231.140 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b321c5bf-5237-5c59-8508-1f6ea6db30ab")
 		(property "Reference" "R259"
 			(at 276.120 229.870 0)
@@ -7966,10 +7920,10 @@
 		(at 388.620 139.700 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "709e02d6-315d-5d7b-8047-5bea012c1872")
 		(property "Reference" "R260"
 			(at 390.420 138.430 0)
@@ -8090,10 +8044,10 @@
 		(at 378.460 139.700 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "bb1548cc-7cd7-5865-9afa-6da11092b4f6")
 		(property "Reference" "R262"
 			(at 380.260 138.430 0)
@@ -11039,14 +10993,6 @@
 	)
 	(wire
 		(pts
-			(xy 218.440 83.820)
-			(xy 218.440 86.360)
-		)
-		(stroke (width 0) (type default))
-		(uuid "3ea9baf8-46bf-5cb6-b4f8-7e363af9c0ee")
-	)
-	(wire
-		(pts
 			(xy 254.000 73.660)
 			(xy 261.620 73.660)
 		)
@@ -12702,22 +12648,6 @@
 	)
 	(wire
 		(pts
-			(xy 204.470 88.900)
-			(xy 222.250 88.900)
-		)
-		(stroke (width 0) (type default))
-		(uuid "2f9f54d4-a335-47b2-a6dd-90839035b3c9")
-	)
-	(wire
-		(pts
-			(xy 222.250 88.900)
-			(xy 222.250 78.740)
-		)
-		(stroke (width 0) (type default))
-		(uuid "8c5f7d5e-2d62-4811-a7bb-303a28514da5")
-	)
-	(wire
-		(pts
 			(xy 222.250 78.740)
 			(xy 223.520 78.740)
 		)
@@ -13124,6 +13054,252 @@
 		(stroke (width 0) (type default))
 		(uuid "5466c717-2914-4000-a940-9b900bd989c8")
 	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 213.360 121.920 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9aa17db8-23ae-48ba-88c3-5122855e9f37")
+		(property "Reference" "C253"
+			(at 215.900 120.650 0)
+			(effects
+				(font (size 1.05 1.05))
+				(justify left)
+			)
+		)
+		(property "Value" "100n 25V"
+			(at 215.900 123.190 0)
+			(effects
+				(font (size 1.05 1.05))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 218.440 50.800 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" "~"
+			(at 218.440 50.800 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Manufacturer_Name" "Murata"
+			(at 218.440 50.800 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Manufacturer_Part_Number" "C0603C104K3RACTU"
+			(at 218.440 50.800 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/31705ff7-fd0f-5089-8b6f-5da2c0480d43"
+					(reference "C253")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 238.760 121.920 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0843078c-4fa6-487e-afbd-030e40697deb")
+		(property "Reference" "C254"
+			(at 241.300 120.650 0)
+			(effects
+				(font (size 1.05 1.05))
+				(justify left)
+			)
+		)
+		(property "Value" "100n 25V"
+			(at 241.300 123.190 0)
+			(effects
+				(font (size 1.05 1.05))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 218.440 50.800 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" "~"
+			(at 218.440 50.800 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Manufacturer_Name" "Murata"
+			(at 218.440 50.800 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Manufacturer_Part_Number" "C0603C104K3RACTU"
+			(at 218.440 50.800 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/31705ff7-fd0f-5089-8b6f-5da2c0480d43"
+					(reference "C254")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 270.510 74.930 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f496779c-75e3-458a-8bed-747bd7df2271")
+		(property "Reference" "D212"
+			(at 267.970 73.660 90)
+			(effects
+				(font (size 1.05 1.05))
+				(justify left)
+			)
+		)
+		(property "Value" "BAT54"
+			(at 267.970 76.200 90)
+			(effects
+				(font (size 1.05 1.05))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_SOD-323"
+			(at 293.370 78.740 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" "~"
+			(at 293.370 78.740 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Manufacturer_Name" "Nexperia"
+			(at 293.370 78.740 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Manufacturer_Part_Number" "BAT54JFILM"
+			(at 293.370 78.740 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/31705ff7-fd0f-5089-8b6f-5da2c0480d43"
+					(reference "D212")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 270.510 81.280 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "658fe54e-2585-430c-bce6-c2d87cce4107")
+		(property "Reference" "#PWR2154"
+			(at 261.620 87.320 0)
+			(hide yes)
+			(effects
+				(font (size 1.15 1.15))
+			)
+		)
+		(property "Value" "GND"
+			(at 261.620 87.320 0)
+			(effects
+				(font (size 1.15 1.15))
+			)
+		)
+		(property "Footprint" ""
+			(at 270.510 81.280 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 270.510 81.280 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/31705ff7-fd0f-5089-8b6f-5da2c0480d43"
+					(reference "#PWR2154")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction (at 270.510 71.120) (diameter 0) (color 0 0 0 0) (uuid "d0d258d6-ac05-46f5-92fb-d6d5bdcaabe6"))
+	(wire (pts (xy 270.510 78.740) (xy 270.510 81.280)) (stroke (width 0) (type default)) (uuid "282579f4-a9f0-4b18-b804-5d17bd118584"))
+	(label "BATT_MINUS" (at 218.440 81.280 180) (fields_autoplaced yes) (effects (font (size 1.1 1.1)) (justify right bottom)) (uuid "244da910-cb8a-49b7-8b9b-eba328ee3228"))
+	(wire (pts (xy 204.470 88.900) (xy 222.250 88.900)) (stroke (width 0) (type default)) (uuid "d2da29a6-ae2d-4bd5-92c9-81275b05d18e"))
+	(wire (pts (xy 222.250 88.900) (xy 222.250 78.740)) (stroke (width 0) (type default)) (uuid "c0b4c870-1f8b-4761-b3d7-6c6584b8647a"))
+	(junction (at 218.440 73.660) (diameter 0) (color 0 0 0 0) (uuid "fa8444ea-ecdf-48a2-8bf2-874b2feb6935"))
+	(label "BQ29209_VC2" (at 218.440 73.660 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right bottom)) (uuid "cb35fd75-ded7-48dc-bbcd-38d0ea138af5"))
+	(junction (at 220.980 76.200) (diameter 0) (color 0 0 0 0) (uuid "7960f88b-fa1b-480c-8627-c0523e003504"))
+	(label "BQ29209_VC1" (at 220.980 76.200 180) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify right bottom)) (uuid "9141a6ec-cb25-491d-a14c-ac8191fd8157"))
+	(wire (pts (xy 213.360 119.380) (xy 213.360 115.570)) (stroke (width 0) (type default)) (uuid "ae8eca70-07db-4d1c-b9c2-cdfc52fa0f6a"))
+	(label "BQ29209_VC2" (at 213.360 115.570 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid "e06329d2-a780-47b3-805c-b0b1f6eb69e6"))
+	(wire (pts (xy 213.360 124.460) (xy 213.360 128.270)) (stroke (width 0) (type default)) (uuid "f0383e10-072c-49d8-b0f5-a775ad3fd9e3"))
+	(label "BQ29209_VC1" (at 213.360 128.270 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid "1cf901fb-325c-45e9-89a3-84d1a82ad626"))
+	(wire (pts (xy 238.760 119.380) (xy 238.760 115.570)) (stroke (width 0) (type default)) (uuid "84a17af9-aaff-495e-b084-79d9db735aa6"))
+	(label "BQ29209_VC1" (at 238.760 115.570 90) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid "c64b1d57-727f-4731-a18e-e8a7ca08b956"))
+	(wire (pts (xy 238.760 124.460) (xy 238.760 128.270)) (stroke (width 0) (type default)) (uuid "1f0e028f-35ba-4a3f-a668-8ce712633e44"))
+	(label "BATT_MINUS" (at 238.760 128.270 270) (fields_autoplaced yes) (effects (font (size 1.0 1.0)) (justify left bottom)) (uuid "de40505b-224f-4584-bcde-ea380c5b5e8b"))
 	(sheet_instances
 		(path "/"
 			(page "1")
