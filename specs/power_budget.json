@@ -1001,18 +1001,35 @@
         "notes": "Isolated behind TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN)"
       },
       {
-        "device": "OV5640 / Pcam 5C (Rear Camera)",
-        "bus": "IIC1_CAM",
-        "i2c_address_7bit": "0x3C",
-        "voltage_v": 3.3,
-        "notes": "Dedicated IIC1 with ICFER.FMPE=1 per Pcam 5C 1.5k pull-ups; optional 0x0C AF VCM reserved"
-      },
-      {
         "bus": "I2C_SENS",
         "i2c_address_7bit": "0x4E",
         "device": "TLV320ADC5120IRTER (Dual-Ch Audio ADC: TRRS Mic + IM73A135V01)",
         "voltage_v": 3.3,
         "notes": "Isolated via TCA9517ADGKR when +3V3_AUDIO_DIG is off; alt broadcast address 0x4C"
+      },
+      {
+        "bus": "I2C_PDB_LOCAL",
+        "device": "CAT24C512WI-GT3 Port B (U202B Patch EEPROM)",
+        "i2c_address_7bit": "0x50",
+        "voltage_v": 3.3
+      },
+      {
+        "bus": "I2C_PWR",
+        "device": "TPS25751SRSMR Port B (U201B I2Ct)",
+        "i2c_address_7bit": "0x21",
+        "voltage_v": 3.3
+      },
+      {
+        "bus": "IIC1_CAM",
+        "device": "Sony IMX708 (RPi Camera Module 3)",
+        "i2c_address_7bit": "0x1A",
+        "voltage_v": 1.8
+      },
+      {
+        "bus": "IIC1_CAM",
+        "device": "DW9807 VCM AF (RPi Camera Module 3)",
+        "i2c_address_7bit": "0x0C",
+        "voltage_v": 1.8
       }
     ],
     "gpio_signals": [
@@ -1195,6 +1212,48 @@
         "direction": "input",
         "domain_v": 3.3,
         "dest": "TMP1075DGKR (0x49) open-drain thermal alert in BUF634A/LT8582 hot zone + HW desk lockout (Safety #4)"
+      },
+      {
+        "signal": "PD_B_INT_N",
+        "direction": "input_irq",
+        "domain_v": 3.3,
+        "source": "Port B TPS25751SRSMR U201B I2Ct_IRQ# (IRQ22-DS wake)"
+      },
+      {
+        "signal": "WET_PORT_B_FAULT_N",
+        "direction": "input_irq",
+        "domain_v": 3.3,
+        "source": "Port B HW wet-port inhibit / TPS25751 GPIO status"
+      },
+      {
+        "signal": "USB_OTG_FAULT_N",
+        "direction": "input_irq",
+        "domain_v": 3.3,
+        "source": "Wired-OR open-drain FAULT# from U209A/U209B TPS2553DDBVR"
+      },
+      {
+        "signal": "PD_B_PWR_GOOD",
+        "direction": "input",
+        "domain_v": 3.3,
+        "source": "Port B TPS25751SRSMR U201B PD_PWR_GOOD"
+      },
+      {
+        "signal": "USB_PORT_SEL",
+        "direction": "output",
+        "domain_v": 3.3,
+        "dest": "Stage-1 TS3USB221ARSER (U208) S (0=Port A, 1=Port B)"
+      },
+      {
+        "signal": "USB_OTG_A_EN",
+        "direction": "output",
+        "domain_v": 3.3,
+        "dest": "Port A TPS2553DDBVR (U209A) 5V OTG enable (HW interlocked)"
+      },
+      {
+        "signal": "USB_OTG_B_EN",
+        "direction": "output",
+        "domain_v": 3.3,
+        "dest": "Port B TPS2553DDBVR (U209B) 5V OTG enable (HW interlocked)"
       }
     ]
   }

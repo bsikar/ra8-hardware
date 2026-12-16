@@ -37,12 +37,13 @@ SHEETS = [
     "battery_charger_2s.kicad_sch",
     "main_3v3_supply.kicad_sch",
     "power_button.kicad_sch",
+    "usb_c_port_b_crossbar.kicad_sch",
 ]
 
 REFDES_RANGES = {
-    "U": (200, 249),
-    "Q": (200, 229),
-    "D": (200, 229),
+    "U": (200, 269),
+    "Q": (200, 239),
+    "D": (200, 239),
     "C": (200, 299),
     "R": (200, 299),
     "L": (200, 219),
@@ -167,7 +168,7 @@ def extract_source_symbol(lib_path: Path, sym_name: str) -> str:
 
 
 def check_refdes(ref: str) -> bool:
-    m = re.match(r'^([#A-Z]+?)(\d+)$', ref)
+    m = re.match(r'^([#A-Z]+?)(\d+)[A-C]?$', ref)
     if not m:
         return False
     prefix, num = m.group(1), int(m.group(2))
@@ -437,6 +438,7 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
             n2 = net_maps.get("battery_charger_2s.kicad_sch", {})
             n3 = net_maps.get("main_3v3_supply.kicad_sch", {})
             n4 = net_maps.get("power_button.kicad_sch", {})
+            n5 = net_maps.get("usb_c_port_b_crossbar.kicad_sch", {})
 
             def assert_connected(nmap: dict[str, set[str]], sheet: str, net_substr: str, req_nodes: list[str]) -> None:
                 matched = [k for k in nmap if k == net_substr or k.endswith(f"/{net_substr}")]
@@ -476,7 +478,11 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
             assert_connected(n1, "usb_c_pd_wetport", "USB_HUB_P1_DM", ["U203:1", "U207:2"])
             assert_connected(n1, "usb_c_pd_wetport", "USBHS_DP", ["U207:8"])
             assert_connected(n1, "usb_c_pd_wetport", "USBHS_DM", ["U207:7"])
-            assert_connected(n1, "usb_c_pd_wetport", "USB_OTG_HOST_EN", ["U201:13", "U206:9", "U207:9", "R249:1"])
+            assert_connected(n1, "usb_c_pd_wetport", "USB_OTG_HOST_EN", ["D218A:1", "U206:9", "U207:9", "R249:1"])
+            assert_connected(n1, "usb_c_pd_wetport", "USB_A_DP", ["J200:A6", "U200:20"])
+            assert_connected(n1, "usb_c_pd_wetport", "USB_A_DM", ["J200:A7", "U200:19"])
+            assert_connected(n1, "usb_c_pd_wetport", "USB_SEL_DP", ["U206:8"])
+            assert_connected(n1, "usb_c_pd_wetport", "USB_SEL_DM", ["U206:7"])
             assert_connected(n1, "usb_c_pd_wetport", "USB_HUB_P2_DP", ["U203:4"])
             assert_connected(n1, "usb_c_pd_wetport", "USB_HUB_P2_DM", ["U203:3"])
             assert_connected(n1, "usb_c_pd_wetport", "USB_HUB_RESET_N", ["U203:26", "R221:1"])
@@ -504,6 +510,29 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
             assert_connected(n2, "battery_charger_2s", "CHG_CE_N", ["D211:2", "R256:1"])
             if "R251:1" not in n2.get("GND", set()):
                 failures.append("battery_charger_2s: R251 must pull BQ_CHG_CE_N to GND (default enable on dead battery)")
+            assert_connected(n2, "battery_charger_2s", "VBUS_IN", ["U213:9"])
+            assert_connected(n2, "battery_charger_2s", "VBUS_B_IN", ["U213:8"])
+            assert_connected(n2, "battery_charger_2s", "BQ_ACDRV1", ["U213:11"])
+            assert_connected(n2, "battery_charger_2s", "BQ_ACDRV2", ["U213:10"])
+
+            # Sheet 22: USB-C Port B, Stage-1 Crossbar, Dual OTG & BBM Interlock
+            assert_connected(n5, "usb_c_port_b_crossbar", "VBUS_B_IN", ["J200B:A4", "Q200B:1", "D200B:4", "U201B:26", "D216B:1"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "VBUS_IN", ["D216A:1"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "VBUS_PROT", ["Q201B:1", "U201B:19"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "I2C_PDB_LOCAL_SCL", ["U201B:16", "U202B:6", "R211B:1"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "I2C_PDB_LOCAL_SDA", ["U201B:15", "U202B:5", "R210B:1"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "PD_B_INT_N", ["U201B:10", "R215B:2"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "WET_PORT_B_FAULT_N", ["U201B:6", "R217B:1"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "PD_B_PWR_GOOD", ["U204B:4", "R233B:2"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "USB_A_DP", ["U208:1"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "USB_B_DP", ["J200B:A6", "U200B:20", "U208:3"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "USB_SEL_DP", ["U208:8"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "USB_PORT_SEL", ["U208:9", "R240B:1"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "PORTA_CLAMP_N", ["Q216A:3"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "PORTB_CLAMP_N", ["Q206B:3", "Q216B:3"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "USB_OTG_A_EN", ["R245A:1", "D218C:2"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "USB_OTG_B_EN", ["R245B:1", "D218B:2"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "USB_OTG_FAULT_N", ["U209A:4", "U209B:4", "R244B:1"])
             if any(node.startswith("U213:14") or node.startswith("U213:15") for k in ("I2C_PWR_SCL", "I2C_PWR_SDA") for node in n2.get(k, set())):
                 failures.append("battery_charger_2s: BQ25798 leaked onto I2C_PWR")
 

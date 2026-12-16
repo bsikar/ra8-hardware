@@ -5,7 +5,7 @@
 	(uuid "63be168f-5e25-51fd-842c-5d64a324db8b")
 	(paper "A3")
 	(title_block
-		(title "Rear Camera (Pcam 5C) & Flash (TPS61052)")
+		(title "Rear Camera (RPi IMX708) & Flash")
 		(date "2026-12-15")
 		(rev "1.0-P3")
 		(company "ra8-hardware")
@@ -818,7 +818,7 @@
 			(property "Value" "1-1734248-5" (at 0 21.59 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 			(property "Footprint" "Phase3_Peripherals:TE_1-1734248-5_1x15_P1.0mm" (at 0 -22.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(property "Datasheet" "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1734248&DocType=Customer+Drawing&DocLang=English" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Description" "TE Connectivity 1-1734248-5 15-pin 1.0mm pitch vertical ZIF FFC connector (Digilent Pcam 5C CSI-2)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Description" "TE Connectivity 1-1734248-5 15-pin 1.0mm pitch vertical ZIF FFC connector (Raspberry Pi Camera Module 3 / Sony IMX708 12MP PDAF SC1223)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(property "Manufacturer_Name" "TE Connectivity AMP Connectors" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(property "Manufacturer_Part_Number" "1-1734248-5" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(symbol "1-1734248-5_0_1"
@@ -1935,13 +1935,13 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "RA8HW-88: REAR CAMERA (DIGILENT PCAM 5C / TE 1-1734248-5) & FLASH/TORCH LED (TPS61052DRCT 0x33)"
+	(text "RA8HW-88: REAR CAMERA (RPI CAMERA MODULE 3 / SONY IMX708) & FLASH/TORCH LED (TPS61052DRCT 0x33)"
 		(exclude_from_sim no)
 		(at 20.3200 20.3200 0)
 		(effects (font (size 2.0 2.0) (bold yes)) (justify left top))
 		(uuid "6a93a3cd-6573-5564-aa07-eeb4ff860ac2")
 	)
-	(text "Camera & Flash Notes:\n- J304 TE 1-1734248-5 matches Pcam 5C 15-pin 1.0mm CSI-2 pinout; CAM_SCL/CAM_SDA (0x3C) have 1.5k pull-ups (ICFER.FMPE=1).\n- U317 TPS7A2033PDBVR generates ultra-low-noise CAM_3V3 from +5V0_PERIPH gated by CAM_PWR_EN.\n- U318 SN74LVC1G97DBVR + R374 (100k) / C367 (1uF) RC delay (tau=100 ms) holds CAM_PWUP low >= 100 ms after CAM_3V3 settles (plus FW >= 100 ms guard).\n- U319 TPS61052DRCT (0x33 on I2C_PWR) QFN flash/torch driver; FLASH_STROBE -> FLASH_SYNC (100k PD) & ENVM (100k PD)."
+	(text "Camera & Flash Notes:\n- J304 TE 1-1734248-5 matches RPi Camera Module 3 (Sony IMX708 12MP PDAF SC1223, DW9807 VCM) 15-pin 1.0mm CSI-2 pinout; CAM_SCL/CAM_SDA (0x1A / VCM 0x0C) have 1.5k pull-ups (ICFER.FMPE=1).\n- U317 TPS7A2033PDBVR generates ultra-low-noise CAM_3V3 from +5V0_PERIPH gated by CAM_PWR_EN.\n- U318 SN74LVC1G97DBVR + R374 (100k) / C367 (1uF) RC delay (tau=100 ms) holds CAM_PWUP low >= 100 ms after CAM_3V3 settles (plus FW >= 100 ms guard).\n- U319 TPS61052DRCT (0x33 on I2C_PWR) QFN flash/torch driver; FLASH_STROBE -> FLASH_SYNC (100k PD) & ENVM (100k PD)."
 		(exclude_from_sim no)
 		(at 20.3200 30.4800 0)
 		(effects (font (size 1.15 1.15)) (justify left top))
@@ -2176,7 +2176,7 @@
 		(dnp no)
 		(uuid "3b33c75a-3f77-5635-8cdb-5f189d02643e")
 		(property "Reference" "#PWR3306" (at 91.4400 157.4800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "+3V3_MCU" (at 91.4400 148.5900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "CAM_3V3" (at 91.4400 148.5900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 91.4400 157.4800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 91.4400 157.4800 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
@@ -2410,7 +2410,7 @@
 		(fill (type none))
 		(uuid "c23f14a7-28da-5cab-aafb-c13e51abf937")
 	)
-	(text "J304: PCAM 5C 15-PIN CSI-2 (TE 1-1734248-5)"
+	(text "J304: RPI CAM V3 (IMX708) 15-PIN CSI-2 (TE 1-1734248-5)"
 		(exclude_from_sim no)
 		(at 198.1200 67.3100 0)
 		(effects (font (size 1.27 1.27) (bold yes)) (justify left top))

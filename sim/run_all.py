@@ -34,7 +34,12 @@ SIM = Path(__file__).resolve().parent
 if str(SIM) not in sys.path:
     sys.path.insert(0, str(SIM))
 from bench_phase1_memory import test_microsd_power_cycle  # noqa: E402
-from bench_phase2_power import test_power_button_and_2s_sequencing  # noqa: E402
+from bench_phase2_power import (  # noqa: E402
+    test_dual_usbc_bbm_backfeed_reject,
+    test_dual_usbc_otg_reverse_block_and_ilim,
+    test_dual_usbc_simultaneous_20v_sink_5v_otg,
+    test_power_button_and_2s_sequencing,
+)
 from bench_phase3_peripherals import test_epd_tps651851_hv_and_frontlight  # noqa: E402
 from bench_phase4_audio import test_dac_iv_lpf_and_hp_amp_dc_fault  # noqa: E402
 OUT = SIM / "out"
@@ -470,6 +475,9 @@ TESTS: dict[str, Callable[[str], dict[str, object]]] = {
     "power_button_and_2s_sequencing": test_power_button_and_2s_sequencing,
     "epd_tps651851_hv_and_frontlight": test_epd_tps651851_hv_and_frontlight,
     "dac_iv_lpf_and_hp_amp_dc_fault": test_dac_iv_lpf_and_hp_amp_dc_fault,
+    "dual_usbc_bbm_backfeed_reject": test_dual_usbc_bbm_backfeed_reject,
+    "dual_usbc_otg_reverse_block_and_ilim": test_dual_usbc_otg_reverse_block_and_ilim,
+    "dual_usbc_simultaneous_20v_sink_5v_otg": test_dual_usbc_simultaneous_20v_sink_5v_otg,
 }
 
 

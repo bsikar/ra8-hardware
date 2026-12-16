@@ -208,24 +208,24 @@ def verify_j300_ed060khe(sch_text: str, spec_mods: dict, lib_sym_txt: str, error
         "VSL": "EPD_VSL_VNEG",
         "VGL": "EPD_VGL_VEE",
         "VDD": "+3V3_EPD",
-        "CKH": "EPD_CKH",
-        "LEH": "EPD_LEH",
-        "OEH": "EPD_OEH",
-        "SPH": "EPD_SPH",
-        "D0": "EPD_D0",
-        "D1": "EPD_D1",
-        "D2": "EPD_D2",
-        "D3": "EPD_D3",
-        "D4": "EPD_D4",
-        "D5": "EPD_D5",
-        "D6": "EPD_D6",
-        "D7": "EPD_D7",
+        "CKH": "EPD_CKH_FPC",
+        "LEH": "EPD_LEH_FPC",
+        "OEH": "EPD_OEH_FPC",
+        "SPH": "EPD_SPH_FPC",
+        "D0": "EPD_D0_FPC",
+        "D1": "EPD_D1_FPC",
+        "D2": "EPD_D2_FPC",
+        "D3": "EPD_D3_FPC",
+        "D4": "EPD_D4_FPC",
+        "D5": "EPD_D5_FPC",
+        "D6": "EPD_D6_FPC",
+        "D7": "EPD_D7_FPC",
         "VCOM": "EPD_VCOM",
-        "XON": "EPD_XON",
-        "OEV": "EPD_OEV",
-        "CKV": "EPD_CKV",
-        "SPV": "EPD_SPV",
-        "Border": "EPD_BORDER",
+        "XON": "EPD_XON_FPC",
+        "OEV": "EPD_OEV_FPC",
+        "CKV": "EPD_CKV_FPC",
+        "SPV": "EPD_SPV_FPC",
+        "Border": "EPD_BORDER_FPC",
         "VSH": "EPD_VSH_VPOS",
         "VGH": "EPD_VGH_VDDH",
     }
@@ -378,23 +378,33 @@ def verify_netlist_contracts(
     ):
         if pnet(ref, pin) != "+3V3_EPD_LOGIC":
             errors.append(f"MAJ-1: {label} ({ref}:{pin}) on {pnet(ref, pin)!r}, expected '+3V3_EPD_LOGIC'")
-    # U301 PCA9306DCUR Fig 8-5 Switch Configuration: VREF1=+3V3_MCU, EN=PERIPH_5V_EN, VREF2 isolated via R378 (200k) to +3V3_EPD_LOGIC
-    if pnet("U301", "2") != "+3V3_MCU" or pnet("U301", "8") != "PERIPH_5V_EN":
-        errors.append(f"CRIT-03: U301 PCA9306 VREF1={pnet('U301','2')}, EN={pnet('U301','8')}")
-    u301_vref2 = pnet("U301", "7")
-    if {pnet("R378", "1"), pnet("R378", "2")} != {u301_vref2, "+3V3_EPD_LOGIC"} or u301_vref2 == "+3V3_EPD_LOGIC":
-        errors.append(f"CRIT-03: R378 (200k) must isolate U301.VREF2 ({u301_vref2}) from +3V3_EPD_LOGIC")
-    vref2_epd_pins = net_to_pins.get(u301_vref2, set())
-    if not ({("U301", "7"), ("R378", "1")} <= vref2_epd_pins and any(r == "C322" for r, _ in vref2_epd_pins)):
-        errors.append(f"CRIT-03: U301.VREF2 net {u301_vref2!r} missing U301:7 + R378:1 + C322 pins: {sorted(vref2_epd_pins)}")
-    if not (
-        re.search(r'\(at 83\.8200 81\.2800 0\).*?"#FLG3000"', epd_txt, re.S)
-        and "(xy 83.8200 81.2800)" in epd_txt
-        and "(xy 83.8200 86.3600)" in epd_txt
-    ):
-        errors.append("PWR_FLAG #FLG3000 not wired on U301.VREF2 node")
+    # U301 TCA9517ADGKR buffered I2C translator: VCCA=+3V3_MCU, VCCB=+3V3_EPD_LOGIC, EN=PERIPH_5V_EN
+    if pnet("U301", "1") != "+3V3_MCU" or pnet("U301", "8") != "+3V3_EPD_LOGIC" or pnet("U301", "5") != "PERIPH_5V_EN":
+        errors.append(f"U301 TCA9517A mismatch: VCCA={pnet('U301','1')}, VCCB={pnet('U301','8')}, EN={pnet('U301','5')}")
+    if ("R378", "1") in pin_to_net or ("#FLG3000", "1") in pin_to_net:
+        errors.append("Legacy PCA9306 R378 / #FLG3000 still present in display_epd")
+    # U325/U326 SN74AXC8T245PWR & U327 SN74AXC1T45DBVR (Ioff isolation) + R379..R387 33R damping + Q306 EPD_INT_N isolator
+    for uref in ("U325", "U326"):
+        if pnet(uref, "1") != "+3V3_MCU" or pnet(uref, "2") != "+3V3_MCU" or pnet(uref, "11") != "+3V3_MCU":
+            errors.append(f"{uref} VCCA/DIR1/DIR2 must be +3V3_MCU")
+        if pnet(uref, "22") != "GND" or pnet(uref, "23") != "+3V3_EPD_LOGIC" or pnet(uref, "24") != "+3V3_EPD_LOGIC":
+            errors.append(f"{uref} ~OE/VCCB mismatch")
+    for k in range(8):
+        rref = f"R{379 + k}"
+        if {pnet(rref, "1"), pnet_leaf(rref, "2")} != {pnet("U325", str(21 - k)), f"EPD_D{k}_FPC"}:
+            errors.append(f"{rref} must damp EPD_D{k} to EPD_D{k}_FPC")
+    if {pnet("R387", "1"), pnet_leaf("R387", "2")} != {pnet("U326", "21"), "EPD_CKH_FPC"}:
+        errors.append("R387 must damp EPD_CKH to EPD_CKH_FPC")
+    if pnet("U327", "1") != "+3V3_MCU" or pnet("U327", "5") != "+3V3_MCU" or pnet("U327", "6") != "+3V3_EPD_LOGIC":
+        errors.append("U327 SN74AXC1T45DBVR EPD_BORDER isolation supply mismatch")
+    if pnet("Q306", "1") != "+3V3_EPD_LOGIC" or pnet_leaf("Q306", "2") != "EPD_INT_N_PMIC" or pnet("Q306", "3") != "EPD_INT_N":
+        errors.append(f"Q306 EPD_INT_N isolation mismatch: G={pnet('Q306','1')} S={pnet('Q306','2')} D={pnet('Q306','3')}")
+    if {pnet("R389", "1"), pnet("R389", "2")} != {"+3V3_MCU", "EPD_INT_N"}:
+        errors.append("R389 100k pull-up on EPD_INT_N to +3V3_MCU missing")
 
-    # 7. camera RC delay on U318.IN0
+    # 7. camera RC delay on U318.IN0 and CAM_3V3 supply isolation
+    if pnet("U318", "5") != "CAM_3V3":
+        errors.append(f"camera U318 VCC must be CAM_3V3 (anti-backpower), got {pnet('U318','5')}")
     r374_nets = {pnet("R374", "1"), pnet("R374", "2")}
     if r374_nets != {"CAM_PWR_EN", pnet("U318", "3")} or pnet("U318", "3") == "CAM_PWR_EN":
         errors.append(f"camera MIN: R374 must delay CAM_PWR_EN into U318:3 ({pnet('U318','3')}), got {r374_nets}")
@@ -625,8 +635,8 @@ def main() -> int:
         if len(sheets) > 1:
             errors.append(f"Duplicate RefDes {ref} across sheets: {sorted(sheets)}")
     flg_refs = {ref for ref in all_refs if ref.startswith("#FLG")}
-    if flg_refs != {"#FLG3000", "#FLG3100"}:
-        errors.append(f"Integrated PWR_FLAG discipline violated: expected {{#FLG3000, #FLG3100}}, got {sorted(flg_refs)}")
+    if flg_refs != {"#FLG3100"}:
+        errors.append(f"Integrated PWR_FLAG discipline violated: expected {{#FLG3100}}, got {sorted(flg_refs)}")
 
     # Forbidden legacy Rev 0 parts & invalid inductor MPN check
     for name, txt in sheet_texts.items():
@@ -638,7 +648,7 @@ def main() -> int:
     epd_txt = sheet_texts["display_epd.kicad_sch"]
     epd_syms = {s["ref"]: s for s in sheet_syms["display_epd.kicad_sch"]}
     epd_mpns = {s["mpn"] for s in epd_syms.values()}
-    for req in ("TPS651851RSLR", "PCA9306DCUR", "FH34SRJ-34S-0.5SH(50)", "TPS22950CDDCR", "SRN4018-2R2M", "MBR140SFT1G"):
+    for req in ("TPS651851RSLR", "TCA9517ADGKR", "SN74AXC8T245PWR", "SN74AXC1T45DBVR", "2N7002LT1G", "RC0603FR-0733RL", "FH34SRJ-34S-0.5SH(50)", "TPS22950CDDCR", "SRN4018-2R2M", "MBR140SFT1G"):
         if req not in epd_mpns:
             errors.append(f"display_epd.kicad_sch missing required MPN {req!r}")
     if epd_syms.get("L300", {}).get("mpn") != "SRN4018-2R2M":
@@ -706,8 +716,8 @@ def main() -> int:
             errors.append(f"camera.kicad_sch missing required MPN {req!r}")
     if cam_syms.get("L304", {}).get("mpn") != "SRN4018-2R2M":
         errors.append(f"camera L304 MPN must be SRN4018-2R2M, got {cam_syms.get('L304', {}).get('mpn')}")
-    if "0x33" not in cam_txt or "0x3C" not in cam_txt or "300 mA" not in cam_txt:
-        errors.append("camera.kicad_sch missing 0x33 / 0x3C / <= 300 mA flash cap note")
+    if "0x33" not in cam_txt or "0x1A" not in cam_txt or "0x0C" not in cam_txt or "IMX708" not in cam_txt or "300 mA" not in cam_txt:
+        errors.append("camera.kicad_sch missing 0x33 / IMX708 0x1A / VCM 0x0C / <= 300 mA flash cap note")
     if not all(n in cam_txt for n in ("FLASH_SYNC", "ENVM", "100k")):
         errors.append("camera.kicad_sch missing TPS61052 FLASH_SYNC / ENVM 100k pull-downs")
     verify_j304_pcam5c(cam_txt, spec_mods, custom_syms.get("1-1734248-5", ""), errors)

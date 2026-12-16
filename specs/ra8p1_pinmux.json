@@ -261,6 +261,16 @@
           "power_gated": false,
           "isolator": null,
           "notes": "Mounted dead-center inside 8x BUF634A + LT8582 hot zone; active-low ALERT wired to P108 (IRQ24) and hardware-gated into AUDIO_DESK_ACTIVE."
+        },
+        {
+          "device": "TPS25751SRSMR Port B (U201B USB-PD + Wet Port I2Ct)",
+          "address_7bit": "0x21",
+          "alt_addresses_7bit": [],
+          "voltage_v": 3.3,
+          "power_domain": "+3V3_AON",
+          "power_gated": false,
+          "isolator": null,
+          "notes": "Port B PD target strapped to 0x21 via ADCIN1/ADCIN2; open-drain I2Ct pulled up to +3V3_MCU"
         }
       ]
     },
@@ -374,15 +384,49 @@
       "notes": "Dedicated IIC1 with ICFER.FMPE=1 (15mA sink) per Pcam 5C 1.5k pull-ups + onboard GTL2002 isolation; optional 0x0C VCM AF address reserved",
       "devices": [
         {
-          "device": "OV5640 / Pcam 5C (Rear Camera)",
-          "address_7bit": "0x3C",
+          "device": "Sony IMX708 (RPi Camera Module 3 12MP PDAF Sensor)",
+          "address_7bit": "0x1A",
           "alt_addresses_7bit": [],
-          "reserved_optional_vcm_7bit": "0x0C",
-          "voltage_v": 3.3,
-          "power_domain": "CAM_3V3",
+          "voltage_v": 1.8,
+          "power_domain": "CAM_3V3 (onboard 1.8V LDO)",
           "power_gated": true,
           "enable_signal": "CAM_PWR_EN",
-          "isolator": "Onboard Pcam 5C GTL2002 FET translator/isolator (gated by CAM_3V3)"
+          "isolator": "TI GTL2002DCUR (VREF1=1.8V switched, VREF2=3.3V)",
+          "notes": "12MP BSI CMOS MIPI CSI-2 image sensor; open-source Linux imx708.c driver"
+        },
+        {
+          "device": "Dongwoon DW9807 VCM AF Actuator (onboard RPi Cam 3)",
+          "address_7bit": "0x0C",
+          "alt_addresses_7bit": [],
+          "voltage_v": 1.8,
+          "power_domain": "CAM_3V3 (onboard 1.8V/2.8V LDO)",
+          "power_gated": true,
+          "enable_signal": "CAM_PWR_EN",
+          "isolator": "TI GTL2002DCUR",
+          "notes": "Hardware PDAF voice-coil autofocus lens driver inside RPi Camera Module 3"
+        }
+      ]
+    },
+    "I2C_PDB_LOCAL": {
+      "bus_type": "private_controller_local",
+      "mcu_peripheral": null,
+      "controller": "Port B TPS25751SRSMR U201B (I2Cc)",
+      "multi_master": false,
+      "speed_khz": 400,
+      "pullup_domain_v": 3.3,
+      "pullup_rail": "U201B LDO_3V3",
+      "pullup_ohm": 2200,
+      "arbitration_note": "Strictly private local bus between Port B TPS25751 U201B I2Cc and U202B CAT24C512 patch EEPROM (0x50). Physically isolated from I2C_PD_LOCAL and RA8P1 IIC2_A.",
+      "devices": [
+        {
+          "device": "CAT24C512WI-GT3 Port B (U202B Patch EEPROM)",
+          "address_7bit": "0x50",
+          "alt_addresses_7bit": [],
+          "voltage_v": 3.3,
+          "power_domain": "U201B LDO_3V3",
+          "power_gated": false,
+          "isolator": null,
+          "notes": "Port B dead-battery & SBU wet-port patch EEPROM"
         }
       ]
     }
@@ -464,7 +508,7 @@
     {
       "ball": "G2",
       "port": "PA03",
-      "signal": "SDRAM_A0",
+      "signal": "SDRAM_A1",
       "subsystem": "sdram",
       "function": "A2",
       "direction": "output",
@@ -483,12 +527,12 @@
         "ADST1",
         "VIO_D8"
       ],
-      "notes": "AS4C16M32SC-7TIN A0 (32-bit word-shifted EXBUS A2)"
+      "notes": "IS42S16320F-6BLI A1 (EXBUS A2)"
     },
     {
       "ball": "F1",
       "port": "PA02",
-      "signal": "SDRAM_A1",
+      "signal": "SDRAM_A2",
       "subsystem": "sdram",
       "function": "A3",
       "direction": "output",
@@ -507,12 +551,12 @@
         "ADSYNC",
         "VIO_D7"
       ],
-      "notes": "AS4C16M32SC-7TIN A1 (EXBUS A3)"
+      "notes": "IS42S16320F-6BLI A2 (EXBUS A3)"
     },
     {
       "ball": "H4",
       "port": "PA01",
-      "signal": "SDRAM_A2",
+      "signal": "SDRAM_A3",
       "subsystem": "sdram",
       "function": "A4",
       "direction": "output",
@@ -530,12 +574,12 @@
         "LCD_TCON0_A",
         "VIO_D6"
       ],
-      "notes": "AS4C16M32SC-7TIN A2 (EXBUS A4)"
+      "notes": "IS42S16320F-6BLI A3 (EXBUS A4)"
     },
     {
       "ball": "G1",
       "port": "PA00",
-      "signal": "SDRAM_A3",
+      "signal": "SDRAM_A4",
       "subsystem": "sdram",
       "function": "A5",
       "direction": "output",
@@ -555,12 +599,12 @@
         "LCD_CLK_A",
         "VIO_D5"
       ],
-      "notes": "AS4C16M32SC-7TIN A3 (EXBUS A5)"
+      "notes": "IS42S16320F-6BLI A4 (EXBUS A5)"
     },
     {
       "ball": "H2",
       "port": "P503",
-      "signal": "SDRAM_A4",
+      "signal": "SDRAM_A5",
       "subsystem": "sdram",
       "function": "A6",
       "direction": "output",
@@ -575,12 +619,12 @@
         "GTCPPO6",
         "VIO_D4"
       ],
-      "notes": "AS4C16M32SC-7TIN A4 (EXBUS A6)"
+      "notes": "IS42S16320F-6BLI A5 (EXBUS A6)"
     },
     {
       "ball": "H1",
       "port": "P504",
-      "signal": "SDRAM_A5",
+      "signal": "SDRAM_A6",
       "subsystem": "sdram",
       "function": "A7",
       "direction": "output",
@@ -595,12 +639,12 @@
         "GTCPPO1",
         "VIO_D3"
       ],
-      "notes": "AS4C16M32SC-7TIN A5 (EXBUS A7)"
+      "notes": "IS42S16320F-6BLI A6 (EXBUS A7)"
     },
     {
       "ball": "H3",
       "port": "P505",
-      "signal": "SDRAM_A6",
+      "signal": "SDRAM_A7",
       "subsystem": "sdram",
       "function": "A8",
       "direction": "output",
@@ -615,12 +659,12 @@
         "GTCPPO2",
         "VIO_D2"
       ],
-      "notes": "AS4C16M32SC-7TIN A6 (EXBUS A8)"
+      "notes": "IS42S16320F-6BLI A7 (EXBUS A8)"
     },
     {
       "ball": "J1",
       "port": "P506",
-      "signal": "SDRAM_A7",
+      "signal": "SDRAM_A8",
       "subsystem": "sdram",
       "function": "A9",
       "direction": "output",
@@ -635,12 +679,12 @@
         "GTCPPO3",
         "VIO_D1"
       ],
-      "notes": "AS4C16M32SC-7TIN A7 (EXBUS A9)"
+      "notes": "IS42S16320F-6BLI A8 (EXBUS A9)"
     },
     {
       "ball": "J2",
       "port": "P507",
-      "signal": "SDRAM_A8",
+      "signal": "SDRAM_A9",
       "subsystem": "sdram",
       "function": "A10",
       "direction": "output",
@@ -659,12 +703,12 @@
         "LCD_EXTCLK_A",
         "VIO_D0"
       ],
-      "notes": "AS4C16M32SC-7TIN A8 (EXBUS A10)"
+      "notes": "IS42S16320F-6BLI A9 (EXBUS A10)"
     },
     {
       "ball": "J3",
       "port": "P508",
-      "signal": "SDRAM_A9",
+      "signal": "SDRAM_A10",
       "subsystem": "sdram",
       "function": "A11",
       "direction": "output",
@@ -680,12 +724,12 @@
         "GTIOC0B",
         "VIO_VD"
       ],
-      "notes": "AS4C16M32SC-7TIN A9 (EXBUS A11)"
+      "notes": "IS42S16320F-6BLI A10/AP (EXBUS A11)"
     },
     {
       "ball": "J4",
       "port": "P509",
-      "signal": "SDRAM_A10",
+      "signal": "SDRAM_A11",
       "subsystem": "sdram",
       "function": "A12",
       "direction": "output",
@@ -703,12 +747,12 @@
         "ULPTEVI1",
         "VIO_HD"
       ],
-      "notes": "AS4C16M32SC-7TIN A10 (EXBUS A12)"
+      "notes": "IS42S16320F-6BLI A11 (EXBUS A12)"
     },
     {
       "ball": "K3",
       "port": "P510",
-      "signal": "SDRAM_A11",
+      "signal": "SDRAM_A12",
       "subsystem": "sdram",
       "function": "A13",
       "direction": "output",
@@ -726,12 +770,12 @@
         "ULPTEVI0",
         "VIO_CLK"
       ],
-      "notes": "AS4C16M32SC-7TIN A11 (EXBUS A13)"
+      "notes": "IS42S16320F-6BLI A12 (EXBUS A13)"
     },
     {
       "ball": "K2",
       "port": "P608",
-      "signal": "SDRAM_A12",
+      "signal": "SDRAM_BA0",
       "subsystem": "sdram",
       "function": "A14",
       "direction": "output",
@@ -749,12 +793,12 @@
         "GTCPPO4",
         "VIO_FLD"
       ],
-      "notes": "AS4C16M32SC-7TIN A12 (EXBUS A14)"
+      "notes": "IS42S16320F-6BLI BA0 (EXBUS A14)"
     },
     {
       "ball": "K4",
       "port": "PD00",
-      "signal": "SDRAM_BA0",
+      "signal": "SDRAM_BA1",
       "subsystem": "sdram",
       "function": "A15",
       "direction": "output",
@@ -770,18 +814,18 @@
         "GTOWLO",
         "GTCPPO5"
       ],
-      "notes": "AS4C16M32SC-7TIN BA0 (EXBUS A15)"
+      "notes": "IS42S16320F-6BLI BA1 (EXBUS A15)"
     },
     {
       "ball": "K1",
       "port": "PC15",
-      "signal": "SDRAM_BA1",
-      "subsystem": "sdram",
-      "function": "A16",
-      "direction": "output",
+      "signal": "SPARE_PC15",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "A16",
         "IRQ30",
@@ -789,7 +833,7 @@
         "CRX1",
         "GTADSM0"
       ],
-      "notes": "AS4C16M32SC-7TIN BA1 (EXBUS A16)"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "A5",
@@ -1191,10 +1235,10 @@
     {
       "ball": "F5",
       "port": "PC14",
-      "signal": "SDRAM_DQ16",
-      "subsystem": "sdram",
-      "function": "DQ16",
-      "direction": "bidirectional",
+      "signal": "AUDIO_AUX_PG",
+      "subsystem": "audio",
+      "function": "GPIO_IN",
+      "direction": "input",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -1209,18 +1253,18 @@
         "GTADSM1",
         "GTCPPO9"
       ],
-      "notes": "SDRAM data bit 16 (VCC bank)"
+      "notes": "Moved from P904 so Port 9 hosts atomic EPD_D0..D7+EPD_SPH"
     },
     {
       "ball": "J5",
       "port": "PC13",
-      "signal": "SDRAM_DQ17",
-      "subsystem": "sdram",
-      "function": "DQ17",
-      "direction": "bidirectional",
+      "signal": "SPARE_PC13",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "D17",
         "DQ17",
@@ -1231,16 +1275,16 @@
         "ET0_INT",
         "GTCPPO10"
       ],
-      "notes": "SDRAM data bit 17 (VCC bank)"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "G5",
       "port": "PC12",
-      "signal": "SDRAM_DQ18",
-      "subsystem": "sdram",
-      "function": "DQ18",
-      "direction": "bidirectional",
-      "irq": null,
+      "signal": "WET_PORT_B_FAULT_N",
+      "subsystem": "power_2s",
+      "function": "IRQ2",
+      "direction": "input_irq",
+      "irq": "IRQ2",
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
       "table_1_17_tokens": [
@@ -1252,16 +1296,16 @@
         "ET0_MDIO",
         "GTCPPO11"
       ],
-      "notes": "SDRAM data bit 18 (VCC bank)"
+      "notes": "Port B liquid/wet-port hardware inhibit status"
     },
     {
       "ball": "H5",
       "port": "PC11",
-      "signal": "SDRAM_DQ19",
-      "subsystem": "sdram",
-      "function": "DQ19",
-      "direction": "bidirectional",
-      "irq": null,
+      "signal": "USB_OTG_FAULT_N",
+      "subsystem": "power_2s",
+      "function": "IRQ3",
+      "direction": "input_irq",
+      "irq": "IRQ3",
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
       "table_1_17_tokens": [
@@ -1274,15 +1318,15 @@
         "ET0_MDC",
         "GTCPPO12"
       ],
-      "notes": "SDRAM data bit 19 (VCC bank)"
+      "notes": "Wired-OR open-drain FAULT# from U209A/U209B TPS2553DDBVR OTG switches"
     },
     {
       "ball": "M5",
       "port": "PC10",
-      "signal": "SDRAM_DQ20",
-      "subsystem": "sdram",
-      "function": "DQ20",
-      "direction": "bidirectional",
+      "signal": "USB_PORT_SEL",
+      "subsystem": "power_2s",
+      "function": "GPIO_OUT",
+      "direction": "output",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -1293,15 +1337,15 @@
         "OM_1_WP1",
         "GTCPPO13"
       ],
-      "notes": "SDRAM data bit 20 (VCC2 bank >=3.0V req)"
+      "notes": "Stage-1 TS3USB221ARSER (U208) S select: 0=Port A, 1=Port B (100k PD)"
     },
     {
       "ball": "L4",
       "port": "PC09",
-      "signal": "SDRAM_DQ21",
-      "subsystem": "sdram",
-      "function": "DQ21",
-      "direction": "bidirectional",
+      "signal": "USB_OTG_A_EN",
+      "subsystem": "power_2s",
+      "function": "GPIO_OUT",
+      "direction": "output",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -1311,15 +1355,15 @@
         "IRQ5",
         "OM_1_RSTO1"
       ],
-      "notes": "SDRAM data bit 21 (VCC2 bank >=3.0V req)"
+      "notes": "Port A TPS2553DDBVR (U209A) 5V OTG source enable (HW interlocked)"
     },
     {
       "ball": "M4",
       "port": "PC08",
-      "signal": "SDRAM_DQ22",
-      "subsystem": "sdram",
-      "function": "DQ22",
-      "direction": "bidirectional",
+      "signal": "USB_OTG_B_EN",
+      "subsystem": "power_2s",
+      "function": "GPIO_OUT",
+      "direction": "output",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -1330,18 +1374,18 @@
         "OM_1_CS0",
         "GTCPPO8"
       ],
-      "notes": "SDRAM data bit 22 (VCC2 bank >=3.0V req)"
+      "notes": "Port B TPS2553DDBVR (U209B) 5V OTG source enable (HW interlocked)"
     },
     {
       "ball": "K5",
       "port": "PC07",
-      "signal": "SDRAM_DQ23",
-      "subsystem": "sdram",
-      "function": "DQ23",
-      "direction": "bidirectional",
+      "signal": "SPARE_PC07",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "D23",
         "DQ23",
@@ -1349,18 +1393,18 @@
         "OM_1_RESET",
         "GTCPPO0"
       ],
-      "notes": "SDRAM data bit 23 (VCC2 bank >=3.0V req)"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "N4",
       "port": "PC06",
-      "signal": "SDRAM_DQ24",
-      "subsystem": "sdram",
-      "function": "DQ24",
-      "direction": "bidirectional",
+      "signal": "SPARE_PC06",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "D24",
         "DQ24",
@@ -1368,15 +1412,15 @@
         "OM_1_ECSINT1",
         "GTCPPO1"
       ],
-      "notes": "SDRAM data bit 24 (VCC2 bank >=3.0V req)"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "L5",
       "port": "PC05",
-      "signal": "SDRAM_DQ25",
-      "subsystem": "sdram",
-      "function": "DQ25",
-      "direction": "bidirectional",
+      "signal": "PD_B_PWR_GOOD",
+      "subsystem": "power_2s",
+      "function": "GPIO_IN",
+      "direction": "input",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -1387,18 +1431,18 @@
         "OM_1_CS1",
         "GTCPPO2"
       ],
-      "notes": "SDRAM data bit 25 (VCC2 bank >=3.0V req)"
+      "notes": "Port B TPS25751SRSMR >=9V/15V PD contract active"
     },
     {
       "ball": "L3",
       "port": "PC04",
-      "signal": "SDRAM_DQ26",
-      "subsystem": "sdram",
-      "function": "DQ26",
-      "direction": "bidirectional",
+      "signal": "SPARE_PC04",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "D26",
         "DQ26",
@@ -1409,18 +1453,18 @@
         "OM_1_SIO2",
         "GTCPPO3"
       ],
-      "notes": "SDRAM data bit 26 (VCC2 bank >=3.0V req)"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "L1",
       "port": "PC03",
-      "signal": "SDRAM_DQ27",
-      "subsystem": "sdram",
-      "function": "DQ27",
-      "direction": "bidirectional",
+      "signal": "SPARE_PC03",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "D27",
         "DQ27",
@@ -1431,18 +1475,18 @@
         "OM_1_SIO4",
         "GTCPPO4"
       ],
-      "notes": "SDRAM data bit 27 (VCC2 bank >=3.0V req)"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "L2",
       "port": "PC02",
-      "signal": "SDRAM_DQ28",
-      "subsystem": "sdram",
-      "function": "DQ28",
-      "direction": "bidirectional",
+      "signal": "SPARE_PC02",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "D28",
         "DQ28",
@@ -1452,18 +1496,18 @@
         "OM_1_SIO3",
         "GTCPPO5"
       ],
-      "notes": "SDRAM data bit 28 (VCC2 bank >=3.0V req)"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "M3",
       "port": "PC01",
-      "signal": "SDRAM_DQ29",
-      "subsystem": "sdram",
-      "function": "DQ29",
-      "direction": "bidirectional",
+      "signal": "SPARE_PC01",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "D29",
         "DQ29",
@@ -1472,18 +1516,18 @@
         "OM_1_SIO0",
         "GTCPPO6"
       ],
-      "notes": "SDRAM data bit 29 (VCC2 bank >=3.0V req)"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "M1",
       "port": "PC00",
-      "signal": "SDRAM_DQ30",
-      "subsystem": "sdram",
-      "function": "DQ30",
-      "direction": "bidirectional",
+      "signal": "SPARE_PC00",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "D30",
         "DQ30",
@@ -1494,25 +1538,25 @@
         "OM_1_SIO5",
         "GTCPPO7"
       ],
-      "notes": "SDRAM data bit 30 (VCC2 bank >=3.0V req)"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "M2",
       "port": "P607",
-      "signal": "SDRAM_DQ31",
-      "subsystem": "sdram",
-      "function": "DQ31",
-      "direction": "bidirectional",
+      "signal": "SPARE_P607",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "D31",
         "DQ31",
         "IRQ23",
         "OM_1_DQS"
       ],
-      "notes": "SDRAM data bit 31 (VCC2 bank >=3.0V req)"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "C1",
@@ -1613,13 +1657,13 @@
     {
       "ball": "E2",
       "port": "P615",
-      "signal": "SDRAM_DQM2",
-      "subsystem": "sdram",
-      "function": "DQM2",
-      "direction": "output",
+      "signal": "SPARE_P615",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "WR2",
         "BC2",
@@ -1633,14 +1677,14 @@
         "GTCPPO10",
         "LCD_DATA0_A"
       ],
-      "notes": "SDRAM byte mask 2"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "D1",
       "port": "PA04",
-      "signal": "SDRAM_DQM3",
+      "signal": "SDRAM_A0",
       "subsystem": "sdram",
-      "function": "DQM3",
+      "function": "A1",
       "direction": "output",
       "irq": null,
       "io_domain": "+3V3_MCU",
@@ -1657,7 +1701,7 @@
         "ADST0",
         "VIO_D9"
       ],
-      "notes": "SDRAM byte mask 3"
+      "notes": "IS42S16320F-6BLI A0 (byte->word 1-bit shifted EXBUS A1)"
     },
     {
       "ball": "F3",
@@ -2619,13 +2663,13 @@
     {
       "ball": "T14",
       "port": "P806",
-      "signal": "EPD_SPH",
-      "subsystem": "epd",
-      "function": "LCD_TCON0_B",
-      "direction": "output",
+      "signal": "SPARE_P806",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "IRQ0",
         "RXD8_A",
@@ -2636,18 +2680,18 @@
         "LCD_TCON0_B",
         "VIO_D14"
       ],
-      "notes": "ED060KHE pin 12 SPH source start pulse (GLCDC TCON STHA; GPIO_OUT in DMA-to-port fallback)"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "P12",
       "port": "P805",
-      "signal": "EPD_LEH",
-      "subsystem": "epd",
-      "function": "LCD_TCON1_B",
-      "direction": "output",
+      "signal": "SPARE_P805",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "IRQ30",
         "TXD8_A",
@@ -2659,24 +2703,24 @@
         "LCD_TCON1_B",
         "VIO_D15"
       ],
-      "notes": "ED060KHE pin 10 LEH source latch enable (GLCDC TCON STHB; GPIO_OUT in DMA-to-port fallback)"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "N11",
       "port": "P807",
-      "signal": "EPD_CKV",
-      "subsystem": "epd",
-      "function": "GTIOC13A",
-      "direction": "output",
+      "signal": "SPARE_P807",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "IRQ11",
         "GTIOC13A",
         "LCD_TCON2_B"
       ],
-      "notes": "ED060KHE pin 28 CKV gate shift clock (GPT13A in GLCDC+GPT mode since GLCDC has only STHA/STHB H-TCONs; GPIO_OUT in epdiy DMA-to-port fallback)"
+      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
     },
     {
       "ball": "R13",
@@ -3854,20 +3898,20 @@
     {
       "ball": "A16",
       "port": "P904",
-      "signal": "AUDIO_AUX_PG",
-      "subsystem": "audio",
-      "function": "GPIO_IN",
-      "direction": "input",
+      "signal": "EPD_SPH",
+      "subsystem": "epd",
+      "function": "GPIO_OUT",
+      "direction": "output",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "3.3V_isolated_Ioff",
       "table_1_17_tokens": [
         "IRQ2",
         "ET1_RXD4",
         "GTIOC11B",
         "LCD_DATA8_B"
       ],
-      "notes": "Quiet \u00b15V_AUDIO power-good input (proven archive ball)"
+      "notes": "Moved from P806 onto Port 9 (P904 bit 4) for atomic PCNTR3 DMAC with EPD_D0..D7; SN74AXC8T245 Ioff isolated"
     },
     {
       "ball": "T5",
@@ -4566,38 +4610,38 @@
     {
       "ball": "U16",
       "port": "P814",
-      "signal": "SPARE_USBFS_DP",
-      "subsystem": "spare",
-      "function": "USB_DP",
-      "direction": "spare",
+      "signal": "EPD_LEH",
+      "subsystem": "epd",
+      "function": "GTIOC8B",
+      "direction": "output",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "3.3V_isolated_Ioff",
       "table_1_17_tokens": [
         "IRQ16",
         "CRX0",
         "USB_DP",
         "GTIOC8B"
       ],
-      "notes": "USBFS DP unrouted spare (USBHS handles HS data)"
+      "notes": "Reassigned from P805 to GPT8 GTIOC8B ELC-chained"
     },
     {
       "ball": "T16",
       "port": "P815",
-      "signal": "SPARE_USBFS_DM",
-      "subsystem": "spare",
-      "function": "USB_DM",
-      "direction": "spare",
+      "signal": "EPD_CKV",
+      "subsystem": "epd",
+      "function": "GTIOC8A",
+      "direction": "output",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "3.3V_isolated_Ioff",
       "table_1_17_tokens": [
         "IRQ15",
         "CTX0",
         "USB_DM",
         "GTIOC8A"
       ],
-      "notes": "USBFS DM unrouted spare"
+      "notes": "Reassigned from P807 (GTIOC13A collision w/ CKH) to GPT8 GTIOC8A ELC-chained"
     },
     {
       "ball": "C9",
@@ -4626,11 +4670,11 @@
     {
       "ball": "C13",
       "port": "P312",
-      "signal": "SPARE_P312",
-      "subsystem": "spare",
-      "function": "GPIO_SPARE",
-      "direction": "spare",
-      "irq": null,
+      "signal": "PD_B_INT_N",
+      "subsystem": "power_2s",
+      "function": "IRQ22-DS",
+      "direction": "input_irq",
+      "irq": "IRQ22-DS",
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
       "table_1_17_tokens": [
@@ -4648,7 +4692,7 @@
         "LCD_DATA18_A",
         "VIO_D7"
       ],
-      "notes": "Spare (IRQ22-DS unavailable on MIPI289 per HUM Table 21.10)"
+      "notes": "Port B TPS25751SRSMR (U201B) I2Ct_IRQ# wake"
     },
     {
       "ball": "D8",

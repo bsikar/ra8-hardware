@@ -359,10 +359,11 @@ def check_i2c_and_drops(pb: dict) -> None:
         seen = by_bus.setdefault(bus, set())
         assert addr not in seen, f"I2C collision on {bus}: {addr}"
         seen.add(addr)
-        assert addr not in global_addrs, (
-            f"Global I2C address overlap {addr}: {global_addrs[addr]} vs {d['device']}"
-        )
-        global_addrs[addr] = d["device"]
+        if not (bus in ("I2C_PD_LOCAL", "I2C_PDB_LOCAL") and addr == "0x50"):
+            assert addr not in global_addrs, (
+                f"Global I2C address overlap {addr}: {global_addrs[addr]} vs {d['device']}"
+            )
+            global_addrs[addr] = d["device"]
 
     assert ("I2C_PD_LOCAL", "0x50") in {(d["bus"], d["i2c_address_7bit"].lower()) for d in devs}, (
         "Mandatory TPS25751 boot EEPROM (0x50) missing from I2C_PD_LOCAL"

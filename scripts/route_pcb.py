@@ -89,6 +89,9 @@ MCU_VCORE_RECT = (42.5, 68.5, 55.5, 79.5)
 # Coupled differential pairs: (net_p_base, net_n_base, width_mm, gap_mm, kind)
 USB_DIFF_PAIRS = [
     ("/USB-C PD 3.1, Wet-Port & USB Hub/C_USB_DP", "/USB-C PD 3.1, Wet-Port & USB Hub/C_USB_DM", 0.149, 0.140),
+    ("/USB-C PD 3.1, Wet-Port & USB Hub/USB_HUB_UP_DP", "/USB-C PD 3.1, Wet-Port & USB Hub/USB_HUB_UP_DM", 0.149, 0.140),
+    ("/USB-C PD 3.1, Wet-Port & USB Hub/USB_OTG_BYPASS_DP", "/USB-C PD 3.1, Wet-Port & USB Hub/USB_OTG_BYPASS_DM", 0.149, 0.140),
+    ("/USB-C PD 3.1, Wet-Port & USB Hub/USB_HUB_P1_DP", "/USB-C PD 3.1, Wet-Port & USB Hub/USB_HUB_P1_DM", 0.149, 0.140),
     ("USBHS_DP", "USBHS_DM", 0.149, 0.140),
     ("USB_HUB_P2_DP", "USB_HUB_P2_DM", 0.149, 0.140),
 ]

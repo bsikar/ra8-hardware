@@ -429,18 +429,18 @@
     },
     "rear_camera_csi2": {
       "role": "Rear-facing 2-lane MIPI CSI-2 color camera module (RA8P1 VIN0)",
-      "selected_mpn": "410-358",
-      "manufacturer": "Digilent Inc.",
-      "module_name": "Pcam 5C (5 MP Fixed-Focus Color Camera Module)",
-      "image_sensor": "OmniVision OV5640",
+      "selected_mpn": "SC1223",
+      "manufacturer": "Raspberry Pi",
+      "module_name": "Raspberry Pi Camera Module 3 (12 MP PDAF Autofocus, Standard 66 deg)",
+      "image_sensor": "Sony IMX708",
       "qty1_buy_verified": true,
-      "qty1_unit_price_usd": 55.0,
+      "qty1_unit_price_usd": 25.0,
       "qty1_buy_urls": [
-        "https://www.digikey.com/en/products/detail/digilent-inc/410-358/8111762",
-        "https://www.mouser.com/ProductDetail/Digilent/410-358",
-        "https://digilent.com/shop/pcam-5c-5-mp-fixed-focus-color-camera-module/"
+        "https://www.digikey.com/en/products/detail/raspberry-pi/SC1223/17813731",
+        "https://www.mouser.com/ProductDetail/Raspberry-Pi/SC1223",
+        "https://www.raspberrypi.com/products/camera-module-3/"
       ],
-      "digikey_part_number": "1286-1191-ND",
+      "digikey_part_number": "2648-SC1223-ND",
       "datasheet_sources": [
         "https://media.digikey.com/pdf/Data%20Sheets/Digilent%20PDFs/Pcam_5C_RefManual_Web.pdf",
         "https://digilent.com/reference/_media/reference/add-ons/pcam-5c/pcam_5c_sch.pdf",
@@ -459,10 +459,10 @@
         "implication": "Raw Bayer sensors (IMX219, RPi Cam 3 IMX708) require CPU software demosaic/AE/AWB (Simple ISP) and NDA Sony PDAF init tables; OV5640 onboard ISP is architecturally optimal for bare-metal/RTOS RA8P1.",
         "alternatives_evaluated": [
           "Leopard Imaging LI-OV5640-MIPI-AF ($60 DK 2289-LI-OV5640-MIPI-AF-ND, AF OV5640, rejected due to 24-pin FPC + 4 separate rails + no onboard osc)",
-          "Raspberry Pi Camera Module 3 (IMX708, $25 DK SC1223, rejected due to no onboard ISP and NDA PDAF calibration)",
-          "3rd-party 15-pin OV5640 AF modules (rejected as primary due to zero DigiKey/Mouser qty-1 stock and missing schematics; J3 pinout compatible if evaluated later)"
+          "Digilent Pcam 5C (OV5640, $55 DK 1286-1208-ND, earlier baseline replaced in Milestone 2 by Raspberry Pi Camera Module 3 SC1223 $25.00)",
+          "3rd-party 15-pin OV5640 AF modules (rejected as primary due to zero DigiKey/Mouser qty-1 stock and missing schematics; J3 pinout compatible)"
         ],
-        "focus_note": "Pcam 5C ships with fixed-focus M12 lens SJ2718-650 (2.78 mm, f/2.0, 50 cm M.O.D.); M12 thread allows manual close-focus tuning or lens swap."
+        "focus_note": "RPi Camera Module 3 (SC1223, Sony IMX708) features integrated VCM closed-loop autofocus (DW9807 @ 0x0C on IIC1_CAM), f/1.8 66 deg HFoV lens, and PDAF."
       },
       "host_connector_and_cable": {
         "host_connector_ref": "J3",
@@ -473,16 +473,16 @@
         "pin_count": 15,
         "pitch_mm": 1.0,
         "flex_thickness_mm": "0.30 +/- 0.05",
-        "mating_cable_mpn": "Wurth 686715100001 (100mm, 15-pin, 1.0mm pitch, Type 2 opposite exposed ends; Pcam 5C also ships with 10cm cable)"
+        "mating_cable_mpn": "Wurth 686715100001 (100mm, 15-pin, 1.0mm pitch, Type 2 opposite exposed ends; compatible with 15-pin RPi Camera Module 3 FFC)"
       },
       "interface": {
         "mipi_csi2_lanes": 2,
-        "mipi_clk_typ_mhz": 672.0,
-        "onboard_xvclk_mhz": 12.0,
+        "mipi_clk_typ_mhz": 450.0,
+        "onboard_xvclk_mhz": 24.0,
         "host_mclk_required": false,
         "i2c_sccb": {
-          "i2c_address_7bit": "0x3C",
-          "i2c_address_8bit_write_in_manual": "0x78",
+          "i2c_address_7bit": "0x1A",
+          "i2c_address_8bit_write_in_manual": "0x34",
           "optional_vcm_reserved_7bit": "0x0C",
           "max_freq_khz": 400,
           "host_pullups_ohm": 1500,
@@ -504,7 +504,7 @@
           "voltage_min_v": 3.0,
           "voltage_max_v": 3.6,
           "max_current_ma": 200.0,
-          "current_basis": "Pcam 5C Reference Manual p.3 max power supply current consumption (onboard LP5907 LDOs generate 1.8V and 2.8V for OV5640)",
+          "current_basis": "RPi Camera Module 3 (SC1223, Sony IMX708 + DW9807 VCM) worst-case active capture + VCM actuator budget from CAM_3V3 (onboard LDOs generate 1.8V/1.05V/2.8V)",
           "ldo_recommendation": "Ultra-low-noise LDO (e.g. TPS7A2033) for imaging noise isolation"
         },
         {
@@ -533,10 +533,10 @@
         "14": "SDA",
         "15": "VCC3V3"
       },
-      "pin_compatibility_note": "Pcam 5C 15-pin 1.0mm FFC pinout IS pin-for-pin aligned with standard Raspberry Pi 15-pin CSI-2 (pins 1-15 match). Note that RPi raw Bayer sensors (IMX219/IMX708) lack an onboard ISP required by RA8P1 VIN0; 0x0C is reserved on IIC1_CAM for future 15-pin AF OV5640 evaluation.",
+      "pin_compatibility_note": "J304 TE 1-1734248-5 matches standard Raspberry Pi 15-pin 1.0mm CSI-2 pinout (pins 1-15 match RPi Camera Module 3 SC1223 directly). IMX708 uses 0x1A and DW9807 VCM uses 0x0C on IIC1_CAM; software demosaic/AE/AWB runs on RA8P1.",
       "open_for_sample_receipt": [
-        "Confirm FFC contact orientation (bottom-mounted connector on Pcam 5C PCB, exposed contacts facing Pcam PCB) against final PCB placement of TE 1-1734248-5 J3.",
-        "Confirm OV5640 PLL register configuration for 12.000 MHz onboard XVCLK (NOT 24 MHz) against RA8P1 VIN0 / MIPI CSI-2 receiver clock limits."
+        "Confirm FFC contact orientation on J304 vs Raspberry Pi Camera Module 3 (SC1223) CSI-2 connector during first-article bringup.",
+        "Confirm IMX708 24.000 MHz onboard XVCLK PLL register configuration against RA8P1 VIN0 / MIPI CSI-2 receiver clock limits."
       ]
     },
     "usb_c_hs_hub": {
@@ -698,14 +698,6 @@
       "notes": "Isolated behind PCA9306DCUR (EN=TP_PWR_EN) 1.8V <-> 3.3V translator to prevent unpowered bus clamping"
     },
     {
-      "device": "Rear Camera OV5640 (Digilent Pcam 5C)",
-      "module": "rear_camera_csi2",
-      "i2c_address_7bit": "0x3C",
-      "bus_voltage_v": 3.3,
-      "max_freq_khz": 400,
-      "notes": "Dedicated IIC1 with ICFER.FMPE=1 and 1.5k pull-ups per Pcam 5C manual; 0x0C reserved for optional VCM AF camera evaluation"
-    },
-    {
       "device": "EPD HV PMIC (TI TPS651851)",
       "module": "display_epd_touch_frontlight (host PMIC)",
       "i2c_address_7bit": "0x68",
@@ -718,6 +710,24 @@
       "i2c_address_7bit": "0x4E",
       "bus": "I2C_SENS (via TCA9517A)",
       "bus_voltage_v": 3.3
+    },
+    {
+      "device": "TPS25751SRSMR Port B (U201B)",
+      "i2c_address_7bit": "0x21",
+      "bus": "I2C_PWR",
+      "bus_voltage_v": 3.3
+    },
+    {
+      "device": "Sony IMX708 (RPi Cam 3)",
+      "i2c_address_7bit": "0x1A",
+      "bus": "IIC1_CAM",
+      "bus_voltage_v": 1.8
+    },
+    {
+      "device": "DW9807 VCM AF (RPi Cam 3)",
+      "i2c_address_7bit": "0x0C",
+      "bus": "IIC1_CAM",
+      "bus_voltage_v": 1.8
     }
   ]
 }

@@ -5531,7 +5531,7 @@
 	(junction (at 49.53 218.44) (diameter 0) (color 0 0 0 0) (uuid "5380a0b1-9350-442a-acc9-497fee95502d"))
 	(junction (at 101.6 71.12) (diameter 0) (color 0 0 0 0) (uuid "58f6d6c5-bb4c-4dee-86a6-d6b0c0ce4ef1"))
 	(junction (at 101.6 55.88) (diameter 0) (color 0 0 0 0) (uuid "5a0b198f-6c4a-40db-867c-be2290ff1cb0"))
-	(junction (at 60.96 218.44) (diameter 0) (color 0 0 0 0) (uuid "5d126e2e-e4d8-4d20-bebf-b1eff089a002"))
+	
 	(junction (at 62.23 232.41) (diameter 0) (color 0 0 0 0) (uuid "5da794a0-a759-45ed-af6a-5058d55c65b4"))
 	(junction (at 218.44 33.02) (diameter 0) (color 0 0 0 0) (uuid "603df81a-f751-4db1-9204-bda389cb8235"))
 	(junction (at 113.03 210.82) (diameter 0) (color 0 0 0 0) (uuid "6212337d-bf4e-4a52-ab2b-a9021cf25a22"))
@@ -6130,14 +6130,7 @@
 		(stroke (width 0) (type default))
 		(uuid "6cda1267-1375-4865-8a19-7386e313e8c6")
 	)
-	(wire
-		(pts
-			(xy 60.96 220.98)
-			(xy 62.23 220.98)
-		)
-		(stroke (width 0) (type default))
-		(uuid "6fcb147e-c82d-492b-b201-bc236cdb9191")
-	)
+	
 	(wire
 		(pts
 			(xy 238.76 71.12)
@@ -6148,7 +6141,7 @@
 	)
 	(wire
 		(pts
-			(xy 60.96 218.44)
+			(xy 62.23 218.44)
 			(xy 49.53 218.44)
 		)
 		(stroke (width 0) (type default))
@@ -6650,14 +6643,7 @@
 		(stroke (width 0) (type default))
 		(uuid "ca9cabf3-c71e-479d-af84-1102196271ef")
 	)
-	(wire
-		(pts
-			(xy 60.96 218.44)
-			(xy 62.23 218.44)
-		)
-		(stroke (width 0) (type default))
-		(uuid "cc76588f-38c3-4088-ab3a-ad30bf372841")
-	)
+	
 	(wire
 		(pts
 			(xy 53.34 55.88)
@@ -6826,14 +6812,7 @@
 		(stroke (width 0) (type default))
 		(uuid "eda9a1de-b6c2-4a6f-b0b4-7354d004868e")
 	)
-	(wire
-		(pts
-			(xy 60.96 218.44)
-			(xy 60.96 220.98)
-		)
-		(stroke (width 0) (type default))
-		(uuid "ef418990-7ec7-4e72-84a0-4c7bf00476b9")
-	)
+	
 	(wire
 		(pts
 			(xy 218.44 46.99)
@@ -8706,7 +8685,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "4.7u"
+		(property "Value" "100n"
 			(at 64.77 241.3062 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8724,7 +8703,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R61A475KE15-01.pdf"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdata/8796738652190/C02E.pdf"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8742,7 +8721,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Name" "Murata Electronics"
+		(property "Manufacturer_Name" "Murata"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8751,7 +8730,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "GRM188R61A475KE15D"
+		(property "Manufacturer_Part_Number" "GRM1885C1H104JA01D"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -14286,5 +14265,58 @@
 		)
 		(stroke (width 0) (type default))
 		(uuid "3be32a61-52d4-47b2-bd08-ceaebc7b409a")
+	)
+
+	(wire
+		(pts (xy 62.23 220.98) (xy 27.94 220.98))
+		(stroke (width 0) (type default))
+		(uuid "5737b2b4-19cb-5329-91b2-37ce9f3b7a30")
+	)
+	(junction (at 31.75 220.98) (diameter 0) (color 0 0 0 0) (uuid "13603d5a-1915-56b3-b6c1-8d9bfec5f81c"))
+	(global_label "CAM_PWR_EN"
+		(shape input)
+		(at 27.94 220.98 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify right))
+		(uuid "6a7ab509-d43d-5339-a87d-2b215da1e3c8")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 27.94 220.98 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 31.75 224.79 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "c5acd21c-9d9e-5199-9683-aa74fba6d9d3")
+		(property "Reference" "R388" (at 29.21 223.52 0) (effects (font (size 1.016 1.016)) (justify right)))
+		(property "Value" "100k" (at 29.21 226.06 0) (effects (font (size 1.016 1.016)) (justify right)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 31.75 224.79 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.yageo.com/" (at 31.75 224.79 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "YAGEO" (at 31.75 224.79 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-07100KL" (at 31.75 224.79 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "a8e956ba-7b99-5aec-bdb5-53545cc9b628"))
+		(pin "2" (uuid "28127f4d-22ea-58f4-af81-2b831926b49f"))
+		(instances (project "ereader_rev1" (path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413" (reference "R388") (unit 1))))
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 31.75 228.60 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0344fd27-c0f1-5b22-988f-1ce687efd35d")
+		(property "Reference" "#PWR0905" (at 31.75 228.60 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 31.75 224.79 0) (effects (font (size 1.016 1.016))))
+		(property "Footprint" "" (at 31.75 228.60 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 31.75 228.60 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "9b016555-12db-5546-a885-0defe9e38aea"))
+		(instances (project "ereader_rev1" (path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413" (reference "#PWR0905") (unit 1))))
 	)
 )

@@ -65,8 +65,8 @@ REFDES_RANGES = {
 }
 
 EXPECTED_KEY_PARTS = {
-    "U100": ("AS4C16M32SC-7TIN", "Phase1_Memory:SOP50P1176X120-86N"),
-    "U101": ("S28HL01GTFPBHI030", "Package_BGA:BGA-24_8x8mm_Layout5x5_P1.0mm"),
+    "U100": ("IS42S16320F-6BLI", "Phase1_Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"),
+    "U101": ("IS25LX512M-JHLE", "Package_BGA:BGA-24_6x8mm_Layout5x5_P1.0mm"),
     "J100": ("DM3AT-SF-PEJM5", "Phase1_Memory:DM3ATSFPEJM5"),
     "U102": ("TPS22950CDDCR", "Package_TO_SOT_SMD:TSOT-23-6"),
     "U103": ("TPS3808G30DBVR", "Package_TO_SOT_SMD:SOT-23-6"),
@@ -338,13 +338,13 @@ def check_refdes_and_bom(root: Path, libs_fp_dir: Path) -> dict[str, object]:
 
 
 def check_design_math() -> dict[str, object]:
-    # 1. SDRAM CMS-010: 8x 10k 1% 100ppm/C PUs (R121..R128) + 1x 10k PD on CKE (R120); R129 removed; 12x 100n + 10u = 11.2 uF
+    # 1. SDRAM CMS-010: 6x 10k 1% 100ppm/C PUs (R121..122, R125..128) + 1x 10k PD on CKE (R120); 12x 100n + 10u = 11.2 uF
     r_pu_min = 10_000 * 0.99 * 0.99
     r_pu_max = 10_000 * 1.01 * 1.01
     assert r_pu_min == 9801.0 and r_pu_max == 10201.0
     v_high_min = 3.0 - 7e-6 * r_pu_max
     assert v_high_min > 2.0, f"SDRAM VIH margin failed: {v_high_min}"
-    i_all_low_ma = 8 * (3.6 / r_pu_min + 6e-6) * 1e3
+    i_all_low_ma = 6 * (3.6 / r_pu_min + 6e-6) * 1e3
     assert i_all_low_ma < 4.0, f"SDRAM pull-up static load >= 4 mA: {i_all_low_ma}"
     sdram_cnom_uf = float(12 * Fraction(1, 10) + 10)
     assert sdram_cnom_uf == 11.2
@@ -436,7 +436,7 @@ def check_integrated_netlist_if_present(root: Path) -> dict[str, object] | None:
 
     assert {"U1", "U100"}.issubset(net_to_refs["SDRAM_A0"])
     assert {"U1", "U100"}.issubset(net_to_refs["SDRAM_DQ0"])
-    assert {"U1", "U100"}.issubset(net_to_refs["SDRAM_DQ31"])
+    assert {"U1", "U100"}.issubset(net_to_refs["SDRAM_DQ15"])
     assert "R129" not in refs, "R129 must be absent from integrated netlist"
     assert {"U1", "U100", "R120"}.issubset(net_to_refs["SDRAM_CKE"])
     assert "R120" in net_to_refs["GND"] and "R120" not in net_to_refs["+3V3_MCU"]

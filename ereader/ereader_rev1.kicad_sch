@@ -634,6 +634,36 @@
 			)
 		)
 	)
+	(sheet
+		(at 25.4 233.68)
+		(size 86.36 22.86)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "e8fe1831-5bcc-5b92-8581-76660a4f1144")
+		(property "Sheetname" "USB-C Port B, Dual OTG & Crossbar"
+			(at 25.4 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "usb_c_port_b_crossbar.kicad_sch"
+			(at 25.4 257.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "22")
+				)
+			)
+		)
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")

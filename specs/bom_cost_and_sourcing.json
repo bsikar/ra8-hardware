@@ -1,54 +1,54 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "project": "RA8P1 E-Reader / Audiophile DAP \u2014 Rev 1",
   "author": "bsikar <bsikar@tuta.io>",
   "date": "2026-12-16",
   "source_bom_csv": "exports/ereader_rev1_bom.csv",
   "reconciliation": {
-    "total_schematic_netlist_components": 982,
-    "total_bom_csv_rows": 956,
-    "total_pcb_placements": 956,
-    "excluded_bare_test_points": 21,
+    "total_schematic_netlist_components": 1101,
+    "total_bom_csv_rows": 1070,
+    "total_pcb_placements": 1070,
+    "excluded_bare_test_points": 26,
     "dnp_components": 5,
     "board_only_mounting_holes": 4,
-    "non_rc_unique_mpns": 117,
-    "non_rc_placements": 254,
-    "rc_passive_unique_mpns": 133,
-    "rc_passive_placements": 702,
-    "total_unique_pcb_mpns": 250,
-    "note_on_netlist_reconciliation": "982 total schematic/netlist components = 956 populated BOM placements in ereader_rev1_bom.csv + 21 bare copper test-point pads + 5 DNP footprints (['R250', 'R258', 'R259', 'R260', 'R262']). MH1..MH4 are board-only mechanical mounting holes.",
+    "non_rc_unique_mpns": 118,
+    "non_rc_placements": 295,
+    "rc_passive_unique_mpns": 135,
+    "rc_passive_placements": 775,
+    "total_unique_pcb_mpns": 253,
+    "note_on_netlist_reconciliation": "1101 total schematic/netlist components = 1070 populated BOM placements in ereader_rev1_bom.csv + 26 bare copper test-point pads + 5 DNP footprints (['R250', 'R258', 'R259', 'R260', 'R262']). MH1..MH4 are board-only mechanical mounting holes.",
     "note_on_fsc_bt1058": "FSC-BT1058 (U405, $13.90) is a surface-mount stamp module present in ereader_rev1_bom.csv and is included in Electronics BOM (Phase 4) \u2014 NOT duplicated in Off-Board Modules."
   },
   "cost_summary_usd": {
-    "electronics_bom_non_rc_qty1": 513.52,
-    "passives_rc_qty1_cut_tape": 86.3,
-    "total_onboard_pcb_components_qty1": 599.82,
-    "offboard_modules_and_battery_qty1": 183.99,
+    "electronics_bom_non_rc_qty1": 496.1,
+    "passives_rc_qty1_cut_tape": 92.15,
+    "total_onboard_pcb_components_qty1": 588.25,
+    "offboard_modules_and_battery_qty1": 153.99,
     "mech_fab_pcba_per_unit_amortized": 264.5,
     "mech_fab_pcba_first_proto_nre_moq": 495.0,
-    "grand_total_per_unit_amortized_usd": 1048.31,
-    "grand_total_first_prototype_cash_out_usd": 1278.81
+    "grand_total_per_unit_amortized_usd": 1006.74,
+    "grand_total_first_prototype_cash_out_usd": 1237.24
   },
   "subsystem_electronics_breakdown": {
+    "Phase 4: Audiophile Audio": {
+      "unique_mpns": 37,
+      "qty": 81,
+      "ext_usd": 247.74
+    },
     "Phase 1: MCU & Memory": {
       "unique_mpns": 13,
       "qty": 34,
-      "ext_usd": 146.67
-    },
-    "Phase 4: Audiophile Audio": {
-      "unique_mpns": 38,
-      "qty": 82,
-      "ext_usd": 249.06
+      "ext_usd": 104.17
     },
     "Phase 2: Power & Battery": {
-      "unique_mpns": 36,
-      "qty": 69,
-      "ext_usd": 69.95
+      "unique_mpns": 37,
+      "qty": 108,
+      "ext_usd": 91.76
     },
     "Phase 3: Display, Wireless & Peripherals": {
-      "unique_mpns": 30,
-      "qty": 69,
-      "ext_usd": 47.84
+      "unique_mpns": 31,
+      "qty": 72,
+      "ext_usd": 52.43
     }
   },
   "passive_package_breakdown": {
@@ -64,23 +64,28 @@
     },
     "Capacitor 0805": {
       "unique_mpns": 9,
-      "qty": 32,
-      "ext_usd": 9.64
+      "qty": 34,
+      "ext_usd": 10.08
     },
     "Capacitor 0603": {
-      "unique_mpns": 28,
-      "qty": 216,
-      "ext_usd": 11.61
+      "unique_mpns": 29,
+      "qty": 232,
+      "ext_usd": 13.1
     },
     "Capacitor 1206": {
       "unique_mpns": 5,
-      "qty": 20,
-      "ext_usd": 6.18
+      "qty": 22,
+      "ext_usd": 6.88
     },
     "Resistor 0603": {
-      "unique_mpns": 72,
-      "qty": 342,
-      "ext_usd": 20.87
+      "unique_mpns": 73,
+      "qty": 389,
+      "ext_usd": 23.91
+    },
+    "Capacitor 0402": {
+      "unique_mpns": 7,
+      "qty": 51,
+      "ext_usd": 2.44
     },
     "Resistor 1206": {
       "unique_mpns": 3,
@@ -91,16 +96,11 @@
       "unique_mpns": 1,
       "qty": 1,
       "ext_usd": 0.65
-    },
-    "Capacitor 0402": {
-      "unique_mpns": 7,
-      "qty": 45,
-      "ext_usd": 2.26
     }
   },
   "provenance_breakdown_non_rc_mpns": {
-    "verified_web_search_dk_mouser": 75,
-    "verified_ti_live": 41,
+    "verified_ti_live": 43,
+    "verified_web_search_dk_mouser": 74,
     "phase0_audit": 1
   },
   "sourcing_risks_and_flags": [
@@ -108,13 +108,23 @@
       "mpn": "BAT54JFILM",
       "references": [
         "D201",
+        "D201B",
         "D202",
+        "D202B",
         "D206",
+        "D206B",
         "D210",
         "D211",
-        "D212"
+        "D212",
+        "D217A",
+        "D217B",
+        "D218A",
+        "D218B",
+        "D218C",
+        "D415",
+        "D416"
       ],
-      "qty": 6,
+      "qty": 16,
       "status": "backorder_flag_dk",
       "notes": "Schottky 40V 300mA SOD-323; DK backorder flag \u2014 alternate BAT54WS-7-F or Mouser"
     },
@@ -255,24 +265,6 @@
   ],
   "top_15_cost_drivers_onboard": [
     {
-      "mpn": "AS4C16M32SC-7TIN",
-      "manufacturer": "Alliance Memory",
-      "qty": 1,
-      "unit_price_usd": 43.6,
-      "ext_price_usd": 43.6,
-      "subsystem": "Phase 1: MCU & Memory",
-      "provenance": "verified_web_search_dk_mouser"
-    },
-    {
-      "mpn": "S28HL01GTFPBHI030",
-      "manufacturer": "Infineon Technologies",
-      "qty": 1,
-      "unit_price_usd": 35.14,
-      "ext_price_usd": 35.14,
-      "subsystem": "Phase 1: MCU & Memory",
-      "provenance": "verified_web_search_dk_mouser"
-    },
-    {
       "mpn": "BUF634AIDR",
       "manufacturer": "Texas Instruments",
       "qty": 8,
@@ -300,6 +292,15 @@
       "provenance": "verified_web_search_dk_mouser"
     },
     {
+      "mpn": "IS25LX512M-JHLE",
+      "manufacturer": "ISSI",
+      "qty": 1,
+      "unit_price_usd": 20.66,
+      "ext_price_usd": 20.66,
+      "subsystem": "Phase 1: MCU & Memory",
+      "provenance": "verified_web_search_dk_mouser"
+    },
+    {
       "mpn": "NBA1-24-001",
       "manufacturer": "Nippon Dics",
       "qty": 1,
@@ -323,6 +324,15 @@
       "qty": 2,
       "unit_price_usd": 9.04,
       "ext_price_usd": 18.08,
+      "subsystem": "Phase 1: MCU & Memory",
+      "provenance": "verified_web_search_dk_mouser"
+    },
+    {
+      "mpn": "IS42S16320F-6BLI",
+      "manufacturer": "ISSI",
+      "qty": 1,
+      "unit_price_usd": 15.58,
+      "ext_price_usd": 15.58,
       "subsystem": "Phase 1: MCU & Memory",
       "provenance": "verified_web_search_dk_mouser"
     },
@@ -392,44 +402,6 @@
   ],
   "electronics_bom_items": [
     {
-      "mpn": "AS4C16M32SC-7TIN",
-      "manufacturer": "Alliance Memory",
-      "value": "AS4C16M32SC-7TIN",
-      "footprint": "Phase1_Memory:SOP50P1176X120-86N",
-      "references": [
-        "U100"
-      ],
-      "qty": 1,
-      "subsystem": "Phase 1: MCU & Memory",
-      "unit_price_usd": 43.6,
-      "ext_price_usd": 43.6,
-      "supplier": "DigiKey",
-      "distributor_pn": "1450-1490-ND",
-      "url": "https://www.alliancememory.com/wp-content/uploads/pdf/dram/512Mb-AS4C16M32SC-C&I_v1.0_March%202018.pdf",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "in_stock",
-      "notes": "Alliance Memory 512Mbit (64MiB) 32-bit SDRAM TSOP-II-86 (HIGH COST DRIVER)"
-    },
-    {
-      "mpn": "S28HL01GTFPBHI030",
-      "manufacturer": "Infineon Technologies",
-      "value": "S28HL01GTFPBHI030",
-      "footprint": "Package_BGA:BGA-24_8x8mm_Layout5x5_P1.0mm",
-      "references": [
-        "U101"
-      ],
-      "qty": 1,
-      "subsystem": "Phase 1: MCU & Memory",
-      "unit_price_usd": 35.14,
-      "ext_price_usd": 35.14,
-      "supplier": "DigiKey",
-      "distributor_pn": "428-S28HL01GTFPBHI030-ND",
-      "url": "https://www.infineon.com/cms/en/product/memories/nor-flash/semper-nor-flash/s28hl01gt/",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "in_stock",
-      "notes": "Infineon Semper 1Gbit (128MiB) 3.0V Octal NOR 24-BGA (HIGH COST DRIVER)"
-    },
-    {
       "mpn": "BUF634AIDR",
       "manufacturer": "Texas Instruments",
       "value": "BUF634AIDR",
@@ -498,6 +470,25 @@
       "notes": "Omron 3VDC DPDT low-signal audio output relay"
     },
     {
+      "mpn": "IS25LX512M-JHLE",
+      "manufacturer": "ISSI",
+      "value": "IS25LX512M-JHLE",
+      "footprint": "Package_BGA:BGA-24_6x8mm_Layout5x5_P1.0mm",
+      "references": [
+        "U101"
+      ],
+      "qty": 1,
+      "subsystem": "Phase 1: MCU & Memory",
+      "unit_price_usd": 20.66,
+      "ext_price_usd": 20.66,
+      "supplier": "DigiKey",
+      "distributor_pn": "706-IS25LX512M-JHLE-ND",
+      "url": "https://www.digikey.com/en/products/detail/issi-integrated-silicon-solution-inc/IS25LX512M-JHLE/16364943",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "in_stock",
+      "notes": "ISSI 512Mbit (64MiB) 3.0V Octal xSPI NOR Flash, 24-TFBGA 6x8mm 1.0mm pitch (replaces S28HL01GTFPBHI030)"
+    },
+    {
       "mpn": "NBA1-24-001",
       "manufacturer": "Nippon Dics",
       "value": "NBA1-24-001",
@@ -554,6 +545,25 @@
       "provenance": "verified_web_search_dk_mouser",
       "status": "in_stock",
       "notes": "ADI 200mA ultralow-noise LDO MSOP-10-EP (2x: U23 MCU analog, U422 DAC AVCC)"
+    },
+    {
+      "mpn": "IS42S16320F-6BLI",
+      "manufacturer": "ISSI",
+      "value": "IS42S16320F-6BLI",
+      "footprint": "Phase1_Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm",
+      "references": [
+        "U100"
+      ],
+      "qty": 1,
+      "subsystem": "Phase 1: MCU & Memory",
+      "unit_price_usd": 15.58,
+      "ext_price_usd": 15.58,
+      "supplier": "DigiKey",
+      "distributor_pn": "706-IS42S16320F-6BLI-ND",
+      "url": "https://www.digikey.com/en/products/detail/issi-integrated-silicon-solution-inc/IS42S16320F-6BLI/13684162",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "in_stock",
+      "notes": "ISSI 512Mbit (32M x 16) 166 MHz industrial SDRAM, TFBGA-54 8x13mm 0.8mm pitch (replaces AS4C16M32SC-7TIN)"
     },
     {
       "mpn": "FSC-BT1058",
@@ -830,6 +840,79 @@
       "notes": "Espressif Wi-Fi 6 / BLE / 802.15.4 8MB flash module"
     },
     {
+      "mpn": "SiS412DN-T1-GE3",
+      "manufacturer": "Vishay Siliconix",
+      "value": "SiS412DN-T1-GE3",
+      "footprint": "Package_SO:Vishay_PowerPAK_1212-8_Single",
+      "references": [
+        "Q200",
+        "Q200B",
+        "Q201",
+        "Q201B"
+      ],
+      "qty": 4,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 1.35,
+      "ext_price_usd": 5.4,
+      "supplier": "DigiKey",
+      "distributor_pn": "SIS412DN-T1-GE3CT-ND",
+      "url": "https://www.vishay.com/en/product/68635/",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "in_stock",
+      "notes": "Vishay 30V N-MOSFET PowerPAK 1212-8"
+    },
+    {
+      "mpn": "DMN2056U-7",
+      "manufacturer": "Diodes Inc.",
+      "value": "DMN2056U-7",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "references": [
+        "Q204",
+        "Q204B",
+        "Q205",
+        "Q205B",
+        "Q207",
+        "Q207B",
+        "Q212",
+        "Q214",
+        "Q221",
+        "Q225",
+        "Q400",
+        "Q401",
+        "Q402"
+      ],
+      "qty": 13,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 0.41,
+      "ext_price_usd": 5.33,
+      "supplier": "DigiKey",
+      "distributor_pn": "DMN2056U-7DICT-ND",
+      "url": "https://www.diodes.com/part/view/DMN2056U",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "in_stock",
+      "notes": "Diodes Inc 20V N-MOSFET SOT-23"
+    },
+    {
+      "mpn": "TPS25751SRSMR",
+      "manufacturer": "Texas Instruments",
+      "value": "TPS25751SRSMR",
+      "footprint": "Package_DFN_QFN:VQFN-32-1EP_4x4mm_P0.4mm_EP2.8x2.8mm",
+      "references": [
+        "U201",
+        "U201B"
+      ],
+      "qty": 2,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 2.567,
+      "ext_price_usd": 5.13,
+      "supplier": "Texas Instruments Store (ti.com)",
+      "distributor_pn": "TPS25751SRSMR",
+      "url": "https://www.ti.com/product/TPS25751",
+      "provenance": "verified_ti_live",
+      "status": "active",
+      "notes": "TI.com live qty 1-99 direct price ($2.567); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
+    },
+    {
       "mpn": "BQ25798RQMR",
       "manufacturer": "Texas Instruments",
       "value": "BQ25798RQMR",
@@ -847,6 +930,40 @@
       "provenance": "verified_ti_live",
       "status": "active",
       "notes": "TI.com live qty 1-99 direct price ($5.038); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
+    },
+    {
+      "mpn": "BAT54JFILM",
+      "manufacturer": "Nexperia",
+      "value": "BAT54",
+      "footprint": "Diode_SMD:D_SOD-323",
+      "references": [
+        "D201",
+        "D201B",
+        "D202",
+        "D202B",
+        "D206",
+        "D206B",
+        "D210",
+        "D211",
+        "D212",
+        "D217A",
+        "D217B",
+        "D218A",
+        "D218B",
+        "D218C",
+        "D415",
+        "D416"
+      ],
+      "qty": 16,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 0.3,
+      "ext_price_usd": 4.8,
+      "supplier": "DigiKey",
+      "distributor_pn": "497-5572-1-ND",
+      "url": "https://www.st.com/en/diodes-and-rectifiers/bat54j.html",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "backorder_flag_dk",
+      "notes": "Schottky 40V 300mA SOD-323; DK backorder flag \u2014 alternate BAT54WS-7-F or Mouser"
     },
     {
       "mpn": "5015",
@@ -973,34 +1090,6 @@
       "notes": "Winbond 64Mbit QSPI NOR flash SOIC-8 (XU316 boot)"
     },
     {
-      "mpn": "DMN2056U-7",
-      "manufacturer": "Diodes Inc.",
-      "value": "DMN2056U-7",
-      "footprint": "Package_TO_SOT_SMD:SOT-23",
-      "references": [
-        "Q204",
-        "Q205",
-        "Q207",
-        "Q212",
-        "Q214",
-        "Q221",
-        "Q225",
-        "Q400",
-        "Q401",
-        "Q402"
-      ],
-      "qty": 10,
-      "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 0.41,
-      "ext_price_usd": 4.1,
-      "supplier": "DigiKey",
-      "distributor_pn": "DMN2056U-7DICT-ND",
-      "url": "https://www.diodes.com/part/view/DMN2056U",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "in_stock",
-      "notes": "Diodes Inc 20V N-MOSFET SOT-23"
-    },
-    {
       "mpn": "TPS61165DBVR",
       "manufacturer": "Texas Instruments",
       "value": "TPS61165DBVR",
@@ -1038,6 +1127,31 @@
       "provenance": "verified_ti_live",
       "status": "active",
       "notes": "TI.com live qty 1-99 direct price ($3.874); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
+    },
+    {
+      "mpn": "DMP2035U-7",
+      "manufacturer": "Diodes Inc.",
+      "value": "DMP2035U-7",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "references": [
+        "Q202",
+        "Q202B",
+        "Q203",
+        "Q203B",
+        "Q208",
+        "Q208B",
+        "Q213"
+      ],
+      "qty": 7,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 0.54,
+      "ext_price_usd": 3.78,
+      "supplier": "DigiKey",
+      "distributor_pn": "DMP2035U-7DICT-ND",
+      "url": "https://www.diodes.com/part/view/DMP2035U",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "in_stock",
+      "notes": "Diodes Inc -20V P-MOSFET SOT-23"
     },
     {
       "mpn": "DM3AT-SF-PEJM5",
@@ -1155,6 +1269,26 @@
       "notes": "NDK low-phase-noise 49.152MHz audio MCLK oscillator"
     },
     {
+      "mpn": "12401610E4#2A",
+      "manufacturer": "Amphenol CS",
+      "value": "12401610E4#2A",
+      "footprint": "Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A",
+      "references": [
+        "J200",
+        "J200B"
+      ],
+      "qty": 2,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 1.43,
+      "ext_price_usd": 2.86,
+      "supplier": "DigiKey",
+      "distributor_pn": "609-5208-1-ND",
+      "url": "https://www.amphenol-cs.com/product/12401610e42a.html",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "in_stock",
+      "notes": "Amphenol USB-C 24-pin receptacle"
+    },
+    {
       "mpn": "SN74LVC1G97DBVR",
       "manufacturer": "Texas Instruments",
       "value": "SN74LVC1G97DBVR",
@@ -1207,6 +1341,27 @@
       "notes": "TI.com live qty 1-99 direct price ($0.689); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
     },
     {
+      "mpn": "TS3USB221ARSER",
+      "manufacturer": "Texas Instruments",
+      "value": "TS3USB221ARSER",
+      "footprint": "Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm",
+      "references": [
+        "U206",
+        "U207",
+        "U208"
+      ],
+      "qty": 3,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 0.91,
+      "ext_price_usd": 2.73,
+      "supplier": "DigiKey",
+      "distributor_pn": "296-25483-1-ND",
+      "url": "https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "in_stock",
+      "notes": "2x TI 480 Mbps 1:2 USB OTG/Hub bypass switch (29,199 In Stock Cut Tape at DigiKey 2026-12-16)."
+    },
+    {
       "mpn": "IM73A135V01XTSA1",
       "manufacturer": "Infineon Technologies",
       "value": "IM73A135V01XTSA1",
@@ -1226,43 +1381,85 @@
       "notes": "IP57 bottom-port differential analog XENSIV MEMS microphone (73 dB(A) SNR, 135 dB SPL AOP)."
     },
     {
-      "mpn": "SiS412DN-T1-GE3",
-      "manufacturer": "Vishay Siliconix",
-      "value": "SiS412DN-T1-GE3",
-      "footprint": "Package_SO:Vishay_PowerPAK_1212-8_Single",
+      "mpn": "PMEG4050EP,115",
+      "manufacturer": "Nexperia",
+      "value": "PMEG4050EP",
+      "footprint": "Diode_SMD:D_SOD-128",
       "references": [
-        "Q200",
-        "Q201"
+        "D215",
+        "D216A",
+        "D216B"
+      ],
+      "qty": 3,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 0.9,
+      "ext_price_usd": 2.7,
+      "supplier": "DigiKey",
+      "distributor_pn": "1727-5842-1-ND",
+      "url": "https://assets.nexperia.com/documents/data-sheet/PMEG4050EP.pdf",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "active",
+      "notes": "Verified DigiKey qty-1 CT ($0.90, 1727-5842-1-ND, 168k+ in stock); 40V 5A SOD-128 reverse-polarity crowbar diode downstream of F200 (Safety #3)."
+    },
+    {
+      "mpn": "SN74AXC8T245PWR",
+      "manufacturer": "Texas Instruments",
+      "value": "SN74AXC8T245PWR",
+      "footprint": "Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm",
+      "references": [
+        "U325",
+        "U326"
+      ],
+      "qty": 2,
+      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "unit_price_usd": 1.32,
+      "ext_price_usd": 2.64,
+      "supplier": "DigiKey / TI",
+      "distributor_pn": "296-SN74AXC8T245PWRCT-ND",
+      "url": "https://www.ti.com/product/SN74AXC8T245",
+      "provenance": "verified_ti_live",
+      "status": "in_stock",
+      "notes": "TI 8-bit dual-supply Ioff-rated level-translating transceiver, TSSOP-24 0.65mm pitch (EPD Ioff isolation)"
+    },
+    {
+      "mpn": "TCA9517ADGKR",
+      "manufacturer": "Texas Instruments",
+      "value": "TCA9517ADGKR",
+      "footprint": "Package_SO:VSSOP-8_3x3mm_P0.65mm",
+      "references": [
+        "U301",
+        "U404"
+      ],
+      "qty": 2,
+      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "unit_price_usd": 1.319,
+      "ext_price_usd": 2.64,
+      "supplier": "Texas Instruments Store (ti.com)",
+      "distributor_pn": "TCA9517ADGKR",
+      "url": "https://www.ti.com/product/TCA9517A",
+      "provenance": "verified_ti_live",
+      "status": "active",
+      "notes": "TI I2C bus buffer/repeater (U301 EPD I2C_PWR/EPD_I2C isolator, U404 Audio ADC I2C isolator)"
+    },
+    {
+      "mpn": "TPD6S300ARUKR",
+      "manufacturer": "Texas Instruments",
+      "value": "TPD6S300ARUKR",
+      "footprint": "Package_DFN_QFN:Texas_RUK0020B_WQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm",
+      "references": [
+        "U200",
+        "U200B"
       ],
       "qty": 2,
       "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 1.35,
-      "ext_price_usd": 2.7,
-      "supplier": "DigiKey",
-      "distributor_pn": "SIS412DN-T1-GE3CT-ND",
-      "url": "https://www.vishay.com/en/product/68635/",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "in_stock",
-      "notes": "Vishay 30V N-MOSFET PowerPAK 1212-8"
-    },
-    {
-      "mpn": "TPS25751SRSMR",
-      "manufacturer": "Texas Instruments",
-      "value": "TPS25751SRSMR",
-      "footprint": "Package_DFN_QFN:VQFN-32-1EP_4x4mm_P0.4mm_EP2.8x2.8mm",
-      "references": [
-        "U201"
-      ],
-      "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 2.567,
+      "unit_price_usd": 1.286,
       "ext_price_usd": 2.57,
       "supplier": "Texas Instruments Store (ti.com)",
-      "distributor_pn": "TPS25751SRSMR",
-      "url": "https://www.ti.com/product/TPS25751",
+      "distributor_pn": "TPD6S300ARUKR",
+      "url": "https://www.ti.com/product/TPD6S300A",
       "provenance": "verified_ti_live",
       "status": "active",
-      "notes": "TI.com live qty 1-99 direct price ($2.567); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
+      "notes": "TI.com live qty 1-99 direct price ($1.286); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
     },
     {
       "mpn": "SiS406DN-T1-GE3",
@@ -1323,30 +1520,31 @@
       "notes": "TI.com live qty 1-99 direct price ($2.440); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
     },
     {
-      "mpn": "BAT54JFILM",
-      "manufacturer": "Nexperia",
-      "value": "BAT54",
-      "footprint": "Diode_SMD:D_SOD-323",
+      "mpn": "2N7002LT1G",
+      "manufacturer": "onsemi",
+      "value": "2N7002LT1G",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
       "references": [
-        "D201",
-        "D202",
-        "D206",
-        "D210",
-        "D211",
-        "D212",
-        "D415",
-        "D416"
+        "Q206",
+        "Q206B",
+        "Q216A",
+        "Q216B",
+        "Q217A",
+        "Q217B",
+        "Q218A",
+        "Q218B",
+        "Q306"
       ],
-      "qty": 8,
+      "qty": 9,
       "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 0.3,
-      "ext_price_usd": 2.4,
+      "unit_price_usd": 0.26,
+      "ext_price_usd": 2.34,
       "supplier": "DigiKey",
-      "distributor_pn": "497-5572-1-ND",
-      "url": "https://www.st.com/en/diodes-and-rectifiers/bat54j.html",
+      "distributor_pn": "2N7002LT1GOSCT-ND",
+      "url": "https://www.onsemi.com/products/discrete-power-modules/mosfets/2N7002LT1G",
       "provenance": "verified_web_search_dk_mouser",
-      "status": "backorder_flag_dk",
-      "notes": "Schottky 40V 300mA SOD-323; DK backorder flag \u2014 alternate BAT54WS-7-F or Mouser"
+      "status": "in_stock",
+      "notes": "onsemi 60V N-MOSFET SOT-23"
     },
     {
       "mpn": "MBRM140T3G",
@@ -1368,28 +1566,6 @@
       "provenance": "verified_web_search_dk_mouser",
       "status": "in_stock",
       "notes": "40V 1A Schottky Powermite"
-    },
-    {
-      "mpn": "DMP2035U-7",
-      "manufacturer": "Diodes Inc.",
-      "value": "DMP2035U-7",
-      "footprint": "Package_TO_SOT_SMD:SOT-23",
-      "references": [
-        "Q202",
-        "Q203",
-        "Q208",
-        "Q213"
-      ],
-      "qty": 4,
-      "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 0.54,
-      "ext_price_usd": 2.16,
-      "supplier": "DigiKey",
-      "distributor_pn": "DMP2035U-7DICT-ND",
-      "url": "https://www.diodes.com/part/view/DMP2035U",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "in_stock",
-      "notes": "Diodes Inc -20V P-MOSFET SOT-23"
     },
     {
       "mpn": "XGL4020-222MEC",
@@ -1447,26 +1623,6 @@
       "provenance": "verified_web_search_dk_mouser",
       "status": "in_stock",
       "notes": "ST 3-axis accelerometer + temp sensor LGA-12"
-    },
-    {
-      "mpn": "PCA9306DCUR",
-      "manufacturer": "Texas Instruments",
-      "value": "PCA9306DCUR",
-      "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
-      "references": [
-        "U301",
-        "U304"
-      ],
-      "qty": 2,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
-      "unit_price_usd": 1.05,
-      "ext_price_usd": 2.1,
-      "supplier": "Texas Instruments Store (ti.com)",
-      "distributor_pn": "PCA9306DCUR",
-      "url": "https://www.ti.com/product/PCA9306",
-      "provenance": "verified_ti_live",
-      "status": "active",
-      "notes": "TI.com live qty 1-99 direct price ($1.050); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
     },
     {
       "mpn": "TPS3700DDCR",
@@ -1635,6 +1791,26 @@
       "notes": "Hirose 34-pos 0.5mm dual-contact FPC connector (replaces NRND FH34S)"
     },
     {
+      "mpn": "CAT24C512WI-GT3",
+      "manufacturer": "onsemi",
+      "value": "CAT24C512WI-GT3",
+      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "references": [
+        "U202",
+        "U202B"
+      ],
+      "qty": 2,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 0.86,
+      "ext_price_usd": 1.72,
+      "supplier": "DigiKey",
+      "distributor_pn": "CAT24C512WI-GT3OSCT-ND",
+      "url": "https://www.onsemi.com/products/memory/eeprom/CAT24C512",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "in_stock",
+      "notes": "onsemi 512Kbit I2C EEPROM SOIC-8 (TPS25751 PD patch)"
+    },
+    {
       "mpn": "EVQP7A01P",
       "manufacturer": "Panasonic Electronic Components",
       "value": "EVQP7A01P",
@@ -1659,18 +1835,30 @@
       "notes": "Panasonic right-angle side-actuated tactile switch (6x incl. SW305 lower-right camera shutter)"
     },
     {
+      "mpn": "TPS2553DDBVR",
+      "manufacturer": "Texas Instruments",
+      "value": "TPS2553DDBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "references": [
+        "U209A",
+        "U209B"
+      ],
+      "qty": 2,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 0.84,
+      "ext_price_usd": 1.68,
+      "supplier": "DigiKey / TI",
+      "distributor_pn": "296-47368-1-ND",
+      "url": "https://www.ti.com/product/TPS2553",
+      "provenance": "verified_ti_live",
+      "status": "in_stock",
+      "notes": "TI adjustable 1.28A current-limited reverse-blocking power switch SOT-23-6 (Port A/B 5V OTG protection)"
+    },
+    {
+      "mpn": "PESD18VF1BL,315",
       "manufacturer": "Nexperia",
       "value": "PESD18VF1BL",
       "footprint": "Diode_SMD:D_SOD-882",
-      "subsystem": "Phase 4: Audiophile Audio",
-      "unit_price_usd": 0.41,
-      "supplier": "DigiKey",
-      "distributor_pn": "1727-1480-1-ND",
-      "url": "https://assets.nexperia.com/documents/data-sheet/PESD18VF1BL.pdf",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "active",
-      "notes": "Verified DigiKey qty-1 CT ($0.41, 1727-1480-1-ND / PESD18VF1BLYL, 11k+ in stock); 18V 0.35 pF bidirectional jack ESD TVS (Safety #2).",
-      "mpn": "PESD18VF1BL,315",
       "references": [
         "D410",
         "D411",
@@ -1678,7 +1866,15 @@
         "D413"
       ],
       "qty": 4,
-      "ext_price_usd": 1.64
+      "subsystem": "Phase 4: Audiophile Audio",
+      "unit_price_usd": 0.41,
+      "ext_price_usd": 1.64,
+      "supplier": "DigiKey",
+      "distributor_pn": "1727-1480-1-ND",
+      "url": "https://assets.nexperia.com/documents/data-sheet/PESD18VF1BL.pdf",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "active",
+      "notes": "Verified DigiKey qty-1 CT ($0.41, 1727-1480-1-ND / PESD18VF1BLYL, 11k+ in stock); 18V 0.35 pF bidirectional jack ESD TVS (Safety #2)."
     },
     {
       "mpn": "OPT4001DTSR",
@@ -1698,6 +1894,27 @@
       "provenance": "verified_ti_live",
       "status": "active",
       "notes": "TI.com live qty 1-99 direct price ($1.631); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
+    },
+    {
+      "mpn": "SN74AXC1T45DBVR",
+      "manufacturer": "Texas Instruments",
+      "value": "SN74AXC1T45DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "references": [
+        "U305",
+        "U306",
+        "U327"
+      ],
+      "qty": 3,
+      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "unit_price_usd": 0.543,
+      "ext_price_usd": 1.63,
+      "supplier": "Texas Instruments Store (ti.com)",
+      "distributor_pn": "SN74AXC1T45DBVR",
+      "url": "https://www.ti.com/product/SN74AXC1T45",
+      "provenance": "verified_ti_live",
+      "status": "active",
+      "notes": "TI.com live qty 1-99 direct price ($0.543); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
     },
     {
       "mpn": "SJ-43516-SMT-TR",
@@ -1757,25 +1974,6 @@
       "notes": "Abracon 32.768kHz 6pF low-ESR RTC crystal"
     },
     {
-      "mpn": "12401610E4#2A",
-      "manufacturer": "Amphenol CS",
-      "value": "12401610E4#2A",
-      "footprint": "Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A",
-      "references": [
-        "J200"
-      ],
-      "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 1.43,
-      "ext_price_usd": 1.43,
-      "supplier": "DigiKey",
-      "distributor_pn": "609-5208-1-ND",
-      "url": "https://www.amphenol-cs.com/product/12401610e42a.html",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "in_stock",
-      "notes": "Amphenol USB-C 24-pin receptacle"
-    },
-    {
       "mpn": "TPS62933DRLR",
       "manufacturer": "Texas Instruments",
       "value": "TPS62933DRLR",
@@ -1814,61 +2012,23 @@
       "notes": "TE 15-pos 1.0mm FFC camera connector (Pcam 5C)"
     },
     {
-      "mpn": "TCA9517ADGKR",
-      "manufacturer": "Texas Instruments",
-      "value": "TCA9517ADGKR",
-      "footprint": "Package_SO:VSSOP-8_3x3mm_P0.65mm",
-      "references": [
-        "U404"
-      ],
-      "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
-      "unit_price_usd": 1.319,
-      "ext_price_usd": 1.32,
-      "supplier": "Texas Instruments Store (ti.com)",
-      "distributor_pn": "TCA9517ADGKR",
-      "url": "https://www.ti.com/product/TCA9517A",
-      "provenance": "verified_ti_live",
-      "status": "active",
-      "notes": "TI.com live qty 1-99 direct price ($1.319); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
-    },
-    {
-      "mpn": "TPD6S300ARUKR",
-      "manufacturer": "Texas Instruments",
-      "value": "TPD6S300ARUKR",
-      "footprint": "Package_DFN_QFN:Texas_RUK0020B_WQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm",
-      "references": [
-        "U200"
-      ],
-      "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 1.286,
-      "ext_price_usd": 1.29,
-      "supplier": "Texas Instruments Store (ti.com)",
-      "distributor_pn": "TPD6S300ARUKR",
-      "url": "https://www.ti.com/product/TPD6S300A",
-      "provenance": "verified_ti_live",
-      "status": "active",
-      "notes": "TI.com live qty 1-99 direct price ($1.286); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
-    },
-    {
+      "mpn": "INA180A2IDBVR",
       "manufacturer": "Texas Instruments",
       "value": "INA180A2IDBVR",
       "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "references": [
+        "U453"
+      ],
+      "qty": 1,
       "subsystem": "Phase 4: Audiophile Audio",
       "unit_price_usd": 1.26,
+      "ext_price_usd": 1.26,
       "supplier": "DigiKey",
       "distributor_pn": "296-47653-1-ND",
       "url": "https://www.ti.com/product/INA180",
       "provenance": "verified_web_search_dk_mouser",
       "status": "active",
-      "notes": "Verified DigiKey qty-1 CT ($1.26, 296-47653-1-ND, in stock); TI SOT-23-5 Gain=50V/V high-side CSA (Safety #1).",
-      "mpn": "INA180A2IDBVR",
-      "references": [
-        "U453"
-      ],
-      "qty": 1,
-      "ext_price_usd": 1.26
+      "notes": "Verified DigiKey qty-1 CT ($1.26, 296-47653-1-ND, in stock); TI SOT-23-5 Gain=50V/V high-side CSA (Safety #1)."
     },
     {
       "mpn": "SN74CB3Q3253PWR",
@@ -1950,24 +2110,24 @@
       "notes": "Minitek127 2x5 1.27mm SMD SWD header"
     },
     {
-      "mpn": "SN74AXC1T45DBVR",
+      "mpn": "TVS2200DRVR",
       "manufacturer": "Texas Instruments",
-      "value": "SN74AXC1T45DBVR",
-      "footprint": "Package_TO_SOT_SMD:SOT-23-6",
+      "value": "TVS2200DRVR",
+      "footprint": "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
       "references": [
-        "U305",
-        "U306"
+        "D200",
+        "D200B"
       ],
       "qty": 2,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
-      "unit_price_usd": 0.543,
-      "ext_price_usd": 1.09,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 0.541,
+      "ext_price_usd": 1.08,
       "supplier": "Texas Instruments Store (ti.com)",
-      "distributor_pn": "SN74AXC1T45DBVR",
-      "url": "https://www.ti.com/product/SN74AXC1T45",
+      "distributor_pn": "TVS2200DRVR",
+      "url": "https://www.ti.com/product/TVS2200",
       "provenance": "verified_ti_live",
       "status": "active",
-      "notes": "TI.com live qty 1-99 direct price ($0.543); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
+      "notes": "TI.com live qty 1-99 direct price ($0.541); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
     },
     {
       "mpn": "TPS62825DMQR",
@@ -2006,6 +2166,25 @@
       "provenance": "verified_ti_live",
       "status": "active",
       "notes": "TI.com live qty 1-99 direct price ($1.062); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
+    },
+    {
+      "mpn": "PCA9306DCUR",
+      "manufacturer": "Texas Instruments",
+      "value": "PCA9306DCUR",
+      "footprint": "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+      "references": [
+        "U304"
+      ],
+      "qty": 1,
+      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "unit_price_usd": 1.05,
+      "ext_price_usd": 1.05,
+      "supplier": "Texas Instruments Store (ti.com)",
+      "distributor_pn": "PCA9306DCUR",
+      "url": "https://www.ti.com/product/PCA9306",
+      "provenance": "verified_ti_live",
+      "status": "active",
+      "notes": "TI.com live qty 1-99 direct price ($1.050); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
     },
     {
       "mpn": "SRP5030T-2R2M",
@@ -2127,44 +2306,6 @@
       "notes": "Dual series Schottky SOT-23; DK backorder flag \u2014 alternate BAT54S,215"
     },
     {
-      "manufacturer": "Nexperia",
-      "value": "PMEG4050EP",
-      "footprint": "Diode_SMD:D_SOD-128",
-      "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 0.9,
-      "supplier": "DigiKey",
-      "distributor_pn": "1727-5842-1-ND",
-      "url": "https://assets.nexperia.com/documents/data-sheet/PMEG4050EP.pdf",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "active",
-      "notes": "Verified DigiKey qty-1 CT ($0.90, 1727-5842-1-ND, 168k+ in stock); 40V 5A SOD-128 reverse-polarity crowbar diode downstream of F200 (Safety #3).",
-      "mpn": "PMEG4050EP,115",
-      "references": [
-        "D215"
-      ],
-      "qty": 1,
-      "ext_price_usd": 0.9
-    },
-    {
-      "mpn": "CAT24C512WI-GT3",
-      "manufacturer": "onsemi",
-      "value": "CAT24C512WI-GT3",
-      "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
-      "references": [
-        "U202"
-      ],
-      "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 0.86,
-      "ext_price_usd": 0.86,
-      "supplier": "DigiKey",
-      "distributor_pn": "CAT24C512WI-GT3OSCT-ND",
-      "url": "https://www.onsemi.com/products/memory/eeprom/CAT24C512",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "in_stock",
-      "notes": "onsemi 512Kbit I2C EEPROM SOIC-8 (TPS25751 PD patch)"
-    },
-    {
       "mpn": "SRN4018-2R2M",
       "manufacturer": "Bourns Inc.",
       "value": "2.2uH",
@@ -2248,23 +2389,45 @@
       "notes": "120R @ 100MHz 2A 0603 ferrite bead"
     },
     {
+      "mpn": "MMSZ5245BT1G",
+      "manufacturer": "onsemi",
+      "value": "15V Zener",
+      "footprint": "Diode_SMD:D_SOD-123",
+      "references": [
+        "D204",
+        "D204B",
+        "D205",
+        "D205B"
+      ],
+      "qty": 4,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 0.17,
+      "ext_price_usd": 0.68,
+      "supplier": "DigiKey",
+      "distributor_pn": "MMSZ5245BT1GOSCT-ND",
+      "url": "https://www.onsemi.com/products/discrete-power-modules/zener-diodes/MMSZ5245BT1G",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "in_stock",
+      "notes": "15V Zener SOD-123"
+    },
+    {
+      "mpn": "TMP1075DGKR",
       "manufacturer": "Texas Instruments",
       "value": "TMP1075DGKR",
       "footprint": "Package_SO:VSSOP-8_3x3mm_P0.65mm",
+      "references": [
+        "U452"
+      ],
+      "qty": 1,
       "subsystem": "Phase 4: Audiophile Audio",
       "unit_price_usd": 0.65,
+      "ext_price_usd": 0.65,
       "supplier": "DigiKey",
       "distributor_pn": "296-TMP1075DGKRCT-ND",
       "url": "https://www.ti.com/product/TMP1075",
       "provenance": "verified_web_search_dk_mouser",
       "status": "active",
-      "notes": "Verified DigiKey qty-1 CT ($0.65, 296-TMP1075DGKRCT-ND, in stock); VSSOP-8 0x49 hot-zone temp sensor (Safety #4).",
-      "mpn": "TMP1075DGKR",
-      "references": [
-        "U452"
-      ],
-      "qty": 1,
-      "ext_price_usd": 0.65
+      "notes": "Verified DigiKey qty-1 CT ($0.65, 296-TMP1075DGKRCT-ND, in stock); VSSOP-8 0x49 hot-zone temp sensor (Safety #4)."
     },
     {
       "mpn": "MBR0540T1G",
@@ -2285,6 +2448,29 @@
       "provenance": "verified_web_search_dk_mouser",
       "status": "in_stock",
       "notes": "40V 0.5A Schottky SOD-123"
+    },
+    {
+      "mpn": "BC857B,215",
+      "manufacturer": "Nexperia",
+      "value": "BC857B,215",
+      "footprint": "Package_TO_SOT_SMD:SOT-23",
+      "references": [
+        "Q209",
+        "Q209B",
+        "Q215",
+        "Q215B",
+        "Q403"
+      ],
+      "qty": 5,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 0.12,
+      "ext_price_usd": 0.6,
+      "supplier": "DigiKey",
+      "distributor_pn": "1727-2913-1-ND",
+      "url": "https://www.nexperia.com/products/bipolar-transistors/general-purpose-bipolar-transistors/BC857B.html",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "in_stock",
+      "notes": "Nexperia PNP BJT SOT-23"
     },
     {
       "mpn": "MBR140SFT1G",
@@ -2324,25 +2510,6 @@
       "provenance": "verified_ti_live",
       "status": "active",
       "notes": "TI.com live qty 1-99 direct price ($0.273); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
-    },
-    {
-      "mpn": "TVS2200DRVR",
-      "manufacturer": "Texas Instruments",
-      "value": "TVS2200DRVR",
-      "footprint": "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
-      "references": [
-        "D200"
-      ],
-      "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 0.541,
-      "ext_price_usd": 0.54,
-      "supplier": "Texas Instruments Store (ti.com)",
-      "distributor_pn": "TVS2200DRVR",
-      "url": "https://www.ti.com/product/TVS2200",
-      "provenance": "verified_ti_live",
-      "status": "active",
-      "notes": "TI.com live qty 1-99 direct price ($0.541); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
     },
     {
       "mpn": "VLS3012HBX-4R7M",
@@ -2404,6 +2571,27 @@
       "notes": "TI.com live qty 1-99 direct price ($0.132); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
     },
     {
+      "mpn": "SN74LVC1G07DBVR",
+      "manufacturer": "Texas Instruments",
+      "value": "SN74LVC1G07DBVR",
+      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+      "references": [
+        "U204",
+        "U204B",
+        "U324"
+      ],
+      "qty": 3,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 0.132,
+      "ext_price_usd": 0.4,
+      "supplier": "Texas Instruments Store (ti.com)",
+      "distributor_pn": "SN74LVC1G07DBVR",
+      "url": "https://www.ti.com/product/SN74LVC1G07",
+      "provenance": "verified_ti_live",
+      "status": "active",
+      "notes": "TI.com live qty 1-99 direct price ($0.132); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
+    },
+    {
       "mpn": "SRN4018-4R7M",
       "manufacturer": "Bourns Inc.",
       "value": "4.7uH",
@@ -2421,27 +2609,6 @@
       "provenance": "verified_web_search_dk_mouser",
       "status": "in_stock",
       "notes": "Bourns 4.7uH 4x4mm semi-shielded inductor"
-    },
-    {
-      "mpn": "BC857B,215",
-      "manufacturer": "Nexperia",
-      "value": "BC857B,215",
-      "footprint": "Package_TO_SOT_SMD:SOT-23",
-      "references": [
-        "Q209",
-        "Q215",
-        "Q403"
-      ],
-      "qty": 3,
-      "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 0.12,
-      "ext_price_usd": 0.36,
-      "supplier": "DigiKey",
-      "distributor_pn": "1727-2913-1-ND",
-      "url": "https://www.nexperia.com/products/bipolar-transistors/general-purpose-bipolar-transistors/BC857B.html",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "in_stock",
-      "notes": "Nexperia PNP BJT SOT-23"
     },
     {
       "mpn": "DRV5032FADBZR",
@@ -2520,26 +2687,6 @@
       "notes": "TI.com live qty 1-99 direct price ($0.336); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
     },
     {
-      "mpn": "MMSZ5245BT1G",
-      "manufacturer": "onsemi",
-      "value": "15V Zener",
-      "footprint": "Diode_SMD:D_SOD-123",
-      "references": [
-        "D204",
-        "D205"
-      ],
-      "qty": 2,
-      "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 0.17,
-      "ext_price_usd": 0.34,
-      "supplier": "DigiKey",
-      "distributor_pn": "MMSZ5245BT1GOSCT-ND",
-      "url": "https://www.onsemi.com/products/discrete-power-modules/zener-diodes/MMSZ5245BT1G",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "in_stock",
-      "notes": "15V Zener SOD-123"
-    },
-    {
       "mpn": "MBR130T1G",
       "manufacturer": "onsemi",
       "value": "MBR130T1G",
@@ -2559,42 +2706,23 @@
       "notes": "30V 1A Schottky SOD-123"
     },
     {
+      "mpn": "LM393BIDR",
       "manufacturer": "Texas Instruments",
       "value": "LM393BIDR",
       "footprint": "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
+      "references": [
+        "U454"
+      ],
+      "qty": 1,
       "subsystem": "Phase 4: Audiophile Audio",
       "unit_price_usd": 0.28,
+      "ext_price_usd": 0.28,
       "supplier": "DigiKey",
       "distributor_pn": "296-LM393BIDRCT-ND",
       "url": "https://www.ti.com/product/LM393B",
       "provenance": "verified_web_search_dk_mouser",
       "status": "active",
-      "notes": "Verified DigiKey qty-1 CT ($0.28, 296-LM393BIDRCT-ND, 25k+ in stock); dual comparator for OC latch (Safety #1).",
-      "mpn": "LM393BIDR",
-      "references": [
-        "U454"
-      ],
-      "qty": 1,
-      "ext_price_usd": 0.28
-    },
-    {
-      "mpn": "2N7002LT1G",
-      "manufacturer": "onsemi",
-      "value": "2N7002LT1G",
-      "footprint": "Package_TO_SOT_SMD:SOT-23",
-      "references": [
-        "Q206"
-      ],
-      "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 0.26,
-      "ext_price_usd": 0.26,
-      "supplier": "DigiKey",
-      "distributor_pn": "2N7002LT1GOSCT-ND",
-      "url": "https://www.onsemi.com/products/discrete-power-modules/mosfets/2N7002LT1G",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "in_stock",
-      "notes": "onsemi 60V N-MOSFET SOT-23"
+      "notes": "Verified DigiKey qty-1 CT ($0.28, 296-LM393BIDRCT-ND, 25k+ in stock); dual comparator for OC latch (Safety #1)."
     },
     {
       "mpn": "BAV99,215",
@@ -2615,45 +2743,6 @@
       "provenance": "verified_web_search_dk_mouser",
       "status": "backorder_flag_dk",
       "notes": "Dual switching diode SOT-23; DK backorder flag \u2014 alternate BAV99-7-F"
-    },
-    {
-      "mpn": "SN74LVC1G07DBVR",
-      "manufacturer": "Texas Instruments",
-      "value": "SN74LVC1G07DBVR",
-      "footprint": "Package_TO_SOT_SMD:SOT-23-5",
-      "references": [
-        "U204",
-        "U324"
-      ],
-      "qty": 2,
-      "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 0.132,
-      "ext_price_usd": 0.26,
-      "supplier": "Texas Instruments Store (ti.com)",
-      "distributor_pn": "SN74LVC1G07DBVR",
-      "url": "https://www.ti.com/product/SN74LVC1G07",
-      "provenance": "verified_ti_live",
-      "status": "active",
-      "notes": "TI.com live qty 1-99 direct price ($0.132); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
-    },
-    {
-      "mpn": "NCP18XH103F03RB",
-      "manufacturer": "Murata Electronics",
-      "value": "10k NTC",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "references": [
-        "TH300"
-      ],
-      "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
-      "unit_price_usd": 0.18,
-      "ext_price_usd": 0.18,
-      "supplier": "DigiKey",
-      "distributor_pn": "490-2401-1-ND",
-      "url": "https://www.murata.com/en-us/products/productdetail?partno=NCP18XH103F03RB",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "in_stock",
-      "notes": "Murata 10k 1% 0603 NTC (EPD temp sensor)"
     },
     {
       "mpn": "B4B-XH-A(LF)(SN)",
@@ -2730,26 +2819,6 @@
       "provenance": "verified_ti_live",
       "status": "active",
       "notes": "TI.com live qty 1-99 direct price ($0.103); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
-    },
-    {
-      "mpn": "TS3USB221ARSER",
-      "manufacturer": "Texas Instruments",
-      "value": "TS3USB221ARSER",
-      "footprint": "Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm",
-      "references": [
-        "U206",
-        "U207"
-      ],
-      "qty": 2,
-      "subsystem": "Phase 2: Power & Battery",
-      "unit_price_usd": 0.91,
-      "ext_price_usd": 1.82,
-      "supplier": "DigiKey",
-      "distributor_pn": "296-25483-1-ND",
-      "url": "https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "in_stock",
-      "notes": "2x TI 480 Mbps 1:2 USB OTG/Hub bypass switch (29,199 In Stock Cut Tape at DigiKey 2026-12-16)."
     }
   ],
   "passive_bom_items": [
@@ -2809,12 +2878,12 @@
       "value": "22u",
       "footprint": "Capacitor_SMD:C_1210_3225Metric",
       "references": [
+        "C3",
         "C108",
         "C109",
         "C139",
         "C276",
         "C277",
-        "C3",
         "C401",
         "C425",
         "C427",
@@ -2883,6 +2952,29 @@
       "value": "100n",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "references": [
+        "C6",
+        "C16",
+        "C17",
+        "C18",
+        "C19",
+        "C20",
+        "C21",
+        "C22",
+        "C23",
+        "C24",
+        "C25",
+        "C26",
+        "C27",
+        "C28",
+        "C29",
+        "C30",
+        "C31",
+        "C32",
+        "C33",
+        "C34",
+        "C39",
+        "C40",
+        "C44",
         "C111",
         "C120",
         "C121",
@@ -2906,37 +2998,16 @@
         "C143",
         "C144",
         "C145",
-        "C16",
-        "C17",
-        "C18",
-        "C19",
-        "C20",
-        "C21",
-        "C22",
         "C225",
         "C226",
-        "C23",
-        "C24",
-        "C25",
-        "C26",
-        "C27",
-        "C28",
-        "C29",
-        "C30",
-        "C31",
         "C315",
         "C318",
-        "C32",
-        "C33",
-        "C34",
         "C353",
         "C354",
         "C355",
         "C356",
         "C357",
         "C368",
-        "C39",
-        "C40",
         "C403",
         "C404",
         "C405",
@@ -2957,7 +3028,6 @@
         "C433",
         "C435",
         "C438",
-        "C44",
         "C443",
         "C444",
         "C449",
@@ -2982,8 +3052,7 @@
         "C506",
         "C507",
         "C508",
-        "C510",
-        "C6"
+        "C510"
       ],
       "qty": 101,
       "kind": "Capacitor",
@@ -3001,6 +3070,7 @@
       "value": "10u",
       "footprint": "Capacitor_SMD:C_1206_3216Metric",
       "references": [
+        "C43",
         "C132",
         "C136",
         "C137",
@@ -3009,7 +3079,6 @@
         "C413",
         "C420",
         "C424",
-        "C43",
         "C478"
       ],
       "qty": 10,
@@ -3029,11 +3098,16 @@
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "references": [
         "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R75",
+        "R96",
+        "R97",
         "R120",
         "R121",
         "R122",
-        "R123",
-        "R124",
         "R125",
         "R126",
         "R127",
@@ -3045,15 +3119,23 @@
         "R147",
         "R148",
         "R150",
-        "R2",
         "R212",
+        "R212B",
         "R215",
+        "R215B",
         "R217",
+        "R217B",
         "R221",
         "R223",
         "R224",
         "R233",
+        "R233B",
+        "R241A",
+        "R241B",
         "R242",
+        "R244B",
+        "R245A",
+        "R245B",
         "R246",
         "R247",
         "R248",
@@ -3065,7 +3147,6 @@
         "R293",
         "R294",
         "R295",
-        "R3",
         "R309",
         "R310",
         "R316",
@@ -3085,7 +3166,6 @@
         "R362",
         "R376",
         "R377",
-        "R4",
         "R401",
         "R408",
         "R434",
@@ -3093,7 +3173,6 @@
         "R441",
         "R442",
         "R495",
-        "R5",
         "R501",
         "R527",
         "R541",
@@ -3103,20 +3182,137 @@
         "R548",
         "R549",
         "R550",
-        "R552",
-        "R75",
-        "R96",
-        "R97"
+        "R552"
       ],
-      "qty": 79,
+      "qty": 86,
       "kind": "Resistor",
       "package": "0603",
       "unit_price_usd": 0.025,
-      "ext_price_usd": 1.98,
+      "ext_price_usd": 2.15,
       "supplier": "DigiKey / Mouser (cut-tape tier)",
       "url": "",
       "provenance": "estimate_passives",
       "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=70"
+    },
+    {
+      "mpn": "RC0603FR-0733RL",
+      "manufacturer": "YAGEO",
+      "value": "33R",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "references": [
+        "R152",
+        "R153",
+        "R154",
+        "R155",
+        "R156",
+        "R157",
+        "R379",
+        "R380",
+        "R381",
+        "R382",
+        "R383",
+        "R384",
+        "R385",
+        "R386",
+        "R387",
+        "R524",
+        "R525",
+        "R526"
+      ],
+      "qty": 18,
+      "kind": "Resistor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 1.8,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=6"
+    },
+    {
+      "mpn": "RC0603FR-07100KL",
+      "manufacturer": "YAGEO",
+      "value": "100k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "references": [
+        "R200",
+        "R200B",
+        "R209",
+        "R209B",
+        "R216",
+        "R216B",
+        "R218",
+        "R218B",
+        "R219",
+        "R220",
+        "R225",
+        "R226",
+        "R227",
+        "R228",
+        "R229",
+        "R229B",
+        "R230",
+        "R230B",
+        "R234",
+        "R235B",
+        "R240B",
+        "R242A",
+        "R242B",
+        "R243",
+        "R246A",
+        "R246B",
+        "R249",
+        "R249B",
+        "R251",
+        "R256",
+        "R270",
+        "R283",
+        "R311",
+        "R312",
+        "R313",
+        "R314",
+        "R315",
+        "R323",
+        "R324",
+        "R343",
+        "R344",
+        "R345",
+        "R346",
+        "R347",
+        "R364",
+        "R365",
+        "R368",
+        "R369",
+        "R370",
+        "R374",
+        "R388",
+        "R389",
+        "R400",
+        "R411",
+        "R425",
+        "R427",
+        "R452",
+        "R453",
+        "R454",
+        "R455",
+        "R456",
+        "R459",
+        "R487",
+        "R496",
+        "R497",
+        "R536",
+        "R539",
+        "R551"
+      ],
+      "qty": 68,
+      "kind": "Resistor",
+      "package": "0603",
+      "unit_price_usd": 0.025,
+      "ext_price_usd": 1.7,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=49"
     },
     {
       "mpn": "GRM21BR61E106KA73L",
@@ -3141,6 +3337,27 @@
       "url": "",
       "provenance": "estimate_passives",
       "notes": "Standard 0805 capacitor cut-tape unit estimate for board qty=7"
+    },
+    {
+      "mpn": "GRM31CR6YA226KE12L",
+      "manufacturer": "Murata",
+      "value": "22u 35V",
+      "footprint": "Capacitor_SMD:C_1206_3216Metric",
+      "references": [
+        "C205",
+        "C205B",
+        "C206",
+        "C206B"
+      ],
+      "qty": 4,
+      "kind": "Capacitor",
+      "package": "1206",
+      "unit_price_usd": 0.35,
+      "ext_price_usd": 1.4,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 1206 capacitor cut-tape unit estimate for board qty=2"
     },
     {
       "mpn": "GRM31CR71H225KA88L",
@@ -3187,74 +3404,33 @@
       "notes": "Standard 0805 capacitor cut-tape unit estimate for board qty=6"
     },
     {
-      "mpn": "RC0603FR-07100KL",
-      "manufacturer": "YAGEO",
-      "value": "100k 1%",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "mpn": "GRM188R61A106KE69D",
+      "manufacturer": "Murata",
+      "value": "10u 10V",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "references": [
-        "R200",
-        "R209",
-        "R216",
-        "R218",
-        "R219",
-        "R220",
-        "R225",
-        "R226",
-        "R227",
-        "R228",
-        "R229",
-        "R230",
-        "R234",
-        "R243",
-        "R249",
-        "R251",
-        "R256",
-        "R270",
-        "R283",
-        "R311",
-        "R312",
-        "R313",
-        "R314",
-        "R315",
-        "R323",
-        "R324",
-        "R343",
-        "R344",
-        "R345",
-        "R346",
-        "R347",
-        "R364",
-        "R365",
-        "R368",
-        "R369",
-        "R370",
-        "R374",
-        "R400",
-        "R411",
-        "R425",
-        "R427",
-        "R452",
-        "R453",
-        "R454",
-        "R455",
-        "R456",
-        "R459",
-        "R487",
-        "R496",
-        "R497",
-        "R536",
-        "R539",
-        "R551"
+        "C208",
+        "C208B",
+        "C210",
+        "C210B",
+        "C211",
+        "C211B",
+        "C215",
+        "C257",
+        "C267",
+        "C269",
+        "C499",
+        "C501"
       ],
-      "qty": 53,
-      "kind": "Resistor",
+      "qty": 12,
+      "kind": "Capacitor",
       "package": "0603",
-      "unit_price_usd": 0.025,
-      "ext_price_usd": 1.33,
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 1.2,
       "supplier": "DigiKey / Mouser (cut-tape tier)",
       "url": "",
       "provenance": "estimate_passives",
-      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=49"
+      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=7"
     },
     {
       "mpn": "GRM21BR6YA106KE43L",
@@ -3299,6 +3475,33 @@
       "notes": "Standard 1206 capacitor cut-tape unit estimate for board qty=3"
     },
     {
+      "mpn": "GRM188R71H104KA93D",
+      "manufacturer": "Murata",
+      "value": "100n 50V",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "references": [
+        "C204",
+        "C204B",
+        "C207",
+        "C207B",
+        "C239",
+        "C249",
+        "C256",
+        "C261",
+        "C272",
+        "C275"
+      ],
+      "qty": 10,
+      "kind": "Capacitor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 1.0,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=8"
+    },
+    {
       "mpn": "RC0603FR-07100RL",
       "manufacturer": "YAGEO",
       "value": "100R 1%",
@@ -3324,6 +3527,33 @@
       "url": "",
       "provenance": "estimate_passives",
       "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=8"
+    },
+    {
+      "mpn": "RC0603FR-074K7L",
+      "manufacturer": "YAGEO",
+      "value": "4.7k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "references": [
+        "R210",
+        "R210B",
+        "R211",
+        "R211B",
+        "R213",
+        "R214",
+        "R319",
+        "R320",
+        "R540",
+        "R547"
+      ],
+      "qty": 10,
+      "kind": "Resistor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 1.0,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=6"
     },
     {
       "mpn": "C1608X7R1E105K080AB",
@@ -3383,46 +3613,57 @@
       "notes": "Murata 47uF 10V X7R 1210 MLCC"
     },
     {
-      "mpn": "GRM188R61A106KE69D",
+      "mpn": "GRM188R71C104KA01D",
       "manufacturer": "Murata",
-      "value": "10u 10V",
+      "value": "100n 16V",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "references": [
-        "C208",
-        "C210",
-        "C211",
-        "C215",
-        "C257",
-        "C267",
-        "C269",
-        "C499",
-        "C501"
+        "C214",
+        "C214B",
+        "C216",
+        "C217",
+        "C218",
+        "C223",
+        "C223B",
+        "C224",
+        "C235",
+        "C258",
+        "C263",
+        "C266",
+        "C268",
+        "C270",
+        "C280",
+        "C282",
+        "C283",
+        "C286",
+        "C287",
+        "C290"
       ],
-      "qty": 9,
+      "qty": 20,
       "kind": "Capacitor",
       "package": "0603",
-      "unit_price_usd": 0.1,
+      "unit_price_usd": 0.045,
       "ext_price_usd": 0.9,
       "supplier": "DigiKey / Mouser (cut-tape tier)",
       "url": "",
       "provenance": "estimate_passives",
-      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=7"
+      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=18"
     },
     {
-      "mpn": "RC0603FR-0733RL",
+      "mpn": "RC0603FR-071ML",
       "manufacturer": "YAGEO",
-      "value": "33R",
+      "value": "1M 1%",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "references": [
-        "R152",
-        "R153",
-        "R154",
-        "R155",
-        "R156",
-        "R157",
-        "R524",
-        "R525",
-        "R526"
+        "R231",
+        "R231B",
+        "R232",
+        "R232B",
+        "R297",
+        "R298",
+        "R298B",
+        "R301",
+        "R303"
       ],
       "qty": 9,
       "kind": "Resistor",
@@ -3432,7 +3673,28 @@
       "supplier": "DigiKey / Mouser (cut-tape tier)",
       "url": "",
       "provenance": "estimate_passives",
-      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=6"
+      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=5"
+    },
+    {
+      "mpn": "GRM21BR6YA475KA73L",
+      "manufacturer": "Murata",
+      "value": "4.7u 35V",
+      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "references": [
+        "C202",
+        "C202B",
+        "C209",
+        "C209B"
+      ],
+      "qty": 4,
+      "kind": "Capacitor",
+      "package": "0805",
+      "unit_price_usd": 0.22,
+      "ext_price_usd": 0.88,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0805 capacitor cut-tape unit estimate for board qty=2"
     },
     {
       "mpn": "RC0603FR-071KL",
@@ -3440,6 +3702,7 @@
       "value": "1k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "references": [
+        "R94",
         "R151",
         "R277",
         "R291",
@@ -3459,8 +3722,7 @@
         "R468",
         "R520",
         "R521",
-        "R522",
-        "R94"
+        "R522"
       ],
       "qty": 21,
       "kind": "Resistor",
@@ -3473,79 +3735,19 @@
       "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=18"
     },
     {
-      "mpn": "GRM188R71C104KA01D",
-      "manufacturer": "Murata",
-      "value": "100n 16V",
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "references": [
-        "C214",
-        "C216",
-        "C217",
-        "C218",
-        "C223",
-        "C224",
-        "C235",
-        "C258",
-        "C263",
-        "C266",
-        "C268",
-        "C270",
-        "C280",
-        "C282",
-        "C283",
-        "C286",
-        "C287",
-        "C290"
-      ],
-      "qty": 18,
-      "kind": "Capacitor",
-      "package": "0603",
-      "unit_price_usd": 0.045,
-      "ext_price_usd": 0.81,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=18"
-    },
-    {
-      "mpn": "GRM188R71H104KA93D",
-      "manufacturer": "Murata",
-      "value": "100n 50V",
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "references": [
-        "C204",
-        "C207",
-        "C239",
-        "C249",
-        "C256",
-        "C261",
-        "C272",
-        "C275"
-      ],
-      "qty": 8,
-      "kind": "Capacitor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 0.8,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=8"
-    },
-    {
-      "mpn": "RC0603FR-074K7L",
+      "mpn": "RC0603FR-074M7L",
       "manufacturer": "YAGEO",
-      "value": "4.7k 1%",
+      "value": "4.7M 1%",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "references": [
-        "R210",
-        "R211",
-        "R213",
-        "R214",
-        "R319",
-        "R320",
-        "R540",
-        "R547"
+        "R202",
+        "R202B",
+        "R204",
+        "R204B",
+        "R207",
+        "R207B",
+        "R208",
+        "R208B"
       ],
       "qty": 8,
       "kind": "Resistor",
@@ -3555,7 +3757,50 @@
       "supplier": "DigiKey / Mouser (cut-tape tier)",
       "url": "",
       "provenance": "estimate_passives",
-      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=6"
+      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=4"
+    },
+    {
+      "mpn": "C1005X7R1C104K050BC",
+      "manufacturer": "TDK Corporation",
+      "value": "100nF",
+      "footprint": "Capacitor_SMD:C_0402_1005Metric",
+      "references": [
+        "C304",
+        "C321",
+        "C322",
+        "C327",
+        "C328",
+        "C329",
+        "C330",
+        "C331",
+        "C332",
+        "C341",
+        "C343",
+        "C346",
+        "C349",
+        "C350",
+        "C359",
+        "C360",
+        "C361",
+        "C365",
+        "C366",
+        "C369",
+        "C370",
+        "C371",
+        "C372",
+        "C373",
+        "C374",
+        "C484"
+      ],
+      "qty": 26,
+      "kind": "Capacitor",
+      "package": "0402",
+      "unit_price_usd": 0.03,
+      "ext_price_usd": 0.78,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0402 capacitor cut-tape unit estimate for board qty=20"
     },
     {
       "mpn": "WSLP1206R0100FEA",
@@ -3574,25 +3819,6 @@
       "url": "https://www.vishay.com/en/product/30122/",
       "provenance": "verified_web_search_dk_mouser",
       "notes": "10mOhm 1% 1W current sense shunt"
-    },
-    {
-      "mpn": "GRM31CR6YA226KE12L",
-      "manufacturer": "Murata",
-      "value": "22u 35V",
-      "footprint": "Capacitor_SMD:C_1206_3216Metric",
-      "references": [
-        "C205",
-        "C206"
-      ],
-      "qty": 2,
-      "kind": "Capacitor",
-      "package": "1206",
-      "unit_price_usd": 0.35,
-      "ext_price_usd": 0.7,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 1206 capacitor cut-tape unit estimate for board qty=2"
     },
     {
       "mpn": "RC0603FR-072KL",
@@ -3662,10 +3888,10 @@
       "value": "8p",
       "footprint": "Capacitor_SMD:C_0402_1005Metric",
       "references": [
-        "C221",
-        "C222",
         "C35",
         "C36",
+        "C221",
+        "C222",
         "C409",
         "C410"
       ],
@@ -3678,66 +3904,6 @@
       "url": "",
       "provenance": "estimate_passives",
       "notes": "Standard 0402 capacitor cut-tape unit estimate for board qty=6"
-    },
-    {
-      "mpn": "C1005X7R1C104K050BC",
-      "manufacturer": "TDK Corporation",
-      "value": "100nF",
-      "footprint": "Capacitor_SMD:C_0402_1005Metric",
-      "references": [
-        "C304",
-        "C321",
-        "C322",
-        "C327",
-        "C328",
-        "C329",
-        "C330",
-        "C331",
-        "C332",
-        "C341",
-        "C343",
-        "C346",
-        "C349",
-        "C350",
-        "C359",
-        "C360",
-        "C361",
-        "C365",
-        "C366",
-        "C484"
-      ],
-      "qty": 20,
-      "kind": "Capacitor",
-      "package": "0402",
-      "unit_price_usd": 0.03,
-      "ext_price_usd": 0.6,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0402 capacitor cut-tape unit estimate for board qty=20"
-    },
-    {
-      "mpn": "RC0603FR-071ML",
-      "manufacturer": "YAGEO",
-      "value": "1M 1%",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "references": [
-        "R231",
-        "R232",
-        "R297",
-        "R298",
-        "R301",
-        "R303"
-      ],
-      "qty": 6,
-      "kind": "Resistor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 0.6,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=5"
     },
     {
       "mpn": "RC0603FR-0747KL",
@@ -3778,18 +3944,18 @@
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "references": [
         "C1",
+        "C2",
+        "C4",
+        "C5",
+        "C7",
+        "C8",
         "C10",
         "C11",
         "C12",
         "C13",
         "C14",
         "C15",
-        "C2",
-        "C362",
-        "C4",
-        "C5",
-        "C7",
-        "C8"
+        "C362"
       ],
       "qty": 13,
       "kind": "Capacitor",
@@ -3847,9 +4013,9 @@
       "value": "10n",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "references": [
+        "C41",
         "C316",
         "C319",
-        "C41",
         "C487",
         "C509"
       ],
@@ -3880,6 +4046,28 @@
       "url": "",
       "provenance": "verified_web_search_dk_mouser",
       "notes": "Verified DigiKey qty-1 CT ($0.50, CSR1206FK20L0CT-ND, 23k+ in stock); Stackpole 1206 0.020R 1% 0.5W OC shunt"
+    },
+    {
+      "mpn": "RC0603FR-0720KL",
+      "manufacturer": "YAGEO",
+      "value": "20.0k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "references": [
+        "R243A",
+        "R243B",
+        "R278",
+        "R517",
+        "R518"
+      ],
+      "qty": 5,
+      "kind": "Resistor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 0.5,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=3"
     },
     {
       "mpn": "RC0805JR-070RL",
@@ -3971,23 +4159,25 @@
       "notes": "Standard 0805 capacitor cut-tape unit estimate for board qty=2"
     },
     {
-      "mpn": "GRM21BR6YA475KA73L",
+      "mpn": "GRM1885C1H331JA01D",
       "manufacturer": "Murata",
-      "value": "4.7u 35V",
-      "footprint": "Capacitor_SMD:C_0805_2012Metric",
+      "value": "330p 50V",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "references": [
-        "C202",
-        "C209"
+        "C212",
+        "C212B",
+        "C213",
+        "C213B"
       ],
-      "qty": 2,
+      "qty": 4,
       "kind": "Capacitor",
-      "package": "0805",
-      "unit_price_usd": 0.22,
-      "ext_price_usd": 0.44,
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 0.4,
       "supplier": "DigiKey / Mouser (cut-tape tier)",
       "url": "",
       "provenance": "estimate_passives",
-      "notes": "Standard 0805 capacitor cut-tape unit estimate for board qty=2"
+      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=2"
     },
     {
       "mpn": "GRM188R71E104KA01D",
@@ -4009,6 +4199,27 @@
       "url": "",
       "provenance": "estimate_passives",
       "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=4"
+    },
+    {
+      "mpn": "GRM188R71H103KA01D",
+      "manufacturer": "Murata",
+      "value": "10n 50V",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "references": [
+        "C200",
+        "C200B",
+        "C201",
+        "C201B"
+      ],
+      "qty": 4,
+      "kind": "Capacitor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 0.4,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=2"
     },
     {
       "mpn": "RC0603FR-07270RL",
@@ -4037,10 +4248,10 @@
       "value": "2.2k 1%",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "references": [
+        "R6",
         "R307",
         "R308",
-        "R523",
-        "R6"
+        "R523"
       ],
       "qty": 4,
       "kind": "Resistor",
@@ -4051,6 +4262,48 @@
       "url": "",
       "provenance": "estimate_passives",
       "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=3"
+    },
+    {
+      "mpn": "RC0603FR-072R2L",
+      "manufacturer": "YAGEO",
+      "value": "2.2R 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "references": [
+        "R201",
+        "R201B",
+        "R203",
+        "R203B"
+      ],
+      "qty": 4,
+      "kind": "Resistor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 0.4,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=2"
+    },
+    {
+      "mpn": "RC0603FR-0733KL",
+      "manufacturer": "YAGEO",
+      "value": "33k 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "references": [
+        "R205",
+        "R205B",
+        "R206",
+        "R206B"
+      ],
+      "qty": 4,
+      "kind": "Resistor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 0.4,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=2"
     },
     {
       "mpn": "RC0603FR-073K3L",
@@ -4095,15 +4348,15 @@
       "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=4"
     },
     {
-      "mpn": "RC0603FR-074M7L",
+      "mpn": "RC0603FR-074K99L",
       "manufacturer": "YAGEO",
-      "value": "4.7M 1%",
+      "value": "4.99k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "references": [
-        "R202",
-        "R204",
-        "R207",
-        "R208"
+        "R236B",
+        "R328",
+        "R329",
+        "R371"
       ],
       "qty": 4,
       "kind": "Resistor",
@@ -4113,7 +4366,7 @@
       "supplier": "DigiKey / Mouser (cut-tape tier)",
       "url": "",
       "provenance": "estimate_passives",
-      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=4"
+      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=3"
     },
     {
       "mpn": "RT0603BRD0730RL",
@@ -4295,6 +4548,46 @@
       "notes": "Panasonic 33k 0.05% 10ppm thin-film 0805"
     },
     {
+      "mpn": "C1608X7R1C104K080AA",
+      "manufacturer": "TDK Corporation",
+      "value": "100n 16V",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "references": [
+        "C227",
+        "C228",
+        "C229"
+      ],
+      "qty": 3,
+      "kind": "Capacitor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 0.3,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "https://product.tdk.com/",
+      "provenance": "estimate_passives",
+      "notes": "TDK 100nF 16V X7R 0603 MLCC decoupling (U208/U209A/U209B)"
+    },
+    {
+      "mpn": "GRM188R61A105KA61D",
+      "manufacturer": "Murata",
+      "value": "1u 10V",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "references": [
+        "C203",
+        "C203B",
+        "C285"
+      ],
+      "qty": 3,
+      "kind": "Capacitor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 0.3,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=2"
+    },
+    {
       "mpn": "GRM188R61C475KAAJ",
       "manufacturer": "Murata Electronics",
       "value": "4.7uF",
@@ -4335,34 +4628,14 @@
       "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=3"
     },
     {
-      "mpn": "RC0603FR-0720KL",
-      "manufacturer": "YAGEO",
-      "value": "20.0k 1%",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "references": [
-        "R278",
-        "R517",
-        "R518"
-      ],
-      "qty": 3,
-      "kind": "Resistor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 0.3,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=3"
-    },
-    {
       "mpn": "RC0603FR-0722RL",
       "manufacturer": "YAGEO",
       "value": "22R",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "references": [
+        "R43",
         "R406",
-        "R407",
-        "R43"
+        "R407"
       ],
       "qty": 3,
       "kind": "Resistor",
@@ -4383,26 +4656,6 @@
         "R271",
         "R280",
         "R428"
-      ],
-      "qty": 3,
-      "kind": "Resistor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 0.3,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=3"
-    },
-    {
-      "mpn": "RC0603FR-074K99L",
-      "manufacturer": "YAGEO",
-      "value": "4.99k",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "references": [
-        "R328",
-        "R329",
-        "R371"
       ],
       "qty": 3,
       "kind": "Resistor",
@@ -4549,6 +4802,25 @@
       "notes": "Standard 0402 capacitor cut-tape unit estimate for board qty=2"
     },
     {
+      "mpn": "C1608X7R2A103K080AA",
+      "manufacturer": "TDK",
+      "value": "10n 100V",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "references": [
+        "C298",
+        "C298B"
+      ],
+      "qty": 2,
+      "kind": "Capacitor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 0.2,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "verified_web_search_dk_mouser",
+      "notes": "Verified DigiKey qty-1 CT ($0.10, in stock); TDK 0603 10nF 100V X7R CHASSIS_GND bleed cap (Safety #8)"
+    },
+    {
       "mpn": "GRM1555C1H470JA01D",
       "manufacturer": "Murata Electronics",
       "value": "47p",
@@ -4585,6 +4857,25 @@
       "url": "",
       "provenance": "estimate_passives",
       "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=2"
+    },
+    {
+      "mpn": "GRM1885C1H104JA01D",
+      "manufacturer": "Murata",
+      "value": "100n 16V C0G",
+      "footprint": "Capacitor_SMD:C_0603_1608Metric",
+      "references": [
+        "C110",
+        "C289"
+      ],
+      "qty": 2,
+      "kind": "Capacitor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 0.2,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=1"
     },
     {
       "mpn": "GRM1885C1H221JA01D",
@@ -4625,63 +4916,6 @@
       "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=2"
     },
     {
-      "mpn": "GRM1885C1H331JA01D",
-      "manufacturer": "Murata",
-      "value": "330p 50V",
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "references": [
-        "C212",
-        "C213"
-      ],
-      "qty": 2,
-      "kind": "Capacitor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 0.2,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=2"
-    },
-    {
-      "mpn": "GRM188R61A105KA61D",
-      "manufacturer": "Murata",
-      "value": "1u 10V",
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "references": [
-        "C203",
-        "C285"
-      ],
-      "qty": 2,
-      "kind": "Capacitor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 0.2,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=2"
-    },
-    {
-      "mpn": "GRM188R61A475KE15D",
-      "manufacturer": "Murata Electronics",
-      "value": "4.7u",
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "references": [
-        "C110",
-        "C245"
-      ],
-      "qty": 2,
-      "kind": "Capacitor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 0.2,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=2"
-    },
-    {
       "mpn": "GRM188R71C473KA01D",
       "manufacturer": "Murata",
       "value": "47n 16V",
@@ -4689,25 +4923,6 @@
       "references": [
         "C243",
         "C244"
-      ],
-      "qty": 2,
-      "kind": "Capacitor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 0.2,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=2"
-    },
-    {
-      "mpn": "GRM188R71H103KA01D",
-      "manufacturer": "Murata",
-      "value": "10n 50V",
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "references": [
-        "C200",
-        "C201"
       ],
       "qty": 2,
       "kind": "Capacitor",
@@ -4739,70 +4954,13 @@
       "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=2"
     },
     {
-      "mpn": "RC0603FR-07200KL",
-      "manufacturer": "YAGEO",
-      "value": "200k",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "references": [
-        "R317",
-        "R378"
-      ],
-      "qty": 2,
-      "kind": "Resistor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 0.2,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=2"
-    },
-    {
-      "mpn": "RC0603FR-072R2L",
-      "manufacturer": "YAGEO",
-      "value": "2.2R 1%",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "references": [
-        "R201",
-        "R203"
-      ],
-      "qty": 2,
-      "kind": "Resistor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 0.2,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=2"
-    },
-    {
-      "mpn": "RC0603FR-0733KL",
-      "manufacturer": "YAGEO",
-      "value": "33k 1%",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "references": [
-        "R205",
-        "R206"
-      ],
-      "qty": 2,
-      "kind": "Resistor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 0.2,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=2"
-    },
-    {
       "mpn": "RG1608N-203-W-T1",
       "manufacturer": "Susumu",
       "value": "20k",
       "footprint": "Resistor_SMD:R_0603_1608Metric",
       "references": [
-        "R402",
-        "R74"
+        "R74",
+        "R402"
       ],
       "qty": 2,
       "kind": "Resistor",
@@ -4925,24 +5083,6 @@
       "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=1"
     },
     {
-      "mpn": "C1608X7R2A103K080AA",
-      "manufacturer": "TDK",
-      "value": "10n 100V",
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "references": [
-        "C298"
-      ],
-      "qty": 1,
-      "kind": "Capacitor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 0.1,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "verified_web_search_dk_mouser",
-      "notes": "Verified DigiKey qty-1 CT ($0.10, in stock); TDK 0603 10nF 100V X7R CHASSIS_GND bleed cap (Safety #8)"
-    },
-    {
       "mpn": "CL10B224KB8NNNC",
       "manufacturer": "Samsung Electro-Mechanics",
       "value": "220n",
@@ -4979,12 +5119,12 @@
       "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=1"
     },
     {
-      "mpn": "GRM1885C1H104JA01D",
-      "manufacturer": "Murata",
-      "value": "100n 16V C0G",
+      "mpn": "GRM188R61A475KE15D",
+      "manufacturer": "Murata Electronics",
+      "value": "4.7u",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "references": [
-        "C289"
+        "C245"
       ],
       "qty": 1,
       "kind": "Capacitor",
@@ -4994,7 +5134,7 @@
       "supplier": "DigiKey / Mouser (cut-tape tier)",
       "url": "",
       "provenance": "estimate_passives",
-      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=1"
+      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=2"
     },
     {
       "mpn": "GRM188R71A474KA61D",
@@ -5051,6 +5191,24 @@
       "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=1"
     },
     {
+      "mpn": "NCP18XH103F03RB",
+      "manufacturer": "Murata Electronics",
+      "value": "10k NTC",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "references": [
+        "TH300"
+      ],
+      "qty": 1,
+      "kind": "Resistor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 0.1,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=1"
+    },
+    {
       "mpn": "RC0603FR-070RL",
       "manufacturer": "YAGEO",
       "value": "0R",
@@ -5103,6 +5261,24 @@
       "url": "",
       "provenance": "estimate_passives",
       "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=1"
+    },
+    {
+      "mpn": "RC0603FR-07200KL",
+      "manufacturer": "YAGEO",
+      "value": "200k",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "references": [
+        "R317"
+      ],
+      "qty": 1,
+      "kind": "Resistor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 0.1,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=2"
     },
     {
       "mpn": "RC0603FR-0722KL",
@@ -5732,17 +5908,17 @@
       "notes": "Live verified $104.99 USD on ifixit.com (captcha=False). Laminated TT21100 touch + Cool/Warm frontlight."
     },
     {
-      "item": "Digilent Pcam 5C 5MP Fixed-Focus OV5640 MIPI CSI-2 Camera Module",
-      "mpn": "410-358",
-      "manufacturer": "Digilent Inc.",
+      "item": "Raspberry Pi Camera Module 3 (Sony IMX708 12MP PDAF AF, Standard 66 deg, 15-pin 1.0mm CSI-2)",
+      "mpn": "SC1223",
+      "manufacturer": "Raspberry Pi",
       "qty": 1,
-      "unit_price_usd": 55.0,
-      "ext_price_usd": 55.0,
-      "supplier": "DigiKey (1286-1191-ND) / Digilent Direct",
-      "url": "https://digilent.com/shop/pcam-5c-5-mp-fixed-focus-color-camera-module/",
+      "unit_price_usd": 25.0,
+      "ext_price_usd": 25.0,
+      "supplier": "DigiKey (2648-SC1223-ND) / Mouser",
+      "url": "https://www.digikey.com/en/products/detail/raspberry-pi/SC1223/17813731",
       "provenance": "verified_web_search_dk_mouser",
       "status": "in_stock",
-      "notes": "Verified $55.00 USD at DigiKey (1286-1191-ND) and Digilent store. Includes 15-pin 1.0mm FFC."
+      "notes": "Verified $25.00 USD at DigiKey (2648-SC1223-ND); replaces Digilent Pcam 5C ($55.00) per Milestone 2."
     },
     {
       "item": "2S1P 3500 mAh LiPo Battery Pack (7.4V nom, 25.9 Wh, 86x62x8.5 mm, JST XH 4-pin + 104JT NTC)",
@@ -5769,22 +5945,22 @@
       "notes": "JLCPCB 8-layer ENIG >100x100 mm tier (5-pc MOQ ~$120-$220; midpoint $185 for 112x154 mm + ENIG + impedance + free 8L POFV via-in-pad). Final quote requires Gerber upload."
     },
     {
-      "item": "PCBA SMT + THT Prototype Assembly Service (Double-sided, 902 populated placements, ~30 extended feeders)",
+      "item": "PCBA SMT + THT Prototype Assembly Service (Double-sided, 1070 populated placements, ~32 extended feeders)",
       "supplier": "JLCPCB PCBA (or local prototype CM / hand + reflow)",
       "qty_min_order": 2,
       "min_order_total_usd": 165.0,
       "per_unit_amortized_usd": 82.5,
       "provenance": "estimate_fab_mech",
-      "notes": "Setup ($8x2) + stencil ($1.50x2) + extended feeder fees (~$90 for 30 LCSC/consigned reels) + placement joints (~$12, double-sided Floorplan V3, 956 populated placements) + hand-solder THT/connectors (~$40). Consigned DigiKey parts excluded (counted in Electronics BOM)."
+      "notes": "Setup ($8x2) + stencil ($1.50x2) + extended feeder fees (~$90 for LCSC/consigned reels) + placement joints (~$13, double-sided Floorplan V4, 1070 populated placements) + hand-solder THT/connectors (~$40). Consigned DigiKey parts excluded (counted in Electronics BOM)."
     },
     {
-      "item": "V2.6 Questyle-Sigma Clear PMMA Showcase + Satin Silver CNC 6061-T6 Unibody + Restored 33x18mm Camera Pill + Tactile Al6061 Buttons & MicroSD Door",
+      "item": "V2.7 Questyle-Sigma Clear PMMA Showcase + Satin Silver CNC 6061-T6 Unibody + Dual USB-C + IMX708 Camera Pill + Al6061 Buttons & MicroSD Door",
       "supplier": "JLCPCB CNC / PCBWay CNC",
       "qty_min_order": 1,
       "min_order_total_usd": 145.0,
       "per_unit_amortized_usd": 145.0,
       "provenance": "estimate_fab_mech",
-      "notes": "Satin silver bead-blasted anodized 6061-T6 CNC unibody (~$110 CNC + anodize) + vapor-polished crystal-clear optical PMMA full rear showcase window & 360-deg top RF crown + dark-anodized Al6061 LiPo armor plate + CNC/SLA sculpted camera pill + removable side microSD bay door, silicone mic gasket, 0.50mm Shore 40A button preload gasket, 6 tight-tolerance 0.08mm-clearance Al6061 tactile caps (incl. SW305 shutter), M2.5 flush Torx fasteners, Kapton+Poron battery barrier & 1.0mm silicone TIM pad."
+      "notes": "Satin silver bead-blasted anodized 6061-T6 CNC unibody (~$110 CNC + anodize) + dual bottom USB-C J200/J200B pockets + vapor-polished crystal-clear optical PMMA full rear showcase window & 360-deg top RF crown + dark-anodized Al6061 LiPo armor plate + CNC/SLA sculpted RPi Camera Module 3 (IMX708) pill + removable side microSD bay door, silicone mic gasket, 0.50mm Shore 40A button preload gasket, 6 tight-tolerance 0.08mm-clearance Al6061 tactile caps (incl. SW305 shutter), M2.5 flush Torx fasteners, Kapton+Poron battery barrier & 1.0mm silicone TIM pad."
     }
   ]
 }

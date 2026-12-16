@@ -5,7 +5,7 @@
 	(uuid "966062a8-df10-5e36-b66d-24337ba3f94c")
 	(paper "A3")
 	(title_block
-		(title "RA8P1 Rev 1 - 128 MiB Octal NOR")
+		(title "RA8P1 Rev 1 - 64 MiB Octal NOR")
 		(date "2026-12-15")
 		(rev "1.0-P1.2")
 		(company "ra8-hardware")
@@ -558,7 +558,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase1_Memory:S28HL01GTFPBHI030"
+		(symbol "Phase1_Memory:IS25LX512M-JHLE"
 			(pin_names
 				(offset 1.016)
 			)
@@ -572,78 +572,96 @@
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
-			(property "Value" "S28HL01GTFPBHI030"
+			(property "Value" "IS25LX512M-JHLE"
 				(at 0 5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
-			(property "Footprint" "Package_BGA:BGA-24_8x8mm_Layout5x5_P1.0mm"
+			(property "Footprint" "Package_BGA:BGA-24_6x8mm_Layout5x5_P1.0mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
-			(property "Datasheet" "https://www.mouser.com/datasheet/3/70/1/8HS01GT_S28HL512T_S28HL01GT_512MB_1GB_SEMPER_TM_FLASH_OCTAL_INTERFACE_1_8V_3-DataSheet-v68_00-EN.pdf"
+			(property "Datasheet" "https://www.issi.com/WW/pdf/25LX-25WX512M.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
-			(property "Description" "128MiB 3V Octal NOR, -40..85C, BGA24 8x8mm; Infineon 002-18216 revision AB Fig1/Table7; CMS-011."
+			(property "Description" "ISSI 64 MiB (512Mbit) 3.3V Octal xSPI DDR NOR Flash, 24-TFBGA 6x8mm; JEDEC JESD251"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
-			(property "Manufacturer_Name" "Infineon Technologies"
+			(property "Manufacturer_Name" "ISSI"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
-			(property "Manufacturer_Part_Number" "S28HL01GTFPBHI030"
+			(property "Manufacturer_Part_Number" "IS25LX512M-JHLE"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
-			(property "DigiKey_Part_Number" "448-S28HL01GTFPBHI030-ND"
+			(property "DigiKey_Part_Number" "706-IS25LX512M-JHLE-ND"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
-			(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/infineon-technologies/S28HL01GTFPBHI030/15903885"
+			(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/issi-integrated-silicon-solution-inc/IS25LX512M-JHLE/16804117"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
 			(property "Procurement_Status" "Sourced candidate; CMS-011 electrical qualification pending; footprint deferred"
@@ -652,25 +670,31 @@
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
-			(property "Sourcing_Snapshot" "2026-09-08 DigiKey 2553; USD 22.21/1, 20.586/10, 18.9691/100"
+			(property "Sourcing_Snapshot" "2026-12-16 DigiKey Active ~426 In Stock qty-1 $20.66; 24-TFBGA 6x8mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
-			(property "Selection_Basis" "CMS-011; 128MiB 3V Octal NOR; Infineon 002-18216 revision AB Fig1/Table7; 125MHz DDR target pending timing, power and SI qualification"
+			(property "Selection_Basis" "CMS-011; 64MiB 3V Octal NOR; Infineon 002-18216 revision AB Fig1/Table7; 125MHz DDR target pending timing, power and SI qualification"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
 			(property "ki_locked" ""
@@ -678,30 +702,38 @@
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
-			(property "ki_keywords" "NOR flash Octal xSPI JESD251 1Gbit 128MiB Infineon"
+			(property "ki_keywords" "NOR flash Octal xSPI JESD251 1Gbit 64MiB Infineon"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
 				(effects
-					(font (size 1.27 1.27))
+					(font
+						(size 1.27 1.27)
+					)
 				)
 			)
-			(symbol "S28HL01GTFPBHI030_1_0"
+			(symbol "IS25LX512M-JHLE_1_0"
 				(pin passive line
 					(at 16.51 -10.16 180)
 					(length 3.81)
 					(name "~{RESET}"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "A4"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -710,12 +742,16 @@
 					(length 3.81)
 					(name "~{INT}"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "A5"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -724,12 +760,16 @@
 					(length 3.81)
 					(name "CK"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "B2"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -738,12 +778,16 @@
 					(length 3.81)
 					(name "~{CS}"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "C2"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -752,12 +796,16 @@
 					(length 3.81)
 					(name "DS"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "C3"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -766,12 +814,16 @@
 					(length 3.81)
 					(name "DQ2"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "C4"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -780,12 +832,16 @@
 					(length 3.81)
 					(name "DQ1"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "D2"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -794,12 +850,16 @@
 					(length 3.81)
 					(name "DQ0"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "D3"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -808,12 +868,16 @@
 					(length 3.81)
 					(name "DQ3"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "D4"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -822,12 +886,16 @@
 					(length 3.81)
 					(name "DQ4"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "D5"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -836,12 +904,16 @@
 					(length 3.81)
 					(name "DQ7"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "E1"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -850,12 +922,16 @@
 					(length 3.81)
 					(name "DQ6"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "E2"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -864,36 +940,49 @@
 					(length 3.81)
 					(name "DQ5"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "E3"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
 			)
-			(symbol "S28HL01GTFPBHI030_1_1"
+			(symbol "IS25LX512M-JHLE_1_1"
 				(rectangle
 					(start -12.7 2.54)
 					(end 12.7 -20.32)
-					(stroke (width 0) (type solid))
-					(fill (type background))
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type background)
+					)
 				)
 			)
-			(symbol "S28HL01GTFPBHI030_2_0"
+			(symbol "IS25LX512M-JHLE_2_0"
 				(pin no_connect line
 					(at -16.51 -10.16 0)
 					(length 3.81)
 					(name "DNU"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "A2"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -902,12 +991,16 @@
 					(length 3.81)
 					(name "DNU"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "A3"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -916,12 +1009,16 @@
 					(length 3.81)
 					(name "DNU"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "B1"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -930,12 +1027,16 @@
 					(length 3.81)
 					(name "VSS"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "B3"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -944,12 +1045,16 @@
 					(length 3.81)
 					(name "VCC"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "B4"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -958,12 +1063,16 @@
 					(length 3.81)
 					(name "DNU"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "B5"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -972,12 +1081,16 @@
 					(length 3.81)
 					(name "VSSQ"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "C1"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -986,12 +1099,16 @@
 					(length 3.81)
 					(name "DNU"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "C5"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -1000,12 +1117,16 @@
 					(length 3.81)
 					(name "VCCQ"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "D1"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -1014,12 +1135,16 @@
 					(length 3.81)
 					(name "VCCQ"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "E4"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
@@ -1028,28 +1153,37 @@
 					(length 3.81)
 					(name "VSSQ"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 					(number "E5"
 						(effects
-							(font (size 1.27 1.27))
+							(font
+								(size 1.27 1.27)
+							)
 						)
 					)
 				)
 			)
-			(symbol "S28HL01GTFPBHI030_2_1"
+			(symbol "IS25LX512M-JHLE_2_1"
 				(rectangle
 					(start -12.7 2.54)
 					(end 12.7 -22.86)
-					(stroke (width 0) (type solid))
-					(fill (type background))
+					(stroke
+						(width 0)
+						(type solid)
+					)
+					(fill
+						(type background)
+					)
 				)
 			)
 			(embedded_fonts no)
 		)
 	)
-	(text "128 MiB 3.0V Octal NOR Flash (S28HL01GTFPBHI030, 1 Gbit xSPI, BGA-24 8x8mm VAC024) — RA8HW-80"
+	(text "64 MiB 3.0V Octal NOR Flash (IS25LX512M-JHLE, 1 Gbit xSPI, BGA-24 8x8mm VAC024) — RA8HW-80"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects
@@ -1059,7 +1193,7 @@
 		(uuid "5366b539-0492-5905-bea8-5d92eee435be")
 	)
 	(symbol
-		(lib_id "Phase1_Memory:S28HL01GTFPBHI030")
+		(lib_id "Phase1_Memory:IS25LX512M-JHLE")
 		(at 153.67 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1073,13 +1207,13 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "S28HL01GTFPBHI030"
+		(property "Value" "IS25LX512M-JHLE"
 			(at 153.67 55.88 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Package_BGA:BGA-24_8x8mm_Layout5x5_P1.0mm"
+		(property "Footprint" "Package_BGA:BGA-24_6x8mm_Layout5x5_P1.0mm"
 			(at 153.67 60.96 0)
 			(hide yes)
 			(effects
@@ -1093,14 +1227,14 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Name" "Infineon Technologies"
+		(property "Manufacturer_Name" "ISSI"
 			(at 153.67 60.96 0)
 			(hide yes)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "S28HL01GTFPBHI030"
+		(property "Manufacturer_Part_Number" "IS25LX512M-JHLE"
 			(at 153.67 60.96 0)
 			(hide yes)
 			(effects
@@ -1388,7 +1522,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:S28HL01GTFPBHI030")
+		(lib_id "Phase1_Memory:IS25LX512M-JHLE")
 		(at 280.67 60.96 0)
 		(unit 2)
 		(exclude_from_sim no)
@@ -1402,13 +1536,13 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "S28HL01GTFPBHI030"
+		(property "Value" "IS25LX512M-JHLE"
 			(at 280.67 55.88 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Package_BGA:BGA-24_8x8mm_Layout5x5_P1.0mm"
+		(property "Footprint" "Package_BGA:BGA-24_6x8mm_Layout5x5_P1.0mm"
 			(at 280.67 60.96 0)
 			(hide yes)
 			(effects
@@ -1422,14 +1556,14 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Name" "Infineon Technologies"
+		(property "Manufacturer_Name" "ISSI"
 			(at 280.67 60.96 0)
 			(hide yes)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "S28HL01GTFPBHI030"
+		(property "Manufacturer_Part_Number" "IS25LX512M-JHLE"
 			(at 280.67 60.96 0)
 			(hide yes)
 			(effects

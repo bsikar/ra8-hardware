@@ -17060,7 +17060,6 @@
 		)
 		(uuid "3b690f0b-9fb8-495d-816e-7b197b0abaab")
 	)
-	(no_connect (at 264.16 78.74) (uuid "e5c42b90-3e77-4520-ae01-46cc6ec390fb"))
 	(wire
 		(pts
 			(xy 264.16 58.42)
@@ -17159,7 +17158,7 @@
 		(stroke (width 0) (type default))
 		(uuid "9a6334f2-6bc9-4cea-902e-4127031a3b4f")
 	)
-	(global_label "SDRAM_A5"
+	(global_label "SDRAM_A6"
 		(shape output)
 		(at 365.76 58.42 0)
 		(fields_autoplaced yes)
@@ -17177,7 +17176,7 @@
 		(stroke (width 0) (type default))
 		(uuid "bf69dcbc-903b-4a0a-90fa-782d5c3d119a")
 	)
-	(global_label "SDRAM_A4"
+	(global_label "SDRAM_A5"
 		(shape output)
 		(at 365.76 55.88 0)
 		(fields_autoplaced yes)
@@ -17195,7 +17194,7 @@
 		(stroke (width 0) (type default))
 		(uuid "ac205f45-234a-490f-aa75-f13131beb220")
 	)
-	(global_label "SDRAM_A6"
+	(global_label "SDRAM_A7"
 		(shape output)
 		(at 365.76 60.96 0)
 		(fields_autoplaced yes)
@@ -17231,7 +17230,7 @@
 		(stroke (width 0) (type default))
 		(uuid "01833ec3-cfbf-4013-828a-4c70c81d3a9c")
 	)
-	(global_label "SDRAM_A7"
+	(global_label "SDRAM_A8"
 		(shape output)
 		(at 365.76 63.5 0)
 		(fields_autoplaced yes)
@@ -17249,7 +17248,7 @@
 		(stroke (width 0) (type default))
 		(uuid "c384114c-38b5-453d-9453-55be55a712c0")
 	)
-	(global_label "SDRAM_A8"
+	(global_label "SDRAM_A9"
 		(shape output)
 		(at 365.76 66.04 0)
 		(fields_autoplaced yes)
@@ -17267,7 +17266,7 @@
 		(stroke (width 0) (type default))
 		(uuid "894c948c-18bf-4eb1-96a8-b39f214b6be0")
 	)
-	(global_label "SDRAM_A9"
+	(global_label "SDRAM_A10"
 		(shape output)
 		(at 365.76 68.58 0)
 		(fields_autoplaced yes)
@@ -17285,7 +17284,7 @@
 		(stroke (width 0) (type default))
 		(uuid "cdffca33-1c43-45ee-ba90-92ee3e20a09c")
 	)
-	(global_label "SDRAM_A10"
+	(global_label "SDRAM_A11"
 		(shape output)
 		(at 365.76 71.12 0)
 		(fields_autoplaced yes)
@@ -17321,7 +17320,7 @@
 		(stroke (width 0) (type default))
 		(uuid "b0b50b43-5323-4230-9176-17c4abea4247")
 	)
-	(global_label "SDRAM_A11"
+	(global_label "SDRAM_A12"
 		(shape output)
 		(at 365.76 73.66 0)
 		(fields_autoplaced yes)
@@ -17765,24 +17764,6 @@
 	)
 	(wire
 		(pts
-			(xy 40.64 160.02)
-			(xy 35.56 160.02)
-		)
-		(stroke (width 0) (type default))
-		(uuid "669f9c38-2c99-4863-8cc4-474ef9dba2d7")
-	)
-	(global_label "SDRAM_DQM2"
-		(shape output)
-		(at 35.56 160.02 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "6a668fc7-8341-494e-b77c-1d56a5af6ca6")
-	)
-	(wire
-		(pts
 			(xy 40.64 157.48)
 			(xy 35.56 157.48)
 		)
@@ -17969,7 +17950,7 @@
 		(stroke (width 0) (type default))
 		(uuid "a7ed07f9-7449-497c-a9b0-ea2a45c6ce1d")
 	)
-	(global_label "SDRAM_A12"
+	(global_label "SDRAM_BA0"
 		(shape output)
 		(at 35.56 142.24 180)
 		(fields_autoplaced yes)
@@ -17978,24 +17959,6 @@
 			(justify right)
 		)
 		(uuid "c5b51ee3-6b17-4bb0-a983-54309529d045")
-	)
-	(wire
-		(pts
-			(xy 40.64 139.7)
-			(xy 35.56 139.7)
-		)
-		(stroke (width 0) (type default))
-		(uuid "603f2e6c-e7ee-4ea0-a6c3-e7e483736e13")
-	)
-	(global_label "SDRAM_DQ31"
-		(shape bidirectional)
-		(at 35.56 139.7 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "c7a6b175-fdbd-469f-8209-5b8cc59a69e9")
 	)
 	(wire
 		(pts
@@ -18347,8 +18310,8 @@
 		(stroke (width 0) (type default))
 		(uuid "43658cc5-c1e1-4b7b-ae3a-6f7b05db0bfa")
 	)
-	(global_label "AUDIO_AUX_PG"
-		(shape input)
+	(global_label "EPD_SPH"
+		(shape output)
 		(at 172.72 127 0)
 		(fields_autoplaced yes)
 		(effects
@@ -18552,24 +18515,6 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 139.7)
-			(xy 132.08 139.7)
-		)
-		(stroke (width 0) (type default))
-		(uuid "3bdc139b-3c71-4cec-951f-10235f0e6d91")
-	)
-	(global_label "EPD_CKV"
-		(shape output)
-		(at 132.08 139.7 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "1a541d0a-d40f-4772-beac-4c7f38e45943")
-	)
-	(wire
-		(pts
 			(xy 137.16 124.46)
 			(xy 132.08 124.46)
 		)
@@ -18621,24 +18566,6 @@
 			(justify right)
 		)
 		(uuid "2fc775e9-c467-4804-a714-38c230018a2b")
-	)
-	(wire
-		(pts
-			(xy 137.16 134.62)
-			(xy 132.08 134.62)
-		)
-		(stroke (width 0) (type default))
-		(uuid "6e0e8edf-e4fe-4913-a196-582e2b868219")
-	)
-	(global_label "EPD_LEH"
-		(shape output)
-		(at 132.08 134.62 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "4feaddb0-4873-4d02-9478-aafe715c1332")
 	)
 	(wire
 		(pts
@@ -18711,24 +18638,6 @@
 			(justify right)
 		)
 		(uuid "5bb7a0e3-923d-4bce-b834-f8e93252ed22")
-	)
-	(wire
-		(pts
-			(xy 137.16 137.16)
-			(xy 132.08 137.16)
-		)
-		(stroke (width 0) (type default))
-		(uuid "f5616113-0581-4951-837e-fa1c1e9da7a3")
-	)
-	(global_label "EPD_SPH"
-		(shape output)
-		(at 132.08 137.16 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "3479b2f8-c75f-4ea1-ac39-7d6a01e9a28c")
 	)
 	(wire
 		(pts
@@ -18828,7 +18737,7 @@
 		(stroke (width 0) (type default))
 		(uuid "0b6e53a0-f5d9-4ada-b90c-b071a61423a6")
 	)
-	(global_label "SDRAM_DQM3"
+	(global_label "SDRAM_A0"
 		(shape output)
 		(at 228.6 132.08 180)
 		(fields_autoplaced yes)
@@ -19025,7 +18934,7 @@
 		(stroke (width 0) (type default))
 		(uuid "b4a8e791-f8ab-43cc-bd93-53ca3751d13d")
 	)
-	(global_label "SDRAM_A1"
+	(global_label "SDRAM_A2"
 		(shape output)
 		(at 228.6 127 180)
 		(fields_autoplaced yes)
@@ -19097,7 +19006,7 @@
 		(stroke (width 0) (type default))
 		(uuid "649cf9ea-1861-44e7-b621-59ee42d9efa6")
 	)
-	(global_label "SDRAM_A3"
+	(global_label "SDRAM_A4"
 		(shape output)
 		(at 228.6 121.92 180)
 		(fields_autoplaced yes)
@@ -19115,7 +19024,7 @@
 		(stroke (width 0) (type default))
 		(uuid "cd01b9d5-745a-411c-828f-1783a39f2b78")
 	)
-	(global_label "SDRAM_A0"
+	(global_label "SDRAM_A1"
 		(shape output)
 		(at 228.6 129.54 180)
 		(fields_autoplaced yes)
@@ -19152,7 +19061,7 @@
 		(stroke (width 0) (type default))
 		(uuid "c6e031d1-aa22-4fdf-bfb6-04bd435522f5")
 	)
-	(global_label "SDRAM_A2"
+	(global_label "SDRAM_A3"
 		(shape output)
 		(at 228.6 124.46 180)
 		(fields_autoplaced yes)
@@ -19296,8 +19205,8 @@
 		(stroke (width 0) (type default))
 		(uuid "8c36c660-4f3a-42ea-b4de-ca9422224a17")
 	)
-	(global_label "SDRAM_DQ16"
-		(shape bidirectional)
+	(global_label "AUDIO_AUX_PG"
+		(shape input)
 		(at 325.12 157.48 180)
 		(fields_autoplaced yes)
 		(effects
@@ -19314,8 +19223,8 @@
 		(stroke (width 0) (type default))
 		(uuid "5b0aea2a-333f-450f-942b-e54ea7763acd")
 	)
-	(global_label "SDRAM_DQ18"
-		(shape bidirectional)
+	(global_label "WET_PORT_B_FAULT_N"
+		(shape input)
 		(at 325.12 152.4 180)
 		(fields_autoplaced yes)
 		(effects
@@ -19332,8 +19241,8 @@
 		(stroke (width 0) (type default))
 		(uuid "5970b975-f0fd-436d-965a-ba71dc8765a3")
 	)
-	(global_label "SDRAM_DQ19"
-		(shape bidirectional)
+	(global_label "USB_OTG_FAULT_N"
+		(shape input)
 		(at 325.12 149.86 180)
 		(fields_autoplaced yes)
 		(effects
@@ -19344,49 +19253,13 @@
 	)
 	(wire
 		(pts
-			(xy 330.2 154.94)
-			(xy 325.12 154.94)
-		)
-		(stroke (width 0) (type default))
-		(uuid "25b41a17-8a05-4c45-9567-d052a85646bc")
-	)
-	(global_label "SDRAM_DQ17"
-		(shape bidirectional)
-		(at 325.12 154.94 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "ab652e89-4ea1-4f98-b7dd-3001177c34ca")
-	)
-	(wire
-		(pts
-			(xy 330.2 160.02)
-			(xy 325.12 160.02)
-		)
-		(stroke (width 0) (type default))
-		(uuid "286a62a5-5ff1-4d3a-b85a-d428e5411397")
-	)
-	(global_label "SDRAM_BA1"
-		(shape output)
-		(at 325.12 160.02 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "7a56d397-38df-4042-b4a8-00a029989b5c")
-	)
-	(wire
-		(pts
 			(xy 360.68 121.92)
 			(xy 365.76 121.92)
 		)
 		(stroke (width 0) (type default))
 		(uuid "4a99b609-2eeb-481a-b2cf-6d55d683edce")
 	)
-	(global_label "SDRAM_BA0"
+	(global_label "SDRAM_BA1"
 		(shape output)
 		(at 365.76 121.92 0)
 		(fields_autoplaced yes)
@@ -19398,86 +19271,14 @@
 	)
 	(wire
 		(pts
-			(xy 330.2 139.7)
-			(xy 325.12 139.7)
-		)
-		(stroke (width 0) (type default))
-		(uuid "2b8eef8f-efd3-4cc3-99a2-3eb875727216")
-	)
-	(global_label "SDRAM_DQ23"
-		(shape bidirectional)
-		(at 325.12 139.7 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "d4a4129d-4c7a-4133-a659-b017b8f25960")
-	)
-	(wire
-		(pts
-			(xy 330.2 129.54)
-			(xy 325.12 129.54)
-		)
-		(stroke (width 0) (type default))
-		(uuid "d73aaf77-7c6e-4985-9ff3-a70b7f781315")
-	)
-	(global_label "SDRAM_DQ27"
-		(shape bidirectional)
-		(at 325.12 129.54 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "9d1a3631-9296-4e45-b480-b365d7204ec0")
-	)
-	(wire
-		(pts
-			(xy 330.2 127)
-			(xy 325.12 127)
-		)
-		(stroke (width 0) (type default))
-		(uuid "7bcd4ce4-be39-4bfa-826b-1dcada2f480e")
-	)
-	(global_label "SDRAM_DQ28"
-		(shape bidirectional)
-		(at 325.12 127 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "f3ee6c1a-fca0-40ee-a133-69b698c9f30c")
-	)
-	(wire
-		(pts
-			(xy 330.2 132.08)
-			(xy 325.12 132.08)
-		)
-		(stroke (width 0) (type default))
-		(uuid "272b0990-2aa1-42fc-873a-f0bbee851514")
-	)
-	(global_label "SDRAM_DQ26"
-		(shape bidirectional)
-		(at 325.12 132.08 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "5a0e806a-8811-423f-a480-0142b0bd24be")
-	)
-	(wire
-		(pts
 			(xy 330.2 144.78)
 			(xy 325.12 144.78)
 		)
 		(stroke (width 0) (type default))
 		(uuid "c8efc191-9f11-41e5-9428-80aff6904c09")
 	)
-	(global_label "SDRAM_DQ21"
-		(shape bidirectional)
+	(global_label "USB_OTG_A_EN"
+		(shape output)
 		(at 325.12 144.78 180)
 		(fields_autoplaced yes)
 		(effects
@@ -19494,8 +19295,8 @@
 		(stroke (width 0) (type default))
 		(uuid "aebf63e0-deef-4493-a2fa-f20207514be2")
 	)
-	(global_label "SDRAM_DQ25"
-		(shape bidirectional)
+	(global_label "PD_B_PWR_GOOD"
+		(shape input)
 		(at 325.12 134.62 180)
 		(fields_autoplaced yes)
 		(effects
@@ -19506,50 +19307,14 @@
 	)
 	(wire
 		(pts
-			(xy 330.2 121.92)
-			(xy 325.12 121.92)
-		)
-		(stroke (width 0) (type default))
-		(uuid "063b2876-5741-4773-a4b5-c05fcbfe9e16")
-	)
-	(global_label "SDRAM_DQ30"
-		(shape bidirectional)
-		(at 325.12 121.92 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "64e1feb9-4dae-4f2b-b4a0-b2c0e852c3e7")
-	)
-	(wire
-		(pts
-			(xy 330.2 124.46)
-			(xy 325.12 124.46)
-		)
-		(stroke (width 0) (type default))
-		(uuid "23bb566c-7f34-40ae-ac85-5c5891c75cf3")
-	)
-	(global_label "SDRAM_DQ29"
-		(shape bidirectional)
-		(at 325.12 124.46 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "0d7f0fc1-d747-4a0a-b58c-9f0e059cee3c")
-	)
-	(wire
-		(pts
 			(xy 330.2 142.24)
 			(xy 325.12 142.24)
 		)
 		(stroke (width 0) (type default))
 		(uuid "c8462994-8781-4883-97e6-727df0eaab1a")
 	)
-	(global_label "SDRAM_DQ22"
-		(shape bidirectional)
+	(global_label "USB_OTG_B_EN"
+		(shape output)
 		(at 325.12 142.24 180)
 		(fields_autoplaced yes)
 		(effects
@@ -19566,8 +19331,8 @@
 		(stroke (width 0) (type default))
 		(uuid "761ed440-437e-45d7-993a-004be814d7f7")
 	)
-	(global_label "SDRAM_DQ20"
-		(shape bidirectional)
+	(global_label "USB_PORT_SEL"
+		(shape output)
 		(at 325.12 147.32 180)
 		(fields_autoplaced yes)
 		(effects
@@ -19575,24 +19340,6 @@
 			(justify right)
 		)
 		(uuid "a9a95d0f-0911-4bec-99bd-a1e77764e8d7")
-	)
-	(wire
-		(pts
-			(xy 330.2 137.16)
-			(xy 325.12 137.16)
-		)
-		(stroke (width 0) (type default))
-		(uuid "53f10474-0d6c-433b-bbdf-8ed34c81f3c0")
-	)
-	(global_label "SDRAM_DQ24"
-		(shape bidirectional)
-		(at 325.12 137.16 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "4ed29329-0912-4086-ad3f-2549fb10664c")
 	)
 	(global_label "USBHS_DP"
 		(shape bidirectional)
@@ -19614,8 +19361,6 @@
 		)
 		(uuid "62e6d796-1f84-4d38-b6c5-99e57f8fd443")
 	)
-	(no_connect (at 34.29 200.66) (uuid "d00fdc33-95d5-40ae-a583-d63bfb1c1d45"))
-	(no_connect (at 34.29 198.12) (uuid "3e86b2aa-0eb6-4a6f-866d-6c8a831a0df6"))
 	(symbol
 		(lib_id "Device:R")
 		(at 215.9 24.13 0)
@@ -20065,6 +19810,97 @@
 		(uuid "68f0381d-1b2d-50d5-b52f-3627fe785aaa")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 172.72 68.58 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
+		)
+	)
+
+	(no_connect (at 330.2 160.02)
+		(uuid "55a17880-ea70-51ed-9c6d-09503b4270f0")
+	)
+	(no_connect (at 330.2 154.94)
+		(uuid "55564476-0990-567c-bd29-629557b696ef")
+	)
+	(no_connect (at 330.2 139.7)
+		(uuid "fa76c63e-99ad-59af-9b44-8d87f249749f")
+	)
+	(no_connect (at 330.2 137.16)
+		(uuid "c2c2fdcb-f24e-54dd-93aa-84e86643deac")
+	)
+	(no_connect (at 330.2 132.08)
+		(uuid "2c307cba-309a-553b-8e8d-85bc5cfd41d5")
+	)
+	(no_connect (at 330.2 129.54)
+		(uuid "68b37287-bf5e-5754-b426-0f365ae2b404")
+	)
+	(no_connect (at 330.2 127)
+		(uuid "19e8bfa6-f3dc-5106-8348-f99d01052f0b")
+	)
+	(no_connect (at 330.2 124.46)
+		(uuid "22ca5111-b0e8-5b63-b668-372a5529fcc5")
+	)
+	(no_connect (at 330.2 121.92)
+		(uuid "19397cbe-e0ee-5cca-968b-c7deff413a64")
+	)
+	(no_connect (at 40.64 139.7)
+		(uuid "6795a439-4b5a-576a-9856-5a3441ced860")
+	)
+	(no_connect (at 40.64 160.02)
+		(uuid "640c539f-90c9-5184-8983-c4c0aba0c7c3")
+	)
+	(no_connect (at 137.16 137.16)
+		(uuid "7d7870cd-bbaf-5de3-9ca4-053f6243033f")
+	)
+	(no_connect (at 137.16 134.62)
+		(uuid "a3dc5d55-0a2f-5dc1-8f4d-3988caa91951")
+	)
+	(no_connect (at 137.16 139.7)
+		(uuid "d0d92093-b412-51b7-9a05-fcd046d658f3")
+	)
+	(wire
+		(pts (xy 264.16 78.74) (xy 269.24 78.74))
+		(stroke (width 0) (type default))
+		(uuid "be20f521-e187-5a59-871c-0e5c50123c4a")
+	)
+	(global_label "PD_B_INT_N"
+		(shape input)
+		(at 269.24 78.74 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "e899d149-14a6-521f-93d8-4df39d330390")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 269.24 78.74 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
+		)
+	)
+	(wire
+		(pts (xy 34.29 200.66) (xy 29.21 200.66))
+		(stroke (width 0) (type default))
+		(uuid "212239ed-58ea-50e4-9357-c62e6be16afd")
+	)
+	(global_label "EPD_CKV"
+		(shape output)
+		(at 29.21 200.66 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify right))
+		(uuid "4bc442ab-8765-5c73-ac48-7112a8f97389")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 29.21 200.66 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
+		)
+	)
+	(wire
+		(pts (xy 34.29 198.12) (xy 29.21 198.12))
+		(stroke (width 0) (type default))
+		(uuid "ac35e097-0944-52e8-8644-26164deebb3e")
+	)
+	(global_label "EPD_LEH"
+		(shape output)
+		(at 29.21 198.12 180)
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify right))
+		(uuid "82df04c4-bc6c-5473-8dff-e63d0c6e03b3")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 29.21 198.12 0)
 			(effects (font (size 1.016 1.016)) (hide yes))
 		)
 	)

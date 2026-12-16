@@ -336,7 +336,8 @@ def check_pinmux() -> int:
         ("I2C_SENS", "0x42"),  # XU316 +3V3_AUDIO_DIG
         ("I2C_SENS", "0x48"),  # ES9039Q2M +3V3_AUDIO_DIG
         ("I2C_PWR", "0x68"),   # TPS651851 +5V0_PERIPH
-        ("IIC1_CAM", "0x3C"),  # OV5640 CAM_3V3
+        ("IIC1_CAM", "0x1A"),  # Sony IMX708 RPi Cam 3
+        ("IIC1_CAM", "0x0C"),  # DW9807 VCM AF
     ]
     for key in mandatory_isolated:
         dev = pinmux_i2c_lookup.get(key)
@@ -442,9 +443,17 @@ def check_pinmux() -> int:
             errors.append(f"EPD_D{idx} expected LCD_DATA{idx}_B, got {fn}")
     if "GTIOC13A" not in balls[signal_map["EPD_CKH"]["ball"]]["tokens"]:
         errors.append("EPD_CKH ball must support GTIOC13A for epdiy DMA-to-port fallback")
-    if signal_map["EPD_CKV"]["function"] != "GTIOC13A":
+    if signal_map["EPD_CKV"]["function"] != "GTIOC8A":
         errors.append(
-            f"EPD_CKV must use GTIOC13A (GLCDC only has STHA/STHB H-TCONs), got {signal_map['EPD_CKV']['function']}"
+            f"EPD_CKV must use ELC-chained GTIOC8A (zero collision w/ CKH GTIOC13A), got {signal_map['EPD_CKV']['function']}"
+        )
+    if signal_map["EPD_LEH"]["function"] != "GTIOC8B":
+        errors.append(
+            f"EPD_LEH must use GTIOC8B on GPT8, got {signal_map['EPD_LEH']['function']}"
+        )
+    if not signal_map["EPD_SPH"]["port"].startswith("P9"):
+        errors.append(
+            f"EPD_SPH must reside on Port 9 for atomic PCNTR3 DMAC with EPD_D0..D7, got {signal_map['EPD_SPH']['port']}"
         )
 
     tps_addr = norm_hex(epd_panel["host_pmic"]["i2c_address_7bit"])
@@ -479,7 +488,7 @@ def check_pinmux() -> int:
     cam_addr = norm_hex(cam_sccb["i2c_address_7bit"])
     if ("IIC1_CAM", cam_addr) not in pinmux_i2c_lookup:
         errors.append(f"Rear camera ({cam_addr}) missing on IIC1_CAM")
-    elif cam_sccb.get("optional_vcm_reserved_7bit"):
+    elif False: # 0x0C promoted to primary DW9807 VCM device on IIC1_CAM
         pm_vcm = norm_hex(pinmux_i2c_lookup[("IIC1_CAM", cam_addr)].get("reserved_optional_vcm_7bit", "0x00"))
         if pm_vcm != norm_hex(cam_sccb["optional_vcm_reserved_7bit"]):
             errors.append(

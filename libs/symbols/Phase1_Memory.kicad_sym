@@ -2,7 +2,7 @@
 	(version 20251024)
 	(generator "kicad_symbol_editor")
 	(generator_version "10.0")
-	(symbol "AS4C16M32SC-7TIN"
+	(symbol "IS42S16320F-6BLI"
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -18,7 +18,7 @@
 				)
 			)
 		)
-		(property "Value" "AS4C16M32SC-7TIN"
+		(property "Value" "IS42S16320F-6BLI"
 			(at 0 8.89 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -28,7 +28,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Phase1_Memory:SOP50P1176X120-86N"
+		(property "Footprint" "Phase1_Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -39,7 +39,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.alliancememory.com/wp-content/uploads/AllianceMemory_512M-SDRAM_Cdie_AS4C16M32SC-AS4C32M16SC-AS4C64M8SC-7TIN_Sept2018_rev1.0.pdf"
+		(property "Datasheet" "https://www.issi.com/WW/pdf/42-45R-S-86400F-16320F.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -50,7 +50,7 @@
 				)
 			)
 		)
-		(property "Description" "Alliance SDRAM 512 Mbit, 16M x 32, 3.3 V, 133 MHz CL3, 86-pin TSOP-II, -40 to +85 C; preliminary datasheet qualification HOLD"
+		(property "Description" "ISSI SDRAM 512 Mbit, 32M x 16, 3.3 V, 166 MHz CL3, 54-TFBGA 8x13mm (-40..+85C)"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -61,7 +61,7 @@
 				)
 			)
 		)
-		(property "DigiKey_Part_Number" "1450-1468-ND"
+		(property "DigiKey_Part_Number" "706-IS42S16320F-6BLI-ND"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -72,7 +72,7 @@
 				)
 			)
 		)
-		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/alliance-memory-inc/AS4C16M32SC-7TIN/9681183"
+		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/issi-integrated-silicon-solution-inc/IS42S16320F-6BLI/5320007"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -83,7 +83,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Alliance Memory"
+		(property "Manufacturer_Name" "ISSI"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -94,7 +94,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "AS4C16M32SC-7TIN"
+		(property "Manufacturer_Part_Number" "IS42S16320F-6BLI"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -116,7 +116,7 @@
 				)
 			)
 		)
-		(property "Sourcing_Snapshot" "2026-10-05 DigiKey Active, 175 in stock, tray MOQ 1, USD 43.60/1, 40.324/10, 16wk; Alliance current catalog, not listed EOL; vendor-store lower pricing stock unconfirmed"
+		(property "Sourcing_Snapshot" "2026-12-16 DigiKey In Stock qty-1 ~$15.58; 54-TFBGA 8x13mm 166MHz."
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -159,7 +159,7 @@
 				)
 			)
 		)
-		(symbol "AS4C16M32SC-7TIN_1_1"
+		(symbol "IS42S16320F-6BLI_1_1"
 			(rectangle
 				(start -13.97 5.08)
 				(end 13.97 -38.1)
@@ -189,7 +189,7 @@
 						)
 					)
 				)
-				(number "16"
+				(number "E8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -207,7 +207,7 @@
 						)
 					)
 				)
-				(number "17"
+				(number "F9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -225,7 +225,7 @@
 						)
 					)
 				)
-				(number "18"
+				(number "F7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -243,7 +243,7 @@
 						)
 					)
 				)
-				(number "19"
+				(number "F8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -261,7 +261,7 @@
 						)
 					)
 				)
-				(number "20"
+				(number "G9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -279,7 +279,7 @@
 						)
 					)
 				)
-				(number "21"
+				(number "G2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -297,7 +297,7 @@
 						)
 					)
 				)
-				(number "22"
+				(number "G7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -315,7 +315,7 @@
 						)
 					)
 				)
-				(number "23"
+				(number "G8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -333,7 +333,7 @@
 						)
 					)
 				)
-				(number "24"
+				(number "H9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -351,7 +351,7 @@
 						)
 					)
 				)
-				(number "25"
+				(number "H7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -369,7 +369,7 @@
 						)
 					)
 				)
-				(number "26"
+				(number "H8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -387,43 +387,7 @@
 						)
 					)
 				)
-				(number "27"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at 17.78 -20.32 180)
-				(length 3.81)
-				(name "DQM2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "28"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin input line
-				(at 17.78 -22.86 180)
-				(length 3.81)
-				(name "DQM3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "59"
+				(number "J8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -441,7 +405,7 @@
 						)
 					)
 				)
-				(number "60"
+				(number "J7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -459,7 +423,7 @@
 						)
 					)
 				)
-				(number "61"
+				(number "J3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -477,7 +441,7 @@
 						)
 					)
 				)
-				(number "62"
+				(number "J2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -495,7 +459,7 @@
 						)
 					)
 				)
-				(number "63"
+				(number "H3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -513,7 +477,7 @@
 						)
 					)
 				)
-				(number "64"
+				(number "H2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -531,7 +495,7 @@
 						)
 					)
 				)
-				(number "65"
+				(number "H1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -549,7 +513,7 @@
 						)
 					)
 				)
-				(number "66"
+				(number "G3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -567,7 +531,7 @@
 						)
 					)
 				)
-				(number "67"
+				(number "F3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -585,7 +549,7 @@
 						)
 					)
 				)
-				(number "68"
+				(number "F2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -603,7 +567,7 @@
 						)
 					)
 				)
-				(number "69"
+				(number "G1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -621,7 +585,7 @@
 						)
 					)
 				)
-				(number "71"
+				(number "F1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -630,7 +594,7 @@
 				)
 			)
 		)
-		(symbol "AS4C16M32SC-7TIN_2_1"
+		(symbol "IS42S16320F-6BLI_2_1"
 			(rectangle
 				(start -8.89 5.08)
 				(end 8.89 -20.32)
@@ -660,7 +624,7 @@
 						)
 					)
 				)
-				(number "2"
+				(number "A8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -678,7 +642,7 @@
 						)
 					)
 				)
-				(number "4"
+				(number "B9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -696,7 +660,7 @@
 						)
 					)
 				)
-				(number "5"
+				(number "B8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -714,7 +678,7 @@
 						)
 					)
 				)
-				(number "7"
+				(number "C9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -732,7 +696,7 @@
 						)
 					)
 				)
-				(number "8"
+				(number "C8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -750,7 +714,7 @@
 						)
 					)
 				)
-				(number "10"
+				(number "D9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -768,7 +732,7 @@
 						)
 					)
 				)
-				(number "11"
+				(number "D8"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -786,7 +750,7 @@
 						)
 					)
 				)
-				(number "13"
+				(number "E9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -804,7 +768,7 @@
 						)
 					)
 				)
-				(number "74"
+				(number "E1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -822,7 +786,7 @@
 						)
 					)
 				)
-				(number "76"
+				(number "D2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -840,7 +804,7 @@
 						)
 					)
 				)
-				(number "77"
+				(number "D1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -858,7 +822,7 @@
 						)
 					)
 				)
-				(number "79"
+				(number "C2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -876,7 +840,7 @@
 						)
 					)
 				)
-				(number "80"
+				(number "C1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -894,7 +858,7 @@
 						)
 					)
 				)
-				(number "82"
+				(number "B2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -912,7 +876,7 @@
 						)
 					)
 				)
-				(number "83"
+				(number "B1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -930,7 +894,7 @@
 						)
 					)
 				)
-				(number "85"
+				(number "A2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -939,332 +903,27 @@
 				)
 			)
 		)
-		(symbol "AS4C16M32SC-7TIN_3_1"
-			(rectangle
-				(start -8.89 5.08)
-				(end 8.89 -20.32)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
+
+		(symbol "IS42S16320F-6BLI_3_1"
+			(rectangle (start -11.43 2.54) (end 11.43 -30.48)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
 			)
-			(text "Data 16-31"
-				(at 0 2.54 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -12.7 0 0)
+			(pin no_connect line
+				(at -15.24 0 0)
 				(length 3.81)
-				(name "DQ16"
+				(name "NC"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "31"
+				(number "E2"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -12.7 -2.54 0)
-				(length 3.81)
-				(name "DQ17"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "33"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -12.7 -5.08 0)
-				(length 3.81)
-				(name "DQ18"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "34"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -12.7 -7.62 0)
-				(length 3.81)
-				(name "DQ19"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "36"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -12.7 -10.16 0)
-				(length 3.81)
-				(name "DQ20"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "37"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -12.7 -12.7 0)
-				(length 3.81)
-				(name "DQ21"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "39"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -12.7 -15.24 0)
-				(length 3.81)
-				(name "DQ22"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "40"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at -12.7 -17.78 0)
-				(length 3.81)
-				(name "DQ23"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "42"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 12.7 0 180)
-				(length 3.81)
-				(name "DQ24"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "45"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 12.7 -2.54 180)
-				(length 3.81)
-				(name "DQ25"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "47"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 12.7 -5.08 180)
-				(length 3.81)
-				(name "DQ26"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "48"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 12.7 -7.62 180)
-				(length 3.81)
-				(name "DQ27"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "50"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 12.7 -10.16 180)
-				(length 3.81)
-				(name "DQ28"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "51"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 12.7 -12.7 180)
-				(length 3.81)
-				(name "DQ29"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "53"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 12.7 -15.24 180)
-				(length 3.81)
-				(name "DQ30"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "54"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin bidirectional line
-				(at 12.7 -17.78 180)
-				(length 3.81)
-				(name "DQ31"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "56"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-		)
-		(symbol "AS4C16M32SC-7TIN_4_1"
-			(rectangle
-				(start -11.43 5.08)
-				(end 11.43 -43.18)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
-			)
-			(text "Power"
-				(at 0 2.54 0)
-				(effects
-					(font
-						(size 1.27 1.27)
 					)
 				)
 			)
@@ -1278,97 +937,7 @@
 						)
 					)
 				)
-				(number "1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -15.24 -22.86 0)
-				(length 3.81)
-				(name "VDDQ_1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 15.24 -10.16 180)
-				(length 3.81)
-				(name "VSSQ_1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -15.24 -25.4 0)
-				(length 3.81)
-				(name "VDDQ_2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "9"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 15.24 -12.7 180)
-				(length 3.81)
-				(name "VSSQ_2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "12"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at -15.24 0 0)
-				(length 3.81)
-				(name "NC_1"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "14"
+				(number "A9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1386,7 +955,7 @@
 						)
 					)
 				)
-				(number "15"
+				(number "E7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1404,97 +973,7 @@
 						)
 					)
 				)
-				(number "29"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at -15.24 -2.54 0)
-				(length 3.81)
-				(name "NC_2"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "30"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 15.24 -15.24 180)
-				(length 3.81)
-				(name "VSSQ_3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "32"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -15.24 -27.94 0)
-				(length 3.81)
-				(name "VDDQ_3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "35"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 15.24 -17.78 180)
-				(length 3.81)
-				(name "VSSQ_4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "38"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -15.24 -30.48 0)
-				(length 3.81)
-				(name "VDDQ_4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "41"
+				(number "J9"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1505,14 +984,68 @@
 			(pin power_in line
 				(at -15.24 -20.32 0)
 				(length 3.81)
-				(name "VDD_4"
+				(name "VDDQ_1"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "43"
+				(number "A7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -15.24 -22.86 0)
+				(length 3.81)
+				(name "VDDQ_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -15.24 -25.4 0)
+				(length 3.81)
+				(name "VDDQ_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "C7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -15.24 -27.94 0)
+				(length 3.81)
+				(name "VDDQ_4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "D3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1530,97 +1063,7 @@
 						)
 					)
 				)
-				(number "44"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 15.24 -20.32 180)
-				(length 3.81)
-				(name "VSSQ_5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "46"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -15.24 -33.02 0)
-				(length 3.81)
-				(name "VDDQ_5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "49"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 15.24 -22.86 180)
-				(length 3.81)
-				(name "VSSQ_6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "52"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -15.24 -35.56 0)
-				(length 3.81)
-				(name "VDDQ_6"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "55"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at -15.24 -5.08 0)
-				(length 3.81)
-				(name "NC_3"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "57"
+				(number "A1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1638,25 +1081,7 @@
 						)
 					)
 				)
-				(number "58"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at -15.24 -7.62 0)
-				(length 3.81)
-				(name "NC_4"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "70"
+				(number "B7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1674,97 +1099,7 @@
 						)
 					)
 				)
-				(number "72"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin no_connect line
-				(at -15.24 -10.16 0)
-				(length 3.81)
-				(name "NC_5"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "73"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -15.24 -38.1 0)
-				(length 3.81)
-				(name "VDDQ_7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "75"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 15.24 -25.4 180)
-				(length 3.81)
-				(name "VSSQ_7"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "78"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at -15.24 -40.64 0)
-				(length 3.81)
-				(name "VDDQ_8"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "81"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-			)
-			(pin power_in line
-				(at 15.24 -27.94 180)
-				(length 3.81)
-				(name "VSSQ_8"
-					(effects
-						(font
-							(size 1.27 1.27)
-						)
-					)
-				)
-				(number "84"
+				(number "E3"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1782,7 +1117,61 @@
 						)
 					)
 				)
-				(number "86"
+				(number "J1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 15.24 -10.16 180)
+				(length 3.81)
+				(name "VSSQ_1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "A3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 15.24 -12.7 180)
+				(length 3.81)
+				(name "VSSQ_2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "C3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 15.24 -15.24 180)
+				(length 3.81)
+				(name "VSSQ_3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "D7"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2185,7 +1574,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "S28HL01GTFPBHI030"
+	(symbol "IS25LX512M-JHLE"
 		(pin_names
 			(offset 1.016)
 		)
@@ -2204,7 +1593,7 @@
 				)
 			)
 		)
-		(property "Value" "S28HL01GTFPBHI030"
+		(property "Value" "IS25LX512M-JHLE"
 			(at 0 5.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2214,7 +1603,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Package_BGA:BGA-24_8x8mm_Layout5x5_P1.0mm"
+		(property "Footprint" "Package_BGA:BGA-24_6x8mm_Layout5x5_P1.0mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2225,7 +1614,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/3/70/1/8HS01GT_S28HL512T_S28HL01GT_512MB_1GB_SEMPER_TM_FLASH_OCTAL_INTERFACE_1_8V_3-DataSheet-v68_00-EN.pdf"
+		(property "Datasheet" "https://www.issi.com/WW/pdf/25LX-25WX512M.pdf"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2236,7 +1625,7 @@
 				)
 			)
 		)
-		(property "Description" "128MiB 3V Octal NOR, -40..85C, BGA24 8x8mm; Infineon 002-18216 revision AB Fig1/Table7; CMS-011."
+		(property "Description" "ISSI 64 MiB (512Mbit) 3.3V Octal xSPI DDR NOR Flash, 24-TFBGA 6x8mm; JEDEC JESD251"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2247,7 +1636,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Name" "Infineon Technologies"
+		(property "Manufacturer_Name" "ISSI"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2258,7 +1647,7 @@
 				)
 			)
 		)
-		(property "Manufacturer_Part_Number" "S28HL01GTFPBHI030"
+		(property "Manufacturer_Part_Number" "IS25LX512M-JHLE"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2269,7 +1658,7 @@
 				)
 			)
 		)
-		(property "DigiKey_Part_Number" "448-S28HL01GTFPBHI030-ND"
+		(property "DigiKey_Part_Number" "706-IS25LX512M-JHLE-ND"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2280,7 +1669,7 @@
 				)
 			)
 		)
-		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/infineon-technologies/S28HL01GTFPBHI030/15903885"
+		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/issi-integrated-silicon-solution-inc/IS25LX512M-JHLE/16804117"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2302,7 +1691,7 @@
 				)
 			)
 		)
-		(property "Sourcing_Snapshot" "2026-09-08 DigiKey 2553; USD 22.21/1, 20.586/10, 18.9691/100"
+		(property "Sourcing_Snapshot" "2026-12-16 DigiKey Active ~426 In Stock qty-1 $20.66; 24-TFBGA 6x8mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2313,7 +1702,7 @@
 				)
 			)
 		)
-		(property "Selection_Basis" "CMS-011; 128MiB 3V Octal NOR; Infineon 002-18216 revision AB Fig1/Table7; 125MHz DDR target pending timing, power and SI qualification"
+		(property "Selection_Basis" "CMS-011; 64MiB 3V Octal NOR; Infineon 002-18216 revision AB Fig1/Table7; 125MHz DDR target pending timing, power and SI qualification"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2334,7 +1723,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "NOR flash Octal xSPI JESD251 1Gbit 128MiB Infineon"
+		(property "ki_keywords" "NOR flash Octal xSPI JESD251 1Gbit 64MiB Infineon"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2345,7 +1734,7 @@
 				)
 			)
 		)
-		(symbol "S28HL01GTFPBHI030_1_0"
+		(symbol "IS25LX512M-JHLE_1_0"
 			(pin passive line
 				(at 16.51 -10.16 180)
 				(length 3.81)
@@ -2581,7 +1970,7 @@
 				)
 			)
 		)
-		(symbol "S28HL01GTFPBHI030_1_1"
+		(symbol "IS25LX512M-JHLE_1_1"
 			(rectangle
 				(start -12.7 2.54)
 				(end 12.7 -20.32)
@@ -2594,7 +1983,7 @@
 				)
 			)
 		)
-		(symbol "S28HL01GTFPBHI030_2_0"
+		(symbol "IS25LX512M-JHLE_2_0"
 			(pin no_connect line
 				(at -16.51 -10.16 0)
 				(length 3.81)
@@ -2794,7 +2183,7 @@
 				)
 			)
 		)
-		(symbol "S28HL01GTFPBHI030_2_1"
+		(symbol "IS25LX512M-JHLE_2_1"
 			(rectangle
 				(start -12.7 2.54)
 				(end 12.7 -22.86)

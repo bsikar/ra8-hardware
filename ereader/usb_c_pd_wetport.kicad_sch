@@ -5896,23 +5896,27 @@
 		)
 		(uuid "6b1b0c76-7f45-533d-9940-c225f0b5e042")
 	)
-	(label "C_USB_DP"
-		(at 63.500 104.140 0)
+	(global_label "USB_A_DP"
+		(shape bidirectional)
+		(at 63.50 104.14 0)
 		(fields_autoplaced yes)
-		(effects
-			(font (size 1.1 1.1))
-			(justify left bottom)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "e046bcdf-329c-5acd-a351-3267f295d716")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 63.50 104.14 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
 		)
-		(uuid "a8adc3f9-0461-5dde-8bb1-568b3ae53479")
 	)
-	(label "C_USB_DM"
-		(at 66.040 99.060 0)
+	(global_label "USB_A_DM"
+		(shape bidirectional)
+		(at 66.04 99.06 0)
 		(fields_autoplaced yes)
-		(effects
-			(font (size 1.1 1.1))
-			(justify left bottom)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "d92db9b5-a3c5-5cd6-8565-589a4f245585")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 66.04 99.06 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
 		)
-		(uuid "4afac160-1f49-5352-95ab-78a2e7049186")
 	)
 	(symbol
 		(lib_id "Power_Protection:TPD6S300A")
@@ -6029,23 +6033,27 @@
 		)
 		(uuid "74877d10-7558-5af2-8bc4-e9afefda0761")
 	)
-	(label "C_USB_DP"
-		(at 81.280 139.700 180)
+	(global_label "USB_A_DP"
+		(shape bidirectional)
+		(at 81.28 139.70 180)
 		(fields_autoplaced yes)
-		(effects
-			(font (size 1.1 1.1))
-			(justify right bottom)
+		(effects (font (size 1.016 1.016)) (justify right))
+		(uuid "8fa21fc6-6164-59b1-82f4-605e483390e7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 81.28 139.70 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
 		)
-		(uuid "1bb9d327-46c0-5b3a-9fc5-78b0b502379f")
 	)
-	(label "C_USB_DM"
-		(at 81.280 142.240 180)
+	(global_label "USB_A_DM"
+		(shape bidirectional)
+		(at 81.28 142.24 180)
 		(fields_autoplaced yes)
-		(effects
-			(font (size 1.1 1.1))
-			(justify right bottom)
+		(effects (font (size 1.016 1.016)) (justify right))
+		(uuid "24bd31a4-1211-552d-ae48-528ac2f987c6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 81.28 142.24 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
 		)
-		(uuid "bc3e0bb8-17ae-5819-846f-4edc133f930d")
 	)
 	(symbol
 		(lib_id "Device:C_Small")
@@ -6981,14 +6989,16 @@
 			)
 		)
 	)
-	(label "GATE_VBUS_PD"
-		(at 223.520 93.980 0)
+	(global_label "GATE_VBUS_A_PD"
+		(shape bidirectional)
+		(at 223.52 93.98 0)
 		(fields_autoplaced yes)
-		(effects
-			(font (size 1.1 1.1))
-			(justify left bottom)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "5c461876-194b-542c-ba72-d6f2f1e3fb23")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 223.52 93.98 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
 		)
-		(uuid "78988d23-da8e-5dd7-8a26-2dddeff18b6b")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -7285,14 +7295,16 @@
 			)
 		)
 	)
-	(label "WET_INHIBIT_H"
-		(at 304.800 93.980 90)
+	(global_label "WET_INHIBIT_H"
+		(shape bidirectional)
+		(at 304.80 93.98 90)
 		(fields_autoplaced yes)
-		(effects
-			(font (size 1.1 1.1))
-			(justify right bottom)
+		(effects (font (size 1.016 1.016)) (justify right))
+		(uuid "e69f1d80-6510-5d96-aed9-6eae1f29bb1e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 304.80 93.98 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
 		)
-		(uuid "166c8495-71e4-5282-98c2-6ae6d07c340e")
 	)
 	(symbol
 		(lib_id "Transistor_FET:Q_PMOS_GSD")
@@ -8909,14 +8921,16 @@
 		)
 		(uuid "30b6e8f0-af62-5241-9d59-1ab482c77c1a")
 	)
-	(label "GATE_VBUS_PD"
-		(at 325.120 182.880 0)
+	(global_label "GATE_VBUS_A_PD"
+		(shape bidirectional)
+		(at 325.12 182.88 0)
 		(fields_autoplaced yes)
-		(effects
-			(font (size 1.1 1.1))
-			(justify left bottom)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "b11d24a9-9446-5d2c-8d7e-cd6a9ed6f6e7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 325.12 182.88 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
 		)
-		(uuid "324a41ad-5aff-5e95-9cf3-2a7ab799d370")
 	)
 	(global_label "I2C_PWR_SDA"
 		(shape bidirectional)
@@ -9290,14 +9304,16 @@
 			)
 		)
 	)
-	(label "PD_PWR_GOOD_RAW"
-		(at 370.840 193.040 0)
+	(global_label "PD_PWR_GOOD_RAW"
+		(shape bidirectional)
+		(at 370.84 193.04 0)
 		(fields_autoplaced yes)
-		(effects
-			(font (size 1.1 1.1))
-			(justify left bottom)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "735f3d0f-6bec-5a9f-bc38-1f8b3361ad66")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 370.84 193.04 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
 		)
-		(uuid "f649dd1f-4674-5dd1-a58a-c856b4827dbb")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -9530,14 +9546,16 @@
 			)
 		)
 	)
-	(label "WET_INHIBIT_H"
-		(at 375.920 200.660 0)
+	(global_label "WET_INHIBIT_H"
+		(shape bidirectional)
+		(at 375.92 200.66 0)
 		(fields_autoplaced yes)
-		(effects
-			(font (size 1.1 1.1))
-			(justify left bottom)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "29a30267-b7e2-5895-b168-fcd9a680236f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 375.92 200.66 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
 		)
-		(uuid "06e6f326-bdd8-5974-a720-eea0c15343de")
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -16607,14 +16625,16 @@
 		(stroke (width 0) (type default))
 		(uuid "a951228d-2266-5f41-a252-f30bf148431e")
 	)
-	(label "WET_INHIBIT_H"
-		(at 218.440 106.680 180)
+	(global_label "WET_INHIBIT_H"
+		(shape bidirectional)
+		(at 218.44 106.68 180)
 		(fields_autoplaced yes)
-		(effects
-			(font (size 1.1 1.1))
-			(justify right bottom)
+		(effects (font (size 1.016 1.016)) (justify right))
+		(uuid "04fa1167-e24f-51df-a0ca-00da5a9a1515")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 218.44 106.68 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
 		)
-		(uuid "06330e88-8ee7-5fd6-9968-c944240fde45")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -16806,14 +16826,16 @@
 			)
 		)
 	)
-	(label "PD_PWR_GOOD_RAW"
-		(at 317.500 266.700 180)
+	(global_label "PD_PWR_GOOD_RAW"
+		(shape bidirectional)
+		(at 317.50 266.70 180)
 		(fields_autoplaced yes)
-		(effects
-			(font (size 1.1 1.1))
-			(justify right bottom)
+		(effects (font (size 1.016 1.016)) (justify right))
+		(uuid "8c4439a9-4365-563b-807c-0205cc7c108d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 317.50 266.70 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
 		)
-		(uuid "6d2ee319-a946-5cfc-87ca-19a21de95beb")
 	)
 	(wire
 		(pts
@@ -18709,15 +18731,17 @@
 	)
 	(embedded_fonts no)
 
-	(wire
-		(pts (xy 314.96 213.36) (xy 327.66 213.36))
-		(stroke (width 0) (type default))
-		(uuid "59f1c737-af63-59a9-8257-abe78a7dd5ed")
-	)
-	(label "USB_OTG_HOST_EN"
+	
+	(global_label "USB_OTG_HOST_EN"
+		(shape bidirectional)
 		(at 327.66 213.36 0)
-		(effects (font (size 1.016 1.016)) (justify left bottom))
-		(uuid "965e37b0-9bf3-58e3-bba0-28aa88f1328f")
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "db7f0d71-19b3-56ff-b415-fd56d1432656")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 327.66 213.36 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
+		)
 	)
 	(junction (at 322.58 213.36) (diameter 0) (color 0 0 0 0)
 		(uuid "fd24c3ba-5650-5a73-bda0-432347d45947")
@@ -18824,20 +18848,38 @@
 		(effects (font (size 1.016 1.016)) (justify right bottom))
 		(uuid "8e72be33-f58e-51b3-aa4c-abd81b3960d4")
 	)
-	(label "C_USB_DP"
-		(at 447.04 203.2 0)
-		(effects (font (size 1.016 1.016)) (justify left bottom))
-		(uuid "82ac1fa3-0663-5718-a203-0098d7355f14")
+	(global_label "USB_SEL_DP"
+		(shape bidirectional)
+		(at 447.04 203.20 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "23387739-79bb-58a8-8e84-2fd3d44bbc33")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 447.04 203.20 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
+		)
 	)
-	(label "C_USB_DM"
+	(global_label "USB_SEL_DM"
+		(shape bidirectional)
 		(at 447.04 205.74 0)
-		(effects (font (size 1.016 1.016)) (justify left bottom))
-		(uuid "824c973c-9c52-55a1-8111-7be8a828260c")
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "0cb64eec-a14a-5c8c-92ae-c965f38b6187")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 447.04 205.74 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
+		)
 	)
-	(label "USB_OTG_HOST_EN"
+	(global_label "USB_OTG_HOST_EN"
+		(shape bidirectional)
 		(at 447.04 210.82 0)
-		(effects (font (size 1.016 1.016)) (justify left bottom))
-		(uuid "d8df3dae-3c15-5a84-928c-9fd6cbd3cae7")
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "f7e5b1f8-ac73-514d-9bad-c3e7dedf3c91")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 447.04 210.82 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
+		)
 	)
 	(wire
 		(pts (xy 447.04 213.36) (xy 452.12 213.36))
@@ -19030,10 +19072,16 @@
 			(effects (font (size 1.016 1.016)) (hide yes))
 		)
 	)
-	(label "USB_OTG_HOST_EN"
+	(global_label "USB_OTG_HOST_EN"
+		(shape bidirectional)
 		(at 528.32 210.82 0)
-		(effects (font (size 1.016 1.016)) (justify left bottom))
-		(uuid "63b6bed3-452c-5a62-9d8d-7c7525ea9d27")
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "2f976465-eff2-5085-92a4-d7fdf85f32fd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 528.32 210.82 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
+		)
 	)
 	(wire
 		(pts (xy 528.32 213.36) (xy 533.4 213.36))
@@ -19152,5 +19200,48 @@
 		(property "Description" "" (at 525.78 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "94b3b50f-f166-56be-847c-de5a113fff97"))
 		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "#PWR2358") (unit 1))))
+	)
+
+	(symbol
+		(lib_id "Device:D_Schottky")
+		(at 318.77 213.36 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "351e9d18-65d1-5602-b2a1-04724f3f37df")
+		(property "Reference" "D218A" (at 318.77 210.96 0) (effects (font (size 1.016 1.016))))
+		(property "Value" "BAT54" (at 318.77 215.96 0) (effects (font (size 1.016 1.016))))
+		(property "Footprint" "Diode_SMD:D_SOD-123" (at 318.77 213.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/bat54j.pdf" (at 318.77 213.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "STMicroelectronics" (at 318.77 213.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "BAT54JFILM" (at 318.77 213.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "08c0a35a-3430-53c0-a2d9-ef6e0517efa8"))
+		(pin "2" (uuid "281ea824-9911-5fcf-b7a8-ee3cf277de1b"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "D218A") (unit 1))))
+	)
+	(wire
+		(pts (xy 322.58 213.36) (xy 327.66 213.36))
+		(stroke (width 0) (type default))
+		(uuid "2597f3d8-e8ae-543c-b04b-84226932bdd1")
+	)
+	(junction (at 322.58 213.36) (diameter 0) (color 0 0 0 0) (uuid "0a97b0c8-224c-578e-ba57-1894bb485fa9"))
+	(junction (at 231.14 101.60) (diameter 0) (color 0 0 0 0) (uuid "17fba4d0-a3a5-5a21-b1ad-13a59bd6dfd5"))
+	(wire
+		(pts (xy 231.14 101.60) (xy 231.14 96.52))
+		(stroke (width 0) (type default))
+		(uuid "83146c2b-964a-5888-8f62-dc813d0a4b32")
+	)
+	(global_label "PORTA_CLAMP_N"
+		(shape bidirectional)
+		(at 231.14 96.52 90)
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "2aa7efa9-7c83-5c98-9476-66a0d47015dd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 231.14 96.52 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
+		)
 	)
 )

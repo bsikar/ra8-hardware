@@ -264,6 +264,168 @@ R_LOAD pack_plus 0 1k
     }
 
 
+def test_dual_usbc_bbm_backfeed_reject(ngspice_bin: str = NGSPICE_DEFAULT) -> dict:
+    """Verify Q216A/Q216B break-before-make backfeed interlock between Port A and Port B."""
+    cir = """* Dual USB-C: Break-Before-Make Backfeed Interlock (Q216A / Q216B)
+.option reltol=1e-3 abstol=1e-9 itl4=100
+.model D_Z15 D(IS=1e-12 BV=15.0 IBV=5m RS=5)
+.model PNP_BC857 PNP(IS=1e-14 BF=250 VAF=60)
+.model N_2N7002 NMOS(VTO=1.8 KP=0.5 RD=1.0 RS=1.0)
+
+* Port A: 20V adapter present 0..7.5ms (PD_PWR_GOOD_RAW=3.3V), unplugged 8..16ms
+* Port B: 5V adapter present 0..7.5ms (inhibited by Q216B), 20V handover 8.5..16ms (PD_B_PWR_GOOD_RAW=3.3V)
+V_VA vbus_a 0 PWL(0 20.0 7.5m 20.0 7.8m 0.0 16m 0.0)
+V_VB vbus_b 0 PWL(0 5.0 7.8m 5.0 8.5m 20.0 16m 20.0)
+V_PGA pg_a 0 PWL(0 3.3 7.5m 3.3 7.7m 0.0 16m 0.0)
+V_PGB pg_b 0 PWL(0 0.0 8.3m 0.0 8.5m 3.3 16m 3.3)
+
+* Port A charge pump + high-side BC857 clamp + Q216A interlock
+B_PA vbus_a gate_a I = 10u * 0.5*(1 - tanh((V(gate_a)-V(vbus_a)-10.0)*5)) * (V(pg_a)/3.3)
+R201 gate_a q200_g 2.2
+R202 q200_g vbus_a 4.7Meg
+C_GA q200_g vbus_a 1n
+D204 vbus_a q200_g D_Z15
+Q209 vbus_a ba_clamp q200_g PNP_BC857
+R207 ba_clamp q200_g 4.7Meg
+R205 ba_clamp porta_clamp 33k
+R241A pg_b g_q216a 10k
+R242A g_q216a 0 100k
+M_Q216A porta_clamp g_q216a 0 0 N_2N7002
+B_VGSA vgs_a 0 V = V(q200_g) - V(vbus_a)
+
+* Port B charge pump + high-side BC857 clamp + Q216B interlock
+B_PB vbus_b gate_b I = 10u * 0.5*(1 - tanh((V(gate_b)-V(vbus_b)-10.0)*5)) * (V(pg_b)/3.3)
+R201B gate_b q200b_g 2.2
+R202B q200b_g vbus_b 4.7Meg
+C_GB q200b_g vbus_b 1n
+D204B vbus_b q200b_g D_Z15
+Q209B vbus_b bb_clamp q200b_g PNP_BC857
+R207B bb_clamp q200b_g 4.7Meg
+R205B bb_clamp portb_clamp 33k
+R241B pg_a g_q216b 10k
+R242B g_q216b 0 100k
+M_Q216B portb_clamp g_q216b 0 0 N_2N7002
+B_VGSB vgs_b 0 V = V(q200b_g) - V(vbus_b)
+
+* Shared VBUS_PROT node (20V when A or B active) + MOSFET channel conductance proportional to Vgs>3V
+V_VP vbus_prot 0 20.0
+B_SW_A vbus_a vbus_prot I = (V(vgs_a) > 3.0) ? (V(vbus_a)-V(vbus_prot))/0.02 : (V(vbus_a)-V(vbus_prot))/100Meg
+B_SW_B vbus_b vbus_prot I = (V(vgs_b) > 3.0) ? (V(vbus_b)-V(vbus_prot))/0.02 : (V(vbus_b)-V(vbus_prot))/100Meg
+
+.tran 20u 16m
+.meas tran vgs_a_ph1 FIND V(vgs_a) AT=5m
+.meas tran vgs_b_ph1 FIND V(vgs_b) AT=5m
+.meas tran vgs_a_ph2 FIND V(vgs_a) AT=13m
+.meas tran vgs_b_ph2 FIND V(vgs_b) AT=13m
+B_OVLP overlap 0 V = min(V(vgs_a), V(vgs_b))
+.meas tran vgs_bbm_overlap MAX V(overlap) FROM=0 TO=16m
+.end
+"""
+    m = _run_ngspice(ngspice_bin, "bench_dual_usbc_bbm.cir", cir)
+    ok = (
+        9.0 <= m.get("vgs_a_ph1", -1) <= 12.0
+        and m.get("vgs_b_ph1", 99) < 0.8
+        and m.get("vgs_a_ph2", 99) < 0.8
+        and 9.0 <= m.get("vgs_b_ph2", -1) <= 12.0
+        and m.get("vgs_bbm_overlap", 99) < 0.8
+    )
+    return {"pass": ok, **m}
+
+
+def test_dual_usbc_otg_reverse_block_and_ilim(ngspice_bin: str = NGSPICE_DEFAULT) -> dict:
+    """Verify TPS2553DDBVR (20k->1.28A) + PMEG4050EP 20V reverse-blocking keeps OUT < 7V abs max."""
+    cir = """* Dual USB-C: TPS2553DDBVR (20k -> 1.28A ILIM) + PMEG4050EP 40V Reverse-Blocking
+.option reltol=1e-3 abstol=1e-8 vntol=1e-4 itl4=100
+.model D_PMEG4050 D(IS=4.5e-6 RS=0.015 N=1.18 BV=40 IBV=1e-3)
+
+V_5V v5v 0 5.0
+* 0..4ms: OTG active normal load (10 Ohm -> ~470mA); 4..8ms: overload fault (0.5 Ohm -> 1.28A clamp);
+* 8..14ms: OTG disabled + external 20V USB-PD charger plugged into VBUS_IN!
+V_EN en 0 PWL(0 0.0 0.2m 3.3 7.8m 3.3 8.0m 0.0 14m 0.0)
+B_TPS v5v otg_out I = (0.5*(1+tanh((V(en)-1.5)*6))) * ((V(v5v) > V(otg_out)) ? 1.28*tanh((V(v5v)-V(otg_out))/(0.085*1.28)) : 0)
+C_OUT_TPS otg_out 0 1u IC=0
+R_LEAK otg_out 0 1Meg
+B_FLT flt_n 0 V = ((V(en) > 1.5) && ((V(v5v)-V(otg_out)) > 0.15)) ? 0.1 : 3.3
+
+D216 otg_out vbus_in D_PMEG4050
+C_BUS vbus_in 0 4.7u IC=0
+V_T tclk 0 PWL(0 0 14m 14m)
+B_LOAD vbus_in 0 I = (V(tclk) < 4m) ? V(vbus_in)/10.0 : ((V(tclk) < 8m) ? V(vbus_in)/0.5 : V(vbus_in)/100k)
+
+* External 20V USB-PD sink charger hits VBUS_IN at 8.5..14ms
+V_EXT20 ext20 0 PWL(0 0 8.5m 0 8.8m 20.0 14m 20.0)
+B_EXT20 ext20 vbus_in I = (V(tclk) >= 8.5m) ? (V(ext20)-V(vbus_in))/0.2 : 0
+B_IOUT i_otg_sense 0 V = I(D216)
+
+.tran 20u 14m uic
+.meas tran vbus_otg_nom FIND V(vbus_in) AT=3m
+.meas tran i_otg_fault FIND V(i_otg_sense) AT=6m
+.meas tran v_flt_fault FIND V(flt_n) AT=6m
+.meas tran v_u209_out_max_at_20v MAX V(otg_out) FROM=8.5m TO=14m
+.meas tran i_rev_at_20v MAX V(i_otg_sense) FROM=8.5m TO=14m
+.end
+"""
+    m = _run_ngspice(ngspice_bin, "bench_dual_usbc_otg_ilim.cir", cir)
+    ok = (
+        4.55 <= m.get("vbus_otg_nom", -1) <= 4.95
+        and 1.17 <= m.get("i_otg_fault", -1) <= 1.42
+        and m.get("v_flt_fault", 99) < 0.4
+        and m.get("v_u209_out_max_at_20v", 99) < 5.5
+    )
+    return {"pass": ok, **m}
+
+
+def test_dual_usbc_simultaneous_20v_sink_5v_otg(ngspice_bin: str = NGSPICE_DEFAULT) -> dict:
+    """Verify simultaneous Port A = 20V sink + Port B = 5V OTG (500mA) with Q217/Q218 OTG hardware inhibit."""
+    cir = """* Dual USB-C: Simultaneous Port A 20V Sink + Port B 5V OTG (500mA) + Q218A HW OTG Inhibit
+.option reltol=1e-3 abstol=1e-8 vntol=1e-4 itl4=100
+.model D_PMEG4050 D(IS=4.5e-6 RS=0.015 N=1.18 BV=40 IBV=1e-3)
+.model N_2N7002 NMOS(VTO=1.8 KP=0.5 RD=1.0 RS=1.0)
+
+V_5V v5v 0 5.0
+V_PGA pg_a 0 3.3
+V_PGB pg_b 0 0.0
+* Firmware tries to turn ON BOTH OTG_A_EN and OTG_B_EN -> Q218A must hard-inhibit Port A OTG!
+V_OTG_A_REQ req_a 0 3.3
+V_OTG_B_REQ req_b 0 3.3
+
+R245A req_a en_a 10k
+R246A en_a 0 100k
+M_Q218A en_a pg_a 0 0 N_2N7002
+
+R245B req_b en_b 10k
+R246B en_b 0 100k
+M_Q218B en_b pg_b 0 0 N_2N7002
+
+B_TPSA v5v out_a I = (0.5*(1+tanh((V(en_a)-1.5)*6))) * ((V(v5v) > V(out_a)) ? 1.28*tanh((V(v5v)-V(out_a))/(0.085*1.28)) : 0)
+C_OUTA out_a 0 1u IC=0
+R_LKA out_a 0 1Meg
+D216A out_a vbus_a D_PMEG4050
+V_20V_A vbus_a 0 20.0
+
+B_TPSB v5v out_b I = (0.5*(1+tanh((V(en_b)-1.5)*6))) * ((V(v5v) > V(out_b)) ? 1.28*tanh((V(v5v)-V(out_b))/(0.085*1.28)) : 0)
+C_OUTB out_b 0 1u IC=4.8
+D216B out_b vbus_b D_PMEG4050
+C_BUSB vbus_b 0 4.7u IC=4.6
+R_LOAD_B vbus_b 0 9.4
+
+.tran 20u 5m uic
+.meas tran v_en_a_inhibited FIND V(en_a) AT=4m
+.meas tran v_en_b_enabled   FIND V(en_b) AT=4m
+.meas tran v_out_a_safe     FIND V(out_a) AT=4m
+.meas tran v_vbus_b_500ma   FIND V(vbus_b) AT=4m
+.end
+"""
+    m = _run_ngspice(ngspice_bin, "bench_dual_usbc_sim_20v_5v.cir", cir)
+    ok = (
+        m.get("v_en_a_inhibited", 99) < 0.2
+        and m.get("v_en_b_enabled", -1) > 2.8
+        and m.get("v_out_a_safe", 99) < 5.5
+        and 4.55 <= m.get("v_vbus_b_500ma", -1) <= 4.95
+    )
+    return {"pass": ok, **m}
+
+
 if __name__ == "__main__":
     ngspice = sys.argv[1] if len(sys.argv) > 1 else NGSPICE_DEFAULT
     res = test_power_button_and_2s_sequencing(ngspice)

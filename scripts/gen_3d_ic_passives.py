@@ -1171,6 +1171,27 @@ def get_all_models() -> dict[str, tuple[str, callable]]:
             ball_coords_3d=bga24_pts, ball_d=0.40, sub_h=0.24, mold_inset=0.12,
         ),
     )
+    models["Package_BGA:BGA-24_6x8mm_Layout5x5_P1.0mm"] = (
+        "bga_24_6x8_p1p0.step",
+        lambda: build_bga(
+            "bga_24_6x8_p1p0",
+            bx=6.0, by=8.0, total_h=1.00,
+            ball_coords_3d=bga24_pts, ball_d=0.40, sub_h=0.24, mold_inset=0.12,
+        ),
+    )
+    bga54_pts = [
+        (float(x), float(y))
+        for x in (-3.2, -2.4, -1.6, 1.6, 2.4, 3.2)
+        for y in (-3.2, -2.4, -1.6, -0.8, 0.0, 0.8, 1.6, 2.4, 3.2)
+    ]
+    models["Phase1_Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"] = (
+        "bga_54_8x13_p0p8.step",
+        lambda: build_bga(
+            "bga_54_8x13_p0p8",
+            bx=8.0, by=13.0, total_h=1.20,
+            ball_coords_3d=bga54_pts, ball_d=0.45, sub_h=0.25, mold_inset=0.15,
+        ),
+    )
 
     dsbga6_pts = [(x, y) for x in (-0.25, 0.25) for y in (-0.50, 0.0, 0.50)]
     models["Package_BGA:Texas_DSBGA-6_0.9x1.4mm_Layout2x3_P0.5mm"] = (
@@ -1236,6 +1257,15 @@ def get_all_models() -> dict[str, tuple[str, callable]]:
             "tssop_16_4p4x5_p0p65",
             bx=4.40, by=5.00, z_standoff=0.10, total_h=1.10,
             lead_span_x=6.40, left_ys=_lin_ys(8, 0.65), right_ys=_lin_ys(8, 0.65),
+            lead_w=0.24, lead_t=0.13, foot_len=0.52,
+        ),
+    )
+    models["Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm"] = (
+        "tssop_24_4p4x7p8_p0p65.step",
+        lambda: build_leaded_ic(
+            "tssop_24_4p4x7p8_p0p65",
+            bx=4.40, by=7.80, z_standoff=0.10, total_h=1.10,
+            lead_span_x=6.40, left_ys=_lin_ys(12, 0.65), right_ys=_lin_ys(12, 0.65),
             lead_w=0.24, lead_t=0.13, foot_len=0.52,
         ),
     )
