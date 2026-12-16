@@ -17021,7 +17021,19 @@
 		)
 		(uuid "3067e463-17ff-4008-b81b-20a6dd9ab45e")
 	)
-	(no_connect (at 264.16 68.58) (uuid "22f7a704-2958-4c87-b8ec-accbb32b4fa1"))
+	(wire
+		(pts (xy 264.16 68.58) (xy 269.24 68.58))
+		(stroke (width 0) (type default))
+		(uuid "d98dce7d-2a0f-5382-9543-eca778c0eb29")
+	)
+	(global_label "CHG_CE_N"
+		(shape output)
+		(at 269.24 68.58 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "69ad1412-d802-513f-bc05-e9eb4ff9b038")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+	)
 	(wire
 		(pts
 			(xy 264.16 60.96)
@@ -17427,8 +17439,8 @@
 		(stroke (width 0) (type default))
 		(uuid "7ac63c0e-f16f-41cf-bb5a-5f4d0cc51c54")
 	)
-	(global_label "CHG_CE_N"
-		(shape output)
+	(global_label "VBUS_DET"
+		(shape input)
 		(at 325.12 68.58 180)
 		(fields_autoplaced yes)
 		(effects
@@ -18373,7 +18385,19 @@
 		)
 		(uuid "593b12a4-0c81-4e43-815c-bb3247eb8aba")
 	)
-	(no_connect (at 167.64 137.16) (uuid "bb1ab2a4-e184-4e3c-9800-8cbd946687d1"))
+	(wire
+		(pts (xy 167.64 137.16) (xy 172.72 137.16))
+		(stroke (width 0) (type default))
+		(uuid "cc13cddd-12e1-52d2-90a1-1cc934a66118")
+	)
+	(global_label "AUDIO_ADC_INT_N"
+		(shape input)
+		(at 172.72 137.16 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "aa0217de-34ab-5b80-97a7-937d9a7d15cd")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.016 1.016)) (hide yes)))
+	)
 	(wire
 		(pts
 			(xy 167.64 144.78)

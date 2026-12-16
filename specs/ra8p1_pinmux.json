@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "issue": "RA8HW-78",
   "phase": "phase0",
-  "updated_date": "2026-12-15",
+  "updated_date": "2026-12-16",
   "purchasing_authorized": false,
   "mcu": {
     "part_number": "R7KA8P1KFLCAC#UC0",
@@ -326,6 +326,19 @@
           "power_gated": true,
           "enable_signal": "AUDIO_DIG_EN",
           "isolator": "TI TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN)"
+        },
+        {
+          "device": "TLV320ADC5120IRTER (2-Ch 120dB Audio ADC)",
+          "address_7bit": "0x4E",
+          "alt_addresses_7bit": [
+            "0x4C"
+          ],
+          "voltage_v": 3.3,
+          "power_domain": "+3V3_AUDIO_DIG",
+          "power_gated": true,
+          "enable_signal": "AUDIO_DIG_EN",
+          "isolator": "TI TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN)",
+          "notes": "Hardware fixed 7-bit I2C address 0x4E (0x4C broadcast); captures 3.5mm CTIA TRRS mic + on-board IM73A135V01 MEMS mic"
         }
       ]
     },
@@ -3060,10 +3073,10 @@
     {
       "ball": "B13",
       "port": "P908",
-      "signal": "SPARE_P908",
-      "subsystem": "spare",
-      "function": "GPIO_SPARE",
-      "direction": "spare",
+      "signal": "AUDIO_ADC_INT_N",
+      "subsystem": "audio",
+      "function": "GPIO_IN",
+      "direction": "input",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -3084,7 +3097,7 @@
         "LCD_DATA22_A",
         "VIO_D3"
       ],
-      "notes": "Spare GPIO (FLASH_HWEN retired after LM3644YFFR -> TPS61052DRCT upgrade)"
+      "notes": "TLV320ADC5120 GPIO1 active-low interrupt/status (CTIA headset mic / inline button; HP_JACK_DET_35_N wakes via IRQ13-DS)"
     },
     {
       "ball": "B14",
@@ -4223,10 +4236,10 @@
     {
       "ball": "M15",
       "port": "P408",
-      "signal": "CHG_CE_N",
-      "subsystem": "power_2s",
-      "function": "GPIO_OUT",
-      "direction": "output",
+      "signal": "VBUS_DET",
+      "subsystem": "usb_c_pd_wetport",
+      "function": "USBHS_VBUS",
+      "direction": "input",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -4245,7 +4258,7 @@
         "ULPTOB0",
         "ADSYNC"
       ],
-      "notes": "BQ25798RQMR CE# (HW PU / wet-inhibited)"
+      "notes": "USB 2.0 HS device VBUS attach sense (clamped 3.3V VBUS_DET from U205, enables laptop USB-C MSC file transfer)"
     },
     {
       "ball": "P14",
@@ -4579,10 +4592,10 @@
     {
       "ball": "C9",
       "port": "P308",
-      "signal": "SPARE_P308",
-      "subsystem": "spare",
-      "function": "GPIO_SPARE",
-      "direction": "spare",
+      "signal": "CHG_CE_N",
+      "subsystem": "power_2s",
+      "function": "GPIO_OUT",
+      "direction": "output",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -4598,7 +4611,7 @@
         "ULPTOB1",
         "VIO_D11"
       ],
-      "notes": "Spare GPIO / TCLK trace option"
+      "notes": "BQ25798RQMR CE# active-low charge enable (relocated from P408 to free USBHS_VBUS)"
     },
     {
       "ball": "C13",

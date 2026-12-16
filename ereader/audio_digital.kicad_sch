@@ -7814,10 +7814,6 @@
 		(uuid "061a924e-82a9-57cc-bfe3-b499e562c0a6")
 	)
 	(no_connect
-		(at 325.12 111.76)
-		(uuid "f3524265-a364-5475-ac30-8b1085bb65a8")
-	)
-	(no_connect
 		(at 325.12 114.3)
 		(uuid "ca3b4f29-1f7f-554b-bb1c-a6d4250b311e")
 	)
@@ -11983,13 +11979,16 @@
 			)
 		)
 	)
-	(label "XU_I2S_BCK"
+	(global_label "XU_I2S_BCK"
+		(shape output)
 		(at 92.71 307.34 0)
+		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "34c15d00-9277-540c-85e2-144ca58551ce")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(label "BT_I2S_BCK"
 		(at 92.71 309.88 0)
@@ -12015,13 +12014,16 @@
 			)
 		)
 	)
-	(label "XU_I2S_LRCK"
+	(global_label "XU_I2S_LRCK"
+		(shape output)
 		(at 92.71 320.04 0)
+		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))
-			(justify left bottom)
+			(justify left)
 		)
 		(uuid "6652e78c-212a-5e22-9bc0-bc85122fecc1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(label "BT_I2S_LRCK"
 		(at 92.71 322.58 0)
@@ -13617,21 +13619,27 @@
 		)
 		(uuid "aad1f2d5-cb98-569c-8834-97e0784c2c27")
 	)
-	(label "XU_I2S_BCK"
+	(global_label "XU_I2S_BCK"
+		(shape output)
 		(at 354.33 116.84 0)
+		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))
-			(justify right bottom)
+			(justify left)
 		)
 		(uuid "13c2bb52-691c-58c7-9563-b3ad4649a508")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
-	(label "XU_I2S_LRCK"
+	(global_label "XU_I2S_LRCK"
+		(shape output)
 		(at 354.33 121.92 0)
+		(fields_autoplaced yes)
 		(effects
 			(font (size 1.27 1.27))
-			(justify right bottom)
+			(justify left)
 		)
 		(uuid "e5a2d230-236e-544d-ac93-afeb72715481")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 	(label "XU_I2S_DATA"
 		(at 354.33 127 0)
@@ -18453,5 +18461,18 @@
 		(property "Datasheet" "" (at 242.57 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "80533799-d853-5ee7-9254-c6981bbd1645"))
 		(instances (project "ereader_rev1" (path "/52af4282-8ffc-53e1-b7ca-1143c3892ed4" (reference "#PWR4692") (unit 1))))
+	)
+	(wire
+		(pts (xy 325.12 111.76) (xy 354.33 111.76))
+		(stroke (width 0) (type default))
+		(uuid "849bf00e-8c53-51c7-8210-39f4983f894f")
+	)
+	(global_label "AUDIO_ADC_DATA"
+		(shape input)
+		(at 354.33 111.76 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "609dded3-e8b1-5cb2-a119-b8e17f0394b7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
 	)
 )

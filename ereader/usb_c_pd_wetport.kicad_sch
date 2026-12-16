@@ -16972,14 +16972,18 @@
 		(stroke (width 0) (type default))
 		(uuid "d7ca8870-35f4-556a-a49d-edca706c1958")
 	)
-	(label "VBUS_DET"
+	(global_label "VBUS_DET"
+		(shape input)
 		(at 444.500 104.140 180)
 		(fields_autoplaced yes)
 		(effects
-			(font (size 1.1 1.1))
-			(justify right bottom)
+			(font
+				(size 1.1 1.1)
+			)
+			(justify right)
 		)
 		(uuid "336b8150-a977-5f18-ac4b-07092e7c6e0f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.1 1.1)) (hide yes)))
 	)
 	(symbol
 		(lib_id "74xGxx:74LVC1G08")
@@ -17477,14 +17481,18 @@
 		(stroke (width 0) (type default))
 		(uuid "91b53477-a546-5350-9e85-52655f51e9bd")
 	)
-	(label "VBUS_DET"
+	(global_label "VBUS_DET"
+		(shape output)
 		(at 515.620 160.020 0)
 		(fields_autoplaced yes)
 		(effects
-			(font (size 1.1 1.1))
-			(justify left bottom)
+			(font
+				(size 1.1 1.1)
+			)
+			(justify left)
 		)
 		(uuid "fe16db02-fe3f-5b0d-a62b-2cb851c89a01")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.1 1.1)) (hide yes)))
 	)
 	(symbol
 		(lib_id "power:+3V3")

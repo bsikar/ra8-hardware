@@ -44,10 +44,20 @@
           "width_px": 1072,
           "height_px": 1448,
           "grayscale_levels": 16,
-          "pixel_pitch_mm": [0.0845, 0.0845]
+          "pixel_pitch_mm": [
+            0.0845,
+            0.0845
+          ]
         },
-        "active_area_mm": [90.584, 122.356],
-        "outline_mm": [101.8, 138.4, 1.94],
+        "active_area_mm": [
+          90.584,
+          122.356
+        ],
+        "outline_mm": [
+          101.8,
+          138.4,
+          1.94
+        ],
         "interface": "8-bit parallel direct-drive (no internal TCON/IT8951)",
         "fpc_pin_count": 34,
         "fpc_pitch_mm": 0.5,
@@ -58,7 +68,10 @@
           "manufacturer": "Texas Instruments",
           "i2c_address_7bit": "0x68",
           "i2c_address_7bit_alt_factory": "0x48",
-          "vin_range_v": [3.0, 6.0],
+          "vin_range_v": [
+            3.0,
+            6.0
+          ],
           "vin_full_200ma_min_v": 3.6,
           "tps651851_compatibility": "Compatible rail set (VPOS->VSH, VNEG->VSL, VDDH->VGH, VEE->VGL, VCOM->VCOM); exact panel glass rail targets/currents open_for_sample_receipt"
         },
@@ -187,7 +200,10 @@
             "voltage_v": 3.3,
             "voltage_min_v": 2.7,
             "voltage_max_v": 3.5,
-            "ic_abs_range_v": [2.65, 4.7],
+            "ic_abs_range_v": [
+              2.65,
+              4.7
+            ],
             "typ_current_ma": 15.0,
             "max_current_ma": 18.0,
             "deep_sleep_current_ua": 2.0,
@@ -218,8 +234,14 @@
           {
             "name": "Cool 1",
             "led_count": 7,
-            "anode_pins": [1, 2],
-            "cathode_pins": [5, 6],
+            "anode_pins": [
+              1,
+              2
+            ],
+            "cathode_pins": [
+              5,
+              6
+            ],
             "string_topology": "open_for_sample_receipt",
             "vf_v": "open_for_sample_receipt",
             "if_max_ma": "open_for_sample_receipt"
@@ -227,8 +249,12 @@
           {
             "name": "Warm 1",
             "led_count": 6,
-            "anode_pins": [3],
-            "cathode_pins": [4],
+            "anode_pins": [
+              3
+            ],
+            "cathode_pins": [
+              4
+            ],
             "string_topology": "open_for_sample_receipt",
             "vf_v": "open_for_sample_receipt",
             "if_max_ma": "open_for_sample_receipt"
@@ -262,7 +288,7 @@
       "manufacturer": "Shenzhen Feasycom Co., Ltd.",
       "chipset": "Qualcomm QCC5181",
       "qty1_buy_verified": true,
-      "qty1_unit_price_usd": 13.90,
+      "qty1_unit_price_usd": 13.9,
       "qty1_buy_urls": [
         "https://www.feasystore.com/product/fsc-bt1058/",
         "https://www.aliexpress.com/store/5145059",
@@ -271,7 +297,7 @@
       "evaluated_alternate_mpn": "FSC-BT1038A",
       "evaluated_alternate_details": {
         "chipset": "Qualcomm QCC3083 (BT 5.4)",
-        "qty1_unit_price_usd": 10.90,
+        "qty1_unit_price_usd": 10.9,
         "qty1_url": "https://www.feasystore.com/product/fsc-bt1038a/",
         "package_note": "52-pin 13.0 x 26.9 mm stamp; advertises LDAC + aptX Lossless + aptX Adaptive + LC3 (FSC-BT1038B QCC3084 omits LDAC). Kept secondary vs flagship QCC5181 S5 Gen 2 wider voltage margins and Class 1 +15 dBm TX."
       },
@@ -283,7 +309,11 @@
       "package": {
         "pin_count": 52,
         "type": "Castellated stamp module (LGA/edge pads)",
-        "dimensions_mm": [13.0, 26.9, 2.2],
+        "dimensions_mm": [
+          13.0,
+          26.9,
+          2.2
+        ],
         "pad_pitch_mm": 1.0,
         "msl": "MSL 3"
       },
@@ -360,10 +390,26 @@
         }
       },
       "firmware_codec_status": {
-        "sink_mode_default_supported": ["SBC", "AAC", "aptX", "aptX-HD", "LDAC"],
-        "sink_mode_license_required": ["aptX Adaptive", "aptX Lossless", "cVc"],
-        "sink_mode_unsupported": ["aptX-LL"],
-        "source_mode_supported": ["SBC", "aptX", "aptX-HD"],
+        "sink_mode_default_supported": [
+          "SBC",
+          "AAC",
+          "aptX",
+          "aptX-HD",
+          "LDAC"
+        ],
+        "sink_mode_license_required": [
+          "aptX Adaptive",
+          "aptX Lossless",
+          "cVc"
+        ],
+        "sink_mode_unsupported": [
+          "aptX-LL"
+        ],
+        "source_mode_supported": [
+          "SBC",
+          "aptX",
+          "aptX-HD"
+        ],
         "at_command_set_gap": "AT+A2DPCFG in AT Command Set V1.0.1 exposes AAC/APTX/APTX-LL/APTX-HD/APTX-AD/LDAC but does not yet list an aptX Lossless toggle bit; confirm licensed firmware build with Feasycom (or evaluate FSC-BT1038A) before Phase 4/5"
       },
       "dnp_bypass_fallback": {
@@ -388,7 +434,7 @@
       "module_name": "Pcam 5C (5 MP Fixed-Focus Color Camera Module)",
       "image_sensor": "OmniVision OV5640",
       "qty1_buy_verified": true,
-      "qty1_unit_price_usd": 55.00,
+      "qty1_unit_price_usd": 55.0,
       "qty1_buy_urls": [
         "https://www.digikey.com/en/products/detail/digilent-inc/410-358/8111762",
         "https://www.mouser.com/ProductDetail/Digilent/410-358",
@@ -402,7 +448,14 @@
       ],
       "ra8p1_vin0_isp_audit": {
         "hardware_bayer_isp_present": false,
-        "vin0_supported_operations": ["MIPI CSI-2 capture", "Pre-clipping", "2x/3x scaling", "YCbCr-422 <-> RGB CSC", "RGB -> ARGB", "RAW8 passthrough"],
+        "vin0_supported_operations": [
+          "MIPI CSI-2 capture",
+          "Pre-clipping",
+          "2x/3x scaling",
+          "YCbCr-422 <-> RGB CSC",
+          "RGB -> ARGB",
+          "RAW8 passthrough"
+        ],
         "implication": "Raw Bayer sensors (IMX219, RPi Cam 3 IMX708) require CPU software demosaic/AE/AWB (Simple ISP) and NDA Sony PDAF init tables; OV5640 onboard ISP is architecturally optimal for bare-metal/RTOS RA8P1.",
         "alternatives_evaluated": [
           "Leopard Imaging LI-OV5640-MIPI-AF ($60 DK 2289-LI-OV5640-MIPI-AF-ND, AF OV5640, rejected due to 24-pin FPC + 4 separate rails + no onboard osc)",
@@ -539,7 +592,7 @@
         "shutdown_current_per_ch_ua": 5.0,
         "noise_density_nv_rthz": 2.8,
         "integrated_noise_20hz_20khz_uvrms": {
-          "single_ended_g1": 0.40,
+          "single_ended_g1": 0.4,
           "balanced_btl_g1": 0.56
         },
         "max_output_current_ma": "+145 / -130",
@@ -578,15 +631,24 @@
             "vrms_diff": 6.93,
             "i_leg_peak_ma": 306.2,
             "i_per_buf_peak_ma": 153.1,
-            "amp_heat_sine_w": 4.10,
+            "amp_heat_sine_w": 4.1,
             "amp_heat_music_10db_w": 1.72,
             "note": "Continuous 0 dBFS sine dissipates 0.49 W/IC (Tj=95 C < 150 C) and triggers thermal foldback to +/-5V if enclosure approaches thermal ceiling; 10 dB crest music runs <= 54 C at 35 C ambient (R_theta_ca 4.5-5.0 K/W)."
           },
           "load_300ohm": {
             "rails_v": 12.0,
-            "target_power_mw_per_ch": [400.0, 500.0],
-            "vrms_diff": [10.95, 12.25],
-            "i_leg_peak_ma": [51.6, 57.7]
+            "target_power_mw_per_ch": [
+              400.0,
+              500.0
+            ],
+            "vrms_diff": [
+              10.95,
+              12.25
+            ],
+            "i_leg_peak_ma": [
+              51.6,
+              57.7
+            ]
           }
         },
         "rejected_alternatives": [
@@ -595,6 +657,34 @@
           "LME49600TS/NOPB: $11.54/ea ($92 for 8x), large DDPAK-5 footprint, 7.3-13.2 mA Iq",
           "Standalone OPA1622 / INA1620: 130 mA peak current limits 32 ohm BTL to 0.27 W/ch"
         ]
+      }
+    },
+    "microphone_and_trrs_adc": {
+      "role": "Dual-channel low-noise audio capture: 3.5mm CTIA TRRS headset microphone + on-board IP57 analog differential MEMS microphone",
+      "adc": {
+        "mpn": "TLV320ADC5120IRTER",
+        "manufacturer": "Texas Instruments",
+        "package": "WQFN-20 (3x3mm, RTE0020A)",
+        "i2c_address_7bit": "0x4E",
+        "dynamic_range_db": 120,
+        "max_fs_khz": 768,
+        "qty1_unit_price_usd": 6.26,
+        "dk_stock": 5134
+      },
+      "onboard_mems_mic": {
+        "mpn": "IM73A135V01XTSA1",
+        "manufacturer": "Infineon Technologies",
+        "package": "PG-LLGA-5-2 (4.0x3.0x1.2mm)",
+        "snr_dba": 73,
+        "aop_dbspl": 135,
+        "qty1_unit_price_usd": 2.71,
+        "power_ldo_mpn": "TPS7A2025PDBVR"
+      },
+      "jack_3v5_trrs": {
+        "mpn": "SJ-43516-SMT-TR",
+        "manufacturer": "Same Sky",
+        "standard": "4-conductor CTIA (Tip=L, Ring1=R, Ring2=GND, Sleeve=MIC)",
+        "qty1_unit_price_usd": 1.54
       }
     }
   },
@@ -622,6 +712,12 @@
       "bus_voltage_v": 3.3,
       "max_freq_khz": 400,
       "notes": "Controls VPOS/VNEG/VDDH/VEE/VCOM sequencing and thermistor readback"
+    },
+    {
+      "device": "TLV320ADC5120IRTER (Audio ADC)",
+      "i2c_address_7bit": "0x4E",
+      "bus": "I2C_SENS (via TCA9517A)",
+      "bus_voltage_v": 3.3
     }
   ]
 }

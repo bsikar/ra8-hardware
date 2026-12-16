@@ -29,11 +29,12 @@ SHEETS = [
 ]
 
 REFDES_RANGES: dict[str, tuple[int, int]] = {
-    "U": (400, 449),
+    "U": (400, 459),
+    "MK": (400, 409),
     "K": (400, 409),
     "Q": (400, 419),
-    "D": (400, 429),
-    "C": (400, 499),
+    "D": (400, 439),
+    "C": (400, 519),
     "R": (400, 599),
     "L": (400, 419),
     "FB": (400, 419),
@@ -115,7 +116,7 @@ def parse_symbol_props(block: str) -> dict[str, str]:
 
 
 def check_refdes(ref: str) -> None:
-    m = re.match(r"^(#PWR|#FLG|FB|TP|[UKQDCRLJVXY])(\d+)$", ref)
+    m = re.match(r"^(#PWR|#FLG|MK|FB|TP|[UKQDCRLJVXY])(\d+)$", ref)
     assert m, f"Invalid Phase 4 RefDes format: {ref!r}"
     prefix, num_s = m.group(1), m.group(2)
     num = int(num_s)
@@ -290,8 +291,9 @@ def main() -> int:
     assert dig_p2n[("U400", "28")] == "USB_HUB_P2_DM", "XU316 USB DM mismatch"
     assert dig_p2n[("U400", "29")] == "USB_HUB_P2_DP", "XU316 USB DP mismatch"
     # MAJ-2: XU316 I2S must use three true 1-bit ports (X1D10=13, X1D11=14, X1D22=39), NOT 4-bit port 4D (33/35/36)
-    assert dig_p2n[("U400", "13")] == "/XU_I2S_BCK", f"XU_I2S_BCK must be on U400.13 (X1D10), got {dig_p2n.get(('U400','13'))}"
-    assert dig_p2n[("U400", "14")] == "/XU_I2S_LRCK", f"XU_I2S_LRCK must be on U400.14 (X1D11), got {dig_p2n.get(('U400','14'))}"
+    assert dig_p2n[("U400", "13")] == "XU_I2S_BCK", f"XU_I2S_BCK must be on U400.13 (X1D10), got {dig_p2n.get(('U400','13'))}"
+    assert dig_p2n[("U400", "14")] == "XU_I2S_LRCK", f"XU_I2S_LRCK must be on U400.14 (X1D11), got {dig_p2n.get(('U400','14'))}"
+    assert dig_p2n[("U400", "9")] == "AUDIO_ADC_DATA", f"AUDIO_ADC_DATA must be on U400.9 (X1D00), got {dig_p2n.get(('U400','9'))}"
     assert dig_p2n[("U400", "39")] == "/XU_I2S_DATA", f"XU_I2S_DATA must be on U400.39 (X1D22), got {dig_p2n.get(('U400','39'))}"
     for old_pin in ("33", "35", "36"):
         assert dig_p2n.get(("U400", old_pin), "").startswith("unconnected-"), f"XU316 4-bit pin {old_pin} must be NC"
@@ -410,9 +412,15 @@ def main() -> int:
         for nc_pin in ("12", "22"):
             assert hp_p2n[(kref, nc_pin)] != "GND", f"{kref}.{nc_pin} must bleed via 100R, not short to GND"
     assert "4x100R" in all_parts["R504"][0]["Value"]
-    # CRIT-7: SJ3-35063AG isolated switch jack
-    assert "SJ3-35063AG" in all_parts["J401"][0]["Manufacturer_Part_Number"]
-    assert hp_p2n[("J401", "5")] == "+3V3_MCU" and hp_p2n[("J401", "6")] == "/DET35_RAW"
+    # CTIA TRRS J401 (SJ-43516-SMT-TR) + TLV320ADC5120 + IM73A135V01
+    assert "SJ-43516-SMT-TR" in all_parts["J401"][0]["Manufacturer_Part_Number"]
+    assert hp_p2n[("J401", "5")] == "/DET35_RAW" and hp_p2n[("J401", "4")] == "GND"
+    assert hp_p2n[("J401", "1")] == "/HEADSET_MIC_RAW"
+    assert "TLV320ADC5120IRTER" in all_parts["U450"][0]["Manufacturer_Part_Number"]
+    assert "IM73A135V01XTSA1" in all_parts["MK400"][0]["Manufacturer_Part_Number"]
+    assert "TPS7A2025PDBVR" in all_parts["U451"][0]["Manufacturer_Part_Number"]
+    assert hp_p2n[("U450", "6")] == "Net-(U450-SDOUT)" and "AUDIO_ADC_DATA" in hp_nets
+    assert hp_p2n[("U450", "11")] == "AUDIO_ADC_INT_N"
     assert "NBA1-24-001" in all_parts["J402"][0]["Manufacturer_Part_Number"]
     # MAJ-1: LM339 + BAT54S biased window detector
     assert "LM339PWR" in all_parts["U441"][0]["Manufacturer_Part_Number"]

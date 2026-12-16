@@ -1,0 +1,1185 @@
+{
+  "schema_version": "2.5.0",
+  "source_pcb": "ereader/ereader_rev1.kicad_pcb",
+  "coordinate_system": {
+    "kicad": "Origin (0,0) top-left, +X right, +Y down, mm",
+    "kicad_step": "Origin (0,0,0) at KiCad (0,0) B.Cu surface; X_step = X_kicad in [0,112], Y_step = -Y_kicad in [-154,0], Z_step = 0 (B.Cu) .. +1.60 (F.Cu), mm",
+    "cad": "V2.5 Datum: Ry(180 deg); X_cad = 56.0 - X_kicad, Y_cad = 77.0 - Y_kicad, F.Cu facing -Z at Z=16.00 mm, B.Cu facing +Z at Z=17.60 mm, +Z front display, -Z rear aluminum chassis, mm"
+  },
+  "board": {
+    "width_mm": 112.0,
+    "height_mm": 154.0,
+    "thickness_mm": 1.6,
+    "corner_radius_mm": 2.0
+  },
+  "display_module": {
+    "mpn": "VD1405-FOH (ED060KHE)",
+    "outline_mm": [
+      101.8,
+      138.4,
+      1.94
+    ],
+    "active_area_mm": [
+      90.584,
+      122.356
+    ],
+    "cad_center_xy_mm": [
+      0.0,
+      -6.2
+    ]
+  },
+  "battery_pack": {
+    "topology": "2S1P",
+    "nominal_capacity_mah": 3500.0,
+    "dimensions_mm": [
+      86.0,
+      62.0,
+      8.5
+    ],
+    "cad_center_xy_mm": [
+      2.0,
+      -0.5
+    ]
+  },
+  "thermal_spec": {
+    "r_theta_ca_k_per_w": 4.8,
+    "max_continuous_case_temp_c": 55.0,
+    "tim_pad_thickness_mm": 1.0
+  },
+  "mounting_holes": [
+    {
+      "ref": "MH1",
+      "value": "MountingHole_2.7mm_M2.5",
+      "footprint": "MountingHole_2.7mm_M2.5",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        4.0,
+        4.0
+      ],
+      "cad_xy_mm": [
+        52.0,
+        73.0
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 1.025,
+        "x_max": 6.975,
+        "y_min": 1.025,
+        "y_max": 6.975,
+        "w": 5.95,
+        "h": 5.95
+      }
+    },
+    {
+      "ref": "MH2",
+      "value": "MountingHole_2.7mm_M2.5",
+      "footprint": "MountingHole_2.7mm_M2.5",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        108.0,
+        4.0
+      ],
+      "cad_xy_mm": [
+        -52.0,
+        73.0
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 105.025,
+        "x_max": 110.975,
+        "y_min": 1.025,
+        "y_max": 6.975,
+        "w": 5.95,
+        "h": 5.95
+      }
+    },
+    {
+      "ref": "MH3",
+      "value": "MountingHole_2.7mm_M2.5",
+      "footprint": "MountingHole_2.7mm_M2.5",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        4.0,
+        150.0
+      ],
+      "cad_xy_mm": [
+        52.0,
+        -73.0
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 1.025,
+        "x_max": 6.975,
+        "y_min": 147.025,
+        "y_max": 152.975,
+        "w": 5.95,
+        "h": 5.95
+      }
+    },
+    {
+      "ref": "MH4",
+      "value": "MountingHole_2.7mm_M2.5",
+      "footprint": "MountingHole_2.7mm_M2.5",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        108.0,
+        150.0
+      ],
+      "cad_xy_mm": [
+        -52.0,
+        -73.0
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 105.025,
+        "x_max": 110.975,
+        "y_min": 147.025,
+        "y_max": 152.975,
+        "w": 5.95,
+        "h": 5.95
+      }
+    }
+  ],
+  "io_ports": [
+    {
+      "ref": "J200",
+      "value": "12401610E4#2A",
+      "footprint": "USB_C_Receptacle_Amphenol_12401610E4-2A",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        14.0,
+        148.0
+      ],
+      "cad_xy_mm": [
+        42.0,
+        -71.0
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 8.585,
+        "x_max": 19.415,
+        "y_min": 142.105,
+        "y_max": 153.755,
+        "w": 10.83,
+        "h": 11.65
+      }
+    },
+    {
+      "ref": "J401",
+      "value": "SJ-43516-SMT-TR",
+      "footprint": "SJ-43516-SMT-TR",
+      "layer": "F.Cu",
+      "barrel_centerline_z_cad_mm": 13.45,
+      "kicad_xy_mm": [
+        76.0,
+        152.0
+      ],
+      "cad_xy_mm": [
+        -20.0,
+        -75.0
+      ],
+      "rotation_deg": 90.0,
+      "kicad_bbox_mm": {
+        "x_min": 70.72,
+        "x_max": 81.28,
+        "y_min": 133.23,
+        "y_max": 154.77,
+        "w": 10.55,
+        "h": 21.55
+      }
+    },
+    {
+      "ref": "J402",
+      "value": "NBA1-24-001",
+      "footprint": "NBA1-24-001",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        96.0,
+        150.4
+      ],
+      "cad_xy_mm": [
+        -40.0,
+        -73.4
+      ],
+      "rotation_deg": 180.0,
+      "kicad_bbox_mm": {
+        "x_min": 90.625,
+        "x_max": 101.375,
+        "y_min": 131.375,
+        "y_max": 154.175,
+        "w": 10.75,
+        "h": 22.8
+      }
+    },
+    {
+      "ref": "J100",
+      "value": "DM3AT-SF-PEJM5",
+      "footprint": "DM3ATSFPEJM5",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        10.5,
+        58.0
+      ],
+      "cad_xy_mm": [
+        45.5,
+        19.0
+      ],
+      "rotation_deg": -90.0,
+      "kicad_bbox_mm": {
+        "x_min": 0.813,
+        "x_max": 20.187,
+        "y_min": 49.625,
+        "y_max": 66.375,
+        "w": 19.374,
+        "h": 16.75
+      }
+    },
+    {
+      "ref": "MK400",
+      "value": "IM73A135V01XTSA1",
+      "footprint": "Infineon_IM73A135V01_LGA5",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        66.5,
+        151.8
+      ],
+      "cad_xy_mm": [
+        -10.5,
+        -74.8
+      ],
+      "acoustic_port_kicad_xy_mm": [
+        65.82,
+        151.8
+      ],
+      "acoustic_port_cad_xy_mm": [
+        -9.82,
+        -74.8
+      ],
+      "rotation_deg": 90.0,
+      "kicad_bbox_mm": {
+        "x_min": 64.22,
+        "x_max": 68.78,
+        "y_min": 149.9,
+        "y_max": 153.7,
+        "w": 4.55,
+        "h": 3.8
+      }
+    }
+  ],
+  "buttons": [
+    {
+      "ref": "SW300",
+      "value": "EVQP7A01P",
+      "footprint": "SW_SPST_EVQP7A",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        2.25,
+        79.0
+      ],
+      "cad_xy_mm": [
+        53.75,
+        -2.0
+      ],
+      "rotation_deg": -90.0,
+      "kicad_bbox_mm": {
+        "x_min": -0.125,
+        "x_max": 3.975,
+        "y_min": 76.225,
+        "y_max": 81.775,
+        "w": 4.1,
+        "h": 5.55
+      }
+    },
+    {
+      "ref": "SW301",
+      "value": "EVQP7A01P",
+      "footprint": "SW_SPST_EVQP7A",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        2.25,
+        85.5
+      ],
+      "cad_xy_mm": [
+        53.75,
+        -8.5
+      ],
+      "rotation_deg": -90.0,
+      "kicad_bbox_mm": {
+        "x_min": -0.125,
+        "x_max": 3.975,
+        "y_min": 82.725,
+        "y_max": 88.275,
+        "w": 4.1,
+        "h": 5.55
+      }
+    },
+    {
+      "ref": "SW302",
+      "value": "EVQP7A01P",
+      "footprint": "SW_SPST_EVQP7A",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        2.25,
+        92.0
+      ],
+      "cad_xy_mm": [
+        53.75,
+        -15.0
+      ],
+      "rotation_deg": -90.0,
+      "kicad_bbox_mm": {
+        "x_min": -0.125,
+        "x_max": 3.975,
+        "y_min": 89.225,
+        "y_max": 94.775,
+        "w": 4.1,
+        "h": 5.55
+      }
+    },
+    {
+      "ref": "SW303",
+      "value": "EVQP7A01P",
+      "footprint": "SW_SPST_EVQP7A",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        2.25,
+        98.5
+      ],
+      "cad_xy_mm": [
+        53.75,
+        -21.5
+      ],
+      "rotation_deg": -90.0,
+      "kicad_bbox_mm": {
+        "x_min": -0.125,
+        "x_max": 3.975,
+        "y_min": 95.725,
+        "y_max": 101.275,
+        "w": 4.1,
+        "h": 5.55
+      }
+    },
+    {
+      "ref": "SW304",
+      "value": "EVQP7A01P",
+      "footprint": "SW_SPST_EVQP7A",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        2.25,
+        105.0
+      ],
+      "cad_xy_mm": [
+        53.75,
+        -28.0
+      ],
+      "rotation_deg": -90.0,
+      "kicad_bbox_mm": {
+        "x_min": -0.125,
+        "x_max": 3.975,
+        "y_min": 102.225,
+        "y_max": 107.775,
+        "w": 4.1,
+        "h": 5.55
+      }
+    },
+    {
+      "ref": "SW305",
+      "value": "EVQP7A01P",
+      "footprint": "SW_SPST_EVQP7A",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        2.25,
+        138.5
+      ],
+      "cad_xy_mm": [
+        53.75,
+        -61.5
+      ],
+      "rotation_deg": -90.0,
+      "kicad_bbox_mm": {
+        "x_min": -0.125,
+        "x_max": 3.975,
+        "y_min": 135.725,
+        "y_max": 141.275,
+        "w": 4.1,
+        "h": 5.55
+      }
+    }
+  ],
+  "fpc_connectors": [
+    {
+      "ref": "J300",
+      "value": "FH34SRJ-34S-0.5SH(50)",
+      "footprint": "Hirose_FH34S-34S-0.5SH_1x34_P0.5mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        38.5,
+        4.8
+      ],
+      "cad_xy_mm": [
+        17.5,
+        72.2
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 27.825,
+        "x_max": 49.175,
+        "y_min": 2.425,
+        "y_max": 7.325,
+        "w": 21.35,
+        "h": 4.9
+      }
+    },
+    {
+      "ref": "J301",
+      "value": "FH34SRJ-10S-0.5SH(50)",
+      "footprint": "Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        54.5,
+        4.8
+      ],
+      "cad_xy_mm": [
+        1.5,
+        72.2
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 49.825,
+        "x_max": 59.175,
+        "y_min": 2.425,
+        "y_max": 7.325,
+        "w": 9.35,
+        "h": 4.9
+      }
+    },
+    {
+      "ref": "J302",
+      "value": "FH34SRJ-6S-0.5SH(50)",
+      "footprint": "Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        64.5,
+        4.8
+      ],
+      "cad_xy_mm": [
+        -8.5,
+        72.2
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 60.825,
+        "x_max": 68.175,
+        "y_min": 2.425,
+        "y_max": 7.325,
+        "w": 7.35,
+        "h": 4.9
+      }
+    },
+    {
+      "ref": "J304",
+      "value": "1-1734248-5",
+      "footprint": "TE_1-1734248-5_1x15_P1.0mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        40.0,
+        38.5
+      ],
+      "cad_xy_mm": [
+        16.0,
+        38.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 28.975,
+        "x_max": 51.025,
+        "y_min": 35.075,
+        "y_max": 41.525,
+        "w": 22.05,
+        "h": 6.45
+      }
+    }
+  ],
+  "optical_and_sensors": [
+    {
+      "ref": "D306",
+      "value": "XQEAWT-4000K-1A",
+      "footprint": "LED_Cree-XQ",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        81.5,
+        37.5
+      ],
+      "cad_xy_mm": [
+        -25.5,
+        39.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 80.375,
+        "x_max": 82.625,
+        "y_min": 36.375,
+        "y_max": 38.625,
+        "w": 2.25,
+        "h": 2.25
+      }
+    },
+    {
+      "ref": "U321",
+      "value": "OPT4001DTSR",
+      "footprint": "TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm",
+      "layer": "B.Cu",
+      "kicad_xy_mm": [
+        75.0,
+        8.0
+      ],
+      "cad_xy_mm": [
+        -19.0,
+        69.0
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 73.475,
+        "x_max": 76.475,
+        "y_min": 6.725,
+        "y_max": 9.275,
+        "w": 3.0,
+        "h": 2.55
+      }
+    },
+    {
+      "ref": "U322",
+      "value": "DRV5032FADBZR",
+      "footprint": "SOT-23",
+      "layer": "B.Cu",
+      "kicad_xy_mm": [
+        4.5,
+        72.0
+      ],
+      "cad_xy_mm": [
+        51.5,
+        5.0
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 2.545,
+        "x_max": 6.455,
+        "y_min": 70.275,
+        "y_max": 73.725,
+        "w": 3.91,
+        "h": 3.45
+      }
+    }
+  ],
+  "rf_modules": [
+    {
+      "ref": "U309",
+      "value": "ESP32-C6-WROOM-1-N8",
+      "footprint": "XCVR_ESP32-C6-WROOM-1-N8",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        17.5,
+        14.5
+      ],
+      "cad_xy_mm": [
+        38.5,
+        62.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 7.3,
+        "x_max": 27.275,
+        "y_min": 1.475,
+        "y_max": 27.525,
+        "w": 19.975,
+        "h": 26.05
+      }
+    },
+    {
+      "ref": "U405",
+      "value": "FSC-BT1058",
+      "footprint": "FSC-BT1058",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        93.0,
+        20.8
+      ],
+      "cad_xy_mm": [
+        -37.0,
+        56.2
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 81.44,
+        "x_max": 104.56,
+        "y_min": 2.19,
+        "y_max": 35.325,
+        "w": 23.12,
+        "h": 33.135
+      }
+    }
+  ],
+  "thermal_zone_ics": [
+    {
+      "ref": "U429",
+      "value": "BUF634AIDR",
+      "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        62.5,
+        109.5
+      ],
+      "cad_xy_mm": [
+        -6.5,
+        -32.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 58.775,
+        "x_max": 66.225,
+        "y_min": 106.64,
+        "y_max": 112.225,
+        "w": 7.45,
+        "h": 5.585
+      }
+    },
+    {
+      "ref": "U430",
+      "value": "BUF634AIDR",
+      "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        71.5,
+        109.5
+      ],
+      "cad_xy_mm": [
+        -15.5,
+        -32.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 67.775,
+        "x_max": 75.225,
+        "y_min": 106.64,
+        "y_max": 112.225,
+        "w": 7.45,
+        "h": 5.585
+      }
+    },
+    {
+      "ref": "U431",
+      "value": "BUF634AIDR",
+      "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        80.5,
+        109.5
+      ],
+      "cad_xy_mm": [
+        -24.5,
+        -32.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 76.775,
+        "x_max": 84.225,
+        "y_min": 106.64,
+        "y_max": 112.225,
+        "w": 7.45,
+        "h": 5.585
+      }
+    },
+    {
+      "ref": "U432",
+      "value": "BUF634AIDR",
+      "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        89.803,
+        115.092
+      ],
+      "cad_xy_mm": [
+        -33.803,
+        -38.092
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 86.078,
+        "x_max": 93.528,
+        "y_min": 112.232,
+        "y_max": 117.817,
+        "w": 7.45,
+        "h": 5.585
+      }
+    },
+    {
+      "ref": "U433",
+      "value": "BUF634AIDR",
+      "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        62.5,
+        116.5
+      ],
+      "cad_xy_mm": [
+        -6.5,
+        -39.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 58.775,
+        "x_max": 66.225,
+        "y_min": 113.64,
+        "y_max": 119.225,
+        "w": 7.45,
+        "h": 5.585
+      }
+    },
+    {
+      "ref": "U434",
+      "value": "BUF634AIDR",
+      "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        71.5,
+        116.5
+      ],
+      "cad_xy_mm": [
+        -15.5,
+        -39.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 67.775,
+        "x_max": 75.225,
+        "y_min": 113.64,
+        "y_max": 119.225,
+        "w": 7.45,
+        "h": 5.585
+      }
+    },
+    {
+      "ref": "U435",
+      "value": "BUF634AIDR",
+      "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        80.5,
+        116.5
+      ],
+      "cad_xy_mm": [
+        -24.5,
+        -39.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 76.775,
+        "x_max": 84.225,
+        "y_min": 113.64,
+        "y_max": 119.225,
+        "w": 7.45,
+        "h": 5.585
+      }
+    },
+    {
+      "ref": "U436",
+      "value": "BUF634AIDR",
+      "footprint": "SOIC-8_3.9x4.9mm_P1.27mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        98.3,
+        116.5
+      ],
+      "cad_xy_mm": [
+        -42.3,
+        -39.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 94.575,
+        "x_max": 102.025,
+        "y_min": 113.64,
+        "y_max": 119.225,
+        "w": 7.45,
+        "h": 5.585
+      }
+    },
+    {
+      "ref": "U437",
+      "value": "LT8582EDKD#TRPBF",
+      "footprint": "DFN-24-1EP_4x7mm_P0.5mm_EP2.64x6.44mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        101.0,
+        105.0
+      ],
+      "cad_xy_mm": [
+        -45.0,
+        -28.0
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 98.02,
+        "x_max": 103.525,
+        "y_min": 101.175,
+        "y_max": 108.825,
+        "w": 5.505,
+        "h": 7.65
+      }
+    },
+    {
+      "ref": "U213",
+      "value": "BQ25798RQMR",
+      "footprint": "Texas_RQM0029A_VQFN-29_4x4mm_P0.4mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        35.5,
+        120.5
+      ],
+      "cad_xy_mm": [
+        20.5,
+        -43.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 32.648,
+        "x_max": 37.975,
+        "y_min": 118.025,
+        "y_max": 122.975,
+        "w": 5.327,
+        "h": 4.95
+      }
+    }
+  ],
+  "major_ics_and_tall_parts": [
+    {
+      "ref": "U1",
+      "value": "R7KA8P1KFLCAC#UC0",
+      "footprint": "BGA289C65P17X17_1200X1200X138",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        49.0,
+        74.0
+      ],
+      "cad_xy_mm": [
+        7.0,
+        3.0
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 41.975,
+        "x_max": 56.025,
+        "y_min": 66.975,
+        "y_max": 81.025,
+        "w": 14.05,
+        "h": 14.05
+      }
+    },
+    {
+      "ref": "U100",
+      "value": "AS4C16M32SC-7TIN",
+      "footprint": "SOP50P1176X120-86N",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        70.5,
+        74.0
+      ],
+      "cad_xy_mm": [
+        -14.5,
+        3.0
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 63.85,
+        "x_max": 77.15,
+        "y_min": 62.515,
+        "y_max": 85.485,
+        "w": 13.3,
+        "h": 22.97
+      }
+    },
+    {
+      "ref": "U101",
+      "value": "S28HL01GTFPBHI030",
+      "footprint": "BGA-24_8x8mm_Layout5x5_P1.0mm",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        34.0,
+        65.0
+      ],
+      "cad_xy_mm": [
+        22.0,
+        12.0
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 28.975,
+        "x_max": 39.025,
+        "y_min": 59.975,
+        "y_max": 70.025,
+        "w": 10.05,
+        "h": 10.05
+      }
+    },
+    {
+      "ref": "J201",
+      "value": "2S_LIPO_PACK",
+      "footprint": "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        6.0,
+        113.5
+      ],
+      "cad_xy_mm": [
+        50.0,
+        -36.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 3.025,
+        "x_max": 16.475,
+        "y_min": 110.625,
+        "y_max": 117.425,
+        "w": 13.45,
+        "h": 6.8
+      }
+    },
+    {
+      "ref": "J1",
+      "value": "20021121-00010T4LF",
+      "footprint": "PinHeader_2x05_P1.27mm_Vertical_SMD",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        33.5,
+        89.0
+      ],
+      "cad_xy_mm": [
+        22.5,
+        -12.0
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 29.185,
+        "x_max": 37.815,
+        "y_min": 85.295,
+        "y_max": 92.705,
+        "w": 8.63,
+        "h": 7.41
+      }
+    },
+    {
+      "ref": "K400",
+      "value": "G6K-2F-Y DC3",
+      "footprint": "Relay_DPDT_Omron_G6K-2F-Y",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        63.5,
+        125.5
+      ],
+      "cad_xy_mm": [
+        -7.5,
+        -48.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 58.825,
+        "x_max": 68.175,
+        "y_min": 120.225,
+        "y_max": 130.775,
+        "w": 9.35,
+        "h": 10.55
+      }
+    },
+    {
+      "ref": "K401",
+      "value": "G6K-2F-Y DC3",
+      "footprint": "Relay_DPDT_Omron_G6K-2F-Y",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        74.5,
+        125.5
+      ],
+      "cad_xy_mm": [
+        -18.5,
+        -48.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 69.825,
+        "x_max": 79.175,
+        "y_min": 120.225,
+        "y_max": 130.775,
+        "w": 9.35,
+        "h": 10.55
+      }
+    },
+    {
+      "ref": "K402",
+      "value": "G6K-2F-Y DC3",
+      "footprint": "Relay_DPDT_Omron_G6K-2F-Y",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        85.5,
+        125.5
+      ],
+      "cad_xy_mm": [
+        -29.5,
+        -48.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 80.825,
+        "x_max": 90.175,
+        "y_min": 120.225,
+        "y_max": 130.775,
+        "w": 9.35,
+        "h": 10.55
+      }
+    },
+    {
+      "ref": "K403",
+      "value": "G6K-2F-Y DC3",
+      "footprint": "Relay_DPDT_Omron_G6K-2F-Y",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        96.5,
+        125.5
+      ],
+      "cad_xy_mm": [
+        -40.5,
+        -48.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 91.825,
+        "x_max": 101.175,
+        "y_min": 120.225,
+        "y_max": 130.775,
+        "w": 9.35,
+        "h": 10.55
+      }
+    },
+    {
+      "ref": "C42",
+      "value": "47u 6.3V",
+      "footprint": "CP_Elec_4x5.4",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        42.458,
+        84.313
+      ],
+      "cad_xy_mm": [
+        13.542,
+        -7.313
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 39.083,
+        "x_max": 45.833,
+        "y_min": 81.888,
+        "y_max": 86.738,
+        "w": 6.75,
+        "h": 4.85
+      }
+    },
+    {
+      "ref": "L1",
+      "value": "2.2uH",
+      "footprint": "TDK_SPM5020",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        47.5,
+        62.2
+      ],
+      "cad_xy_mm": [
+        8.5,
+        14.8
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 44.325,
+        "x_max": 50.675,
+        "y_min": 59.325,
+        "y_max": 65.075,
+        "w": 6.35,
+        "h": 5.75
+      }
+    }
+  ],
+  "pcb_step_to_cad_transform": {
+    "matrix_4x4_mm": [
+      [
+        -1.0,
+        0.0,
+        0.0,
+        56.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        77.0
+      ],
+      [
+        0.0,
+        0.0,
+        -1.0,
+        17.6
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "blender_object_transform_mm_units": {
+      "rotation_mode": "XYZ",
+      "rotation_euler_deg": [
+        0.0,
+        180.0,
+        0.0
+      ],
+      "location_mm": [
+        56.0,
+        77.0,
+        17.6
+      ],
+      "location_m": [
+        0.056,
+        0.077,
+        0.0176
+      ]
+    }
+  },
+  "enclosure_v25": {
+    "outer_dimensions_mm": [
+      123.0,
+      172.0,
+      23.3
+    ],
+    "x_range_mm": [
+      -61.5,
+      61.5
+    ],
+    "y_range_mm": [
+      -82.0,
+      90.0
+    ],
+    "z_range_mm": [
+      0.0,
+      23.3
+    ],
+    "z_midline_mm": 11.65,
+    "z_split_mm": 18.9,
+    "rf_radome_y_split_mm": 63.5,
+    "port_center_z_mm": {
+      "J200_usbc": 14.42,
+      "J401_35mm": 13.45,
+      "J402_44mm": 12.52,
+      "J100_microsd": 15.05,
+      "SW300_305_buttons": 15.1,
+      "MK400_mic_pinhole": 18.25
+    }
+  }
+}

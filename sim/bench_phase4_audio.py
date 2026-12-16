@@ -367,12 +367,69 @@ quit
     return m
 
 
+
+def _sim_trrs_mic_bias(ngspice_bin: str) -> dict[str, float]:
+    """TRRS CTIA mic bias (2.5V / 2.2k + 2.2k ECM), RF EMI LPF (1k/220p), 3-pole TRS short current, and Tip_SW detect."""
+    netlist = """
+* Phase 4.4 TRRS CTIA Mic Front-End + TRS Short Fault Safety + RF EMI LPF
+V_MBIAS mbias 0 DC 2.50
+R523 mbias hs_filt 2.2k
+R_ECM_DC hs_filt gnd_mic 2.2k
+V_AUDIO_GND gnd_mic 0 DC 0
+
+* Case 1: CTIA electret mic bias OP & RF EMI LPF (-3dB @ ~723 kHz)
+V_MIC_AC ac_raw gnd_mic DC 0 AC 1
+R_SRC ac_raw pad_s 1m
+R522 pad_s ac_filt 1k
+C494 ac_filt gnd_mic 220p
+R_LOAD ac_filt gnd_mic 10MEG
+
+* Case 2: Standard 3-pole TRS plug shorts Sleeve (node trs_short) to Ring2 GND
+R523_S mbias trs_short 2.2k
+V_PRB_S trs_short trs_g 0
+R_SHORT trs_g 0 0.05
+
+* Case 3: Tip_SW zero-loading jack detect (Vdet_unplug ~ 3.3mV, Vdet_plug = 3.30V)
+V_3V3 v33 0 DC 3.30
+R496_U v33 det_unplug 100k
+R_BLEED det_unplug 0 100
+R496_P v33 det_plug 100k
+C487_P det_plug 0 10n
+R_INV_IN det_plug 0 100MEG
+
+.op
+.ac dec 40 10 100MEG
+
+.control
+run
+op
+let hs_bias_v = v(hs_filt)
+let trs_short_ma = abs(i(V_PRB_S)) * 1000.0
+let det_unplug_v = v(det_unplug)
+let det_plug_v = v(det_plug)
+print hs_bias_v trs_short_ma det_unplug_v det_plug_v
+setplot ac1
+meas ac dc_gain_db max vdb(ac_filt)
+meas ac fc_rf_hz when vdb(ac_filt)=-3.0
+print fc_rf_hz dc_gain_db
+quit
+.endc
+.end
+"""
+    m = run_spice(ngspice_bin, "phase4_trrs_mic_bias", netlist)
+    assert 1.15 <= m["hs_bias_v"] <= 1.35, f"CTIA bias V out of range: {m}"
+    assert 1.00 <= m["trs_short_ma"] <= 1.25, f"3-pole TRS short current out of range: {m}"
+    assert 4.0e5 < m["fc_rf_hz"] < 1.0e6, f"RF LPF cutoff unexpected: {m}"
+    assert m["det_unplug_v"] < 0.02 and m["det_plug_v"] > 3.25, f"Jack detect voltages wrong: {m}"
+    return m
+
 def test_dac_iv_lpf_and_hp_amp_dc_fault(ngspice_bin: str) -> dict:
     """Exported Phase 4 SPICE verification entry point."""
     neg = _sim_tps63700_neg_rail(ngspice_bin)
     iv = _sim_dac_iv_lpf(ngspice_bin)
     dc = _sim_dc_fault_relay(ngspice_bin)
     buf = _sim_buf634a_sharing(ngspice_bin)
+    mic = _sim_trrs_mic_bias(ngspice_bin)
     return {
         "tps63700_neg_rail": {
             "vout_avg_v": neg["vout_avg"],
@@ -397,6 +454,13 @@ def test_dac_iv_lpf_and_hp_amp_dc_fault(ngspice_bin: str) -> dict:
             "p_btl_w_32ohm": buf["p_btl_w"],
             "ib1_pk_ma": buf["ib1_ma"],
             "ib2_pk_ma": buf["ib2_ma"],
+        },
+        "trrs_mic_bias_and_detect": {
+            "hs_bias_v": mic["hs_bias_v"],
+            "trs_short_ma": mic["trs_short_ma"],
+            "fc_rf_hz": mic["fc_rf_hz"],
+            "det_unplug_v": mic["det_unplug_v"],
+            "det_plug_v": mic["det_plug_v"],
         },
     }
 
