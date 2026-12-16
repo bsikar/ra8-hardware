@@ -5463,10 +5463,10 @@
 						)
 					)
 				)
-				(pin no_connect line
+				(pin passive line
 					(at 0 -2.54 90)
 					(length 0.635)
-					(name "NC"
+					(name "GND"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -5491,11 +5491,11 @@
 						)
 					)
 				)
-				(pin no_connect line
+				(pin passive line
 					(at 0 -2.54 90)
 					(length 0.635)
 					(hide yes)
-					(name "NC"
+					(name "GND"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -9355,6 +9355,73 @@
 	)
 	(symbol
 		(lib_id "power:GND")
+		(at 279.4 104.14 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e8b7a510-2b5c-44a8-b3f2-1c82d6a4f027")
+		(property "Reference" "#PWR427"
+			(at 279.4 110.49 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 279.4 109.22 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 279.4 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 279.4 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 279.4 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1"
+			(uuid "e8b7a511-2b5c-44a8-b3f2-1c82d6a4f027")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/29d11a66-d141-4e93-8408-b9f3c692a4bc"
+					(reference "#PWR427")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
 		(at 119.38 214.63 0)
 		(unit 1)
 		(body_style 1)
@@ -9768,8 +9835,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 266.7 147.32 0)
+		(lib_id "power:GND")
+		(at 266.7 147.32 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9779,7 +9846,7 @@
 		(dnp no)
 		(uuid "a220ca6c-7c98-4dd4-a90a-d9e571187f2d")
 		(property "Reference" "#PWR028"
-			(at 266.7 151.13 0)
+			(at 266.7 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9787,8 +9854,8 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "+3V3_MCU"
-			(at 266.7 143.764 0)
+		(property "Value" "GND"
+			(at 266.7 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9813,7 +9880,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
 			(at 266.7 147.32 0)
 			(hide yes)
 			(show_name no)

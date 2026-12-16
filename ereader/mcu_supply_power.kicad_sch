@@ -8706,7 +8706,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "4.7u"
 			(at 64.77 241.3062 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8715,7 +8715,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8724,7 +8724,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/3/76/1/GRM31C5C1H104JA01-01A.pdf"
+		(property "Datasheet" "https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R61A475KE15-01.pdf"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8733,7 +8733,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Description" "Murata GRM31C5C1H104JA01K; 100nF, +/-5%, 50V C0G, 1206. LT3042 SET capacitor for MIPI host 1.8V supply; CMS-013 ramp model and qualification apply."
+		(property "Description" "Murata GRM188R61A475KE15D; 4.7uF, +/-10%, 10V X5R, 0603. ADI-recommended LT3042 SET capacitor for MIPI host 1.8V supply."
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8751,7 +8751,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "GRM31C5C1H104JA01K"
+		(property "Manufacturer_Part_Number" "GRM188R61A475KE15D"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8760,7 +8760,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "DigiKey_Part_Number" "490-8335-1-ND"
+		(property "DigiKey_Part_Number" "490-10479-1-ND"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8769,7 +8769,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/murata-electronics/GRM31C5C1H104JA01K/2548138"
+		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/murata-electronics/GRM188R61A475KE15D/4905586"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)

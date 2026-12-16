@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>ereader/ereader_rev1.kicad_sch</source>
-    <date>2026-12-15T21:26:50</date>
+    <source>C:\Users\sikar\.gemini\antigravity\scratch\ra8-hardware\ereader\ereader_rev1.kicad_sch</source>
+    <date>2026-12-15T22:32:39</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -10,7 +10,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.1</rev>
         <date>2026-12-14</date>
-        <source>ereader/ereader_rev1.kicad_sch</source>
+        <source>ereader_rev1.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -28,7 +28,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.1</rev>
         <date>2026-12-14</date>
-        <source>ereader/ereader_rev1.kicad_sch</source>
+        <source>mcu_core_power.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -46,7 +46,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.1</rev>
         <date>2026-12-14</date>
-        <source>ereader/ereader_rev1.kicad_sch</source>
+        <source>mcu_supply_power.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -64,7 +64,7 @@
         <company/>
         <rev>1.0-P1.1</rev>
         <date>2026-12-14</date>
-        <source>ereader/ereader_rev1.kicad_sch</source>
+        <source>mcu_clocks_debug.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -82,7 +82,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.1</rev>
         <date>2026-12-14</date>
-        <source>ereader/ereader_rev1.kicad_sch</source>
+        <source>mcu_interfaces.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -100,7 +100,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.2</rev>
         <date>2026-12-15</date>
-        <source>ereader/ereader_rev1.kicad_sch</source>
+        <source>sdram.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -118,7 +118,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.2</rev>
         <date>2026-12-15</date>
-        <source>ereader/ereader_rev1.kicad_sch</source>
+        <source>nor_flash.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -136,7 +136,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.3</rev>
         <date>2026-12-15</date>
-        <source>ereader/ereader_rev1.kicad_sch</source>
+        <source>microsd.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -2048,27 +2048,27 @@
       </units>
     </comp>
     <comp ref="C110">
-      <value>100n</value>
-      <footprint>Capacitor_SMD:C_1206_3216Metric</footprint>
-      <datasheet>https://www.mouser.com/datasheet/3/76/1/GRM31C5C1H104JA01-01A.pdf</datasheet>
-      <description>Murata GRM31C5C1H104JA01K; 100nF, +/-5%, 50V C0G, 1206. LT3042 SET capacitor for MIPI host 1.8V supply; CMS-013 ramp model and qualification apply.</description>
+      <value>4.7u</value>
+      <footprint>Capacitor_SMD:C_0603_1608Metric</footprint>
+      <datasheet>https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R61A475KE15-01.pdf</datasheet>
+      <description>Murata GRM188R61A475KE15D; 4.7uF, +/-10%, 10V X5R, 0603. ADI-recommended LT3042 SET capacitor for MIPI host 1.8V supply.</description>
       <fields>
         <field name="Manufacturer_Name">Murata Electronics</field>
-        <field name="Manufacturer_Part_Number">GRM31C5C1H104JA01K</field>
-        <field name="DigiKey_Part_Number">490-8335-1-ND</field>
-        <field name="DigiKey_URL">https://www.digikey.com/en/products/detail/murata-electronics/GRM31C5C1H104JA01K/2548138</field>
+        <field name="Manufacturer_Part_Number">GRM188R61A475KE15D</field>
+        <field name="DigiKey_Part_Number">490-10479-1-ND</field>
+        <field name="DigiKey_URL">https://www.digikey.com/en/products/detail/murata-electronics/GRM188R61A475KE15D/4905586</field>
         <field name="Procurement_Status">In stock; recheck before purchase</field>
         <field name="Sourcing_Snapshot">2026-09-12 DigiKey Active; 68175 stock; 17wk; USD 0.52/0.316/0.2112 at qty1/10/100. Unreserved snapshot; recheck before purchase. CMS-013.</field>
         <field name="Selection_Basis">CMS-013: SET ramp capacitor. Conditional Cmin=94.715nF and I/C=0.001078V/us with 102uA plus 100nA allocation; this is not an instantaneous OUT-slew guarantee. Cold-temperature table and installed startup/leakage qualification: design/camera_storage_interfaces.md.</field>
-        <field name="Footprint">Capacitor_SMD:C_1206_3216Metric</field>
-        <field name="Datasheet">https://www.mouser.com/datasheet/3/76/1/GRM31C5C1H104JA01-01A.pdf</field>
-        <field name="Description">Murata GRM31C5C1H104JA01K; 100nF, +/-5%, 50V C0G, 1206. LT3042 SET capacitor for MIPI host 1.8V supply; CMS-013 ramp model and qualification apply.</field>
+        <field name="Footprint">Capacitor_SMD:C_0603_1608Metric</field>
+        <field name="Datasheet">https://search.murata.co.jp/Ceramy/image/img/A01X/G101/ENG/GRM188R61A475KE15-01.pdf</field>
+        <field name="Description">Murata GRM188R61A475KE15D; 4.7uF, +/-10%, 10V X5R, 0603. ADI-recommended LT3042 SET capacitor for MIPI host 1.8V supply.</field>
       </fields>
       <libsource lib="Device" part="C_Small" description="Unpolarized capacitor, small symbol"/>
       <property name="Manufacturer_Name" value="Murata Electronics"/>
-      <property name="Manufacturer_Part_Number" value="GRM31C5C1H104JA01K"/>
-      <property name="DigiKey_Part_Number" value="490-8335-1-ND"/>
-      <property name="DigiKey_URL" value="https://www.digikey.com/en/products/detail/murata-electronics/GRM31C5C1H104JA01K/2548138"/>
+      <property name="Manufacturer_Part_Number" value="GRM188R61A475KE15D"/>
+      <property name="DigiKey_Part_Number" value="490-10479-1-ND"/>
+      <property name="DigiKey_URL" value="https://www.digikey.com/en/products/detail/murata-electronics/GRM188R61A475KE15D/4905586"/>
       <property name="Procurement_Status" value="In stock; recheck before purchase"/>
       <property name="Sourcing_Snapshot" value="2026-09-12 DigiKey Active; 68175 stock; 17wk; USD 0.52/0.316/0.2112 at qty1/10/100. Unreserved snapshot; recheck before purchase. CMS-013."/>
       <property name="Selection_Basis" value="CMS-013: SET ramp capacitor. Conditional Cmin=94.715nF and I/C=0.001078V/us with 102uA plus 100nA allocation; this is not an instantaneous OUT-slew guarantee. Cold-temperature table and installed startup/leakage qualification: design/camera_storage_interfaces.md."/>
@@ -6908,9 +6908,9 @@
       </fields>
       <pins>
         <pin num="1" name="1" type="passive"/>
-        <pin num="2" name="NC" type="no_connect"/>
+        <pin num="2" name="GND" type="passive"/>
         <pin num="3" name="3" type="passive"/>
-        <pin num="4" name="NC" type="no_connect"/>
+        <pin num="4" name="GND" type="passive"/>
       </pins>
     </libpart>
   </libparts>
@@ -7016,7 +7016,6 @@
       <node ref="R150" pin="1" pintype="passive"/>
       <node ref="R2" pin="1" pintype="passive"/>
       <node ref="R3" pin="1" pintype="passive"/>
-      <node ref="R4" pin="1" pintype="passive"/>
       <node ref="R5" pin="1" pintype="passive"/>
       <node ref="R67" pin="1" pintype="passive"/>
       <node ref="R75" pin="1" pintype="passive"/>
@@ -7565,6 +7564,7 @@
       <node ref="R146" pin="2" pintype="passive"/>
       <node ref="R147" pin="2" pintype="passive"/>
       <node ref="R148" pin="2" pintype="passive"/>
+      <node ref="R4" pin="1" pintype="passive"/>
       <node ref="R6" pin="2" pintype="passive"/>
       <node ref="R74" pin="2" pintype="passive"/>
       <node ref="R94" pin="1" pintype="passive"/>
@@ -7636,6 +7636,8 @@
       <node ref="U23" pin="5" pinfunction="ILIM_5" pintype="passive"/>
       <node ref="U23" pin="8" pinfunction="GND_8" pintype="power_in"/>
       <node ref="U23" pin="11" pinfunction="GND_11" pintype="power_in"/>
+      <node ref="Y1" pin="2" pinfunction="GND_2" pintype="passive"/>
+      <node ref="Y1" pin="4" pinfunction="GND_4" pintype="passive"/>
     </net>
     <net code="102" name="HP_JACK_DET_35_N" class="Default">
       <node ref="U1" pin="P11" pinfunction="P009_P11" pintype="bidirectional"/>
@@ -8261,12 +8263,6 @@
     </net>
     <net code="271" name="unconnected-(U107E-NC-Pad12)" class="Default">
       <node ref="U107" pin="12" pinfunction="NC_12" pintype="no_connect"/>
-    </net>
-    <net code="272" name="unconnected-(Y1-NC-Pad2)" class="Default">
-      <node ref="Y1" pin="2" pinfunction="NC_2" pintype="no_connect"/>
-    </net>
-    <net code="273" name="unconnected-(Y1-NC-Pad4)" class="Default">
-      <node ref="Y1" pin="4" pinfunction="NC_4" pintype="no_connect"/>
     </net>
   </nets>
 </export>
