@@ -31,6 +31,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--parts-dir", default="", help="Directory containing @mech-enclosure per-solid STLs")
     parser.add_argument("--pcb-meshes-dir", default="", help="Optional colored PCB STL directory (manifest.json)")
+    parser.add_argument("--pcb-tex-dir", default="", help="Optional directory containing baked KiCad PCB PBR textures")
     parser.add_argument("--eink-texture", default=str(DEFAULT_EINK_TEX), help="Path to eink_screen_ui.png")
     parser.add_argument("--out-dir", required=True, help="Output directory for renders")
     parser.add_argument("--out-blend", default="", help="Optional output .blend file path")
@@ -57,6 +58,8 @@ def _match_part_role(filename: str) -> tuple[str, str]:
         return ("display_glass", "cover_glass")
     if "pcba" in fn or "pcb" in fn:
         return ("pcba", "pcb_soldermask")
+    if "kapton" in fn or "foam" in fn:
+        return ("battery_pad", "kapton_foam_barrier")
     if "battery" in fn or "lipo" in fn:
         return ("battery", "battery_lipo")
     if "tim" in fn or "thermal" in fn or "pad" in fn:
@@ -151,6 +154,7 @@ def load_assembly(
     pcb_meshes_dir: Path | None,
     eink_tex: Path,
     draft_proxy: bool,
+    pcb_tex_dir: Path | None = None,
 ) -> tuple[bpy.types.Object, dict[str, list[bpy.types.Object]], bpy.types.Object]:
     """Load all enclosure solids (or Phase A proxy) and group them by role."""
     root = bpy.data.objects.new("Enclosure_Root", None)
@@ -164,6 +168,7 @@ def load_assembly(
         "eink_active": [],
         "pcba": [],
         "battery": [],
+        "battery_pad": [],
         "tim_pad": [],
         "buttons": [],
         "microsd_door": [],
@@ -282,6 +287,8 @@ def load_assembly(
                 if stl_p.exists():
                     m = sc.make_pbr_material(f"Mat_PCB_{mat_key}", mat_key)
                     o = sc.import_stl_object(stl_p, f"PCBA_{mat_key}", 0.001, m, 32.0)
+                    if mat_key == "pcb_soldermask" and pcb_tex_dir is not None and pcb_tex_dir.exists():
+                        sc.apply_pcb_textures_to_substrate(o, pcb_tex_dir)
                     o.parent = root
                     detailed_pcb.append(o)
             if detailed_pcb:
@@ -374,13 +381,14 @@ def render_hero_rear(
     out_path: Path,
 ) -> bpy.types.Object:
     root.location = (0.0, 0.0, 0.0)
-    # V2 rear 3/4 hero: 6061-T6 aluminum unibody, 360deg charcoal RF radome cap, Pcam 5C camera+flash bezel, and +X buttons / bottom ports
-    root.rotation_euler = (math.radians(-10.0), math.pi, math.radians(-135.0))
+    # V2.5 upright rear 3/4 hero: Ry(180 deg) puts rear shell facing +Z, RF radome at +Y top,
+    # and iPhone 17e circular camera ring (+41,+42) + flush D306 flash (+25.5,+42) cleanly in top-left!
+    root.rotation_euler = (math.radians(-11.0), math.pi, math.radians(-15.0))
     target = _seat_on_floor(root, all_objs, clearance=0.004)
 
     cam = sc.create_camera_looking_at(
         "Cam_Hero_Rear",
-        location=(0.185, -0.345, target.z + 0.225),
+        location=(-0.170, -0.355, target.z + 0.220),
         target=target,
         lens_mm=58.0,
         dof_fstop=None,
@@ -414,7 +422,8 @@ def render_exploded(
         "microsd_door": (0.024, 0.0, -0.016),
         "tim_pad": (0.0, 0.0, -0.008),
         "battery": (0.0, 0.0, -0.004),
-        "pcba": (0.0, 0.0, 0.022),
+        "battery_pad": (0.0, 0.0, 0.008),
+        "pcba": (0.0, 0.0, 0.024),
         "mic_gasket": (0.0, 0.0, 0.032),
         "fasteners_pcb": (0.0, 0.0, 0.036),
         "bezel": (0.0, 0.0, 0.054),
@@ -469,7 +478,7 @@ def render_cutaway(
     cutter.hide_render = True
     cutter.hide_viewport = True
 
-    cut_roles = ("chassis", "rf_window", "bezel", "display_glass", "eink_active", "battery", "tim_pad")
+    cut_roles = ("chassis", "rf_window", "bezel", "display_glass", "eink_active", "battery", "battery_pad", "tim_pad")
     applied_mods: list[tuple[bpy.types.Object, bpy.types.Mesh]] = []
     for role in cut_roles:
         for obj in roles[role]:
@@ -567,9 +576,10 @@ def main() -> None:
 
     parts_dir = Path(args.parts_dir) if args.parts_dir else None
     pcb_dir = Path(args.pcb_meshes_dir) if args.pcb_meshes_dir else None
+    pcb_tex_dir = Path(args.pcb_tex_dir) if args.pcb_tex_dir else None
     eink_tex = Path(args.eink_texture)
 
-    root, roles, _ = load_assembly(parts_dir, pcb_dir, eink_tex, args.draft_proxy)
+    root, roles, _ = load_assembly(parts_dir, pcb_dir, eink_tex, args.draft_proxy, pcb_tex_dir=pcb_tex_dir)
     all_objs = [o for lst in roles.values() for o in lst]
 
     sc.build_cyclorama_floor(center_xy=(0.0, 0.0), floor_z=0.0, size=1.15)

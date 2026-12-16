@@ -280,6 +280,15 @@ def make_pbr_material(name: str, preset: str) -> bpy.types.Material:
         _set_input(bsdf, "Specular IOR Level", 0.22)
         _add_noise_roughness_and_bump(nt, bsdf, 0.78, 0.06, 950.0, 0.05)
 
+    elif preset == "kapton_foam_barrier":
+        # Safety #9 0.8 mm Kapton polyimide + Poron XRD battery puncture/swell barrier
+        _set_input(bsdf, "Base Color", (0.68, 0.34, 0.03, 1.0))
+        _set_input(bsdf, "Metallic", 0.08)
+        _set_input(bsdf, "Specular IOR Level", 0.55)
+        _set_input(bsdf, "Coat Weight", 0.65)
+        _set_input(bsdf, "Coat Roughness", 0.14)
+        _add_noise_roughness_and_bump(nt, bsdf, 0.28, 0.05, 520.0, 0.025)
+
     elif preset == "cover_glass":
         # Anti-glare matte-etched optical cover glass over E-Ink
         _set_input(bsdf, "Base Color", (0.98, 0.99, 1.0, 1.0))
@@ -368,6 +377,135 @@ def make_eink_screen_material(
     _set_input(bsdf, "Coat Weight", 0.18)
     _set_input(bsdf, "Coat Roughness", 0.12)
     return mat
+
+
+def _load_packed_image(image_path: Path, rel_name: str, colorspace: str = "sRGB") -> bpy.types.Image:
+    img = bpy.data.images.load(str(image_path), check_existing=True)
+    try:
+        img.colorspace_settings.name = colorspace
+    except Exception:
+        pass
+    img.pack()
+    img.filepath = f"//assets/pcb_tex/{rel_name}"
+    return img
+
+
+def make_textured_pcb_material(
+    name: str,
+    tex_dir: Path,
+    side: str,
+) -> bpy.types.Material:
+    """Create a PBR PCB substrate shader using baked KiCad Cu/Mask/SilkS maps (albedo/metal/rough/bump)."""
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    nt.nodes.clear()
+
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    uv = nt.nodes.new("ShaderNodeTexCoord")
+
+    albedo_p = tex_dir / f"pcb_{side}_albedo.png"
+    metal_p = tex_dir / f"pcb_{side}_metal.png"
+    rough_p = tex_dir / f"pcb_{side}_rough.png"
+    bump_p = tex_dir / f"pcb_{side}_bump.png"
+
+    tex_alb = nt.nodes.new("ShaderNodeTexImage")
+    tex_alb.image = _load_packed_image(albedo_p, albedo_p.name, "sRGB")
+    tex_alb.extension = "EXTEND"
+    nt.links.new(uv.outputs["UV"], tex_alb.inputs["Vector"])
+    nt.links.new(tex_alb.outputs["Color"], bsdf.inputs["Base Color"])
+
+    if metal_p.exists():
+        tex_met = nt.nodes.new("ShaderNodeTexImage")
+        tex_met.image = _load_packed_image(metal_p, metal_p.name, "Non-Color")
+        tex_met.extension = "EXTEND"
+        nt.links.new(uv.outputs["UV"], tex_met.inputs["Vector"])
+        nt.links.new(tex_met.outputs["Color"], bsdf.inputs["Metallic"])
+
+    if rough_p.exists():
+        tex_rgh = nt.nodes.new("ShaderNodeTexImage")
+        tex_rgh.image = _load_packed_image(rough_p, rough_p.name, "Non-Color")
+        tex_rgh.extension = "EXTEND"
+        nt.links.new(uv.outputs["UV"], tex_rgh.inputs["Vector"])
+        nt.links.new(tex_rgh.outputs["Color"], bsdf.inputs["Roughness"])
+
+    if bump_p.exists():
+        tex_bmp = nt.nodes.new("ShaderNodeTexImage")
+        tex_bmp.image = _load_packed_image(bump_p, bump_p.name, "Non-Color")
+        tex_bmp.extension = "EXTEND"
+        nt.links.new(uv.outputs["UV"], tex_bmp.inputs["Vector"])
+        bump = nt.nodes.new("ShaderNodeBump")
+        bump.inputs["Strength"].default_value = 0.22
+        bump.inputs["Distance"].default_value = 0.00009
+        nt.links.new(tex_bmp.outputs["Color"], bump.inputs["Height"])
+        nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
+
+    _set_input(bsdf, "Coat Weight", 0.10)
+    _set_input(bsdf, "Coat Roughness", 0.30)
+    _set_input(bsdf, "Specular IOR Level", 0.38)
+    return mat
+
+
+def apply_pcb_textures_to_substrate(
+    obj: bpy.types.Object,
+    tex_dir: Path,
+) -> bool:
+    """Project exact KiCad board UVs onto top (+Z) and bottom (-Z) substrate faces and assign baked PBR shaders."""
+    top_alb = tex_dir / "pcb_top_albedo.png"
+    bot_alb = tex_dir / "pcb_bottom_albedo.png"
+    if not (top_alb.exists() and bot_alb.exists()):
+        return False
+
+    mesh = obj.data
+    verts = mesh.vertices
+    if not verts:
+        return False
+
+    xs = [v.co.x for v in verts]
+    ys = [v.co.y for v in verts]
+    zs = [v.co.z for v in verts]
+    xmin, xmax = min(xs), max(xs)
+    ymin, ymax = min(ys), max(ys)
+    zmin, zmax = min(zs), max(zs)
+    dx = max(xmax - xmin, 1e-6)
+    dy = max(ymax - ymin, 1e-6)
+    zmid = 0.5 * (zmin + zmax)
+
+    uv_layer = mesh.uv_layers.active or mesh.uv_layers.new(name="UVMap")
+    for poly in mesh.polygons:
+        for loop_idx in poly.loop_indices:
+            v = verts[mesh.loops[loop_idx].vertex_index].co
+            u = (v.x - xmin) / dx
+            v_coord = (v.y - ymin) / dy
+            uv_layer.data[loop_idx].uv = (u, v_coord)
+
+    # Slot 0: existing edge/solid soldermask material; Slot 1: Top F.Cu/F.Mask/F.SilkS; Slot 2: Bottom B.Cu/B.Mask/B.SilkS
+    mat_top = make_textured_pcb_material("Mat_PCB_Top_Textured", tex_dir, "top")
+    mat_bot = make_textured_pcb_material("Mat_PCB_Bottom_Textured", tex_dir, "bottom")
+    if not mesh.materials:
+        mesh.materials.append(make_pbr_material("Mat_pcb_soldermask", "pcb_soldermask"))
+    slot_top = len(mesh.materials)
+    mesh.materials.append(mat_top)
+    slot_bot = len(mesh.materials)
+    mesh.materials.append(mat_bot)
+
+    for poly in mesh.polygons:
+        nz = poly.normal.z
+        cz = poly.center.z
+        if nz > 0.5 and cz > zmid:
+            poly.material_index = slot_top
+        elif nz < -0.5 and cz < zmid:
+            poly.material_index = slot_bot
+        else:
+            poly.material_index = 0
+
+    mesh.update()
+    return True
 
 
 def build_cyclorama_floor(

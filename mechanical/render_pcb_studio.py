@@ -21,6 +21,7 @@ def parse_args() -> argparse.Namespace:
     argv = sys.argv[sys.argv.index("--") + 1 :] if "--" in sys.argv else []
     parser = argparse.ArgumentParser()
     parser.add_argument("--meshes-dir", required=True, help="Directory with colored STL buckets + manifest.json")
+    parser.add_argument("--pcb-tex-dir", default="", help="Optional directory containing baked pcb_{top,bottom}_{albedo,metal,rough,bump}.png")
     parser.add_argument("--out-hero", required=True, help="Output PNG for top-3/4 hero render")
     parser.add_argument("--out-bottom", required=True, help="Output PNG for bottom-3/4 render")
     parser.add_argument("--out-macro-audio", default="", help="Optional output PNG for Quiet SE Audiophile Bay macro")
@@ -45,6 +46,8 @@ def main() -> None:
     pcb_root = bpy.data.objects.new("PCB_Assembly", None)
     bpy.context.collection.objects.link(pcb_root)
 
+    pcb_tex_dir = Path(args.pcb_tex_dir) if args.pcb_tex_dir else None
+
     imported_objs: list[bpy.types.Object] = []
     for mat_key, info in manifest["meshes"].items():
         stl_path = Path(info["file"])
@@ -52,6 +55,8 @@ def main() -> None:
             continue
         mat = sc.make_pbr_material(f"Mat_{mat_key}", mat_key)
         obj = sc.import_stl_object(stl_path, name=f"PCB_{mat_key}", scale_factor=0.001, material=mat, smooth_angle_deg=32.0)
+        if mat_key == "pcb_soldermask" and pcb_tex_dir is not None and pcb_tex_dir.exists():
+            sc.apply_pcb_textures_to_substrate(obj, pcb_tex_dir)
         obj.parent = pcb_root
         imported_objs.append(obj)
 

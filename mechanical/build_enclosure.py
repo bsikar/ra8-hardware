@@ -4,23 +4,25 @@ Builds the complete V2.5 multi-body enclosure in Build123d + bd_warehouse, deriv
 1:1 from KiCad PCB datums in ``pcb_mechanical_envelope.json`` under rigid 3D
 transform Ry(180 deg) (F.Cu facing -Z rear at Z=16.00 mm, B.Cu facing +Z front
 at Z=17.60 mm):
-  00 - chassis_rear_al6061 : CNC 6061-T6 aluminum rear unibody (Y=-82.0..+63.5), optical flash baffle,
+  00 - chassis_rear_al6061 : CNC 6061-T6 aluminum rear unibody (Y=-82.0..+63.5), iPhone 17e top-left circular
+                             camera ring (+41.0,+42.0), flush D306 flash (+25.5,+42.0) w/ optical baffle,
                              SJ-43516 3.5mm TRRS bore (Z=13.45), flush microSD access bay & MK400 Ø1.0mm mic pinhole
   01 - rf_window_pc        : Full 360-deg wrap-around matte PC top RF/ALS radome (Y=+63.5..+90.0)
   02 - bezel_front         : Front CNC 6061-T6 display bezel & midframe (Y=-82.0..+63.5) + Hall/mic pockets
   03 - display_glass       : Laminated 6.0" E Ink ED060KHE + TT21100 display (DISP_CY=-6.2)
-  04 - pcba_ref            : 8-layer PCBA reference solid + major component envelopes (incl. J304 7.7mm, SJ-43516)
-  05 - battery_lipo        : 2S1P 3500 mAh LiPo battery pack (86 x 62 x 8.5 mm, Y=[-31.5, +30.5])
-  06 - tim_pad             : 1.0 mm silicone TIM pads bridging thermal boss to U429..U436, U437, U213
+  04 - pcba_ref            : 8-layer PCBA reference solid + major component envelopes (incl. J304 7.7mm, SJ-43516, K404)
+  05 - battery_lipo        : 2S1P 3500 mAh LiPo battery pack (86 x 62 x 8.5 mm, Y=[-32.0, +30.0])
+  06 - tim_pad             : 1.0 mm silicone TIM pads bridging thermal boss to U433..U436, U437, U213
   07 - buttons             : 5x captive EVQP7A01P tactile button plungers (+X wall, SW300..SW304)
   08 - fasteners           : 4x M2.5 ISO 1580 PanHead (PCB) + 6x flush M2.0 ISO 14581 CSK (bezel)
-  09 - camera_barrel       : Rear Pcam 5C M12 anodized camera barrel + mounting PCB
+  09 - camera_barrel       : Rear Pcam 5C M12 anodized camera barrel + mounting PCB (top-left rear)
   10 - camera_optic        : Recessed multi-coated sapphire camera optic glass
-  11 - flash_diffuser      : D306 High-CRI frosted LED flash diffuser lens
+  11 - flash_diffuser      : D306 High-CRI flush frosted LED flash diffuser lens
   12 - shutter_button      : Lower-right flush-recessed iPhone-style Camera Control pill (SW305)
   13 - als_window          : Flush optical clear ALS light-pipe window over U321 OPT4001 (-19.0, +69.0)
   14 - microsd_door        : Removable flush anodized 6061-T6 side microSD access door w/ eject pinhole (+X)
   15 - mic_gasket          : Die-cut Poron/silicone acoustic seal duct coupling MK400 B.Cu port to -Y wall pinhole
+  16 - battery_kapton_foam_pad : Safety #9 86x62x0.8mm Poron+Kapton puncture/swell barrier (Z=10.30..11.10)
 
 Exports sanitized fabrication STEPs (zero local host paths), full assembly STEP,
 and named watertight per-solid STLs into ``mechanical/exports/parts/``.
@@ -110,10 +112,17 @@ CASE_BOSS_XY = [
     (58.3, -52.0),
 ]
 
-# Rear camera & flash coordinates (Ry(180): D306 at (-25.5, +39.5), camera corner at (-41.0, +39.5))
-D306_X, D306_Y = OPT["D306"]["cad_xy_mm"]         # (-25.5, +39.5)
-CAM_LENS_X, CAM_LENS_Y = -41.0, D306_Y            # (-41.0, +39.5), 15.5mm pitch
-CAM_ISLAND_Z_BOT = -2.00                          # subtle 2.0 mm machined camera/flash bezel bump
+# Rear camera & flash coordinates (iPhone 17e top-left rear style: CAM_LENS (+41.0, +42.0), flush D306 (+25.5, +42.0))
+D306_X, D306_Y = [float(v) for v in OPT["D306"]["cad_xy_mm"]]  # (+25.5, +42.0)
+CAM_LENS_X, CAM_LENS_Y = [
+    float(v) for v in ENV.get("enclosure_v25", {}).get("camera_lens_cad_xy_mm", [41.0, D306_Y])
+]  # (+41.0, +42.0), 15.5 mm pitch from flush flash
+CAM_RING_Z_BOT = -1.80                            # single iPhone 17e chamfered anodized circular camera ring (1.8 mm proud)
+CAM_RING_OR = 9.20                                # Ø18.4 mm outer aluminum ring diameter
+
+# Safety #9 Battery puncture/swell barrier (86 x 62 x 0.80 mm Poron+Kapton at Z = 10.30..11.10 mm)
+BATT_PAD_T = 0.80
+BATT_KAPTON_T = 0.25                              # continuous bottom Kapton PI dielectric/puncture layer (Z=10.30..10.55)
 
 # Front ALS (U321 OPT4001 on B.Cu at (-19.0, +69.0)) & Hall (U322 on B.Cu at (+51.5, +5.0))
 ALS_X, ALS_Y = OPT["U321"]["cad_xy_mm"]           # (-19.0, +69.0)
@@ -188,13 +197,14 @@ def build_chassis_rear() -> Solid:
                     Rectangle(RF_LAP_Z + 1.0, RF_LAP_W + 1.0)
             extrude(amount=Z_SPLIT + 1.0, mode=Mode.SUBTRACT)
 
-        # 4. Raised upper-corner rear camera + flash bezel island (Z = -2.0 .. 0.0)
-        with BuildSketch(Plane.XY.offset(CAM_ISLAND_Z_BOT)):
-            with Locations((-35.5, D306_Y)):
-                RectangleRounded(33.0, 18.0, 7.0)
-        extrude(amount=abs(CAM_ISLAND_Z_BOT) + 0.5)
-        island_bot_edges = bp.edges().filter_by(lambda e: abs(e.center().Z - CAM_ISLAND_Z_BOT) < 0.05)
-        chamfer(island_bot_edges, length=0.5)
+        # 4. iPhone 17e single chamfered circular anodized camera ring at (+41.0, +42.0) (Z = -1.80 .. 0.00)
+        #    (D306 LED flash at (+25.5, +42.0) remains completely flush with rear Z = 0.00 surface!)
+        with BuildSketch(Plane.XY.offset(CAM_RING_Z_BOT)):
+            with Locations((CAM_LENS_X, CAM_LENS_Y)):
+                Circle(CAM_RING_OR)
+        extrude(amount=abs(CAM_RING_Z_BOT) + 0.5)
+        ring_bot_edges = bp.edges().filter_by(lambda e: abs(e.center().Z - CAM_RING_Z_BOT) < 0.05)
+        chamfer(ring_bot_edges, length=0.55)
 
         # 4b. Internal optical baffle collar isolating D306 High-CRI flash from Pcam 5C camera optics
         # Extrude solid boss first, then drill one continuous Ø5.0 mm bore in Step 10 (avoids coincident-cylinder seam)
@@ -218,50 +228,48 @@ def build_chassis_rear() -> Solid:
                     Circle(2.15)
             extrude(amount=Z_SPLIT - FLOOR_T)
 
-        # 7. Battery bay locating ribs around 86 x 62 mm LiPo pack (BATT_CY=+1.2 -> Y=[-29.8, +32.2])
+        # 7. Battery bay locating ribs around 86 x 62 mm LiPo pack (BATT_CY=-1.0 -> Y=[-32.0, +30.0])
         rib_h = 2.0
         rib_t = 1.2
         for rx, ry, rw, rh in [
-            (BATT_CX - BATT_L / 2.0 - rib_t / 2.0 - 0.2, BATT_CY, rib_t, 36.0),
-            (BATT_CX + BATT_L / 2.0 + rib_t / 2.0 + 0.2, BATT_CY, rib_t, 36.0),
-            (23.0, BATT_CY - BATT_W / 2.0 - rib_t / 2.0 - 0.2, 26.0, rib_t),
-            (25.0, BATT_CY + BATT_W / 2.0 + rib_t / 2.0 + 0.2, 26.0, rib_t),
+            (BATT_CX - BATT_L / 2.0 - rib_t / 2.0 - 0.2, BATT_CY, rib_t, 34.0),
+            (BATT_CX + BATT_L / 2.0 + rib_t / 2.0 + 0.2, BATT_CY, rib_t, 34.0),
+            (10.0, BATT_CY - BATT_W / 2.0 - rib_t / 2.0 - 0.2, 26.0, rib_t),
+            (-14.0, BATT_CY + BATT_W / 2.0 + rib_t / 2.0 + 0.2, 30.0, rib_t),
         ]:
             with BuildSketch(Plane.XY.offset(FLOOR_T)):
                 with Locations((rx, ry)):
                     RectangleRounded(rw, rh, 0.5)
             extrude(amount=rib_h)
 
-        # 8. Unified stepped CNC aluminum thermal spreader boss under F.Cu hot ICs:
-        #    All 8x BUF634A (U429..U436) at X=[-45.3..-3.5], Y=[-42.0..-30.0] + U437 (-45,-28) + U213 (+20.5,-43.5)
+        # 8. Unified stepped CNC aluminum thermal spreader boss under F.Cu hot ICs (synced to Floorplan V2):
+        #    U433..U436 BUF634A (X=[-38.8..-20.2], Y=-33.0) + U437 LT8582 (-46.0,-26.5) + U213 BQ25798 (+33.5,-36.5)
+        #    Clears battery bay (Y>=-32.0, X>=-41.0), K400..K404 relays (Y<=-38.5), and J201 (X>=+43.75)
         with BuildSketch(Plane.XY.offset(FLOOR_T)):
-            with Locations((-11.5, -37.25)):
-                RectangleRounded(68.0, 6.5, 1.5)
-            with Locations((-44.6, -32.5)):
-                RectangleRounded(5.5, 12.0, 1.5)
-            with Locations((20.5, -40.0)):
-                RectangleRounded(7.0, 9.0, 1.5)
-        extrude(amount=12.80 - FLOOR_T)
+            with Locations((-5.5, -35.5)):
+                RectangleRounded(81.0, 3.8, 1.2)
+            with Locations((-46.0, -31.5)):
+                RectangleRounded(4.8, 11.8, 1.2)
+        extrude(amount=10.20 - FLOOR_T)
 
-        # Unified U429..U436 BUF634A bank pedestal (Z = 1.80 .. 13.25 -> 1.0mm TIM to 14.25 SOIC-8 bottom)
-        # Right wing covers U429..U431, U433..U435 (X=[-28..-3.5], Y=[-42..-31.4]); left wing covers U432, U436 (X=[-45.3..-27], Y=[-42..-35.0])
+        # U433..U436 BUF634A bank pedestal (Z = 1.80 .. 13.25 -> 1.0mm TIM to 14.25 SOIC-8 bottom)
         with BuildSketch(Plane.XY.offset(FLOOR_T)):
-            with Locations((-15.75, -36.9)):
-                RectangleRounded(24.5, 10.2, 1.5)
-            with Locations((-36.15, -38.5)):
-                RectangleRounded(18.3, 7.0, 1.2)
+            with Locations((-29.5, -34.9)):
+                RectangleRounded(24.0, 5.0, 1.2)
         extrude(amount=13.25 - FLOOR_T)
 
         # U437 LT8582 pedestal (Z = 1.80 .. 14.23 -> 1.0mm TIM to 15.23 DFN-24 bottom)
+        u437x, u437y = THERM["U437"]["cad_xy_mm"]
         with BuildSketch(Plane.XY.offset(FLOOR_T)):
-            with Locations((-45.0, -28.0)):
-                RectangleRounded(5.0, 7.6, 1.0)
+            with Locations((u437x, u437y)):
+                RectangleRounded(4.8, 7.4, 1.0)
         extrude(amount=14.23 - FLOOR_T)
 
         # U213 BQ25798 pedestal (Z = 1.80 .. 14.10 -> 1.0mm TIM to 15.10 VQFN-29 bottom)
+        u213x, u213y = THERM["U213"]["cad_xy_mm"]
         with BuildSketch(Plane.XY.offset(FLOOR_T)):
-            with Locations((20.5, -43.5)):
-                RectangleRounded(6.0, 5.0, 1.0)
+            with Locations((u213x, u213y)):
+                RectangleRounded(5.6, 4.8, 1.0)
         extrude(amount=14.10 - FLOOR_T)
 
         # 9. Drill M2.5 and M2.0 boss bores (strictly downward -Z)
@@ -277,18 +285,27 @@ def build_chassis_rear() -> Solid:
                     Circle(1.10)
             extrude(amount=7.5, mode=Mode.SUBTRACT)
 
-        # 10. Rear Pcam 5C camera aperture + continuous D306 flash + optical baffle bore
-        with Locations((CAM_LENS_X, CAM_LENS_Y, CAM_ISLAND_Z_BOT - 0.5)):
+        # 10. Rear Pcam 5C circular camera aperture + flush D306 flash aperture & continuous optical baffle bore
+        with Locations((CAM_LENS_X, CAM_LENS_Y, CAM_RING_Z_BOT - 0.5)):
             Hole(radius=7.1, depth=6.0)
         with BuildSketch(Plane.XY.offset(0.0)):
             with Locations((CAM_LENS_X, CAM_LENS_Y)):
                 Circle(8.5)
         extrude(amount=FLOOR_T, mode=Mode.SUBTRACT)
 
-        with BuildSketch(Plane.XY.offset(CAM_ISLAND_Z_BOT - 0.5)):
+        with BuildSketch(Plane.XY.offset(-0.5)):
             with Locations((D306_X, D306_Y)):
                 Circle(2.5)
-        extrude(amount=17.0, mode=Mode.SUBTRACT)
+        extrude(amount=15.0, mode=Mode.SUBTRACT)
+        # Subtle 0.25 mm flush cosmetic chamfer around D306 rear flash aperture at Z = 0.00
+        with Locations((D306_X, D306_Y, -0.02)):
+            Cone(
+                bottom_radius=2.77,
+                top_radius=2.50,
+                height=0.27,
+                align=(Align.CENTER, Align.CENTER, Align.MIN),
+                mode=Mode.SUBTRACT,
+            )
 
         # 11. Centered Bottom I/O Cutouts at Y = -82.0 mm (note bot_plane y_dir=(0,0,-1) => negate Z!)
         bot_plane = Plane(origin=(0.0, -82.0 - 1.0, 0.0), x_dir=(1, 0, 0), z_dir=(0, 1, 0))
@@ -540,8 +557,9 @@ def build_bezel_front() -> Solid:
             extrude(amount=1.00, mode=Mode.SUBTRACT)
 
         # Underside relief pockets for B.Cu PTH leads (J201, J401, J402) + U322 Hall (+51.5, +5.0)
+        j201x, j201y = MAJ["J201"]["cad_xy_mm"]
         for rx, ry, rw, rh in (
-            (46.0, -36.5, 11.0, 6.5),
+            (j201x, j201y, 13.5, 7.2),
             (-20.0, -72.0, 12.0, 12.0),
             (-40.0, -70.0, 12.0, 16.0),
             (HALL_X, HALL_Y, 4.4, 4.4),
@@ -685,7 +703,7 @@ def build_pcba_ref() -> Solid:
                     Rectangle(w_r, h_r)
             extrude(amount=-z_r)
 
-        # U1, U100, U101, K400..K403, C42, J1
+        # U1, U100, U101, K400..K404, C42, J1
         for ref, w_i, h_i, z_i in [
             ("U1", 12.5, 12.5, 1.4),
             ("U100", 12.0, 22.0, 1.2),
@@ -694,9 +712,12 @@ def build_pcba_ref() -> Solid:
             ("K401", 6.5, 10.0, 5.2),
             ("K402", 6.5, 10.0, 5.2),
             ("K403", 6.5, 10.0, 5.2),
+            ("K404", 6.5, 10.0, 5.2),
             ("C42", 4.3, 4.3, 5.4),
             ("J1", 6.4, 3.4, 4.4),
         ]:
+            if ref not in MAJ:
+                continue
             ix, iy = MAJ[ref]["cad_xy_mm"]
             with BuildSketch(Plane.XY.offset(PCB_F_CU_Z)):
                 with Locations((ix, iy)):
@@ -739,29 +760,29 @@ def build_battery_lipo() -> Solid:
 def build_tim_pad() -> list[Solid]:
     """1.0 mm silicone TIM pads bridging stepped thermal boss to F.Cu hot ICs."""
     pads: list[Solid] = []
-    # Pad 1: Unified U429..U436 BUF634A bank (Z = 13.25 .. 14.25, clears battery & U437 pedestal cleanly)
+    # Pad 1: U433..U436 BUF634A bank (Z = 13.25 .. 14.25, clears battery bay & K400..K404 relays)
     with BuildPart() as bp1:
         with BuildSketch(Plane.XY.offset(13.25)):
-            with Locations((-15.75, -36.9)):
-                RectangleRounded(24.5, 10.2, 1.5)
-            with Locations((-36.15, -38.5)):
-                RectangleRounded(18.3, 7.0, 1.2)
+            with Locations((-29.5, -34.9)):
+                RectangleRounded(24.0, 5.0, 1.2)
         extrude(amount=TIM_T)
     pads.append(bp1.part.solids()[0])
 
     # Pad 2: U437 LT8582 (Z = 14.23 .. 15.23)
+    u437x, u437y = THERM["U437"]["cad_xy_mm"]
     with BuildPart() as bp2:
         with BuildSketch(Plane.XY.offset(14.23)):
-            with Locations((-45.0, -28.0)):
-                RectangleRounded(5.0, 7.6, 1.0)
+            with Locations((u437x, u437y)):
+                RectangleRounded(4.8, 7.4, 1.0)
         extrude(amount=TIM_T)
     pads.append(bp2.part.solids()[0])
 
     # Pad 3: U213 BQ25798 (Z = 14.10 .. 15.10)
+    u213x, u213y = THERM["U213"]["cad_xy_mm"]
     with BuildPart() as bp3:
         with BuildSketch(Plane.XY.offset(14.10)):
-            with Locations((20.5, -43.5)):
-                RectangleRounded(6.0, 5.0, 1.0)
+            with Locations((u213x, u213y)):
+                RectangleRounded(5.6, 4.8, 1.0)
         extrude(amount=TIM_T)
     pads.append(bp3.part.solids()[0])
 
@@ -839,33 +860,54 @@ def build_fasteners() -> list[Solid]:
 
 
 def build_camera_lens() -> list[Solid]:
-    """Rear Pcam 5C M12 barrel, recessed coated sapphire optic, and D306 High-CRI flash diffuser."""
+    """Rear Pcam 5C M12 barrel (top-left rear), recessed coated sapphire optic, and flush D306 flash diffuser."""
     with BuildPart() as bp_cam:
-        # Pcam 5C PCB oriented vertically in upper corner (X=[-51,-31], Y=[32,60], Z=[3.0,4.6])
+        # Pcam 5C PCB oriented vertically in upper +X corner (X=[+32,+50], Y=[+35,+61], Z=[3.0,4.6])
         with BuildSketch(Plane.XY.offset(3.0)):
-            with Locations((CAM_LENS_X, CAM_LENS_Y + 6.5)):
-                RectangleRounded(20.0, 28.0, 1.5)
+            with Locations((CAM_LENS_X, CAM_LENS_Y + 6.0)):
+                RectangleRounded(18.0, 26.0, 1.5)
         extrude(amount=1.6)
-        # M12 lens holder + barrel extending cleanly into chassis Ø14.2mm aperture
+        # M12 lens holder + barrel extending cleanly into chamfered circular camera ring (Z = -1.55 .. 3.0)
         with Locations((CAM_LENS_X, CAM_LENS_Y, 3.0)):
-            Cylinder(radius=6.8, height=4.7, align=(Align.CENTER, Align.CENTER, Align.MAX))
+            Cylinder(radius=6.8, height=4.55, align=(Align.CENTER, Align.CENTER, Align.MAX))
         # Inner seating flange resting flush on chassis inner floor
         with Locations((CAM_LENS_X, CAM_LENS_Y, FLOOR_T)):
             Cylinder(radius=8.8, height=1.2, align=(Align.CENTER, Align.CENTER, Align.MIN))
         # Recessed optical element bore
-        with Locations((CAM_LENS_X, CAM_LENS_Y, -1.75)):
-            Cylinder(radius=5.3, height=0.90, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
+        with Locations((CAM_LENS_X, CAM_LENS_Y, -1.58)):
+            Cylinder(radius=5.3, height=0.88, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
 
     with BuildPart() as bp_optic:
-        with Locations((CAM_LENS_X, CAM_LENS_Y, -1.65)):
+        with Locations((CAM_LENS_X, CAM_LENS_Y, -1.50)):
             Cylinder(radius=5.2, height=0.80, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
     with BuildPart() as bp_flash:
-        # D306 flash optical diffuser lens seated inside Ø5.0 mm flash aperture & baffle tunnel
-        with Locations((D306_X, D306_Y, -1.5)):
-            Cylinder(radius=2.3, height=3.3, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        # Flush D306 flash optical diffuser lens seated 0.05 mm recessed in Ø5.0 mm rear flash aperture
+        with Locations((D306_X, D306_Y, 0.05)):
+            Cylinder(radius=2.3, height=3.15, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
     return [bp_cam.part.solids()[0], bp_optic.part.solids()[0], bp_flash.part.solids()[0]]
+
+
+def build_battery_kapton_foam_pad() -> Solid:
+    """Part 16 (Safety #9): 86.0 x 62.0 x 0.80 mm Poron + Kapton puncture/swell barrier (Z = 10.30..11.10 mm)."""
+    with BuildPart() as bp:
+        # Full 86 x 62 x 0.80 mm barrier directly atop LiPo pack (Z = 10.30 .. 11.10 mm)
+        with BuildSketch(Plane.XY.offset(BATT_Z_TOP)):
+            with Locations((BATT_CX, BATT_CY)):
+                RectangleRounded(BATT_L, BATT_W, 2.5)
+        extrude(amount=BATT_PAD_T)
+
+        # Stepped Poron cushion relief pocket over C42 (5.42 mm can) while preserving continuous 0.25 mm Kapton PI sheet
+        if "C42" in MAJ:
+            c42x, c42y = MAJ["C42"]["cad_xy_mm"]
+            with BuildSketch(Plane.XY.offset(BATT_Z_TOP + BATT_KAPTON_T)):
+                with Locations((c42x, c42y)):
+                    RectangleRounded(6.6, 6.6, 1.0)
+            extrude(amount=(BATT_PAD_T - BATT_KAPTON_T) + 0.1, mode=Mode.SUBTRACT)
+
+    assert len(bp.part.solids()) == 1, f"Expected 1 battery_kapton_foam_pad solid, got {len(bp.part.solids())}"
+    return bp.part.solids()[0]
 
 
 def build_microsd_door() -> Solid:
@@ -942,6 +984,7 @@ def build_assembly() -> Compound:
     cam_parts = build_camera_lens()
     microsd_door = build_microsd_door()
     mic_gasket = build_mic_gasket()
+    batt_kapton_pad = build_battery_kapton_foam_pad()
 
     all_solids = [
         chassis,
@@ -957,6 +1000,7 @@ def build_assembly() -> Compound:
         als_win,
         microsd_door,
         mic_gasket,
+        batt_kapton_pad,
     ]
     assy = Compound(children=all_solids)
 
@@ -981,11 +1025,12 @@ def build_assembly() -> Compound:
         (EXPORTS_DIR / "button_caps.step", Compound(children=list(btn_caps))),
         (EXPORTS_DIR / "microsd_door.step", microsd_door),
         (EXPORTS_DIR / "mic_gasket.step", mic_gasket),
+        (EXPORTS_DIR / "battery_kapton_foam_pad.step", batt_kapton_pad),
     ]
     for path, shp in step_outputs:
         _write_step_clean(shp, path)
 
-    # Export named per-solid STLs for Blender Cycles studio rendering (Parts 00..15)
+    # Export named per-solid STLs for Blender Cycles studio rendering (Parts 00..16)
     stl_groups = [
         ("00_chassis_rear_al6061.stl", chassis),
         ("01_rf_window_pc.stl", rf_win),
@@ -1003,6 +1048,7 @@ def build_assembly() -> Compound:
         ("13_als_window.stl", als_win),
         ("14_microsd_door.stl", microsd_door),
         ("15_mic_gasket.stl", mic_gasket),
+        ("16_battery_kapton_foam_pad.stl", batt_kapton_pad),
     ]
     for fname, shp in stl_groups:
         export_stl(shp, str(PARTS_DIR / fname), tolerance=0.01, angular_tolerance=0.1)
