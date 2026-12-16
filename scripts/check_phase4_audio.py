@@ -129,6 +129,8 @@ def resolve_footprint(fp: str, local_pretty: pathlib.Path, sys_fp_dir: pathlib.P
     lib, name = fp.split(":", 1)
     if lib == "Phase4_Audio":
         p = local_pretty / f"{name}.kicad_mod"
+    elif lib == "Inductors":
+        p = local_pretty.parent / "Inductors.pretty" / f"{name}.kicad_mod"
     else:
         p = sys_fp_dir / f"{lib}.pretty" / f"{name}.kicad_mod"
     assert p.exists(), f"Unresolved footprint {fp!r} (expected {p})"
@@ -299,6 +301,10 @@ def main() -> int:
     assert dig_p2n[("U402", "1")] == "XU_CORE_EN", "TPS62825 must be gated by XU_CORE_EN"
     assert dig_p2n[("U403", "1")] == "AUDIO_DIG_EN", "TPS22950 must be gated by AUDIO_DIG_EN"
     assert dig_p2n[("U403", "5")] == "+3V3_AUDIO_DIG", "TPS22950 must output +3V3_AUDIO_DIG"
+    assert "Coilcraft_XGL4020_4.0x4.0mm" in all_parts["L400"][0]["Footprint"]
+    pll_net = dig_p2n[("U400", "22")]
+    assert dig_p2n[("FB400", "2")] == pll_net and pll_net != "+0V9_XU316"
+    assert dig_p2n[("C417", "1")] == pll_net and dig_p2n[("C484", "1")] == pll_net, "C417/C484 must decouple IC side of FB400"
 
     # TCA9517A I2C isolator on ES9039Q2M & XU316
     assert "TCA9517ADGKR" in all_parts["U404"][0]["Manufacturer_Part_Number"], "U404 must be TCA9517ADGKR"
@@ -347,7 +353,10 @@ def main() -> int:
     assert dac_p2n[("D404", "1")] == dac_p2n[("U419", "6")] and dac_p2n[("D404", "2")] == "-5V5_AUDIO_PRE", "D404 catch diode polarity mismatch"
     assert dac_p2n[("U423", "1")] == "GND" and dac_p2n[("U423", "3")] == "AUDIO_AUX_EN" and dac_p2n[("U423", "6")] == "MAIN_PWR_EN"
     assert "470k" in all_parts["R428"][0]["Value"]
-    assert "LT3042IMSE#PBF" in all_parts["U420"][0]["Manufacturer_Part_Number"]
+    assert "LT3045IMSE#PBF" in all_parts["U420"][0]["Manufacturer_Part_Number"]
+    assert all_parts["R431"][0]["Value"] == "0R", "LT3045 ILIM resistor R431 must be 0R (500 mA limit)"
+    assert "Coilcraft_XGL4020_4.0x4.0mm" in all_parts["L405"][0]["Footprint"]
+    assert "TDK_VLS3012HBX_3.0x3.0mm" in all_parts["L406"][0]["Footprint"]
     # CRIT-1: LT3094EMSE real ADI 12-MSOP pinout
     assert "LT3094EMSE#TRPBF" in all_parts["U421"][0]["Manufacturer_Part_Number"]
     assert dac_p2n[("U421", "1")] == "-5V0_AUDIO" and dac_p2n[("U421", "2")] == "-5V0_AUDIO" and dac_p2n[("U421", "3")] == "-5V0_AUDIO"
@@ -366,8 +375,17 @@ def main() -> int:
         assert "OPA1622IDRCR" in all_parts[uref][0]["Manufacturer_Part_Number"]
         assert hp_p2n[(uref, "2")] == "+5V0_AUDIO" and hp_p2n[(uref, "4")] == "-5V0_AUDIO"
     assert "4x10k" in all_parts["R471"][0]["Value"], "R471 DAC GND bias must be 4x10k"
-    for r_led in ("R460", "R472"):
-        assert all_parts[r_led][0]["Value"] == "100R", f"AQY212GSX LED resistor {r_led} must be 100R"
+    for r_led in ("R460", "R488", "R472", "R489"):
+        assert all_parts[r_led][0]["Value"] == "270R", f"AQY212GSX parallel LED resistor {r_led} must be 270R"
+    assert hp_p2n[("U440", "2")] == "GND" and hp_p2n[("U445", "2")] == "GND", "U440/U445 LEDs must be parallel to GND"
+    assert hp_p2n[("U446", "2")] == "GND" and hp_p2n[("U449", "2")] == "GND", "U446/U449 LEDs must be parallel to GND"
+    for r_vc in ("R517", "R518"):
+        assert all_parts[r_vc][0]["Value"] == "20k", f"LT8582 VC series resistor {r_vc} must be 20k"
+    for c_hf in ("C485", "C486"):
+        assert all_parts[c_hf][0]["Value"] == "47p", f"LT8582 VC HF cap {c_hf} must be 47p"
+    assert "GRM32ER71H475KA88L" in all_parts["C459"][0]["Manufacturer_Part_Number"]
+    for lref in ("L407", "L408", "L409"):
+        assert "Coilcraft_XGL4020_4.0x4.0mm" in all_parts[lref][0]["Footprint"]
     for uref in ("U427", "U428"):
         assert "OPA1656IDR" in all_parts[uref][0]["Manufacturer_Part_Number"]
         assert hp_p2n[(uref, "8")] == "+12V0_HP" and hp_p2n[(uref, "4")] == "-12V0_HP"

@@ -6488,7 +6488,7 @@
 		(uuid "226e5e87-7261-5609-85ed-8c72f7d2efc0")
 	)
 	(wire
-		(pts (xy 220.98 242.57) (xy 281.94 242.57))
+		(pts (xy 220.98 242.57) (xy 261.62 242.57))
 		(stroke
 			(width 0)
 			(type default)
@@ -6518,14 +6518,6 @@
 			(type default)
 		)
 		(uuid "bce72ee5-c993-5055-be75-cc66f8e9773e")
-	)
-	(wire
-		(pts (xy 281.94 246.38) (xy 281.94 242.57))
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "939030ba-e06b-58e0-896e-0d2c973f343d")
 	)
 	(wire
 		(pts (xy 251.46 242.57) (xy 251.46 237.49))
@@ -6614,14 +6606,6 @@
 			(type default)
 		)
 		(uuid "cefc8ff9-a1b4-5ad6-9507-759d8b8d66e8")
-	)
-	(wire
-		(pts (xy 281.94 254) (xy 281.94 257.81))
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d25a6ae9-f28d-5ae3-87ed-edaa8fe32ca6")
 	)
 	(wire
 		(pts (xy 302.26 254) (xy 302.26 257.81))
@@ -7752,12 +7736,6 @@
 		(uuid "5c369867-3d69-5625-8c2a-0c5c31d428e9")
 	)
 	(junction
-		(at 281.94 257.81)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8b1d5125-06a7-55db-932e-19625f45589d")
-	)
-	(junction
 		(at 302.26 257.81)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8575,7 +8553,7 @@
 				(justify top)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_1008_2520Metric"
+		(property "Footprint" "Inductors:Coilcraft_XGL4020_4.0x4.0mm"
 			(at 107.95 45.72 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -13178,10 +13156,9 @@
 			)
 		)
 		(property "Value" "120R@100MHz"
-			(at 224.79 125.095 270)
+			(at 224.79 116.84 0)
 			(effects
 				(font (size 1.27 1.27))
-				(justify top)
 			)
 		)
 		(property "Footprint" "Inductor_SMD:L_0603_1608Metric"
@@ -13864,7 +13841,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 281.94 250.19 0)
+		(at 232.41 128.27 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -13872,42 +13849,42 @@
 		(dnp no)
 		(uuid "da088939-e9f0-5309-ae08-c5d51fe7acbb")
 		(property "Reference" "C417"
-			(at 284.48 249.555 0)
+			(at 229.87 127.00 0)
 			(effects
 				(font (size 1.27 1.27))
-				(justify left bottom)
+				(justify right)
 			)
 		)
 		(property "Value" "1u"
-			(at 284.48 250.825 0)
+			(at 229.87 129.54 0)
 			(effects
 				(font (size 1.27 1.27))
-				(justify left top)
+				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 281.94 250.19 0)
+			(at 232.41 128.27 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 			(hide yes)
 		)
 		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1E105K080AB"
-			(at 281.94 250.19 0)
+			(at 232.41 128.27 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 			(hide yes)
 		)
 		(property "Manufacturer_Name" "TDK"
-			(at 281.94 250.19 0)
+			(at 232.41 128.27 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 			(hide yes)
 		)
 		(property "Manufacturer_Part_Number" "C1608X7R1E105K080AB"
-			(at 281.94 250.19 0)
+			(at 232.41 128.27 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
@@ -18421,5 +18398,60 @@
 			(justify left top)
 		)
 		(uuid "c16f0e44-fed1-5002-982d-d44626af9cd5")
+	)
+	(wire (pts (xy 232.41 121.92) (xy 232.41 124.46)) (stroke (width 0) (type default)) (uuid "c6c1b760-d82c-5c7c-80d6-d1d7ffd5ffc8"))
+	(junction (at 232.41 121.92) (diameter 0) (color 0 0 0 0) (uuid "020fb605-c9a7-570e-8797-cb5fb3258530"))
+	(wire (pts (xy 242.57 121.92) (xy 242.57 124.46)) (stroke (width 0) (type default)) (uuid "5baab717-3f3f-557c-ab58-fd1ad087a4c2"))
+	(junction (at 242.57 121.92) (diameter 0) (color 0 0 0 0) (uuid "492afe3a-dba3-5d5f-8663-4d610a9fc6e9"))
+	(symbol
+		(lib_id "Device:C")
+		(at 242.57 128.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "009006a1-4c08-54ac-9eb9-74047fe7a8f6")
+		(property "Reference" "C484" (at 240.03 127.00 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Value" "100n" (at 240.03 129.54 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 242.57 128.27 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1005X7R1C104K050BC" (at 242.57 128.27 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "TDK" (at 242.57 128.27 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "C1005X7R1C104K050BC" (at 242.57 128.27 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "0ebde446-9c3a-5f50-a4fc-be8c52e4e281"))
+		(pin "2" (uuid "4f7b396d-2bf8-5c34-8909-7493b26d72c5"))
+		(instances (project "ereader_rev1" (path "/52af4282-8ffc-53e1-b7ca-1143c3892ed4" (reference "C484") (unit 1))))
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 232.41 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2aa87c3e-a4fb-5d1b-8d55-39c9852952ac")
+		(property "Reference" "#PWR4691" (at 232.41 138.43 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 232.41 135.89 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 232.41 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 232.41 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "a3e8b1a0-99dc-5303-9168-596e47cdd686"))
+		(instances (project "ereader_rev1" (path "/52af4282-8ffc-53e1-b7ca-1143c3892ed4" (reference "#PWR4691") (unit 1))))
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 242.57 132.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "2d9d73ac-6101-5371-8565-7841354ccad0")
+		(property "Reference" "#PWR4692" (at 242.57 138.43 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 242.57 135.89 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 242.57 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 242.57 132.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "80533799-d853-5ee7-9254-c6981bbd1645"))
+		(instances (project "ereader_rev1" (path "/52af4282-8ffc-53e1-b7ca-1143c3892ed4" (reference "#PWR4692") (unit 1))))
 	)
 )

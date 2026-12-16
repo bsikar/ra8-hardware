@@ -1324,6 +1324,343 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Regulator_Linear:LT3045xMSE"
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -6.35 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "LT3045xMSE"
+				(at 1.27 6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_SO:MSOP-12-1EP_3x4.039mm_P0.65mm_EP1.651x2.845mm"
+				(at 0 8.255 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/3045fa.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "500mA, Adjustable, Ultralow Noise, Ultrahigh PSRR Linear Regulator, MSOP-12"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "linear voltage regulator low-noise"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "MSOP*1EP*3x4.039mm*P0.65mm*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LT3045xMSE_0_1"
+				(rectangle
+					(start -7.62 5.08)
+					(end 7.62 -7.62)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "LT3045xMSE_1_1"
+				(pin power_in line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(hide yes)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 2.54 0)
+					(length 2.54)
+					(hide yes)
+					(name "IN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -10.16 0 0)
+					(length 2.54)
+					(name "EN/UV"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 10.16 -5.08 180)
+					(length 2.54)
+					(name "PG"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 -2.54 0)
+					(length 2.54)
+					(name "ILIM"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 10.16 -2.54 180)
+					(length 2.54)
+					(name "PGFB"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -10.16 -5.08 0)
+					(length 2.54)
+					(name "SET"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 10.16 0 180)
+					(length 2.54)
+					(name "OUTS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "11"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 10.16 2.54 180)
+					(length 2.54)
+					(hide yes)
+					(name "OUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "12"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -10.16 90)
+					(length 2.54)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "13"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Phase4_Audio:TPS63700DRCR"
 			(pin_names
 				(offset 0.508)
@@ -7017,7 +7354,7 @@
 				(justify top)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_1210_3225Metric"
+		(property "Footprint" "Inductors:Coilcraft_XGL4020_4.0x4.0mm"
 			(at 162.56 44.45 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7463,7 +7800,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Regulator_Linear:LT3042xMSE")
+		(lib_id "Regulator_Linear:LT3045xMSE")
 		(at 66.04 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7471,80 +7808,50 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "96808716-2230-541c-ab32-21fcc72d660a")
-		(property "Reference" "U420"
-			(at 68.58 128.27 0)
-			(effects
-				(font (size 1.27 1.27))
-				(justify left bottom)
-			)
-		)
-		(property "Value" "LT3042IMSE#PBF"
-			(at 68.58 144.145 0)
-			(effects
-				(font (size 1.27 1.27))
-				(justify left top)
-			)
-		)
-		(property "Footprint" "Package_SO:MSOP-10-1EP_3x3mm_P0.5mm_EP1.68x1.88mm"
-			(at 66.04 134.62 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-			(hide yes)
-		)
-		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/lt3042.pdf"
-			(at 66.04 134.62 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-			(hide yes)
-		)
-		(property "Manufacturer_Name" "Analog Devices"
-			(at 66.04 134.62 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-			(hide yes)
-		)
-		(property "Manufacturer_Part_Number" "LT3042IMSE#PBF"
-			(at 66.04 134.62 0)
-			(effects
-				(font (size 1.27 1.27))
-			)
-			(hide yes)
-		)
+		(property "Reference" "U420" (at 68.58 128.27 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "LT3045IMSE#PBF" (at 68.58 144.145 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Package_SO:MSOP-12-1EP_3x4.039mm_P0.65mm_EP1.651x2.845mm" (at 66.04 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/3045fa.pdf" (at 66.04 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "Analog Devices" (at 66.04 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "LT3045IMSE#PBF" (at 66.04 134.62 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1"
-			(uuid "5adb7212-0742-5379-935f-d9cdac984789")
+			(uuid "40ed8bd3-463d-56fc-b1dd-ca6fd7caf470")
 		)
 		(pin "2"
-			(uuid "1bd69f58-2a10-5d0d-adb5-bae4f1257021")
+			(uuid "4d2bcd04-322a-5e9a-b07e-25c887d3f13c")
 		)
 		(pin "3"
-			(uuid "2e9e2000-a514-57f2-a8fc-dac76babf5c5")
+			(uuid "e6c8b0a0-e8bb-5b84-977b-8f1d63f111ca")
 		)
 		(pin "4"
-			(uuid "c7ca2d56-1eed-526c-bb81-604c4f1ba74f")
+			(uuid "01b8ce38-1531-5fb8-b6ef-c49c1ebf17eb")
 		)
 		(pin "5"
-			(uuid "4b8d7825-cd95-522f-b626-84bf3b38aa36")
+			(uuid "1de8d542-221c-5f0a-89eb-c49b55b0c4b6")
 		)
 		(pin "6"
-			(uuid "1674f8af-e56e-53ff-9fe3-7e544c0452f8")
+			(uuid "6e595e8e-e5e9-5ea8-bb45-64963a860ecf")
 		)
 		(pin "7"
-			(uuid "a817403b-e488-509b-aa87-2192792cc849")
+			(uuid "abe75f83-77c3-5c10-8bcc-c1ba6e958e26")
 		)
 		(pin "8"
-			(uuid "1ffbb6a2-a567-5912-be49-4811a0df1b4d")
+			(uuid "4c669868-74ab-5d2d-8abf-0f3c5c5aa153")
 		)
 		(pin "9"
-			(uuid "fb3ce043-f781-58b9-b35b-a91ea9ce14d0")
+			(uuid "93f11c99-fabe-52cf-a566-a5f239bad804")
 		)
 		(pin "10"
-			(uuid "c133914c-7fca-5745-9122-b9d5e60b7431")
+			(uuid "87f1acdf-222d-5305-8249-042c5b990ef5")
 		)
 		(pin "11"
-			(uuid "8f77607f-7511-5a36-adda-619d6cfae141")
+			(uuid "470bf298-d695-517b-8c17-cc2b697e649b")
+		)
+		(pin "12"
+			(uuid "8a7135de-5eff-5305-a1b6-e5557cf58841")
+		)
+		(pin "13"
+			(uuid "d8b5e779-13d3-5c97-8520-17a9b1614c0a")
 		)
 		(instances
 			(project "ereader_rev1"
@@ -7677,7 +7984,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "1k"
+		(property "Value" "0R"
 			(at 48.26 163.195 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -7705,7 +8012,7 @@
 			)
 			(hide yes)
 		)
-		(property "Manufacturer_Part_Number" "RC0603FR-071KL"
+		(property "Manufacturer_Part_Number" "RC0603JR-070RL"
 			(at 45.72 162.56 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -9847,7 +10154,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_1210_3225Metric"
+		(property "Footprint" "Inductors:TDK_VLS3012HBX_3.0x3.0mm"
 			(at 91.44 264.16 0)
 			(effects
 				(font (size 1.27 1.27))

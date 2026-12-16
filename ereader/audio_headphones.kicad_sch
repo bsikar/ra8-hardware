@@ -5107,7 +5107,7 @@
 		(uuid "04e4d1d4-9206-5c8d-a06e-d79f2031f475")
 	)
 	(wire
-		(pts (xy 96.52 147.32) (xy 96.52 140.97))
+		(pts (xy 96.52 147.32) (xy 96.52 146.05))
 		(stroke
 			(width 0)
 			(type default)
@@ -5115,7 +5115,7 @@
 		(uuid "3819360f-4e90-5b1b-a763-090988d8e186")
 	)
 	(wire
-		(pts (xy 114.3 147.32) (xy 114.3 140.97))
+		(pts (xy 114.3 147.32) (xy 114.3 146.05))
 		(stroke
 			(width 0)
 			(type default)
@@ -5209,30 +5209,6 @@
 			(type default)
 		)
 		(uuid "50d5aa10-892f-56bc-820c-b9e997d50944")
-	)
-	(wire
-		(pts (xy 60.96 173.99) (xy 60.96 189.23))
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3718c105-1882-5812-9574-aef0993ee3b0")
-	)
-	(wire
-		(pts (xy 60.96 189.23) (xy 124.46 189.23))
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f378ed1f-1373-5951-8590-9fb0c6ffe893")
-	)
-	(wire
-		(pts (xy 124.46 189.23) (xy 124.46 171.45))
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "071ccc13-7354-507d-8eea-4da069303cb4")
 	)
 	(wire
 		(pts (xy 124.46 171.45) (xy 127 171.45))
@@ -5699,14 +5675,6 @@
 		(uuid "cf99b9bd-9782-566c-a792-38b5ada19044")
 	)
 	(wire
-		(pts (xy 130.81 254) (xy 130.81 312.42))
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0811aa2b-474b-5f6c-b8cd-2b01412f9b51")
-	)
-	(wire
 		(pts (xy 80.01 304.8) (xy 80.01 299.72))
 		(stroke
 			(width 0)
@@ -5897,22 +5865,6 @@
 			(type default)
 		)
 		(uuid "d9de0629-b860-58ef-93c4-3b32f987b1cc")
-	)
-	(wire
-		(pts (xy 134.62 323.85) (xy 130.81 323.85))
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1ad6aa1a-d583-5bce-b612-49db983d4342")
-	)
-	(wire
-		(pts (xy 130.81 323.85) (xy 130.81 312.42))
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4848ec58-c886-5bd4-a39a-5d943d3d229e")
 	)
 	(wire
 		(pts (xy 101.6 375.92) (xy 101.6 369.57))
@@ -10956,7 +10908,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_1210_3225Metric"
+		(property "Footprint" "Inductors:Coilcraft_XGL4020_4.0x4.0mm"
 			(at 156.21 43.18 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -11346,7 +11298,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_1210_3225Metric"
+		(property "Footprint" "Inductors:Coilcraft_XGL4020_4.0x4.0mm"
 			(at 151.13 102.87 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -11453,34 +11405,34 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Value" "2.2u"
+		(property "Value" "4.7u/50V"
 			(at 161.29 93.98 90)
 			(effects
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 161.29 90.17 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 			(hide yes)
 		)
-		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C2012X7R1E225K125AB"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM32ER71H475KA88L"
 			(at 161.29 90.17 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 			(hide yes)
 		)
-		(property "Manufacturer_Name" "TDK"
+		(property "Manufacturer_Name" "Murata Electronics"
 			(at 161.29 90.17 0)
 			(effects
 				(font (size 1.27 1.27))
 			)
 			(hide yes)
 		)
-		(property "Manufacturer_Part_Number" "C2012X7R1E225K125AB"
+		(property "Manufacturer_Part_Number" "GRM32ER71H475KA88L"
 			(at 161.29 90.17 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -11525,7 +11477,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "Inductor_SMD:L_1210_3225Metric"
+		(property "Footprint" "Inductors:Coilcraft_XGL4020_4.0x4.0mm"
 			(at 165.1 104.14 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -12208,7 +12160,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "2.2n"
 			(at 99.06 151.765 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -12222,7 +12174,7 @@
 			)
 			(hide yes)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1885C1H103JA01D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1885C1H222JA01D"
 			(at 96.52 151.13 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -12236,7 +12188,7 @@
 			)
 			(hide yes)
 		)
-		(property "Manufacturer_Part_Number" "GRM1885C1H103JA01D"
+		(property "Manufacturer_Part_Number" "GRM1885C1H222JA01D"
 			(at 96.52 151.13 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -12259,7 +12211,7 @@
 		)
 	)
 	(label "LT_VC1"
-		(at 96.52 140.97 90)
+		(at 96.52 134.62 90)
 		(effects
 			(font (size 1.27 1.27))
 			(justify left bottom)
@@ -12282,7 +12234,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "10n"
+		(property "Value" "2.2n"
 			(at 116.84 151.765 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -12296,7 +12248,7 @@
 			)
 			(hide yes)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1885C1H103JA01D"
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1885C1H222JA01D"
 			(at 114.3 151.13 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -12310,7 +12262,7 @@
 			)
 			(hide yes)
 		)
-		(property "Manufacturer_Part_Number" "GRM1885C1H103JA01D"
+		(property "Manufacturer_Part_Number" "GRM1885C1H222JA01D"
 			(at 114.3 151.13 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -12333,7 +12285,7 @@
 		)
 	)
 	(label "LT_VC2"
-		(at 114.3 140.97 90)
+		(at 114.3 134.62 90)
 		(effects
 			(font (size 1.27 1.27))
 			(justify left bottom)
@@ -12549,7 +12501,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100R"
+		(property "Value" "270R"
 			(at 54.61 174.625 90)
 			(effects
 				(font (size 1.27 1.27))
@@ -12577,7 +12529,7 @@
 			)
 			(hide yes)
 		)
-		(property "Manufacturer_Part_Number" "RC0603FR-07100RL"
+		(property "Manufacturer_Part_Number" "RC0603FR-07270RL"
 			(at 54.61 171.45 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -13919,7 +13871,7 @@
 				(justify bottom)
 			)
 		)
-		(property "Value" "100R"
+		(property "Value" "270R"
 			(at 124.46 254.635 90)
 			(effects
 				(font (size 1.27 1.27))
@@ -13947,7 +13899,7 @@
 			)
 			(hide yes)
 		)
-		(property "Manufacturer_Part_Number" "RC0603FR-07100RL"
+		(property "Manufacturer_Part_Number" "RC0603FR-07270RL"
 			(at 124.46 251.46 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -21076,7 +21028,7 @@
 		(instances
 			(project "ereader_rev1"
 				(path "/c22abbd8-0389-5540-88dc-d4e11ee05773"
-					(reference "R490")
+					(reference "R494")
 					(unit 1)
 				)
 			)
@@ -21142,7 +21094,7 @@
 		(instances
 			(project "ereader_rev1"
 				(path "/c22abbd8-0389-5540-88dc-d4e11ee05773"
-					(reference "R491")
+					(reference "R498")
 					(unit 1)
 				)
 			)
@@ -25838,5 +25790,172 @@
 			(justify left top)
 		)
 		(uuid "87d0f521-6c5f-50e5-83fa-24a2f9f5538e")
+	)
+	(wire (pts (xy 96.52 134.62) (xy 96.52 138.43)) (stroke (width 0) (type default)) (uuid "34dc4478-f23f-59d8-960f-9997cad30ee6"))
+	(wire (pts (xy 96.52 137.16) (xy 88.90 137.16)) (stroke (width 0) (type default)) (uuid "3af350c9-79a0-5a93-a7a2-9b7612c4beea"))
+	(wire (pts (xy 88.90 137.16) (xy 88.90 147.32)) (stroke (width 0) (type default)) (uuid "dce7430d-8199-5290-88bf-74a201d75ffe"))
+	(wire (pts (xy 88.90 154.94) (xy 88.90 158.75)) (stroke (width 0) (type default)) (uuid "da485483-f5ae-5abe-b946-89e6721c37d6"))
+	(junction (at 96.52 137.16) (diameter 0) (color 0 0 0 0) (uuid "c0bf51b1-454a-535c-a05b-2842c9b12d0e"))
+	(junction (at 88.90 158.75) (diameter 0) (color 0 0 0 0) (uuid "28efc556-a9ef-5b94-aa5a-464f5a07b55b"))
+	(wire (pts (xy 114.30 134.62) (xy 114.30 138.43)) (stroke (width 0) (type default)) (uuid "42a7c222-14a8-5ead-b320-d87a41cea218"))
+	(wire (pts (xy 114.30 137.16) (xy 106.68 137.16)) (stroke (width 0) (type default)) (uuid "3e26f782-f285-51d1-b80e-b94b89db8a4e"))
+	(wire (pts (xy 106.68 137.16) (xy 106.68 147.32)) (stroke (width 0) (type default)) (uuid "e8a48c3e-2d33-569a-9409-0fa56b685e3b"))
+	(wire (pts (xy 106.68 154.94) (xy 106.68 158.75)) (stroke (width 0) (type default)) (uuid "05fc35cd-50b6-55df-9089-eec80b03ca06"))
+	(junction (at 114.30 137.16) (diameter 0) (color 0 0 0 0) (uuid "eb5d7ef9-e746-5680-8b03-d9906aa8326a"))
+	(junction (at 106.68 158.75) (diameter 0) (color 0 0 0 0) (uuid "f1540871-e5ef-5629-b7c2-e0a6582be489"))
+	(symbol
+		(lib_id "Device:R")
+		(at 96.52 142.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "194bfb56-2a0c-51f5-9a0c-7d9204307c9e")
+		(property "Reference" "R517" (at 99.06 141.605 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "20k" (at 99.06 142.875 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 96.52 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.yageo.com/" (at 96.52 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "YAGEO" (at 96.52 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-0720KL" (at 96.52 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "b7b23ad3-5268-5012-844b-96397686ca74"))
+		(pin "2" (uuid "81a50aec-9fe4-5dd2-9ab3-5a7df3096bcf"))
+		(instances (project "ereader_rev1" (path "/c22abbd8-0389-5540-88dc-d4e11ee05773" (reference "R517") (unit 1))))
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 114.30 142.24 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "8117610b-21b8-5be6-9555-67ee45de7191")
+		(property "Reference" "R518" (at 116.84 141.605 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "20k" (at 116.84 142.875 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 114.30 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.yageo.com/" (at 114.30 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "YAGEO" (at 114.30 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-0720KL" (at 114.30 142.24 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "03bde30a-c3be-5b69-9091-7fead22767f9"))
+		(pin "2" (uuid "4f0ed387-99f6-591f-9252-65eed7413b29"))
+		(instances (project "ereader_rev1" (path "/c22abbd8-0389-5540-88dc-d4e11ee05773" (reference "R518") (unit 1))))
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 88.90 151.13 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0e8c01e5-ee25-5489-afd0-c35837eefca1")
+		(property "Reference" "C485" (at 86.36 150.495 0) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Value" "47p" (at 86.36 151.765 0) (effects (font (size 1.27 1.27)) (justify right top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 88.90 151.13 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1555C1H470JA01D" (at 88.90 151.13 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "Murata Electronics" (at 88.90 151.13 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRM1555C1H470JA01D" (at 88.90 151.13 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "05921c5a-cd2b-54a1-9d4d-3aef15084ce7"))
+		(pin "2" (uuid "1449bc38-55b0-50a3-a26c-27ed598fd566"))
+		(instances (project "ereader_rev1" (path "/c22abbd8-0389-5540-88dc-d4e11ee05773" (reference "C485") (unit 1))))
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 106.68 151.13 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fa662b4b-675d-545f-b8d4-c80414c8ba5c")
+		(property "Reference" "C486" (at 107.95 141.605 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "47p" (at 107.95 142.875 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 106.68 151.13 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.murata.com/en-us/products/productdetail?partno=GRM1555C1H470JA01D" (at 106.68 151.13 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "Murata Electronics" (at 106.68 151.13 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRM1555C1H470JA01D" (at 106.68 151.13 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "afca5030-429d-5d4e-9ed6-78839254093d"))
+		(pin "2" (uuid "00cd0193-f7e2-5f3e-ae5f-46cb3142ae5e"))
+		(instances (project "ereader_rev1" (path "/c22abbd8-0389-5540-88dc-d4e11ee05773" (reference "C486") (unit 1))))
+	)
+	(wire (pts (xy 60.96 173.99) (xy 60.96 179.07)) (stroke (width 0) (type default)) (uuid "451c03ed-4dbf-531e-8294-d1619ee2c0ab"))
+	(symbol
+		(lib_id "power:GND")
+		(at 60.96 179.07 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "1c05229d-cf29-5f42-8e6d-d576031443c1")
+		(property "Reference" "#PWR4693" (at 60.96 185.42 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 60.96 182.88 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 60.96 179.07 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 60.96 179.07 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "89ebeb27-294f-5732-b835-ae5f01dcea26"))
+		(instances (project "ereader_rev1" (path "/c22abbd8-0389-5540-88dc-d4e11ee05773" (reference "#PWR4693") (unit 1))))
+	)
+	(label "HP_RAIL_LOWZ_EN" (at 124.46 162.56 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "83c97c29-707c-5179-807c-e3a66b9d9d6a"))
+	(wire (pts (xy 124.46 170.18) (xy 124.46 171.45)) (stroke (width 0) (type default)) (uuid "7ed21d2c-b1df-5321-bc89-eeb1b9c0f2f6"))
+	(symbol
+		(lib_id "Device:R")
+		(at 124.46 166.37 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "25b523fc-56ce-5566-ae2e-3442316cf8e9")
+		(property "Reference" "R488" (at 121.92 165.735 0) (effects (font (size 1.27 1.27)) (justify right bottom)))
+		(property "Value" "270R" (at 121.92 167.005 0) (effects (font (size 1.27 1.27)) (justify right top)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 124.46 166.37 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.yageo.com/" (at 124.46 166.37 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "YAGEO" (at 124.46 166.37 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-07270RL" (at 124.46 166.37 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "03238e42-2c05-5da7-98b8-e4101ec52f56"))
+		(pin "2" (uuid "57f5f5f5-9c69-569f-80a8-262eab278d43"))
+		(instances (project "ereader_rev1" (path "/c22abbd8-0389-5540-88dc-d4e11ee05773" (reference "R488") (unit 1))))
+	)
+	(wire (pts (xy 130.81 254.00) (xy 130.81 259.08)) (stroke (width 0) (type default)) (uuid "f3f30608-933d-5a6b-b733-68b7d476d7fe"))
+	(symbol
+		(lib_id "power:GND")
+		(at 130.81 259.08 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "d24aa32d-24e5-5fab-9b30-d1120c6e79e5")
+		(property "Reference" "#PWR4694" (at 130.81 265.43 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 130.81 262.89 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 130.81 259.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 130.81 259.08 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "120f7a76-37c9-5ded-9bbd-b26a495bf180"))
+		(instances (project "ereader_rev1" (path "/c22abbd8-0389-5540-88dc-d4e11ee05773" (reference "#PWR4694") (unit 1))))
+	)
+	(wire (pts (xy 115.57 323.85) (xy 120.65 323.85)) (stroke (width 0) (type default)) (uuid "ce584e6a-bdeb-534a-b7d2-4a2030c9e88c"))
+	(wire (pts (xy 128.27 323.85) (xy 134.62 323.85)) (stroke (width 0) (type default)) (uuid "257023e7-f82f-550d-afa2-00bf241da157"))
+	(global_label "AUDIO_GAIN_SEL" (shape input) (at 115.57 323.85 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "145cfa37-343a-50df-a9e6-81436a8cd54c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 124.46 323.85 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "95a6157c-7569-5117-86dd-b24e6ebfc177")
+		(property "Reference" "R489" (at 124.46 320.04 270) (effects (font (size 1.27 1.27))))
+		(property "Value" "270R" (at 124.46 327.66 270) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 124.46 323.85 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.yageo.com/" (at 124.46 323.85 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "YAGEO" (at 124.46 323.85 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-07270RL" (at 124.46 323.85 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "5b71cc70-6edc-5d6f-9b48-432a59670eb3"))
+		(pin "2" (uuid "601ba7b1-8021-567e-b0cf-789165dbd132"))
+		(instances (project "ereader_rev1" (path "/c22abbd8-0389-5540-88dc-d4e11ee05773" (reference "R489") (unit 1))))
 	)
 )
