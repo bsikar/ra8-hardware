@@ -2,7 +2,7 @@
 <export version="E">
   <design>
     <source>ereader/ereader_rev1.kicad_sch</source>
-    <date>2026-12-15T17:02:14</date>
+    <date>2026-12-15T21:26:50</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
@@ -10,7 +10,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.1</rev>
         <date>2026-12-14</date>
-        <source>ereader_rev1.kicad_sch</source>
+        <source>ereader/ereader_rev1.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -28,7 +28,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.1</rev>
         <date>2026-12-14</date>
-        <source>mcu_core_power.kicad_sch</source>
+        <source>ereader/ereader_rev1.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -46,7 +46,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.1</rev>
         <date>2026-12-14</date>
-        <source>mcu_supply_power.kicad_sch</source>
+        <source>ereader/ereader_rev1.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -64,7 +64,7 @@
         <company/>
         <rev>1.0-P1.1</rev>
         <date>2026-12-14</date>
-        <source>mcu_clocks_debug.kicad_sch</source>
+        <source>ereader/ereader_rev1.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -82,7 +82,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.1</rev>
         <date>2026-12-14</date>
-        <source>mcu_interfaces.kicad_sch</source>
+        <source>ereader/ereader_rev1.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -100,7 +100,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.2</rev>
         <date>2026-12-15</date>
-        <source>sdram.kicad_sch</source>
+        <source>ereader/ereader_rev1.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -118,7 +118,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.2</rev>
         <date>2026-12-15</date>
-        <source>nor_flash.kicad_sch</source>
+        <source>ereader/ereader_rev1.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -136,7 +136,7 @@
         <company>ra8-hardware</company>
         <rev>1.0-P1.3</rev>
         <date>2026-12-15</date>
-        <source>microsd.kicad_sch</source>
+        <source>ereader/ereader_rev1.kicad_sch</source>
         <comment number="1" value=""/>
         <comment number="2" value=""/>
         <comment number="3" value=""/>
@@ -7373,97 +7373,100 @@
     <net code="69" name="CAM_SDA" class="Default">
       <node ref="U1" pin="U15" pinfunction="P511_U15" pintype="bidirectional"/>
     </net>
-    <net code="70" name="CHG_CE_N" class="Default">
+    <net code="70" name="CAM_SHUTTER_N" class="Default">
+      <node ref="U1" pin="B14" pinfunction="P909_B14" pintype="bidirectional"/>
+    </net>
+    <net code="71" name="CHG_CE_N" class="Default">
       <node ref="U1" pin="M15" pinfunction="P408_M15" pintype="bidirectional"/>
     </net>
-    <net code="71" name="CHG_INT_N" class="Default">
+    <net code="72" name="CHG_INT_N" class="Default">
       <node ref="U1" pin="T11" pinfunction="P004_T11" pintype="bidirectional"/>
     </net>
-    <net code="72" name="CHG_STAT" class="Default">
+    <net code="73" name="CHG_STAT" class="Default">
       <node ref="U1" pin="P14" pinfunction="P413_P14" pintype="bidirectional"/>
     </net>
-    <net code="73" name="COVER_INT_N" class="Default">
+    <net code="74" name="COVER_INT_N" class="Default">
       <node ref="U1" pin="M12" pinfunction="P412_M12" pintype="bidirectional"/>
     </net>
-    <net code="74" name="EPD_BORDER" class="Default">
+    <net code="75" name="EPD_BORDER" class="Default">
       <node ref="U1" pin="N16" pinfunction="P713_N16" pintype="bidirectional"/>
     </net>
-    <net code="75" name="EPD_CKH" class="Default">
+    <net code="76" name="EPD_CKH" class="Default">
       <node ref="U1" pin="P15" pinfunction="P515_P15" pintype="bidirectional"/>
     </net>
-    <net code="76" name="EPD_CKV" class="Default">
+    <net code="77" name="EPD_CKV" class="Default">
       <node ref="U1" pin="N11" pinfunction="P807_N11" pintype="bidirectional"/>
     </net>
-    <net code="77" name="EPD_D0" class="Default">
+    <net code="78" name="EPD_D0" class="Default">
       <node ref="U1" pin="E5" pinfunction="P914_E5" pintype="bidirectional"/>
     </net>
-    <net code="78" name="EPD_D1" class="Default">
+    <net code="79" name="EPD_D1" class="Default">
       <node ref="U1" pin="A6" pinfunction="P915_A6" pintype="bidirectional"/>
     </net>
-    <net code="79" name="EPD_D2" class="Default">
+    <net code="80" name="EPD_D2" class="Default">
       <node ref="U1" pin="D9" pinfunction="P903_D9" pintype="bidirectional"/>
     </net>
-    <net code="80" name="EPD_D3" class="Default">
+    <net code="81" name="EPD_D3" class="Default">
       <node ref="U1" pin="E9" pinfunction="P902_E9" pintype="bidirectional"/>
     </net>
-    <net code="81" name="EPD_D4" class="Default">
+    <net code="82" name="EPD_D4" class="Default">
       <node ref="U1" pin="E11" pinfunction="P910_E11" pintype="bidirectional"/>
     </net>
-    <net code="82" name="EPD_D5" class="Default">
+    <net code="83" name="EPD_D5" class="Default">
       <node ref="U1" pin="C12" pinfunction="P911_C12" pintype="bidirectional"/>
     </net>
-    <net code="83" name="EPD_D6" class="Default">
+    <net code="84" name="EPD_D6" class="Default">
       <node ref="U1" pin="D12" pinfunction="P912_D12" pintype="bidirectional"/>
     </net>
-    <net code="84" name="EPD_D7" class="Default">
+    <net code="85" name="EPD_D7" class="Default">
       <node ref="U1" pin="E12" pinfunction="P913_E12" pintype="bidirectional"/>
     </net>
-    <net code="85" name="EPD_INT_N" class="Default">
+    <net code="86" name="EPD_INT_N" class="Default">
       <node ref="U1" pin="T13" pinfunction="P001_T13" pintype="bidirectional"/>
     </net>
-    <net code="86" name="EPD_LEH" class="Default">
+    <net code="87" name="EPD_LEH" class="Default">
       <node ref="U1" pin="P12" pinfunction="P805_P12" pintype="bidirectional"/>
     </net>
-    <net code="87" name="EPD_OEH" class="Default">
+    <net code="88" name="EPD_OEH" class="Default">
       <node ref="U1" pin="R14" pinfunction="P514_R14" pintype="bidirectional"/>
     </net>
-    <net code="88" name="EPD_OEV" class="Default">
+    <net code="89" name="EPD_OEV" class="Default">
       <node ref="U1" pin="T15" pinfunction="P715_T15" pintype="bidirectional"/>
     </net>
-    <net code="89" name="EPD_PWRGOOD" class="Default">
+    <net code="90" name="EPD_PWRGOOD" class="Default">
       <node ref="U1" pin="U7" pinfunction="P500_U7" pintype="bidirectional"/>
     </net>
-    <net code="90" name="EPD_PWRUP" class="Default">
+    <net code="91" name="EPD_PWRUP" class="Default">
       <node ref="U1" pin="A13" pinfunction="P906_A13" pintype="bidirectional"/>
     </net>
-    <net code="91" name="EPD_SPH" class="Default">
+    <net code="92" name="EPD_SPH" class="Default">
       <node ref="U1" pin="T14" pinfunction="P806_T14" pintype="bidirectional"/>
     </net>
-    <net code="92" name="EPD_SPV" class="Default">
+    <net code="93" name="EPD_SPV" class="Default">
       <node ref="U1" pin="R13" pinfunction="P513_R13" pintype="bidirectional"/>
     </net>
-    <net code="93" name="EPD_VCOM_CTRL" class="Default">
+    <net code="94" name="EPD_VCOM_CTRL" class="Default">
       <node ref="U1" pin="A15" pinfunction="P907_A15" pintype="bidirectional"/>
     </net>
-    <net code="94" name="EPD_WAKEUP" class="Default">
+    <net code="95" name="EPD_WAKEUP" class="Default">
       <node ref="U1" pin="A14" pinfunction="P905_A14" pintype="bidirectional"/>
     </net>
-    <net code="95" name="EPD_XON" class="Default">
+    <net code="96" name="EPD_XON" class="Default">
       <node ref="U1" pin="N14" pinfunction="P714_N14" pintype="bidirectional"/>
     </net>
-    <net code="96" name="FLASH_STROBE" class="Default">
+    <net code="97" name="FLASH_STROBE" class="Default">
       <node ref="U1" pin="B15" pinfunction="P206_B15" pintype="bidirectional"/>
     </net>
-    <net code="97" name="FL_COOL_PWM" class="Default">
+    <net code="98" name="FL_COOL_PWM" class="Default">
       <node ref="U1" pin="M9" pinfunction="P810_M9" pintype="bidirectional"/>
     </net>
-    <net code="98" name="FL_WARM_PWM" class="Default">
+    <net code="99" name="FL_WARM_PWM" class="Default">
       <node ref="U1" pin="N8" pinfunction="P811_N8" pintype="bidirectional"/>
     </net>
-    <net code="99" name="GAUGE_ALERT_N" class="Default">
+    <net code="100" name="GAUGE_ALERT_N" class="Default">
       <node ref="U1" pin="R11" pinfunction="P005_R11" pintype="bidirectional"/>
     </net>
-    <net code="100" name="GND" class="Default">
+    <net code="101" name="GND" class="Default">
       <node ref="C1" pin="2" pintype="passive"/>
       <node ref="C10" pin="2" pintype="passive"/>
       <node ref="C108" pin="2" pintype="passive"/>
@@ -7634,25 +7637,25 @@
       <node ref="U23" pin="8" pinfunction="GND_8" pintype="power_in"/>
       <node ref="U23" pin="11" pinfunction="GND_11" pintype="power_in"/>
     </net>
-    <net code="101" name="HP_JACK_DET_35_N" class="Default">
+    <net code="102" name="HP_JACK_DET_35_N" class="Default">
       <node ref="U1" pin="P11" pinfunction="P009_P11" pintype="bidirectional"/>
     </net>
-    <net code="102" name="HP_JACK_DET_44_N" class="Default">
+    <net code="103" name="HP_JACK_DET_44_N" class="Default">
       <node ref="U1" pin="P10" pinfunction="P010_P10" pintype="bidirectional"/>
     </net>
-    <net code="103" name="I2C_PWR_SCL" class="Default">
+    <net code="104" name="I2C_PWR_SCL" class="Default">
       <node ref="U1" pin="P16" pinfunction="P709_P16" pintype="bidirectional"/>
     </net>
-    <net code="104" name="I2C_PWR_SDA" class="Default">
+    <net code="105" name="I2C_PWR_SDA" class="Default">
       <node ref="U1" pin="N12" pinfunction="P708_N12" pintype="bidirectional"/>
     </net>
-    <net code="105" name="I2C_SENS_SCL" class="Default">
+    <net code="106" name="I2C_SENS_SCL" class="Default">
       <node ref="U1" pin="K13" pinfunction="P410_K13" pintype="bidirectional"/>
     </net>
-    <net code="106" name="I2C_SENS_SDA" class="Default">
+    <net code="107" name="I2C_SENS_SDA" class="Default">
       <node ref="U1" pin="R16" pinfunction="P409_R16" pintype="bidirectional"/>
     </net>
-    <net code="107" name="MCU_RESET_N" class="Default">
+    <net code="108" name="MCU_RESET_N" class="Default">
       <node ref="J1" pin="10" pinfunction="~{RESET}_10" pintype="open_collector"/>
       <node ref="R1" pin="2" pintype="passive"/>
       <node ref="U1" pin="D5" pinfunction="~{RES}_D5" pintype="input"/>
@@ -7660,535 +7663,532 @@
       <node ref="U104" pin="6" pinfunction="IN2_6" pintype="input"/>
       <node ref="U2" pin="6" pinfunction="~{RESET}_6" pintype="open_collector"/>
     </net>
-    <net code="108" name="NOR_CK_HOST" class="Default">
+    <net code="109" name="NOR_CK_HOST" class="Default">
       <node ref="R138" pin="1" pintype="passive"/>
       <node ref="U1" pin="U5" pinfunction="P808_U5" pintype="output"/>
     </net>
-    <net code="109" name="NOR_CS_N" class="Default">
+    <net code="110" name="NOR_CS_N" class="Default">
       <node ref="R140" pin="2" pintype="passive"/>
       <node ref="U1" pin="M6" pinfunction="P104_M6" pintype="output"/>
       <node ref="U101" pin="C2" pinfunction="~{CS}_C2" pintype="input"/>
     </net>
-    <net code="110" name="NOR_DQ_HOST0" class="Default">
+    <net code="111" name="NOR_DQ_HOST0" class="Default">
       <node ref="R130" pin="1" pintype="passive"/>
       <node ref="U1" pin="U6" pinfunction="P100_U6" pintype="bidirectional"/>
     </net>
-    <net code="111" name="NOR_DQ_HOST1" class="Default">
+    <net code="112" name="NOR_DQ_HOST1" class="Default">
       <node ref="R131" pin="1" pintype="passive"/>
       <node ref="U1" pin="P7" pinfunction="P803_P7" pintype="bidirectional"/>
     </net>
-    <net code="112" name="NOR_DQ_HOST2" class="Default">
+    <net code="113" name="NOR_DQ_HOST2" class="Default">
       <node ref="R132" pin="1" pintype="passive"/>
       <node ref="U1" pin="R4" pinfunction="P103_R4" pintype="bidirectional"/>
     </net>
-    <net code="113" name="NOR_DQ_HOST3" class="Default">
+    <net code="114" name="NOR_DQ_HOST3" class="Default">
       <node ref="R133" pin="1" pintype="passive"/>
       <node ref="U1" pin="R5" pinfunction="P101_R5" pintype="bidirectional"/>
     </net>
-    <net code="114" name="NOR_DQ_HOST4" class="Default">
+    <net code="115" name="NOR_DQ_HOST4" class="Default">
       <node ref="R134" pin="1" pintype="passive"/>
       <node ref="U1" pin="P5" pinfunction="P102_P5" pintype="bidirectional"/>
     </net>
-    <net code="115" name="NOR_DQ_HOST5" class="Default">
+    <net code="116" name="NOR_DQ_HOST5" class="Default">
       <node ref="R135" pin="1" pintype="passive"/>
       <node ref="U1" pin="T6" pinfunction="P800_T6" pintype="bidirectional"/>
     </net>
-    <net code="116" name="NOR_DQ_HOST6" class="Default">
+    <net code="117" name="NOR_DQ_HOST6" class="Default">
       <node ref="R136" pin="1" pintype="passive"/>
       <node ref="U1" pin="R6" pinfunction="P802_R6" pintype="bidirectional"/>
     </net>
-    <net code="117" name="NOR_DQ_HOST7" class="Default">
+    <net code="118" name="NOR_DQ_HOST7" class="Default">
       <node ref="R137" pin="1" pintype="passive"/>
       <node ref="U1" pin="R7" pinfunction="P804_R7" pintype="bidirectional"/>
     </net>
-    <net code="118" name="NOR_DS_HOST" class="Default">
+    <net code="119" name="NOR_DS_HOST" class="Default">
       <node ref="R139" pin="1" pintype="passive"/>
       <node ref="U1" pin="P6" pinfunction="P801_P6" pintype="bidirectional"/>
     </net>
-    <net code="119" name="NOR_INT_N" class="Default">
+    <net code="120" name="NOR_INT_N" class="Default">
       <node ref="R141" pin="2" pintype="passive"/>
       <node ref="U1" pin="N7" pinfunction="P105_N7" pintype="bidirectional"/>
       <node ref="U101" pin="A5" pinfunction="~{INT}_A5" pintype="open_collector"/>
     </net>
-    <net code="120" name="Net-(D106-A1)" class="Default">
+    <net code="121" name="Net-(D106-A1)" class="Default">
       <node ref="D106" pin="1" pinfunction="A1_1" pintype="passive"/>
       <node ref="J100" pin="MP2" pinfunction="CD_B_MP2" pintype="passive"/>
       <node ref="R150" pin="2" pintype="passive"/>
       <node ref="R151" pin="1" pintype="passive"/>
     </net>
-    <net code="121" name="Net-(R152-Pad2)" class="Default">
+    <net code="122" name="Net-(R152-Pad2)" class="Default">
       <node ref="R152" pin="2" pintype="passive"/>
       <node ref="U106" pin="10" pintype="bidirectional"/>
     </net>
-    <net code="122" name="Net-(R153-Pad2)" class="Default">
+    <net code="123" name="Net-(R153-Pad2)" class="Default">
       <node ref="R153" pin="2" pintype="passive"/>
       <node ref="U106" pin="14" pintype="bidirectional"/>
     </net>
-    <net code="123" name="Net-(R154-Pad2)" class="Default">
+    <net code="124" name="Net-(R154-Pad2)" class="Default">
       <node ref="R154" pin="2" pintype="passive"/>
       <node ref="U106" pin="2" pintype="bidirectional"/>
     </net>
-    <net code="124" name="Net-(R155-Pad2)" class="Default">
+    <net code="125" name="Net-(R155-Pad2)" class="Default">
       <node ref="R155" pin="2" pintype="passive"/>
       <node ref="U106" pin="5" pintype="bidirectional"/>
     </net>
-    <net code="125" name="Net-(R156-Pad2)" class="Default">
+    <net code="126" name="Net-(R156-Pad2)" class="Default">
       <node ref="R156" pin="2" pintype="passive"/>
       <node ref="U107" pin="5" pintype="bidirectional"/>
     </net>
-    <net code="126" name="Net-(R157-Pad2)" class="Default">
+    <net code="127" name="Net-(R157-Pad2)" class="Default">
       <node ref="R157" pin="2" pintype="passive"/>
       <node ref="U107" pin="2" pintype="bidirectional"/>
     </net>
-    <net code="127" name="Net-(U2-CT)" class="Default">
+    <net code="128" name="Net-(U2-CT)" class="Default">
       <node ref="C95" pin="1" pintype="passive"/>
       <node ref="U2" pin="5" pinfunction="CT_5" pintype="input"/>
     </net>
-    <net code="128" name="Net-(U2-SENSE)" class="Default">
+    <net code="129" name="Net-(U2-SENSE)" class="Default">
       <node ref="R67" pin="2" pintype="passive"/>
       <node ref="R74" pin="1" pintype="passive"/>
       <node ref="U2" pin="1" pinfunction="SENSE_1" pintype="input"/>
     </net>
-    <net code="129" name="Net-(U23-SET)" class="Default">
+    <net code="130" name="Net-(U23-SET)" class="Default">
       <node ref="C110" pin="1" pintype="passive"/>
       <node ref="R95" pin="2" pintype="passive"/>
       <node ref="U23" pin="7" pinfunction="SET_7" pintype="passive"/>
     </net>
-    <net code="130" name="Net-(U102-ILIM)" class="Default">
+    <net code="131" name="Net-(U102-ILIM)" class="Default">
       <node ref="R142" pin="1" pintype="passive"/>
       <node ref="U102" pin="4" pinfunction="ILIM_4" pintype="passive"/>
     </net>
-    <net code="131" name="PAGE_NEXT_N" class="Default">
+    <net code="132" name="PAGE_NEXT_N" class="Default">
       <node ref="U1" pin="E10" pinfunction="P310_E10" pintype="bidirectional"/>
     </net>
-    <net code="132" name="PAGE_PREV_N" class="Default">
+    <net code="133" name="PAGE_PREV_N" class="Default">
       <node ref="U1" pin="A12" pinfunction="P309_A12" pintype="bidirectional"/>
     </net>
-    <net code="133" name="PD_INT_N" class="Default">
+    <net code="134" name="PD_INT_N" class="Default">
       <node ref="U1" pin="U14" pinfunction="P002_U14" pintype="bidirectional"/>
     </net>
-    <net code="134" name="PD_PWR_GOOD" class="Default">
+    <net code="135" name="PD_PWR_GOOD" class="Default">
       <node ref="U1" pin="M14" pinfunction="P411_M14" pintype="bidirectional"/>
     </net>
-    <net code="135" name="PERIPH_5V_EN" class="Default">
+    <net code="136" name="PERIPH_5V_EN" class="Default">
       <node ref="U1" pin="R8" pinfunction="P501_R8" pintype="bidirectional"/>
     </net>
-    <net code="136" name="POWER_BUTTON_N" class="Default">
+    <net code="137" name="POWER_BUTTON_N" class="Default">
       <node ref="U1" pin="B6" pinfunction="P303_B6" pintype="bidirectional"/>
     </net>
-    <net code="137" name="POWER_KILL_N" class="Default">
+    <net code="138" name="POWER_KILL_N" class="Default">
       <node ref="U1" pin="A17" pinfunction="P207_A17" pintype="bidirectional"/>
     </net>
-    <net code="138" name="RADIO_BOOT" class="Default">
+    <net code="139" name="RADIO_BOOT" class="Default">
       <node ref="U1" pin="P4" pinfunction="P601_P4" pintype="bidirectional"/>
     </net>
-    <net code="139" name="RADIO_DATA_READY" class="Default">
+    <net code="140" name="RADIO_DATA_READY" class="Default">
       <node ref="U1" pin="G13" pinfunction="P704_G13" pintype="bidirectional"/>
     </net>
-    <net code="140" name="RADIO_HANDSHAKE" class="Default">
+    <net code="141" name="RADIO_HANDSHAKE" class="Default">
       <node ref="U1" pin="F17" pinfunction="P705_F17" pintype="bidirectional"/>
     </net>
-    <net code="141" name="RADIO_RESET_REQ_N" class="Default">
+    <net code="142" name="RADIO_RESET_REQ_N" class="Default">
       <node ref="U1" pin="E17" pinfunction="P706_E17" pintype="bidirectional"/>
     </net>
-    <net code="142" name="RADIO_SDIO_CLK" class="Default">
+    <net code="143" name="RADIO_SDIO_CLK" class="Default">
       <node ref="U1" pin="C16" pinfunction="PD05_C16" pintype="bidirectional"/>
     </net>
-    <net code="143" name="RADIO_SDIO_CMD" class="Default">
+    <net code="144" name="RADIO_SDIO_CMD" class="Default">
       <node ref="U1" pin="C14" pinfunction="PD04_C14" pintype="bidirectional"/>
     </net>
-    <net code="144" name="RADIO_SDIO_D0" class="Default">
+    <net code="145" name="RADIO_SDIO_D0" class="Default">
       <node ref="U1" pin="C15" pinfunction="PD03_C15" pintype="bidirectional"/>
     </net>
-    <net code="145" name="RADIO_SDIO_D1" class="Default">
+    <net code="146" name="RADIO_SDIO_D1" class="Default">
       <node ref="U1" pin="B17" pinfunction="PD02_B17" pintype="bidirectional"/>
     </net>
-    <net code="146" name="RADIO_SDIO_D2" class="Default">
+    <net code="147" name="RADIO_SDIO_D2" class="Default">
       <node ref="U1" pin="B16" pinfunction="PD01_B16" pintype="bidirectional"/>
     </net>
-    <net code="147" name="RADIO_SDIO_D3" class="Default">
+    <net code="148" name="RADIO_SDIO_D3" class="Default">
       <node ref="U1" pin="E8" pinfunction="P111_E8" pintype="bidirectional"/>
     </net>
-    <net code="148" name="RADIO_UART_CTS" class="Default">
+    <net code="149" name="RADIO_UART_CTS" class="Default">
       <node ref="U1" pin="N1" pinfunction="P605_N1" pintype="bidirectional"/>
     </net>
-    <net code="149" name="RADIO_UART_RTS" class="Default">
+    <net code="150" name="RADIO_UART_RTS" class="Default">
       <node ref="U1" pin="N2" pinfunction="P604_N2" pintype="bidirectional"/>
     </net>
-    <net code="150" name="RADIO_UART_RX" class="Default">
+    <net code="151" name="RADIO_UART_RX" class="Default">
       <node ref="U1" pin="P2" pinfunction="P602_P2" pintype="bidirectional"/>
     </net>
-    <net code="151" name="RADIO_UART_TX" class="Default">
+    <net code="152" name="RADIO_UART_TX" class="Default">
       <node ref="U1" pin="P1" pinfunction="P603_P1" pintype="bidirectional"/>
     </net>
-    <net code="152" name="SDRAM_A0" class="Default">
+    <net code="153" name="SDRAM_A0" class="Default">
       <node ref="U1" pin="G2" pinfunction="PA03_G2" pintype="output"/>
       <node ref="U100" pin="25" pinfunction="A0_25" pintype="passive"/>
     </net>
-    <net code="153" name="SDRAM_A1" class="Default">
+    <net code="154" name="SDRAM_A1" class="Default">
       <node ref="U1" pin="F1" pinfunction="PA02_F1" pintype="output"/>
       <node ref="U100" pin="26" pinfunction="A1_26" pintype="passive"/>
     </net>
-    <net code="154" name="SDRAM_A2" class="Default">
+    <net code="155" name="SDRAM_A2" class="Default">
       <node ref="U1" pin="H4" pinfunction="PA01_H4" pintype="output"/>
       <node ref="U100" pin="27" pinfunction="A2_27" pintype="passive"/>
     </net>
-    <net code="155" name="SDRAM_A3" class="Default">
+    <net code="156" name="SDRAM_A3" class="Default">
       <node ref="U1" pin="G1" pinfunction="PA00_G1" pintype="output"/>
       <node ref="U100" pin="60" pinfunction="A3_60" pintype="passive"/>
     </net>
-    <net code="156" name="SDRAM_A4" class="Default">
+    <net code="157" name="SDRAM_A4" class="Default">
       <node ref="U1" pin="H2" pinfunction="P503_H2" pintype="output"/>
       <node ref="U100" pin="61" pinfunction="A4_61" pintype="passive"/>
     </net>
-    <net code="157" name="SDRAM_A5" class="Default">
+    <net code="158" name="SDRAM_A5" class="Default">
       <node ref="U1" pin="H1" pinfunction="P504_H1" pintype="output"/>
       <node ref="U100" pin="62" pinfunction="A5_62" pintype="passive"/>
     </net>
-    <net code="158" name="SDRAM_A6" class="Default">
+    <net code="159" name="SDRAM_A6" class="Default">
       <node ref="U1" pin="H3" pinfunction="P505_H3" pintype="output"/>
       <node ref="U100" pin="63" pinfunction="A6_63" pintype="passive"/>
     </net>
-    <net code="159" name="SDRAM_A7" class="Default">
+    <net code="160" name="SDRAM_A7" class="Default">
       <node ref="U1" pin="J1" pinfunction="P506_J1" pintype="output"/>
       <node ref="U100" pin="64" pinfunction="A7_64" pintype="passive"/>
     </net>
-    <net code="160" name="SDRAM_A8" class="Default">
+    <net code="161" name="SDRAM_A8" class="Default">
       <node ref="U1" pin="J2" pinfunction="P507_J2" pintype="output"/>
       <node ref="U100" pin="65" pinfunction="A8_65" pintype="passive"/>
     </net>
-    <net code="161" name="SDRAM_A9" class="Default">
+    <net code="162" name="SDRAM_A9" class="Default">
       <node ref="U1" pin="J3" pinfunction="P508_J3" pintype="output"/>
       <node ref="U100" pin="66" pinfunction="A9_66" pintype="passive"/>
     </net>
-    <net code="162" name="SDRAM_A10" class="Default">
+    <net code="163" name="SDRAM_A10" class="Default">
       <node ref="U1" pin="J4" pinfunction="P509_J4" pintype="output"/>
       <node ref="U100" pin="24" pinfunction="A10/AP_24" pintype="passive"/>
     </net>
-    <net code="163" name="SDRAM_A11" class="Default">
+    <net code="164" name="SDRAM_A11" class="Default">
       <node ref="U1" pin="K3" pinfunction="P510_K3" pintype="output"/>
       <node ref="U100" pin="21" pinfunction="A11_21" pintype="passive"/>
     </net>
-    <net code="164" name="SDRAM_A12" class="Default">
+    <net code="165" name="SDRAM_A12" class="Default">
       <node ref="U1" pin="K2" pinfunction="P608_K2" pintype="output"/>
       <node ref="U100" pin="69" pinfunction="A12_69" pintype="passive"/>
     </net>
-    <net code="165" name="SDRAM_BA0" class="Default">
+    <net code="166" name="SDRAM_BA0" class="Default">
       <node ref="U1" pin="K4" pinfunction="PD00_K4" pintype="output"/>
       <node ref="U100" pin="22" pinfunction="BA0_22" pintype="passive"/>
     </net>
-    <net code="166" name="SDRAM_BA1" class="Default">
+    <net code="167" name="SDRAM_BA1" class="Default">
       <node ref="U1" pin="K1" pinfunction="PC15_K1" pintype="output"/>
       <node ref="U100" pin="23" pinfunction="BA1_23" pintype="passive"/>
     </net>
-    <net code="167" name="SDRAM_CAS_N" class="Default">
+    <net code="168" name="SDRAM_CAS_N" class="Default">
       <node ref="R127" pin="2" pintype="passive"/>
       <node ref="U1" pin="F4" pinfunction="PA09_F4" pintype="output"/>
       <node ref="U100" pin="18" pinfunction="~{CAS}_18" pintype="input"/>
     </net>
-    <net code="168" name="SDRAM_CKE" class="Default">
+    <net code="169" name="SDRAM_CKE" class="Default">
       <node ref="R120" pin="1" pintype="passive"/>
       <node ref="U1" pin="C1" pinfunction="PA06_C1" pintype="output"/>
       <node ref="U100" pin="67" pinfunction="CKE_67" pintype="input"/>
     </net>
-    <net code="169" name="SDRAM_CLK" class="Default">
+    <net code="170" name="SDRAM_CLK" class="Default">
       <node ref="R43" pin="1" pintype="passive"/>
       <node ref="U100" pin="68" pinfunction="CLK_68" pintype="input"/>
     </net>
-    <net code="170" name="SDRAM_CS_N" class="Default">
+    <net code="171" name="SDRAM_CS_N" class="Default">
       <node ref="R125" pin="2" pintype="passive"/>
       <node ref="U1" pin="B1" pinfunction="P813_B1" pintype="output"/>
       <node ref="U100" pin="20" pinfunction="~{CS}_20" pintype="input"/>
     </net>
-    <net code="171" name="SDRAM_DQ0" class="Default">
+    <net code="172" name="SDRAM_DQ0" class="Default">
       <node ref="U1" pin="A5" pinfunction="P302_A5" pintype="bidirectional"/>
       <node ref="U100" pin="2" pinfunction="DQ0_2" pintype="bidirectional"/>
     </net>
-    <net code="172" name="SDRAM_DQ1" class="Default">
+    <net code="173" name="SDRAM_DQ1" class="Default">
       <node ref="U1" pin="C4" pinfunction="P301_C4" pintype="bidirectional"/>
       <node ref="U100" pin="4" pinfunction="DQ1_4" pintype="bidirectional"/>
     </net>
-    <net code="173" name="SDRAM_DQ2" class="Default">
+    <net code="174" name="SDRAM_DQ2" class="Default">
       <node ref="U1" pin="B5" pinfunction="P300_B5" pintype="bidirectional"/>
       <node ref="U100" pin="5" pinfunction="DQ2_5" pintype="bidirectional"/>
     </net>
-    <net code="174" name="SDRAM_DQ3" class="Default">
+    <net code="175" name="SDRAM_DQ3" class="Default">
       <node ref="U1" pin="A4" pinfunction="P112_A4" pintype="bidirectional"/>
       <node ref="U100" pin="7" pinfunction="DQ3_7" pintype="bidirectional"/>
     </net>
-    <net code="175" name="SDRAM_DQ4" class="Default">
+    <net code="176" name="SDRAM_DQ4" class="Default">
       <node ref="U1" pin="A2" pinfunction="P113_A2" pintype="bidirectional"/>
       <node ref="U100" pin="8" pinfunction="DQ4_8" pintype="bidirectional"/>
     </net>
-    <net code="176" name="SDRAM_DQ5" class="Default">
+    <net code="177" name="SDRAM_DQ5" class="Default">
       <node ref="U1" pin="B3" pinfunction="P114_B3" pintype="bidirectional"/>
       <node ref="U100" pin="10" pinfunction="DQ5_10" pintype="bidirectional"/>
     </net>
-    <net code="177" name="SDRAM_DQ6" class="Default">
+    <net code="178" name="SDRAM_DQ6" class="Default">
       <node ref="U1" pin="A3" pinfunction="P115_A3" pintype="bidirectional"/>
       <node ref="U100" pin="11" pinfunction="DQ6_11" pintype="bidirectional"/>
     </net>
-    <net code="178" name="SDRAM_DQ7" class="Default">
+    <net code="179" name="SDRAM_DQ7" class="Default">
       <node ref="U1" pin="A1" pinfunction="P609_A1" pintype="bidirectional"/>
       <node ref="U100" pin="13" pinfunction="DQ7_13" pintype="bidirectional"/>
     </net>
-    <net code="179" name="SDRAM_DQ8" class="Default">
+    <net code="180" name="SDRAM_DQ8" class="Default">
       <node ref="U1" pin="B4" pinfunction="PA11_B4" pintype="bidirectional"/>
       <node ref="U100" pin="74" pinfunction="DQ8_74" pintype="bidirectional"/>
     </net>
-    <net code="180" name="SDRAM_DQ9" class="Default">
+    <net code="181" name="SDRAM_DQ9" class="Default">
       <node ref="U1" pin="B2" pinfunction="PA12_B2" pintype="bidirectional"/>
       <node ref="U100" pin="76" pinfunction="DQ9_76" pintype="bidirectional"/>
     </net>
-    <net code="181" name="SDRAM_DQ10" class="Default">
+    <net code="182" name="SDRAM_DQ10" class="Default">
       <node ref="U1" pin="C3" pinfunction="PA13_C3" pintype="bidirectional"/>
       <node ref="U100" pin="77" pinfunction="DQ10_77" pintype="bidirectional"/>
     </net>
-    <net code="182" name="SDRAM_DQ11" class="Default">
+    <net code="183" name="SDRAM_DQ11" class="Default">
       <node ref="U1" pin="D4" pinfunction="PA14_D4" pintype="bidirectional"/>
       <node ref="U100" pin="79" pinfunction="DQ11_79" pintype="bidirectional"/>
     </net>
-    <net code="183" name="SDRAM_DQ12" class="Default">
+    <net code="184" name="SDRAM_DQ12" class="Default">
       <node ref="U1" pin="D3" pinfunction="P610_D3" pintype="bidirectional"/>
       <node ref="U100" pin="80" pinfunction="DQ12_80" pintype="bidirectional"/>
     </net>
-    <net code="184" name="SDRAM_DQ13" class="Default">
+    <net code="185" name="SDRAM_DQ13" class="Default">
       <node ref="U1" pin="D2" pinfunction="P611_D2" pintype="bidirectional"/>
       <node ref="U100" pin="82" pinfunction="DQ13_82" pintype="bidirectional"/>
     </net>
-    <net code="185" name="SDRAM_DQ14" class="Default">
+    <net code="186" name="SDRAM_DQ14" class="Default">
       <node ref="U1" pin="E4" pinfunction="P612_E4" pintype="bidirectional"/>
       <node ref="U100" pin="83" pinfunction="DQ14_83" pintype="bidirectional"/>
     </net>
-    <net code="186" name="SDRAM_DQ15" class="Default">
+    <net code="187" name="SDRAM_DQ15" class="Default">
       <node ref="U1" pin="C2" pinfunction="P613_C2" pintype="bidirectional"/>
       <node ref="U100" pin="85" pinfunction="DQ15_85" pintype="bidirectional"/>
     </net>
-    <net code="187" name="SDRAM_DQ16" class="Default">
+    <net code="188" name="SDRAM_DQ16" class="Default">
       <node ref="U1" pin="F5" pinfunction="PC14_F5" pintype="bidirectional"/>
       <node ref="U100" pin="31" pinfunction="DQ16_31" pintype="bidirectional"/>
     </net>
-    <net code="188" name="SDRAM_DQ17" class="Default">
+    <net code="189" name="SDRAM_DQ17" class="Default">
       <node ref="U1" pin="J5" pinfunction="PC13_J5" pintype="bidirectional"/>
       <node ref="U100" pin="33" pinfunction="DQ17_33" pintype="bidirectional"/>
     </net>
-    <net code="189" name="SDRAM_DQ18" class="Default">
+    <net code="190" name="SDRAM_DQ18" class="Default">
       <node ref="U1" pin="G5" pinfunction="PC12_G5" pintype="bidirectional"/>
       <node ref="U100" pin="34" pinfunction="DQ18_34" pintype="bidirectional"/>
     </net>
-    <net code="190" name="SDRAM_DQ19" class="Default">
+    <net code="191" name="SDRAM_DQ19" class="Default">
       <node ref="U1" pin="H5" pinfunction="PC11_H5" pintype="bidirectional"/>
       <node ref="U100" pin="36" pinfunction="DQ19_36" pintype="bidirectional"/>
     </net>
-    <net code="191" name="SDRAM_DQ20" class="Default">
+    <net code="192" name="SDRAM_DQ20" class="Default">
       <node ref="U1" pin="M5" pinfunction="PC10_M5" pintype="bidirectional"/>
       <node ref="U100" pin="37" pinfunction="DQ20_37" pintype="bidirectional"/>
     </net>
-    <net code="192" name="SDRAM_DQ21" class="Default">
+    <net code="193" name="SDRAM_DQ21" class="Default">
       <node ref="U1" pin="L4" pinfunction="PC09_L4" pintype="bidirectional"/>
       <node ref="U100" pin="39" pinfunction="DQ21_39" pintype="bidirectional"/>
     </net>
-    <net code="193" name="SDRAM_DQ22" class="Default">
+    <net code="194" name="SDRAM_DQ22" class="Default">
       <node ref="U1" pin="M4" pinfunction="PC08_M4" pintype="bidirectional"/>
       <node ref="U100" pin="40" pinfunction="DQ22_40" pintype="bidirectional"/>
     </net>
-    <net code="194" name="SDRAM_DQ23" class="Default">
+    <net code="195" name="SDRAM_DQ23" class="Default">
       <node ref="U1" pin="K5" pinfunction="PC07_K5" pintype="bidirectional"/>
       <node ref="U100" pin="42" pinfunction="DQ23_42" pintype="bidirectional"/>
     </net>
-    <net code="195" name="SDRAM_DQ24" class="Default">
+    <net code="196" name="SDRAM_DQ24" class="Default">
       <node ref="U1" pin="N4" pinfunction="PC06_N4" pintype="bidirectional"/>
       <node ref="U100" pin="45" pinfunction="DQ24_45" pintype="bidirectional"/>
     </net>
-    <net code="196" name="SDRAM_DQ25" class="Default">
+    <net code="197" name="SDRAM_DQ25" class="Default">
       <node ref="U1" pin="L5" pinfunction="PC05_L5" pintype="bidirectional"/>
       <node ref="U100" pin="47" pinfunction="DQ25_47" pintype="bidirectional"/>
     </net>
-    <net code="197" name="SDRAM_DQ26" class="Default">
+    <net code="198" name="SDRAM_DQ26" class="Default">
       <node ref="U1" pin="L3" pinfunction="PC04_L3" pintype="bidirectional"/>
       <node ref="U100" pin="48" pinfunction="DQ26_48" pintype="bidirectional"/>
     </net>
-    <net code="198" name="SDRAM_DQ27" class="Default">
+    <net code="199" name="SDRAM_DQ27" class="Default">
       <node ref="U1" pin="L1" pinfunction="PC03_L1" pintype="bidirectional"/>
       <node ref="U100" pin="50" pinfunction="DQ27_50" pintype="bidirectional"/>
     </net>
-    <net code="199" name="SDRAM_DQ28" class="Default">
+    <net code="200" name="SDRAM_DQ28" class="Default">
       <node ref="U1" pin="L2" pinfunction="PC02_L2" pintype="bidirectional"/>
       <node ref="U100" pin="51" pinfunction="DQ28_51" pintype="bidirectional"/>
     </net>
-    <net code="200" name="SDRAM_DQ29" class="Default">
+    <net code="201" name="SDRAM_DQ29" class="Default">
       <node ref="U1" pin="M3" pinfunction="PC01_M3" pintype="bidirectional"/>
       <node ref="U100" pin="53" pinfunction="DQ29_53" pintype="bidirectional"/>
     </net>
-    <net code="201" name="SDRAM_DQ30" class="Default">
+    <net code="202" name="SDRAM_DQ30" class="Default">
       <node ref="U1" pin="M1" pinfunction="PC00_M1" pintype="bidirectional"/>
       <node ref="U100" pin="54" pinfunction="DQ30_54" pintype="bidirectional"/>
     </net>
-    <net code="202" name="SDRAM_DQ31" class="Default">
+    <net code="203" name="SDRAM_DQ31" class="Default">
       <node ref="U1" pin="M2" pinfunction="P607_M2" pintype="bidirectional"/>
       <node ref="U100" pin="56" pinfunction="DQ31_56" pintype="bidirectional"/>
     </net>
-    <net code="203" name="SDRAM_DQM0" class="Default">
+    <net code="204" name="SDRAM_DQM0" class="Default">
       <node ref="R121" pin="2" pintype="passive"/>
       <node ref="U1" pin="E3" pinfunction="P614_E3" pintype="output"/>
       <node ref="U100" pin="16" pinfunction="DQM0_16" pintype="input"/>
     </net>
-    <net code="204" name="SDRAM_DQM1" class="Default">
+    <net code="205" name="SDRAM_DQM1" class="Default">
       <node ref="R122" pin="2" pintype="passive"/>
       <node ref="U1" pin="G3" pinfunction="PA05_G3" pintype="output"/>
       <node ref="U100" pin="71" pinfunction="DQM1_71" pintype="input"/>
     </net>
-    <net code="205" name="SDRAM_DQM2" class="Default">
+    <net code="206" name="SDRAM_DQM2" class="Default">
       <node ref="R123" pin="2" pintype="passive"/>
       <node ref="U1" pin="E2" pinfunction="P615_E2" pintype="output"/>
       <node ref="U100" pin="28" pinfunction="DQM2_28" pintype="input"/>
     </net>
-    <net code="206" name="SDRAM_DQM3" class="Default">
+    <net code="207" name="SDRAM_DQM3" class="Default">
       <node ref="R124" pin="2" pintype="passive"/>
       <node ref="U1" pin="D1" pinfunction="PA04_D1" pintype="output"/>
       <node ref="U100" pin="59" pinfunction="DQM3_59" pintype="input"/>
     </net>
-    <net code="207" name="SDRAM_RAS_N" class="Default">
+    <net code="208" name="SDRAM_RAS_N" class="Default">
       <node ref="R126" pin="2" pintype="passive"/>
       <node ref="U1" pin="F2" pinfunction="PA10_F2" pintype="output"/>
       <node ref="U100" pin="19" pinfunction="~{RAS}_19" pintype="input"/>
     </net>
-    <net code="208" name="SDRAM_WE_N" class="Default">
+    <net code="209" name="SDRAM_WE_N" class="Default">
       <node ref="R128" pin="2" pintype="passive"/>
       <node ref="U1" pin="F3" pinfunction="PA08_F3" pintype="output"/>
       <node ref="U100" pin="17" pinfunction="~{WE}_17" pintype="input"/>
     </net>
-    <net code="209" name="SD_CD_N" class="Default">
+    <net code="210" name="SD_CD_N" class="Default">
       <node ref="R151" pin="2" pintype="passive"/>
       <node ref="U1" pin="F14" pinfunction="P406_F14" pintype="bidirectional"/>
     </net>
-    <net code="210" name="SD_CLK" class="Default">
+    <net code="211" name="SD_CLK" class="Default">
       <node ref="R157" pin="1" pintype="passive"/>
       <node ref="U1" pin="P17" pinfunction="P400_P17" pintype="bidirectional"/>
     </net>
-    <net code="211" name="SD_CMD" class="Default">
+    <net code="212" name="SD_CMD" class="Default">
       <node ref="R156" pin="1" pintype="passive"/>
       <node ref="U1" pin="N17" pinfunction="P401_N17" pintype="bidirectional"/>
     </net>
-    <net code="212" name="SD_DAT0" class="Default">
+    <net code="213" name="SD_DAT0" class="Default">
       <node ref="R152" pin="1" pintype="passive"/>
       <node ref="U1" pin="L14" pinfunction="P402_L14" pintype="bidirectional"/>
     </net>
-    <net code="213" name="SD_DAT1" class="Default">
+    <net code="214" name="SD_DAT1" class="Default">
       <node ref="R153" pin="1" pintype="passive"/>
       <node ref="U1" pin="H13" pinfunction="P403_H13" pintype="bidirectional"/>
     </net>
-    <net code="214" name="SD_DAT2" class="Default">
+    <net code="215" name="SD_DAT2" class="Default">
       <node ref="R154" pin="1" pintype="passive"/>
       <node ref="U1" pin="J13" pinfunction="P404_J13" pintype="bidirectional"/>
     </net>
-    <net code="215" name="SD_DAT3" class="Default">
+    <net code="216" name="SD_DAT3" class="Default">
       <node ref="R155" pin="1" pintype="passive"/>
       <node ref="U1" pin="G12" pinfunction="P405_G12" pintype="bidirectional"/>
     </net>
-    <net code="216" name="SD_IO_REQ" class="Default">
+    <net code="217" name="SD_IO_REQ" class="Default">
       <node ref="R147" pin="1" pintype="passive"/>
       <node ref="U1" pin="L13" pinfunction="P414_L13" pintype="bidirectional"/>
       <node ref="U105" pin="3" pinfunction="IN0_3" pintype="input"/>
     </net>
-    <net code="217" name="SD_PWR_EN" class="Default">
+    <net code="218" name="SD_PWR_EN" class="Default">
       <node ref="R146" pin="1" pintype="passive"/>
       <node ref="U1" pin="N6" pinfunction="P106_N6" pintype="bidirectional"/>
       <node ref="U104" pin="3" pinfunction="IN0_3" pintype="input"/>
     </net>
-    <net code="218" name="SD_READY" class="Default">
+    <net code="219" name="SD_READY" class="Default">
       <node ref="R145" pin="2" pintype="passive"/>
       <node ref="U1" pin="R17" pinfunction="P407_R17" pintype="bidirectional"/>
       <node ref="U103" pin="1" pinfunction="~{RESET}_1" pintype="open_collector"/>
       <node ref="U105" pin="6" pinfunction="IN2_6" pintype="input"/>
     </net>
-    <net code="219" name="SENS_INT1" class="Default">
+    <net code="220" name="SENS_INT1" class="Default">
       <node ref="U1" pin="D11" pinfunction="P306_D11" pintype="bidirectional"/>
     </net>
-    <net code="220" name="TP_INT_N" class="Default">
+    <net code="221" name="TP_INT_N" class="Default">
       <node ref="U1" pin="U13" pinfunction="P000_U13" pintype="bidirectional"/>
     </net>
-    <net code="221" name="TP_PWR_EN" class="Default">
+    <net code="222" name="TP_PWR_EN" class="Default">
       <node ref="U1" pin="T7" pinfunction="P502_T7" pintype="bidirectional"/>
     </net>
-    <net code="222" name="TP_XRES_N" class="Default">
+    <net code="223" name="TP_XRES_N" class="Default">
       <node ref="U1" pin="G14" pinfunction="P703_G14" pintype="bidirectional"/>
     </net>
-    <net code="223" name="USBHS_DM" class="Default">
+    <net code="224" name="USBHS_DM" class="Default">
       <node ref="U1" pin="H17" pinfunction="USBHS_DM_H17" pintype="bidirectional"/>
     </net>
-    <net code="224" name="USBHS_DP" class="Default">
+    <net code="225" name="USBHS_DP" class="Default">
       <node ref="U1" pin="H16" pinfunction="USBHS_DP_H16" pintype="bidirectional"/>
     </net>
-    <net code="225" name="USBHS_OVRCURA" class="Default">
+    <net code="226" name="USBHS_OVRCURA" class="Default">
       <node ref="R97" pin="2" pintype="passive"/>
       <node ref="U1" pin="C17" pinfunction="PD06_C17" pintype="bidirectional"/>
     </net>
-    <net code="226" name="USB_HUB_RESET_N" class="Default">
+    <net code="227" name="USB_HUB_RESET_N" class="Default">
       <node ref="U1" pin="E15" pinfunction="PD07_E15" pintype="bidirectional"/>
     </net>
-    <net code="227" name="VOL_DOWN_N" class="Default">
+    <net code="228" name="VOL_DOWN_N" class="Default">
       <node ref="U1" pin="B12" pinfunction="P311_B12" pintype="bidirectional"/>
     </net>
-    <net code="228" name="VOL_UP_N" class="Default">
+    <net code="229" name="VOL_UP_N" class="Default">
       <node ref="U1" pin="C11" pinfunction="P307_C11" pintype="bidirectional"/>
     </net>
-    <net code="229" name="WET_PORT_FAULT_N" class="Default">
+    <net code="230" name="WET_PORT_FAULT_N" class="Default">
       <node ref="U1" pin="U12" pinfunction="P006_U12" pintype="bidirectional"/>
     </net>
-    <net code="230" name="WIFI_PWR_EN" class="Default">
+    <net code="231" name="WIFI_PWR_EN" class="Default">
       <node ref="U1" pin="F16" pinfunction="P707_F16" pintype="bidirectional"/>
     </net>
-    <net code="231" name="XU_CLK_SEL" class="Default">
+    <net code="232" name="XU_CLK_SEL" class="Default">
       <node ref="U1" pin="N15" pinfunction="P711_N15" pintype="bidirectional"/>
     </net>
-    <net code="232" name="XU_CORE_EN" class="Default">
+    <net code="233" name="XU_CORE_EN" class="Default">
       <node ref="U1" pin="E16" pinfunction="PB00_E16" pintype="bidirectional"/>
     </net>
-    <net code="233" name="XU_INT_N" class="Default">
+    <net code="234" name="XU_INT_N" class="Default">
       <node ref="U1" pin="P9" pinfunction="P012_P9" pintype="bidirectional"/>
     </net>
-    <net code="234" name="XU_RESET_N" class="Default">
+    <net code="235" name="XU_RESET_N" class="Default">
       <node ref="U1" pin="M13" pinfunction="P710_M13" pintype="bidirectional"/>
     </net>
-    <net code="235" name="unconnected-(J1-KEY-Pad7)" class="Default">
+    <net code="236" name="unconnected-(J1-KEY-Pad7)" class="Default">
       <node ref="J1" pin="7" pinfunction="KEY_7" pintype="no_connect"/>
     </net>
-    <net code="236" name="unconnected-(U1B-P003-PadR12)" class="Default">
+    <net code="237" name="unconnected-(U1B-P003-PadR12)" class="Default">
       <node ref="U1" pin="R12" pinfunction="P003_R12" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="237" name="unconnected-(U1B-P007-PadT12)" class="Default">
+    <net code="238" name="unconnected-(U1B-P007-PadT12)" class="Default">
       <node ref="U1" pin="T12" pinfunction="P007_T12" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="238" name="unconnected-(U1B-P013-PadN9)" class="Default">
+    <net code="239" name="unconnected-(U1B-P013-PadN9)" class="Default">
       <node ref="U1" pin="N9" pinfunction="P013_N9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="239" name="unconnected-(U1B-P014-PadT8)" class="Default">
+    <net code="240" name="unconnected-(U1B-P014-PadT8)" class="Default">
       <node ref="U1" pin="T8" pinfunction="P014_T8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="240" name="unconnected-(U1B-P015-PadU8)" class="Default">
+    <net code="241" name="unconnected-(U1B-P015-PadU8)" class="Default">
       <node ref="U1" pin="U8" pinfunction="P015_U8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="241" name="unconnected-(U1B-P108-PadD8)" class="Default">
+    <net code="242" name="unconnected-(U1B-P108-PadD8)" class="Default">
       <node ref="U1" pin="D8" pinfunction="P108_D8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="242" name="unconnected-(U1B-P109-PadD7)" class="Default">
+    <net code="243" name="unconnected-(U1B-P109-PadD7)" class="Default">
       <node ref="U1" pin="D7" pinfunction="P109_D7" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="243" name="unconnected-(U1B-P110-PadC8)" class="Default">
+    <net code="244" name="unconnected-(U1B-P110-PadC8)" class="Default">
       <node ref="U1" pin="C8" pinfunction="P110_C8" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="244" name="unconnected-(U1C-P308-PadC9)" class="Default">
+    <net code="245" name="unconnected-(U1C-P308-PadC9)" class="Default">
       <node ref="U1" pin="C9" pinfunction="P308_C9" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="245" name="unconnected-(U1C-P312-PadC13)" class="Default">
+    <net code="246" name="unconnected-(U1C-P312-PadC13)" class="Default">
       <node ref="U1" pin="C13" pinfunction="P312_C13" pintype="bidirectional+no_connect"/>
     </net>
-    <net code="246" name="unconnected-(U1F-P908-PadB13)" class="Default">
+    <net code="247" name="unconnected-(U1F-P908-PadB13)" class="Default">
       <node ref="U1" pin="B13" pinfunction="P908_B13" pintype="bidirectional+no_connect"/>
-    </net>
-    <net code="247" name="unconnected-(U1F-P909-PadB14)" class="Default">
-      <node ref="U1" pin="B14" pinfunction="P909_B14" pintype="bidirectional+no_connect"/>
     </net>
     <net code="248" name="unconnected-(U1G-PA07-PadG4)" class="Default">
       <node ref="U1" pin="G4" pinfunction="PA07_G4" pintype="bidirectional+no_connect"/>
