@@ -233,6 +233,28 @@ def main() -> int:
             print("\n[ABORT] --strict requested and unmapped footprints remain.")
             return 1
         pcbnew.SaveBoard(str(args.pcb), board)
+        # Preserve schematic parity: KiCad pcbnew SaveBoard strips user-level 'ki_fp_filters'
+        net_xml = args.pcb.resolve().parents[1] / "exports" / "ereader_rev1_netlist.xml"
+        if net_xml.is_file():
+            import xml.etree.ElementTree as _ET
+            _root = _ET.parse(net_xml).getroot()
+            _kf_map = {}
+            for _c in _root.findall("./components/comp"):
+                _f = next((x.text or "" for x in _c.findall("./fields/field") if x.attrib.get("name") == "ki_fp_filters"), "")
+                if _f:
+                    _kf_map[_c.attrib["ref"]] = _f
+            if _kf_map:
+                _ptxt = args.pcb.read_text(encoding="utf-8")
+                for _rk, _fv in _kf_map.items():
+                    _pat = r'(\(property "Reference" "' + re.escape(_rk) + r'".*?\n\t\t\))'
+                    if f'(property "Reference" "{_rk}"' in _ptxt and f'(property "ki_fp_filters" "{_fv}"' not in _ptxt:
+                        _rep = (
+                            f'\\1\n\t\t(property "ki_fp_filters" "{_fv}"\n'
+                            f'\t\t\t(at 0 0 0)\n\t\t\t(layer "F.Fab")\n\t\t\t(hide yes)\n'
+                            f'\t\t\t(effects (font (size 1 1) (thickness 0.15)))\n\t\t)'
+                        )
+                        _ptxt = re.sub(_pat, _rep, _ptxt, count=1, flags=re.S)
+                args.pcb.write_text(_ptxt, encoding="utf-8")
         print(f"\n[SAVED] Updated {attached_count} footprints in {args.pcb.name}")
     else:
         print("\n[DRY-RUN] No changes written to PCB.")

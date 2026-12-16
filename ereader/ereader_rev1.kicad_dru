@@ -1,0 +1,25 @@
+(version 1)
+(rule "JLCPCB 8L POFV Hole-to-Hole"
+  (severity error)
+  (constraint hole_to_hole (min 0.25mm))
+)
+(rule "JLCPCB 8L POFV Hole-to-Copper"
+  (severity error)
+  (constraint hole_clearance (min 0.20mm))
+)
+(rule "JLCPCB 8L Min Trace/Space"
+  (severity error)
+  (constraint clearance (min 0.10mm))
+  (constraint track_width (min 0.09mm))
+)
+(rule "EPD_HV +22V/-20V 0.40mm Creepage (Safety #8)"
+  (severity error)
+  (constraint clearance (min 0.40mm))
+  (condition "A.NetClass == 'EPD_HV' || B.NetClass == 'EPD_HV'")
+)
+(rule "EPD_HV Package-Pitch Pad-to-Pad Exemption"
+  (priority 10)
+  (severity error)
+  (constraint clearance (min 0.16mm))
+  (condition "(A.NetClass == 'EPD_HV' || B.NetClass == 'EPD_HV') && A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent")
+)

@@ -450,6 +450,8 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
 
             # Sheet 1: PD + wet port + USB hub
             assert_connected(n1, "usb_c_pd_wetport", "VBUS_IN", ["J200:A4", "Q200:1", "D200:4", "D201:2", "D204:2", "Q209:3", "U201:26"])
+            assert_connected(n1, "usb_c_pd_wetport", "CHASSIS_GND", ["J200:SH", "R298:1", "C298:1"])
+            assert_connected(n1, "usb_c_pd_wetport", "GND", ["R298:2", "C298:2"])
             assert_connected(n1, "usb_c_pd_wetport", "VBUS_PROT", ["Q201:1", "D202:2", "D205:2", "Q215:3", "U201:19", "R219:1"])
             wet_nodes = n1.get("WET_INHIBIT_H", set())
             for bad_node in ("Q201:4", "Q215:1", "Q215:2", "R203:1", "R204:1", "R208:1"):
@@ -490,8 +492,10 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
             assert_connected(n2, "battery_charger_2s", "I2C_PWR_SDA", ["U212:13", "R259:2"])
             assert_connected(n2, "battery_charger_2s", "GAUGE_ALERT_N", ["U212:12", "R247:1"])
             assert_connected(n2, "battery_charger_2s", "+3V3_AON", ["U212:6", "Q213:2"])
-            assert_connected(n2, "battery_charger_2s", "VSYS", ["U213:25", "C246:1", "TP206:1"])
-            assert_connected(n2, "battery_charger_2s", "PACK_PLUS", ["U213:22", "F200:2", "R263:1"])
+            assert_connected(n2, "battery_charger_2s", "VSYS_RAW", ["U213:25", "C246:1", "TP206:1", "R299:1"])
+            assert_connected(n2, "battery_charger_2s", "VSYS", ["R299:2"])
+            assert_connected(n2, "battery_charger_2s", "PACK_PLUS", ["U213:22", "F200:2", "D215:1", "R263:1"])
+            assert_connected(n2, "battery_charger_2s", "BATT_MINUS", ["J201:3", "D215:2"])
             assert_connected(n2, "battery_charger_2s", "BATT_NTC", ["J201:4", "R250:1", "U213:16"])
             assert_connected(n2, "battery_charger_2s", "BQ_CHG_CE_N", ["U213:13", "D210:1", "D211:1", "R251:2"])
             assert_connected(n2, "battery_charger_2s", "CHG_CE_N", ["D211:2", "R256:1"])
@@ -502,7 +506,8 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
 
             # Sheet 3: Main supplies
             assert_connected(n3, "main_3v3_supply", "+3V3_AON", ["U220:1", "C257:1", "TP210:1"])
-            assert_connected(n3, "main_3v3_supply", "+3V3_SYS", ["L210:2", "FB200:1", "FB201:1", "R274:1"])
+            assert_connected(n3, "main_3v3_supply", "+3V3_SYS_RAW", ["L210:2", "R274:1", "R284:1"])
+            assert_connected(n3, "main_3v3_supply", "+3V3_SYS", ["R284:2", "FB200:1", "FB201:1", "TP211:1"])
             assert_connected(n3, "main_3v3_supply", "+3V3_MCU", ["FB200:2", "C267:1", "TP212:1"])
             assert_connected(n3, "main_3v3_supply", "+3V3_USB", ["FB201:2", "C269:1"])
             assert_connected(n3, "main_3v3_supply", "+1V8_SYS", ["L211:2", "U222:3", "R278:1", "TP213:1"])

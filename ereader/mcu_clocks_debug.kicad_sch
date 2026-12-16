@@ -7726,15 +7726,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "ki_fp_filters" "R_*"
-			(at 210.82 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(property "DigiKey_Part_Number" "311-10.0KHRCT-ND"
 			(at 210.82 154.94 0)
 			(hide yes)
@@ -7897,15 +7888,6 @@
 			)
 		)
 		(property "ki_keywords" "Cortex Debug Connector ARM SWD JTAG"
-			(at 53.34 68.58 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "ki_fp_filters" "PinHeader?2x05?P1.27mm*"
 			(at 53.34 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -8641,15 +8623,6 @@
 			)
 		)
 		(property "ki_keywords" "R res resistor"
-			(at 45.72 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "ki_fp_filters" "R_*"
 			(at 45.72 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -9975,15 +9948,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "ki_fp_filters" "R_*"
-			(at 119.38 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(property "DigiKey_Part_Number" "311-10.0KHRCT-ND"
 			(at 119.38 154.94 0)
 			(hide yes)
@@ -10146,15 +10110,6 @@
 			)
 		)
 		(property "ki_keywords" "R res resistor"
-			(at 322.58 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "ki_fp_filters" "R_*"
 			(at 322.58 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -10822,15 +10777,6 @@
 			)
 		)
 		(property "ki_keywords" "R res resistor"
-			(at 266.7 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "ki_fp_filters" "R_*"
 			(at 266.7 154.94 0)
 			(hide yes)
 			(show_name no)

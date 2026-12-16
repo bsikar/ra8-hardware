@@ -945,6 +945,13 @@
         "notes": "10-VSON 3x3mm ACTIVE (replaces 0.4mm DSBGA LM3644YFFR 0x63); ENVM & FLASH_SYNC 100k PD"
       },
       {
+        "device": "TMP1075DGKR (Audio Hot-Zone Temp Sensor)",
+        "bus": "I2C_PWR",
+        "i2c_address_7bit": "0x49",
+        "voltage_v": 3.3,
+        "notes": "A0=+3V3_MCU -> 0x49; mounted in 8x BUF634A + LT8582 hot zone; open-drain ALERT gates AUDIO_DESK_ACTIVE & P108"
+      },
+      {
         "device": "MAX17261METD+T (2S ModelGauge m5 EZ Fuel Gauge)",
         "bus": "I2C_PWR",
         "i2c_address_7bit": "0x36",
@@ -1182,6 +1189,12 @@
         "direction": "input",
         "domain_v": 3.3,
         "dest": "TLV320ADC5120 GPIO1 open-drain interrupt (CTIA headset mic / inline button / fault)"
+      },
+      {
+        "signal": "AUDIO_THERM_ALERT_N",
+        "direction": "input",
+        "domain_v": 3.3,
+        "dest": "TMP1075DGKR (0x49) open-drain thermal alert in BUF634A/LT8582 hot zone + HW desk lockout (Safety #4)"
       }
     ]
   }

@@ -361,7 +361,9 @@ def main() -> int:
     assert "TDK_VLS3012HBX_3.0x3.0mm" in all_parts["L406"][0]["Footprint"]
     # CRIT-1: LT3094EMSE real ADI 12-MSOP pinout
     assert "LT3094EMSE#TRPBF" in all_parts["U421"][0]["Manufacturer_Part_Number"]
-    assert dac_p2n[("U421", "1")] == "-5V0_AUDIO" and dac_p2n[("U421", "2")] == "-5V0_AUDIO" and dac_p2n[("U421", "3")] == "-5V0_AUDIO"
+    assert dac_p2n[("U421", "1")] == "-5V0_AUDIO_RAW" and dac_p2n[("U421", "2")] == "-5V0_AUDIO_RAW" and dac_p2n[("U421", "3")] == "-5V0_AUDIO_RAW"
+    assert dac_p2n[("R532", "1")] == "+5V0_AUDIO_RAW" and dac_p2n[("R532", "2")] == "+5V0_AUDIO"
+    assert dac_p2n[("R533", "1")] == "-5V0_AUDIO_RAW" and dac_p2n[("R533", "2")] == "-5V0_AUDIO"
     assert dac_p2n[("U421", "7")] == "-5V5_AUDIO_PRE" and dac_p2n[("U421", "8")] == "-5V5_AUDIO_PRE" and dac_p2n[("U421", "13")] == "-5V5_AUDIO_PRE"
     assert dac_p2n[("U421", "4")] == "GND" and dac_p2n[("U421", "12")] == "GND"
     assert dac_p2n.get(("U421", "6"), "").startswith("unconnected-"), "LT3094 VIOC (pin 6) must float (NC)"
@@ -412,6 +414,21 @@ def main() -> int:
         for nc_pin in ("12", "22"):
             assert hp_p2n[(kref, nc_pin)] != "GND", f"{kref}.{nc_pin} must bleed via 100R, not short to GND"
     assert "4x100R" in all_parts["R504"][0]["Value"]
+    assert hp_p2n[("K404", "11")] == "/J401_L_P" and hp_p2n[("K404", "12")] == "/JACK_L_P"
+    assert hp_p2n[("K404", "21")] == "/J401_R_P" and hp_p2n[("K404", "22")] == "/JACK_R_P"
+    assert hp_p2n[("J401", "2")] == "/J401_L_P" and hp_p2n[("J401", "3")] == "/J401_R_P"
+    assert hp_p2n[("U452", "1")] == "I2C_PWR_SDA" and hp_p2n[("U452", "2")] == "I2C_PWR_SCL" and hp_p2n[("U452", "3")] == "AUDIO_THERM_ALERT_N"
+    assert hp_p2n[("R530", "1")] == "VSYS" and hp_p2n[("R530", "2")] == "VSYS_HP"
+    assert hp_p2n[("U453", "3")] == "VSYS" and hp_p2n[("U453", "4")] == "VSYS_HP"
+    assert hp_p2n[("R534", "1")] == "+12V0_HP_RAW" and hp_p2n[("R534", "2")] == "+12V0_HP"
+    assert hp_p2n[("R535", "1")] == "-12V0_HP_RAW" and hp_p2n[("R535", "2")] == "-12V0_HP"
+    assert hp_p2n[("R536", "1")] == "/AUDIO_IEM_EN" and hp_p2n[("R536", "2")] == "GND"
+    for d_esd in ("D410", "D411", "D412", "D413"):
+        assert "PESD18VF1BL" in all_parts[d_esd][0]["Manufacturer_Part_Number"]
+    assert "TMP1075DGKR" in all_parts["U452"][0]["Manufacturer_Part_Number"]
+    assert "INA180A2IDBVR" in all_parts["U453"][0]["Manufacturer_Part_Number"]
+    assert "LM393BIDR" in all_parts["U454"][0]["Manufacturer_Part_Number"]
+    assert "BAT54JFILM" in all_parts["D415"][0]["Manufacturer_Part_Number"] and "BAT54JFILM" in all_parts["D416"][0]["Manufacturer_Part_Number"]
     # CTIA TRRS J401 (SJ-43516-SMT-TR) + TLV320ADC5120 + IM73A135V01
     assert "SJ-43516-SMT-TR" in all_parts["J401"][0]["Manufacturer_Part_Number"]
     assert hp_p2n[("J401", "5")] == "/DET35_RAW" and hp_p2n[("J401", "4")] == "GND"

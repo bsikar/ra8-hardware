@@ -423,6 +423,72 @@ quit
     assert m["det_unplug_v"] < 0.02 and m["det_plug_v"] > 3.25, f"Jack detect voltages wrong: {m}"
     return m
 
+def _sim_oc_latch_and_k404(ngspice_bin: str) -> dict:
+    """Safety #1 (R530 20mR + INA180A2 + LM393 + Q403 + BAT54J OC latch) & Safety #5 (K404 J401 bleed)."""
+    oc_cir = """* Safety #1: R530 (20mR) + INA180A2 (50V/V -> 1.00V/A) + LM393 + Q403 Latch
+.model DBAT D(IS=2e-7 RS=1.2 N=1.08)
+.model QPNP PNP(IS=1e-14 BF=200 VAF=80)
+.model SW_OC SW(Ron=0.15 Roff=1e9 Vt=2.5 Vh=0.01)
+
+V5V  v5v  0 DC 5.0
+V3V3 v3v3 0 DC 3.3
+V_EN desk_en 0 PWL(0 0 0.9m 0 1m 3.3 11.9m 3.3 12m 0 14.9m 0 15m 3.3 20m 3.3)
+R_EN desk_en 0 100k
+I_LOAD 0 i_meas PWL(0 0 1m 0.7 2.5m 1.55 3.5m 1.55 3.6m 0.7 4.9m 0.7 5.0m 3.2 7.0m 3.2 7.1m 0.0 14.9m 0.0 15m 0.7 20m 0.7)
+R_SENS i_meas 0 1.0
+B_INA oc_raw 0 V = min(4.9, max(0.01, V(i_meas)))
+R540 oc_raw oc_filt 4.7k
+C506 oc_filt 0 100n IC=0
+R541 v5v oc_ref 10k
+R542 oc_ref 0 10k
+C507 oc_ref 0 100n
+B_OUTA outa_ctrl 0 V = (V(oc_filt) > V(oc_ref)) ? 5.0 : 0.0
+S_U454A node_a 0 outa_ctrl 0 SW_OC
+Q403 q_coll q_base v3v3 QPNP
+R543 v3v3 q_base 22k
+R549 q_base node_a 10k
+R552 q_base outb 10k
+R547 q_coll latch_h 4.7k
+R548 latch_h 0 10k
+D416 latch_h desk_en DBAT
+R545 v3v3 ref_b 10k
+R546 ref_b 0 10k
+B_OUTB outb_ctrl 0 V = (V(latch_h) > V(ref_b)) ? 5.0 : 0.0
+S_U454B outb 0 outb_ctrl 0 SW_OC
+R495 v3v3 fault_n 10k
+D415 fault_n outb DBAT
+R551 v3v3 outb 100k
+
+* Safety #5: K404 isolation switching from IEM to Desk: JACK_L_P=10Vrms vs J401_L_P via K404 NO 100R bleed (R537)
+V_DESK jack_lp 0 DC 11.9
+V_ISO iso_ctrl 0 PWL(0 0 4.9m 0 5.0m 3.3 20m 3.3)
+.model SW_NC SW(Ron=0.05 Roff=1e9 Vt=1.65 Vh=0.05)
+S_NC jack_lp j401_lp 0 iso_ctrl SW_NC
+S_NO j401_lp bleed_node iso_ctrl 0 SW_NC
+R537 bleed_node 0 100
+C_TRRS j401_lp 0 1n IC=0
+
+.control
+tran 20u 20m uic
+meas tran oc_fault_normal find v(fault_n) at=4.5m
+meas tran oc_fault_short  find v(fault_n) at=6.5m
+meas tran oc_fault_latched find v(fault_n) at=11.0m
+meas tran oc_fault_reset  find v(fault_n) at=16.0m
+meas tran j401_v_desk find v(j401_lp) at=10.0m
+print oc_fault_normal oc_fault_short oc_fault_latched oc_fault_reset j401_v_desk
+quit
+.endc
+.end
+"""
+    m = run_spice(ngspice_bin, "phase4_oc_latch_k404", oc_cir)
+    assert m["oc_fault_normal"] > 3.1, f"False OC trip under 1.55A sine: {m}"
+    assert m["oc_fault_short"] < 0.45, f"OC did not trip during 3.2A short: {m}"
+    assert m["oc_fault_latched"] < 0.45, f"OC did not stay latched after LT8582 off: {m}"
+    assert m["oc_fault_reset"] > 3.1, f"OC did not reset after AUDIO_DESK_EN=0: {m}"
+    assert m["j401_v_desk"] < 0.01, f"J401 not isolated during Desk mode: {m}"
+    return m
+
+
 def test_dac_iv_lpf_and_hp_amp_dc_fault(ngspice_bin: str) -> dict:
     """Exported Phase 4 SPICE verification entry point."""
     neg = _sim_tps63700_neg_rail(ngspice_bin)
@@ -430,6 +496,7 @@ def test_dac_iv_lpf_and_hp_amp_dc_fault(ngspice_bin: str) -> dict:
     dc = _sim_dc_fault_relay(ngspice_bin)
     buf = _sim_buf634a_sharing(ngspice_bin)
     mic = _sim_trrs_mic_bias(ngspice_bin)
+    safety = _sim_oc_latch_and_k404(ngspice_bin)
     return {
         "tps63700_neg_rail": {
             "vout_avg_v": neg["vout_avg"],
@@ -462,6 +529,7 @@ def test_dac_iv_lpf_and_hp_amp_dc_fault(ngspice_bin: str) -> dict:
             "det_unplug_v": mic["det_unplug_v"],
             "det_plug_v": mic["det_plug_v"],
         },
+        "safety_oc_latch_and_k404": safety,
     }
 
 

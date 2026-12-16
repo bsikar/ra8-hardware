@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate high-detail, datasheet-matched, multi-color B-Rep STEP (AP214) 3D models
-for all 68 IC, BGA, QFN, DFN, SON, LGA, SOIC, MSOP, TSSOP, SOT, inductor,
+for all 70 IC, BGA, QFN, DFN, SON, LGA, SOIC, MSOP, TSSOP, SOT, inductor,
 crystal/oscillator, LED, diode, fuse, resistor, and capacitor footprints in the
 RA8 e-reader BOM.
 
@@ -813,6 +813,42 @@ def build_diode(
             ],
         )
 
+    if style == "sod128":
+        # Nexperia CFP5 / SOD-128 (PMEG4050EP): 3.80 x 2.50 x 1.00 mm black epoxy
+        # Flat tin-plated copper cathode (-X) & anode (+X) tabs at X=+-2.2mm + cathode band
+        body = bevel_block(bx, by, 0.05, h, top_inset=0.11, bot_inset=0.05)
+        band = box_at(-bx * 0.34, 0.0, h, 0.46, by * 0.86, 0.018)
+        # Wide flat cathode tab (-X) & anode lead (+X) landing strictly at Z=0 on pads at +-2.20mm
+        cathode_tab = box_at(-2.02, 0.0, 0.0, 0.86, lead_w, 0.22)
+        cathode_heat = box_at(-1.25, 0.0, 0.0, 1.30, lead_w * 0.92, 0.09)
+        anode_lead = box_at(+2.02, 0.0, 0.0, 0.86, lead_w, 0.22)
+        return Compound(
+            label=name,
+            children=[
+                color_group("body", C_EPOXY_DARK, [body]),
+                color_group("cathode_band", C_CATHODE_BAND, [band]),
+                color_group("leads", C_TIN_SILVER, [cathode_tab, cathode_heat, anode_lead]),
+            ],
+        )
+
+    if style == "dfn2":
+        # Nexperia DFN1006-2 / SOD-882 (PESD18VF1BL): 1.00 x 0.60 x 0.48 mm black epoxy
+        # Bottom tin terminals at X=+-0.325mm + cathode laser stripe on -X top
+        body = bevel_block(bx, by, 0.025, h, top_inset=0.03)
+        band = box_at(-bx * 0.34, 0.0, h, 0.13, by * 0.78, 0.012)
+        lands = [
+            box_at(-0.325, 0.0, 0.0, 0.28, lead_w, 0.10),
+            box_at(+0.325, 0.0, 0.0, 0.28, lead_w, 0.10),
+        ]
+        return Compound(
+            label=name,
+            children=[
+                color_group("body", C_EPOXY_DARK, [body]),
+                color_group("cathode_band", C_CATHODE_BAND, [band]),
+                color_group("leads", C_TIN_SILVER, lands),
+            ],
+        )
+
     body = bevel_block(bx, by, z0, h, top_inset=min(bx, by) * 0.06, bot_inset=0.04)
     band_w = max(bx * 0.14, 0.22)
     band = box_at(-bx * 0.33, 0.0, h, band_w, by * 0.86, 0.016)
@@ -1613,9 +1649,17 @@ def get_all_models() -> dict[str, tuple[str, callable]]:
         "diode_sod123f.step",
         lambda: build_diode("diode_sod123f", 2.70, 1.65, 0.05, 0.95, 3.60, 0.70, style="flat"),
     )
+    models["Diode_SMD:D_SOD-128"] = (
+        "diode_sod128.step",
+        lambda: build_diode("diode_sod128", 3.80, 2.50, 0.05, 1.00, 4.90, 1.70, style="sod128"),
+    )
     models["Diode_SMD:D_SOD-323"] = (
         "diode_sod323.step",
         lambda: build_diode("diode_sod323", 1.70, 1.25, 0.10, 0.95, 2.50, 0.32, style="gullwing"),
+    )
+    models["Diode_SMD:D_SOD-882"] = (
+        "diode_sod882.step",
+        lambda: build_diode("diode_sod882", 1.00, 0.60, 0.025, 0.48, 0.93, 0.50, style="dfn2"),
     )
     models["Diode_SMD:D_Powermite_LargeCathode"] = (
         "diode_powermite.step",

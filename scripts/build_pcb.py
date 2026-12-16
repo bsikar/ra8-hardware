@@ -63,116 +63,244 @@ JLC08161H_STACKUP = """\t\t(stackup
 \t\t\t(dielectric_constraints yes)
 \t\t)"""
 
-# Mechanically & electrically locked placements: ref -> (x_mm, y_mm, rot_deg, side)
-# Fixed from enclosure V2.3/V2.4 + DFM audit findings (zero collisions with MH1..4 or RF keepouts)
+# Mechanically & electrically locked Floorplan V2 placements: ref -> (x_mm, y_mm, rot_deg, side)
+# 6 clean architectural zones on a 0.5 mm grid with dedicated routing highways (zero P5 spiral scatter)
 LOCKED_PLACEMENTS: dict[str, tuple[float, float, float, str]] = {
-    # External IO & Optical (envelope-locked)
-    "J200": (14.0, 148.0, 0.0, "F"),       # Bottom USB-C
-    "J401": (76.0, 152.0, 90.0, "F"),      # Bottom 3.5mm CTIA TRRS (SJ-43516-SMT-TR, barrel faces +Y edge)
-    "J402": (96.0, 150.4, 180.0, "F"),     # Bottom 4.4mm Pentaconn
-    "J100": (10.5, 58.0, -90.0, "F"),      # +X_cad flush-bay microSD
-    "J201": (6.0, 113.5, 0.0, "F"),        # 2S LiPo JST-XH
-    "D306": (81.5, 37.5, 0.0, "F"),        # Rear High-CRI Camera Flash LED
-    "J304": (40.0, 38.5, 0.0, "F"),        # Pcam 5C 15-pin ZIF
-    "J300": (38.5, 4.8, 0.0, "F"),         # EPD 34-pin FPC (clears U309)
-    "J301": (54.5, 4.8, 0.0, "F"),         # Touch 10-pin FPC
-    "J302": (64.5, 4.8, 0.0, "F"),         # Frontlight 6-pin FPC
-    "J303": (24.5, 31.0, 0.0, "F"),        # ESP32-C6 UART header
-
-    # RF Modules (clear of MH1 (4,4) and MH2 (108,4))
-    "U309": (17.5, 14.5, 0.0, "F"),        # ESP32-C6-WROOM-1-N8
-    "U405": (93.0, 20.8, 0.0, "F"),        # FSC-BT1058
-
-    # Side-actuated EVQP7A01P buttons on +X_cad edge (X=0) + SW305 shutter
+    # 1. External IO, RF Modules & Edge Buttons (V2.5 Mechanical Envelope Locked)
+    "J200":  (14.0, 148.0, 0.0, "F"),      # Bottom USB-C
+    "J401":  (76.0, 152.0, 90.0, "F"),     # Bottom 3.5mm CTIA TRRS (SJ-43516-SMT-TR, barrel faces +Y)
+    "J402":  (96.0, 150.4, 180.0, "F"),    # Bottom 4.4mm Pentaconn
+    "J100":  (10.5, 58.0, -90.0, "F"),     # +X_cad flush-bay microSD
+    "J201":  (6.0, 113.5, 0.0, "F"),       # 2S LiPo JST-XH
+    "J300":  (38.5, 4.8, 0.0, "F"),        # EPD 34-pin FPC
+    "J301":  (54.5, 4.8, 0.0, "F"),        # Touch 10-pin FPC
+    "J302":  (64.5, 4.8, 0.0, "F"),        # Frontlight 6-pin FPC
+    "U309":  (17.5, 14.5, 0.0, "F"),       # ESP32-C6-WROOM-1-N8
+    "U405":  (93.0, 20.8, 0.0, "F"),       # FSC-BT1058
     "SW300": (2.25, 79.0, -90.0, "F"),
     "SW301": (2.25, 85.5, -90.0, "F"),
     "SW302": (2.25, 92.0, -90.0, "F"),
     "SW303": (2.25, 98.5, -90.0, "F"),
     "SW304": (2.25, 105.0, -90.0, "F"),
     "SW305": (2.25, 138.5, -90.0, "F"),
+    "D307":  (6.2, 79.0, 0.0, "F"),
+    "D308":  (6.2, 85.5, 0.0, "F"),
+    "D309":  (6.2, 92.0, 0.0, "F"),
+    "D310":  (6.2, 98.5, 0.0, "F"),
+    "D311":  (6.2, 105.0, 0.0, "F"),
+    "D313":  (6.2, 138.5, 0.0, "F"),
+    "U321":  (75.0, 8.0, 0.0, "B"),        # Front ALS OPT4001
+    "U322":  (4.5, 72.0, 0.0, "B"),        # Front Hall DRV5032
 
-    # Adjacent ESD441DPYR diodes (<= 2.5 mm from switch pads, PERIPH-MAJ-03 & 06)
-    "D307": (5.6, 79.0, 0.0, "F"),
-    "D308": (5.6, 85.5, 0.0, "F"),
-    "D309": (5.6, 92.0, 0.0, "F"),
-    "D310": (5.6, 98.5, 0.0, "F"),
-    "D311": (5.6, 105.0, 0.0, "F"),
-    "D313": (5.6, 138.5, 0.0, "F"),
-    "R375": (8.5, 136.8, 0.0, "F"),
-    "R376": (12.2, 136.8, 0.0, "F"),
-    "C368": (8.5, 140.0, 90.0, "F"),
+    # 2. Top RF Support, EPD/Touch/FL & iPhone 17e Top-Left Rear Camera/Flash (Y=14..45)
+    "J303":  (30.5, 12.5, 0.0, "F"),       # ESP32-C6 UART header east of U309
+    "U315":  (31.0, 24.2, 90.0, "F"),      # TXU0304 level translator
+    "U310":  (7.5, 31.0, 0.0, "F"),
+    "U311":  (22.5, 31.0, 0.0, "F"),
+    "U312":  (26.5, 31.0, 0.0, "F"),
+    "U313":  (7.5, 35.5, 0.0, "F"),
+    "U314":  (22.5, 35.5, 0.0, "F"),
+    "U316":  (26.5, 35.5, 0.0, "F"),
+    "U324":  (7.5, 40.5, 0.0, "F"),
+    "D306":  (30.5, 35.0, 0.0, "F"),       # iPhone 17e flash LED (CAD +25.5, +42.0)
+    "U319":  (36.5, 35.0, 0.0, "F"),       # Flash driver TPS61052
+    "L304":  (42.5, 35.0, 0.0, "F"),       # Flash inductor
+    "J304":  (26.0, 44.0, 0.0, "F"),       # Pcam 5C 15-pin ZIF (south of top-left lens CAD +41,+42)
+    "U317":  (40.5, 42.5, 0.0, "F"),       # Camera LDO 1
+    "U318":  (46.0, 42.5, 0.0, "F"),       # Camera gate logic
+    "U300":  (42.5, 16.5, 0.0, "F"),       # EPD PMIC TPS651851
+    "L300":  (38.5, 25.5, 0.0, "F"),
+    "L301":  (45.5, 25.5, 0.0, "F"),
+    "U301":  (50.5, 16.5, 0.0, "F"),
+    "U323":  (50.5, 22.0, 0.0, "F"),
+    "U304":  (57.0, 14.5, 0.0, "F"),
+    "U302":  (57.0, 19.5, 0.0, "F"),
+    "U303":  (57.0, 25.0, 0.0, "F"),
+    "U305":  (63.5, 14.5, 0.0, "F"),
+    "U306":  (63.5, 20.0, 0.0, "F"),
+    "U307":  (63.5, 25.5, 0.0, "F"),
+    "U308":  (69.5, 25.5, 0.0, "F"),
+    "L302":  (70.0, 15.0, 0.0, "F"),
+    "L303":  (76.0, 15.0, 0.0, "F"),
+    "U2":    (52.0, 41.0, 0.0, "F"),
+    "J1":    (59.0, 41.0, 0.0, "F"),       # SWD 2x5 header north of battery bay
 
-    # Front-facing B.Cu sensors (+Z_cad, PERIPH-CRIT-06 & MIN-04)
-    "U321": (75.0, 8.0, 0.0, "B"),         # OPT4001 ALS under top poly bezel clear of glass & U405
-    "U322": (4.5, 72.0, 0.0, "B"),         # DRV5032 Hall sleep sensor near right bezel edge
-    "U320": (10.5, 83.4, 0.0, "F"),        # LIS2DTW12 accel
+    # 3. Central MCU, Memory, SD Mux & Motion (Y=49..90)
+    "U1":    (49.0, 74.0, 0.0, "F"),
+    "L1":    (47.5, 62.2, 0.0, "F"),
+    "C9":    (41.4, 62.5, 0.0, "F"),
+    "FB1":   (44.5, 56.5, 0.0, "F"),
+    "U23":   (37.5, 56.5, 0.0, "F"),
+    "Y1":    (59.5, 72.5, 0.0, "F"),
+    "C35":   (59.5, 69.2, 90.0, "F"),
+    "C36":   (59.5, 75.8, 90.0, "F"),
+    "Y2":    (59.5, 79.5, 0.0, "F"),
+    "C37":   (59.5, 83.0, 90.0, "F"),
+    "C38":   (56.0, 83.0, 90.0, "F"),
+    "U101":  (33.5, 70.0, 0.0, "F"),       # OctaFlash west of U1
+    "U100":  (71.5, 72.5, 0.0, "F"),       # 32-bit SDRAM east of U1
+    "U102":  (23.5, 51.5, 0.0, "F"),
+    "U103":  (23.5, 56.5, 0.0, "F"),
+    "U104":  (23.5, 61.5, 0.0, "F"),
+    "U105":  (23.5, 66.5, 0.0, "F"),
+    "U106":  (18.5, 71.5, 0.0, "F"),
+    "U107":  (23.5, 71.5, 0.0, "F"),
+    "U320":  (14.5, 83.5, 0.0, "F"),       # LIS2DTW12 accel
 
-    # Core MCU, Memory & Critical Proximity (PCB-DFM-007)
-    "U1":   (49.0, 74.0, 0.0, "F"),
-    "U100": (70.5, 74.0, 0.0, "F"),        # Shifted +3.0 mm east to give XTAL/Y1/Y2 clean 7.8 mm bay
-    "U101": (34.0, 65.0, 0.0, "F"),
-    "L1":   (47.5, 62.2, 0.0, "F"),        # Directly north of A7/A8 MCU_SW (~3.8 mm)
-    "C9":   (41.4, 62.5, 0.0, "F"),
-    "Y1":   (58.5, 73.5, 0.0, "F"),        # Directly east of K16/K17 OSC_XTAL (~4.2 mm)
-    "C35":  (58.5, 70.5, 90.0, "F"),
-    "C36":  (58.5, 76.2, 90.0, "F"),
-    "Y2":   (59.0, 80.2, 0.0, "F"),        # Directly east of L16/L17 RTC_XCIN (~4.5 mm)
-    "C37":  (59.0, 83.2, 90.0, "F"),
-    "C38":  (55.5, 83.2, 90.0, "F"),
+    # 4. Bottom-West Battery Charger, USB-C PD/Hub, Main Bucks & Power Supervisors (Y=96..151)
+    "U210":  (13.5, 98.5, 0.0, "F"),
+    "U211":  (19.0, 98.5, 0.0, "F"),
+    "U212":  (25.0, 98.5, 0.0, "F"),
+    "Q214":  (11.0, 105.0, 0.0, "F"),
+    "Q210":  (16.5, 105.0, 0.0, "F"),
+    "Q211":  (22.0, 105.0, 0.0, "F"),
+    "Q212":  (27.5, 105.0, 0.0, "F"),
+    "Q213":  (33.0, 105.0, 0.0, "F"),
+    "U213":  (22.5, 113.5, 0.0, "F"),      # BQ25798 2S charger
+    "L200":  (31.0, 113.5, 0.0, "F"),      # 1.0uH charger inductor
+    "U201":  (14.0, 124.0, 0.0, "F"),      # TPS25751 PD
+    "Q200":  (21.5, 123.5, 0.0, "F"),
+    "Q201":  (27.5, 123.5, 0.0, "F"),
+    "Q208":  (33.5, 123.5, 0.0, "F"),
+    "Q209":  (38.0, 123.5, 0.0, "F"),
+    "U200":  (14.0, 132.5, 0.0, "F"),      # TPD6S300A USB-C ESD/OVP
+    "Q202":  (21.0, 130.0, 0.0, "F"),
+    "Q203":  (25.5, 130.0, 0.0, "F"),
+    "Q204":  (30.0, 130.0, 0.0, "F"),
+    "Q205":  (34.5, 130.0, 0.0, "F"),
+    "U202":  (23.5, 135.5, 0.0, "F"),      # CAT24C512 PD EEPROM
+    "Q206":  (30.5, 135.5, 0.0, "F"),
+    "Q207":  (35.0, 135.5, 0.0, "F"),
+    "Q215":  (10.5, 138.0, 0.0, "F"),
+    "U203":  (31.0, 145.5, 0.0, "F"),      # USB2512B 2-port HS hub
+    "Y200":  (23.5, 145.5, 0.0, "F"),      # 24MHz hub XTAL
+    "U204":  (23.5, 141.0, 0.0, "F"),
+    "U205":  (23.5, 150.0, 0.0, "F"),
+    "U220":  (43.5, 98.0, 0.0, "F"),       # TPS7A1633
+    "L210":  (51.5, 98.0, 0.0, "F"),
+    "U221":  (43.5, 106.5, 0.0, "F"),      # +3V3_SYS buck
+    "L211":  (51.5, 106.5, 0.0, "F"),
+    "U222":  (43.5, 113.5, 0.0, "F"),      # +1V8_SYS buck
+    "L212":  (51.5, 113.5, 0.0, "F"),
+    "U223":  (43.5, 120.5, 0.0, "F"),      # +1V8_MIPI_HOST LDO/buck
+    "Q221":  (51.5, 120.5, 0.0, "F"),
+    "FB200": (43.5, 127.0, 0.0, "F"),
+    "FB201": (51.5, 127.0, 0.0, "F"),
+    "U230":  (42.5, 135.5, 0.0, "F"),
+    "U231":  (49.5, 135.5, 0.0, "F"),
+    "U232":  (42.5, 142.5, 0.0, "F"),
+    "U233":  (49.5, 142.5, 0.0, "F"),
+    "Q225":  (42.5, 149.0, 0.0, "F"),
 
-    # Display, Camera & Power Major ICs
-    "U300": (40.0, 15.5, 0.0, "F"),
-    "U301": (49.5, 15.5, 0.0, "F"),        # PCA9306DCUR near U300
-    "R378": (49.5, 12.2, 90.0, "F"),
-    "U323": (33.5, 15.5, 0.0, "F"),
-    "U304": (70.0, 13.5, 0.0, "F"),
-    "U319": (69.0, 37.5, 0.0, "F"),
-    "U201": (14.0, 129.0, 0.0, "F"),
-    "U203": (31.0, 144.0, 0.0, "F"),
+    # 5. East Audiophile Signal-Flow Super-Highway (Pure North -> South flow, X >= 59)
+    # 5A. Audio Digital Front-End (Y=39..61)
+    "U407":  (71.5, 41.5, 0.0, "F"),
+    "U403":  (77.0, 41.5, 0.0, "F"),
+    "U404":  (77.0, 47.5, 0.0, "F"),
+    "U406":  (77.0, 53.5, 0.0, "F"),
+    "U402":  (83.5, 45.5, 0.0, "F"),       # +0V9_XU316 buck
+    "L400":  (83.5, 51.0, 0.0, "F"),
+    "FB400": (83.5, 55.5, 0.0, "F"),
+    "Y400":  (89.5, 41.5, 0.0, "F"),       # XU316 24MHz XTAL
+    "C409":  (89.5, 44.2, 0.0, "F"),
+    "C410":  (89.5, 46.2, 0.0, "F"),
+    "U400":  (96.0, 47.0, 0.0, "F"),       # XU316
+    "U401":  (96.0, 56.5, 0.0, "F"),       # W25Q64 QSPI boot flash
+    "Y401":  (106.5, 41.5, 0.0, "F"),      # 45.1584MHz MCLK
+    "Y402":  (106.5, 46.5, 0.0, "F"),      # 49.152MHz MCLK
+    "U408":  (106.0, 53.0, 90.0, "F"),     # I2S mux 1
+    "U409":  (106.0, 62.0, 90.0, "F"),     # I2S mux 2
 
-    # Audio Section (PCB-DFM-015 & 016)
-    "U400": (96.0, 46.0, 0.0, "F"),
-    "Y400": (90.0, 40.5, 0.0, "F"),        # <= 3.5 mm to XU316 XIN/XOUT
-    "C409": (87.5, 42.2, 0.0, "F"),
-    "C410": (89.5, 43.2, 90.0, "F"),
-    "FB400": (90.2, 46.5, 0.0, "F"),
-    "C417": (90.2, 48.5, 0.0, "F"),
-    "C484": (90.2, 50.5, 0.0, "F"),
-    "U415": (92.0, 74.0, 0.0, "F"),
-    "U419": (83.0, 84.5, 0.0, "F"),
-    "L406": (83.0, 89.2, 0.0, "F"),
-    "U420": (93.0, 85.0, 0.0, "F"),        # LT3045IMSE#PBF
-    "R431": (93.0, 89.0, 0.0, "F"),
-    "U421": (93.0, 93.0, 0.0, "F"),        # LT3094EMSE
-    "U422": (103.5, 88.5, 0.0, "F"),       # LT3042IMSE
-    "U425": (62.5, 102.5, 0.0, "F"),
-    "U426": (70.0, 102.5, 0.0, "F"),
-    "U437": (101.0, 105.0, 0.0, "F"),
-    "L407": (107.0, 101.5, 0.0, "F"),
-    "L408": (107.0, 106.5, 0.0, "F"),
-    "L409": (107.0, 111.5, 0.0, "F"),
-    "C459": (95.5, 106.5, 0.0, "F"),
-    "R517": (95.5, 101.5, 0.0, "F"),
-    "C457": (95.5, 103.3, 0.0, "F"),
-    "C485": (92.5, 103.3, 0.0, "F"),
-    "R518": (95.5, 109.5, 0.0, "F"),
-    "C458": (95.5, 111.3, 0.0, "F"),
-    "C486": (92.5, 111.3, 0.0, "F"),
-    "K400": (63.5, 125.5, 0.0, "F"),
-    "K401": (74.5, 125.5, 0.0, "F"),
-    "K402": (85.5, 125.5, 0.0, "F"),
-    "K403": (96.5, 125.5, 0.0, "F"),
-    # Bottom-Port Analog MEMS Mic & 120dB Audio ADC Front-End (Option B Hybrid, Audio Domain X >= 57.2)
-    "MK400": (66.5, 151.8, 90.0, "F"),     # IM73A135V01XTSA1, port (65.82, 151.80) -> CAD (-9.82, -74.80)
-    "U451":  (72.0, 92.0, 0.0, "F"),       # TPS7A2025PDBVR +2V5_MIC LDO in open F.Cu Audio bay
-    "U450":  (63.5, 141.5, 0.0, "B"),      # TLV320ADC5120IRTER 3x3 WQFN-20 (0.80mm H on B.Cu)
-    "D409":  (68.5, 147.0, 0.0, "B"),      # ESD441DPYR next to J401 Sleeve Mic (0.43mm H on B.Cu)
-    "FB401": (63.5, 136.5, 0.0, "B"),      # BLM18PG121SN1D AVDD ferrite bead on B.Cu
-    "TP405": (67.5, 141.5, 0.0, "B"),      # ADC_MICBIAS test point on B.Cu
-    "TP406": (67.5, 136.5, 0.0, "B"),      # AUDIO_ADC_DATA test point on B.Cu
+    # 5B. Quiet LDOs, Negative Charge/Inverter, ES9039Q2M DAC & Dual-Mono I/V (Y=64..88)
+    "U420":  (82.0, 66.0, 90.0, "F"),      # LT3045
+    "U421":  (82.0, 73.5, 90.0, "F"),      # LT3094
+    "U422":  (82.0, 81.0, 90.0, "F"),      # LT3042
+    "U419":  (82.0, 87.5, 0.0, "F"),       # TPS63700 -5V inverter
+    "L406":  (88.0, 87.5, 0.0, "F"),
+    "U415":  (93.5, 67.5, 0.0, "F"),       # ES9039Q2M DAC
+    "U416":  (90.5, 78.0, 0.0, "F"),       # OPA1612 L-ch I/V
+    "U417":  (99.5, 78.0, 0.0, "F"),       # OPA1612 R-ch I/V
+    "U423":  (107.0, 78.0, 0.0, "F"),
+    "U418":  (95.5, 86.0, 0.0, "F"),       # AVCC switcher
+    "L405":  (101.0, 86.0, 0.0, "F"),
+
+    # 5C. Symmetric Dual-Mode Headphone Amps: IEM + 2x OPA1656 + 4x2 BUF634A + U452 Thermal Sensor + LT8582 (Y=92..116)
+    "U425":  (61.0, 95.0, 0.0, "F"),       # OPA1622 IEM L
+    "U446":  (61.0, 100.5, 0.0, "F"),      # AQY212 IEM gain L
+    "U426":  (61.0, 106.0, 0.0, "F"),      # OPA1622 IEM R
+    "U449":  (61.0, 111.5, 0.0, "F"),      # AQY212 IEM gain R
+    "U427":  (70.0, 97.0, 90.0, "F"),      # OPA1656 Desk L
+    "U429":  (76.2, 97.0, 90.0, "F"),      # Symmetric BUF634A top row
+    "U430":  (82.4, 97.0, 90.0, "F"),
+    "U431":  (88.6, 97.0, 90.0, "F"),
+    "U432":  (94.8, 97.0, 90.0, "F"),
+    "U452":  (85.5, 103.5, 0.0, "F"),      # TMP1075DGKR hot-zone temp sensor (dead-center BUF634A+LT8582)
+    "U428":  (70.0, 110.0, 90.0, "F"),     # OPA1656 Desk R
+    "U433":  (76.2, 110.0, 90.0, "F"),     # Symmetric BUF634A bottom row
+    "U434":  (82.4, 110.0, 90.0, "F"),
+    "U435":  (88.6, 110.0, 90.0, "F"),
+    "U436":  (94.8, 110.0, 90.0, "F"),
+    "U437":  (102.0, 103.5, 0.0, "F"),     # LT8582EDKD +/-12V
+    "L407":  (108.0, 96.5, 0.0, "F"),
+    "L408":  (108.0, 103.5, 0.0, "F"),
+    "L409":  (108.0, 110.5, 0.0, "F"),
+    "C459":  (102.0, 112.0, 0.0, "F"),     # Charge-pump flying cap next to U437
+
+    # 5D. Relays (razor-straight K400..K404 row), DC/OC Guard, ESD, Jacks & Mic ADC (Y=115..153)
+    "K400":  (63.0, 120.5, 0.0, "F"),
+    "K401":  (73.0, 120.5, 0.0, "F"),
+    "K402":  (83.0, 120.5, 0.0, "F"),
+    "K403":  (93.0, 120.5, 0.0, "F"),
+    "K404":  (103.0, 120.5, 0.0, "F"),     # 3.5mm J401 galvanic +/-12V isolation relay (Safety #5)
+    "U440":  (64.5, 128.5, 0.0, "F"),      # HP_RAIL_LOWZ opto-MOS 1
+    "U445":  (75.5, 128.5, 0.0, "F"),      # HP_RAIL_LOWZ opto-MOS 2
+    "U441":  (64.0, 134.5, 0.0, "F"),      # LM339 DC window detector L
+    "U451":  (60.5, 140.5, 0.0, "F"),      # TPS7A2025 +2V5_MIC LDO
+    "U438":  (66.5, 140.0, 0.0, "F"),
+    "U439":  (66.5, 144.5, 0.0, "F"),
+    "U448":  (60.5, 146.0, 0.0, "F"),
+    "U447":  (60.5, 151.0, 0.0, "F"),
+    "U444":  (86.0, 128.5, 0.0, "F"),      # 3.5mm jack detect buffer
+    "Q400":  (86.0, 133.5, 0.0, "F"),
+    "Q401":  (86.0, 138.0, 0.0, "F"),
+    "Q402":  (86.0, 142.5, 0.0, "F"),      # K404 coil driver (Safety #5)
+    "D414":  (86.0, 146.5, 0.0, "F"),      # K404 flyback diode
+    "U455":  (94.0, 128.5, 0.0, "F"),      # DESK_GATE_2 FAULT_N gate (Safety #1)
+    "U457":  (99.0, 128.5, 0.0, "F"),      # DESK_GATE_3 THERM gate (Safety #4)
+    "U442":  (106.5, 130.0, 0.0, "F"),     # LM339 DC window detector R
+    "U454":  (106.5, 136.5, 0.0, "F"),     # LM393BIDR OC threshold + latch (Safety #1)
+    "U458":  (106.5, 142.0, 0.0, "F"),     # AUDIO_DESK_ACTIVE DET35 gate (Safety #5)
+    "U456":  (62.0, 89.5, 0.0, "F"),       # J401_ISOLATE gate (Safety #5)
+    "Q403":  (86.0, 150.5, 0.0, "F"),      # OC latch PNP (Safety #1)
+    "D415":  (106.5, 145.5, 0.0, "F"),     # OC_OUTB -> AUDIO_FAULT_N Schottky
+    "D416":  (103.0, 148.5, 90.0, "F"),    # AUDIO_DESK_EN reset Schottky
+    "D410":  (71.5, 131.9, 0.0, "F"),      # PESD18VF1BL JACK_L_P ESD (Safety #2)
+    "D411":  (74.0, 131.9, 0.0, "F"),      # PESD18VF1BL JACK_L_N ESD
+    "D412":  (89.5, 127.5, 0.0, "F"),      # PESD18VF1BL JACK_R_P ESD
+    "D413":  (89.5, 129.5, 0.0, "F"),      # PESD18VF1BL JACK_R_N ESD
+    "R530":  (101.5, 92.5, 0.0, "F"),      # 0.020R 1% 1206 LT8582 OC shunt & bring-up bridge (Safety #1/#10)
+    "U453":  (95.5, 90.5, 0.0, "F"),       # INA180A2IDBVR CSA next to R530 (Safety #1)
+    "R532":  (74.5, 86.5, 0.0, "F"),       # 0R 0805 +5V0_AUDIO bring-up jumper (Safety #10)
+    "R533":  (69.5, 86.5, 0.0, "F"),       # 0R 0805 -5V0_AUDIO bring-up jumper (Safety #10)
+    "R534":  (69.5, 90.0, 0.0, "F"),       # 0R 0805 +12V0_HP bring-up jumper (Safety #10)
+    "R535":  (74.5, 90.0, 0.0, "F"),       # 0R 0805 -12V0_HP bring-up jumper (Safety #10)
+    "MK400": (66.5, 151.8, 90.0, "F"),     # IM73A135V01XTSA1 bottom-port MEMS mic
+    "U450":  (63.5, 141.5, 0.0, "B"),      # TLV320ADC5120IRTER (0.80mm H on B.Cu)
+    "D409":  (68.5, 147.0, 0.0, "B"),      # ESD441DPYR on B.Cu
+    "FB401": (63.5, 136.5, 0.0, "B"),      # AVDD ferrite on B.Cu
+    "TP405": (67.5, 141.5, 0.0, "B"),
+    "TP406": (67.5, 136.5, 0.0, "B"),
+
+    # 6. Safety #3 (J201 Rev-Pol Crowbar & F200), Safety #8 (CHASSIS_GND Bleed) & Safety #10 Power Bring-Up Jumpers
+    "F200":  (6.0, 121.0, 0.0, "F"),       # 5A 32V 0467005.NR battery fuse
+    "D215":  (6.5, 125.0, 0.0, "F"),       # PMEG4050EP SOD-128 reverse-polarity crowbar (Safety #3)
+    "R298":  (6.5, 142.5, 0.0, "F"),       # 1M CHASSIS_GND star bleed (Safety #8)
+    "C298":  (6.5, 145.0, 0.0, "F"),       # 10n 100V CHASSIS_GND star bleed (Safety #8)
+    "R299":  (38.0, 110.0, 90.0, "F"),     # 0R 5A 1206 VSYS_RAW->VSYS bring-up jumper (Safety #10)
+    "R284":  (47.5, 130.5, 0.0, "F"),      # 0R 3A 0805 +3V3_SYS_RAW->+3V3_SYS bring-up jumper (Safety #10)
 }
 
-# Pre-assigned B.Cu components under U1 or paired with B.Cu sensors
+# Explicit B.Cu low-profile assignments (<= 0.90 mm H, clearing Z_SPLIT = 18.90 mm by >= 0.40 mm)
 BCU_REFS = (
     {f"C{i}" for i in range(1, 20)}
     | {"U321", "U322", "C358", "C359", "C360", "R360", "R361", "R362", "R363"}
@@ -405,7 +533,7 @@ def is_audio_ref(ref: str) -> bool:
 
 def is_anchor_ref(ref: str) -> bool:
     pfx, _ = ref_prefix_num(ref)
-    return pfx in ("U", "J", "K", "Y", "L", "SW", "MK")
+    return pfx in ("U", "J", "K", "Y", "L", "SW", "MK", "Q", "FB")
 
 
 def is_passive_ref(ref: str) -> bool:
@@ -453,18 +581,9 @@ def legalize_placements(board: pcbnew.BOARD, comps: list[dict], nets: dict[str, 
     # Also include decoupling caps directly on U405's local nets or C420/C421
     rf_bt_passives |= {"C420", "C421"}
 
-    # Move colliding resistors near SW305 eastward (PCB-DFM-008)
-    sw305_shifts = {
-        "R232": (11.5, 134.0),
-        "R251": (14.5, 134.0),
-        "R242": (17.5, 134.0),
-        "R262": (20.5, 134.0),
-        "R228": (23.5, 134.0),
-    }
-
     locked_refs = set(LOCKED_PLACEMENTS.keys()) | {"MH1", "MH2", "MH3", "MH4"}
 
-    # 1. Place locked parts first
+    # 1. Place locked Floorplan V2 components first & assert zero courtyard overlap among locked anchors
     for ref in sorted(locked_refs):
         if ref not in fps or ref.startswith("MH"):
             continue
@@ -477,35 +596,51 @@ def legalize_placements(board: pcbnew.BOARD, comps: list[dict], nets: dict[str, 
         fp.SetPosition(pcbnew.VECTOR2I(mm(x), mm(y)))
         fp.SetOrientationDegrees(rot)
 
-    # Forbidden keepout zones: RF antennas
+    # Forbidden keepout zones: RF antennas + J100 card-mouth left clearance + Rear Camera barrel clear
     keepouts = [
         (7.5, 1.0, 27.5, 8.6),    # U309 ESP32-C6 antenna
         (81.4, 1.5, 104.6, 12.2), # U405 FSC-BT1058 antenna
+        (0.0, 48.0, 5.0, 68.0),   # J100 card-mouth left-edge clearance
+        (10.0, 31.0, 20.0, 39.5), # Rear iPhone 17e camera barrel clear zone
     ]
 
-    placed_f: list[tuple[float, float, float, float]] = list(keepouts)
-    placed_b: list[tuple[float, float, float, float]] = list(keepouts)
+    placed_f: list[tuple[str, tuple[float, float, float, float]]] = [(f"KO{i}", r) for i, r in enumerate(keepouts)]
+    placed_b: list[tuple[str, tuple[float, float, float, float]]] = [(f"KO{i}", r) for i, r in enumerate(keepouts)]
     placed_refs: set[str] = set()
 
     for ref in sorted(locked_refs):
         if ref not in fps:
             continue
         fp = fps[ref]
-        r = fp_rect(fp, margin=0.20)
+        r = fp_rect(fp, margin=0.18)
         if has_tht_or_npth(fp):
-            placed_f.append(r)
-            placed_b.append(r)
+            for oname, ob in placed_f:
+                if (ref == "J100" and oname == "KO2") or (ref == "U309" and oname in ("KO0", "MH1")) or (ref == "U405" and oname == "KO1"):
+                    continue
+                assert not rects_overlap(r, ob), f"Locked overlap F: {ref} {r} vs {oname} {ob}"
+            for oname, ob in placed_b:
+                if (ref == "J100" and oname == "KO2") or (ref == "U309" and oname in ("KO0", "MH1")) or (ref == "U405" and oname == "KO1"):
+                    continue
+                assert not rects_overlap(r, ob), f"Locked overlap B: {ref} {r} vs {oname} {ob}"
+            placed_f.append((ref, r))
+            placed_b.append((ref, r))
         elif fp.IsFlipped():
-            placed_b.append(r)
+            for oname, ob in placed_b:
+                assert not rects_overlap(r, ob), f"Locked overlap B: {ref} {r} vs {oname} {ob}"
+            placed_b.append((ref, r))
         else:
-            placed_f.append(r)
+            for oname, ob in placed_f:
+                if (ref == "J100" and oname == "KO2") or (ref == "U309" and oname in ("KO0", "MH1")) or (ref == "U405" and oname == "KO1"):
+                    continue
+                assert not rects_overlap(r, ob), f"Locked overlap F: {ref} {r} vs {oname} {ob}"
+            placed_f.append((ref, r))
         placed_refs.add(ref)
 
     # Drop POFV, GND fence & locked-IC thermal vias BEFORE placing movables
-    placed_b.append((43.0, 68.0, 55.0, 80.0))  # U1 POFV via shadow on B.Cu
+    placed_b.append(("U1_POFV", (43.0, 68.0, 55.0, 80.0)))
     via_obstacles, n_vias_pre = add_pofv_and_thermal_vias(board, net_by_name, only_refs=locked_refs)
     for vx, vy, vr in via_obstacles:
-        obs = (vx - vr, vy - vr, vx + vr, vy + vr)
+        obs = ("VIA", (vx - vr, vy - vr, vx + vr, vy + vr))
         placed_f.append(obs)
         placed_b.append(obs)
 
@@ -616,30 +751,39 @@ def legalize_placements(board: pcbnew.BOARD, comps: list[dict], nets: dict[str, 
                 return False
             fp.SetPosition(pcbnew.VECTOR2I(mm(cx), mm(cy)))
             rb = fp_rect(fp, margin=0.18)
-            for ob in s_list:
+            for _, ob in s_list:
                 if rects_overlap(rb, ob):
                     return False
             if is_th:
                 other_list = placed_f if fp.IsFlipped() else placed_b
-                for ob in other_list:
+                for _, ob in other_list:
                     if rects_overlap(rb, ob):
                         return False
             return True
 
-        def try_side(target_side: str, max_rings: int) -> tuple[bool, list]:
-            rots = [rot, (rot + 90.0) % 180.0] if can_rot90 else [rot]
-            step = 0.65
-            for r_try in rots:
-                w_, h_, s_list = set_side_and_rot(target_side, r_try)
-                if ok_at(x0, y0, w_, h_, s_list):
-                    return True, s_list
-            for ring in range(1, max_rings):
-                radius = ring * step
-                n_pts = max(8, int(2 * math.pi * radius / 1.0))
-                for k in range(n_pts):
-                    ang = 2.0 * math.pi * k / n_pts
-                    tx = x0 + radius * math.cos(ang)
-                    ty = y0 + radius * math.sin(ang)
+        def manhattan_candidates(gx: float, gy: float, ring: int) -> list[tuple[float, float, float]]:
+            """Return 0.5 mm Manhattan grid points at Chebyshev distance ring, paired with preferred axis rot."""
+            d = ring * 0.5
+            pts: list[tuple[float, float, float]] = []
+            if ring == 0:
+                return [(gx, gy, rot)]
+            # Top & bottom horizontal rows (prefer rot = 0.0 / horizontal alignment)
+            steps = list(range(-ring, ring + 1))
+            for k in steps:
+                pts.append((gx + k * 0.5, gy - d, 0.0))
+            for k in steps:
+                pts.append((gx + k * 0.5, gy + d, 0.0))
+            # Left & right vertical columns (prefer rot = 90.0 / vertical alignment)
+            for k in range(-ring + 1, ring):
+                pts.append((gx - d, gy + k * 0.5, 90.0))
+            for k in range(-ring + 1, ring):
+                pts.append((gx + d, gy + k * 0.5, 90.0))
+            return pts
+
+        def try_side(target_side: str, gx: float, gy: float, max_rings: int) -> tuple[bool, list]:
+            for ring in range(0, max_rings):
+                for tx, ty, axis_rot in manhattan_candidates(gx, gy, ring):
+                    rots = ([axis_rot, (axis_rot + 90.0) % 180.0] if can_rot90 else [rot])
                     for r_try in rots:
                         w_, h_, s_list = set_side_and_rot(target_side, r_try)
                         if ok_at(tx, ty, w_, h_, s_list):
@@ -647,30 +791,34 @@ def legalize_placements(board: pcbnew.BOARD, comps: list[dict], nets: dict[str, 
             return False, []
 
         x0, y0 = clamp_to_domain(ref, seed_x, seed_y)
-        max_r = 38 if can_bcu_fallback else 180
-        placed_ok, side_list = try_side(side, max_r)
+        gx0 = round(x0 * 2.0) / 2.0
+        gy0 = round(y0 * 2.0) / 2.0
+        max_r = 24 if can_bcu_fallback else 120
+        placed_ok, side_list = try_side(side, gx0, gy0, max_r)
         if not placed_ok and can_bcu_fallback:
-            placed_ok, side_list = try_side("B", 80)
+            placed_ok, side_list = try_side("B", gx0, gy0, 80)
+        if not placed_ok and side == "B":
+            placed_ok, side_list = try_side("F", gx0, gy0, 80)
         if not placed_ok:
-            raise RuntimeError(f"Could not place {ref} without courtyard/domain overlap (seed=({x0:.1f},{y0:.1f}))")
+            raise RuntimeError(f"Could not place {ref} on 0.5mm Manhattan grid (seed=({gx0:.1f},{gy0:.1f}))")
 
         r_final = fp_rect(fp, margin=0.18)
         if is_th:
-            placed_f.append(r_final)
-            placed_b.append(r_final)
+            placed_f.append((ref, r_final))
+            placed_b.append((ref, r_final))
         else:
-            side_list.append(r_final)
+            side_list.append((ref, r_final))
         placed_refs.add(ref)
 
         # Immediately add GND thermal vias for this IC and register on both sides
         v_obs, nv = add_pofv_and_thermal_vias(board, net_by_name, only_refs={ref}, include_pofv_fence=False)
         for vx, vy, vr in v_obs:
-            obs = (vx - vr, vy - vr, vx + vr, vy + vr)
+            obs = ("VIA", (vx - vr, vy - vr, vx + vr, vy + vr))
             placed_f.append(obs)
             placed_b.append(obs)
         return nv
 
-    # 2. Place non-locked ANCHORS (U/J/K/Y/L/SW) before passives so clusters form cleanly
+    # 2. Place any remaining non-locked ANCHORS cleanly on 0.5 mm grid
     movable_anchors = [r for r in fps if r not in locked_refs and is_anchor_ref(r)]
     movable_anchors.sort(key=lambda r: (
         -(fps[r].GetBoundingBox(False, False).GetWidth() * fps[r].GetBoundingBox(False, False).GetHeight()),
@@ -679,26 +827,14 @@ def legalize_placements(board: pcbnew.BOARD, comps: list[dict], nets: dict[str, 
     n_vias_post = 0
     reseeded_anchors = 0
     for ref in movable_anchors:
-        desired_side = "B" if ref in BCU_REFS else (p5_pos[ref][3] if ref in p5_pos else "F")
-        rot = p5_pos[ref][2] if ref in p5_pos else 0.0
-        use_p5 = ref in p5_pos
-        if use_p5:
-            px, py = p5_pos[ref][0], p5_pos[ref][1]
-            if not domain_ok(ref, px, py):
-                use_p5 = False
-        if use_p5:
-            sx, sy = p5_pos[ref][0], p5_pos[ref][1]
-        else:
-            reseeded_anchors += 1
-            non_u1_placed = placed_refs - {"U1"}
-            c = peer_pad_centroid(ref, non_u1_placed) or peer_pad_centroid(ref, placed_refs)
-            sx, sy = c if c is not None else subsystem_power_seed(ref)
-        n_vias_post += place_one(ref, sx, sy, rot, desired_side)
+        reseeded_anchors += 1
+        desired_side = "B" if ref in BCU_REFS else "F"
+        non_u1_placed = placed_refs - {"U1"}
+        c = peer_pad_centroid(ref, non_u1_placed) or peer_pad_centroid(ref, placed_refs)
+        sx, sy = c if c is not None else subsystem_power_seed(ref)
+        n_vias_post += place_one(ref, sx, sy, 0.0, desired_side)
 
-    # 3. Place non-locked PASSIVES & remaining parts (R/C/D/Q/FB/F/TP)
-    #    Detect and re-seed ALL drifted passives (>12 mm from nearest non-power peer),
-    #    audio parts outside X>=57, Y>=35 (except RF/BT passives), and non-audio parts
-    #    inside Quiet Analog Bay (X>=60, Y>=70).
+    # 3. Place remaining PASSIVES cleanly on 0.5 mm Manhattan grid + B.Cu decoupling arrays
     movable_passives = [r for r in fps if r not in locked_refs and not is_anchor_ref(r)]
     movable_passives.sort(key=lambda r: (
         0 if (r in {f"C{i}" for i in range(1, 16)}) else 1,
@@ -711,84 +847,53 @@ def legalize_placements(board: pcbnew.BOARD, comps: list[dict], nets: dict[str, 
     reseeded_passives = 0
 
     for ref in movable_passives:
-        # Ring U1 VCORE/VDD caps C1..C15 tightly around U1 perimeter on B.Cu (clear of POFV via shadow)
+        # Ring U1 VCORE/VDD caps C1..C15 on crisp 2.0 mm grid under U1 perimeter on B.Cu
         if ref in {f"C{i}" for i in range(1, 16)}:
             idx = int(ref[1:]) - 1
             if idx < 6:
-                sx, sy = 42.5 + idx * 2.5, 66.8
+                sx, sy = 42.5 + idx * 2.5, 66.5
             elif idx < 12:
-                sx, sy = 42.5 + (idx - 6) * 2.5, 81.2
+                sx, sy = 42.5 + (idx - 6) * 2.5, 81.5
             else:
-                sx, sy = 41.2, 70.5 + (idx - 12) * 3.0
+                sx, sy = 41.0, 70.5 + (idx - 12) * 3.0
             n_vias_post += place_one(ref, sx, sy, 0.0, "B")
             continue
 
-        if ref in sw305_shifts:
-            sx, sy = sw305_shifts[ref]
-            n_vias_post += place_one(ref, sx, sy, 0.0, "F")
-            continue
-
-        desired_side = "B" if ref in BCU_REFS else (p5_pos[ref][3] if ref in p5_pos else "F")
-        rot = p5_pos[ref][2] if ref in p5_pos else 0.0
-
-        # Determine whether inherited p5_pos is stale/drifted or violates domain boundaries
-        drifted = ref not in p5_pos
-        if not drifted:
-            px, py = p5_pos[ref][0], p5_pos[ref][1]
-            if not domain_ok(ref, px, py):
-                drifted = True
-            else:
-                # Check distance to nearest non-power peer (using placed coords when available)
-                sig_peers = set()
-                for nname in ref_sig_nets.get(ref, ()):
-                    for pr in net_refs[nname]:
-                        if pr != ref:
-                            sig_peers.add(pr)
-                if sig_peers:
-                    dists = []
-                    for pr in sig_peers:
-                        if pr in placed_refs:
-                            pos = fps[pr].GetPosition()
-                            dists.append(math.hypot(px - pos.x / 1e6, py - pos.y / 1e6))
-                        elif pr in p5_pos:
-                            dists.append(math.hypot(px - p5_pos[pr][0], py - p5_pos[pr][1]))
-                    if dists and min(dists) > 12.0:
-                        drifted = True
-
-        # Also force-tighten critical switcher/TVS diodes & bypasses next to their host IC
-        if ref in ("D200", "D201", "D400", "D401", "D404"):
-            drifted = True
-
-        if not drifted:
-            sx, sy = p5_pos[ref][0], p5_pos[ref][1]
-        else:
-            reseeded_passives += 1
-            # Prefer non-U1 anchor/IC/connector peers (e.g., U415, U437, U201, U203, U300, K400..403, J401, J402)
-            seed = (
-                peer_pad_centroid(ref, non_u1_anchors)
-                or peer_pad_centroid(ref, placed_refs - {"U1"})
-                or peer_pad_centroid(ref, placed_anchors)
-                or peer_pad_centroid(ref, placed_refs)
-            )
-            if seed is None:
-                # 2-hop lookup through signal peers to find a placed anchor
-                two_hop_anchors = set()
-                for nname in ref_sig_nets.get(ref, ()):
-                    for pr in net_refs[nname]:
-                        if pr == ref:
-                            continue
-                        for n2 in ref_sig_nets.get(pr, ()):
-                            for pr2 in net_refs[n2]:
-                                if pr2 in non_u1_anchors:
-                                    two_hop_anchors.add(pr2)
-                if two_hop_anchors:
-                    pts = [(fps[a].GetPosition().x / 1e6, fps[a].GetPosition().y / 1e6) for a in two_hop_anchors]
-                    seed = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
-            if seed is None:
-                seed = subsystem_power_seed(ref)
-            sx, sy = seed
-            rot = 0.0
-
+        fp = fps[ref]
+        fp_id = fp.GetFPIDAsString()
+        pfx = ref_prefix_num(ref)[0]
+        is_low_decouple = (
+            pfx == "C"
+            and any(t in fp_id for t in ("_0402_", "_0603_"))
+            and "GND" in ref_all_nets.get(ref, ())
+            and len(ref_sig_nets.get(ref, ())) == 0
+            and ref not in rf_bt_passives
+        )
+        desired_side = "B" if (ref in BCU_REFS or is_low_decouple) else "F"
+        reseeded_passives += 1
+        seed = (
+            peer_pad_centroid(ref, non_u1_anchors)
+            or peer_pad_centroid(ref, placed_refs - {"U1"})
+            or peer_pad_centroid(ref, placed_anchors)
+            or peer_pad_centroid(ref, placed_refs)
+        )
+        if seed is None:
+            two_hop_anchors = set()
+            for nname in ref_sig_nets.get(ref, ()):
+                for pr in net_refs[nname]:
+                    if pr == ref:
+                        continue
+                    for n2 in ref_sig_nets.get(pr, ()):
+                        for pr2 in net_refs[n2]:
+                            if pr2 in non_u1_anchors:
+                                two_hop_anchors.add(pr2)
+            if two_hop_anchors:
+                pts = [(fps[a].GetPosition().x / 1e6, fps[a].GetPosition().y / 1e6) for a in two_hop_anchors]
+                seed = (sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts))
+        if seed is None:
+            seed = subsystem_power_seed(ref)
+        sx, sy = seed
+        rot = 0.0
         n_vias_post += place_one(ref, sx, sy, rot, desired_side)
 
     return n_vias_pre + n_vias_post, {
@@ -864,14 +969,18 @@ def add_pofv_and_thermal_vias(
                         if can_place_via(vx, vy, min_dist=0.65):
                             drop_via(vx, vy, pad.GetNet(), 0.35, 0.20)
 
-    # 3. GND stitching fence isolating switchers (U419, U437) from quiet DAC/LDOs (U415, U420..U422)
+    # 3. GND stitching fence isolating digital XU316 (Y<=61), LDOs/DAC (X>=78.8) & switchers (U419, U437)
     if include_pofv_fence and gnd_net is not None:
-        for fx in (87.5,):
-            for fy in [81.0 + i * 2.5 for i in range(7)]:
+        for fx in (78.8,):
+            for fy in [64.0 + i * 2.5 for i in range(9)]:
                 if can_place_via(fx, fy, min_dist=0.8):
                     drop_via(fx, fy, gnd_net, 0.40, 0.20)
-        for fy in (79.5,):
-            for fx in [82.0 + i * 2.8 for i in range(9)]:
+        for fy in (62.0,):
+            for fx in [84.5 + i * 2.8 for i in range(8)]:
+                if can_place_via(fx, fy, min_dist=0.8):
+                    drop_via(fx, fy, gnd_net, 0.40, 0.20)
+        for fx in (99.4,):
+            for fy in [94.0 + i * 2.8 for i in range(8)]:
                 if can_place_via(fx, fy, min_dist=0.8):
                     drop_via(fx, fy, gnd_net, 0.40, 0.20)
 
@@ -948,8 +1057,19 @@ def write_pro_and_dru(net_names: list[str], bga_nets: list[str]) -> None:
             "schematic_color": "rgba(0, 0, 0, 0.000)", "track_width": 0.35, "tuning_profile": "",
             "via_diameter": 0.40, "via_drill": 0.20, "wire_width": 6,
         },
+        {
+            "bus_width": 12, "clearance": 0.16, "diff_pair_gap": 0.16, "diff_pair_via_gap": 0.25,
+            "diff_pair_width": 0.20, "line_style": 0, "microvia_diameter": 0.25, "microvia_drill": 0.15,
+            "name": "EPD_HV", "pcb_color": "rgba(0, 0, 0, 0.000)", "priority": 0,
+            "schematic_color": "rgba(0, 0, 0, 0.000)", "track_width": 0.20, "tuning_profile": "",
+            "via_diameter": 0.40, "via_drill": 0.20, "wire_width": 6,
+        },
     ]
     pro["net_settings"]["netclass_patterns"] = [
+        {"netclass": "EPD_HV", "pattern": "*EPD_VGH*"},
+        {"netclass": "EPD_HV", "pattern": "*EPD_VGL*"},
+        {"netclass": "EPD_HV", "pattern": "*EPD_VSH*"},
+        {"netclass": "EPD_HV", "pattern": "*EPD_VSL*"},
         {"netclass": "PWR", "pattern": "GND"},
         {"netclass": "PWR", "pattern": "VSYS*"},
         {"netclass": "PWR", "pattern": "VBUS*"},
@@ -988,6 +1108,17 @@ def write_pro_and_dru(net_names: list[str], bga_nets: list[str]) -> None:
         '  (severity error)\n'
         '  (constraint clearance (min 0.10mm))\n'
         '  (constraint track_width (min 0.09mm))\n'
+        ')\n'
+        '(rule "EPD_HV +22V/-20V 0.40mm Creepage (Safety #8)"\n'
+        '  (severity error)\n'
+        '  (constraint clearance (min 0.40mm))\n'
+        '  (condition "A.NetClass == \'EPD_HV\' || B.NetClass == \'EPD_HV\'")\n'
+        ')\n'
+        '(rule "EPD_HV Package-Pitch Pad-to-Pad Exemption"\n'
+        '  (priority 10)\n'
+        '  (severity error)\n'
+        '  (constraint clearance (min 0.16mm))\n'
+        '  (condition "(A.NetClass == \'EPD_HV\' || B.NetClass == \'EPD_HV\') && A.Type == \'Pad\' && B.Type == \'Pad\' && A.Parent == B.Parent")\n'
         ')\n',
         encoding="utf-8",
     )
@@ -995,7 +1126,7 @@ def write_pro_and_dru(net_names: list[str], bga_nets: list[str]) -> None:
 
 def main() -> int:
     comps, nets = load_netlist()
-    p5_pos = load_p5_positions()
+    p5_pos = {}  # Floorplan V2: 100% deterministic zone/grid placement (no legacy P5 scatter)
 
     # Collect BGA signal nets touching U1, U101, U320 and write .kicad_pro/.kicad_dru BEFORE NewBoard
     # so KiCad's SettingsManager loads the updated netclasses into memory for ExportSpecctraDSN.
@@ -1088,17 +1219,32 @@ def main() -> int:
                 pad.SetNet(net_by_name[nname])
         board.Add(fp)
 
+    chassis_net = net_by_name.get("CHASSIS_GND")
     for mh_ref, (mx, my) in (("MH1", (4.0, 4.0)), ("MH2", (108.0, 4.0)), ("MH3", (4.0, 150.0)), ("MH4", (108.0, 150.0))):
-        mh = load_fp("MountingHole:MountingHole_2.7mm_M2.5")
+        mh = load_fp("MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom")
         mh.SetReference(mh_ref)
-        mh.SetValue("MountingHole_2.7mm_M2.5")
+        mh.SetValue("MountingHole_2.7mm_M2.5_Pad_TopBottom")
         mh.SetPosition(pcbnew.VECTOR2I(mm(mx), mm(my)))
         mh.SetBoardOnly(True)
         mh.SetExcludedFromBOM(True)
         mh.SetExcludedFromPosFiles(True)
         mh.Reference().SetVisible(False)
         mh.Value().SetVisible(False)
+        if chassis_net is not None:
+            for pad in mh.Pads():
+                pad.SetNet(chassis_net)
         board.Add(mh)
+
+    # Explicit J201 2S LiPo polarity markers on F.SilkS directly under Pin 1 (+) & Pin 3 (-)
+    for sym_txt, sx, sy in (("+", 6.0, 118.0), ("-", 11.0, 117.9)):
+        t_silk = pcbnew.PCB_TEXT(board)
+        t_silk.SetLayer(pcbnew.F_SilkS)
+        t_silk.SetText(sym_txt)
+        t_silk.SetPosition(pcbnew.VECTOR2I(mm(sx), mm(sy)))
+        t_silk.SetTextSize(pcbnew.VECTOR2I(mm(0.85), mm(0.85)))
+        t_silk.SetTextThickness(mm(0.16))
+        t_silk.SetBold(True)
+        board.Add(t_silk)
 
     # Legalize placements & drop POFV/thermal/fence vias cleanly without pad/courtyard collisions
     n_vias, place_stats = legalize_placements(board, comps, nets, p5_pos, net_by_name)
@@ -1146,39 +1292,37 @@ def main() -> int:
             42.5, 68.5, 55.5, 79.5, priority=1, clearance_mm=0.14, solid_pads=True,
         )
 
-    # Local F.Cu high-current & switching copper pours (priority=2)
+    # Local F.Cu high-current & switching copper pours matching Floorplan V2 (priority=2)
     fcu_local_pours: list[tuple[str, list[tuple[float, float]]]] = [
-        # Tight MCU_SW polygon linking U1 SW balls (A7/A8/B7/B8 @ 47.7..48.35, 68.8..69.45) to L1 pad 1 (45.3, 62.2)
+        # Tight MCU_SW polygon linking U1 SW balls (A7/A8/B7/B8) to L1 pad 1
         ("/RA8P1 internal core regulator/MCU_SW", [
             (44.2, 60.5), (46.8, 60.5), (49.0, 67.8), (49.0, 69.8), (47.2, 69.8), (47.2, 67.5), (44.2, 64.2),
         ]),
-        # Compact VBUS_IN pour around J200 -> Q200 -> U201
+        # Compact VBUS_IN pour around J200 -> U200 -> U201 -> Q200
         ("VBUS_IN", [
-            (11.6, 126.4), (16.4, 126.4), (16.4, 145.6), (11.6, 145.6),
+            (11.6, 121.5), (22.5, 121.5), (22.5, 145.6), (11.6, 145.6),
         ]),
         # Compact VBUS_PROT pour around Q201 -> U201 -> U213
         ("VBUS_PROT", [
-            (16.9, 128.6), (23.2, 128.6), (23.2, 138.2), (16.9, 138.2),
+            (19.5, 111.0), (28.5, 111.0), (28.5, 125.5), (19.5, 125.5),
         ]),
-        # Compact VSYS local pour around U213 (BQ25798) power-path pins & L200
+        # Compact VSYS local pour around U213 -> L200
         ("VSYS", [
-            (31.8, 115.0), (38.2, 115.0), (38.2, 122.0), (31.8, 122.0),
+            (25.0, 110.5), (34.5, 110.5), (34.5, 116.5), (25.0, 116.5),
         ]),
-        # Tight L406 switcher pour near U419 (SW pin 6 -> L406 pad 1)
+        # Tight L406 switcher pour near U419 (82.0, 87.5) -> L406 (88.0, 87.5)
         ("Net-(D404-K)", [
-            (80.6, 84.8), (85.2, 84.8), (85.2, 90.6), (80.6, 90.6),
+            (80.5, 85.2), (89.5, 85.2), (89.5, 89.8), (80.5, 89.8),
         ]),
-        # Tight L407 switcher pour near U437 (SW1 pins 1/24 -> L407 pad 2)
+        # Tight L407..409 switcher pours near U437 (102.5, 103.5) -> L407/408/409 (107.8, 96.5/103.5/110.5)
         ("Net-(D400-A)", [
-            (98.5, 99.8), (109.2, 99.8), (109.2, 103.4), (98.5, 103.4),
+            (100.2, 94.5), (109.8, 94.5), (109.8, 98.5), (100.2, 98.5),
         ]),
-        # Tight L408 switcher pour near U437 (SWA2 pin 12 -> L408 pad 2 & C459 pad 1)
         ("Net-(U437-SWA2)", [
-            (93.4, 105.1), (109.2, 105.1), (109.2, 108.4), (93.4, 108.4),
+            (100.2, 101.5), (109.8, 101.5), (109.8, 105.5), (100.2, 105.5),
         ]),
-        # Tight L409 switcher pour near U437 (SWB2 pin 13 -> L409 pad 1)
         ("Net-(D401-K)", [
-            (102.2, 108.9), (107.2, 108.9), (107.2, 113.2), (102.2, 113.2),
+            (100.2, 108.5), (109.8, 108.5), (109.8, 112.5), (100.2, 112.5),
         ]),
     ]
     n_fcu_pours = 0

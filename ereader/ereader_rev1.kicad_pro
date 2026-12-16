@@ -593,6 +593,25 @@
       },
       {
         "bus_width": 12,
+        "clearance": 0.16,
+        "diff_pair_gap": 0.16,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.25,
+        "microvia_drill": 0.15,
+        "name": "EPD_HV",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.2,
+        "tuning_profile": "",
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
         "clearance": 0.12,
         "diff_pair_gap": 0.16,
         "diff_pair_via_gap": 0.25,
@@ -617,6 +636,22 @@
     "net_colors": {},
     "netclass_assignments": {},
     "netclass_patterns": [
+      {
+        "netclass": "EPD_HV",
+        "pattern": "*EPD_VGH*"
+      },
+      {
+        "netclass": "EPD_HV",
+        "pattern": "*EPD_VGL*"
+      },
+      {
+        "netclass": "EPD_HV",
+        "pattern": "*EPD_VSH*"
+      },
+      {
+        "netclass": "EPD_HV",
+        "pattern": "*EPD_VSL*"
+      },
       {
         "netclass": "PWR",
         "pattern": "GND"
@@ -852,6 +887,10 @@
       {
         "netclass": "BGA_ESCAPE",
         "pattern": "AUDIO_SSI_LRCLK"
+      },
+      {
+        "netclass": "BGA_ESCAPE",
+        "pattern": "AUDIO_THERM_ALERT_N"
       },
       {
         "netclass": "BGA_ESCAPE",

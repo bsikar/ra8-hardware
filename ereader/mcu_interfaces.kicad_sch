@@ -12185,15 +12185,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "ki_fp_filters" "R_*"
-			(at 223.52 170.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(property "DigiKey_Part_Number" "311-22.0HRCT-ND"
 			(at 223.52 170.18 0)
 			(hide yes)
@@ -16494,7 +16485,6 @@
 	)
 	(no_connect (at 167.64 73.66) (uuid "5dfc92ee-8315-48db-9cfd-48bb1f62fb31"))
 	(no_connect (at 167.64 71.12) (uuid "2f7f617b-b772-4127-b29e-2e9ad0a7a9c1"))
-	(no_connect (at 167.64 68.58) (uuid "5dc09fa3-ed5b-4796-a348-c63cc7ddf3a1"))
 	(wire
 		(pts
 			(xy 167.64 76.2)
@@ -20061,5 +20051,21 @@
 			(justify left)
 		)
 		(uuid "ec58fc74-39a1-4e03-a9de-06c2f7c44726")
+	)
+	(wire
+		(pts (xy 167.64 68.58) (xy 172.72 68.58))
+		(stroke (width 0) (type default))
+		(uuid "bd9925bc-298c-53ee-8caa-6441b4bd663a")
+	)
+	(global_label "AUDIO_THERM_ALERT_N"
+		(shape input)
+		(at 172.72 68.58 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "68f0381d-1b2d-50d5-b52f-3627fe785aaa")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 172.72 68.58 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
+		)
 	)
 )

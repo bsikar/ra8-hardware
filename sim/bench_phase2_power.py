@@ -213,6 +213,25 @@ R234 vbus_det 0 100k
 
     m_wet = _run_ngspice(ngspice_bin, "bench_p2_wetport.cir", wet_cir)
 
+    # --- Simulation 3: Safety #3 Reverse-Polarity Crowbar D215 (PMEG4050EP) + F200 (5A 32V) on J201 ---
+    rev_cir = """* Safety #3: J201 2S LiPo Reverse Polarity (-8.4V) -> D215 PMEG4050EP Crowbar & F200 5A Blow Current
+.model D_PMEG4050 D(IS=4.5e-6 RS=0.015 N=1.18 BV=40 IBV=1e-3)
+V_BAT_REV batt_p_node 0 PWL(0 0 100u -8.4 2m -8.4)
+* 2S 3500mAh internal R (~0.07 Ohm) + JST-XH 22AWG harness (~0.07 Ohm)
+R_HARN batt_p_node b_plus 0.14
+* F200 (0467005.NR 5A fast fuse, cold R~13mOhm) + PCB trace 15mOhm = 28mOhm + 0V sense source
+R_F200 b_plus f_mid 0.028
+V_FUSE_SENS pack_plus f_mid DC 0
+D215 0 pack_plus D_PMEG4050
+* Downstream BQ25798 / TPS25751 parasitic bulk clamp path protected once F200 clears
+R_LOAD pack_plus 0 1k
+.tran 10u 2m
+.meas tran v_pack_rev_min MIN V(pack_plus) FROM=200u TO=2m
+.meas tran i_fuse_rev_max MAX I(V_FUSE_SENS) FROM=200u TO=2m
+.end
+"""
+    m_rev = _run_ngspice(ngspice_bin, "bench_p2_revpol.cir", rev_cir)
+
     checks = [
         ("v_aon_nom_3v3", 3.20 <= m_seq.get("v_aon_nom", -1) <= 3.40),
         ("v_hold_nom_3v3", 3.20 <= m_seq.get("v_hold_nom", -1) <= 3.40),
@@ -232,6 +251,8 @@ R234 vbus_det 0 100k
         ("zero_mcu_backfeed", abs(m_wet.get("i_backfeed_mcu", 99)) < 1e-6),
         ("vbus_det_usb_off_0v", m_wet.get("v_vbus_det_usb_off", 99) < 0.05),
         ("vbus_det_usb_on_3v3", m_wet.get("v_vbus_det_usb_on", -1) > 3.1),
+        ("revpol_d215_clamp_above_minus_1p4v", m_rev.get("v_pack_rev_min", -99) > -1.4),
+        ("revpol_f200_blow_current_gt_25a", m_rev.get("i_fuse_rev_max", 0) > 25.0),
     ]
     failed = [name for name, ok in checks if not ok]
     return {
@@ -239,6 +260,7 @@ R234 vbus_det 0 100k
         "failed_checks": failed,
         "sequencing": m_seq,
         "wetport_and_clamp": m_wet,
+        "reverse_polarity_crowbar": m_rev,
     }
 
 

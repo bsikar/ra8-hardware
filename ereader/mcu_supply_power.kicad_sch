@@ -10856,15 +10856,6 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "ki_fp_filters" "R_*"
-			(at 130.81 224.79 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 		(property "DigiKey_Part_Number" "311-1.00KHRCT-ND"
 			(at 130.81 224.79 0)
 			(hide yes)
@@ -11222,15 +11213,6 @@
 			)
 		)
 		(property "ki_keywords" "R res resistor"
-			(at 49.53 240.03 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
-		(property "ki_fp_filters" "R_*"
 			(at 49.53 240.03 0)
 			(hide yes)
 			(show_name no)

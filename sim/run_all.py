@@ -501,6 +501,8 @@ def main(argv: list[str] | None = None) -> int:
     for name in selected:
         print(f"Running SPICE test: {name} ...", flush=True)
         res = TESTS[name](ngspice_bin)
+        if isinstance(res, dict) and res.get("pass") is False:
+            raise RuntimeError(f"SPICE test {name!r} failed: {res.get('failed_checks', res)}")
         results["tests"][name] = res
         print(f"  PASS: {json.dumps(res)}")
 
