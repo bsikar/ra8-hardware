@@ -11,7 +11,7 @@
 		(company "ra8-hardware")
 	)
 	(lib_symbols)
-	(text "RA8P1 E-READER & AUDIOPHILE DAP — REV 1 (EPIC 1 / PHASE 1: RA8HW-71)"
+	(text "RA8P1 E-READER & AUDIOPHILE DAP — REV 1 (EPIC 2 / PHASES 1–2: RA8HW-72)"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects
@@ -23,7 +23,7 @@
 		)
 		(uuid "023f4914-df49-4ef4-b2e2-f8b0e743c5f5")
 	)
-	(text "Phase 1 Scope (RA8HW-71 / RA8HW-79..81): MCU Core/Supplies/Clocks/Pinmux + 64 MiB SDRAM + 128 MiB Octal NOR + microSD.\nTemporary PWR_FLAG markers remain on +3V3_MCU, +3V3_AON, +3V3_SYS, and GND until Phase 2 (RA8HW-72) power sources arrive.\nDownstream Phase 2-4 subsystem sheets are stacked in subsequent Epic PRs (RA8HW-72..74)."
+	(text "Phases 1-2 Scope (RA8HW-71..72): MCU + SDRAM + NOR + microSD + USB-C PD 3.1 / Wet-Port Inhibit + USB2512B + 2S Pack/BQ25798/MAX17261 + 2S Buck/LDO Tree + TPS3700 UVLO.\nPhase 1 temporary PWR_FLAGs on +3V3_MCU, +3V3_AON, and +3V3_SYS have been retired; real Phase 2 power rails are live.\nDownstream Phase 3-4 subsystem sheets stack in Epic 3 & 4 PRs."
 		(exclude_from_sim no)
 		(at 20.32 30.48 0)
 		(effects
@@ -300,6 +300,126 @@
 			(project "ereader_rev1"
 				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
 					(page "8")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 157.48 157.48)
+		(size 111.76 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "62880272-e650-4ea5-9857-5c3bc6ce7202")
+		(property "Sheetname" "USB-C PD 3.1, Wet-Port & USB Hub"
+			(at 157.48 156.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "usb_c_pd_wetport.kicad_sch"
+			(at 157.48 189.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "9")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 289.56 157.48)
+		(size 111.76 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "5a531305-9d98-445b-9f06-823c795ef0f7")
+		(property "Sheetname" "2S LiPo Pack, Gauge & Charger"
+			(at 289.56 156.21 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "battery_charger_2s.kicad_sch"
+			(at 289.56 189.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "10")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 208.28)
+		(size 111.76 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "0b936dac-83e1-4e71-b403-3c5dcb83aa88")
+		(property "Sheetname" "2S Main 3.3V / 1.8V / 5.0V Supplies"
+			(at 25.4 207.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "main_3v3_supply.kicad_sch"
+			(at 25.4 240.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "11")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 157.48 208.28)
+		(size 111.76 30.48)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "226ff822-5a7d-403a-bad0-dc8dd2c74862")
+		(property "Sheetname" "Power Button & TPS3700 UVLO"
+			(at 157.48 207.01 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "power_button.kicad_sch"
+			(at 157.48 240.03 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "12")
 				)
 			)
 		)
