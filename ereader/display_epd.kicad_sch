@@ -1273,390 +1273,251 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Logic_LevelTranslator:TCA9517ADGK"
+		(symbol "Interface:PCA9306DC"
+			(pin_names
+			(offset 1.016)
+		)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "U"
-				(at -10.16 11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
+			(at -7.62 11.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+			(property "Value" "PCA9306DC"
+			(at 3.81 11.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+			(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm"
+			(at 0 -11.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
-			(property "Value" "TCA9517ADGK"
-				(at 1.27 -11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
+		)
+			(property "Datasheet" "https://www.nxp.com/docs/en/data-sheet/PCA9306.pdf"
+			(at -7.62 11.43 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
-			(property "Footprint" "Package_SO:VSSOP-8_3x3mm_P0.65mm"
-				(at 1.27 -12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
+		)
+			(property "Description" "Dual bidirectional I2C Bus and SMBus voltage level translator, VSSOP-8, Discontinued"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tca9517a.pdf"
-				(at 0 -15.24 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
+		)
+			(property "ki_keywords" "I2C SMBus"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
-			(property "Description" "Level-Translating I2C Bus Buffer/Repeater, VSSOP-8"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
+		)
+			(property "ki_fp_filters" "VSSOP*2.3x2mm*P0.5mm*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
 				)
 			)
-			(property "ki_keywords" "I2C buffer repeater"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
+		)
+			(symbol "PCA9306DC_0_1"
+			(rectangle
+				(start -7.62 10.16)
+				(end 7.62 -10.16)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
 				)
 			)
-			(property "ki_fp_filters" "VSSOP*3x3mm*P0.65mm*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TCA9517ADGK_1_1"
-				(rectangle
-					(start -10.16 10.16)
-					(end 10.16 -10.16)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.54 2.54) (xy -2.54 3.556) (xy -0.762 3.556)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.54 -2.54) (xy -2.54 -1.524) (xy -0.762 -1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.762 2.54) (xy -0.762 4.572) (xy 1.016 3.556) (xy -0.762 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.762 1.524) (xy -2.54 1.524) (xy -2.54 2.54) (xy -3.81 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.762 -2.54) (xy -0.762 -0.508) (xy 1.016 -1.524) (xy -0.762 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.762 -3.556) (xy -2.54 -3.556) (xy -2.54 -2.54) (xy -3.81 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 3.556) (xy 2.794 3.556) (xy 2.794 2.54) (xy 4.064 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 2.54) (xy 1.016 0.762) (xy 1.016 0.508) (xy -0.762 1.524) (xy 1.016 2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 -1.524) (xy 2.794 -1.524) (xy 2.794 -2.54) (xy 4.064 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.016 -2.54) (xy 1.016 -4.318) (xy 1.016 -4.572) (xy -0.762 -3.556) (xy 1.016 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.794 2.54) (xy 2.794 1.524) (xy 1.016 1.524)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.794 -2.54) (xy 2.794 -3.556) (xy 1.016 -3.556)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin power_in line
-					(at -2.54 12.7 270)
-					(length 2.54)
-					(name "VCCA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
+		)
+			(symbol "PCA9306DC_1_1"
+			(pin power_in line
+				(at 0 -12.7 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
 						)
 					)
 				)
-				(pin bidirectional line
-					(at -12.7 2.54 0)
-					(length 2.54)
-					(name "SCLA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -12.7 -2.54 0)
-					(length 2.54)
-					(name "SDAA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -12.7 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 12.7 -7.62 180)
-					(length 2.54)
-					(name "EN"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 -2.54 180)
-					(length 2.54)
-					(name "SDAB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 2.54 180)
-					(length 2.54)
-					(name "SCLB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 2.54 12.7 270)
-					(length 2.54)
-					(name "VCCB"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
 						)
 					)
 				)
 			)
+			(pin power_in line
+				(at -2.54 12.7 270)
+				(length 2.54)
+				(name "VREF1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -10.16 0 0)
+				(length 2.54)
+				(name "SCL1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at -10.16 -2.54 0)
+				(length 2.54)
+				(name "SDA1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "4"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 10.16 -2.54 180)
+				(length 2.54)
+				(name "SDA2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "5"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin bidirectional line
+				(at 10.16 0 180)
+				(length 2.54)
+				(name "SCL2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "6"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at 2.54 12.7 270)
+				(length 2.54)
+				(name "VREF2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "7"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin input line
+				(at 10.16 2.54 180)
+				(length 2.54)
+				(name "EN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "8"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
 			(embedded_fonts no)
 		)
 		(symbol "Phase3_Peripherals:FH34S-34S-0.5SH(50)"
@@ -3176,7 +3037,7 @@
 		(effects (font (size 2.0 2.0) (bold yes)) (justify left top))
 		(uuid "5c184db2-4d45-544d-ad11-bf9d738e069a")
 	)
-	(text "Power & I2C Contract:\n- U300 TPS651851RSLR (I2C 0x68) fed by +5V0_PERIPH & +3V3_EPD_LOGIC (U323 TPS22950CDDCR gates +3V3_SYS via PERIPH_5V_EN -> zero backpower when OFF).\n- U301 TCA9517ADGKR isolates I2C_PWR (VCCA=+3V3_MCU, VCCB=+3V3_EPD_LOGIC, EN=PERIPH_5V_EN); L300=SRN4018-2R2M, C307..C313=4.7uF/50V, D301=MBR140SFT1G (40V).\n- PPAD (49) & PBKG (22) tie to VN_N16V (-16V) per TI SLVSAQ8G (NOT GND!).\n- Direct-drive 17 MCU signals (EPD_D0..D7 on Port 9 + CKH/SPH/LEH/OEH/CKV/SPV/OEV/XON/BORDER) -> J300 FH34S-34S-0.5SH(50)."
+	(text "Power & I2C Contract:\n- U300 TPS651851RSLR (I2C 0x68) fed by +5V0_PERIPH & +3V3_EPD_LOGIC (U323 TPS22950CDDCR gates +3V3_SYS via PERIPH_5V_EN -> zero backpower when OFF).\n- U301 PCA9306DCUR isolates I2C_PWR (Fig 8-5 switch config: VREF1=+3V3_MCU, VREF2 via 200k R378 to +3V3_EPD_LOGIC, EN=PERIPH_5V_EN); L300=SRN4018-2R2M, C307..C313=4.7uF/50V, D301=MBR140SFT1G (40V).\n- PPAD (49) & PBKG (22) tie to VN_N16V (-16V) per TI SLVSAQ8G (NOT GND!).\n- Direct-drive 17 MCU signals (EPD_D0..D7 on Port 9 + CKH/SPH/LEH/OEH/CKV/SPV/OEV/XON/BORDER) -> J300 FH34S-34S-0.5SH(50)."
 		(exclude_from_sim no)
 		(at 20.3200 30.4800 0)
 		(effects (font (size 1.15 1.15)) (justify left top))
@@ -3196,7 +3057,7 @@
 		(uuid "cabd762b-9622-5920-8836-b2d32af57f98")
 	)
 	(symbol
-		(lib_id "Logic_LevelTranslator:TCA9517ADGK")
+		(lib_id "Interface:PCA9306DC")
 		(at 81.2800 101.6000 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -3205,11 +3066,11 @@
 		(dnp no)
 		(uuid "f9780881-f93a-501d-99e3-29503d42c9ad")
 		(property "Reference" "U301" (at 68.5800 95.2500 0) (effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "TCA9517ADGKR" (at 73.6600 114.3000 0) (effects (font (size 1.27 1.27)) (justify right)))
-		(property "Footprint" "Package_SO:VSSOP-8_3x3mm_P0.65mm" (at 81.2800 101.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tca9517a.pdf" (at 81.2800 101.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "PCA9306DCUR" (at 73.6600 114.3000 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm" (at 81.2800 101.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/pca9306.pdf" (at 81.2800 101.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 81.2800 101.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "TCA9517ADGKR" (at 81.2800 101.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "PCA9306DCUR" (at 81.2800 101.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(wire
 		(pts (xy 78.7400 86.3600) (xy 78.7400 88.9000))
@@ -3292,24 +3153,24 @@
 		(uuid "0038b0f3-c51a-58e1-b5f3-2eb0063420a2")
 	)
 	(junction
-		(at 91.4400 86.3600)
+		(at 83.8200 86.3600)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "27ebb299-be41-5a1a-81e2-955ae795821c")
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 91.4400 86.3600 0)
+		(at 104.1400 86.3600 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "6c05dbff-ae3e-517e-89db-ca8d97b2c853")
-		(property "Reference" "#PWR3002" (at 91.4400 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "+3V3_EPD_LOGIC" (at 91.4400 82.5500 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "" (at 91.4400 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 91.4400 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Reference" "#PWR3002" (at 104.1400 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "+3V3_EPD_LOGIC" (at 104.1400 78.7400 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 104.1400 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 104.1400 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3320,8 +3181,8 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "8a68f843-4d14-5774-bfd0-909f878ac8bd")
-		(property "Reference" "C322" (at 99.0600 88.9000 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "100nF" (at 99.0600 91.4400 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Reference" "C322" (at 93.9800 88.9000 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Value" "100nF" (at 93.9800 91.4400 0) (effects (font (size 1.27 1.27)) (justify right)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 96.5200 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://product.tdk.com/" (at 96.5200 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 96.5200 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
@@ -3367,7 +3228,7 @@
 		(uuid "3ef49d5d-3938-5846-b8dc-f24fddbee176")
 	)
 	(wire
-		(pts (xy 68.5800 104.1400) (xy 38.1000 104.1400))
+		(pts (xy 71.1200 104.1400) (xy 38.1000 104.1400))
 		(stroke (width 0) (type default))
 		(uuid "0a0a75dd-7dba-5932-a95b-2b7aa553c246")
 	)
@@ -3378,7 +3239,7 @@
 		(uuid "d899feae-083e-52a4-b8b5-1f2fe5e1d2bf")
 	)
 	(wire
-		(pts (xy 93.9800 109.2200) (xy 104.1400 109.2200))
+		(pts (xy 91.4400 99.0600) (xy 104.1400 99.0600))
 		(stroke (width 0) (type default))
 		(uuid "6f3a7303-5a62-5d71-bb4a-abb4913cf308")
 	)
@@ -3430,7 +3291,7 @@
 		(property "Datasheet" "" (at 104.1400 116.8400 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(wire
-		(pts (xy 93.9800 99.0600) (xy 114.3000 99.0600))
+		(pts (xy 109.2200 99.0600) (xy 114.3000 99.0600))
 		(stroke (width 0) (type default))
 		(uuid "ec9286b2-6e0f-573d-9ccc-6d1a6c8ac1f9")
 	)
@@ -3451,7 +3312,7 @@
 		(uuid "92dc5277-cdea-5718-9cf4-ab6a8d016298")
 	)
 	(wire
-		(pts (xy 93.9800 104.1400) (xy 127.0000 104.1400))
+		(pts (xy 91.4400 104.1400) (xy 127.0000 104.1400))
 		(stroke (width 0) (type default))
 		(uuid "80885a03-ef5e-5c61-8baa-51708a079be8")
 	)
@@ -4784,10 +4645,10 @@
 		(uuid "6748efb6-e234-5c7d-86cb-ef06ffba5f88")
 		(property "Reference" "C307" (at 297.1800 88.9000 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "4.7uF/50V" (at 297.1800 91.4400 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 289.5600 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric" (at 289.5600 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://product.tdk.com/" (at 289.5600 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 289.5600 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "GRM21BZ71H475KE15L" (at 289.5600 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRM32ER71H475KA88L" (at 289.5600 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -4800,10 +4661,10 @@
 		(uuid "32d3eb2e-26ad-5612-bd5b-bee902f8f4c3")
 		(property "Reference" "C308" (at 314.9600 88.9000 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "4.7uF/50V" (at 314.9600 91.4400 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 304.8000 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric" (at 304.8000 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://product.tdk.com/" (at 304.8000 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 304.8000 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "GRM21BZ71H475KE15L" (at 304.8000 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRM32ER71H475KA88L" (at 304.8000 90.1700 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -4851,10 +4712,10 @@
 		(uuid "784b2691-db23-57b2-a070-f1a316e1a8cd")
 		(property "Reference" "C311" (at 289.5600 109.2200 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "4.7uF/50V" (at 289.5600 111.7600 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 287.0200 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric" (at 287.0200 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://product.tdk.com/" (at 287.0200 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 287.0200 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "GRM21BZ71H475KE15L" (at 287.0200 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRM32ER71H475KA88L" (at 287.0200 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5181,10 +5042,10 @@
 		(uuid "4fa1c737-5bca-50dd-8cb5-4d499b499203")
 		(property "Reference" "C309" (at 297.1800 175.2600 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "4.7uF/50V" (at 297.1800 177.8000 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 292.1000 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric" (at 292.1000 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://product.tdk.com/" (at 292.1000 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 292.1000 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "GRM21BZ71H475KE15L" (at 292.1000 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRM32ER71H475KA88L" (at 292.1000 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -5197,10 +5058,10 @@
 		(uuid "ad7d9b50-71ce-5831-9e90-def10a86b00f")
 		(property "Reference" "C310" (at 314.9600 175.2600 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "4.7uF/50V" (at 314.9600 177.8000 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 307.3400 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric" (at 307.3400 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://product.tdk.com/" (at 307.3400 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 307.3400 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "GRM21BZ71H475KE15L" (at 307.3400 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRM32ER71H475KA88L" (at 307.3400 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -5213,10 +5074,10 @@
 		(uuid "aa06f40c-5e52-5f0c-b21e-c4df9b8721a0")
 		(property "Reference" "C313" (at 332.7400 175.2600 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "4.7uF/50V" (at 332.7400 177.8000 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 322.5800 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric" (at 322.5800 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://product.tdk.com/" (at 322.5800 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 322.5800 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "GRM21BZ71H475KE15L" (at 322.5800 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRM32ER71H475KA88L" (at 322.5800 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5253,10 +5114,10 @@
 		(uuid "0d48fe70-b3fa-51d6-8bea-b3f79a850bbc")
 		(property "Reference" "C312" (at 297.1800 195.5800 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "4.7uF/50V" (at 297.1800 198.1200 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 294.6400 196.8500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric" (at 294.6400 196.8500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://product.tdk.com/" (at 294.6400 196.8500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 294.6400 196.8500 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "GRM21BZ71H475KE15L" (at 294.6400 196.8500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRM32ER71H475KA88L" (at 294.6400 196.8500 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -5538,11 +5399,11 @@
 		(dnp no)
 		(uuid "ac46dc0e-b6be-5cde-b2a4-de0ce2901739")
 		(property "Reference" "J300" (at 393.7000 118.1100 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "FH34S-34S-0.5SH(50)" (at 393.7000 120.6500 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "FH34SRJ-34S-0.5SH(50)" (at 393.7000 120.6500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Phase3_Peripherals:Hirose_FH34S-34S-0.5SH_1x34_P0.5mm" (at 393.7000 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.hirose.com/" (at 393.7000 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 393.7000 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "FH34S-34S-0.5SH(50)" (at 393.7000 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "FH34SRJ-34S-0.5SH(50)" (at 393.7000 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(wire
 		(pts (xy 381.0000 127.0000) (xy 365.7600 127.0000))
@@ -6510,6 +6371,72 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "cf30bcef-2355-4e55-ab6c-a1c03aed380a")
+	)
+	(wire
+		(pts (xy 71.1200 101.6000) (xy 68.5800 101.6000))
+		(stroke (width 0) (type default))
+		(uuid "717b4266-e9ed-580b-9fff-1befce0149cf")
+	)
+	(wire
+		(pts (xy 68.5800 101.6000) (xy 68.5800 99.0600))
+		(stroke (width 0) (type default))
+		(uuid "88da8d48-2d05-5ba4-97da-48237408e204")
+	)
+	(wire
+		(pts (xy 91.4400 101.6000) (xy 109.2200 101.6000))
+		(stroke (width 0) (type default))
+		(uuid "4892e94b-3e40-5ac9-a603-bc9850326517")
+	)
+	(wire
+		(pts (xy 109.2200 101.6000) (xy 109.2200 99.0600))
+		(stroke (width 0) (type default))
+		(uuid "51cd186b-03a3-5003-82bd-47c76b714a88")
+	)
+	(wire
+		(pts (xy 104.1400 99.0600) (xy 104.1400 109.2200))
+		(stroke (width 0) (type default))
+		(uuid "c15aa061-3e51-5731-b37c-2dc45931b1aa")
+	)
+	(wire
+		(pts (xy 83.8200 81.2800) (xy 83.8200 86.3600))
+		(stroke (width 0) (type default))
+		(uuid "27d0fe75-49da-581d-a6aa-ea0d96b608dc")
+	)
+	(junction
+		(at 96.5200 86.3600)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2f9090f9-8e45-586b-9a46-07cc349fe36c")
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 83.8200 81.2800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "41c248b9-84a8-5383-bb44-bad631fc52f1")
+		(property "Reference" "#FLG3000" (at 83.8200 78.7400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "PWR_FLAG" (at 83.8200 77.4700 0) (effects (font (size 1.0 1.0))))
+		(property "Footprint" "" (at 83.8200 81.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 83.8200 81.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 100.3300 86.3600 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a3005b4e-c152-58fb-9842-0448eca4fd85")
+		(property "Reference" "R378" (at 100.3300 83.8200 270) (effects (font (size 1.27 1.27))))
+		(property "Value" "200k" (at 100.3300 88.9000 270) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 100.3300 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.yageo.com/" (at 100.3300 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "YAGEO" (at 100.3300 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-07200KL" (at 100.3300 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(sheet_instances
 		(path "/"

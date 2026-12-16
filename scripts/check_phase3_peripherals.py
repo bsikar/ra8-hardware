@@ -200,7 +200,7 @@ def verify_j300_ed060khe(sch_text: str, spec_mods: dict, lib_sym_txt: str, error
     if not j300:
         errors.append("display_epd.kicad_sch: missing J300 connector")
         return
-    if j300["mpn"] != "FH34S-34S-0.5SH(50)":
+    if j300["mpn"] != "FH34SRJ-34S-0.5SH(50)":
         errors.append(f"J300 MPN mismatch: {j300['mpn']}")
     jx, jy = j300["x"], j300["y"]
     pin_x = jx - 12.70
@@ -310,6 +310,7 @@ def verify_netlist_contracts(
     pin_to_net: dict[tuple[str, str], str],
     net_to_pins: dict[str, set[tuple[str, str]]],
     dtf_txt: str,
+    epd_txt: str,
     errors: list[str],
 ) -> None:
     """Assert Phase 3 Epic-3 audit fix contracts against the real KiCad netlist."""
@@ -345,11 +346,13 @@ def verify_netlist_contracts(
         if rnets != {sig, "+3V3_MCU"}:
             errors.append(f"CRIT-2: {rref} must pull {sig} to +3V3_MCU (not GND), got {rnets}")
 
-    # 3. radio_esp32 MAJ-2: U316 TS5A3166DBVR bidirectional handshake switch
-    if pnet_leaf("U316", "1") != "C6_HANDSHAKE" or pnet("U316", "3") != "RADIO_HANDSHAKE":
-        errors.append(f"MAJ-2: U316 TS5A3166 NO/COM mismatch: 1={pnet('U316','1')}, 3={pnet('U316','3')}")
-    if pnet_leaf("U316", "4") != "RADIO_PG" or pnet("U316", "5") != "+3V3_MCU" or pnet("U316", "2") != "GND":
-        errors.append(f"MAJ-2: U316 TS5A3166 IN/V+/GND mismatch: 4={pnet('U316','4')}, 5={pnet('U316','5')}, 2={pnet('U316','2')}")
+    # 3. radio_esp32 MAJ-2: U316 TS5A3166DBVR bidirectional handshake switch (DBV5: 1=NO, 2=COM, 3=GND, 4=IN, 5=V+)
+    if pnet_leaf("U316", "1") != "C6_HANDSHAKE" or pnet("U316", "2") != "RADIO_HANDSHAKE":
+        errors.append(f"MAJ-2: U316 TS5A3166 NO/COM mismatch: 1={pnet('U316','1')}, 2={pnet('U316','2')}")
+    if pnet_leaf("U316", "4") != "RADIO_PG" or pnet("U316", "5") != "+3V3_MCU" or pnet("U316", "3") != "GND":
+        errors.append(f"MAJ-2: U316 TS5A3166 IN/V+/GND mismatch: 4={pnet('U316','4')}, 5={pnet('U316','5')}, 3={pnet('U316','3')}")
+    if {pnet_leaf("R377", "1"), pnet_leaf("R377", "2")} != {"C6_UART_CTS", "GND"}:
+        errors.append(f"radio_esp32 R377 must pull C6_UART_CTS (IO5/MTDI) to GND, got {pnet('R377','1')}/{pnet('R377','2')}")
 
     # 4. radio_esp32 MAJ-3: U324 SN74LVC1G07DBVR open-drain buffer between U312:4 and C6_EN
     if pnet("U324", "2") != pnet("U312", "4") or pnet_leaf("U324", "2") == "C6_EN":
@@ -368,7 +371,6 @@ def verify_netlist_contracts(
         errors.append(f"MAJ-1: U323 gating mismatch: VIN={pnet('U323','2')}, ON={pnet('U323','1')}, VOUT={pnet('U323','5')}")
     for ref, pin, label in (
         ("U300", "45", "U300.VIN3P3"),
-        ("U301", "8", "U301.VCCB"),
         ("R307", "1", "R307.PU"),
         ("R308", "1", "R308.PU"),
         ("R309", "1", "R309.PU"),
@@ -376,6 +378,21 @@ def verify_netlist_contracts(
     ):
         if pnet(ref, pin) != "+3V3_EPD_LOGIC":
             errors.append(f"MAJ-1: {label} ({ref}:{pin}) on {pnet(ref, pin)!r}, expected '+3V3_EPD_LOGIC'")
+    # U301 PCA9306DCUR Fig 8-5 Switch Configuration: VREF1=+3V3_MCU, EN=PERIPH_5V_EN, VREF2 isolated via R378 (200k) to +3V3_EPD_LOGIC
+    if pnet("U301", "2") != "+3V3_MCU" or pnet("U301", "8") != "PERIPH_5V_EN":
+        errors.append(f"CRIT-03: U301 PCA9306 VREF1={pnet('U301','2')}, EN={pnet('U301','8')}")
+    u301_vref2 = pnet("U301", "7")
+    if {pnet("R378", "1"), pnet("R378", "2")} != {u301_vref2, "+3V3_EPD_LOGIC"} or u301_vref2 == "+3V3_EPD_LOGIC":
+        errors.append(f"CRIT-03: R378 (200k) must isolate U301.VREF2 ({u301_vref2}) from +3V3_EPD_LOGIC")
+    vref2_epd_pins = net_to_pins.get(u301_vref2, set())
+    if not ({("U301", "7"), ("R378", "1")} <= vref2_epd_pins and any(r == "C322" for r, _ in vref2_epd_pins)):
+        errors.append(f"CRIT-03: U301.VREF2 net {u301_vref2!r} missing U301:7 + R378:1 + C322 pins: {sorted(vref2_epd_pins)}")
+    if not (
+        re.search(r'\(at 83\.8200 81\.2800 0\).*?"#FLG3000"', epd_txt, re.S)
+        and "(xy 83.8200 81.2800)" in epd_txt
+        and "(xy 83.8200 86.3600)" in epd_txt
+    ):
+        errors.append("PWR_FLAG #FLG3000 not wired on U301.VREF2 node")
 
     # 7. camera RC delay on U318.IN0
     r374_nets = {pnet("R374", "1"), pnet("R374", "2")}
@@ -464,7 +481,8 @@ def run_erc_and_netlist_checks(root: Path, ereader_dir: Path, errors: list[str])
             else:
                 pin_to_net, net_to_pins = parse_netlist_pin_map(net_xml)
                 dtf_txt = (ereader_dir / "display_touch_frontlight.kicad_sch").read_text(encoding="utf-8")
-                verify_netlist_contracts(pin_to_net, net_to_pins, dtf_txt, errors)
+                epd_txt = (ereader_dir / "display_epd.kicad_sch").read_text(encoding="utf-8")
+                verify_netlist_contracts(pin_to_net, net_to_pins, dtf_txt, epd_txt, errors)
 
             return {"integrated": {"errors": len(erc_errs), "unexpected_warnings": len(bad_warns)}}
 
@@ -607,8 +625,8 @@ def main() -> int:
         if len(sheets) > 1:
             errors.append(f"Duplicate RefDes {ref} across sheets: {sorted(sheets)}")
     flg_refs = {ref for ref in all_refs if ref.startswith("#FLG")}
-    if flg_refs != {"#FLG3100"}:
-        errors.append(f"Integrated PWR_FLAG discipline violated: expected only {{#FLG3100}}, got {sorted(flg_refs)}")
+    if flg_refs != {"#FLG3000", "#FLG3100"}:
+        errors.append(f"Integrated PWR_FLAG discipline violated: expected {{#FLG3000, #FLG3100}}, got {sorted(flg_refs)}")
 
     # Forbidden legacy Rev 0 parts & invalid inductor MPN check
     for name, txt in sheet_texts.items():
@@ -620,7 +638,7 @@ def main() -> int:
     epd_txt = sheet_texts["display_epd.kicad_sch"]
     epd_syms = {s["ref"]: s for s in sheet_syms["display_epd.kicad_sch"]}
     epd_mpns = {s["mpn"] for s in epd_syms.values()}
-    for req in ("TPS651851RSLR", "TCA9517ADGKR", "FH34S-34S-0.5SH(50)", "TPS22950CDDCR", "SRN4018-2R2M", "MBR140SFT1G"):
+    for req in ("TPS651851RSLR", "PCA9306DCUR", "FH34SRJ-34S-0.5SH(50)", "TPS22950CDDCR", "SRN4018-2R2M", "MBR140SFT1G"):
         if req not in epd_mpns:
             errors.append(f"display_epd.kicad_sch missing required MPN {req!r}")
     if epd_syms.get("L300", {}).get("mpn") != "SRN4018-2R2M":
@@ -628,8 +646,8 @@ def main() -> int:
     if epd_syms.get("D301", {}).get("mpn") != "MBR140SFT1G":
         errors.append(f"display_epd D301 MPN must be MBR140SFT1G (40V), got {epd_syms.get('D301', {}).get('mpn')}")
     for cref in ("C307", "C308", "C309", "C310", "C311", "C312", "C313"):
-        if epd_syms.get(cref, {}).get("val") != "4.7uF/50V":
-            errors.append(f"display_epd {cref} must be 4.7uF/50V, got {epd_syms.get(cref, {}).get('val')}")
+        if epd_syms.get(cref, {}).get("val") != "4.7uF/50V" or epd_syms.get(cref, {}).get("mpn") != "GRM32ER71H475KA88L":
+            errors.append(f"display_epd {cref} must be 4.7uF/50V 1210 GRM32ER71H475KA88L, got {epd_syms.get(cref, {}).get('val')} / {epd_syms.get(cref, {}).get('mpn')}")
     if "0x68" not in epd_txt or "PERIPH_5V_EN" not in epd_txt or "VN_N16V" not in epd_txt or "+3V3_EPD_LOGIC" not in epd_txt:
         errors.append("display_epd.kicad_sch missing 0x68 / PERIPH_5V_EN / VN_N16V / +3V3_EPD_LOGIC contract")
     verify_j300_ed060khe(epd_txt, spec_mods, custom_syms.get("FH34S-34S-0.5SH(50)", ""), errors)
@@ -644,6 +662,9 @@ def main() -> int:
     for cref in ("C333", "C336"):
         if dtf_syms.get(cref, {}).get("mpn") != "CL21B475KAFNNNE" or "25V" not in dtf_syms.get(cref, {}).get("val", ""):
             errors.append(f"display_touch_frontlight {cref} must be 4.7uF/25V 0805 X7R CL21B475KAFNNNE")
+    for cref in ("C334", "C337"):
+        if dtf_syms.get(cref, {}).get("mpn") != "GRM31CR71H225KA88L" or dtf_syms.get(cref, {}).get("val") != "2.2uF/50V":
+            errors.append(f"display_touch_frontlight {cref} must be 2.2uF/50V 1206 X7R GRM31CR71H225KA88L")
     if "0x24" not in dtf_txt or "TP_PWR_EN" not in dtf_txt:
         errors.append("display_touch_frontlight.kicad_sch missing PCA9306 TP_PWR_EN / 0x24 contract")
     if len([s for s in sheet_syms["display_touch_frontlight.kicad_sch"] if s["mpn"] == "TPS61165DBVR"]) != 2:
@@ -662,9 +683,12 @@ def main() -> int:
         "TMUX1511RSVR",
         "TXU0304PWR",
         "TS5A3166DBVR",
+        "GRPB051VWVN-RC",
     ):
         if req not in rad_mpns:
             errors.append(f"radio_esp32.kicad_sch missing required MPN {req!r}")
+    if rad_syms.get("R377", {}).get("val") != "10k":
+        errors.append("radio_esp32 missing 10k pull-down R377 on C6_UART_CTS")
     if rad_syms.get("U316", {}).get("mpn") != "TS5A3166DBVR":
         errors.append(f"radio_esp32 U316 must be TS5A3166DBVR, got {rad_syms.get('U316', {}).get('mpn')}")
     for rref in ("R372", "R373"):
@@ -677,7 +701,7 @@ def main() -> int:
     cam_txt = sheet_texts["camera.kicad_sch"]
     cam_syms = {s["ref"]: s for s in sheet_syms["camera.kicad_sch"]}
     cam_mpns = {s["mpn"] for s in cam_syms.values()}
-    for req in ("1-1734248-5", "TPS7A2033PDBVR", "SN74LVC1G97DBVR", "TPS61052DRCT", "SRN4018-2R2M"):
+    for req in ("1-1734248-5", "TPS7A2033PDBVR", "SN74LVC1G97DBVR", "TPS61052DRCT", "SRN4018-2R2M", "XQEAWT-00-0000-00000HDE5"):
         if req not in cam_mpns:
             errors.append(f"camera.kicad_sch missing required MPN {req!r}")
     if cam_syms.get("L304", {}).get("mpn") != "SRN4018-2R2M":
@@ -690,8 +714,8 @@ def main() -> int:
 
     # 5. user_controls
     uc_syms = sheet_syms["user_controls.kicad_sch"]
-    if len([s for s in uc_syms if s["lib_id"] == "Switch:SW_Push"]) != 6:
-        errors.append("user_controls.kicad_sch must have 6 physical tactile switches")
+    if len([s for s in uc_syms if s["lib_id"] == "Switch:SW_Push" and s["mpn"] == "EVQP7A01P" and s["fp"] == "Button_Switch_SMD:SW_SPST_EVQP7A"]) != 6:
+        errors.append("user_controls.kicad_sch must have 6 side-actuated EVQP7A01P tactile switches")
     if len([s for s in uc_syms if s["mpn"] == "ESD441DPYR"]) != 6:
         errors.append("user_controls.kicad_sch must have 6 ESD441DPYR TVS diodes")
     if any(s["ref"] == "R359" for s in uc_syms):

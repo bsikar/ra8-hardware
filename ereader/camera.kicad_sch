@@ -2995,11 +2995,11 @@
 		(dnp no)
 		(uuid "9bff0026-e80c-5508-be9a-42ad92bbfe8f")
 		(property "Reference" "D306" (at 391.1600 118.1100 270) (effects (font (size 1.27 1.27))))
-		(property "Value" "XQBWT-HighCRI" (at 391.1600 120.6500 270) (effects (font (size 1.27 1.27))))
+		(property "Value" "XQEAWT-4000K-1A" (at 391.1600 120.6500 270) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "LED_SMD:LED_Cree-XQ" (at 391.1600 128.2700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://cree-led.com/" (at 391.1600 128.2700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "CreeLED Inc." (at 391.1600 128.2700 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "XQBWT-00-0000-00000B5E3" (at 391.1600 128.2700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "XQEAWT-00-0000-00000HDE5" (at 391.1600 128.2700 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(wire
 		(pts (xy 365.7600 129.5400) (xy 370.8400 129.5400))

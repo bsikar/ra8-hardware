@@ -4076,7 +4076,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4148,7 +4148,7 @@
 							)
 						)
 					)
-					(number "2"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5721,18 +5721,18 @@
 		(uuid "78040208-6bcb-5100-b23e-d630e19ffad6")
 	)
 	(wire
-		(pts (xy 83.8200 256.5400) (xy 83.8200 251.4600))
+		(pts (xy 83.8200 256.5400) (xy 83.8200 256.5400))
 		(stroke (width 0) (type default))
 		(uuid "ed18307e-e113-55a5-99cf-3f4966d695d0")
 	)
 	(wire
-		(pts (xy 83.8200 251.4600) (xy 91.4400 251.4600))
+		(pts (xy 83.8200 256.5400) (xy 91.4400 256.5400))
 		(stroke (width 0) (type default))
 		(uuid "40f40a2b-ac30-59c3-ad23-0818cf5a66b1")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 95.2500 251.4600 90)
+		(at 95.2500 256.5400 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5740,19 +5740,19 @@
 		(dnp no)
 		(uuid "639c583f-37ee-5d71-a309-de41ed103dc6")
 		(property "Reference" "R372" (at 95.2500 248.9200 270) (effects (font (size 1.27 1.27))))
-		(property "Value" "470R" (at 95.2500 254.0000 270) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 95.2500 254.0000 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "https://www.yageo.com/" (at 95.2500 254.0000 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Name" "YAGEO" (at 95.2500 254.0000 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "RC0603FR-07470RL" (at 95.2500 254.0000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "470R" (at 95.2500 259.0800 270) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 95.2500 259.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.yageo.com/" (at 95.2500 259.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "YAGEO" (at 95.2500 259.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-07470RL" (at 95.2500 259.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(wire
-		(pts (xy 99.0600 251.4600) (xy 101.6000 251.4600))
+		(pts (xy 99.0600 256.5400) (xy 101.6000 256.5400))
 		(stroke (width 0) (type default))
 		(uuid "d14bd537-7e6d-5a44-8e88-e9212b763654")
 	)
 	(label "C6_RXD0"
-		(at 101.6000 251.4600 0)
+		(at 101.6000 256.5400 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "19112247-1d33-5f54-9428-6328acbb9d6e")
 	)
@@ -6745,8 +6745,8 @@
 		(property "Value" "C6_UART_SERVICE" (at 335.2800 255.2700 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Connector_PinHeader_1.27mm:PinHeader_1x05_P1.27mm_Vertical" (at 327.6600 226.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 327.6600 226.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Name" "Amphenol ICC" (at 327.6600 226.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "20021121-00005T4LF" (at 327.6600 226.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "Sullins Connector Solutions" (at 327.6600 226.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRPB051VWVN-RC" (at 327.6600 226.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -7191,6 +7191,47 @@
 		(pts (xy 396.2400 248.9200) (xy 396.2400 243.8400))
 		(stroke (width 0) (type default))
 		(uuid "03c0bf2a-c02c-4ae6-9045-632fccd4d638")
+	)
+	(wire
+		(pts (xy 256.5400 213.3600) (xy 256.5400 215.9000))
+		(stroke (width 0) (type default))
+		(uuid "d71d49c6-3de6-5d60-b4ed-0fdafac0dab7")
+	)
+	(junction
+		(at 256.5400 213.3600)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "36b7ad6f-baa9-5d41-bcb3-5f79d3262646")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 256.5400 219.7100 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "99259992-0ec6-54c0-9b55-12394a3e2a50")
+		(property "Reference" "R377" (at 259.0800 218.4400 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "10k" (at 259.0800 220.9800 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 256.5400 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.yageo.com/" (at 256.5400 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "YAGEO" (at 256.5400 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-0710KL" (at 256.5400 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 256.5400 223.5200 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "83b616f6-dec9-5318-ad3f-f140bf74e31d")
+		(property "Reference" "#PWR3253" (at 256.5400 229.8700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 256.5400 227.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 256.5400 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 256.5400 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(sheet_instances
 		(path "/"
