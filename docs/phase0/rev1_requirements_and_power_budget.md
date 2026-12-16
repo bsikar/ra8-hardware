@@ -23,7 +23,7 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
 - **Audiophile Chain:** `XMOS XU316-1024-QF60B-C24` UAC2 bridge (PCM768 / native DSD512), `ES9039Q2M` stereo DAC (`0x48`), `OPA1612` I/V & LPF on `±5 V` quiet rails, hybrid dual-stage headphone amplifier:
   - **Portable / IEM Mode (`±5.0 V`):** `2x OPA1622IDRCR` (`Iq = 10.4 mA` total, `< 1.0 uVrms` noise floor, `5 uA/ch` shutdown in desk mode) on `3.5 mm SE` + `4.4 mm balanced`.
   - **USB-PD Desktop Balanced Mode (`±8.5 V / ±12.0 V` adaptive):** `2x OPA1656IDR + 8x BUF634AIDR` (`2x` paralleled/leg w/ `0.22 ohm` ballast, `BW` floating, `Iq = 27.6 mA` total = `6.9 mA/leg`), delivering **`1.5 W/ch` peak music @ `32 ohm`** (`6.93 Vrms` diff, `±8.5 V`, thermal foldback to `±5 V` on sustained `0 dBFS` sine) and **`400–500 mW/ch` @ `300 ohm`** (`10.95–12.25 Vrms` diff, `±12.0 V`, continuous-sine safe) with `G6K-2F-Y` relay (`K1`) DC/rail/thermal disconnect.
-- **Controls & Sensors:** 5 physical tactile switches (`Power`, `Page Prev`, `Page Next`, `Vol Down`, `Vol Up`), `LIS2DTW12TR` (`0x18`), `OPT4001DTSR` (`0x44`), `DRV5032FADBZR` Hall cover sensor.
+- **Controls & Sensors:** 6 physical tactile switches (`Power`, `Page Prev`, `Page Next`, `Vol Down`, `Vol Up`, `Photo Shutter`), `LIS2DTW12TR` (`0x18`), `OPT4001DTSR` (`0x44`), `DRV5032FADBZR` Hall cover sensor.
 
 ### 1.2 Explicit Rev 1 Drops (Do Not Re-Add)
 1. **Built-in stereo speakers and speaker amplifiers** — dropped.

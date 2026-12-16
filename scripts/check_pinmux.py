@@ -233,6 +233,7 @@ def check_pinmux() -> int:
         "VOL_DOWN_N",
         "VOL_UP_N",
         "COVER_INT_N",
+        "CAM_SHUTTER_N",
     ]
     for sig in mandatory_ds_wake:
         if sig not in signal_map:

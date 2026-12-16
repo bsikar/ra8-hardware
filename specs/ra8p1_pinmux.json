@@ -3089,11 +3089,11 @@
     {
       "ball": "B14",
       "port": "P909",
-      "signal": "SPARE_P909",
-      "subsystem": "spare",
-      "function": "GPIO_SPARE",
-      "direction": "spare",
-      "irq": null,
+      "signal": "CAM_SHUTTER_N",
+      "subsystem": "buttons_sensors",
+      "function": "IRQ21-DS",
+      "direction": "input_irq_ds",
+      "irq": "IRQ21-DS",
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
       "table_1_17_tokens": [
@@ -3113,7 +3113,7 @@
         "LCD_DATA23_A",
         "VIO_D2"
       ],
-      "notes": "Spare GPIO (FLASH_TORCH_EN retired after LM3644YFFR -> TPS61052DRCT upgrade)"
+      "notes": "SW6/SW305 Dedicated iPhone-style Camera Control / Photo Shutter switch (active-low, deep-standby wake IRQ21-DS; reallocated from spare P909)."
     },
     {
       "ball": "B15",

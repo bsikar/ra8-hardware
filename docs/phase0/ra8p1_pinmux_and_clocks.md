@@ -102,7 +102,7 @@ Zero SDRAM conflicts — supports **both** `GLCDC + GPT` hybrid drive (`LCD_DATA
 - **RA8P1 Local `SSI1_B`:** `AUDIO_SSI_DATA` `P700/F12 (SSIDATA1_B)`, `AUDIO_SSI_LRCLK` `P701/F15 (SSILRCK1_B)`, `AUDIO_SSI_BCLK` `P702/F13 (SSIBCK1_B)` (slave mode <=192 kHz).
 - **Audio Rails, Mux, Protection & Jacks:** `AUDIO_DIG_EN` `P712/N13` (also enables `TCA9517ADGKR` I2C isolator), `AUDIO_AUX_EN` `P107/N5`, `AUDIO_AUX_PG` `P904/A16`, `AUDIO_DESK_EN` `P809/T5` (HW ANDed w/ `PD_PWR_GOOD` & `MAIN_PWR_EN`), `AUDIO_HP_RAIL_SEL` `P812/P8` (Low=±8.5 V, High=±12 V), `AUDIO_GAIN_SEL` `P606/N3`, `AUDIO_MUTE_RELAY_N` `P600/P3`, `AUDIO_SRC_SEL0` `P304/D10`, `AUDIO_SRC_SEL1` `P305/C10`, `HP_JACK_DET_35_N` `P009/P11 (IRQ13-DS)`, `HP_JACK_DET_44_N` `P010/P10 (IRQ14)`, `AUDIO_FAULT_N` `P008/U11 (IRQ12-DS)`. `ES9039Q2M` controlled on `I2C_SENS` (`0x48`, behind `TCA9517ADGKR`).
 
-### 3.7 2S Power, USB-PD, Wet-Port & 5 Tactile Buttons + Sensors
+### 3.7 2S Power, USB-PD, Wet-Port & 6 Tactile Buttons + Sensors
 
 | Signal | Port / Ball | Function / IRQ | Deep-Standby Wake | Target / Source |
 | --- | --- | --- | --- | --- |
@@ -111,6 +111,7 @@ Zero SDRAM conflicts — supports **both** `GLCDC + GPT` hybrid drive (`LCD_DATA
 | `PAGE_NEXT_N` | `P310/E10` | `IRQ24-DS` | `DPSIER5.DIRQ24E` | SW3 Page Next |
 | `VOL_DOWN_N` | `P311/B12` | `IRQ23-DS` | `DPSIER4.DIRQ23E` | SW4 Volume Down |
 | `VOL_UP_N` | `P307/C11` | `IRQ27-DS` | `DPSIER5.DIRQ27E` | SW5 Volume Up |
+| `CAM_SHUTTER_N` | `P909/B14` | `IRQ21-DS` | `DPSIER4.DIRQ21E` | SW305 Photo Shutter (Camera Control) |
 | `COVER_INT_N` | `P412/M12` | `IRQ20-DS` | `DPSIER4.DIRQ20E` | `DRV5032FADBZR` Hall cover sensor |
 | `SENS_INT1` | `P306/D11` | `IRQ28-DS` | `DPSIER5.DIRQ28E` | `LIS2DTW12TR` accel INT1 |
 | `ALS_INT_N` | `P011/N10` | `IRQ16` | — | `OPT4001DTSR` ambient light INT# |
@@ -124,13 +125,13 @@ Zero SDRAM conflicts — supports **both** `GLCDC + GPT` hybrid drive (`LCD_DATA
 | `GAUGE_ALERT_N` | `P005/R11` | `IRQ10-DS` | — | `MAX17261METD+T ALRT#` (alt `BQ28Z610`) |
 | `PERIPH_5V_EN` | `P501/R8` | `GPIO_OUT` | — | `TPS629210DRLR +5V0_PERIPH EN` |
 
-*(Clocks/Debug/Boot: `P212/K17` EXTAL, `P213/K16` XTAL, `P215/L17` XCIN, `P214/L16` XCOUT, `P210/C6` SWDIO, `P211/D6` SWCLK, `P208/C7` TDI, `P209/E7` TDO/SWO, `P201/E6` MD, `P200/C5` NMI; 15 unassigned port balls remain explicitly marked `SPARE`.)*
+*(Clocks/Debug/Boot: `P212/K17` EXTAL, `P213/K16` XTAL, `P215/L17` XCIN, `P214/L16` XCOUT, `P210/C6` SWDIO, `P211/D6` SWCLK, `P208/C7` TDI, `P209/E7` TDO/SWO, `P201/E6` MD, `P200/C5` NMI; 14 unassigned port balls remain explicitly marked `SPARE`.)*
 
 ---
 
 ## 4. Complete I2C Bus Map (Zero Multi-Master, Zero Collisions, Full Power-Off Isolation)
 
-All 21 active interrupt inputs use strictly unique `IRQn` channels (`0, 6..16, 20, 23..29, 31`), and all 4 I2C buses (`I2C_PD_LOCAL` + 3 single-master MCU `IIC` buses) have zero 7-bit address collisions and explicit isolation on every power-gated target:
+All 22 active interrupt inputs use strictly unique `IRQn` channels (`0, 6..16, 20, 21, 23..29, 31`), and all 4 I2C buses (`I2C_PD_LOCAL` + 3 single-master MCU `IIC` buses) have zero 7-bit address collisions and explicit isolation on every power-gated target:
 
 | Bus | Controller / Peripheral | Pins (SCL / SDA) | Speed | Pull-Up Rail / R | Devices (7-bit Address) & Isolation |
 | --- | --- | --- | --- | --- | --- |
@@ -165,4 +166,4 @@ Run from the repository root:
 python scripts/check_pinmux.py
 ```
 
-Expected: exit code `0`, confirming 289/289 balls, Table 1.17 exact token compliance, 21 unique IRQs (6 `-DS` deep-standby wake), 7 unique `GTIOC*` channels, 4 I2C buses (0 multi-master collisions, 5 power-gated targets explicitly isolated), 0 dead Rev 1 drops, and 100% bidirectional parity with `specs/specialty_modules.json` and `specs/power_budget.json`.
+Expected: exit code `0`, confirming 289/289 balls, Table 1.17 exact token compliance, 22 unique IRQs (7 `-DS` deep-standby wake), 7 unique `GTIOC*` channels, 4 I2C buses (0 multi-master collisions, 5 power-gated targets explicitly isolated), 0 dead Rev 1 drops, and 100% bidirectional parity with `specs/specialty_modules.json` and `specs/power_budget.json`.
