@@ -6816,6 +6816,7 @@
 	(symbol "DMN2056U"
 		(pin_names
 			(offset 0.508)
+			(hide yes)
 		)
 		(exclude_from_sim no)
 		(in_bom yes)
