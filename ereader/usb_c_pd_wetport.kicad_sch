@@ -4846,7 +4846,265 @@
 			)
 			(embedded_fonts no)
 		)
-	)
+			(symbol "Phase2_Power:TS3USB221ARSER"
+			(pin_names
+				(offset 1.016)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at -7.62 11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "TS3USB221ARSER"
+				(at -7.62 -11.43 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Dual 480 Mbps High-Speed USB 2.0 1:2 Multiplexer/Demultiplexer, 10-UQFN"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "*UQFN-10*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "TS3USB221ARSER_0_1"
+				(rectangle
+					(start -7.62 10.16)
+					(end 7.62 -10.16)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "TS3USB221ARSER_1_1"
+				(pin bidirectional line
+					(at -12.7 5.08 0)
+					(length 5.08)
+					(name "1D+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 2.54 0)
+					(length 5.08)
+					(name "1D-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 -2.54 0)
+					(length 5.08)
+					(name "2D+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at -12.7 -5.08 0)
+					(length 5.08)
+					(name "2D-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 15.24 270)
+					(length 5.08)
+					(name "VCC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "10"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -15.24 90)
+					(length 5.08)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 5.08 180)
+					(length 5.08)
+					(name "D+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin bidirectional line
+					(at 12.7 2.54 180)
+					(length 5.08)
+					(name "D-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 12.7 -2.54 180)
+					(length 5.08)
+					(name "S"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "9"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at 12.7 -5.08 180)
+					(length 5.08)
+					(name "~{OE}"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+)
 	(text "RA8HW-82: USB-C PD 3.1 (5/9/15/20V, 22.5V OVP), Hardware Wet-Port Inhibit & USB2512B 2-Port HS Hub"
 		(exclude_from_sim no)
 		(at 17.780 13.970 0)
@@ -9388,7 +9646,6 @@
 			)
 		)
 	)
-	(no_connect (at 314.960 213.360) (uuid "7a239afe-0ad4-5e64-a349-a26de5f5d33d"))
 	(label "SBU1_PROT"
 		(at 322.580 203.200 0)
 		(fields_autoplaced yes)
@@ -10698,7 +10955,7 @@
 			)
 		)
 	)
-	(label "C_USB_DP"
+	(label "USB_HUB_UP_DP"
 		(at 444.500 99.060 180)
 		(fields_autoplaced yes)
 		(effects
@@ -10707,7 +10964,7 @@
 		)
 		(uuid "ee759c0f-edb4-58aa-a5dc-5fb1f70685c8")
 	)
-	(label "C_USB_DM"
+	(label "USB_HUB_UP_DM"
 		(at 444.500 101.600 180)
 		(fields_autoplaced yes)
 		(effects
@@ -11604,39 +11861,15 @@
 			)
 		)
 	)
-	(global_label "USBHS_DP"
-		(shape bidirectional)
+	(label "USB_HUB_P1_DP"
 		(at 520.700 78.740 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.15 1.15))
-			(justify left)
-		)
+		(effects (font (size 1.016 1.016)) (justify left bottom))
 		(uuid "2fee2aab-1d14-51dd-9c3c-b4f5eaf1d5b5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 378.460 73.660 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 	)
-	(global_label "USBHS_DM"
-		(shape bidirectional)
+	(label "USB_HUB_P1_DM"
 		(at 520.700 81.280 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.15 1.15))
-			(justify left)
-		)
+		(effects (font (size 1.016 1.016)) (justify left bottom))
 		(uuid "64dadf29-73be-5f66-952f-4147c61c69a2")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 378.460 76.200 0)
-			(hide yes)
-			(effects
-				(font (size 1.27 1.27))
-			)
-		)
 	)
 	(global_label "USB_HUB_P2_DP"
 		(shape bidirectional)
@@ -18475,4 +18708,449 @@
 		)
 	)
 	(embedded_fonts no)
+
+	(wire
+		(pts (xy 314.96 213.36) (xy 327.66 213.36))
+		(stroke (width 0) (type default))
+		(uuid "59f1c737-af63-59a9-8257-abe78a7dd5ed")
+	)
+	(label "USB_OTG_HOST_EN"
+		(at 327.66 213.36 0)
+		(effects (font (size 1.016 1.016)) (justify left bottom))
+		(uuid "965e37b0-9bf3-58e3-bba0-28aa88f1328f")
+	)
+	(junction (at 322.58 213.36) (diameter 0) (color 0 0 0 0)
+		(uuid "fd24c3ba-5650-5a73-bda0-432347d45947")
+	)
+	(wire
+		(pts (xy 322.58 213.36) (xy 322.58 215.9))
+		(stroke (width 0) (type default))
+		(uuid "ecdfe672-6e03-5090-ac5b-b175f5629b5a")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 322.58 219.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "57718dda-67b7-56a5-ac4a-743d7aa60fda")
+		(property "Reference" "R249" (at 324.58 218.44 0) (effects (font (size 1.016 1.016)) (justify left)))
+		(property "Value" "100k" (at 324.58 220.98 0) (effects (font (size 1.016 1.016)) (justify left)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 322.58 219.71 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.yageo.com/upload/media/product/productsearch/datasheet/rchip/PYu-RC_Group_51_RoHS_L_12.pdf" (at 322.58 219.71 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Fail-safe pull-down on TPS25751 GPIO11 USB_OTG_HOST_EN (0=Device/Hub, 1=5V OTG Host)" (at 322.58 219.71 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "Yageo" (at 322.58 219.71 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-07100KL" (at 322.58 219.71 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "DigiKey_Part_Number" "311-100KHRCT-ND" (at 322.58 219.71 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Sourcing_Snapshot" "2026-12-16 DigiKey: In Stock Cut Tape (qty1); Yageo 0603 100k 1%." (at 322.58 219.71 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "72489a29-25cf-551a-b352-1ad4a3917e11"))
+		(pin "2" (uuid "86a4091a-7e3a-548b-a432-35a250301cc5"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "R249") (unit 1))))
+	)
+	(wire
+		(pts (xy 322.58 223.52) (xy 322.58 226.06))
+		(stroke (width 0) (type default))
+		(uuid "d8748966-da9b-5309-9610-f2f73e5e83df")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 322.58 226.06 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ae91d8a7-506a-5a2d-95fa-d4db807effb3")
+		(property "Reference" "#PWR2350" (at 322.58 226.06 0) (hide yes) (effects (font (size 1.016 1.016))))
+		(property "Value" "GND" (at 322.58 222.25 0) (effects (font (size 1.016 1.016))))
+		(property "Footprint" "" (at 322.58 226.06 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 322.58 226.06 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 322.58 226.06 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "f922f704-4ec8-5948-b208-9dfece70d4ef"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "#PWR2350") (unit 1))))
+	)
+	(symbol
+		(lib_id "Phase2_Power:TS3USB221ARSER")
+		(at 434.34 208.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f15216e8-b675-5099-919e-564943920910")
+		(property "Reference" "U206" (at 426.72 196.85 0) (effects (font (size 1.016 1.016)) (justify left)))
+		(property "Value" "TS3USB221ARSER" (at 436.88 220.98 0) (effects (font (size 1.016 1.016)) (justify left)))
+		(property "Footprint" "Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm" (at 434.34 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf" (at 434.34 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Upstream 480 Mbps USB OTG/Hub mux (S=0: USB-C->USB2512B; S=1: USB-C<->RA8P1 OTG direct)" (at 434.34 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "Texas Instruments" (at 434.34 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "TS3USB221ARSER" (at 434.34 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "DigiKey_Part_Number" "296-25483-1-ND" (at 434.34 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Sourcing_Snapshot" "2026-12-16 DigiKey: 29,199 In Stock Cut Tape ($0.91 qty1); TI 10-UQFN." (at 434.34 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "943f29e9-fde8-54a6-b3b5-c6797f30962f"))
+		(pin "2" (uuid "391804c2-c8b4-5ae1-888b-25f5f494eb25"))
+		(pin "3" (uuid "7df5e749-e500-5e12-9e17-103183f2610d"))
+		(pin "4" (uuid "4cb65939-1b1b-5197-ba1f-34f601fc9b21"))
+		(pin "5" (uuid "3c432bca-ab98-5817-9045-25135bc7a1c6"))
+		(pin "6" (uuid "b781b2cf-dc76-5944-8080-044216ff6aa9"))
+		(pin "7" (uuid "a4071081-01d2-59fc-8b8d-5e705bdf23f4"))
+		(pin "8" (uuid "3558ca33-260b-52c0-bab3-462b4dbe2ec5"))
+		(pin "9" (uuid "16d1fd66-da68-51c9-8d77-06238514ae62"))
+		(pin "10" (uuid "c85e4ad3-a35e-5e72-9233-12cd82643e29"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "U206") (unit 1))))
+	)
+	(label "USB_HUB_UP_DP"
+		(at 421.64 203.2 0)
+		(effects (font (size 1.016 1.016)) (justify right bottom))
+		(uuid "d4c11a31-edb1-5f62-be93-9cbe1b557ced")
+	)
+	(label "USB_HUB_UP_DM"
+		(at 421.64 205.74 0)
+		(effects (font (size 1.016 1.016)) (justify right bottom))
+		(uuid "c2a455c6-51a5-52e1-8396-5b3eb2eb4893")
+	)
+	(label "USB_OTG_BYPASS_DP"
+		(at 421.64 210.82 0)
+		(effects (font (size 1.016 1.016)) (justify right bottom))
+		(uuid "1c84e6c6-01d2-5d11-aa0f-49f5fb15f4e5")
+	)
+	(label "USB_OTG_BYPASS_DM"
+		(at 421.64 213.36 0)
+		(effects (font (size 1.016 1.016)) (justify right bottom))
+		(uuid "8e72be33-f58e-51b3-aa4c-abd81b3960d4")
+	)
+	(label "C_USB_DP"
+		(at 447.04 203.2 0)
+		(effects (font (size 1.016 1.016)) (justify left bottom))
+		(uuid "82ac1fa3-0663-5718-a203-0098d7355f14")
+	)
+	(label "C_USB_DM"
+		(at 447.04 205.74 0)
+		(effects (font (size 1.016 1.016)) (justify left bottom))
+		(uuid "824c973c-9c52-55a1-8111-7be8a828260c")
+	)
+	(label "USB_OTG_HOST_EN"
+		(at 447.04 210.82 0)
+		(effects (font (size 1.016 1.016)) (justify left bottom))
+		(uuid "d8df3dae-3c15-5a84-928c-9fd6cbd3cae7")
+	)
+	(wire
+		(pts (xy 447.04 213.36) (xy 452.12 213.36))
+		(stroke (width 0) (type default))
+		(uuid "67b1044d-9602-54ad-9694-828c156c421a")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 452.12 213.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "29c7852a-7fd9-5c24-97a0-ff2c51b881b1")
+		(property "Reference" "#PWR2351" (at 452.12 213.36 0) (hide yes) (effects (font (size 1.016 1.016))))
+		(property "Value" "GND" (at 452.12 209.55 0) (effects (font (size 1.016 1.016))))
+		(property "Footprint" "" (at 452.12 213.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 452.12 213.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 452.12 213.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "498979af-dd4e-5133-acf5-d0b350710389"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "#PWR2351") (unit 1))))
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 434.34 223.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "083baaa0-2eaf-50c9-96c7-ea65256eaadb")
+		(property "Reference" "#PWR2352" (at 434.34 223.52 0) (hide yes) (effects (font (size 1.016 1.016))))
+		(property "Value" "GND" (at 434.34 227.33 0) (effects (font (size 1.016 1.016))))
+		(property "Footprint" "" (at 434.34 223.52 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 434.34 223.52 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 434.34 223.52 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "881dcf65-0e2a-5af8-92df-d87ccaa3384e"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "#PWR2352") (unit 1))))
+	)
+	(wire
+		(pts (xy 434.34 193.04) (xy 434.34 190.5))
+		(stroke (width 0) (type default))
+		(uuid "f20de029-aba7-575d-b9c7-fcf4a20c6adb")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 434.34 190.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "166d0039-346a-546c-bab7-2d328b1e5cba")
+		(property "Reference" "#PWR2353" (at 434.34 190.5 0) (hide yes) (effects (font (size 1.016 1.016))))
+		(property "Value" "+3V3_USB" (at 434.34 186.69 0) (effects (font (size 1.016 1.016))))
+		(property "Footprint" "" (at 434.34 190.5 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 434.34 190.5 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 434.34 190.5 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "acf5b09b-97de-5264-a091-c5aa2c1aed69"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "#PWR2353") (unit 1))))
+	)
+	(wire
+		(pts (xy 434.34 190.5) (xy 444.5 190.5))
+		(stroke (width 0) (type default))
+		(uuid "22d41650-d434-584d-a541-fe3ba07970f3")
+	)
+	(junction (at 434.34 190.5) (diameter 0) (color 0 0 0 0)
+		(uuid "fd2eb440-ace6-5a3c-a352-72ef087d7841")
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 444.5 193.04 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e7c31325-c792-5a84-a2b7-bc6d87ab0a72")
+		(property "Reference" "C225" (at 446.5 191.77 0) (effects (font (size 1.016 1.016)) (justify left)))
+		(property "Value" "100n" (at 446.5 194.31 0) (effects (font (size 1.016 1.016)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 444.5 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA" (at 444.5 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "TS3USB221ARSER U206 VCC decoupling capacitor" (at 444.5 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "TDK" (at 444.5 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA" (at 444.5 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "DigiKey_Part_Number" "445-1314-1-ND" (at 444.5 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Sourcing_Snapshot" "2026-12-16 DigiKey: In Stock Cut Tape (qty1); TDK 0603 100nF 50V." (at 444.5 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "76e1d55c-e29c-57c1-82ac-aa64418baf32"))
+		(pin "2" (uuid "4bd09e58-1430-510a-995f-9e51715138ec"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "C225") (unit 1))))
+	)
+	(wire
+		(pts (xy 444.5 195.58) (xy 444.5 200.66))
+		(stroke (width 0) (type default))
+		(uuid "a4e8c265-0e26-5460-9887-badbf75a7763")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 444.5 200.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3b8d31ec-0db7-5771-aabb-d7d987f48540")
+		(property "Reference" "#PWR2354" (at 444.5 200.66 0) (hide yes) (effects (font (size 1.016 1.016))))
+		(property "Value" "GND" (at 444.5 196.85 0) (effects (font (size 1.016 1.016))))
+		(property "Footprint" "" (at 444.5 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 444.5 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 444.5 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "6d5b73e3-67c7-50f1-bd8e-fe28db1be527"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "#PWR2354") (unit 1))))
+	)
+	(symbol
+		(lib_id "Phase2_Power:TS3USB221ARSER")
+		(at 515.62 208.28 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0ed8f81f-23b7-5d46-93db-b10a414964a3")
+		(property "Reference" "U207" (at 508 196.85 0) (effects (font (size 1.016 1.016)) (justify left)))
+		(property "Value" "TS3USB221ARSER" (at 518.16 220.98 0) (effects (font (size 1.016 1.016)) (justify left)))
+		(property "Footprint" "Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm" (at 515.62 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf" (at 515.62 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "RA8P1 480 Mbps USBHS mux (S=0: USB2512B Port1->RA8P1 Dev; S=1: USB-C<->RA8P1 OTG Host)" (at 515.62 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "Texas Instruments" (at 515.62 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "TS3USB221ARSER" (at 515.62 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "DigiKey_Part_Number" "296-25483-1-ND" (at 515.62 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Sourcing_Snapshot" "2026-12-16 DigiKey: 29,199 In Stock Cut Tape ($0.91 qty1); TI 10-UQFN." (at 515.62 208.28 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "997fc9ac-acd0-598c-ad84-64f027f19151"))
+		(pin "2" (uuid "e1acadd6-1f6a-567b-99a7-27e5b25998c0"))
+		(pin "3" (uuid "93b01d95-afdd-5c87-8eb4-5ea1a7d405ae"))
+		(pin "4" (uuid "23792364-6692-5734-85f7-18a57ab4bceb"))
+		(pin "5" (uuid "947f6c3e-09de-5c13-94e6-542bcf2d6d8a"))
+		(pin "6" (uuid "ad6fe3d6-9672-5220-8a66-dd3e6de05238"))
+		(pin "7" (uuid "afefed16-11b7-5f3b-8588-c234209d6139"))
+		(pin "8" (uuid "e5fc36e7-d827-53b3-9162-a9c8e1f590b6"))
+		(pin "9" (uuid "bc045e8c-3232-5669-a688-2121c2282273"))
+		(pin "10" (uuid "9cf06e4e-ed8a-5566-88c1-90c91d5667e0"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "U207") (unit 1))))
+	)
+	(label "USB_HUB_P1_DP"
+		(at 502.92 203.2 0)
+		(effects (font (size 1.016 1.016)) (justify right bottom))
+		(uuid "f592f5d7-fff4-5a22-8f91-246f119c4e25")
+	)
+	(label "USB_HUB_P1_DM"
+		(at 502.92 205.74 0)
+		(effects (font (size 1.016 1.016)) (justify right bottom))
+		(uuid "1f86865a-87d7-5bf7-8756-7cf228788072")
+	)
+	(label "USB_OTG_BYPASS_DP"
+		(at 502.92 210.82 0)
+		(effects (font (size 1.016 1.016)) (justify right bottom))
+		(uuid "6e2090e2-2265-5191-853b-cd96aa03a896")
+	)
+	(label "USB_OTG_BYPASS_DM"
+		(at 502.92 213.36 0)
+		(effects (font (size 1.016 1.016)) (justify right bottom))
+		(uuid "50e3e06d-ec2e-5d95-bd8e-3f9dce3ce2b9")
+	)
+	(global_label "USBHS_DP"
+		(shape bidirectional)
+		(at 528.32 203.2 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "3ef69e9f-b84d-5d46-896c-4c4644b8548b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 528.32 203.2 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
+		)
+	)
+	(global_label "USBHS_DM"
+		(shape bidirectional)
+		(at 528.32 205.74 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "b4522532-34e9-5121-9116-cc9efdb73850")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 528.32 205.74 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
+		)
+	)
+	(label "USB_OTG_HOST_EN"
+		(at 528.32 210.82 0)
+		(effects (font (size 1.016 1.016)) (justify left bottom))
+		(uuid "63b6bed3-452c-5a62-9d8d-7c7525ea9d27")
+	)
+	(wire
+		(pts (xy 528.32 213.36) (xy 533.4 213.36))
+		(stroke (width 0) (type default))
+		(uuid "4155155a-5685-5f37-aba2-5573544362f3")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 533.4 213.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3628a506-c737-5eac-8f04-7465adb0a1f6")
+		(property "Reference" "#PWR2355" (at 533.4 213.36 0) (hide yes) (effects (font (size 1.016 1.016))))
+		(property "Value" "GND" (at 533.4 209.55 0) (effects (font (size 1.016 1.016))))
+		(property "Footprint" "" (at 533.4 213.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 533.4 213.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 533.4 213.36 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "65a98519-856e-5c42-b02e-d145f238b9bd"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "#PWR2355") (unit 1))))
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 515.62 223.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1293ea85-e002-5667-ac64-468a620c5137")
+		(property "Reference" "#PWR2356" (at 515.62 223.52 0) (hide yes) (effects (font (size 1.016 1.016))))
+		(property "Value" "GND" (at 515.62 227.33 0) (effects (font (size 1.016 1.016))))
+		(property "Footprint" "" (at 515.62 223.52 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 515.62 223.52 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 515.62 223.52 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "324bbc40-4c2f-56a3-9339-c547bd0d8be1"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "#PWR2356") (unit 1))))
+	)
+	(wire
+		(pts (xy 515.62 193.04) (xy 515.62 190.5))
+		(stroke (width 0) (type default))
+		(uuid "963155e6-3721-5b09-acb0-e1023e6acda4")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 515.62 190.5 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9cdeb7f3-42db-5311-b64e-e4ac38153559")
+		(property "Reference" "#PWR2357" (at 515.62 190.5 0) (hide yes) (effects (font (size 1.016 1.016))))
+		(property "Value" "+3V3_USB" (at 515.62 186.69 0) (effects (font (size 1.016 1.016))))
+		(property "Footprint" "" (at 515.62 190.5 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 515.62 190.5 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 515.62 190.5 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "d96202cc-134c-5c74-a6ea-e77ecc249327"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "#PWR2357") (unit 1))))
+	)
+	(wire
+		(pts (xy 515.62 190.5) (xy 525.78 190.5))
+		(stroke (width 0) (type default))
+		(uuid "80a4fda7-c87c-5c0e-bd5a-ad8dd362c7e5")
+	)
+	(junction (at 515.62 190.5) (diameter 0) (color 0 0 0 0)
+		(uuid "915f9866-5257-55a8-bdf1-510d1b987bfe")
+	)
+	(symbol
+		(lib_id "Device:C_Small")
+		(at 525.78 193.04 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f568ff33-3270-588c-8668-2ed33416a249")
+		(property "Reference" "C226" (at 527.78 191.77 0) (effects (font (size 1.016 1.016)) (justify left)))
+		(property "Value" "100n" (at 527.78 194.31 0) (effects (font (size 1.016 1.016)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 525.78 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA" (at 525.78 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "TS3USB221ARSER U207 VCC decoupling capacitor" (at 525.78 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "TDK" (at 525.78 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA" (at 525.78 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "DigiKey_Part_Number" "445-1314-1-ND" (at 525.78 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Sourcing_Snapshot" "2026-12-16 DigiKey: In Stock Cut Tape (qty1); TDK 0603 100nF 50V." (at 525.78 193.04 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "545903fa-cd40-5e66-8446-fbd7794fc3f8"))
+		(pin "2" (uuid "942873b0-59a8-5b27-8d7d-41886c8bf1e8"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "C226") (unit 1))))
+	)
+	(wire
+		(pts (xy 525.78 195.58) (xy 525.78 200.66))
+		(stroke (width 0) (type default))
+		(uuid "2f0f020c-0825-569d-8488-e9ec1c7e4d78")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 525.78 200.66 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "85d92293-19f5-5ebe-8500-af407c1df647")
+		(property "Reference" "#PWR2358" (at 525.78 200.66 0) (hide yes) (effects (font (size 1.016 1.016))))
+		(property "Value" "GND" (at 525.78 196.85 0) (effects (font (size 1.016 1.016))))
+		(property "Footprint" "" (at 525.78 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 525.78 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "" (at 525.78 200.66 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(pin "1" (uuid "94b3b50f-f166-56be-847c-de5a113fff97"))
+		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "#PWR2358") (unit 1))))
+	)
 )

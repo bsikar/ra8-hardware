@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Generate high-detail, datasheet-matched, multi-color B-Rep STEP (AP214) 3D models
-for all 70 IC, BGA, QFN, DFN, SON, LGA, SOIC, MSOP, TSSOP, SOT, inductor,
+for all 71 IC, BGA, QFN, DFN, SON, LGA, SOIC, MSOP, TSSOP, SOT, inductor,
 crystal/oscillator, LED, diode, fuse, resistor, and capacitor footprints in the
 RA8 e-reader BOM.
 
@@ -904,6 +904,20 @@ def _vqfn29_lands_3d() -> list[tuple[float, float, float, float]]:
     return lands
 
 
+def _uqfn10_rse_lands_3d() -> list[tuple[float, float, float, float]]:
+    """Exact 10-pin TI RSE0010A (Texas_UQFN-10_1.5x2mm_P0.5mm) perimeter lands (3D: Y=-Y_kicad)."""
+    lands = []
+    # Left & right 4-pin rows at Y = +0.75, +0.25, -0.25, -0.75 (outer pads 1,4,6,9 slightly wider)
+    for y in (0.75, 0.25, -0.25, -0.75):
+        sy = 0.24 if abs(y) > 0.5 else 0.20
+        lands.append((-0.57, y, 0.40, sy))
+        lands.append((+0.57, y, 0.40, sy))
+    # Top (pin 10, +Y_3d) and bottom (pin 5, -Y_3d) center pads at X = 0
+    lands.append((0.0, -0.80, 0.26, 0.44))
+    lands.append((0.0, +0.80, 0.26, 0.44))
+    return lands
+
+
 def _lga12_lands_3d() -> list[tuple[float, float, float, float]]:
     """Exact 12-pin Package_LGA:LGA-12_2x2mm_P0.5mm bottom lands (Y_3d = -Y_kicad)."""
     lands = []
@@ -1403,6 +1417,14 @@ def get_all_models() -> dict[str, tuple[str, callable]]:
             "qfn_wqfn20_3x3_p0p4",
             bx=3.00, by=3.00, h=0.75, n_lr=5, n_tb=5, pitch=0.40,
             pad_len=0.38, pad_w=0.20, ep_size=(1.70, 1.70),
+        ),
+    )
+    models["Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm"] = (
+        "uqfn_10_1p5x2_p0p5.step",
+        lambda: build_qfn(
+            "uqfn_10_1p5x2_p0p5",
+            bx=1.50, by=2.00, h=0.55,
+            custom_lands=_uqfn10_rse_lands_3d(),
         ),
     )
     models["Package_DFN_QFN:UQFN-16_1.8x2.6mm_P0.4mm"] = (

@@ -83,12 +83,13 @@ LOCKED_PLACEMENTS: dict[str, tuple[float, float, float, str]] = {
     "SW303": (2.25, 98.5, -90.0, "F"),
     "SW304": (2.25, 105.0, -90.0, "F"),
     "SW305": (2.25, 138.5, -90.0, "F"),
-    "D307":  (6.2, 79.0, 0.0, "F"),
-    "D308":  (6.2, 85.5, 0.0, "F"),
-    "D309":  (6.2, 92.0, 0.0, "F"),
-    "D310":  (6.2, 98.5, 0.0, "F"),
-    "D311":  (6.2, 105.0, 0.0, "F"),
-    "D313":  (6.2, 138.5, 0.0, "F"),
+    "D307":  (5.8, 79.0, 0.0, "B"),       # ESD441DPYR (0.40mm H on B.Cu behind SW300)
+    "D308":  (5.8, 85.5, 0.0, "B"),
+    "D309":  (5.8, 92.0, 0.0, "B"),
+    "D310":  (5.8, 98.5, 0.0, "B"),
+    "D311":  (5.8, 105.0, 0.0, "B"),
+    "D312":  (8.5, 71.0, 0.0, "B"),       # Hall/I2C ESD (0.40mm H on B.Cu east of U322)
+    "D313":  (5.8, 138.5, 0.0, "B"),      # Shutter ESD441DPYR (0.40mm H on B.Cu)
     "U321":  (75.0, 8.0, 0.0, "B"),        # Front ALS OPT4001
     "U322":  (4.5, 72.0, 0.0, "B"),        # Front Hall DRV5032
 
@@ -147,42 +148,49 @@ LOCKED_PLACEMENTS: dict[str, tuple[float, float, float, str]] = {
     "U107":  (23.5, 71.5, 0.0, "F"),
     "U320":  (14.5, 83.5, 0.0, "F"),       # LIS2DTW12 accel
 
-    # 4. Bottom-West Battery Charger, USB-C PD/Hub, Main Bucks & Power Supervisors (Y=96..151)
-    "U210":  (13.5, 98.5, 0.0, "F"),
-    "U211":  (19.0, 98.5, 0.0, "F"),
-    "U212":  (25.0, 98.5, 0.0, "F"),
-    "Q214":  (11.0, 105.0, 0.0, "F"),
-    "Q210":  (16.5, 105.0, 0.0, "F"),
-    "Q211":  (22.0, 105.0, 0.0, "F"),
-    "Q212":  (27.5, 105.0, 0.0, "F"),
-    "Q213":  (33.0, 105.0, 0.0, "F"),
-    "U213":  (22.5, 113.5, 0.0, "F"),      # BQ25798 2S charger
-    "L200":  (31.0, 113.5, 0.0, "F"),      # 1.0uH charger inductor
-    "U201":  (14.0, 124.0, 0.0, "F"),      # TPS25751 PD
+    # 4. Bottom-West Battery Charger, USB-C PD/Hub/OTG, Main Bucks & Power Supervisors (Y=93..151)
+    "U210":  (13.5, 95.5, 0.0, "F"),
+    "U211":  (19.0, 95.5, 0.0, "F"),
+    "U212":  (25.0, 95.5, 0.0, "F"),
+    "C236":  (29.5, 95.5, 90.0, "F"),     # BQ28Z610 REG cap right next to U212
+    "Q214":  (11.0, 101.5, 0.0, "F"),
+    "Q210":  (16.5, 101.5, 0.0, "F"),
+    "Q211":  (22.0, 101.5, 0.0, "F"),
+    "Q212":  (27.5, 101.5, 0.0, "F"),
+    "Q213":  (33.0, 101.5, 0.0, "F"),
+    "C237":  (20.3, 109.0, 0.0, "F"),     # BQ25798 VBUS_PROT input loop <= 5.0mm (0805 on F.Cu)
+    "C238":  (24.7, 109.0, 0.0, "F"),     # BQ25798 VBUS_PROT input loop <= 5.0mm (0805 on F.Cu)
+    "U213":  (22.5, 113.5, 0.0, "F"),     # BQ25798 2S charger (Thermal bridge locked)
+    "L200":  (31.0, 113.5, 0.0, "F"),     # 1.0uH charger inductor
+    "U201":  (14.0, 124.0, 0.0, "F"),     # TPS25751 PD
     "Q200":  (21.5, 123.5, 0.0, "F"),
     "Q201":  (27.5, 123.5, 0.0, "F"),
     "Q208":  (33.5, 123.5, 0.0, "F"),
     "Q209":  (38.0, 123.5, 0.0, "F"),
-    "U200":  (14.0, 132.5, 0.0, "F"),      # TPD6S300A USB-C ESD/OVP
+    "U200":  (14.0, 139.5, 0.0, "B"),     # TPD6S300A USB-C ESD/OVP (0.75mm H on B.Cu <= 5mm to J200)
+    "U206":  (23.5, 145.5, 0.0, "B"),     # TS3USB221ARSER OTG/Hub upstream mux (0.55mm H on B.Cu)
+    "U207":  (37.5, 145.5, 0.0, "B"),     # TS3USB221ARSER RA8P1 USBHS host/dev mux (0.55mm H on B.Cu)
+    "C225":  (23.5, 142.0, 0.0, "B"),     # U206 100n decouple (0.85mm H on B.Cu)
+    "C226":  (37.5, 142.0, 0.0, "B"),     # U207 100n decouple (0.85mm H on B.Cu)
     "Q202":  (21.0, 130.0, 0.0, "F"),
     "Q203":  (25.5, 130.0, 0.0, "F"),
     "Q204":  (30.0, 130.0, 0.0, "F"),
     "Q205":  (34.5, 130.0, 0.0, "F"),
-    "U202":  (23.5, 135.5, 0.0, "F"),      # CAT24C512 PD EEPROM
+    "U202":  (23.5, 135.5, 0.0, "F"),     # CAT24C512 PD EEPROM
     "Q206":  (30.5, 135.5, 0.0, "F"),
     "Q207":  (35.0, 135.5, 0.0, "F"),
     "Q215":  (10.5, 138.0, 0.0, "F"),
-    "U203":  (31.0, 145.5, 0.0, "F"),      # USB2512B 2-port HS hub
-    "Y200":  (23.5, 145.5, 0.0, "F"),      # 24MHz hub XTAL
+    "U203":  (31.0, 145.5, 0.0, "F"),     # USB2512B 2-port HS hub
+    "Y200":  (23.5, 145.5, 0.0, "F"),     # 24MHz hub XTAL
     "U204":  (23.5, 141.0, 0.0, "F"),
     "U205":  (23.5, 150.0, 0.0, "F"),
-    "U220":  (43.5, 98.0, 0.0, "F"),       # TPS7A1633
-    "L210":  (51.5, 98.0, 0.0, "F"),
-    "U221":  (43.5, 106.5, 0.0, "F"),      # +3V3_SYS buck
-    "L211":  (51.5, 106.5, 0.0, "F"),
-    "U222":  (43.5, 113.5, 0.0, "F"),      # +1V8_SYS buck
-    "L212":  (51.5, 113.5, 0.0, "F"),
-    "U223":  (43.5, 120.5, 0.0, "F"),      # +1V8_MIPI_HOST LDO/buck
+    "U221":  (44.0, 98.0, 0.0, "F"),      # +3V3_SYS buck aligned horizontally with L210 (<= 5.5mm)
+    "L210":  (49.5, 98.0, 0.0, "F"),
+    "U222":  (44.0, 106.5, 0.0, "F"),     # +1V8_SYS buck aligned horizontally with L211 (4.0mm)
+    "L211":  (48.0, 106.5, 0.0, "F"),
+    "U223":  (44.0, 113.5, 0.0, "F"),     # +5V0_PERIPH buck aligned horizontally with L212 (4.0mm)
+    "L212":  (48.0, 113.5, 0.0, "F"),
+    "U220":  (44.0, 120.5, 0.0, "F"),     # TPS7A1633 AON LDO south of buck bank
     "Q221":  (51.5, 120.5, 0.0, "F"),
     "FB200": (43.5, 127.0, 0.0, "F"),
     "FB201": (51.5, 127.0, 0.0, "F"),
@@ -206,10 +214,10 @@ LOCKED_PLACEMENTS: dict[str, tuple[float, float, float, str]] = {
     "C410":  (89.5, 46.2, 0.0, "F"),
     "U400":  (96.0, 47.0, 0.0, "F"),       # XU316
     "U401":  (96.0, 56.5, 0.0, "F"),       # W25Q64 QSPI boot flash
-    "Y401":  (106.5, 41.5, 0.0, "F"),      # 45.1584MHz MCLK
-    "Y402":  (106.5, 46.5, 0.0, "F"),      # 49.152MHz MCLK
-    "U408":  (106.0, 53.0, 90.0, "F"),     # I2S mux 1
-    "U409":  (106.0, 62.0, 90.0, "F"),     # I2S mux 2
+    "U408":  (106.0, 44.5, 90.0, "F"),     # I2S mux 1 (north of Y401/Y402)
+    "U409":  (106.0, 54.0, 90.0, "F"),     # I2S mux 2
+    "Y401":  (102.0, 65.5, 0.0, "F"),      # 45.1584MHz MCLK beside U415 (<= 9mm)
+    "Y402":  (102.0, 70.0, 0.0, "F"),      # 49.152MHz MCLK beside U415 (<= 9mm)
 
     # 5B. Quiet LDOs, Negative Charge/Inverter, ES9039Q2M DAC & Dual-Mono I/V (Y=64..88)
     "U420":  (82.0, 66.0, 90.0, "F"),      # LT3045
@@ -240,18 +248,22 @@ LOCKED_PLACEMENTS: dict[str, tuple[float, float, float, str]] = {
     "U434":  (82.4, 110.0, 90.0, "F"),
     "U435":  (88.6, 110.0, 90.0, "F"),
     "U436":  (94.8, 110.0, 90.0, "F"),
-    "U437":  (102.0, 103.5, 0.0, "F"),     # LT8582EDKD +/-12V
+    "U437":  (102.0, 103.5, 0.0, "F"),     # LT8582EDKD +/-12V (Thermal bridge locked)
     "L407":  (108.0, 96.5, 0.0, "F"),
     "L408":  (108.0, 103.5, 0.0, "F"),
     "L409":  (108.0, 110.5, 0.0, "F"),
-    "C459":  (102.0, 112.0, 0.0, "F"),     # Charge-pump flying cap next to U437
+    "D400":  (102.0, 97.2, 0.0, "F"),      # +12V0_HP Schottky right north of U437 (<= 6.5mm)
+    "C460":  (102.0, 93.4, 0.0, "F"),      # +12V0_HP_RAW output cap at D400 -> R530
+    "D401":  (102.0, 109.4, 0.0, "F"),     # -12V0_HP Schottky right south of U437 (<= 6.0mm)
+    "C459":  (108.4, 115.7, 90.0, "F"),    # Charge-pump flying cap next to L409/D401 (<= 5.2mm to L409)
+    "C461":  (102.0, 113.2, 0.0, "F"),     # -12V0_HP_RAW output cap directly below D401 (3.8mm)
 
     # 5D. Relays (razor-straight K400..K404 row), DC/OC Guard, ESD, Jacks & Mic ADC (Y=115..153)
-    "K400":  (63.0, 120.5, 0.0, "F"),
-    "K401":  (73.0, 120.5, 0.0, "F"),
-    "K402":  (83.0, 120.5, 0.0, "F"),
-    "K403":  (93.0, 120.5, 0.0, "F"),
-    "K404":  (103.0, 120.5, 0.0, "F"),     # 3.5mm J401 galvanic +/-12V isolation relay (Safety #5)
+    "K400":  (62.5, 120.5, 0.0, "F"),
+    "K401":  (72.3, 120.5, 0.0, "F"),
+    "K402":  (82.1, 120.5, 0.0, "F"),
+    "K403":  (91.9, 120.5, 0.0, "F"),
+    "K404":  (101.7, 120.5, 0.0, "F"),     # 3.5mm J401 galvanic +/-12V isolation relay (Safety #5)
     "U440":  (64.5, 128.5, 0.0, "F"),      # HP_RAIL_LOWZ opto-MOS 1
     "U445":  (75.5, 128.5, 0.0, "F"),      # HP_RAIL_LOWZ opto-MOS 2
     "U441":  (64.0, 134.5, 0.0, "F"),      # LM339 DC window detector L
@@ -274,12 +286,12 @@ LOCKED_PLACEMENTS: dict[str, tuple[float, float, float, str]] = {
     "Q403":  (86.0, 150.5, 0.0, "F"),      # OC latch PNP (Safety #1)
     "D415":  (106.5, 145.5, 0.0, "F"),     # OC_OUTB -> AUDIO_FAULT_N Schottky
     "D416":  (103.0, 148.5, 90.0, "F"),    # AUDIO_DESK_EN reset Schottky
-    "D410":  (71.5, 131.9, 0.0, "F"),      # PESD18VF1BL JACK_L_P ESD (Safety #2)
-    "D411":  (74.0, 131.9, 0.0, "F"),      # PESD18VF1BL JACK_L_N ESD
-    "D412":  (89.5, 127.5, 0.0, "F"),      # PESD18VF1BL JACK_R_P ESD
-    "D413":  (89.5, 129.5, 0.0, "F"),      # PESD18VF1BL JACK_R_N ESD
-    "R530":  (101.5, 92.5, 0.0, "F"),      # 0.020R 1% 1206 LT8582 OC shunt & bring-up bridge (Safety #1/#10)
-    "U453":  (95.5, 90.5, 0.0, "F"),       # INA180A2IDBVR CSA next to R530 (Safety #1)
+    "D410":  (83.0, 138.0, 0.0, "B"),      # PESD18VF1BL JACK_L_P ESD (0.50mm H on B.Cu between J401/J402)
+    "D411":  (83.0, 140.0, 0.0, "B"),      # PESD18VF1BL JACK_L_N ESD (0.50mm H on B.Cu between J401/J402)
+    "D412":  (89.2, 135.0, 0.0, "B"),      # PESD18VF1BL JACK_R_P ESD (0.50mm H on B.Cu beside J402)
+    "D413":  (89.2, 137.0, 0.0, "B"),      # PESD18VF1BL JACK_R_N ESD (0.50mm H on B.Cu beside J402)
+    "R530":  (101.5, 90.0, 0.0, "F"),      # 0.020R 1% 1206 LT8582 OC shunt & bring-up bridge (Safety #1/#10)
+    "U453":  (96.0, 90.0, 0.0, "F"),       # INA180A2IDBVR CSA next to R530 (Safety #1)
     "R532":  (74.5, 86.5, 0.0, "F"),       # 0R 0805 +5V0_AUDIO bring-up jumper (Safety #10)
     "R533":  (69.5, 86.5, 0.0, "F"),       # 0R 0805 -5V0_AUDIO bring-up jumper (Safety #10)
     "R534":  (69.5, 90.0, 0.0, "F"),       # 0R 0805 +12V0_HP bring-up jumper (Safety #10)
@@ -302,8 +314,11 @@ LOCKED_PLACEMENTS: dict[str, tuple[float, float, float, str]] = {
 
 # Explicit B.Cu low-profile assignments (<= 0.90 mm H, clearing Z_SPLIT = 18.90 mm by >= 0.40 mm)
 BCU_REFS = (
-    {f"C{i}" for i in range(1, 20)}
-    | {"U321", "U322", "C358", "C359", "C360", "R360", "R361", "R362", "R363"}
+    ({f"C{i}" for i in range(1, 20)} - {"C3", "C9"})
+    | {"U321", "U322", "C359", "C360", "R360", "R361", "R362", "R363"}
+    | {"U200", "U206", "U207", "C225", "C226", "R249", "C235"}
+    | {"D307", "D308", "D309", "D310", "D311", "D312", "D313"}
+    | {"D410", "D411", "D412", "D413"}
     | {"C487"}
     | {f"C{i}" for i in range(490, 505)}
     | {f"R{i}" for i in range(520, 528)}
@@ -848,7 +863,7 @@ def legalize_placements(board: pcbnew.BOARD, comps: list[dict], nets: dict[str, 
 
     for ref in movable_passives:
         # Ring U1 VCORE/VDD caps C1..C15 on crisp 2.0 mm grid under U1 perimeter on B.Cu
-        if ref in {f"C{i}" for i in range(1, 16)}:
+        if ref in ({f"C{i}" for i in range(1, 16)} - {"C3", "C9"}):
             idx = int(ref[1:]) - 1
             if idx < 6:
                 sx, sy = 42.5 + idx * 2.5, 66.5

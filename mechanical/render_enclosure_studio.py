@@ -58,6 +58,10 @@ def _match_part_role(filename: str) -> tuple[str, str]:
         return ("display_glass", "cover_glass")
     if "pcba" in fn or "pcb" in fn:
         return ("pcba", "pcb_soldermask")
+    if "armor" in fn:
+        return ("battery_armor", "battery_armor_al")
+    if "preload" in fn:
+        return ("button_preload", "silicone_preload")
     if "kapton" in fn or "foam" in fn:
         return ("battery_pad", "kapton_foam_barrier")
     if "battery" in fn or "lipo" in fn:
@@ -71,7 +75,7 @@ def _match_part_role(filename: str) -> tuple[str, str]:
     if "shutter" in fn:
         return ("buttons", "button_shutter")
     if "button" in fn or "switch" in fn:
-        return ("buttons", "button_anodized")
+        return ("buttons", "button_al_silver")
     if "fastener" in fn or "screw" in fn or "bolt" in fn:
         return ("fasteners", "fastener_ss")
     if "barrel" in fn:
@@ -168,9 +172,11 @@ def load_assembly(
         "eink_active": [],
         "pcba": [],
         "battery": [],
+        "battery_armor": [],
         "battery_pad": [],
         "tim_pad": [],
         "buttons": [],
+        "button_preload": [],
         "microsd_door": [],
         "mic_gasket": [],
         "fasteners": [],
@@ -415,15 +421,17 @@ def render_exploded(
     # Vertical Z-exploded stackup (in meters):
     # Camera/Chassis -> RF Radome(+Y) / Buttons(+X) -> Battery + TIM -> Flipped PCBA -> Aluminum Bezel -> Display -> Fasteners
     xyz_offsets = {
-        "camera": (0.0, 0.0, -0.052),
-        "chassis": (0.0, 0.0, -0.032),
-        "rf_window": (0.0, 0.034, 0.0),
-        "buttons": (0.020, 0.0, -0.010),
-        "microsd_door": (0.024, 0.0, -0.016),
+        "camera": (0.0, 0.0, -0.056),
+        "rf_window": (0.0, 0.022, -0.040),
+        "chassis": (0.0, 0.0, -0.024),
+        "battery_armor": (0.0, 0.0, -0.014),
+        "button_preload": (0.012, 0.0, -0.010),
+        "buttons": (0.024, 0.0, -0.010),
+        "microsd_door": (0.026, 0.0, -0.016),
         "tim_pad": (0.0, 0.0, -0.008),
-        "battery": (0.0, 0.0, -0.004),
-        "battery_pad": (0.0, 0.0, 0.008),
-        "pcba": (0.0, 0.0, 0.024),
+        "battery": (0.0, 0.0, -0.002),
+        "battery_pad": (0.0, 0.0, 0.010),
+        "pcba": (0.0, 0.0, 0.026),
         "mic_gasket": (0.0, 0.0, 0.032),
         "fasteners_pcb": (0.0, 0.0, 0.036),
         "bezel": (0.0, 0.0, 0.054),
@@ -478,7 +486,7 @@ def render_cutaway(
     cutter.hide_render = True
     cutter.hide_viewport = True
 
-    cut_roles = ("chassis", "rf_window", "bezel", "display_glass", "eink_active", "battery", "battery_pad", "tim_pad")
+    cut_roles = ("chassis", "rf_window", "bezel", "display_glass", "eink_active", "battery", "battery_armor", "battery_pad", "tim_pad")
     applied_mods: list[tuple[bpy.types.Object, bpy.types.Mesh]] = []
     for role in cut_roles:
         for obj in roles[role]:

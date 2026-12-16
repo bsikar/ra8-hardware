@@ -5,29 +5,29 @@
   "date": "2026-12-16",
   "source_bom_csv": "exports/ereader_rev1_bom.csv",
   "reconciliation": {
-    "total_schematic_netlist_components": 977,
-    "total_bom_csv_rows": 951,
-    "total_pcb_placements": 951,
+    "total_schematic_netlist_components": 982,
+    "total_bom_csv_rows": 956,
+    "total_pcb_placements": 956,
     "excluded_bare_test_points": 21,
     "dnp_components": 5,
     "board_only_mounting_holes": 4,
-    "non_rc_unique_mpns": 116,
-    "non_rc_placements": 252,
+    "non_rc_unique_mpns": 117,
+    "non_rc_placements": 254,
     "rc_passive_unique_mpns": 133,
-    "rc_passive_placements": 699,
-    "total_unique_pcb_mpns": 249,
-    "note_on_netlist_reconciliation": "977 total schematic/netlist components = 951 populated BOM placements in ereader_rev1_bom.csv + 21 bare copper test-point pads + 5 DNP footprints (['R250', 'R258', 'R259', 'R260', 'R262']). MH1..MH4 are board-only mechanical mounting holes.",
+    "rc_passive_placements": 702,
+    "total_unique_pcb_mpns": 250,
+    "note_on_netlist_reconciliation": "982 total schematic/netlist components = 956 populated BOM placements in ereader_rev1_bom.csv + 21 bare copper test-point pads + 5 DNP footprints (['R250', 'R258', 'R259', 'R260', 'R262']). MH1..MH4 are board-only mechanical mounting holes.",
     "note_on_fsc_bt1058": "FSC-BT1058 (U405, $13.90) is a surface-mount stamp module present in ereader_rev1_bom.csv and is included in Electronics BOM (Phase 4) \u2014 NOT duplicated in Off-Board Modules."
   },
   "cost_summary_usd": {
-    "electronics_bom_non_rc_qty1": 511.7,
-    "passives_rc_qty1_cut_tape": 86.21,
-    "total_onboard_pcb_components_qty1": 597.91,
+    "electronics_bom_non_rc_qty1": 513.52,
+    "passives_rc_qty1_cut_tape": 86.3,
+    "total_onboard_pcb_components_qty1": 599.82,
     "offboard_modules_and_battery_qty1": 183.99,
     "mech_fab_pcba_per_unit_amortized": 264.5,
     "mech_fab_pcba_first_proto_nre_moq": 495.0,
-    "grand_total_per_unit_amortized_usd": 1046.4,
-    "grand_total_first_prototype_cash_out_usd": 1276.9
+    "grand_total_per_unit_amortized_usd": 1048.31,
+    "grand_total_first_prototype_cash_out_usd": 1278.81
   },
   "subsystem_electronics_breakdown": {
     "Phase 1: MCU & Memory": {
@@ -41,9 +41,9 @@
       "ext_usd": 249.06
     },
     "Phase 2: Power & Battery": {
-      "unique_mpns": 35,
-      "qty": 67,
-      "ext_usd": 68.13
+      "unique_mpns": 36,
+      "qty": 69,
+      "ext_usd": 69.95
     },
     "Phase 3: Display, Wireless & Peripherals": {
       "unique_mpns": 30,
@@ -69,8 +69,8 @@
     },
     "Capacitor 0603": {
       "unique_mpns": 28,
-      "qty": 214,
-      "ext_usd": 11.55
+      "qty": 216,
+      "ext_usd": 11.61
     },
     "Capacitor 1206": {
       "unique_mpns": 5,
@@ -79,8 +79,8 @@
     },
     "Resistor 0603": {
       "unique_mpns": 72,
-      "qty": 341,
-      "ext_usd": 20.84
+      "qty": 342,
+      "ext_usd": 20.87
     },
     "Resistor 1206": {
       "unique_mpns": 3,
@@ -99,7 +99,7 @@
     }
   },
   "provenance_breakdown_non_rc_mpns": {
-    "verified_web_search_dk_mouser": 74,
+    "verified_web_search_dk_mouser": 75,
     "verified_ti_live": 41,
     "phase0_audit": 1
   },
@@ -2730,6 +2730,26 @@
       "provenance": "verified_ti_live",
       "status": "active",
       "notes": "TI.com live qty 1-99 direct price ($0.103); status=ACTIVE. Note: DigiKey/Mouser qty-1 typically +10-20% over TI.com direct."
+    },
+    {
+      "mpn": "TS3USB221ARSER",
+      "manufacturer": "Texas Instruments",
+      "value": "TS3USB221ARSER",
+      "footprint": "Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm",
+      "references": [
+        "U206",
+        "U207"
+      ],
+      "qty": 2,
+      "subsystem": "Phase 2: Power & Battery",
+      "unit_price_usd": 0.91,
+      "ext_price_usd": 1.82,
+      "supplier": "DigiKey",
+      "distributor_pn": "296-25483-1-ND",
+      "url": "https://www.ti.com/lit/ds/symlink/ts3usb221a.pdf",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "in_stock",
+      "notes": "2x TI 480 Mbps 1:2 USB OTG/Hub bypass switch (29,199 In Stock Cut Tape at DigiKey 2026-12-16)."
     }
   ],
   "passive_bom_items": [
@@ -2893,6 +2913,8 @@
         "C20",
         "C21",
         "C22",
+        "C225",
+        "C226",
         "C23",
         "C24",
         "C25",
@@ -2963,11 +2985,11 @@
         "C510",
         "C6"
       ],
-      "qty": 99,
+      "qty": 101,
       "kind": "Capacitor",
       "package": "0603",
       "unit_price_usd": 0.03,
-      "ext_price_usd": 2.97,
+      "ext_price_usd": 3.03,
       "supplier": "DigiKey / Mouser (cut-tape tier)",
       "url": "",
       "provenance": "estimate_passives",
@@ -3184,6 +3206,7 @@
         "R230",
         "R234",
         "R243",
+        "R249",
         "R251",
         "R256",
         "R270",
@@ -3223,11 +3246,11 @@
         "R539",
         "R551"
       ],
-      "qty": 52,
+      "qty": 53,
       "kind": "Resistor",
       "package": "0603",
       "unit_price_usd": 0.025,
-      "ext_price_usd": 1.3,
+      "ext_price_usd": 1.33,
       "supplier": "DigiKey / Mouser (cut-tape tier)",
       "url": "",
       "provenance": "estimate_passives",
@@ -5752,16 +5775,16 @@
       "min_order_total_usd": 165.0,
       "per_unit_amortized_usd": 82.5,
       "provenance": "estimate_fab_mech",
-      "notes": "Setup ($8x2) + stencil ($1.50x2) + extended feeder fees (~$90 for 30 LCSC/consigned reels) + placement joints (~$12) + hand-solder THT/connectors (~$40). Consigned DigiKey parts excluded (counted in Electronics BOM)."
+      "notes": "Setup ($8x2) + stencil ($1.50x2) + extended feeder fees (~$90 for 30 LCSC/consigned reels) + placement joints (~$12, double-sided Floorplan V3, 956 populated placements) + hand-solder THT/connectors (~$40). Consigned DigiKey parts excluded (counted in Electronics BOM)."
     },
     {
-      "item": "V2.5 CNC 6061-T6 Bead-Blasted Anodized Aluminum Chassis + Polycarbonate RF/ALS Crown + Flush Tactile Plungers + Side MicroSD Door & Mic Gasket",
+      "item": "V2.6 Questyle-Sigma Clear PMMA Showcase + Satin Silver CNC 6061-T6 Unibody + Restored 33x18mm Camera Pill + Tactile Al6061 Buttons & MicroSD Door",
       "supplier": "JLCPCB CNC / PCBWay CNC",
       "qty_min_order": 1,
       "min_order_total_usd": 145.0,
       "per_unit_amortized_usd": 145.0,
       "provenance": "estimate_fab_mech",
-      "notes": "Unibody anodized 6061-T6 aluminum chassis (~$110 CNC + anodize) + CNC/SLA polycarbonate RF/ALS upper crown & camera/flash baffle bezel (~$20), removable side microSD bay door & elastomeric mic acoustic gasket (~$18) + 6 flush-recessed side plungers (incl. SW305 shutter), M2.5 flush fasteners & 1.0 mm silicone TIM pad (~$18)."
+      "notes": "Satin silver bead-blasted anodized 6061-T6 CNC unibody (~$110 CNC + anodize) + vapor-polished crystal-clear optical PMMA full rear showcase window & 360-deg top RF crown + dark-anodized Al6061 LiPo armor plate + CNC/SLA sculpted camera pill + removable side microSD bay door, silicone mic gasket, 0.50mm Shore 40A button preload gasket, 6 tight-tolerance 0.08mm-clearance Al6061 tactile caps (incl. SW305 shutter), M2.5 flush Torx fasteners, Kapton+Poron battery barrier & 1.0mm silicone TIM pad."
     }
   ]
 }

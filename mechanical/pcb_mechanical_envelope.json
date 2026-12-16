@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.5.0",
+  "schema_version": "2.6.0",
   "source_pcb": "ereader/ereader_rev1.kicad_pcb",
   "coordinate_system": {
     "kicad": "Origin (0,0) top-left, +X right, +Y down, mm",
@@ -1212,7 +1212,22 @@
       25.5,
       42.0
     ],
-    "camera_style": "iphone_17e_top_left_rear_ring",
+    "camera_style": "sculpted_33x18_top_left_pill_inset_clear_pmma",
+    "rear_window_material": "vapor_polished_clear_pmma_ior_1_49",
+    "unibody_finish": "bead_blasted_satin_silver_al6061",
+    "battery_armor_plate": {
+      "part_id": "18_battery_armor_plate",
+      "dimensions_mm": [
+        86.0,
+        62.0,
+        0.6
+      ],
+      "z_range_mm": [
+        1.4,
+        2.0
+      ],
+      "material": "dark_anodized_al6061"
+    },
     "battery_kapton_foam_pad": {
       "part_id": "16_battery_kapton_foam_pad",
       "dimensions_mm": [
@@ -1221,14 +1236,20 @@
         0.8
       ],
       "z_range_mm": [
-        10.3,
-        11.1
+        10.5,
+        11.3
       ],
-      "kapton_dielectric_thickness_mm": 0.25,
-      "poron_cushion_thickness_mm": 0.55,
-      "swell_margin_mm": 1.5,
-      "smd_clearance_budget_mm": 3.4,
+      "kapton_dielectric_thickness_mm": 0.05,
+      "poron_cushion_thickness_mm": 0.75,
+      "swell_margin_mm": 1.68,
+      "smd_clearance_budget_mm": 3.02,
       "tht_pins_in_battery_bay": 0
+    },
+    "button_preload_gasket": {
+      "part_id": "17_button_preload_gasket",
+      "thickness_mm": 0.5,
+      "material": "shore_40a_silicone",
+      "button_slip_fit_clearance_mm": 0.08
     }
   }
 }

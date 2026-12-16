@@ -56,7 +56,7 @@ REFDES_RANGES = {
     "#FLG": (2000, 2999),
 }
 
-FORBIDDEN_PARTS = ("TPS63806", "TPS3808", "1.47M", "TS3USB221", "TPS25750", "RC0603FR-0731K3L", "31.3k")
+FORBIDDEN_PARTS = ("TPS63806", "TPS3808", "1.47M", "TPS25750", "RC0603FR-0731K3L", "31.3k")
 
 CROSS_SHEET_POWER_RAILS = {"GND", "+3V3_AON", "+3V3_MCU", "+3V3_USB", "VSYS", "VBUS_PROT", "LDO_3V3"}
 
@@ -472,8 +472,11 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
             assert_connected(n1, "usb_c_pd_wetport", "PD_INT_N", ["U201:10", "R215:2"])
             assert_connected(n1, "usb_c_pd_wetport", "VBUS_DET_CLAMP", ["R219:2", "R220:1", "D203:1", "U205:1"])
             assert_connected(n1, "usb_c_pd_wetport", "VBUS_DET", ["U205:4", "U203:27", "R234:1"])
-            assert_connected(n1, "usb_c_pd_wetport", "USBHS_DP", ["U203:2"])
-            assert_connected(n1, "usb_c_pd_wetport", "USBHS_DM", ["U203:1"])
+            assert_connected(n1, "usb_c_pd_wetport", "USB_HUB_P1_DP", ["U203:2", "U207:1"])
+            assert_connected(n1, "usb_c_pd_wetport", "USB_HUB_P1_DM", ["U203:1", "U207:2"])
+            assert_connected(n1, "usb_c_pd_wetport", "USBHS_DP", ["U207:8"])
+            assert_connected(n1, "usb_c_pd_wetport", "USBHS_DM", ["U207:7"])
+            assert_connected(n1, "usb_c_pd_wetport", "USB_OTG_HOST_EN", ["U201:13", "U206:9", "U207:9", "R249:1"])
             assert_connected(n1, "usb_c_pd_wetport", "USB_HUB_P2_DP", ["U203:4"])
             assert_connected(n1, "usb_c_pd_wetport", "USB_HUB_P2_DM", ["U203:3"])
             assert_connected(n1, "usb_c_pd_wetport", "USB_HUB_RESET_N", ["U203:26", "R221:1"])

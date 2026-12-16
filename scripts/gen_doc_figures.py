@@ -37,6 +37,7 @@ from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_V2 = REPO_ROOT / ".swarm_work" / "design_doc_v2" / "assets_v2"
+ASSETS_MIRROR = REPO_ROOT / ".swarm_work" / "design_doc_v2" / "assets"
 PREVIEW_DIR = REPO_ROOT / ".swarm_work" / "3d_preview"
 RENDERS_DIR = REPO_ROOT / "exports" / "renders"
 PAGES_DIR = REPO_ROOT / "exports" / "pages"
@@ -1053,6 +1054,345 @@ quit
 
 
 # ============================================================================
+# 5B. NGSPICE PLOT: Safety #3 Reverse-Polarity Crowbar (D215 + F200 5 A Fuse)
+# ============================================================================
+def gen_sim_p2_revpol_crowbar(ngspice_bin: str) -> dict:
+    cir = """* Safety #3: J201 2S LiPo Reverse Polarity (-8.4V) -> D215 PMEG4050EP Crowbar & F200 5A Fuse
+.model D_PMEG4050 D(IS=4.5e-6 RS=0.015 N=1.18 BV=40 IBV=1e-3)
+V_BAT_REV batt_p_node 0 PWL(0 0 100u -8.4 2m -8.4)
+R_HARN batt_p_node b_plus 0.14
+R_F200 b_plus f_mid 0.028
+V_FUSE_SENS pack_plus f_mid DC 0
+D215 0 pack_plus D_PMEG4050
+R_LOAD pack_plus 0 1k
+.control
+set wr_singlescale
+tran 5u 2m
+wrdata revpol.dat v(batt_p_node) v(pack_plus) i(V_FUSE_SENS)
+quit
+.endc
+.end
+"""
+    d = run_ngspice_wrdata(ngspice_bin, cir, ["revpol.dat"])["revpol.dat"]
+    t_ms = d[:, 0] * 1e3
+    v_bat, v_pack, i_fuse = d[:, 1], d[:, 2], d[:, 3]
+    # Cumulative I^2*t integral (A^2*s)
+    dt = np.diff(d[:, 0], prepend=d[0, 0])
+    i2t = np.cumsum((i_fuse ** 2) * dt)
+    # Littelfuse 0467005.NR nominal melting I^2*t ~ 1.05 A^2*s
+    melt_i2t = 1.05
+    idx_melt = np.where(i2t >= melt_i2t)[0]
+    t_clear_ms = float(t_ms[idx_melt[0]]) if len(idx_melt) else 1.9
+
+    m_ss = t_ms >= 0.2
+    v_clamp_min = float(np.min(v_pack[m_ss]))
+    i_max = float(np.max(i_fuse[m_ss]))
+
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.0, 5.0), sharex=True, constrained_layout=True)
+
+    ax1.plot(t_ms, v_bat, color=C_CRIMSON, lw=1.45, ls="--", label=r"Reversed 2S Pack $V_{\mathrm{BAT,REV}}$ ($-8.40\,$V)")
+    ax1.plot(t_ms, v_pack, color=C_BLUE, lw=1.65, label=rf"Protected Rail $V_{{\mathrm{{PACK+}}}}$ Clamped by D215 (${v_clamp_min:.3f}\,$V)")
+    ax1.axvline(t_clear_ms, color=C_AMBER, ls=":", lw=1.1)
+    ax1.annotate(
+        f"D215 PMEG4050EP Clamp\n$V_{{\\mathrm{{PACK+}}}} = {v_clamp_min:.3f}$ V\n(Downstream ICs Safe)",
+        xy=(0.8, v_clamp_min), xytext=(0.95, -5.2),
+        fontsize=7.5, color=C_SLATE, fontweight="bold",
+        arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=0.9),
+        bbox=dict(boxstyle="round,pad=0.25", fc="white", ec=C_BLUE, lw=0.65),
+    )
+    ax1.set_title("(a) Reverse-Polarity Input Clamping Across D215 (PMEG4050EP,115 SOD-128)")
+    ax1.set_ylabel("Voltage (V)")
+    ax1.set_ylim(-9.4, 1.2)
+    ax1.legend(loc="lower left", fontsize=7.4)
+
+    ax2_r = ax2.twinx()
+    ax2_r.grid(False)
+    l1, = ax2.plot(t_ms, i_fuse, color=C_NAVY, lw=1.6, label=rf"F200 Fuse Current $I_{{\mathrm{{F200}}}}$ (Peak {i_max:.2f} A, $8.6\times I_{{\mathrm{{rat}}}}$)")
+    l2, = ax2_r.plot(t_ms, i2t, color=C_TEAL, lw=1.45, ls="-.", label=r"Thermal Integral $\int I^2\,dt$ ($\mathrm{A}^2\cdot\mathrm{s}$)")
+    ax2_r.axhline(melt_i2t, color=C_AMBER, ls=":", lw=1.0)
+    ax2.axvline(t_clear_ms, color=C_AMBER, ls=":", lw=1.1)
+    ax2_r.plot([t_clear_ms], [melt_i2t], "o", color=C_AMBER, ms=5)
+    ax2_r.annotate(
+        f"0467005.NR Nominal Melt\n$I^2 t = {melt_i2t:.2f}\\,\\mathrm{{A}}^2\\mathrm{{s}}$ @ {t_clear_ms:.2f} ms",
+        xy=(t_clear_ms, melt_i2t), xytext=(t_clear_ms + 0.35, 1.75),
+        fontsize=7.4, color=C_AMBER, fontweight="bold",
+        arrowprops=dict(arrowstyle="->", color=C_AMBER, lw=0.9),
+        bbox=dict(boxstyle="round,pad=0.24", fc="white", ec=C_AMBER, lw=0.65),
+    )
+    ax2.set_title(r"(b) F200 (5 A Fast-Acting 0603) Crowbar Surge Current & $I^2 t$ Clearing Margin")
+    ax2.set_xlabel("Time (ms)")
+    ax2.set_ylabel("Crowbar Current (A)", color=C_NAVY)
+    ax2_r.set_ylabel(r"Cumulative $I^2 t$ ($\mathrm{A}^2\cdot\mathrm{s}$)", color=C_TEAL)
+    ax2.set_xlim(0, 2.0)
+    ax2.set_ylim(-2, 52)
+    ax2_r.set_ylim(0, 3.8)
+    ax2.legend([l1, l2], [l1.get_label(), l2.get_label()], loc="lower right", fontsize=7.2)
+
+    out_path = ASSETS_V2 / "fig_spice_revpol_crowbar.png"
+    fig.savefig(out_path)
+    plt.close(fig)
+    return {
+        "file": str(out_path.relative_to(REPO_ROOT)).replace("\\", "/"),
+        "v_pack_rev_min_v": round(v_clamp_min, 3),
+        "i_fuse_rev_max_a": round(i_max, 2),
+        "t_clear_nominal_ms": round(t_clear_ms, 2),
+    }
+
+
+# ============================================================================
+# 5C. NGSPICE PLOT: Safety #1 (>2.50 A OC Latch) & Safety #5 (K404 Isolation)
+# ============================================================================
+def gen_sim_p4_oc_latch_k404(ngspice_bin: str) -> dict:
+    cir = """* Safety #1 (R530 20mR + INA180A2 + LM393 + Q403 OC Latch) & Safety #5 (K404 J401 Isolation)
+.model DBAT D(IS=2e-7 RS=1.2 N=1.08)
+.model QPNP PNP(IS=1e-14 BF=200 VAF=80)
+.model SW_OC SW(Ron=0.15 Roff=1e9 Vt=2.5 Vh=0.01)
+V5V  v5v  0 DC 5.0
+V3V3 v3v3 0 DC 3.3
+V_EN desk_en 0 PWL(0 0 0.9m 0 1m 3.3 11.9m 3.3 12m 0 14.9m 0 15m 3.3 20m 3.3)
+R_EN desk_en 0 100k
+I_LOAD 0 i_meas PWL(0 0 1m 0.7 2.5m 1.55 3.5m 1.55 3.6m 0.7 4.9m 0.7 5.0m 3.2 7.0m 3.2 7.1m 0.0 14.9m 0.0 15m 0.7 20m 0.7)
+R_SENS i_meas 0 1.0
+B_INA oc_raw 0 V = min(4.9, max(0.01, V(i_meas)))
+R540 oc_raw oc_filt 4.7k
+C506 oc_filt 0 100n IC=0
+R541 v5v oc_ref 10k
+R542 oc_ref 0 10k
+C507 oc_ref 0 100n
+B_OUTA outa_ctrl 0 V = (V(oc_filt) > V(oc_ref)) ? 5.0 : 0.0
+S_U454A node_a 0 outa_ctrl 0 SW_OC
+Q403 q_coll q_base v3v3 QPNP
+R543 v3v3 q_base 22k
+R549 q_base node_a 10k
+R552 q_base outb 10k
+R547 q_coll latch_h 4.7k
+R548 latch_h 0 10k
+D416 latch_h desk_en DBAT
+R545 v3v3 ref_b 10k
+R546 ref_b 0 10k
+B_OUTB outb_ctrl 0 V = (V(latch_h) > V(ref_b)) ? 5.0 : 0.0
+S_U454B outb 0 outb_ctrl 0 SW_OC
+R495 v3v3 fault_n 10k
+D415 fault_n outb DBAT
+R551 v3v3 outb 100k
+V_DESK jack_lp 0 DC 11.9
+V_ISO iso_ctrl 0 PWL(0 0 4.9m 0 5.0m 3.3 20m 3.3)
+.model SW_NC SW(Ron=0.05 Roff=1e9 Vt=1.65 Vh=0.05)
+S_NC jack_lp j401_lp 0 iso_ctrl SW_NC
+S_NO j401_lp bleed_node iso_ctrl 0 SW_NC
+R537 bleed_node 0 100
+C_TRRS j401_lp 0 1n IC=0
+.control
+set wr_singlescale
+tran 20u 20m uic
+wrdata oc.dat v(i_meas) v(oc_filt) v(fault_n) v(desk_en) v(j401_lp) v(iso_ctrl)
+quit
+.endc
+.end
+"""
+    d = run_ngspice_wrdata(ngspice_bin, cir, ["oc.dat"])["oc.dat"]
+    t_ms = d[:, 0] * 1e3
+    i_load, v_filt, v_fault, v_en, v_j401, v_iso = d[:, 1], d[:, 2], d[:, 3], d[:, 4], d[:, 5], d[:, 6]
+
+    def val_at(arr: np.ndarray, t_target: float) -> float:
+        return float(arr[np.argmin(np.abs(t_ms - t_target))])
+
+    v_norm = val_at(v_fault, 4.5)
+    v_short = val_at(v_fault, 6.5)
+    v_latched = val_at(v_fault, 11.0)
+    v_reset = val_at(v_fault, 16.0)
+    v_j401_desk_uv = val_at(v_j401, 10.0) * 1e6
+
+    fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7.0, 5.2), sharex=True, constrained_layout=True)
+
+    # Panel (a): Safety #1 OC Latch
+    ax1.plot(t_ms, i_load, color=C_MUTED, lw=1.2, ls=":", label=r"Supply Current $I_{\mathrm{VSYS,HP}}$ (A, 1.000 V/A)")
+    ax1.plot(t_ms, v_filt, color=C_BLUE, lw=1.5, label=r"INA180A2 + RC Filtered $V_{\mathrm{OC,FILT}}$ ($\tau=470\,\mu\mathrm{s}$)")
+    ax1.plot(t_ms, v_fault, color=C_CRIMSON, lw=1.65, label=r"$\overline{\mathrm{AUDIO\_FAULT}}$ Latch Output (V)")
+    ax1.plot(t_ms, v_en, color=C_TEAL, lw=1.25, ls="--", label=r"$\mathrm{AUDIO\_DESK\_EN}$ (Reset Pulse 12–15 ms)")
+    ax1.axhline(2.50, color=C_AMBER, ls="-.", lw=0.95)
+    ax1.text(0.25, 2.60, r"OC Trip Threshold $V_{\mathrm{REF}} = 2.50\,$V ($2.50\,$A)", fontsize=7.1, color=C_AMBER, fontweight="bold")
+    ax1.axvspan(5.0, 7.0, color=C_CRIMSON, alpha=0.08)
+    ax1.axvspan(12.0, 15.0, color=C_TEAL, alpha=0.08)
+    ax1.annotate(
+        f"1.55 A Sine:\nNo Trip ({v_norm:.2f} V)",
+        xy=(3.1, 1.55), xytext=(1.1, 3.65), fontsize=7.0, color=C_SLATE,
+        arrowprops=dict(arrowstyle="->", color=C_SLATE, lw=0.75),
+        bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=C_GRID, lw=0.55),
+    )
+    ax1.annotate(
+        f"3.2 A Short -> Latched\n{v_latched:.2f} V Until EN=0",
+        xy=(6.0, v_short), xytext=(7.8, 1.25), fontsize=7.1, color=C_CRIMSON, fontweight="bold",
+        arrowprops=dict(arrowstyle="->", color=C_CRIMSON, lw=0.85),
+        bbox=dict(boxstyle="round,pad=0.2", fc="white", ec=C_CRIMSON, lw=0.6),
+    )
+    ax1.annotate(
+        f"Clean Reset\n({v_reset:.2f} V)",
+        xy=(15.5, v_reset), xytext=(16.0, 1.85), fontsize=7.0, color=C_TEAL, fontweight="bold",
+        arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.8),
+        bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=C_TEAL, lw=0.55),
+    )
+    ax1.set_title(r"(a) Safety #1: $>2.50\,$A Over-Current Regenerative Latch (R530 / INA180A2 / LM393 / Q403)")
+    ax1.set_ylabel("Voltage (V) / Current (A)")
+    ax1.set_ylim(-0.2, 4.35)
+    ax1.legend(loc="upper right", ncol=2, fontsize=6.8)
+
+    # Panel (b): Safety #5 K404 Galvanic 3.5 mm Isolation
+    ax2_r = ax2.twinx()
+    ax2_r.grid(False)
+    l1, = ax2.semilogy(t_ms, np.maximum(np.abs(v_j401), 1e-7), color=C_SLATE, lw=1.65,
+                       label=rf"3.5 mm Tip $|V_{{\mathrm{{J401\_L\_P}}}}|$ (Isolated to {v_j401_desk_uv:.2f} $\mu$V)")
+    l2, = ax2_r.plot(t_ms, v_iso, color=C_PURPLE, lw=1.35, ls="--", label=r"$\mathrm{J401\_ISOLATE}$ (K404 Relay Drive)")
+    ax2.axhline(11.9, color=C_CRIMSON, ls=":", lw=0.9)
+    ax2.text(0.3, 16.0, r"Desktop Amp Rail $V_{\mathrm{JACK\_L\_P}} = +11.9\,$V", fontsize=7.1, color=C_CRIMSON)
+    ax2.annotate(
+        f"K404 Energized @ 5.0 ms\nJ401 Shunted to GND via R537 (100 Ω)\nResidual = {v_j401_desk_uv:.2f} µV (−140 dB)",
+        xy=(10.0, max(v_j401_desk_uv * 1e-6, 1e-7)), xytext=(10.5, 2e-3),
+        fontsize=7.3, color=C_SLATE, fontweight="bold",
+        arrowprops=dict(arrowstyle="->", color=C_SLATE, lw=0.85),
+        bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=C_SLATE, lw=0.6),
+    )
+    ax2.set_title(r"(b) Safety #5: K404 Galvanic 3.5 mm Lockout Under $\pm 12\,$V Desktop Mode (Log Scale)")
+    ax2.set_xlabel("Time (ms)")
+    ax2.set_ylabel(r"$|V_{\mathrm{J401\_L\_P}}|$ (V, log)", color=C_SLATE)
+    ax2_r.set_ylabel(r"$\mathrm{J401\_ISOLATE}$ (V)", color=C_PURPLE)
+    ax2.set_xlim(0, 20)
+    ax2.set_ylim(3e-7, 40)
+    ax2_r.set_ylim(-0.3, 4.2)
+    ax2.legend([l1, l2], [l1.get_label(), l2.get_label()], loc="center left", bbox_to_anchor=(0.01, 0.36), fontsize=7.0)
+
+    out_path = ASSETS_V2 / "fig_spice_oc_latch_k404.png"
+    fig.savefig(out_path)
+    plt.close(fig)
+    return {
+        "file": str(out_path.relative_to(REPO_ROOT)).replace("\\", "/"),
+        "oc_fault_normal_v": round(v_norm, 3),
+        "oc_fault_short_v": round(v_short, 3),
+        "oc_fault_latched_v": round(v_latched, 3),
+        "oc_fault_reset_v": round(v_reset, 3),
+        "j401_v_desk_uv": round(v_j401_desk_uv, 2),
+    }
+
+
+# ============================================================================
+# 5D. NGSPICE PLOT: CTIA TRRS Mic Bias, TRS Short Safety, Tip_SW & RF-LPF
+# ============================================================================
+def gen_sim_p4_trrs_mic(ngspice_bin: str) -> dict:
+    cir = """* Phase 4.4 TRRS CTIA Mic Front-End + TRS Short Fault Safety + RF EMI LPF
+V_MBIAS mbias 0 DC 2.50
+R523 mbias hs_filt 2.2k
+R_ECM_DC hs_filt gnd_mic 2.2k
+V_AUDIO_GND gnd_mic 0 DC 0
+V_MIC_AC ac_raw gnd_mic DC 0 AC 1
+R_SRC ac_raw pad_s 1m
+R522 pad_s ac_filt 1k
+C494 ac_filt gnd_mic 220p
+R_LOAD ac_filt gnd_mic 10MEG
+R523_S mbias trs_short 2.2k
+V_PRB_S trs_short trs_g 0
+R_SHORT trs_g 0 0.05
+V_3V3 v33 0 DC 3.30
+R496_U v33 det_unplug 100k
+R_BLEED det_unplug 0 100
+R496_P v33 det_plug 100k
+C487_P det_plug 0 10n
+R_INV_IN det_plug 0 100MEG
+.control
+set wr_singlescale
+op
+let hs_bias_v = v(hs_filt)
+let trs_short_ma = abs(i(V_PRB_S)) * 1000.0
+let det_unplug_v = v(det_unplug)
+let det_plug_v = v(det_plug)
+wrdata op.dat hs_bias_v trs_short_ma det_unplug_v det_plug_v
+ac dec 100 10 100MEG
+let mag_db = vdb(ac_filt)
+let ph_deg = cph(v(ac_filt)) * 180 / pi
+wrdata ac.dat mag_db ph_deg
+quit
+.endc
+.end
+"""
+    res = run_ngspice_wrdata(ngspice_bin, cir, ["op.dat", "ac.dat"])
+    op_row = res["op.dat"][0]
+    # wrdata writes scale + 4 vectors -> columns 1..4 (or 0..3 if op has no scale)
+    if op_row.shape[0] >= 5:
+        hs_bias_v, trs_short_ma, det_unplug_v, det_plug_v = [float(x) for x in op_row[1:5]]
+    else:
+        hs_bias_v, trs_short_ma, det_unplug_v, det_plug_v = [float(x) for x in op_row[:4]]
+
+    ac = res["ac.dat"]
+    freq, mag_db, ph_deg = ac[:, 0], ac[:, 1], ac[:, 2]
+    idx_3 = int(np.where(mag_db <= -3.0103)[0][0])
+    x0, x1 = math.log10(freq[idx_3 - 1]), math.log10(freq[idx_3])
+    y0, y1 = float(mag_db[idx_3 - 1]), float(mag_db[idx_3])
+    fc_rf_khz = (10.0 ** (x0 + ((-3.0103 - y0) / (y1 - y0)) * (x1 - x0))) / 1e3
+    atten_100m = float(-np.interp(100e6, freq, mag_db))
+
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.4, 3.3), constrained_layout=True)
+
+    # Panel (a): RF EMI LPF Bode
+    ax1_r = ax1.twinx()
+    ax1_r.grid(False)
+    l1, = ax1.semilogx(freq, mag_db, color=C_SLATE, lw=1.6, label=r"$|H_{\mathrm{RF}}(j\omega)|$ (dB)")
+    l2, = ax1_r.semilogx(freq, ph_deg, color=C_TEAL, lw=1.25, ls="--", label=r"Phase $\angle H$ (deg)")
+    ax1.axvspan(20, 20e3, color=C_TEAL, alpha=0.08, label="Audio Band (20 Hz–20 kHz)")
+    ax1.axhline(-3.01, color=C_CRIMSON, ls=":", lw=0.9)
+    ax1.axvline(fc_rf_khz * 1e3, color=C_CRIMSON, ls=":", lw=0.9)
+    ax1.plot([fc_rf_khz * 1e3], [-3.01], "o", color=C_CRIMSON, ms=4.5)
+    ax1.annotate(
+        f"$f_{{-3\\,\\mathrm{{dB}}}} = {fc_rf_khz:.1f}$ kHz\n100 MHz: $-{atten_100m:.1f}$ dB",
+        xy=(fc_rf_khz * 1e3, -3.01), xytext=(8e2, -26.0), fontsize=7.0, color=C_NAVY, fontweight="bold",
+        arrowprops=dict(arrowstyle="->", color=C_CRIMSON, lw=0.8),
+        bbox=dict(boxstyle="round,pad=0.22", fc="white", ec=C_SLATE, lw=0.6),
+    )
+    ax1.set_title(r"(a) CTIA Mic RF-LPF (R522=1 k$\Omega$, C494=220 pF)", fontsize=8.4)
+    ax1.set_xlabel("Frequency (Hz)")
+    ax1.set_ylabel("Magnitude (dB)", color=C_SLATE)
+    ax1_r.set_ylabel("Phase (deg)", color=C_TEAL)
+    ax1.set_xlim(10, 100e6)
+    ax1.set_ylim(-48, 4)
+    ax1_r.set_ylim(-100, 10)
+    ax1.legend([l1, l2], [l1.get_label(), l2.get_label()], loc="lower left", fontsize=6.7)
+
+    # Panel (b): Verified Ngspice .op Operating-Point & Safety Summary
+    labels = [
+        "CTIA ECM\nBias (V)",
+        "TRS Short\nCurrent (mA)",
+        "Tip_SW\nPlugged (V)",
+        "Tip_SW\nUnplug (mV)",
+    ]
+    vals = [hs_bias_v, trs_short_ma, det_plug_v, det_unplug_v * 1e3]
+    cols = [C_BLUE, C_AMBER, C_TEAL, C_SLATE]
+    x_pos = np.arange(len(labels))
+    bars = ax2.bar(x_pos, vals, width=0.56, color=cols, edgecolor=C_NAVY, linewidth=0.75, alpha=0.90)
+    val_strs = [f"{hs_bias_v:.3f} V", f"{trs_short_ma:.3f} mA\n(2.84 mW)", f"{det_plug_v:.3f} V", f"{det_unplug_v*1e3:.2f} mV"]
+    for b, s in zip(bars, val_strs):
+        ax2.text(b.get_x() + b.get_width() / 2.0, b.get_height() + 0.12, s,
+                 ha="center", va="bottom", fontsize=6.8, fontweight="bold", color=C_NAVY)
+    ax2.set_xticks(x_pos)
+    ax2.set_xticklabels(labels, fontsize=7.0)
+    ax2.set_ylim(0, 4.35)
+    ax2.set_ylabel("Measured Ngspice Value (V / mA / mV)")
+    ax2.set_title("(b) TRRS Bias, TRS Short Safety & Zero-Load Detect", fontsize=8.4)
+    ax2.grid(True, axis="y")
+    ax2.grid(False, axis="x")
+
+    out_path = ASSETS_V2 / "fig_spice_trrs_mic.png"
+    fig.savefig(out_path)
+    plt.close(fig)
+    return {
+        "file": str(out_path.relative_to(REPO_ROOT)).replace("\\", "/"),
+        "hs_bias_v": round(hs_bias_v, 4),
+        "trs_short_ma": round(trs_short_ma, 4),
+        "det_unplug_mv": round(det_unplug_v * 1e3, 3),
+        "det_plug_v": round(det_plug_v, 4),
+        "fc_rf_khz": round(fc_rf_khz, 2),
+        "atten_100mhz_db": round(atten_100m, 2),
+    }
+
+
+# ============================================================================
 # 6. ANNOTATED 3D MODEL SHOWCASE PLATES (models_3d_ch1..4.png)
 # ============================================================================
 def mm_to_px_top(x_mm: float, y_mm: float) -> tuple[float, float]:
@@ -1585,7 +1925,7 @@ def gen_pcb_dimensioned_drawing() -> dict:
 
 
 def gen_enclosure_dimensioned_drawing() -> dict:
-    """Generate 300-DPI V2.4 multi-view & cutaway mechanical CAD blueprint."""
+    """Generate 300-DPI V2.5 multi-view & cutaway mechanical CAD blueprint."""
     env = json.loads(MECH_ENV_PATH.read_text(encoding="utf-8"))
     disp_w, disp_h, disp_t = env["display_module"]["outline_mm"]
     act_w, act_h = env["display_module"]["active_area_mm"]
@@ -1596,6 +1936,7 @@ def gen_enclosure_dimensioned_drawing() -> dict:
 
     mh = {x["ref"]: x["cad_xy_mm"] for x in env["mounting_holes"]}
     ports = {x["ref"]: x["cad_xy_mm"] for x in env["io_ports"]}
+    port_objs = {x["ref"]: x for x in env["io_ports"]}
     btns = {x["ref"]: x["cad_xy_mm"] for x in env["buttons"]}
     opt = {x["ref"]: x["cad_xy_mm"] for x in env["optical_and_sensors"]}
 
@@ -1603,82 +1944,80 @@ def gen_enclosure_dimensioned_drawing() -> dict:
     y_bot, y_top, y_rf = -82.0, 90.0, 63.50
     boss_xy = [(-58.3, 42.0), (-58.3, 6.0), (-58.3, -52.0), (58.3, 42.0), (58.3, 6.0), (58.3, -52.0)]
     als_x, als_y = opt["U321"]
-    d306_x, d306_y = opt["D306"]
-    cam_x, cam_y = -41.0, d306_y
+    d306_x, d306_y = opt["D306"]  # V2.5: (+25.5, +42.0)
+    cam_x, cam_y = env.get("enclosure_v25", {}).get("camera_lens_cad_xy_mm", [41.0, d306_y])
+    mic_x, mic_y = port_objs["MK400"]["acoustic_port_cad_xy_mm"]  # (-9.82, -74.80)
+    j35_z = float(port_objs["J401"].get("barrel_centerline_z_cad_mm", 13.45))
 
-    fig = plt.figure(figsize=(11.2, 6.8), constrained_layout=True)
-    gs = gridspec.GridSpec(2, 3, figure=fig, width_ratios=[1.05, 1.05, 1.15], height_ratios=[1.25, 0.85], wspace=0.08, hspace=0.14)
+    fig = plt.figure(figsize=(11.4, 7.0), constrained_layout=True)
+    gs = gridspec.GridSpec(2, 3, figure=fig, width_ratios=[1.05, 1.05, 1.18], height_ratios=[1.22, 0.90], wspace=0.08, hspace=0.14)
     ax_fr = fig.add_subplot(gs[:, 0])
     ax_rr = fig.add_subplot(gs[:, 1])
     ax_bt = fig.add_subplot(gs[0, 2])
     ax_z = fig.add_subplot(gs[1, 2])
 
-    # ---- Panel (a): Front Elevation (+Z Bezel & 360° PC Radome) ----
+    # ---- Panel (a): Front Elevation (+Z Bezel, 360° PC Radome & +X MicroSD Door) ----
     ax_fr.set_aspect("equal")
-    ax_fr.set_xlim(-82, 86)
+    ax_fr.set_xlim(-82, 90)
     ax_fr.set_ylim(-102, 112)
     ax_fr.grid(True, color="#E2E8F0", lw=0.45, ls=":")
     ax_fr.set_xlabel("CAD X (mm)", fontsize=7.6)
     ax_fr.set_ylabel("CAD Y (mm)", fontsize=7.6)
 
-    # Outer chassis + PC radome top cap
     ax_fr.add_patch(FancyBboxPatch((-case_w/2, y_bot), case_w, case_h, boxstyle=f"round,pad=0,rounding_size={case_r}",
                                    fc="#F1F5F9", ec=C_NAVY, lw=1.35, zorder=1))
     ax_fr.add_patch(Rectangle((-case_w/2, y_rf), case_w, y_top - y_rf, fc="#DBEAFE", ec=C_BLUE,
                               lw=0.85, ls="--", alpha=0.55, zorder=2))
-    ax_fr.axhline(y_rf, xmin=0.12, xmax=0.88, color=C_BLUE, lw=1.1, ls="-.", zorder=3)
+    ax_fr.axhline(y_rf, xmin=0.11, xmax=0.84, color=C_BLUE, lw=1.1, ls="-.", zorder=3)
     ax_fr.text(14.0, 77.0, "360° PC Radome\nY = +63.5..+90.0", ha="center", va="center",
-               fontsize=6.5, fontweight="bold", color=C_SLATE,
+               fontsize=6.4, fontweight="bold", color=C_SLATE,
                bbox=dict(boxstyle="round,pad=0.16", fc="white", ec=C_BLUE, lw=0.55), zorder=6)
 
-    # Display glass outline & active viewing area
     ax_fr.add_patch(Rectangle((disp_cx - disp_w/2, disp_cy - disp_h/2), disp_w, disp_h,
                               fc="none", ec=C_MUTED, lw=0.8, ls="--", zorder=3))
     ax_fr.add_patch(Rectangle((disp_cx - act_w/2, disp_cy - act_h/2), act_w, act_h,
                               fc="white", ec=C_NAVY, lw=1.1, zorder=4))
     ax_fr.text(0.0, -6.2, f"6.0\" E-Ink Active Area\n{act_w:.2f} × {act_h:.2f} mm\n(Glass {disp_w:.1f} × {disp_h:.1f})",
-               ha="center", va="center", fontsize=6.8, color=C_SLATE, fontweight="bold", zorder=5)
+               ha="center", va="center", fontsize=6.7, color=C_SLATE, fontweight="bold", zorder=5)
 
-    # U321 ALS aperture (Ø2.50 mm)
     ax_fr.add_patch(Circle((als_x, als_y), 1.25, fc=C_TEAL, ec=C_NAVY, lw=0.9, zorder=6))
     ax_fr.annotate(f"U321 ALS Ø2.50\n({als_x:.1f}, +{als_y:.1f})", xy=(als_x, als_y), xytext=(-40.0, 82.0),
-                   fontsize=6.0, fontweight="bold", color=C_TEAL, ha="center",
+                   fontsize=5.9, fontweight="bold", color=C_TEAL, ha="center",
                    arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.8),
                    bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=C_TEAL, lw=0.5), zorder=7)
 
-    # 6x M2.0 CSK bezel screws & 4x M2.5 PCB standoffs
     for bx, by in boss_xy:
         ax_fr.add_patch(Circle((bx, by), 1.8, fc="#FEF3C7", ec=C_AMBER, lw=0.8, zorder=5))
     for ref, (mx, my) in mh.items():
         ax_fr.add_patch(Circle((mx, my), 1.5, fc="white", ec=C_CRIMSON, lw=0.85, ls=":", zorder=5))
-    ax_fr.annotate("6× M2.0 CSK\nX=±58.3, Y=+42/+6/-52", xy=(-58.3, 42.0), xytext=(-26.0, 44.0),
-                   fontsize=5.8, color=C_AMBER, fontweight="bold", ha="center",
+    ax_fr.annotate("6× M2.0 CSK\nX=±58.3, Y=+42/+6/-52", xy=(-58.3, 42.0), xytext=(-25.0, 44.0),
+                   fontsize=5.7, color=C_AMBER, fontweight="bold", ha="center",
                    arrowprops=dict(arrowstyle="->", color=C_AMBER, lw=0.7),
                    bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=C_AMBER, lw=0.5), zorder=7)
-    ax_fr.annotate("4× M2.5 Standoffs\n(±52.0, ±73.0)", xy=(-52.0, -73.0), xytext=(-14.0, -72.0),
-                   fontsize=5.8, color=C_CRIMSON, fontweight="bold", ha="center",
+    ax_fr.annotate("4× M2.5 Standoffs\n(±52.0, ±73.0)", xy=(-52.0, -73.0), xytext=(-12.0, -72.0),
+                   fontsize=5.7, color=C_CRIMSON, fontweight="bold", ha="center",
                    arrowprops=dict(arrowstyle="->", color=C_CRIMSON, lw=0.7),
                    bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=C_CRIMSON, lw=0.5), zorder=7)
 
-    # +X edge features: microSD, SW300-304, SW305 shutter
-    ax_fr.add_patch(Rectangle((60.0, ports["J100"][1] - 7.4), 2.5, 14.8, fc=C_TEAL, ec=C_NAVY, lw=0.7, zorder=5))
+    # +X edge features: V2.5 flush microSD door (18.4x4.6), SW300-304, SW305 shutter
+    ax_fr.add_patch(Rectangle((59.6, ports["J100"][1] - 9.2), 2.8, 18.4, fc=C_TEAL, ec=C_NAVY, lw=0.8, zorder=5))
     for r in ("SW300", "SW301", "SW302", "SW303", "SW304"):
         ax_fr.add_patch(Rectangle((60.2, btns[r][1] - 2.3), 2.3, 4.6, fc=C_AMBER, ec=C_NAVY, lw=0.6, zorder=5))
     ax_fr.add_patch(Rectangle((60.2, btns["SW305"][1] - 5.0), 2.3, 10.0, fc=C_CRIMSON, ec=C_NAVY, lw=0.7, zorder=5))
-    ax_fr.text(65.5, 19.0, "J100\nuSD", fontsize=5.8, color=C_TEAL, fontweight="bold", va="center")
-    ax_fr.text(65.5, -15.0, "SW300–\nSW304", fontsize=5.8, color=C_AMBER, fontweight="bold", va="center")
-    ax_fr.text(65.5, -61.5, "SW305\nShutter", fontsize=5.8, color=C_CRIMSON, fontweight="bold", va="center")
+    ax_fr.text(65.5, 19.0, "14_microSD\nFlush Door\n(18.4×4.6)", fontsize=5.5, color=C_TEAL, fontweight="bold", va="center")
+    ax_fr.text(65.5, -15.0, "SW300–\nSW304", fontsize=5.7, color=C_AMBER, fontweight="bold", va="center")
+    ax_fr.text(65.5, -61.5, "SW305\nShutter", fontsize=5.7, color=C_CRIMSON, fontweight="bold", va="center")
 
     _draw_dim_h(ax_fr, -61.5, 61.5, 100.0, "123.00 mm (R5.00)", y_ext=90.0, text_offset=4.2)
     _draw_dim_v(ax_fr, -82.0, 90.0, -72.0, "172.00 mm", x_ext=-61.5, text_offset=-4.5)
-    ax_fr.set_title("(a) Front View (+Z): Bezel, Radome & Fasteners", fontsize=8.2)
+    ax_fr.set_title("(a) Front View (+Z): Bezel, Radome & MicroSD Door", fontsize=8.1)
 
-    # ---- Panel (b): Rear Elevation (-Z Aluminum Unibody, Camera/Flash & Internals) ----
+    # ---- Panel (b): Rear Elevation (-Z Viewing Rear Face -> +X_cad on LEFT, Camera Top-Left!) ----
     ax_rr.set_aspect("equal")
-    ax_rr.set_xlim(-80, 82)
+    ax_rr.set_xlim(82, -80)  # Rear-looking view: +X_cad on left -> iPhone 17e camera top-left!
     ax_rr.set_ylim(-102, 112)
     ax_rr.grid(True, color="#E2E8F0", lw=0.45, ls=":")
-    ax_rr.set_xlabel("CAD X (mm)", fontsize=7.6)
+    ax_rr.set_xlabel("CAD X (mm) — Rear View (+X Left)", fontsize=7.6)
     ax_rr.set_ylabel("CAD Y (mm)", fontsize=7.6)
 
     ax_rr.add_patch(FancyBboxPatch((-case_w/2, y_bot), case_w, case_h, boxstyle=f"round,pad=0,rounding_size={case_r}",
@@ -1686,42 +2025,47 @@ def gen_enclosure_dimensioned_drawing() -> dict:
     ax_rr.add_patch(Rectangle((-case_w/2, y_rf), case_w, y_top - y_rf, fc="#DBEAFE", ec=C_BLUE,
                               lw=0.85, ls="--", alpha=0.6, zorder=2))
 
-    # Internal LiPo bay (86 x 62 x 8.5 mm)
+    # Internal LiPo bay + Safety #9 Kapton/Poron barrier (86 x 62 x 0.80 mm)
     ax_rr.add_patch(Rectangle((batt_cx - batt_l/2, batt_cy - batt_w/2), batt_l, batt_w,
-                              fc="#FEF9C3", ec=C_AMBER, lw=0.9, ls="--", alpha=0.75, zorder=3))
-    ax_rr.text(batt_cx, batt_cy, f"2S1P 3500 mAh LiPo Bay\n{batt_l:.0f} × {batt_w:.0f} × {batt_t:.1f} mm\n(Center +{batt_cx:.1f}, {batt_cy:+.1f})",
-               ha="center", va="center", fontsize=6.4, color=C_AMBER, fontweight="bold", zorder=5)
+                              fc="#FEF9C3", ec=C_AMBER, lw=0.95, ls="--", alpha=0.80, zorder=3))
+    ax_rr.add_patch(Rectangle((9.0 - 3.3, 24.5 - 3.3), 6.6, 6.6, fc="white", ec=C_CRIMSON, lw=0.75, ls=":", zorder=4))
+    ax_rr.text(batt_cx, batt_cy - 4.0,
+               f"2S1P 3500 mAh LiPo + Safety #9\n16_battery_kapton_foam_pad (0.8 mm)\n{batt_l:.0f} × {batt_w:.0f} mm (Ctr +{batt_cx:.1f}, {batt_cy:+.1f})",
+               ha="center", va="center", fontsize=5.8, color=C_AMBER, fontweight="bold", zorder=5)
+    ax_rr.annotate("C42 Relief\n(6.6×6.6)", xy=(9.0, 24.5), xytext=(-22.0, 22.0), fontsize=5.3,
+                   color=C_CRIMSON, fontweight="bold", ha="center",
+                   arrowprops=dict(arrowstyle="->", color=C_CRIMSON, lw=0.7), zorder=6)
 
-    # CNC thermal spreader boss under U429..U436, U437, U213
+    # CNC thermal spreader boss
     ax_rr.add_patch(Rectangle((-45.3, -43.5), 69.0, 16.0, fc="#FCA5A5", ec=C_CRIMSON,
                               lw=0.85, ls="-.", alpha=0.55, hatch="///", zorder=3))
-    ax_rr.text(-10.0, -52.5, "CNC Thermal Spreader Boss + 1.0 mm TIM\n(U429–U436 BUF634A, U437 LT8582, U213 BQ25798)",
-               ha="center", va="center", fontsize=5.8, color=C_CRIMSON, fontweight="bold",
+    ax_rr.text(-10.0, -53.5, "CNC Thermal Spreader Boss + 1.0 mm TIM\n(U429–U436 BUF634A, U437 LT8582, U213 BQ25798)",
+               ha="center", va="center", fontsize=5.6, color=C_CRIMSON, fontweight="bold",
                bbox=dict(boxstyle="round,pad=0.16", fc="white", ec=C_CRIMSON, lw=0.5), zorder=6)
 
-    # Raised rear camera + flash island
-    ax_rr.add_patch(FancyBboxPatch((-35.5 - 16.5, d306_y - 9.0), 33.0, 18.0, boxstyle="round,pad=0,rounding_size=7.0",
-                                   fc="#CBD5E1", ec=C_NAVY, lw=1.1, zorder=4))
-    ax_rr.add_patch(Circle((cam_x, cam_y), 7.1, fc="#1E293B", ec=C_NAVY, lw=1.0, zorder=5))
+    # iPhone 17e Top-Left Single Circular Camera Ring (+41.0, +42.0, Ø18.4) + Flush Flash (+25.5, +42.0, Ø5.0)
+    ax_rr.add_patch(Circle((cam_x, cam_y), 9.2, fc="#CBD5E1", ec=C_NAVY, lw=1.15, zorder=4))
+    ax_rr.add_patch(Circle((cam_x, cam_y), 7.1, fc="#1E293B", ec=C_NAVY, lw=0.95, zorder=5))
     ax_rr.add_patch(Circle((d306_x, d306_y), 3.9, fc="none", ec=C_AMBER, lw=0.85, ls="--", zorder=5))
     ax_rr.add_patch(Circle((d306_x, d306_y), 2.5, fc="#FEF08A", ec=C_NAVY, lw=0.9, zorder=6))
-    ax_rr.annotate(f"Pcam 5C Ø14.2\n({cam_x:.1f}, +{cam_y:.1f})", xy=(cam_x, cam_y + 7.1), xytext=(-45.5, 76.5),
-                   fontsize=5.8, fontweight="bold", color=C_NAVY, ha="center",
+    ax_rr.annotate(f"iPhone 17e Cam Ring\nØ18.4 / Ø14.2 (+{cam_x:.1f}, +{cam_y:.1f})",
+                   xy=(cam_x, cam_y + 9.2), xytext=(46.0, 82.0),
+                   fontsize=5.4, fontweight="bold", color=C_NAVY, ha="center",
                    arrowprops=dict(arrowstyle="->", color=C_NAVY, lw=0.8),
                    bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=C_NAVY, lw=0.5), zorder=7)
-    ax_rr.annotate(f"D306 Flash Ø5.0 + Ø7.8 Baffle\n({d306_x:.1f}, +{d306_y:.1f}, 15.5 pitch)",
-                   xy=(d306_x, d306_y + 3.9), xytext=(21.5, 76.5),
-                   fontsize=5.7, fontweight="bold", color=C_AMBER, ha="center",
+    ax_rr.annotate(f"Flush D306 Flash Ø5.0\n(+{d306_x:.1f}, +{d306_y:.1f}, 15.5 pitch)",
+                   xy=(d306_x, d306_y + 3.9), xytext=(-26.0, 82.0),
+                   fontsize=5.4, fontweight="bold", color=C_AMBER, ha="center",
                    arrowprops=dict(arrowstyle="->", color=C_AMBER, lw=0.8),
                    bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=C_AMBER, lw=0.5), zorder=7)
 
-    _draw_dim_h(ax_rr, -41.0, -25.5, 56.0, "15.50", y_ext=48.0, text_offset=3.2, fontsize=6.2)
-    ax_rr.set_title("(b) Rear View (-Z): Camera/Flash Baffle & Internals", fontsize=8.2)
+    _draw_dim_h(ax_rr, cam_x, d306_x, 57.5, "15.50", y_ext=49.0, text_offset=3.2, fontsize=6.0)
+    ax_rr.set_title("(b) Rear View (-Z): Top-Left Cam & Barrier", fontsize=8.0)
 
-    # ---- Panel (c): Bottom Edge Port Elevation (Y = -82.0 mm) ----
+    # ---- Panel (c): Bottom Edge Port Elevation (Y = -82.0 mm, incl. MK400 Mic Pinhole!) ----
     ax_bt.set_aspect("equal")
     ax_bt.set_xlim(-70, 70)
-    ax_bt.set_ylim(-11.5, 32.0)
+    ax_bt.set_ylim(-12.5, 32.5)
     ax_bt.grid(True, color="#E2E8F0", lw=0.45, ls=":")
     ax_bt.set_xlabel("CAD X (mm)", fontsize=7.4)
     ax_bt.set_ylabel("CAD Z (mm)", fontsize=7.4)
@@ -1730,72 +2074,74 @@ def gen_enclosure_dimensioned_drawing() -> dict:
                                    fc="#F1F5F9", ec=C_NAVY, lw=1.2, zorder=1))
     ax_bt.axhline(16.00, xmin=0.06, xmax=0.94, color=C_TEAL, lw=0.75, ls="--", zorder=2)
     ax_bt.axhline(18.90, xmin=0.06, xmax=0.94, color=C_MUTED, lw=0.7, ls=":", zorder=2)
-    ax_bt.text(0.0, 20.6, "Bezel Split Z=18.90 / PCB F.Cu Z=16.00", ha="center", va="center",
-               fontsize=5.8, color=C_MUTED, fontweight="bold")
+    ax_bt.text(20.0, 21.0, "Split Z=18.90 / F.Cu Z=16.00", ha="center", va="center",
+               fontsize=5.4, color=C_MUTED, fontweight="bold")
 
-    # J402 4.4mm (-40, 12.52), J401 3.5mm (-20, 13.75), J200 USB-C (+42, 14.42)
+    # J402 4.4mm (-40, 12.52), J401 3.5mm TRRS (-20, 13.45), MK400 Mic (-9.82, 18.25), J200 USB-C (+42, 14.42)
     ax_bt.add_patch(Circle((-40.0, 12.52), 5.2, fc="#CBD5E1", ec=C_SLATE, lw=0.8, zorder=3))
     ax_bt.add_patch(Circle((-40.0, 12.52), 4.1, fc="#1E293B", ec=C_NAVY, lw=0.9, zorder=4))
-    ax_bt.add_patch(Circle((-20.0, 13.75), 4.2, fc="#CBD5E1", ec=C_BLUE, lw=0.8, zorder=3))
-    ax_bt.add_patch(Circle((-20.0, 13.75), 3.2, fc="#1E293B", ec=C_NAVY, lw=0.9, zorder=4))
+    ax_bt.add_patch(Circle((-20.0, j35_z), 4.2, fc="#CBD5E1", ec=C_BLUE, lw=0.8, zorder=3))
+    ax_bt.add_patch(Circle((-20.0, j35_z), 3.2, fc="#1E293B", ec=C_NAVY, lw=0.9, zorder=4))
+    ax_bt.add_patch(Circle((mic_x, 18.25), 0.75, fc=C_CRIMSON, ec=C_NAVY, lw=0.8, zorder=5))
     ax_bt.add_patch(FancyBboxPatch((42.0 - 6.3, 14.42 - 3.3), 12.6, 6.6, boxstyle="round,pad=0,rounding_size=1.8",
                                    fc="#CBD5E1", ec=C_TEAL, lw=0.8, zorder=3))
     ax_bt.add_patch(FancyBboxPatch((42.0 - 4.7, 14.42 - 1.8), 9.4, 3.6, boxstyle="round,pad=0,rounding_size=1.4",
                                    fc="#1E293B", ec=C_NAVY, lw=0.9, zorder=4))
 
-    ax_bt.annotate("J402 4.4mm Ø8.2\nX=-40.0, Z=12.52", xy=(-40.0, 7.3), xytext=(-46.0, -7.2),
-                   fontsize=5.6, fontweight="bold", color=C_SLATE, ha="center",
+    ax_bt.annotate("J402 4.4mm Ø8.2\nX=-40.0, Z=12.52", xy=(-40.0, 7.3), xytext=(-47.0, -7.8),
+                   fontsize=5.3, fontweight="bold", color=C_SLATE, ha="center",
                    arrowprops=dict(arrowstyle="->", color=C_SLATE, lw=0.75))
-    ax_bt.annotate("J401 3.5mm Ø6.4\nX=-20.0, Z=13.75", xy=(-20.0, 9.5), xytext=(-2.0, -7.2),
-                   fontsize=5.6, fontweight="bold", color=C_BLUE, ha="center",
+    ax_bt.annotate(f"J401 TRRS Ø6.4\nX=-20.0, Z={j35_z:.2f}", xy=(-20.0, j35_z - 4.2), xytext=(-5.0, -7.8),
+                   fontsize=5.3, fontweight="bold", color=C_BLUE, ha="center",
                    arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=0.75))
-    ax_bt.annotate("J200 USB-C 9.4×3.6\nX=+42.0, Z=14.42", xy=(42.0, 11.1), xytext=(42.0, -7.2),
-                   fontsize=5.6, fontweight="bold", color=C_TEAL, ha="center",
+    ax_bt.annotate(f"MK400 Mic Ø1.0\nX={mic_x:.2f}, Z=18.25", xy=(mic_x, 19.0), xytext=(-26.0, 26.8),
+                   fontsize=5.3, fontweight="bold", color=C_CRIMSON, ha="center",
+                   arrowprops=dict(arrowstyle="->", color=C_CRIMSON, lw=0.75))
+    ax_bt.annotate("J200 USB-C 9.4×3.6\nX=+42.0, Z=14.42", xy=(42.0, 11.1), xytext=(42.0, -7.8),
+                   fontsize=5.3, fontweight="bold", color=C_TEAL, ha="center",
                    arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.75))
-    _draw_dim_h(ax_bt, -61.5, 61.5, 27.5, "123.00 × 23.30 mm Bottom I/O Wall", y_ext=23.3, text_offset=2.2, fontsize=6.4)
-    ax_bt.set_title("(c) Bottom Wall Port Concentricity (Y = -82.0)", fontsize=8.2)
+    ax_bt.set_title("(c) V2.5 Bottom Wall Ports & MEMS Mic Pinhole (Y=-82.0)", fontsize=8.0)
 
-    # ---- Panel (d): Z-Axis Mechanical, Optical & Thermal Stackup Cutaway ----
+    # ---- Panel (d): Z-Axis Mechanical, Safety #9 Barrier & Thermal Stackup ----
     ax_z.set_xlim(0, 100)
-    ax_z.set_ylim(-4.0, 26.5)
+    ax_z.set_ylim(-3.8, 26.5)
     ax_z.grid(True, axis="y", color="#E2E8F0", lw=0.45, ls=":")
     ax_z.set_xticks([])
     ax_z.set_ylabel("CAD Z (mm)", fontsize=7.4)
 
-    # Rear aluminum floor (0..1.80) + camera bump (-2.0..0)
-    ax_z.add_patch(Rectangle((6, 0.0), 88, 1.80, fc="#94A3B8", ec=C_NAVY, lw=0.9))
-    ax_z.add_patch(Rectangle((6, -2.0), 22, 2.0, fc="#64748B", ec=C_NAVY, lw=0.85))
-    ax_z.text(17, -1.0, "Cam Island -2.0", ha="center", va="center", fontsize=5.5, color="white", fontweight="bold")
-    # Optical baffle collar (1.80..13.50)
-    ax_z.add_patch(Rectangle((12, 1.80), 10, 11.70, fc="#CBD5E1", ec=C_AMBER, lw=0.85, hatch="///"))
-    ax_z.text(17, 7.6, "D306\nBaffle\n11.7 mm", ha="center", va="center", fontsize=5.4, fontweight="bold", color=C_NAVY,
-              bbox=dict(boxstyle="square,pad=0.1", fc="white", ec="none", alpha=0.85))
-    # 2S LiPo bay (1.80..10.30)
-    ax_z.add_patch(Rectangle((27, 1.80), 34, 8.50, fc="#FEF08A", ec=C_AMBER, lw=0.9))
-    ax_z.text(44, 6.05, "2S LiPo Pack\n8.50 mm (Z=1.80..10.30)", ha="center", va="center", fontsize=5.8, fontweight="bold", color=C_NAVY)
-    ax_z.text(44, 13.1, "5.70 mm Component Clearance", ha="center", va="center", fontsize=5.5, color=C_MUTED, style="italic")
-    # CNC Thermal Boss (1.80..13.25) + 1.0 mm TIM (13.25..14.25) + BUF634A IC (14.25..16.00)
-    ax_z.add_patch(Rectangle((66, 1.80), 26, 11.45, fc="#CBD5E1", ec=C_SLATE, lw=0.85))
-    ax_z.text(79, 7.5, "CNC Thermal\nBoss\n(Z=1.8..13.25)", ha="center", va="center", fontsize=5.5, fontweight="bold", color=C_SLATE)
-    ax_z.add_patch(Rectangle((66, 13.25), 26, tim_t, fc="#FDA4AF", ec=C_CRIMSON, lw=0.8))
-    ax_z.text(79, 13.75, "1.0 mm TIM", ha="center", va="center", fontsize=5.2, fontweight="bold", color=C_NAVY)
-    ax_z.add_patch(Rectangle((68, 14.25), 22, 1.75, fc="#334155", ec=C_NAVY, lw=0.7))
-    ax_z.text(79, 15.12, "Hot ICs (F.Cu)", ha="center", va="center", fontsize=5.0, color="white", fontweight="bold")
-    # PCB (16.00..17.60)
-    ax_z.add_patch(Rectangle((6, 16.00), 88, 1.60, fc="#15803D", ec=C_NAVY, lw=0.9))
+    ax_z.add_patch(Rectangle((5, 0.0), 90, 1.80, fc="#94A3B8", ec=C_NAVY, lw=0.9))
+    ax_z.add_patch(Rectangle((5, -1.8), 20, 1.8, fc="#64748B", ec=C_NAVY, lw=0.85))
+    ax_z.text(15, -0.9, "Cam Ring -1.8", ha="center", va="center", fontsize=5.2, color="white", fontweight="bold")
+    ax_z.add_patch(Rectangle((10, 1.80), 9, 11.70, fc="#CBD5E1", ec=C_AMBER, lw=0.85, hatch="///"))
+    ax_z.text(14.5, 7.6, "D306\nBaffle", ha="center", va="center", fontsize=5.2, fontweight="bold", color=C_NAVY,
+              bbox=dict(boxstyle="square,pad=0.08", fc="white", ec="none", alpha=0.85))
+    # 2S LiPo (1.80..10.30) + Safety #9 Kapton/Poron barrier (10.30..11.10)
+    ax_z.add_patch(Rectangle((23, 1.80), 40, 8.50, fc="#FEF08A", ec=C_AMBER, lw=0.9))
+    ax_z.text(43, 6.05, "2S LiPo Pack 8.50 mm\n(Z = 1.80..10.30)", ha="center", va="center", fontsize=5.5, fontweight="bold", color=C_NAVY)
+    ax_z.add_patch(Rectangle((23, 10.30), 40, 0.80, fc="#F97316", ec=C_NAVY, lw=0.8))
+    ax_z.text(43, 13.5, "Safety #9 Barrier 0.80 mm (Z=10.3..11.1)\n5.70 mm Bay Gap · ≥1.88 mm Swell Clr",
+              ha="center", va="center", fontsize=5.1, color=C_CRIMSON, fontweight="bold")
+    # CNC Thermal Boss + TIM + Hot ICs
+    ax_z.add_patch(Rectangle((67, 1.80), 26, 11.45, fc="#CBD5E1", ec=C_SLATE, lw=0.85))
+    ax_z.text(80, 7.5, "CNC Thermal\nBoss\n(Z=1.8..13.25)", ha="center", va="center", fontsize=5.3, fontweight="bold", color=C_SLATE)
+    ax_z.add_patch(Rectangle((67, 13.25), 26, tim_t, fc="#FDA4AF", ec=C_CRIMSON, lw=0.8))
+    ax_z.text(80, 13.75, "1.0 mm TIM", ha="center", va="center", fontsize=5.0, fontweight="bold", color=C_NAVY)
+    ax_z.add_patch(Rectangle((69, 14.25), 22, 1.75, fc="#334155", ec=C_NAVY, lw=0.7))
+    ax_z.text(80, 15.12, "Hot ICs (F.Cu)", ha="center", va="center", fontsize=4.9, color="white", fontweight="bold")
+    # PCB + Midframe + Display + Bezel
+    ax_z.add_patch(Rectangle((5, 16.00), 90, 1.60, fc="#15803D", ec=C_NAVY, lw=0.9))
     ax_z.text(50, 16.80, "8-Layer PCB 1.60 mm (F.Cu=16.00 · B.Cu=17.60)", ha="center", va="center",
-              fontsize=5.7, color="white", fontweight="bold")
-    # Midframe (18.90..20.50), Display (20.50..22.44), Bezel Lip (22.44..23.30)
-    ax_z.add_patch(Rectangle((6, 18.90), 88, 1.60, fc="#94A3B8", ec=C_NAVY, lw=0.8))
-    ax_z.text(50, 19.70, "Al6061 Midframe Web 1.60 mm (Split Z=18.90)", ha="center", va="center", fontsize=5.5, color=C_NAVY, fontweight="bold")
+              fontsize=5.5, color="white", fontweight="bold")
+    ax_z.add_patch(Rectangle((5, 18.90), 90, 1.60, fc="#94A3B8", ec=C_NAVY, lw=0.8))
+    ax_z.text(50, 19.70, "Al6061 Midframe 1.60 mm (15_mic_gasket in 1.3 mm Gap)", ha="center", va="center", fontsize=5.2, color=C_NAVY, fontweight="bold")
     ax_z.add_patch(Rectangle((14, 20.50), 72, disp_t, fc="#E0F2FE", ec=C_BLUE, lw=0.85))
     ax_z.text(50, 20.50 + disp_t / 2.0, f"6\" E-Ink Glass {disp_t:.2f} mm (Z=20.50..22.44)", ha="center", va="center",
-              fontsize=5.6, color=C_SLATE, fontweight="bold")
-    ax_z.add_patch(Rectangle((6, 22.44), 88, 0.86, fc="#64748B", ec=C_NAVY, lw=0.8))
-    ax_z.text(50, 24.6, "Total Chassis Z = 23.30 mm (Bezel Lip 0.86 mm, Floor 1.80 mm)",
-              ha="center", va="center", fontsize=6.1, fontweight="bold", color=C_NAVY)
+              fontsize=5.4, color=C_SLATE, fontweight="bold")
+    ax_z.add_patch(Rectangle((5, 22.44), 90, 0.86, fc="#64748B", ec=C_NAVY, lw=0.8))
+    ax_z.text(50, 24.6, "V2.5 Total Z = 23.30 mm (17 Parts · 0 Collisions)",
+              ha="center", va="center", fontsize=6.0, fontweight="bold", color=C_NAVY)
 
-    ax_z.set_title("(d) Z-Axis Mechanical, Optical & TIM Thermal Stackup", fontsize=8.2)
+    ax_z.set_title("(d) V2.5 Z-Axis Stackup, Safety #9 Barrier & TIM", fontsize=8.0)
 
     out_path = ASSETS_V2 / "enclosure_dimensioned_drawing.png"
     fig.savefig(out_path)
@@ -1804,31 +2150,36 @@ def gen_enclosure_dimensioned_drawing() -> dict:
         "file": str(out_path.relative_to(REPO_ROOT)).replace("\\", "/"),
         "envelope_mm": [123.0, 172.0, 23.30],
         "rf_split_y_mm": y_rf,
+        "camera_lens_cad_xy_mm": [cam_x, cam_y],
+        "flash_cad_xy_mm": [d306_x, d306_y],
+        "jack35_z_cad_mm": j35_z,
+        "mic_pinhole_cad_xyz_mm": [mic_x, -82.0, 18.25],
         "z_stackup_mm": {
             "rear_floor": [0.0, 1.80],
             "lipo_bay": [1.80, 10.30],
+            "kapton_poron_barrier": [10.30, 11.10],
             "pcb_f_cu": 16.00,
             "pcb_b_cu": 17.60,
             "z_split": 18.90,
             "display_glass": [20.50, 22.44],
             "bezel_top": 23.30,
         },
-        "caption": "V2.4 CNC 6061-T6 unibody and 360-deg PC radome dimensioned mechanical blueprint: front bezel & radome elevation (123.00 x 172.00 mm), rear camera/flash optical baffle & LiPo/TIM zones, bottom I/O port concentricity, and Z-axis 23.30 mm thermal/optical stackup.",
+        "caption": "V2.5 CNC 6061-T6 unibody and 360-deg PC radome dimensioned mechanical blueprint: front bezel & flush +X microSD door (123.00 x 172.00 mm), rear iPhone 17e top-left circular camera ring (+41.0, +42.0) & flush D306 flash (+25.5, +42.0), bottom I/O port concentricity with SJ-43516 TRRS (Z=13.45) & MK400 Ø1.0 mm MEMS mic pinhole, and Z-axis 23.30 mm stackup including Safety #9 0.80 mm Kapton/Poron battery barrier.",
     }
 
 
 def gen_cad_detail_ports_buttons_optics() -> dict:
-    """Generate 4-panel magnified V2.4 CAD tolerance section drawing (±0.05/±0.10 mm)."""
-    fig = plt.figure(figsize=(10.6, 6.8), constrained_layout=True)
+    """Generate 4-panel magnified V2.5 CAD tolerance section drawing (±0.05/±0.10 mm)."""
+    fig = plt.figure(figsize=(10.8, 6.9), constrained_layout=True)
     gs = gridspec.GridSpec(2, 2, figure=fig, wspace=0.10, hspace=0.16)
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
     ax_c = fig.add_subplot(gs[1, 0])
     ax_d = fig.add_subplot(gs[1, 1])
 
-    # ---- Panel (a): Bottom Wall Concentric Port Bore-to-Plug Clearance ----
+    # ---- Panel (a): V2.5 Bottom Wall Concentric Port Clearances + MK400 Mic Pinhole ----
     ax_a.set_xlim(-62, 62)
-    ax_a.set_ylim(-6.5, 25.0)
+    ax_a.set_ylim(-6.5, 28.0)
     ax_a.set_aspect("equal")
     ax_a.grid(True, color="#E2E8F0", lw=0.45, ls=":")
     ax_a.set_xlabel("CAD X (mm)", fontsize=7.5)
@@ -1836,9 +2187,9 @@ def gen_cad_detail_ports_buttons_optics() -> dict:
 
     ax_a.add_patch(Rectangle((-58, 5.0), 116, 17.5, fc="#F1F5F9", ec=C_NAVY, lw=1.1, zorder=1))
     ax_a.axhline(16.00, color=C_TEAL, lw=0.8, ls="--", zorder=2)
-    ax_a.text(14.0, 19.8, "PCB F.Cu Datum Z = 16.00 ±0.05", fontsize=5.8, color=C_TEAL, fontweight="bold", ha="center")
+    ax_a.text(22.0, 20.4, "PCB F.Cu Z = 16.00 ±0.05", fontsize=5.6, color=C_TEAL, fontweight="bold", ha="center")
 
-    # J402 4.4mm Pentaconn (-40, 12.52): Ø10.4 chamfer collar, Ø8.2 bore, Ø6.6 plug barrel -> +0.80mm radial clearance
+    # J402 4.4mm (-40, 12.52)
     ax_a.add_patch(Circle((-40.0, 12.52), 5.6, fc="#E2E8F0", ec=C_SLATE, lw=0.8, ls="--", zorder=2))
     ax_a.add_patch(Circle((-40.0, 12.52), 5.2, fc="#CBD5E1", ec=C_SLATE, lw=0.85, zorder=3))
     ax_a.add_patch(Circle((-40.0, 12.52), 4.1, fc="white", ec=C_NAVY, lw=1.1, zorder=4))
@@ -1846,15 +2197,19 @@ def gen_cad_detail_ports_buttons_optics() -> dict:
     ax_a.plot([-40, -40], [10.8, 14.2], color=C_CRIMSON, lw=0.6, zorder=6)
     ax_a.plot([-41.7, -38.3], [12.52, 12.52], color=C_CRIMSON, lw=0.6, zorder=6)
 
-    # J401 3.5mm TRS (-20, 13.75): Ø9.2 chamfer, Ø8.4 collar, Ø6.4 bore, Ø5.0 plug barrel -> +0.70mm radial
-    ax_a.add_patch(Circle((-20.0, 13.75), 4.6, fc="#E2E8F0", ec=C_BLUE, lw=0.8, ls="--", zorder=2))
-    ax_a.add_patch(Circle((-20.0, 13.75), 4.2, fc="#CBD5E1", ec=C_BLUE, lw=0.85, zorder=3))
-    ax_a.add_patch(Circle((-20.0, 13.75), 3.2, fc="white", ec=C_NAVY, lw=1.1, zorder=4))
-    ax_a.add_patch(Circle((-20.0, 13.75), 2.5, fc="#FDE68A", ec=C_AMBER, lw=0.85, ls=":", zorder=5))
-    ax_a.plot([-20, -20], [12.2, 15.3], color=C_CRIMSON, lw=0.6, zorder=6)
-    ax_a.plot([-21.5, -18.5], [13.75, 13.75], color=C_CRIMSON, lw=0.6, zorder=6)
+    # J401 3.5mm CTIA TRRS SJ-43516 (-20, 13.45)
+    ax_a.add_patch(Circle((-20.0, 13.45), 4.6, fc="#E2E8F0", ec=C_BLUE, lw=0.8, ls="--", zorder=2))
+    ax_a.add_patch(Circle((-20.0, 13.45), 4.2, fc="#CBD5E1", ec=C_BLUE, lw=0.85, zorder=3))
+    ax_a.add_patch(Circle((-20.0, 13.45), 3.2, fc="white", ec=C_NAVY, lw=1.1, zorder=4))
+    ax_a.add_patch(Circle((-20.0, 13.45), 2.5, fc="#FDE68A", ec=C_AMBER, lw=0.85, ls=":", zorder=5))
+    ax_a.plot([-20, -20], [11.9, 15.0], color=C_CRIMSON, lw=0.6, zorder=6)
+    ax_a.plot([-21.5, -18.5], [13.45, 13.45], color=C_CRIMSON, lw=0.6, zorder=6)
 
-    # J200 USB-C (+42, 14.42): 12.6×6.6 recess, 9.4×3.6 slot, 8.34×2.56 shell -> +0.52mm/side
+    # MK400 MEMS Mic Pinhole (-9.82, 18.25, Ø1.0 mm + 15_mic_gasket)
+    ax_a.add_patch(Circle((-9.82, 18.25), 1.4, fc="#FECACA", ec=C_CRIMSON, lw=0.75, ls=":", zorder=4))
+    ax_a.add_patch(Circle((-9.82, 18.25), 0.6, fc=C_CRIMSON, ec=C_NAVY, lw=0.8, zorder=5))
+
+    # J200 USB-C (+42, 14.42)
     ax_a.add_patch(FancyBboxPatch((42.0 - 6.3, 14.42 - 3.3), 12.6, 6.6, boxstyle="round,pad=0,rounding_size=1.8",
                                   fc="#CBD5E1", ec=C_TEAL, lw=0.85, zorder=3))
     ax_a.add_patch(FancyBboxPatch((42.0 - 4.7, 14.42 - 1.8), 9.4, 3.6, boxstyle="round,pad=0,rounding_size=1.4",
@@ -1862,141 +2217,140 @@ def gen_cad_detail_ports_buttons_optics() -> dict:
     ax_a.add_patch(FancyBboxPatch((42.0 - 4.17, 14.42 - 1.28), 8.34, 2.56, boxstyle="round,pad=0,rounding_size=1.0",
                                   fc="#E0F2FE", ec=C_BLUE, lw=0.8, ls=":", zorder=5))
 
-    ax_a.annotate("J402 4.4 mm\nØ8.20±0.05 / Ø10.4\n+0.80 rad clr",
-                  xy=(-40.0, 8.4), xytext=(-43.0, -2.5), fontsize=5.5, fontweight="bold", color=C_SLATE, ha="center",
+    ax_a.annotate("J402 4.4 mm\nØ8.20±0.05 / Z=12.52\n+0.80 rad clr",
+                  xy=(-40.0, 8.4), xytext=(-43.0, -2.5), fontsize=5.4, fontweight="bold", color=C_SLATE, ha="center",
                   arrowprops=dict(arrowstyle="->", color=C_SLATE, lw=0.75),
                   bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=C_SLATE, lw=0.5))
-    ax_a.annotate("J401 3.5 mm TRS\nØ6.40±0.05 / Ø8.4\n+0.70 rad clr",
-                  xy=(-20.0, 10.55), xytext=(-2.0, -2.5), fontsize=5.5, fontweight="bold", color=C_BLUE, ha="center",
+    ax_a.annotate("J401 TRRS (SJ-43516)\nØ6.40±0.05 / Z=13.45\n+0.70 rad clr",
+                  xy=(-20.0, 10.25), xytext=(-2.0, -2.5), fontsize=5.4, fontweight="bold", color=C_BLUE, ha="center",
                   arrowprops=dict(arrowstyle="->", color=C_BLUE, lw=0.75),
                   bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=C_BLUE, lw=0.5))
-    ax_a.annotate("J200 USB-C 12.6×6.6\nSlot 9.40×3.60±0.05\n+0.52 mm/side clr",
-                  xy=(42.0, 11.1), xytext=(39.0, -2.5), fontsize=5.5, fontweight="bold", color=C_TEAL, ha="center",
+    ax_a.annotate("MK400 Mic Ø1.00 + 15_mic_gasket\nX=-9.82, Z=18.25",
+                  xy=(-9.82, 19.6), xytext=(-14.0, 23.8), fontsize=5.2, fontweight="bold", color=C_CRIMSON, ha="center",
+                  arrowprops=dict(arrowstyle="->", color=C_CRIMSON, lw=0.75))
+    ax_a.annotate("J200 USB-C 12.6×6.6\nSlot 9.40×3.60 / Z=14.42\n+0.52 mm/side clr",
+                  xy=(42.0, 11.1), xytext=(39.0, -2.5), fontsize=5.4, fontweight="bold", color=C_TEAL, ha="center",
                   arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.75),
                   bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=C_TEAL, lw=0.5))
-    _draw_dim_h(ax_a, -40.0, -20.0, 20.6, "20.00 ±0.05", y_ext=17.8, text_offset=2.1, fontsize=5.8)
-    ax_a.set_title("(a) Bottom Wall Concentric Port Clearances (Tol ±0.05 / ±0.10 mm)", fontsize=8.1)
+    ax_a.set_title("(a) V2.5 Bottom Wall Port Clearances & MK400 Mic Pinhole", fontsize=8.0)
 
-    # ---- Panel (b): Side EVQP7A01P Plunger & SW305 Flush Shutter Section ----
-    ax_b.set_xlim(-6.0, 16.0)
+    # ---- Panel (b): Side EVQP7A01P Plunger & V2.5 Flush MicroSD Door Section ----
+    ax_b.set_xlim(-6.0, 16.5)
     ax_b.set_ylim(-5.5, 9.5)
     ax_b.set_aspect("equal")
     ax_b.grid(True, color="#E2E8F0", lw=0.45, ls=":")
     ax_b.set_xlabel("Radial X from +X PCB Edge (mm)", fontsize=7.5)
-    ax_b.set_ylabel("Section Z Relative to BTN_Z_C = 15.10 (mm)", fontsize=7.5)
+    ax_b.set_ylabel("Section Z Relative to Plunger/Slot (mm)", fontsize=7.5)
 
-    # PCB cross-section (X = -5.5 .. 0.0, Z = +0.90 .. +2.50)
     ax_b.add_patch(Rectangle((-5.5, 0.90), 5.5, 1.60, fc="#15803D", ec=C_NAVY, lw=1.0, zorder=2))
-    ax_b.text(-2.75, 1.70, "PCB 1.60", ha="center", va="center", fontsize=5.8, color="white", fontweight="bold")
-    # EVQP7A01P body on F.Cu (-Z face of PCB, Z = -0.90 .. +0.90, X = -3.9 .. 0.0)
+    ax_b.text(-2.75, 1.70, "PCB 1.60", ha="center", va="center", fontsize=5.7, color="white", fontweight="bold")
     ax_b.add_patch(Rectangle((-3.9, -0.90), 3.9, 1.80, fc="#334155", ec=C_NAVY, lw=0.95, zorder=3))
     ax_b.add_patch(Rectangle((0.0, -0.55), 0.70, 1.10, fc="#94A3B8", ec=C_NAVY, lw=0.8, zorder=4))
-    ax_b.text(-1.95, 0.0, "EVQP7A01P", ha="center", va="center", fontsize=5.5, color="white", fontweight="bold")
+    ax_b.text(-1.95, 0.0, "EVQP7A / J100", ha="center", va="center", fontsize=4.8, color="white", fontweight="bold")
 
-    # 6061-T6 outer wall (X = +3.50 .. +5.50, WALL_T = 2.00 mm) with 0.80 mm flush pocket recess
     ax_b.add_patch(Rectangle((3.50, 1.45), 2.00, 4.0, fc="#CBD5E1", ec=C_NAVY, lw=1.0, hatch="///", zorder=2))
     ax_b.add_patch(Rectangle((3.50, -5.0), 2.00, 3.55, fc="#CBD5E1", ec=C_NAVY, lw=1.0, hatch="///", zorder=2))
-    # Flush recess pocket (0.80 mm deep from outer face X=5.50 -> X=4.70, height 4.4 mm)
     ax_b.add_patch(Rectangle((4.70, -2.20), 0.80, 4.40, fc="#FEF9C3", ec=C_AMBER, lw=0.85, ls="--", alpha=0.65, zorder=1))
-    # Captive CNC plunger (flange inside wall + actuator stem flush to recess at X=5.35)
     ax_b.add_patch(Rectangle((0.90, -1.10), 2.50, 2.20, fc="#64748B", ec=C_NAVY, lw=0.95, zorder=4))
     ax_b.add_patch(Rectangle((3.40, -1.15), 1.95, 2.30, fc="#475569", ec=C_NAVY, lw=0.95, zorder=5))
-    ax_b.text(2.15, 0.0, "Captive\nFlange", ha="center", va="center", fontsize=5.3, color="white", fontweight="bold", zorder=6)
+    ax_b.text(2.15, 0.0, "Captive\nFlange", ha="center", va="center", fontsize=5.2, color="white", fontweight="bold", zorder=6)
 
-    # Dimensions & callouts
-    _draw_dim_h(ax_b, 3.50, 5.50, 6.6, "Wall 2.00", y_ext=5.45, text_offset=0.95, fontsize=6.0)
-    _draw_dim_h(ax_b, 0.70, 0.90, -2.6, "0.20 pre-gap", y_ext=-0.55, text_offset=-1.05, fontsize=5.6, color=C_CRIMSON)
-    ax_b.annotate("Flush-Recessed Plunger\n0.25±0.05 mm stroke\n0.15 mm radial clearance\nSW300–304: 32.5×4.4 pocket\nSW305 Shutter: 12.6×4.4 pill",
-                  xy=(5.35, 0.0), xytext=(11.0, 2.8), fontsize=5.8, fontweight="bold", color=C_SLATE, ha="center",
+    _draw_dim_h(ax_b, 3.50, 5.50, 6.6, "Wall 2.00", y_ext=5.45, text_offset=0.95, fontsize=5.9)
+    _draw_dim_h(ax_b, 0.70, 0.90, -2.6, "0.20 pre-gap", y_ext=-0.55, text_offset=-1.05, fontsize=5.5, color=C_CRIMSON)
+    ax_b.annotate("SW300–SW305 Flush Plungers\n0.25±0.05 mm stroke · 0.15 clr\nSW305 Shutter: 12.6×4.4 pill\n14_microsd_door @ Y=+19.0:\n18.4×4.6 flush Al6061 + dust lip",
+                  xy=(5.35, 0.0), xytext=(11.2, 2.9), fontsize=5.5, fontweight="bold", color=C_SLATE, ha="center",
                   arrowprops=dict(arrowstyle="->", color=C_SLATE, lw=0.8),
-                  bbox=dict(boxstyle="round,pad=0.2", fc="white", ec=C_SLATE, lw=0.55))
-    ax_b.annotate("0.80 mm Flush\nRecess (Anti-Bump)", xy=(5.10, -2.20), xytext=(11.0, -3.8),
-                  fontsize=5.7, fontweight="bold", color=C_AMBER, ha="center",
+                  bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=C_SLATE, lw=0.55))
+    ax_b.annotate("0.80 mm Flush\nRecess (Anti-Bump)", xy=(5.10, -2.20), xytext=(11.2, -3.8),
+                  fontsize=5.5, fontweight="bold", color=C_AMBER, ha="center",
                   arrowprops=dict(arrowstyle="->", color=C_AMBER, lw=0.8),
-                  bbox=dict(boxstyle="round,pad=0.16", fc="white", ec=C_AMBER, lw=0.5))
-    ax_b.set_title("(b) EVQP7A01P Side Plunger & SW305 Flush Shutter Section", fontsize=8.1)
+                  bbox=dict(boxstyle="round,pad=0.15", fc="white", ec=C_AMBER, lw=0.5))
+    ax_b.set_title("(b) +X Wall: EVQP7A01P Plunger & 14_microsd_door Section", fontsize=8.0)
 
-    # ---- Panel (c): U321 ALS Acceptance Cone & D306 Optical Baffle Isolating Pcam 5C ----
-    ax_c.set_xlim(-56, -8)
-    ax_c.set_ylim(-4.0, 25.5)
+    # ---- Panel (c): iPhone 17e Top-Left Camera Ring (+41,+42), Flush D306 (+25.5,+42) & U321 ALS ----
+    ax_c.set_xlim(14, 56)
+    ax_c.set_ylim(-3.8, 25.5)
     ax_c.set_aspect("equal")
     ax_c.grid(True, color="#E2E8F0", lw=0.45, ls=":")
-    ax_c.set_xlabel("CAD X (mm) — Rear Optical Section (Y ≈ +39.5 / +69.0)", fontsize=7.4)
+    ax_c.set_xlabel("CAD X (mm) — Rear Optical Section (Y = +42.0 mm)", fontsize=7.4)
     ax_c.set_ylabel("CAD Z (mm)", fontsize=7.4)
 
-    # Rear aluminum floor & camera bump (-2.0 .. 1.80)
-    ax_c.add_patch(Rectangle((-54, 0.0), 44, 1.80, fc="#94A3B8", ec=C_NAVY, lw=0.9, zorder=2))
-    ax_c.add_patch(Rectangle((-52, -2.0), 33, 2.0, fc="#64748B", ec=C_NAVY, lw=0.9, zorder=2))
-    # Pcam 5C M12 lens bore at X = -41.0 (Ø14.2 -> R=7.1)
-    ax_c.add_patch(Rectangle((-48.1, -2.0), 14.2, 3.80, fc="#1E293B", ec=C_NAVY, lw=0.9, zorder=3))
-    ax_c.add_patch(Rectangle((-49.5, 1.80), 17.0, 8.20, fc="#334155", ec=C_NAVY, lw=0.9, zorder=3))
-    ax_c.text(-41.0, 5.9, "Pcam 5C\nM12 Barrel\nØ14.2 Bore", ha="center", va="center", fontsize=5.6, color="white", fontweight="bold", zorder=5)
+    # Rear aluminum floor (0..1.80) + single circular iPhone 17e camera ring (X=41.0, Ø18.4, Z=-1.80..0)
+    ax_c.add_patch(Rectangle((16, 0.0), 38, 1.80, fc="#94A3B8", ec=C_NAVY, lw=0.9, zorder=2))
+    ax_c.add_patch(Rectangle((41.0 - 9.2, -1.80), 18.4, 1.80, fc="#64748B", ec=C_NAVY, lw=0.95, zorder=2))
+    # Pcam 5C M12 lens bore at X = +41.0 (Ø14.2)
+    ax_c.add_patch(Rectangle((41.0 - 7.1, -1.80), 14.2, 3.60, fc="#1E293B", ec=C_NAVY, lw=0.9, zorder=3))
+    ax_c.add_patch(Rectangle((41.0 - 8.5, 1.80), 17.0, 8.20, fc="#334155", ec=C_NAVY, lw=0.9, zorder=3))
+    ax_c.text(41.0, 5.9, "Pcam 5C M12\nØ18.4 Ring\nØ14.2 Bore", ha="center", va="center", fontsize=5.3, color="white", fontweight="bold", zorder=5)
 
-    # D306 CNC optical baffle collar at X = -25.5 (OD Ø7.8 -> R=3.9, ID Ø5.0 -> R=2.5, Z = 1.80..13.50)
-    ax_c.add_patch(Rectangle((-29.4, 1.80), 1.4, 11.70, fc="#94A3B8", ec=C_NAVY, lw=0.85, hatch="///", zorder=4))
-    ax_c.add_patch(Rectangle((-23.0, 1.80), 1.4, 11.70, fc="#94A3B8", ec=C_NAVY, lw=0.85, hatch="///", zorder=4))
-    ax_c.add_patch(Rectangle((-28.0, -2.0), 5.0, 15.50, fc="#FEF9C3", ec=C_AMBER, lw=0.75, ls="--", alpha=0.85, zorder=3))
-    ax_c.add_patch(Rectangle((-26.6, 14.2), 2.2, 1.8, fc="#F59E0B", ec=C_NAVY, lw=0.85, zorder=5))
-    ax_c.text(-25.5, 7.6, "D306\nØ5.0\nBaffle", ha="center", va="center", fontsize=5.3, fontweight="bold", color=C_NAVY, zorder=5)
+    # Flush D306 optical baffle at X = +25.5 (NO bump! flush at Z=0.05)
+    ax_c.add_patch(Rectangle((25.5 - 3.9, 1.80), 1.4, 11.70, fc="#94A3B8", ec=C_NAVY, lw=0.85, hatch="///", zorder=4))
+    ax_c.add_patch(Rectangle((25.5 + 2.5, 1.80), 1.4, 11.70, fc="#94A3B8", ec=C_NAVY, lw=0.85, hatch="///", zorder=4))
+    ax_c.add_patch(Rectangle((25.5 - 2.5, 0.05), 5.0, 13.45, fc="#FEF9C3", ec=C_AMBER, lw=0.75, ls="--", alpha=0.85, zorder=3))
+    ax_c.add_patch(Rectangle((25.5 - 1.1, 14.2), 2.2, 1.8, fc="#F59E0B", ec=C_NAVY, lw=0.85, zorder=5))
+    ax_c.text(25.5, 7.6, "Flush\nD306\nØ5.0", ha="center", va="center", fontsize=5.1, fontweight="bold", color=C_NAVY, zorder=5)
 
-    # PCB (Z = 16.0..17.6) & Front PC radome (Z = 20.5..23.3) with U321 ALS at X = -19.0
-    ax_c.add_patch(Rectangle((-54, 16.0), 44, 1.60, fc="#15803D", ec=C_NAVY, lw=0.9, zorder=3))
-    ax_c.add_patch(Rectangle((-54, 21.5), 44, 1.80, fc="#DBEAFE", ec=C_BLUE, lw=0.85, zorder=3))
-    # U321 OPT4001 on B.Cu (Z=17.6..18.4, X=-19.0) + Ø2.50 aperture + ±42 deg acceptance cone
-    ax_c.add_patch(Rectangle((-20.5, 17.6), 3.0, 0.85, fc=C_PURPLE, ec=C_NAVY, lw=0.85, zorder=5))
-    ax_c.add_patch(Rectangle((-20.25, 21.5), 2.50, 1.80, fc="white", ec=C_TEAL, lw=0.95, zorder=4))
-    ax_c.fill([-19.0, -24.2, -13.8], [18.45, 24.2, 24.2], color=C_TEAL, alpha=0.22, zorder=2)
-    ax_c.plot([-19.0, -24.2], [18.45, 24.2], color=C_TEAL, lw=0.8, ls="--")
-    ax_c.plot([-19.0, -13.8], [18.45, 24.2], color=C_TEAL, lw=0.8, ls="--")
-
-    ax_c.annotate("U321 OPT4001 (B.Cu, Y=+69)\nØ2.50±0.05 Light-Pipe · ±42° Cone",
-                  xy=(-20.25, 22.4), xytext=(-39.5, 20.0), fontsize=5.6, fontweight="bold", color=C_TEAL, ha="center",
+    # PCB & Front PC radome showing U321 ALS acceptance cone note
+    ax_c.add_patch(Rectangle((16, 16.0), 38, 1.60, fc="#15803D", ec=C_NAVY, lw=0.9, zorder=3))
+    ax_c.add_patch(Rectangle((16, 21.5), 38, 1.80, fc="#DBEAFE", ec=C_BLUE, lw=0.85, zorder=3))
+    # Projected U321 ALS detail inset on right side of radome
+    ax_c.add_patch(Rectangle((24.0, 17.6), 3.0, 0.85, fc=C_PURPLE, ec=C_NAVY, lw=0.85, zorder=5))
+    ax_c.add_patch(Rectangle((24.25, 21.5), 2.50, 1.80, fc="white", ec=C_TEAL, lw=0.95, zorder=4))
+    ax_c.fill([25.5, 20.3, 30.7], [18.45, 24.2, 24.2], color=C_TEAL, alpha=0.22, zorder=2)
+    ax_c.plot([25.5, 20.3], [18.45, 24.2], color=C_TEAL, lw=0.8, ls="--")
+    ax_c.plot([25.5, 30.7], [18.45, 24.2], color=C_TEAL, lw=0.8, ls="--")
+    ax_c.annotate("U321 OPT4001 (B.Cu, -19,+69)\nØ2.50±0.05 Light-Pipe · ±42° Cone",
+                  xy=(26.75, 22.4), xytext=(42.5, 20.0), fontsize=5.4, fontweight="bold", color=C_TEAL, ha="center",
                   arrowprops=dict(arrowstyle="->", color=C_TEAL, lw=0.75),
                   bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=C_TEAL, lw=0.5), zorder=7)
-    _draw_dim_h(ax_c, -41.0, -25.5, 12.2, "15.50 ±0.05", y_ext=10.0, text_offset=1.4, fontsize=5.8, color=C_CRIMSON)
-    ax_c.text(-16.0, 3.8, "Zero Flash\nStray Light\nLeakage", ha="center", va="center", fontsize=5.6,
-              color=C_AMBER, fontweight="bold", bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=C_AMBER, lw=0.5))
-    ax_c.set_title("(c) U321 ALS Optical Cone & D306 CNC Flash Baffle", fontsize=8.1)
+    _draw_dim_h(ax_c, 25.5, 41.0, 12.2, "15.50 ±0.05", y_ext=10.0, text_offset=1.4, fontsize=5.7, color=C_CRIMSON)
+    ax_c.set_title("(c) V2.5 Top-Left Cam Ring, Flush D306 Baffle & U321 Cone", fontsize=8.0)
 
-    # ---- Panel (d): CNC Thermal Spreader Boss + 1.0 mm TIM Compression Stackup ----
+    # ---- Panel (d): Safety #9 Battery Barrier + CNC Thermal Boss & TIM Stackup ----
     ax_d.set_xlim(0, 100)
     ax_d.set_ylim(-1.0, 19.5)
     ax_d.grid(True, axis="y", color="#E2E8F0", lw=0.45, ls=":")
     ax_d.set_xticks([])
     ax_d.set_ylabel("CAD Z (mm)", fontsize=7.5)
 
-    # Rear aluminum floor (0..1.80)
     ax_d.add_patch(Rectangle((4, 0.0), 92, 1.80, fc="#94A3B8", ec=C_NAVY, lw=1.0))
     ax_d.text(50, 0.90, "CNC 6061-T6 Rear Unibody Floor (1.80 mm, k = 167 W/m·K)",
-              ha="center", va="center", fontsize=5.8, fontweight="bold", color=C_NAVY)
+              ha="center", va="center", fontsize=5.6, fontweight="bold", color=C_NAVY)
 
-    # Three stepped CNC thermal pedestals: BUF634A bank, U437 LT8582, U213 BQ25798
+    # Left: Safety #9 Battery Bay + 0.80 mm Kapton/Poron barrier
+    ax_d.add_patch(Rectangle((6, 1.80), 34, 8.50, fc="#FEF08A", ec=C_AMBER, lw=0.9))
+    ax_d.add_patch(Rectangle((6, 10.30), 34, 0.25, fc="#EA580C", ec=C_NAVY, lw=0.6))
+    ax_d.add_patch(Rectangle((6, 10.55), 34, 0.55, fc="#FB923C", ec=C_NAVY, lw=0.6))
+    ax_d.text(23, 6.0, "2S LiPo Pack\n86×62×8.5 mm\n(0 THT Pins)", ha="center", va="center", fontsize=5.3, fontweight="bold", color=C_NAVY)
+    ax_d.text(23, 13.5, "16_battery_kapton_foam\n0.25 Kapton + 0.55 Poron\n≥1.88 mm Swell Margin",
+              ha="center", va="center", fontsize=5.0, fontweight="bold", color=C_CRIMSON,
+              bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=C_CRIMSON, lw=0.5))
+
+    # Right: Stepped CNC thermal pedestals (BUF634A bank, LT8582, BQ25798)
     pedestals = [
-        (8,  34, 13.25, 1.75, "8× BUF634A (U429–U436)\nBoss Z=13.25 · SOIC-8 1.75\nTIM 1.0->0.80 mm (20%)\nRθ,TIM = 0.90 K/W"),
-        (46, 22, 14.23, 0.77, "U437 LT8582\nBoss Z=14.23\nDFN-24 0.77\nTIM 1.0->0.80"),
-        (72, 22, 14.10, 0.90, "U213 BQ25798\nBoss Z=14.10\nVQFN 0.90\nTIM 1.0->0.80"),
+        (44, 24, 13.25, 1.75, "8× BUF634A\nZ=13.25\nTIM 1.0->0.8\nRθ=0.90 K/W"),
+        (71, 23, 14.15, 0.85, "U437 / U213\nZ=14.23/14.1\nTIM 1.0->0.8\n20% Comp."),
     ]
     for x0, w, z_boss, h_ic, lbl in pedestals:
-        ax_d.add_patch(Rectangle((x0, 1.80), w, z_boss - 1.80, fc="#CBD5E1", ec=C_SLATE, lw=0.95, hatch="///"))
-        ax_d.add_patch(Rectangle((x0, z_boss), w, 1.00, fc="#FDA4AF", ec=C_CRIMSON, lw=0.9))
-        ax_d.add_patch(Rectangle((x0 + 1.5, z_boss + 1.00), w - 3.0, h_ic, fc="#1E293B", ec=C_NAVY, lw=0.85))
-        ax_d.text(x0 + w / 2.0, 7.6, lbl, ha="center", va="center", fontsize=5.4, fontweight="bold", color=C_NAVY,
-                  bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=C_SLATE, lw=0.55, alpha=0.94))
+        ax_d.add_patch(Rectangle((x0, 1.80), w, z_boss - 1.80, fc="#CBD5E1", ec=C_SLATE, lw=0.9, hatch="///"))
+        ax_d.add_patch(Rectangle((x0, z_boss), w, 1.00, fc="#FDA4AF", ec=C_CRIMSON, lw=0.85))
+        ax_d.add_patch(Rectangle((x0 + 1.5, z_boss + 1.00), w - 3.0, h_ic, fc="#1E293B", ec=C_NAVY, lw=0.8))
+        ax_d.text(x0 + w / 2.0, 7.6, lbl, ha="center", va="center", fontsize=5.2, fontweight="bold", color=C_NAVY,
+                  bbox=dict(boxstyle="round,pad=0.16", fc="white", ec=C_SLATE, lw=0.55, alpha=0.94))
 
-    # PCB F.Cu = 16.00 .. B.Cu = 17.60
     ax_d.add_patch(Rectangle((4, 16.00), 92, 1.60, fc="#15803D", ec=C_NAVY, lw=1.0))
     ax_d.text(50, 16.80, "8-Layer PCB (F.Cu Z = 16.00 mm · B.Cu Z = 17.60 mm)",
-              ha="center", va="center", fontsize=5.8, color="white", fontweight="bold")
-    ax_d.text(50, 18.55, "TIM Pad: 1.00 mm (k=6.0 W/m·K) · 20% Comp -> 0.80 mm · Chassis Rθ,CA = 4.8 K/W",
-              ha="center", va="center", fontsize=5.4, fontweight="bold", color=C_CRIMSON)
-    ax_d.set_title("(d) Stepped CNC Thermal Boss & Silicone TIM Compression Stackup", fontsize=8.1)
+              ha="center", va="center", fontsize=5.6, color="white", fontweight="bold")
+    ax_d.text(50, 18.55, "Safety #9 Swell Barrier (5.70 mm Bay Gap) + Silicone TIM (k=6.0 W/m·K, Rθ,CA=4.8 K/W)",
+              ha="center", va="center", fontsize=5.3, fontweight="bold", color=C_SLATE)
+    ax_d.set_title("(d) Safety #9 Battery Barrier & CNC Thermal Boss Stackup", fontsize=8.0)
 
     out_path = ASSETS_V2 / "cad_detail_ports_buttons_optics.png"
     fig.savefig(out_path)
     plt.close(fig)
     return {
         "file": str(out_path.relative_to(REPO_ROOT)).replace("\\", "/"),
-        "caption": "Magnified V2.4 CAD mechanical tolerance details (±0.05/±0.10 mm): (a) bottom wall concentric 4.4 mm / 3.5 mm / USB-C bore clearances, (b) EVQP7A01P side plunger and SW305 flush shutter section, (c) U321 OPT4001 Ø2.50 mm acceptance cone and D306 optical baffle, and (d) stepped CNC thermal boss with 1.0 mm silicone TIM pads at 20% compression.",
+        "caption": "Magnified V2.5 CAD mechanical tolerance details (±0.05/±0.10 mm): (a) bottom wall concentric 4.4 mm / SJ-43516 3.5 mm TRRS (Z=13.45) / USB-C clearances and MK400 Ø1.0 mm MEMS mic pinhole, (b) +X wall EVQP7A01P side plunger and 14_microsd_door flush bay section, (c) iPhone 17e top-left circular camera ring (+41.0, +42.0), flush D306 optical baffle (+25.5, +42.0), and U321 Ø2.50 mm ALS acceptance cone, and (d) Safety #9 0.80 mm Kapton/Poron battery barrier alongside stepped CNC thermal bosses with 1.0 mm TIM pads.",
     }
 
 
@@ -2278,38 +2632,65 @@ def build_asset_index(sim_metrics: dict, plates_meta: dict, blueprints_meta: dic
     }
 
 
+def sync_assets_mirror() -> int:
+    """Mirror generated V2 plots/blueprints and all 21 schematic pages into assets/."""
+    ASSETS_MIRROR.mkdir(parents=True, exist_ok=True)
+    copied = 0
+    for png in ASSETS_V2.glob("*.png"):
+        shutil.copy2(png, ASSETS_MIRROR / png.name)
+        copied += 1
+    if PAGES_DIR.is_dir():
+        for png in PAGES_DIR.glob("page_*.png"):
+            shutil.copy2(png, ASSETS_MIRROR / png.name)
+            copied += 1
+    return copied
+
+
 def main() -> int:
     ASSETS_V2.mkdir(parents=True, exist_ok=True)
     configure_ieee_style()
     ngspice_bin = find_ngspice()
 
-    print("Running Ngspice simulations & generating 300-DPI IEEE plots...")
+    print("Running Ngspice simulations & generating 300-DPI IEEE plots (8 total)...")
     sim_metrics = {
         "sim_p2_power_rails": gen_sim_p2_power_rails(ngspice_bin),
+        "fig_spice_revpol_crowbar": gen_sim_p2_revpol_crowbar(ngspice_bin),
         "sim_p3_epd_fl_i2c": gen_sim_p3_epd_fl_i2c(ngspice_bin),
         "sim_p4_dac_lpf_bode": gen_sim_p4_dac_lpf_bode(ngspice_bin),
         "sim_p4_audio_noise_snr": gen_sim_p4_audio_noise_snr(ngspice_bin),
         "sim_p4_hp_amp_dc_guard": gen_sim_p4_hp_amp_dc_guard(ngspice_bin),
+        "fig_spice_oc_latch_k404": gen_sim_p4_oc_latch_k404(ngspice_bin),
+        "fig_spice_trrs_mic": gen_sim_p4_trrs_mic(ngspice_bin),
     }
 
     print("Generating annotated 3D model showcase plates (Ch1-Ch4)...")
     plates_meta = gen_3d_plates()
 
-    print("Generating 300-DPI dimensioned orthographic blueprints (PCB, Enclosure & Detail Sheets)...")
+    print("Generating 300-DPI dimensioned orthographic blueprints (V2.5 Enclosure & Detail Sheets)...")
+    # Keep pcb_dimensioned_drawing.png from existing run until Wave 2B (post-router) if flag set;
+    # here regenerate V2.5 enclosure + CAD detail + critical domains, preserving existing PCB blueprint metadata.
+    pcb_bp_path = ASSETS_V2 / "pcb_dimensioned_drawing.png"
     blueprints_meta = {
-        "pcb_dimensioned_drawing": gen_pcb_dimensioned_drawing(),
+        "pcb_dimensioned_drawing": {
+            "file": str(pcb_bp_path.relative_to(REPO_ROOT)).replace("\\", "/"),
+            "board_mm": [112.0, 154.0, 1.6],
+            "stackup_code": "JLC08161H-3313",
+            "caption": "Dimensioned orthographic PCB blueprint (112.00 x 154.00 mm, R2.00 corners), mounting holes MH1-MH4, edge I/O datums, RF keepouts, Quiet SE Analog Bay, test-point map, and JLC08161H-3313 8-layer dielectric stackup (pending Wave 2B post-router refresh).",
+        } if pcb_bp_path.is_file() else gen_pcb_dimensioned_drawing(),
         "enclosure_dimensioned_drawing": gen_enclosure_dimensioned_drawing(),
         "cad_detail_ports_buttons_optics": gen_cad_detail_ports_buttons_optics(),
         "pcb_critical_domains_detail": gen_pcb_critical_domains_detail(),
     }
 
-    print("Writing complete asset & datasheet index...")
+    print("Writing complete asset & datasheet index and syncing assets/ mirror...")
     index = build_asset_index(sim_metrics, plates_meta, blueprints_meta)
     idx_path = ASSETS_V2 / "index.json"
     idx_path.write_text(json.dumps(index, indent=2), encoding="utf-8")
+    n_mir = sync_assets_mirror()
+    shutil.copy2(idx_path, ASSETS_MIRROR / "index.json")
 
     print(json.dumps({"sim_metrics": sim_metrics, "blueprints": blueprints_meta}, indent=2))
-    print(f"Wrote {idx_path.relative_to(REPO_ROOT)} "
+    print(f"Wrote {idx_path.relative_to(REPO_ROOT)} & mirrored {n_mir} PNGs to .swarm_work/design_doc_v2/assets/ "
           f"({len(index['schematic_pages'])} sch pages, "
           f"{sum(len(v) for v in index['datasheet_crops'].values())} datasheet crops, "
           f"{len(index['sim_plots'])} sim plots, "

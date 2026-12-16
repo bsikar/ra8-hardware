@@ -31,6 +31,7 @@
   "Package_DFN_QFN:Texas_DRB0008A": "son_drb0008a_3x3_p0p65.step",
   "Package_DFN_QFN:Texas_RQM0029A_VQFN-29_4x4mm_P0.4mm": "qfn_vqfn29_4x4_p0p4.step",
   "Package_DFN_QFN:Texas_RUK0020B_WQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm": "qfn_wqfn20_3x3_p0p4.step",
+  "Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm": "uqfn_10_1p5x2_p0p5.step",
   "Package_DFN_QFN:UQFN-16_1.8x2.6mm_P0.4mm": "qfn_uqfn16_1p8x2p6_p0p4.step",
   "Package_DFN_QFN:VQFN-32-1EP_4x4mm_P0.4mm_EP2.8x2.8mm": "qfn_vqfn32_4x4_p0p4.step",
   "Package_LGA:LGA-12_2x2mm_P0.5mm": "qfn_lga12_2x2_p0p5.step",

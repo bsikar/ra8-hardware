@@ -110,12 +110,12 @@ def composite_side_maps(
     w_bare_fr4 = rem * (1.0 - cu) * mask
     w_bare_mask = rem * (1.0 - cu) * (1.0 - mask)
 
-    # Rich satin dark-emerald soldermask + luminous copper-under-mask + warm ENIG gold + crisp white silkscreen
-    c_bare_mask = np.array([7.0, 44.0, 26.0], dtype=np.float32)
-    c_cu_mask = np.array([22.0, 96.0, 56.0], dtype=np.float32)
-    c_gold = np.array([226.0, 180.0, 72.0], dtype=np.float32)
-    c_bare_fr4 = np.array([34.0, 48.0, 32.0], dtype=np.float32)
-    c_silk = np.array([242.0, 244.0, 238.0], dtype=np.float32)
+    # V2.6 "Questyle Sigma" Matte-Black (#141619) soldermask + subtle trace relief + gleaming ENIG Gold (#D8B154) + White silkscreen
+    c_bare_mask = np.array([20.0, 22.0, 25.0], dtype=np.float32)
+    c_cu_mask = np.array([34.0, 38.0, 44.0], dtype=np.float32)
+    c_gold = np.array([216.0, 177.0, 84.0], dtype=np.float32)
+    c_bare_fr4 = np.array([38.0, 36.0, 32.0], dtype=np.float32)
+    c_silk = np.array([245.0, 246.0, 244.0], dtype=np.float32)
 
     albedo = (
         w_bare_mask[..., None] * c_bare_mask
@@ -126,13 +126,14 @@ def composite_side_maps(
     )
     albedo_u8 = np.clip(np.rint(albedo), 0, 255).astype(np.uint8)
 
-    metal = w_gold * 255.0 + w_cu_mask * 44.0
+    metal = w_gold * 255.0 + w_cu_mask * 40.0
     metal_u8 = np.clip(np.rint(metal), 0, 255).astype(np.uint8)
 
-    rough = w_gold * 52.0 + w_cu_mask * 86.0 + w_bare_mask * 118.0 + w_bare_fr4 * 145.0 + w_silk * 162.0
+    # Matte black soldermask (~0.65 rough), satin copper-under-mask (~0.50), gleaming ENIG gold (~0.19)
+    rough = w_gold * 48.0 + w_cu_mask * 128.0 + w_bare_mask * 166.0 + w_bare_fr4 * 178.0 + w_silk * 172.0
     rough_u8 = np.clip(np.rint(rough), 0, 255).astype(np.uint8)
 
-    bump = w_bare_fr4 * 50.0 + w_bare_mask * 96.0 + w_cu_mask * 168.0 + w_gold * 182.0 + w_silk * 224.0
+    bump = w_bare_fr4 * 48.0 + w_bare_mask * 92.0 + w_cu_mask * 174.0 + w_gold * 188.0 + w_silk * 228.0
     bump_u8 = np.clip(np.rint(bump), 0, 255).astype(np.uint8)
 
     paths: dict[str, str] = {}

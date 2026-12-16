@@ -124,26 +124,26 @@ def make_pbr_material(name: str, preset: str) -> bpy.types.Material:
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
 
     if preset == "pcb_soldermask":
-        # Deep dark-emerald / obsidian satin soldermask with velvety micro-roughness
-        _set_input(bsdf, "Base Color", (0.005, 0.042, 0.026, 1.0))
+        # V2.6 Matte-Black (#141619) soldermask with velvety ~0.65 micro-roughness
+        _set_input(bsdf, "Base Color", (0.008, 0.009, 0.011, 1.0))
         _set_input(bsdf, "Metallic", 0.0)
-        _set_input(bsdf, "Coat Weight", 0.08)
-        _set_input(bsdf, "Coat Roughness", 0.34)
-        _set_input(bsdf, "Specular IOR Level", 0.35)
-        _add_noise_roughness_and_bump(nt, bsdf, 0.44, 0.04, 240.0, 0.025)
+        _set_input(bsdf, "Coat Weight", 0.03)
+        _set_input(bsdf, "Coat Roughness", 0.48)
+        _set_input(bsdf, "Specular IOR Level", 0.30)
+        _add_noise_roughness_and_bump(nt, bsdf, 0.65, 0.04, 280.0, 0.025)
 
     elif preset == "pcb_copper_mask":
-        # Copper traces visible beneath dark-emerald soldermask
-        _set_input(bsdf, "Base Color", (0.012, 0.088, 0.052, 1.0))
-        _set_input(bsdf, "Metallic", 0.18)
-        _set_input(bsdf, "Coat Weight", 0.14)
-        _set_input(bsdf, "Coat Roughness", 0.26)
-        _add_noise_roughness_and_bump(nt, bsdf, 0.34, 0.03, 300.0, 0.015)
+        # Copper traces visible beneath matte-black soldermask
+        _set_input(bsdf, "Base Color", (0.018, 0.021, 0.026, 1.0))
+        _set_input(bsdf, "Metallic", 0.14)
+        _set_input(bsdf, "Coat Weight", 0.06)
+        _set_input(bsdf, "Coat Roughness", 0.38)
+        _add_noise_roughness_and_bump(nt, bsdf, 0.50, 0.03, 300.0, 0.015)
 
     elif preset == "enig_gold":
-        _set_input(bsdf, "Base Color", (0.88, 0.67, 0.23, 1.0))
+        _set_input(bsdf, "Base Color", (0.85, 0.69, 0.33, 1.0))
         _set_input(bsdf, "Metallic", 1.0)
-        _add_noise_roughness_and_bump(nt, bsdf, 0.19, 0.04, 420.0, 0.015)
+        _add_noise_roughness_and_bump(nt, bsdf, 0.18, 0.035, 420.0, 0.012)
 
     elif preset == "copper":
         _set_input(bsdf, "Base Color", (0.85, 0.45, 0.25, 1.0))
@@ -218,18 +218,52 @@ def make_pbr_material(name: str, preset: str) -> bpy.types.Material:
         _add_noise_roughness_and_bump(nt, bsdf, 0.38, 0.04, 300.0, 0.015)
 
     elif preset == "al6061_anodized":
-        # Bead-blasted space-gray anodized 6061-T6 aluminum chassis
-        _set_input(bsdf, "Base Color", (0.31, 0.33, 0.36, 1.0))
-        _set_input(bsdf, "Metallic", 0.92)
-        _set_input(bsdf, "Specular IOR Level", 0.6)
-        _add_noise_roughness_and_bump(nt, bsdf, 0.32, 0.045, 700.0, 0.025)
+        # V2.6 Bead-blasted satin silver anodized 6061-T6 aluminum unibody & front bezel
+        _set_input(bsdf, "Base Color", (0.64, 0.66, 0.69, 1.0))
+        _set_input(bsdf, "Metallic", 0.95)
+        _set_input(bsdf, "Specular IOR Level", 0.60)
+        _add_noise_roughness_and_bump(nt, bsdf, 0.26, 0.035, 760.0, 0.020)
 
     elif preset == "rf_window_pc":
-        # Matte charcoal RF-transparent polycarbonate top insert (distinct from anodized Al6061)
-        _set_input(bsdf, "Base Color", (0.018, 0.020, 0.024, 1.0))
+        # V2.6 Questyle Sigma vapor-polished crystal-clear CNC PMMA rear window & top RF crown (IOR=1.49, T=0.98)
+        # Uses architectural shadow-ray transparency so softboxes illuminate the Matte-Black + ENIG-Gold PCB crisply!
+        _set_input(bsdf, "Base Color", (0.985, 0.992, 1.0, 1.0))
         _set_input(bsdf, "Metallic", 0.0)
-        _set_input(bsdf, "Specular IOR Level", 0.24)
-        _add_noise_roughness_and_bump(nt, bsdf, 0.64, 0.05, 450.0, 0.035)
+        _set_input(bsdf, "Roughness", 0.015)
+        _set_input(bsdf, "IOR", 1.49)
+        _set_input(bsdf, "Specular IOR Level", 0.55)
+        _set_input(bsdf, "Transmission Weight", 0.98)
+        _set_input(bsdf, "Coat Weight", 0.25)
+        _set_input(bsdf, "Coat Roughness", 0.01)
+
+        lp = nt.nodes.new("ShaderNodeLightPath")
+        transp = nt.nodes.new("ShaderNodeBsdfTransparent")
+        transp.inputs["Color"].default_value = (0.97, 0.98, 0.99, 1.0)
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(lp.outputs["Is Shadow Ray"], mix.inputs["Fac"])
+        nt.links.new(bsdf.outputs["BSDF"], mix.inputs[1])
+        nt.links.new(transp.outputs["BSDF"], mix.inputs[2])
+        nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
+
+    elif preset == "battery_armor_al":
+        # V2.6 Bead-blasted dark-anodized CNC 6061-T6 aluminum LiPo foil shield plate (18_battery_armor_plate)
+        _set_input(bsdf, "Base Color", (0.048, 0.052, 0.058, 1.0))
+        _set_input(bsdf, "Metallic", 0.92)
+        _set_input(bsdf, "Specular IOR Level", 0.55)
+        _add_noise_roughness_and_bump(nt, bsdf, 0.29, 0.04, 720.0, 0.022)
+
+    elif preset == "button_al_silver":
+        # Flagship CNC bead-blasted satin silver 6061-T6 aluminum blind-tactile DAP buttons
+        _set_input(bsdf, "Base Color", (0.72, 0.74, 0.77, 1.0))
+        _set_input(bsdf, "Metallic", 0.97)
+        _add_noise_roughness_and_bump(nt, bsdf, 0.20, 0.025, 680.0, 0.012)
+
+    elif preset == "silicone_preload":
+        # Shore 40A matte charcoal silicone anti-rattle button preload strip (17_button_preload_gasket)
+        _set_input(bsdf, "Base Color", (0.12, 0.13, 0.15, 1.0))
+        _set_input(bsdf, "Metallic", 0.0)
+        _set_input(bsdf, "Roughness", 0.72)
+        _set_input(bsdf, "Subsurface Weight", 0.08)
 
     elif preset == "bezel_obsidian":
         # Satin obsidian front bezel
@@ -299,20 +333,20 @@ def make_pbr_material(name: str, preset: str) -> bpy.types.Material:
         _set_input(bsdf, "Transmission Weight", 0.95)
 
     elif preset == "camera_barrel":
-        # Dark bead-blasted anodized camera lens barrel ring & Pcam 5C holder
-        _set_input(bsdf, "Base Color", (0.024, 0.025, 0.028, 1.0))
-        _set_input(bsdf, "Metallic", 0.85)
-        _set_input(bsdf, "Specular IOR Level", 0.55)
-        _add_noise_roughness_and_bump(nt, bsdf, 0.28, 0.04, 520.0, 0.02)
+        # Sculpted gunmetal-anodized CNC 6061-T6 aluminum 33x18mm camera/flash pill bezel
+        _set_input(bsdf, "Base Color", (0.14, 0.15, 0.17, 1.0))
+        _set_input(bsdf, "Metallic", 0.94)
+        _set_input(bsdf, "Specular IOR Level", 0.58)
+        _add_noise_roughness_and_bump(nt, bsdf, 0.24, 0.035, 620.0, 0.018)
 
     elif preset == "camera_optic":
-        # Deep dark coated optical glass (dark sapphire with subtle multi-layer coating sheen)
-        _set_input(bsdf, "Base Color", (0.008, 0.012, 0.025, 1.0))
-        _set_input(bsdf, "Metallic", 0.05)
-        _set_input(bsdf, "Roughness", 0.03)
+        # Deep dark multi-coated sapphire-blue optical camera glass
+        _set_input(bsdf, "Base Color", (0.010, 0.024, 0.072, 1.0))
+        _set_input(bsdf, "Metallic", 0.06)
+        _set_input(bsdf, "Roughness", 0.025)
         _set_input(bsdf, "IOR", 1.77)
-        _set_input(bsdf, "Coat Weight", 0.90)
-        _set_input(bsdf, "Coat Roughness", 0.02)
+        _set_input(bsdf, "Coat Weight", 0.95)
+        _set_input(bsdf, "Coat Roughness", 0.015)
         _set_input(bsdf, "Coat IOR", 1.55)
 
     elif preset == "flash_diffuser":
@@ -445,9 +479,9 @@ def make_textured_pcb_material(
         nt.links.new(tex_bmp.outputs["Color"], bump.inputs["Height"])
         nt.links.new(bump.outputs["Normal"], bsdf.inputs["Normal"])
 
-    _set_input(bsdf, "Coat Weight", 0.10)
-    _set_input(bsdf, "Coat Roughness", 0.30)
-    _set_input(bsdf, "Specular IOR Level", 0.38)
+    _set_input(bsdf, "Coat Weight", 0.04)
+    _set_input(bsdf, "Coat Roughness", 0.42)
+    _set_input(bsdf, "Specular IOR Level", 0.34)
     return mat
 
 

@@ -129,13 +129,18 @@ def is_audio_analog_net(nname: str) -> bool:
     b = net_base(nname)
     return b.startswith((
         "ES_DAC_", "DAC_L_", "DAC_R_", "IEM_", "DESK_L_", "DESK_R_",
-        "HP_L_", "HP_R_", "JACK_", "SENSE_",
+        "HP_L_", "HP_R_", "JACK_", "SENSE_", "J401_L_", "J401_R_",
     ))
+
+
+def is_epd_hv_net(nname: str) -> bool:
+    b = net_base(nname)
+    return b.startswith(("EPD_VGH", "EPD_VGL", "EPD_VSH", "EPD_VSL"))
 
 
 def is_power_net(nname: str) -> bool:
     b = net_base(nname)
-    if nname in ("GND", "VSYS", "VBUS_IN", "VBUS_PROT", "PACK_PLUS", "LDO_3V3", "VDD_TOUCH_1V8"):
+    if nname in ("GND", "CHASSIS_GND", "VSYS", "VSYS_RAW", "VSYS_HP", "VBUS_IN", "VBUS_PROT", "PACK_PLUS", "LDO_3V3", "VDD_TOUCH_1V8"):
         return True
     if nname.startswith(("+", "-")) or b.startswith(("+", "-", "VSYS", "VBUS", "VDD_", "AVDD", "DVDD", "MCU_VCORE", "BATT_")):
         return True
@@ -145,9 +150,11 @@ def is_power_net(nname: str) -> bool:
 def is_high_current_net(nname: str) -> bool:
     b = net_base(nname)
     return nname in (
-        "VSYS", "VBUS_IN", "VBUS_PROT", "PACK_PLUS", "+5V0_AUDIO", "-5V0_AUDIO",
-        "+12V0_HP", "-12V0_HP", "+5V0_PERIPH", MCU_VCORE_NET,
-    ) or b in ("MCU_SW", "BATT_MINUS", "MCU_VCORE")
+        "VSYS", "VSYS_RAW", "VSYS_HP", "VBUS_IN", "VBUS_PROT", "PACK_PLUS",
+        "+3V3_SYS_RAW", "+5V0_AUDIO", "-5V0_AUDIO", "+5V0_AUDIO_RAW", "-5V0_AUDIO_RAW",
+        "+12V0_HP", "-12V0_HP", "+12V0_HP_RAW", "-12V0_HP_RAW", "+5V0_PERIPH",
+        "CHASSIS_GND", MCU_VCORE_NET,
+    ) or b in ("MCU_SW", "BATT_PLUS", "BATT_MINUS", "MCU_VCORE")
 
 
 def is_usb_diff_net(nname: str) -> bool:
@@ -389,6 +396,8 @@ class PCBEngine:
         self.net_width: dict[int, float] = {}
         self.net_is_audio: dict[int, bool] = {}
         self.net_is_analog_audio: dict[int, bool] = {}
+        self.net_is_epd_hv: dict[int, bool] = {}
+        self.chassis_gnd_nid: int = 0
         self.net_touches_u100: dict[int, bool] = {}
         self.net_touches_bga: dict[int, bool] = {}
 
@@ -526,7 +535,7 @@ class PCBEngine:
 
                 lmask = 0
                 if is_tht or is_npth:
-                    lmask = 0b1111
+                    lmask = (1 << NL) - 1
                 else:
                     for li, lid in enumerate(LAYERS):
                         if pad.IsOnLayer(lid):
@@ -560,7 +569,19 @@ class PCBEngine:
                         self.pad_buckets[(bx, by)].append(pi)
                 pidx += 1
 
+        # Union co-located same-net pads on the same footprint (e.g. MH1..MH4 concentric PTH + F.Cu/B.Cu rings)
+        for ref, r_pads in self.pads_by_ref.items():
+            for i in range(len(r_pads)):
+                pa = r_pads[i]
+                if pa.net_id <= 0 or pa.net_name.startswith("unconnected-"):
+                    continue
+                for j in range(i + 1, len(r_pads)):
+                    pb = r_pads[j]
+                    if pb.net_id == pa.net_id and math.hypot(pa.x - pb.x, pa.y - pb.y) < 0.05:
+                        self._uf_union(pa.net_id, pa.idx, pb.idx)
+
         # Classify every net
+        self.chassis_gnd_nid = self.net_name_to_id.get("CHASSIS_GND", 0)
         for nid, nname in self.net_id_to_name.items():
             ps = self.pads_by_net.get(nid, [])
             refs = {p.ref for p in ps}
@@ -568,14 +589,19 @@ class PCBEngine:
             touches_u100 = "U100" in refs
             aud_refs = sum(1 for r in refs if 400 <= ref_num(r) <= 599)
             is_aud_analog = is_audio_analog_net(nname)
-            is_aud = is_aud_analog or (aud_refs > 0 and (aud_refs >= len(refs) * 0.5 or "DAC" in nname or "AUDIO" in nname or "HP_" in nname or "I2S" in nname or "XU316" in nname))
+            is_epd_hv = is_epd_hv_net(nname)
+            is_aud = is_aud_analog or (nname == "CHASSIS_GND") or (aud_refs > 0 and (aud_refs >= len(refs) * 0.5 or "DAC" in nname or "AUDIO" in nname or "HP_" in nname or "I2S" in nname or "XU316" in nname))
 
             self.net_touches_bga[nid] = touches_bga
             self.net_touches_u100[nid] = touches_u100
             self.net_is_audio[nid] = is_aud
             self.net_is_analog_audio[nid] = is_aud_analog
+            self.net_is_epd_hv[nid] = is_epd_hv
 
-            if is_power_net(nname):
+            if is_epd_hv:
+                self.net_clr[nid] = 0.415  # >= 0.40 mm EPD_HV Safety #8 creepage
+                self.net_width[nid] = 0.20
+            elif is_power_net(nname):
                 self.net_clr[nid] = 0.132  # >= 0.12 KiCad PWR rule
                 self.net_width[nid] = 0.30 if is_high_current_net(nname) else 0.25
             elif is_usb_diff_net(nname):
@@ -762,6 +788,16 @@ class PCBEngine:
     def _clr_between(self, net_a: int, net_b: int) -> float:
         return max(MIN_SPACE, self.net_clr.get(net_a, MIN_SPACE), self.net_clr.get(net_b, MIN_SPACE))
 
+    def _clr_seg_pad(self, net_id: int, p: PadInfo, x0: float, y0: float, x1: float, y1: float) -> float:
+        clr = self._clr_between(net_id, p.net_id)
+        if clr > 0.20 and p.fine_pitch and p.ref in ("U300", "J300"):
+            # Package-pitch exit exemption (<=0.55 mm from a same-package pad of net_id): matches .kicad_dru
+            for sp in self.pads_by_ref.get(p.ref, ()):
+                if sp.net_id == net_id:
+                    if min(math.hypot(x0 - sp.x, y0 - sp.y), math.hypot(x1 - sp.x, y1 - sp.y)) <= 0.55:
+                        return 0.165
+        return clr
+
     def _register_via(self, x: float, y: float, diam: float, drill: float, net_id: int,
                       fixed: bool, route_id: int) -> int:
         vid = self.next_vid
@@ -802,10 +838,10 @@ class PCBEngine:
         so = SegObj(sid=sid, layer=layer, x0=x0, y0=y0, x1=x1, y1=y1, width=width,
                     net_id=net_id, fixed=fixed, route_id=route_id)
         self.segs[sid] = so
-        bx0 = int(math.floor(min(x0, x1) - 0.6))
-        bx1 = int(math.floor(max(x0, x1) + 0.6))
-        by0 = int(math.floor(min(y0, y1) - 0.6))
-        by1 = int(math.floor(max(y0, y1) + 0.6))
+        bx0 = int(math.floor(min(x0, x1) - 0.9))
+        bx1 = int(math.floor(max(x0, x1) + 0.9))
+        by0 = int(math.floor(min(y0, y1) - 0.9))
+        by1 = int(math.floor(max(y0, y1) + 0.9))
         bkt = self.seg_buckets[layer]
         for bx in range(bx0, bx1 + 1):
             for by in range(by0, by1 + 1):
@@ -818,10 +854,10 @@ class PCBEngine:
         if so is None:
             return
         self._stamp_seg_grid(so, -1)
-        bx0 = int(math.floor(min(so.x0, so.x1) - 0.6))
-        bx1 = int(math.floor(max(so.x0, so.x1) + 0.6))
-        by0 = int(math.floor(min(so.y0, so.y1) - 0.6))
-        by1 = int(math.floor(max(so.y0, so.y1) + 0.6))
+        bx0 = int(math.floor(min(so.x0, so.x1) - 0.9))
+        bx1 = int(math.floor(max(so.x0, so.x1) + 0.9))
+        by0 = int(math.floor(min(so.y0, so.y1) - 0.9))
+        by1 = int(math.floor(max(so.y0, so.y1) + 0.9))
         bkt = self.seg_buckets[so.layer]
         for bx in range(bx0, bx1 + 1):
             for by in range(by0, by1 + 1):
@@ -861,8 +897,9 @@ class PCBEngine:
                             dn[idx] = 0
 
     def _stamp_via_grid(self, vo: ViaObj, delta: int) -> None:
-        # Exact H2C + 0.05mm half-track: 0.345mm (POFV) / 0.370mm (std) -> cleanly < 0.375mm (5x5 block, not 7x7!)
-        rad_t = max(vo.diam * 0.5 + MIN_SPACE, vo.drill * 0.5 + MIN_H2C) + 0.050
+        # Exact H2C + 0.05mm half-track (and full EPD_HV 0.415mm creepage when vo is EPD_HV!)
+        vclr = max(MIN_SPACE, self.net_clr.get(vo.net_id, MIN_SPACE))
+        rad_t = max(vo.diam * 0.5 + vclr, vo.drill * 0.5 + MIN_H2C) + 0.050
         ix0 = max(0, int(math.floor((vo.x - rad_t) / GRID)))
         ix1 = min(NX - 1, int(math.ceil((vo.x + rad_t) / GRID)))
         iy0 = max(0, int(math.floor((vo.y - rad_t) / GRID)))
@@ -889,8 +926,8 @@ class PCBEngine:
                             dc[idx] = c
                             if c == 0:
                                 dn[idx] = 0
-        # Via-to-via grid sized for 0.25/0.15 mm POFV vias (5x5 block = 3.2x smaller than 9x9; exact_via_ok enforces exact H2H!)
-        rad_v = max(vo.diam * 0.5 + 0.125 + MIN_SPACE, vo.drill * 0.5 + 0.075 + MIN_H2H) - 0.04
+        # Via-to-via grid sized for 0.25/0.15 mm POFV vias (and full EPD_HV creepage if EPD_HV!)
+        rad_v = max(vo.diam * 0.5 + 0.125 + vclr, vo.drill * 0.5 + 0.075 + MIN_H2H) - (0.0 if vclr > 0.20 else 0.04)
         vx0 = max(0, int(math.floor((vo.x - rad_v) / GRID)))
         vx1 = min(NX - 1, int(math.ceil((vo.x + rad_v) / GRID)))
         vy0 = max(0, int(math.floor((vo.y - rad_v) / GRID)))
@@ -1041,7 +1078,7 @@ class PCBEngine:
                         continue
                     if (p.layer_mask & lbit) and not p.is_npth:
                         d_cu = dist_seg_pad_copper(x0, y0, x1, y1, p)
-                        clr = self._clr_between(net_id, p.net_id)
+                        clr = self._clr_seg_pad(net_id, p, x0, y0, x1, y1)
                         if d_cu < hw + clr:
                             return (False, -1, p.x, p.y) if return_blocker else False
                     if p.drill_r > 0.0:
@@ -1280,7 +1317,7 @@ class PCBEngine:
 
     def _escape_fine_pitch_qfns(self) -> None:
         """Staggered outward fanout for 0.40/0.50mm fine-pitch QFNs & FPC headers so pads are never boxed in on F.Cu."""
-        qfn_refs = ("U400", "U300", "U201", "U203", "U213", "U415", "U437", "J300", "J304")
+        qfn_refs = ("U400", "U300", "U201", "U203", "U213", "U415", "U437", "U450", "J300", "J304")
         bay_x0, bay_y0 = int(60.0 / GRID), int(70.0 / GRID)
         for ref in qfn_refs:
             pads = self.pads_by_ref.get(ref, [])
@@ -1292,6 +1329,7 @@ class PCBEngine:
                 and p.net_id > 0
                 and not p.net_name.startswith("unconnected-")
                 and not is_power_net(p.net_name)
+                and not is_epd_hv_net(p.net_name)
                 and not p.is_tht
                 and len(self.pads_by_net.get(p.net_id, [])) >= 2
             ]
@@ -2436,7 +2474,12 @@ class PCBEngine:
         t0 = time.time()
         self._pending_reroute_nets: list[int] = []
 
-        # 3A. Crystals (Y1, Y2, Y400) & Audio Clocks (DAC_MCLK, DAC_I2S_*)
+        # 3A. EPD_HV (+22V/-20V Safety #8 >=0.40mm creepage), Crystals (Y1, Y2, Y400) & Audio Clocks
+        epd_hv_nids = [nid for nid, is_hv in self.net_is_epd_hv.items() if is_hv and len(self.pads_by_net.get(nid, [])) >= 2]
+        for nid in epd_hv_nids:
+            self._route_net_mst(nid, allowed_layers=(0, 1, 2, 3), locked=True, allow_ripup=False)
+        print(f"  [Stage 3A-HV] EPD_HV >=0.40mm creepage nets ({len(epd_hv_nids)}) done ({time.time() - t0:.1f}s)")
+
         crit_nets: list[int] = []
         for ref in ("Y1", "Y2", "Y400", "Y401", "Y402", "Y200"):
             for p in self.pads_by_ref.get(ref, []):
@@ -2836,6 +2879,7 @@ class PCBEngine:
         mst_edges: list[tuple[int, PadInfo, PadInfo, float, tuple[int, ...], bool]] = []
         short_direct = 0
 
+        # Route EPD_HV nets on layers where they won't slice In6.Cu islands, and preserve >=0.40mm creepage
         for nid in all_nids:
             pads = self.pads_by_net[nid]
             nname = self.net_id_to_name[nid]
@@ -2843,7 +2887,7 @@ class PCBEngine:
             width = self.net_width.get(nid, 0.12)
             if self.net_is_analog_audio.get(nid, False):
                 lyrs = (0, 1)
-            elif nname in IN6_ISLANDS:
+            elif nname in IN6_ISLANDS or self.net_is_epd_hv.get(nid, False):
                 lyrs = (0, 1, 2, 3)
             else:
                 lyrs = (0, 1, 2, 3, 4)
@@ -3085,7 +3129,7 @@ class PCBEngine:
                             if p.net_id == nid and not p.is_npth:
                                 continue
                             if (p.layer_mask & lbit) and not p.is_npth:
-                                if dist_seg_pad_copper(x0, y0, x1, y1, p) < hw + self._clr_between(nid, p.net_id):
+                                if dist_seg_pad_copper(x0, y0, x1, y1, p) < hw + self._clr_seg_pad(nid, p, x0, y0, x1, y1):
                                     return False, set(), [], []
                             if p.drill_r > 0.0 and dist_pt_seg(p.x, p.y, x0, y0, x1, y1) < p.drill_r + hw + h2c_req:
                                 return False, set(), [], []
@@ -3219,7 +3263,7 @@ class PCBEngine:
                             if p.net_id == nid and not p.is_npth:
                                 continue
                             if (p.layer_mask & lbit) and not p.is_npth:
-                                if dist_seg_pad_copper(x0, y0, x1, y1, p) < hw + self._clr_between(nid, p.net_id):
+                                if dist_seg_pad_copper(x0, y0, x1, y1, p) < hw + self._clr_seg_pad(nid, p, x0, y0, x1, y1):
                                     bad_pts.append((l, p.x, p.y))
                                     return False, bad_pts
                             if p.drill_r > 0.0 and dist_pt_seg(p.x, p.y, x0, y0, x1, y1) < p.drill_r + hw + h2c_req:
@@ -3898,7 +3942,8 @@ class PCBEngine:
         for vo in self.vias.values():
             if not vo.fixed:
                 continue
-            rad_t = max(vo.diam * 0.5 + MIN_SPACE, vo.drill * 0.5 + MIN_H2C) + 0.050
+            vclr = max(MIN_SPACE, self.net_clr.get(vo.net_id, MIN_SPACE))
+            rad_t = max(vo.diam * 0.5 + vclr, vo.drill * 0.5 + MIN_H2C) + 0.050
             ix0 = max(0, int(math.floor((vo.x - rad_t) / GRID)))
             ix1 = min(NX - 1, int(math.ceil((vo.x + rad_t) / GRID)))
             iy0 = max(0, int(math.floor((vo.y - rad_t) / GRID)))
@@ -3912,7 +3957,7 @@ class PCBEngine:
                         for l in range(NL):
                             idx = l * NXY + iy * NX + ix
                             ln[idx] = nid if (ln[idx] == 0 or ln[idx] == nid) else -2
-            rad_v = max(vo.diam * 0.5 + 0.175 + MIN_SPACE, vo.drill * 0.5 + 0.10 + MIN_H2H)
+            rad_v = max(vo.diam * 0.5 + 0.175 + vclr, vo.drill * 0.5 + 0.10 + MIN_H2H)
             vx0 = max(0, int(math.floor((vo.x - rad_v) / GRID)))
             vx1 = min(NX - 1, int(math.ceil((vo.x + rad_v) / GRID)))
             vy0 = max(0, int(math.floor((vo.y - rad_v) / GRID)))
