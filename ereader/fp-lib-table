@@ -35,4 +35,11 @@
 		(options "")
 		(descr "Phase 2 Power footprints")
 	)
+	(lib
+		(name "Phase3_Peripherals")
+		(type "KiCad")
+		(uri "${KIPRJMOD}/../libs/footprints/Phase3_Peripherals.pretty")
+		(options "")
+		(descr "Phase 3 Peripherals footprints")
+	)
 )
