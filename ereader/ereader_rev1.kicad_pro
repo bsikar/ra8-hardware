@@ -734,6 +734,14 @@
       },
       {
         "netclass": "AUDIO_SENSITIVE",
+        "pattern": "*J401_*"
+      },
+      {
+        "netclass": "AUDIO_SENSITIVE",
+        "pattern": "*J402_*"
+      },
+      {
+        "netclass": "AUDIO_SENSITIVE",
         "pattern": "*SENSE_*"
       },
       {
@@ -867,6 +875,10 @@
       {
         "netclass": "BGA_ESCAPE",
         "pattern": "AUDIO_MUTE_RELAY_N"
+      },
+      {
+        "netclass": "BGA_ESCAPE",
+        "pattern": "AUDIO_OUT_SEL"
       },
       {
         "netclass": "BGA_ESCAPE",
@@ -1146,6 +1158,14 @@
       },
       {
         "netclass": "BGA_ESCAPE",
+        "pattern": "PD_B_INT_N"
+      },
+      {
+        "netclass": "BGA_ESCAPE",
+        "pattern": "PD_B_PWR_GOOD"
+      },
+      {
+        "netclass": "BGA_ESCAPE",
         "pattern": "PD_INT_N"
       },
       {
@@ -1290,6 +1310,10 @@
       },
       {
         "netclass": "BGA_ESCAPE",
+        "pattern": "SDRAM_CLK"
+      },
+      {
+        "netclass": "BGA_ESCAPE",
         "pattern": "SDRAM_CS_N"
       },
       {
@@ -1326,75 +1350,11 @@
       },
       {
         "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ16"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ17"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ18"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ19"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
         "pattern": "SDRAM_DQ2"
       },
       {
         "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ20"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ21"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ22"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ23"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ24"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ25"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ26"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ27"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ28"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ29"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
         "pattern": "SDRAM_DQ3"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ30"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQ31"
       },
       {
         "netclass": "BGA_ESCAPE",
@@ -1427,14 +1387,6 @@
       {
         "netclass": "BGA_ESCAPE",
         "pattern": "SDRAM_DQM1"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQM2"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "SDRAM_DQM3"
       },
       {
         "netclass": "BGA_ESCAPE",
@@ -1510,6 +1462,22 @@
       },
       {
         "netclass": "BGA_ESCAPE",
+        "pattern": "USB_OTG_A_EN"
+      },
+      {
+        "netclass": "BGA_ESCAPE",
+        "pattern": "USB_OTG_B_EN"
+      },
+      {
+        "netclass": "BGA_ESCAPE",
+        "pattern": "USB_OTG_FAULT_N"
+      },
+      {
+        "netclass": "BGA_ESCAPE",
+        "pattern": "USB_PORT_SEL"
+      },
+      {
+        "netclass": "BGA_ESCAPE",
         "pattern": "VBUS_DET"
       },
       {
@@ -1519,6 +1487,10 @@
       {
         "netclass": "BGA_ESCAPE",
         "pattern": "VOL_UP_N"
+      },
+      {
+        "netclass": "BGA_ESCAPE",
+        "pattern": "WET_PORT_B_FAULT_N"
       },
       {
         "netclass": "BGA_ESCAPE",

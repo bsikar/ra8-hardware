@@ -378,8 +378,10 @@ EXPORT void free_locked_scene(LockedScene *sc) {
 typedef struct {
     int32_t nl_nxy;
     uint32_t cur_stamp;
+    uint32_t cur_dst_stamp;
     uint32_t *vstamp;
     uint32_t *cstamp;
+    uint32_t *dst_stamp;
     double *gcost;
     int32_t *pidx;
     HeapNode *heap;
@@ -397,6 +399,7 @@ EXPORT AStarScratch *create_scratch(int32_t nx, int32_t ny, int32_t nl) {
     s->nl_nxy = nl * s->nxy;
     s->vstamp = (uint32_t *)calloc((size_t)s->nl_nxy, sizeof(uint32_t));
     s->cstamp = (uint32_t *)calloc((size_t)s->nl_nxy, sizeof(uint32_t));
+    s->dst_stamp = (uint32_t *)calloc((size_t)s->nl_nxy, sizeof(uint32_t));
     s->gcost = (double *)malloc((size_t)s->nl_nxy * sizeof(double));
     s->pidx = (int32_t *)malloc((size_t)s->nl_nxy * sizeof(int32_t));
     s->heap_cap = 1 << 17; /* 131072 nodes, grows if needed */
@@ -404,9 +407,9 @@ EXPORT AStarScratch *create_scratch(int32_t nx, int32_t ny, int32_t nl) {
     s->via_cache_nid = (int32_t *)calloc((size_t)s->nxy, sizeof(int32_t));
     s->via_cache_val = (uint8_t *)calloc((size_t)s->nxy, sizeof(uint8_t));
     s->via_cache_st = (uint32_t *)calloc((size_t)s->nxy, sizeof(uint32_t));
-    if (!s->vstamp || !s->cstamp || !s->gcost || !s->pidx || !s->heap ||
+    if (!s->vstamp || !s->cstamp || !s->dst_stamp || !s->gcost || !s->pidx || !s->heap ||
         !s->via_cache_nid || !s->via_cache_val || !s->via_cache_st) {
-        free(s->vstamp); free(s->cstamp); free(s->gcost); free(s->pidx); free(s->heap);
+        free(s->vstamp); free(s->cstamp); free(s->dst_stamp); free(s->gcost); free(s->pidx); free(s->heap);
         free(s->via_cache_nid); free(s->via_cache_val); free(s->via_cache_st);
         free(s);
         return NULL;
@@ -418,6 +421,7 @@ EXPORT void free_scratch(AStarScratch *s) {
     if (!s) return;
     free(s->vstamp);
     free(s->cstamp);
+    free(s->dst_stamp);
     free(s->gcost);
     free(s->pidx);
     free(s->heap);
@@ -508,10 +512,14 @@ typedef struct {
     int32_t n_extra_blocked;
 } AStarJob;
 
-static int astar_pf_run_core(
+static int astar_pf_run_multi_core(
     const SharedGrids *g,
     AStarScratch *s,
     const AStarJob *j,
+    const int32_t *src_arr,
+    int32_t n_src,
+    const int32_t *dst_arr,
+    int32_t n_dst,
     int32_t *out_path, /* caller buffer of max_path ints (flat node ids) */
     int32_t max_path,
     int global_vcache_readonly
@@ -535,8 +543,16 @@ static int astar_pf_run_core(
         s->cur_stamp = 1;
     }
     const uint32_t stamp = s->cur_stamp;
+    s->cur_dst_stamp++;
+    if (s->cur_dst_stamp == 0) {
+        memset(s->dst_stamp, 0, (size_t)s->nl_nxy * sizeof(uint32_t));
+        s->cur_dst_stamp = 1;
+    }
+    const uint32_t d_stamp = s->cur_dst_stamp;
+
     uint32_t *vstamp = s->vstamp;
     uint32_t *cstamp = s->cstamp;
+    uint32_t *dst_stamp = s->dst_stamp;
     double *gcost = s->gcost;
     int32_t *pidx = s->pidx;
 
@@ -555,9 +571,15 @@ static int astar_pf_run_core(
 
     const int32_t start_i = sl * NXY + sy * NX + sx;
     const int32_t goal_i = tl * NXY + ty * NX + tx;
-    vstamp[start_i] = stamp;
-    gcost[start_i] = 0.0;
-    pidx[start_i] = -1;
+
+    if (dst_arr && n_dst > 0) {
+        for (int32_t k = 0; k < n_dst; ++k) {
+            int32_t di = dst_arr[k];
+            if (di >= 0 && di < s->nl_nxy) dst_stamp[di] = d_stamp;
+        }
+    } else {
+        dst_stamp[goal_i] = d_stamp;
+    }
 
     const int check_domain = j->enforce_domain && !j->is_aud;
     const int32_t bay_x0 = (int32_t)(60.0f / GRID);
@@ -571,15 +593,36 @@ static int astar_pf_run_core(
     static const float lcy[NL_FIXED] = {1.60f, 3.20f, 1.00f, 2.80f, 1.15f};
     static const int dx_arr[4] = {1, -1, 0, 0};
     static const int dy_arr[4] = {0, 0, 1, -1};
-    const double via_cost = 17.0;
+    const double via_cost = 42.0;
     const int32_t stride = j->stride;
-    const double wh = (stride >= 4) ? 2.40 : (j->allow_sharing ? 2.25 : ((stride >= 2) ? 2.10 : 1.75));
+    const double wh = (stride >= 4) ? 2.40 : (j->allow_sharing ? 2.15 : ((stride >= 2) ? 2.00 : 1.65));
     const int32_t near_r = (stride >= 2) ? 12 : 4;
     const float pres_fac = j->pres_fac;
     const int allow_sharing = j->allow_sharing;
 
     int32_t hsize = 0;
-    heap_push_c(s, &hsize, (float)(wh * (abs(tx - sx) + abs(ty - sy))), 0.0f, start_i);
+    if (src_arr && n_src > 0) {
+        for (int32_t k = 0; k < n_src; ++k) {
+            int32_t si = src_arr[k];
+            if (si < 0 || si >= s->nl_nxy) continue;
+            if (dst_stamp[si] == d_stamp) {
+                out_path[0] = si;
+                return 1;
+            }
+            if (vstamp[si] == stamp) continue;
+            vstamp[si] = stamp;
+            gcost[si] = 0.0;
+            pidx[si] = -1;
+            int32_t srem = si % NXY;
+            int32_t ssy = srem / NX, ssx = srem - ssy * NX;
+            heap_push_c(s, &hsize, (float)(wh * (abs(tx - ssx) + abs(ty - ssy))), 0.0f, si);
+        }
+    } else {
+        vstamp[start_i] = stamp;
+        gcost[start_i] = 0.0;
+        pidx[start_i] = -1;
+        heap_push_c(s, &hsize, (float)(wh * (abs(tx - sx) + abs(ty - sy))), 0.0f, start_i);
+    }
     int32_t expansions = 0;
 
     while (hsize > 0) {
@@ -588,7 +631,7 @@ static int astar_pf_run_core(
         if (cstamp[cur] == stamp) continue;
         cstamp[cur] = stamp;
 
-        if (cur == goal_i) {
+        if (dst_stamp[cur] == d_stamp) {
             int32_t len = 0;
             int32_t node = cur;
             while (node != -1) {
@@ -615,7 +658,7 @@ static int astar_pf_run_core(
         const int32_t base_l = l * NXY;
         const float cx_cost = lcx[l], cy_cost = lcy[l];
 
-        const int32_t st_step = (stride == 1 ||
+        const int32_t st_step = (stride == 1 || cg == 0.0 ||
             abs(x - tx) + abs(y - ty) <= near_r ||
             abs(x - sx) + abs(y - sy) <= near_r) ? 1 : stride;
 
@@ -642,7 +685,7 @@ static int astar_pf_run_core(
 
             int32_t ni = base_l + ny * NX + nx;
             double pen = 0.0;
-            if (ni != goal_i) {
+            if (dst_stamp[ni] != d_stamp) {
                 int blocked = 0;
                 for (int32_t eb = 0; eb < j->n_extra_blocked; ++eb) {
                     if (j->extra_blocked[eb] == ni) { blocked = 1; break; }
@@ -652,6 +695,20 @@ static int astar_pf_run_core(
                 if (st != 0 && st != net_id) continue;
                 int32_t lk = ln[ni];
                 if (lk != 0 && lk != net_id) continue;
+                if (j->my_clr > 0.20f && cg > 8.0) {
+                    const int32_t h_offs[4][2] = {{2,0},{-2,0},{0,2},{0,-2}};
+                    int clr_blk = 0;
+                    for (int hi = 0; hi < 4; ++hi) {
+                        int hx2 = nx + h_offs[hi][0], hy2 = ny + h_offs[hi][1];
+                        if (hx2 >= 0 && hx2 < NX && hy2 >= 0 && hy2 < NY) {
+                            int32_t hi2 = base_l + hy2 * NX + hx2;
+                            if ((spn[hi2] != 0 && spn[hi2] != net_id) || (ln[hi2] != 0 && ln[hi2] != net_id)) {
+                                clr_blk = 1; break;
+                            }
+                        }
+                    }
+                    if (clr_blk) continue;
+                }
 
                 pen = (double)pf_hist[ni] + dom_pen;
                 int32_t d = dn[ni];
@@ -694,9 +751,9 @@ static int astar_pf_run_core(
         }
 
         /* Via transitions */
-        if (stride >= 2 || (((x + y) & 1) == 0) ||
+        if (stride >= 2 || (((x + y) & 1) == 0) || cg == 0.0 ||
             (abs(x - sx) + abs(y - sy) <= 4) || (abs(x - tx) + abs(y - ty) <= 4)) {
-            if ((x != sx || y != sy) && (x != tx || y != ty)) {
+            if (src_arr || ((x != sx || y != sy) && (x != tx || y != ty))) {
                 int32_t vi_xy = y * NX + x;
                 int32_t sv = svn[vi_xy];
                 int32_t lv = lvn[vi_xy];
@@ -743,6 +800,31 @@ static int astar_pf_run_core(
                                 s->via_cache_st[vi_xy] = stamp;
                                 s->via_cache_val[vi_xy] = via_ok ? 1 : 2;
                             }
+                        } else if (g->scene) {
+                            if (s->via_cache_st[vi_xy] == stamp) {
+                                via_ok = (s->via_cache_val[vi_xy] == 1);
+                            } else {
+                                int ok_c = (global_vcache && global_vcache[vi_xy] == 1)
+                                    ? 1
+                                    : exact_via_ok_locked_c(g->scene, x * GRID, y * GRID, j->vdiam, j->vdrill, net_id, j->my_clr);
+                                if (ok_c) {
+                                    const int32_t offs[5][2] = {{0,0},{1,0},{-1,0},{0,1},{0,-1}};
+                                    for (int oi = 0; oi < 5 && ok_c; ++oi) {
+                                        int nx2 = x + offs[oi][0], ny2 = y + offs[oi][1];
+                                        if (nx2 < 0 || nx2 >= NX || ny2 < 0 || ny2 >= NY) { ok_c = 0; break; }
+                                        int32_t nxy2 = ny2 * NX + nx2;
+                                        int32_t dvn2 = dvn[nxy2];
+                                        if (dvn2 != 0 && dvn2 != net_id) { ok_c = 0; break; }
+                                        for (int kl = 0; kl < NL; ++kl) {
+                                            int32_t dn2 = dn[kl * NXY + nxy2];
+                                            if (dn2 != 0 && dn2 != net_id) { ok_c = 0; break; }
+                                        }
+                                    }
+                                }
+                                via_ok = ok_c;
+                                s->via_cache_st[vi_xy] = stamp;
+                                s->via_cache_val[vi_xy] = via_ok ? 1 : 2;
+                            }
                         }
                         if (!via_ok) continue;
 
@@ -765,7 +847,7 @@ static int astar_pf_run_core(
                             }
                             int32_t ni = nl * NXY + vi_xy;
                             int32_t d_nl = dn[ni];
-                            if (!allow_sharing && d_nl != 0 && d_nl != net_id) continue;
+                            if (dst_stamp[ni] != d_stamp && !allow_sharing && d_nl != 0 && d_nl != net_id) continue;
                             double ng = cg + v_pen + (double)pf_hist[ni];
                             if (vstamp[ni] != stamp || ng + 1e-6 < gcost[ni]) {
                                 vstamp[ni] = stamp;
@@ -781,6 +863,31 @@ static int astar_pf_run_core(
         }
     }
     return 0;
+}
+
+static int astar_pf_run_core(
+    const SharedGrids *g,
+    AStarScratch *s,
+    const AStarJob *j,
+    int32_t *out_path, /* caller buffer of max_path ints (flat node ids) */
+    int32_t max_path,
+    int global_vcache_readonly
+) {
+    return astar_pf_run_multi_core(g, s, j, NULL, 0, NULL, 0, out_path, max_path, global_vcache_readonly);
+}
+
+EXPORT int32_t astar_pf_multi_c(
+    const SharedGrids *g,
+    AStarScratch *s,
+    const AStarJob *j,
+    const int32_t *src_arr,
+    int32_t n_src,
+    const int32_t *dst_arr,
+    int32_t n_dst,
+    int32_t *out_path,
+    int32_t max_path
+) {
+    return astar_pf_run_multi_core(g, s, j, src_arr, n_src, dst_arr, n_dst, out_path, max_path, 0);
 }
 
 EXPORT int32_t astar_pf_single_c(

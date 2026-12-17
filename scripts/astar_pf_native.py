@@ -168,6 +168,14 @@ def load_native_lib():
     ]
     lib.astar_pf_single_c.restype = ctypes.c_int32
 
+    lib.astar_pf_multi_c.argtypes = [
+        ctypes.POINTER(SharedGrids), ctypes.c_void_p, ctypes.POINTER(AStarJob),
+        ctypes.POINTER(ctypes.c_int32), ctypes.c_int32,
+        ctypes.POINTER(ctypes.c_int32), ctypes.c_int32,
+        ctypes.POINTER(ctypes.c_int32), ctypes.c_int32,
+    ]
+    lib.astar_pf_multi_c.restype = ctypes.c_int32
+
     lib.astar_pf_batch_parallel.argtypes = [
         ctypes.POINTER(SharedGrids), ctypes.POINTER(ctypes.c_void_p), ctypes.c_int32,
         ctypes.POINTER(AStarJob), ctypes.c_int32,
@@ -386,6 +394,43 @@ class NativePFSolver:
         )
         plen = self.lib.astar_pf_single_c(
             ctypes.byref(self.grids), self.scratches[0], ctypes.byref(job),
+            self.out_buf, self.MAX_PATH,
+        )
+        if plen <= 0:
+            return None
+        return self._decode_path(self.out_buf, plen)
+
+    def solve_multi(self, net_id, src_cells, dst_cells, allowed_layers, pres_fac, allow_sharing,
+                    stride, enforce_domain, max_exp, vdiam, vdrill, use_wide,
+                    target_hint=None, extra_blocked=None):
+        if not src_cells or not dst_cells:
+            return None
+        vc = self.get_vcache(vdiam, vdrill, self.engine.net_clr.get(net_id, 0.106))
+        self._vcache_keep = (vc, (ctypes.c_uint8 * len(vc)).from_buffer(vc))
+        self.grids.global_vcache = ctypes.cast(self._vcache_keep[1], ctypes.POINTER(ctypes.c_uint8))
+        self._strict_cb_ctx = (vdiam, vdrill)
+        nx, nxy = self.nx, self.nxy
+        s0 = src_cells[0]
+        sl = s0 // nxy
+        srem = s0 - sl * nxy
+        sx, sy = srem % nx, srem // nx
+        if target_hint is not None:
+            tl, tx, ty = allowed_layers[0], target_hint[0], target_hint[1]
+        else:
+            d0 = next(iter(dst_cells))
+            tl = d0 // nxy
+            drem = d0 - tl * nxy
+            tx, ty = drem % nx, drem // nx
+        src_arr = (ctypes.c_int32 * len(src_cells))(*src_cells)
+        dst_list = list(dst_cells)
+        dst_arr = (ctypes.c_int32 * len(dst_list))(*dst_list)
+        job, _keep = self.make_job(
+            net_id, (sl, sx, sy), (tl, tx, ty), allowed_layers, pres_fac, allow_sharing,
+            stride, enforce_domain, max_exp, vdiam, vdrill, use_wide, extra_blocked,
+        )
+        plen = self.lib.astar_pf_multi_c(
+            ctypes.byref(self.grids), self.scratches[0], ctypes.byref(job),
+            src_arr, len(src_cells), dst_arr, len(dst_list),
             self.out_buf, self.MAX_PATH,
         )
         if plen <= 0:
