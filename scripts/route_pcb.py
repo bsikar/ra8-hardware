@@ -88,7 +88,9 @@ MCU_VCORE_RECT = (42.5, 68.5, 55.5, 79.5)
 
 # Coupled differential pairs: (net_p_base, net_n_base, width_mm, gap_mm, kind)
 USB_DIFF_PAIRS = [
-    ("/USB-C PD 3.1, Wet-Port & USB Hub/C_USB_DP", "/USB-C PD 3.1, Wet-Port & USB Hub/C_USB_DM", 0.149, 0.140),
+    ("USB_A_DP", "USB_A_DM", 0.149, 0.140),
+    ("USB_B_DP", "USB_B_DM", 0.149, 0.140),
+    ("USB_SEL_DP", "USB_SEL_DM", 0.149, 0.140),
     ("/USB-C PD 3.1, Wet-Port & USB Hub/USB_HUB_UP_DP", "/USB-C PD 3.1, Wet-Port & USB Hub/USB_HUB_UP_DM", 0.149, 0.140),
     ("/USB-C PD 3.1, Wet-Port & USB Hub/USB_OTG_BYPASS_DP", "/USB-C PD 3.1, Wet-Port & USB Hub/USB_OTG_BYPASS_DM", 0.149, 0.140),
     ("/USB-C PD 3.1, Wet-Port & USB Hub/USB_HUB_P1_DP", "/USB-C PD 3.1, Wet-Port & USB Hub/USB_HUB_P1_DM", 0.149, 0.140),
@@ -117,6 +119,8 @@ AUDIO_DIFF_PAIRS = [
     ("/Dual-Mode Headphone Amp & DC Guard/SENSE_RP", "/Dual-Mode Headphone Amp & DC Guard/SENSE_RN", 0.20, 0.16),
     ("/Dual-Mode Headphone Amp & DC Guard/JACK_L_P", "/Dual-Mode Headphone Amp & DC Guard/JACK_L_N", 0.20, 0.16),
     ("/Dual-Mode Headphone Amp & DC Guard/JACK_R_P", "/Dual-Mode Headphone Amp & DC Guard/JACK_R_N", 0.20, 0.16),
+    ("/Dual-Mode Headphone Amp & DC Guard/J402_L_P", "/Dual-Mode Headphone Amp & DC Guard/J402_L_N", 0.20, 0.16),
+    ("/Dual-Mode Headphone Amp & DC Guard/J402_R_P", "/Dual-Mode Headphone Amp & DC Guard/J402_R_N", 0.20, 0.16),
 ]
 
 
@@ -143,7 +147,7 @@ def is_epd_hv_net(nname: str) -> bool:
 
 def is_power_net(nname: str) -> bool:
     b = net_base(nname)
-    if nname in ("GND", "CHASSIS_GND", "VSYS", "VSYS_RAW", "VSYS_HP", "VBUS_IN", "VBUS_PROT", "PACK_PLUS", "LDO_3V3", "VDD_TOUCH_1V8"):
+    if nname in ("GND", "CHASSIS_GND", "VSYS", "VSYS_RAW", "VSYS_HP", "VBUS_IN", "VBUS_B_IN", "VBUS_PROT", "VBUS_B_PROT", "PACK_PLUS", "LDO_3V3", "VDD_TOUCH_1V8"):
         return True
     if nname.startswith(("+", "-")) or b.startswith(("+", "-", "VSYS", "VBUS", "VDD_", "AVDD", "DVDD", "MCU_VCORE", "BATT_")):
         return True
@@ -153,7 +157,7 @@ def is_power_net(nname: str) -> bool:
 def is_high_current_net(nname: str) -> bool:
     b = net_base(nname)
     return nname in (
-        "VSYS", "VSYS_RAW", "VSYS_HP", "VBUS_IN", "VBUS_PROT", "PACK_PLUS",
+        "VSYS", "VSYS_RAW", "VSYS_HP", "VBUS_IN", "VBUS_B_IN", "VBUS_PROT", "VBUS_B_PROT", "PACK_PLUS",
         "+3V3_SYS_RAW", "+5V0_AUDIO", "-5V0_AUDIO", "+5V0_AUDIO_RAW", "-5V0_AUDIO_RAW",
         "+12V0_HP", "-12V0_HP", "+12V0_HP_RAW", "-12V0_HP_RAW", "+5V0_PERIPH",
         "CHASSIS_GND", MCU_VCORE_NET,
@@ -171,7 +175,7 @@ def is_csi2_diff_net(nname: str) -> bool:
 
 
 def ref_num(ref: str) -> int:
-    m = re.match(r"^[A-Za-z]+(\d+)$", ref)
+    m = re.match(r"^[A-Za-z]+(\d+)[A-Za-z]*$", ref)
     return int(m.group(1)) if m else -1
 
 
@@ -463,6 +467,9 @@ class PCBEngine:
             "stage4_ripups": 0,
             "stage5_repair_iters": 0,
         }
+        self._native_pf = None
+        self.use_native = True
+        self.native_threads = 8
 
         self._static_built = False
         self._load_board()
@@ -1320,7 +1327,7 @@ class PCBEngine:
 
     def _escape_fine_pitch_qfns(self) -> None:
         """Staggered outward fanout for 0.40/0.50mm fine-pitch QFNs & FPC headers so pads are never boxed in on F.Cu."""
-        qfn_refs = ("U400", "U300", "U201", "U203", "U213", "U415", "U437", "U450", "J300", "J304")
+        qfn_refs = ("U400", "U300", "U201", "U201B", "U203", "U213", "U415", "U437", "U450", "J300", "J304", "U325", "U326")
         bay_x0, bay_y0 = int(60.0 / GRID), int(70.0 / GRID)
         for ref in qfn_refs:
             pads = self.pads_by_ref.get(ref, [])
@@ -1373,35 +1380,51 @@ class PCBEngine:
                     break
 
     def _escape_u100(self) -> None:
-        """Staggered 4-column HV fanout for U100 TSOP-86 (0.50mm pitch) so no pin row is ever walled off on F.Cu."""
+        """0.8mm 54-TFBGA (IS42S16320F-6BLI) outer radial F.Cu + inner POFV In2/In4 escape."""
         pads = self.pads_by_ref.get("U100", [])
         if not pads:
             return
-        fx = pads[0].fp_x  # 70.5
-        west_pads = sorted([p for p in pads if p.x < fx and p.net_id > 0 and not p.net_name.startswith("unconnected-") and not is_power_net(p.net_name)], key=lambda p: p.y)
-        east_pads = sorted([p for p in pads if p.x > fx and p.net_id > 0 and not p.net_name.startswith("unconnected-") and not is_power_net(p.net_name)], key=lambda p: p.y)
-
-        for side_dir, side_pads in ((-1.0, west_pads), (1.0, east_pads)):
-            for idx, p in enumerate(side_pads):
-                col = idx % 4
-                # 4 staggered columns: 0.95, 1.80, 2.65, 3.50 mm outward -> 0.99mm diagonal pitch, 4 open cells between vias!
-                for off_col in (col, (col + 2) % 4, (col + 1) % 4, (col + 3) % 4):
-                    dx = side_dir * (0.95 + off_col * 0.85)
-                    vx = round((p.x + dx) / GRID) * GRID
-                    vy = round(p.y / GRID) * GRID
-                    if not self.exact_via_ok(vx, vy, 0.25, 0.15, p.net_id):
-                        continue
-                    if not self.exact_seg_ok(0, p.x, p.y, vx, vy, 0.10, p.net_id):
-                        continue
-                    # Alternate inner layers In2.Cu (1) / In4.Cu (2) / open In6.Cu (4) outside power islands
-                    gx, gy = int(round(vx / GRID)), int(round(vy / GRID))
-                    can_in6 = self.in6_island_mask[gy * NX + gx] == 0
-                    lyr = ((1, 2, 4) if can_in6 else (1, 2))[idx % (3 if can_in6 else 2)]
-                    self.commit_route(p.net_id, [(0, p.x, p.y, vx, vy, 0.10)], [(vx, vy, 0.25, 0.15)], locked=True)
-                    self.pad_escape[p.idx] = (lyr, gx, gy)
+        fx, fy = pads[0].fp_x, pads[0].fp_y
+        sig_pads = sorted(
+            [p for p in pads if p.net_id > 0 and not p.net_name.startswith("unconnected-") and not is_power_net(p.net_name)],
+            key=lambda p: (abs(p.x - fx), p.y),
+            reverse=True,
+        )
+        for idx, p in enumerate(sig_pads):
+            rx, ry = p.x - fx, p.y - fy
+            is_outer = abs(rx) > 2.6 or abs(ry) > 2.6
+            if is_outer:
+                dx = (1.0 if rx > 0.4 else (-1.0 if rx < -0.4 else 0.0)) * 0.875
+                dy = (1.0 if abs(ry) >= 2.8 and ry > 0 else (-1.0 if abs(ry) >= 2.8 and ry < 0 else 0.0)) * 0.875
+                if dx == 0.0 and dy == 0.0:
+                    dx = 0.875 if rx >= 0 else -0.875
+                gx, gy = int(round((p.x + dx) / GRID)), int(round((p.y + dy) / GRID))
+                tx, ty = gx * GRID, gy * GRID
+                if self.exact_seg_ok(0, p.x, p.y, tx, ty, 0.10, p.net_id):
+                    self.commit_route(p.net_id, [(0, p.x, p.y, tx, ty, 0.10)], [], locked=True)
+                    self.pad_escape[p.idx] = (0, gx, gy)
                     self.stats["stage2_bga_escapes"] += 1
-                    self.stats["stage2_bga_pofv_vias"] += 1
-                    break
+                    continue
+            # Inner col (cols 2,3,7,8) -> POFV via-in-pad to In2.Cu / In4.Cu and escape horizontally
+            if self.exact_via_ok(p.x, p.y, 0.25, 0.15, p.net_id, allow_in_pad=True):
+                sx_dir = -1.0 if rx < 0 else 1.0
+                for lyr in ((1, 2) if idx % 2 == 0 else (2, 1)):
+                    ex = fx + sx_dir * (4.25 if (idx % 2 == 0) else 4.875)
+                    ey = p.y + (0.25 if ry >= 0 else -0.25)
+                    gx, gy = int(round(ex / GRID)), int(round(ey / GRID))
+                    tx, ty = gx * GRID, gy * GRID
+                    if self.exact_seg_ok(lyr, p.x, p.y, p.x, ty, 0.10, p.net_id) and \
+                       self.exact_seg_ok(lyr, p.x, ty, tx, ty, 0.10, p.net_id):
+                        self.commit_route(
+                            p.net_id,
+                            [(lyr, p.x, p.y, p.x, ty, 0.10), (lyr, p.x, ty, tx, ty, 0.10)],
+                            [(p.x, p.y, 0.25, 0.15)],
+                            locked=True,
+                        )
+                        self.pad_escape[p.idx] = (lyr, gx, gy)
+                        self.stats["stage2_bga_escapes"] += 1
+                        self.stats["stage2_bga_pofv_vias"] += 1
+                        break
 
     def _peer_target_dir(self, pad: PadInfo) -> tuple[float, float]:
         peers = [p for p in self.pads_by_net.get(pad.net_id, []) if p.ref != pad.ref]
@@ -2010,6 +2033,11 @@ class PCBEngine:
         stride: int = 1,
         net_id_pair: int = 0,
     ) -> list[tuple[int, int, int]] | None:
+        if getattr(self, "_native_pf", None) is not None:
+            return self._native_pf.solve_single(
+                net_id, src, dst, allowed_layers, pres_fac, allow_sharing,
+                stride, enforce_domain, max_exp, vdiam, vdrill, use_wide, extra_blocked,
+            )
         sl, sx, sy = src
         tl, tx, ty = dst
         allowed_mask = 0
@@ -2866,7 +2894,7 @@ class PCBEngine:
             routed_count += 1
         return routed_count
 
-    def stage4_route_remaining(self) -> None:
+    def stage4_route_remaining(self, seed: int = 0) -> None:
         """Stage 4: True PathFinder Negotiated-Congestion 3D Router (McMurchie-Ebeling).
 
         Routes ALL remaining MST edges (including SDRAM/NOR/SD buses and all signal/power nets)
@@ -2942,6 +2970,9 @@ class PCBEngine:
 
         # Order: NON-SDRAM U1 signals FIRST (short-to-long, exiting straight out of U1 N/S/E/W launchpad!),
         # then SDRAM bus (wraps cleanly outside the 3.5mm U1 halo!), then fine-pitch ICs, then remaining!
+        import random as _rand
+        _rng = _rand.Random(seed)
+        _tier_jit = {id(e): (_rng.random() if seed > 0 else 0.0) for e in mst_edges}
         mst_edges.sort(key=lambda e: (
             0 if ((self.net_touches_bga.get(e[0], False) or e[1].ref == "U1" or e[2].ref == "U1") and not e[5]) else (
                 1 if e[5] else (
@@ -2950,7 +2981,7 @@ class PCBEngine:
                     )
                 )
             ),
-            math.hypot(e[1].x - e[2].x, e[1].y - e[2].y),
+            math.hypot(e[1].x - e[2].x, e[1].y - e[2].y) + (0.45 * (_tier_jit[id(e)] - 0.5) if seed > 0 else 0.0),
         ))
         n_edges = len(mst_edges)
         print(f"  [Stage 4 PathFinder] {n_edges} MST edges to negotiate ({short_direct} short direct hops already committed)")
@@ -3070,6 +3101,28 @@ class PCBEngine:
         pf_via_hist = array.array("f", [0.0] * NXY)
         edge_rids: list[int] = [-1] * n_edges
         rid_to_ei: dict[int, int] = {}
+
+        # Optional Native C11 + Win32 Parallel PathFinder Accelerator
+        native_pf = None
+        if self.use_native:
+            try:
+                from astar_pf_native import load_native_lib, NativePFSolver  # noqa: E402
+                nlib = load_native_lib()
+                if nlib is not None:
+                    in6_nids = {nid for nid, nm in self.net_id_to_name.items() if nm in IN6_ISLANDS}
+                    native_pf = NativePFSolver(
+                        nlib, self, BOARD_W, BOARD_H, CORNER_R,
+                        MIN_SPACE, MIN_H2C, MIN_H2H, MIN_EDGE, RF_KEEPOUTS,
+                        NX, NY, NL, GRID,
+                        locked_net, locked_via_net, pf_hist, pf_via_hist,
+                        in6_nids, n_threads=self.native_threads,
+                    )
+                    self._native_pf = native_pf
+                    print(f"  [Native C11+Threads] Loaded astar_pf_native.dll ({native_pf.n_threads} worker threads)")
+            except Exception as exc:
+                print(f"  [Native C11] Fallback to Python A*: {exc}")
+                native_pf = None
+                self._native_pf = None
 
         def check_and_find_victims(nid: int, segs_chk: list, vias_chk: list) -> tuple[bool, set[int], list[tuple[int, float, float]], list[tuple[float, float]]]:
             """Verify 0 static/locked violations; collect ALL unlocked blocking route_ids."""
@@ -3398,7 +3451,7 @@ class PCBEngine:
                         locked_net, locked_via_net, pf_hist, pf_via_hist,
                         pres_fac=pres_fac, allow_sharing=allow_sharing, stride=st_try,
                         enforce_domain=enforce_dom,
-                        max_exp=(18_000 if st_try >= 4 else (24_000 if st_try >= 2 else 22_000)),
+                        max_exp=(32_000 if st_try >= 2 else 28_000),
                         vdiam=vd_try, vdrill=0.15, use_wide=(w_try >= 0.18),
                         extra_blocked=ex_blk if ex_blk else None,
                     )
@@ -3439,77 +3492,167 @@ class PCBEngine:
                                             ex_blk.add(l_h * NXY + (gy + oy) * NX + (gx + ox))
             return False
 
-        # True PathFinder Iterations 1..18: ALL edges negotiated globally until 0 conflicts!
-        for pf_iter in range(1, 19):
-            pres_fac = min(70.0, 4.5 * (1.24 ** (pf_iter - 1)))
-            if pf_iter == 1:
-                to_route = list(range(n_edges))
-                allow_sh = True
-                st_base = 4
-                enf_dom = True
-                w_cap = 9.0
-            else:
-                to_route = sorted(conf_eis | unrouted_set)
-                if pf_iter % 2 == 0:
-                    to_route.reverse()
-                allow_sh = (pf_iter <= 15) and (len(to_route) > 18)
-                st_base = 1 if len(to_route) <= 75 else (2 if len(to_route) <= 500 else 4)
-                enf_dom = (pf_iter <= 6)
-                w_cap = 0.10 if pf_iter >= 5 else (0.12 if pf_iter >= 3 else 9.0)
+        # True PathFinder Iterations 1..28: ALL edges negotiated globally until 0 conflicts!
+        try:
+            for pf_iter in range(1, 29):
+                if seed == 1:
+                    pres_fac = min(70.0, 4.0 * (1.22 ** (pf_iter - 1)))
+                elif seed == 2:
+                    pres_fac = min(70.0, 5.2 * (1.26 ** (pf_iter - 1)))
+                else:
+                    pres_fac = min(70.0, 4.5 * (1.24 ** (pf_iter - 1)))
+                if pf_iter == 1:
+                    to_route = list(range(n_edges))
+                    allow_sh = True
+                    st_base = 4
+                    enf_dom = True
+                    w_cap = 9.0
+                else:
+                    to_route = sorted(conf_eis | unrouted_set)
+                    if (pf_iter + seed) % 2 == 0:
+                        to_route.reverse()
+                    allow_sh = (pf_iter <= 24) and (len(to_route) > 15)
+                    st_base = 1 if len(to_route) <= 75 else (2 if len(to_route) <= 500 else 4)
+                    enf_dom = (pf_iter <= 6)
+                    w_cap = 0.10 if pf_iter >= 5 else (0.12 if pf_iter >= 3 else 9.0)
 
-            for ei in to_route:
-                if edge_rids[ei] > 0:
+                # Parallel Win32 thread wave scheduling (rip ONLY current wave so live dyn_cnt stays intact!)
+                parallel_done: set[int] = set()
+                if allow_sh and native_pf is not None and len(to_route) >= 16:
+                    idx_cursor = 0
+                    while idx_cursor < len(to_route):
+                        wave_eis: list[int] = []
+                        wave_specs: list[dict] = []
+                        wave_meta: list[tuple] = []
+                        wave_boxes: list[tuple[float, float, float, float]] = []
+                        while idx_cursor < len(to_route) and len(wave_eis) < native_pf.n_threads * 2:
+                            ei = to_route[idx_cursor]
+                            nid, pa, pb, orig_w, lyrs, _ = mst_edges[ei]
+                            w_try = min(orig_w, w_cap)
+                            vd_try = 0.25 if (w_try <= 0.15 or allow_sh) else 0.30
+                            if vd_try != 0.25 or self.net_clr.get(nid, MIN_SPACE) != MIN_SPACE or (orig_w >= 0.18 and w_cap >= 0.18):
+                                break
+                            margin_box = 2.5
+                            bx0 = min(pa.x, pb.x) - margin_box
+                            by0 = min(pa.y, pb.y) - margin_box
+                            bx1 = max(pa.x, pb.x) + margin_box
+                            by1 = max(pa.y, pb.y) + margin_box
+                            if any(not (bx1 < obx0 or bx0 > obx1 or by1 < oby0 or by0 > oby1) for obx0, oby0, obx1, oby1 in wave_boxes):
+                                if wave_eis:
+                                    break
+                            is_in6_p = self.net_id_to_name.get(nid, "") in IN6_ISLANDS
+                            ly_try = lyrs if enf_dom else ((0, 1, 2, 3) if is_in6_p else (0, 1, 2, 3, 4))
+                            ta = self._pad_entry_terminal(pa, nid, w_try, ly_try, dyn_arr=locked_net, locked_only_check=True)
+                            tb = self._pad_entry_terminal(pb, nid, w_try, ly_try, dyn_arr=locked_net, locked_only_check=True)
+                            if (ta is None or tb is None) and w_try > 0.10:
+                                w_try = 0.098
+                                ta = self._pad_entry_terminal(pa, nid, w_try, ly_try, dyn_arr=locked_net, locked_only_check=True)
+                                tb = self._pad_entry_terminal(pb, nid, w_try, ly_try, dyn_arr=locked_net, locked_only_check=True)
+                            if ta is None or tb is None:
+                                idx_cursor += 1
+                                parallel_done.add(ei)
+                                continue
+                            dist_e = math.hypot(pa.x - pb.x, pa.y - pb.y)
+                            st_try = st_base if (st_base < 4 or dist_e >= 10.0) else 2
+                            max_e = 32_000 if st_try >= 2 else 28_000
+                            wave_eis.append(ei)
+                            wave_boxes.append((bx0, by0, bx1, by1))
+                            wave_meta.append((nid, w_try, ta[3], tb[3]))
+                            wave_specs.append({
+                                "net_id": nid,
+                                "src": (ta[0], ta[1], ta[2]),
+                                "dst": (tb[0], tb[1], tb[2]),
+                                "allowed_layers": ly_try,
+                                "pres_fac": pres_fac,
+                                "allow_sharing": True,
+                                "stride": st_try,
+                                "enforce_domain": enf_dom,
+                                "max_exp": max_e,
+                                "vdiam": 0.25,
+                                "vdrill": 0.15,
+                                "use_wide": False,
+                                "extra_blocked": None,
+                            })
+                            idx_cursor += 1
+                        if wave_eis:
+                            for ei_w in wave_eis:
+                                if edge_rids[ei_w] > 0:
+                                    ripup_pf_edge(ei_w)
+                            if len(wave_eis) >= 2:
+                                paths = native_pf.solve_batch(wave_specs, vdiam=0.25, vdrill=0.15, clr=MIN_SPACE)
+                            else:
+                                paths = [native_pf.solve_single(**wave_specs[0])]
+                            for ei, meta, pth in zip(wave_eis, wave_meta, paths):
+                                nid_w, w_try, stubs_a, stubs_b = meta
+                                if pth is not None:
+                                    segs, vias = self._compress_path(pth, w_try, 0.25, 0.15)
+                                    all_segs = stubs_a + segs + stubs_b
+                                    ok_sl, _ = check_static_locked_pts(nid_w, all_segs, vias)
+                                    if ok_sl:
+                                        commit_pf_edge(ei, all_segs, vias)
+                                        parallel_done.add(ei)
+                        if idx_cursor < len(to_route) and not wave_eis:
+                            idx_cursor += 1
+
+                for ei in to_route:
+                    if ei in parallel_done:
+                        continue
+                    if edge_rids[ei] > 0:
+                        ripup_pf_edge(ei)
+                    if not route_pf_edge_neg(ei, pres_fac, allow_sh, st_base, enf_dom, w_cap):
+                        if allow_sh:
+                            # Retry with relaxed width + domain so no edge stays unrouted during negotiation
+                            route_pf_edge_neg(ei, pres_fac, True, 1, False, 0.095)
+
+                conf_eis, seg_cpts, via_cpts = scan_all_conflicts()
+                unrouted_set = {ei for ei in range(n_edges) if edge_rids[ei] <= 0}
+                routed_ok = n_edges - len(unrouted_set)
+                print(f"  [TruePF iter={pf_iter:2d}] pf={pres_fac:5.2f} routed={routed_ok}/{n_edges}, "
+                      f"conflicts={len(conf_eis)} (seg={len(seg_cpts)}, via={len(via_cpts)}), "
+                      f"vias={len(self.vias)}, ripups={self.stats['stage4_ripups']} ({time.time() - t0:.1f}s)")
+
+                if not conf_eis and not unrouted_set:
+                    break
+
+                # Deduplicated & bounded PathFinder history update (once per cell per iter -> sharp A* heuristic!)
+                h_seg = 1.0 + 0.25 * pf_iter
+                h_via = 3.0 + 0.50 * pf_iter
+                seg_cell_set: set[int] = set()
+                for l_h, cx, cy in seg_cpts:
+                    gx, gy = int(round(cx / GRID)), int(round(cy / GRID))
+                    base = l_h * NXY
+                    for ox in (-1, 0, 1):
+                        for oy in (-1, 0, 1):
+                            if 0 <= gx + ox < NX and 0 <= gy + oy < NY:
+                                seg_cell_set.add(base + (gy + oy) * NX + (gx + ox))
+                for idx_c in seg_cell_set:
+                    nv = pf_hist[idx_c] + h_seg
+                    pf_hist[idx_c] = 16.0 if nv > 16.0 else nv
+                via_cell_set: set[int] = set()
+                for vx_h, vy_h in via_cpts:
+                    gx, gy = int(round(vx_h / GRID)), int(round(vy_h / GRID))
+                    for ox in (-1, 0, 1):
+                        for oy in (-1, 0, 1):
+                            if 0 <= gx + ox < NX and 0 <= gy + oy < NY:
+                                via_cell_set.add((gy + oy) * NX + (gx + ox))
+                for idx_v in via_cell_set:
+                    nv = pf_via_hist[idx_v] + h_via
+                    pf_via_hist[idx_v] = 30.0 if nv > 30.0 else nv
+
+            # Final clean sanitizer: if any residual overlaps survive iter 24, rip ONLY the overlapping ones & strict-reroute!
+            conf_eis, _, _ = scan_all_conflicts()
+            if conf_eis:
+                # Rip minimum vertex cover: rip edges one-by-one until remaining set has 0 conflicts, then strict-reroute!
+                ripped_final: list[int] = []
+                for ei in sorted(conf_eis):
                     ripup_pf_edge(ei)
-                if not route_pf_edge_neg(ei, pres_fac, allow_sh, st_base, enf_dom, w_cap):
-                    if allow_sh:
-                        # Retry with relaxed width + domain so no edge stays unrouted during negotiation
-                        route_pf_edge_neg(ei, pres_fac, True, 1, False, 0.095)
-
-            conf_eis, seg_cpts, via_cpts = scan_all_conflicts()
-            unrouted_set = {ei for ei in range(n_edges) if edge_rids[ei] <= 0}
-            routed_ok = n_edges - len(unrouted_set)
-            print(f"  [TruePF iter={pf_iter:2d}] pf={pres_fac:5.2f} routed={routed_ok}/{n_edges}, "
-                  f"conflicts={len(conf_eis)} (seg={len(seg_cpts)}, via={len(via_cpts)}), "
-                  f"vias={len(self.vias)}, ripups={self.stats['stage4_ripups']} ({time.time() - t0:.1f}s)")
-
-            if not conf_eis and not unrouted_set:
-                break
-
-            # Deduplicated & bounded PathFinder history update (once per cell per iter -> sharp A* heuristic!)
-            h_seg = 1.0 + 0.25 * pf_iter
-            h_via = 3.0 + 0.50 * pf_iter
-            seg_cell_set: set[int] = set()
-            for l_h, cx, cy in seg_cpts:
-                gx, gy = int(round(cx / GRID)), int(round(cy / GRID))
-                base = l_h * NXY
-                for ox in (-1, 0, 1):
-                    for oy in (-1, 0, 1):
-                        if 0 <= gx + ox < NX and 0 <= gy + oy < NY:
-                            seg_cell_set.add(base + (gy + oy) * NX + (gx + ox))
-            for idx_c in seg_cell_set:
-                nv = pf_hist[idx_c] + h_seg
-                pf_hist[idx_c] = 16.0 if nv > 16.0 else nv
-            via_cell_set: set[int] = set()
-            for vx_h, vy_h in via_cpts:
-                gx, gy = int(round(vx_h / GRID)), int(round(vy_h / GRID))
-                for ox in (-1, 0, 1):
-                    for oy in (-1, 0, 1):
-                        if 0 <= gx + ox < NX and 0 <= gy + oy < NY:
-                            via_cell_set.add((gy + oy) * NX + (gx + ox))
-            for idx_v in via_cell_set:
-                nv = pf_via_hist[idx_v] + h_via
-                pf_via_hist[idx_v] = 30.0 if nv > 30.0 else nv
-
-        # Final clean sanitizer: if any residual overlaps survive iter 24, rip ONLY the overlapping ones & strict-reroute!
-        conf_eis, _, _ = scan_all_conflicts()
-        if conf_eis:
-            # Rip minimum vertex cover: rip edges one-by-one until remaining set has 0 conflicts, then strict-reroute!
-            ripped_final: list[int] = []
-            for ei in sorted(conf_eis):
-                ripup_pf_edge(ei)
-                ripped_final.append(ei)
-            for ei in ripped_final:
-                try_strict_edge(ei, stride=1, enforce_dom=False, width_cap=0.095)
+                    ripped_final.append(ei)
+                for ei in ripped_final:
+                    try_strict_edge(ei, stride=1, enforce_dom=False, width_cap=0.095)
+        finally:
+            self._native_pf = None
+            if native_pf is not None:
+                native_pf.close()
 
         self.stats["stage4_mst_routed"] = sum(1 for r in edge_rids if r > 0) + short_direct
         print(f"[Stage 4 FINAL] True PathFinder clean edges={sum(1 for r in edge_rids if r > 0)}/{n_edges} + {short_direct} direct, "
@@ -3535,6 +3678,11 @@ class PCBEngine:
         use_wide: bool = False,
         extra_blocked: set[int] | None = None,
     ) -> list[tuple[int, int, int]] | None:
+        if getattr(self, "_native_pf", None) is not None:
+            return self._native_pf.solve_single(
+                net_id, src, dst, allowed_layers, pres_fac, allow_sharing,
+                stride, enforce_domain, max_exp, vdiam, vdrill, use_wide, extra_blocked,
+            )
         sl, sx, sy = src
         tl, tx, ty = dst
         allowed_mask = (1 << sl) | (1 << tl)
@@ -4247,11 +4395,11 @@ class PCBEngine:
                     else:
                         failed_edges.append((dist_u, nid, x0, y0, x1, y1))
 
-                # Phase C: Bounded gentle wave ONLY when <= 25 edges remain (never blow up unconnected count!)
+                # Phase C: Bounded gentle wave when <= 200 edges remain so boxed-in pins shove past from iter 1
                 wave_bridged = 0
-                if failed_edges and len(failed_edges) <= 25 and it >= 2:
+                if failed_edges and len(failed_edges) <= 200 and it >= 1:
                     wave_list = list(reversed(failed_edges)) if (it % 2 == 1) else failed_edges
-                    for dist_u, nid, x0, y0, x1, y1 in wave_list[:10]:
+                    for dist_u, nid, x0, y0, x1, y1 in wave_list[:35]:
                         w = min(self.net_width.get(nid, 0.12), 0.095)
                         rid = self._bridge_components_multi(nid, x0, y0, x1, y1, w, allow_ripup=True, batch_shove=True)
                         if rid is not None:
@@ -5269,10 +5417,10 @@ def run_drc(pcb_path: pathlib.Path, drc_path: pathlib.Path) -> dict:
         "pcb", "drc",
         "--format", "json",
         "--severity-all",
-        "--schematic-parity",
-        "-o", str(drc_path),
-        str(pcb_path),
     ]
+    if pcb_path.with_suffix(".kicad_sch").is_file():
+        cmd.append("--schematic-parity")
+    cmd.extend(["-o", str(drc_path), str(pcb_path)])
     subprocess.run(cmd, cwd=str(REPO), check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     scrub_paths(drc_path)
     return json.loads(drc_path.read_text(encoding="utf-8"))
@@ -5299,13 +5447,27 @@ def summarize_drc(drc: dict) -> dict:
 
 
 def main() -> int:
+    import argparse
     import os
     t_start = time.time()
-    base_pcb = pathlib.Path(os.environ.get("PCB_BASE_UNROUTED", str(PCB_PATH)))
-    print(f"Loading base {base_pcb} ...")
+    parser = argparse.ArgumentParser(description="8-Layer PCB Router & DRC Self-Repair Engine")
+    parser.add_argument("--input", default="", help="Base unrouted .kicad_pcb (defaults to PCB_BASE_UNROUTED / PCB_PATH)")
+    parser.add_argument("--output", default="", help="Output routed .kicad_pcb (defaults to PCB_PATH)")
+    parser.add_argument("--drc-out", default="", help="Output DRC JSON path (defaults to DRC_PATH)")
+    parser.add_argument("--seed", type=int, default=0, help="PathFinder ordering/schedule seed (0=default)")
+    parser.add_argument("--threads", type=int, default=8, help="Native Win32 worker threads for parallel PathFinder waves")
+    parser.add_argument("--no-native", action="store_true", help="Disable C11 native PathFinder DLL acceleration")
+    args, _unknown = parser.parse_known_args()
+
+    out_pcb = pathlib.Path(args.output) if args.output else PCB_PATH
+    out_drc = pathlib.Path(args.drc_out) if args.drc_out else DRC_PATH
+    base_pcb = pathlib.Path(args.input) if args.input else pathlib.Path(os.environ.get("PCB_BASE_UNROUTED", str(out_pcb)))
+    print(f"Loading base {base_pcb} -> out {out_pcb} (seed={args.seed}, threads={args.threads}) ...")
     base_bytes = base_pcb.read_bytes()
     board = pcbnew.LoadBoard(str(base_pcb))
     engine = PCBEngine(board, base_pcb_bytes=base_bytes)
+    engine.use_native = (not args.no_native) and (os.environ.get("ROUTE_USE_NATIVE", "1") != "0")
+    engine.native_threads = args.threads
     print(f"Loaded {len(engine.pads)} pads, {len(engine.vias)} pre-placed vias, "
           f"{sum(1 for ps in engine.pads_by_net.values() if len(ps) >= 2)} multi-pad nets.")
 
@@ -5313,9 +5475,9 @@ def main() -> int:
     resume = os.environ.get("PCB_ROUTER_RESUME", "") == "1"
     polish = os.environ.get("PCB_ROUTER_POLISH", "") == "1"
     if polish:
-        # Load existing routed tracks & vias directly from PCB_PATH and decompose each net into
+        # Load existing routed tracks & vias directly from out_pcb and decompose each net into
         # fine-grained branch chains so transactional rip-up only disturbs 1 blocking branch at a time!
-        routed_board = pcbnew.LoadBoard(str(PCB_PATH))
+        routed_board = pcbnew.LoadBoard(str(out_pcb))
         base_vias_xy = {(round(v.x, 3), round(v.y, 3)) for v in engine.vias.values()}
         segs_by_net_raw: dict[int, list[tuple[int, float, float, float, float, float]]] = defaultdict(list)
         vias_by_net_raw: dict[int, list[tuple[float, float, float, float]]] = defaultdict(list)
@@ -5380,7 +5542,7 @@ def main() -> int:
                                     q_c.append(nb)
                 # Keep U1 BGA interior escapes + critical diff pairs locked; unlock outer escape tails so boxed-in U1 tips can shove past!
                 nname_c = engine.net_id_to_name.get(nid, "")
-                is_crit_pair = engine.net_is_analog_audio.get(nid, False) or any(k in net_base(nname_c) for k in ("USBHS_", "USB_HUB_", "C_USB_", "MIPI_CSI", "XTAL", "DAC_MCLK"))
+                is_crit_pair = engine.net_is_analog_audio.get(nid, False) or any(k in net_base(nname_c) for k in ("USBHS_", "USB_HUB_", "USB_A_", "USB_B_", "USB_SEL_", "MIPI_CSI", "XTAL", "DAC_MCLK"))
                 is_bga_esc = is_crit_pair or any(in_u1_bga_box(s_list[i][1], s_list[i][2]) and in_u1_bga_box(s_list[i][3], s_list[i][4]) for i in chain)
                 engine.commit_route(nid, [s_list[i] for i in chain], [], locked=is_bga_esc)
             for vx, vy, vd, vdr in v_list:
@@ -5412,7 +5574,7 @@ def main() -> int:
         engine.stage1_plane_vias()
         engine.stage2_bga_escape()
         engine.stage3_critical_and_mixed_signal()
-        engine.stage4_route_remaining()
+        engine.stage4_route_remaining(seed=args.seed)
         # Drop deferred Audio GND guard vias along analog diff pairs where copper is free!
         for c_segs, g_off in getattr(engine, "_deferred_guard_vias", ()):
             engine._add_audio_guard_vias(c_segs, g_off)
@@ -5427,10 +5589,10 @@ def main() -> int:
             pathlib.Path(ckpt_path).write_text(json.dumps(ck), encoding="utf-8")
             print(f"Saved Stage-4 checkpoint ({len(ck['segs'])} segs, {len(ck['vias'])} vias)")
 
-    drc_summary = engine.stage5_drc_and_repair(PCB_PATH, DRC_PATH)
+    drc_summary = engine.stage5_drc_and_repair(out_pcb, out_drc)
 
     # Final board stats
-    final_board = pcbnew.LoadBoard(str(PCB_PATH))
+    final_board = pcbnew.LoadBoard(str(out_pcb))
     tracks = [t for t in final_board.GetTracks() if t.Type() == pcbnew.PCB_TRACE_T]
     vias = [t for t in final_board.GetTracks() if t.Type() == pcbnew.PCB_VIA_T]
     filled_zones = sum(1 for z in final_board.Zones() if not z.GetIsRuleArea() and z.IsFilled())

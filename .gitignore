@@ -12,6 +12,11 @@ exports/.export-*/
 __pycache__/
 *.pyc
 .venv/
+scripts/*.dll
+scripts/*.so
+scripts/*.lib
+scripts/*.exp
+scripts/*.pdb
 
 # ngspice and simulation artifacts
 sim/.venv/

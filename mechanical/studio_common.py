@@ -33,7 +33,7 @@ def configure_cycles(
                 gpus = [d for d in prefs.devices if d.type == dev_type]
                 if gpus:
                     for d in prefs.devices:
-                        d.use = True
+                        d.use = (d.type == dev_type)
                     scene.cycles.device = "GPU"
                     break
             except Exception:

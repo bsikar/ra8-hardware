@@ -1,39 +1,94 @@
-# RA8 Hardware (`ra8-hardware`)
+# RA8 Open-Hardware E-Reader, Audiophile DAP & Desktop Amp (`ra8-hardware`)
 
-Rev 1 hardware engineering repository for the **RA8P1 E-Reader & Portable/Desktop Audiophile DAP**.
+An open-hardware pocket **6" E-Ink E-Reader**, **studio-grade DAC & balanced headphone amplifier**, and **12 MP autofocus point-and-shoot camera** — housed inside a bead-blasted **satin silver aluminum frame** with a **crystal-clear rear window** showcasing the gold-plated 8-layer circuit board inside.
 
-All schematic sheets, math verification scripts, `ngspice` testbenches, and PCB layout files live here under strict Phase-gated review. Project tracking lives in YouTrack project `RA8HW` (Master Epic: `RA8HW-69`).
+> **Project Status (`purchasing_authorized: false`):** All **22 schematic sheets** (`0` ERC errors/warnings), **13 Ngspice analog/power/safety simulations**, **V2.7 CNC enclosure** (`0.0000 mm³` collisions), and **8-layer Floorplan V4 PCB** checks are verified in this repository. Do not purchase components until the final fabrication signoff PR merges.
 
-## Repository Layout
+| Front 3/4 — Satin Silver Al-6061 & 6" E-Ink | Rear — Questyle-Style Clear PMMA Showcase & Camera |
+| :---: | :---: |
+| ![Hero Front 3/4](exports/renders/hero_front_34.png) | ![Hero Rear Camera & Flash](exports/renders/hero_rear_camera_flash.png) |
+| **Internal Cutaway — 2S Battery, V2.7 Frame & 8-Layer PCB** | **Top Circuit Board (`F.Cu`) — Floorplan V4** |
+| ![Enclosure Cutaway](exports/renders/enclosure_cutaway.png) | ![PCB Top Render](exports/pages/pcb_top.png) |
 
-- `docs/phase0/` — Locked Phase 0 engineering specifications & trade-study audits:
-  - [`specialty_modules.md`](docs/phase0/specialty_modules.md) — Qty-1 module sourcing verification, datasheets, pinouts, and incoming-inspection gates (`RA8HW-76`)
-  - [`audit_modules_and_audio.md`](docs/phase0/audit_modules_and_audio.md) — Display, camera ISP/AF, lossless BT, USB 2.0 HS hub vs. mux, and headphone amp alternatives audit (`RA8HW-76`)
-  - [`rev1_requirements_and_power_budget.md`](docs/phase0/rev1_requirements_and_power_budget.md) — Rev 1 electrical contract, 2S LiPo + USB-C PD rail tree, runtime, and thermal budget (`RA8HW-77`)
-  - [`audit_power_and_thermal.md`](docs/phase0/audit_power_and_thermal.md) — Handheld thermal model (`4.8 K/W`), `TPS3700` UVLO bias fix, `MAX17261` 2S gauge, `TPS25751` + `CAT24C512`, and `TPS61052` QFN flash audit (`RA8HW-77`)
-  - [`ra8p1_pinmux_and_clocks.md`](docs/phase0/ra8p1_pinmux_and_clocks.md) — Complete 289-BGA `R7KA8P1KFLCAC#UC0` pinmux, 4-bus I2C map, and clock tree (`RA8HW-78`)
-  - [`audit_pinmux_and_interfaces.md`](docs/phase0/audit_pinmux_and_interfaces.md) — GLCDC/DMA EPD drive verification, private `I2C_PD_LOCAL`, and unpowered I2C bus isolation audit (`RA8HW-78`)
-- `docs/reference/` — Verbatim Renesas Table 1.17 BGA289 pinout authority ([`ra8p1_bga289_mipi.txt`](docs/reference/ra8p1_bga289_mipi.txt)).
-- `docs/phase5/` — Safe bench bring-up, incoming module inspection, and thermal/DC-fault validation plan ([`bringup_and_validation_plan.md`](docs/phase5/bringup_and_validation_plan.md), `RA8HW-98`).
-- `ereader/` — Complete KiCad 10 project (`ereader_rev1.kicad_pro`), root index (`ereader_rev1.kicad_sch`), 20 subsystem sheets (21 pages total), and 8-layer controlled-impedance PCB (`ereader_rev1.kicad_pcb`).
-- `libs/` — Project-local symbols (`libs/symbols/`), custom footprints (`libs/footprints/`), and STEP 3D models (`libs/3dmodels/`).
-- `exports/` — Generated ERC (`0` errors, `0` warnings), DRC (`0` errors), BOM (`802` parts), XML netlist (`289/289` BGA balls), 21-page schematic PDF (`ereader_rev1.pdf`), rendered PNGs (`exports/pages/*.png`), and fab outputs (`exports/fab/`: Gerbers, drill, CPL, 3D STEP).
-- `specs/` — Machine-readable design contracts (`specialty_modules.json`, `power_budget.json`, `ra8p1_pinmux.json`) cross-checked automatically.
-- `scripts/` — Reproducible verification scripts:
-  - `python scripts/check_power_budget.py`
-  - `python scripts/check_pinmux.py`
-  - `python scripts/check_mcu_core.py`
-  - `python scripts/check_phase1_memory.py`
-  - `python scripts/check_phase2_power.py`
-  - `python scripts/check_phase3_peripherals.py`
-  - `python scripts/check_phase4_audio.py`
-  - `python scripts/check_full_board.py`
-- `sim/` — `ngspice` batch simulation harness (`python sim/run_all.py`, 10 benches).
+---
 
-## Verification
+## What's Inside — Explained Simply (No Engineering Degree Needed)
 
-Run the complete hardware verification and `ngspice` regression suite from the repository root:
+If you don't normally read datasheets or circuit specs, here is what every major part actually does in everyday use:
 
+| Feature | What's Inside | What It Means For You |
+| :--- | :--- | :--- |
+| **Paper-Like Screen** | **6" E-Ink Carta 1300** display + **warm/cool LED frontlight** + capacitive touch | Reads just like real printed ink in bright sunlight with zero glare, uses almost zero power while holding a page, and smoothly fades from crisp daylight white to warm amber at night. Built with zero-leakage hardware isolation (`I_off`) so a future Rev 2 drop-in OLED upgrade is documented too. |
+| **Hi-Fi Music Engine** | **ESS ES9039Q2M** flagship DAC + **XMOS XU316** USB audio processor + dual ultra-low-noise **OPA1656** I/V stages + **8× BUF634A** output buffers | **DAC** stands for Digital-to-Analog Converter — it turns digital music files (up to studio-master `768 kHz / DSD512`) into clean electrical waves your headphones play. Pairing it with a quiet, high-current headphone amplifier gives pitch-black silence for sensitive earbuds **and** plenty of muscle for hard-to-drive planar magnetic headphones. |
+| **Two Headphone Jacks (Smart Relay Switch)** | **`3.5 mm`** single-ended jack + **`4.4 mm` balanced** jack switched by physical **Omron (`K404`/`K405`) relays** | You can plug into either jack and switch between them in software. Physical miniature mechanical relays isolate the unused jack completely so high voltage can never reach standard earbuds and two headphones never drag down each other's sound quality. Both built-in **MEMS mic** and inline headset mics are supported (`TLV320ADC5120`). |
+| **Full Power Anywhere (Battery, Charger, or Laptop)** | **±8.5 V** (low-impedance / IEM) & **±12.0 V** (high-swing planar) bipolar rails + **`2S1P 3500 mAh` battery** | Drives big over-ear planar headphones directly off the internal battery, off a regular `5 V / 2 A` charger, *or* off a `20 V` USB-C fast charger — never locked behind needing a wall brick. |
+| **Two "Plug-Anywhere" USB-C Ports** | **Dual symmetric USB-C** (`J200` & `J200B`) with smart power & data muxing (`TPS25751S`, `TS3USB221`, `USB2512B` hub) | Plug a laptop, phone, power bank, or flash drive into **either port** — no memorizing which hole does what. You can even plug a phone into one port for music while plugging a charger into the other port, drag-and-drop books/FLACs over USB without removing the SD card, or charge from two power sources safely. Includes **wet-port sensing** that blocks charging if liquid shorts a connector. |
+| **Lossless Wireless** | **ESP32-C6** (Wi-Fi 6 + BLE) + **Qualcomm QCC5181** (`FSC-BT1058`: **LDAC, aptX Lossless, LE Audio**) | Fast Wi-Fi library sync without slow, bloated OS background apps, plus wireless CD/hi-res Bluetooth streaming. |
+| **Main Brain** | **Renesas RA8P1** (`1 GHz` Arm Cortex-M85 + M33) + `64 MiB` SDRAM + `64 MiB` Flash | Fast microcontroller instead of a power-hungry phone processor: turns on almost instantly and stretches battery life instead of draining overnight. |
+| **Point-and-Shoot Camera & Controls** | **12 MP autofocus camera** (`RPi Camera Module 3 / IMX708`) + **LED flash** + **side shutter button** + **side microSD door** | Embedded rear camera in a chamfered anodized pill on the top-left back, quick-access phone-style side microSD card tray, and crisp tactile page-turn & volume buttons. |
+| **Clear-Back CNC Case (`V2.7`)** | Bead-blasted **6061-T6 Aluminum** + **crystal-clear PMMA back window** + **bottom polycarbonate wireless crown** | Tough metal perimeter with exposed flush top screws, clear rear window showing the routed electronics inside, and a plastic bottom wireless window (where your hand holds the top-edge clean) so Wi-Fi and Bluetooth signals escape without getting blocked by metal. |
+
+---
+
+## Built-In Hardware Safety (10 Independent Protections)
+
+Software bugs should never blow up a \$1,000 pair of headphones or a lithium battery. Rev 1 puts **10 hardware-level safeguards** in copper and logic gates outside the CPU:
+
+1. **Over-Current Latch (`> 2.50 A`):** Instantly trips `U437` (`LT8582`) and opens output relays if the headphone amp draws dangerous current; stays latched off until reset.
+2. **Jack ESD Guards:** Transient diodes (`PESD18VF1BL`) on every pin of both the `3.5 mm` and `4.4 mm` jacks block static shocks without affecting audio clarity.
+3. **Reversed-Battery Fuse (`D215` + `5 A` Fuse):** Protects the board if a battery plug is ever wired backward.
+4. **Hardware Thermal Cutoff (`TMP1075` + `U457`):** Automatically drops high-swing desktop power if amplifier temperatures exceed safe limits, independent of software.
+5. **Dual-Jack Relay Lockout (`K404`/`K405`):** Guarantees only one headphone jack can ever connect to the amplifier at a time.
+6. **Watchdog & Fail-Safe Pull-Downs (`100 kΩ`):** If the microcontroller resets or hangs (`IWDT`), all high-voltage audio rails and relays drop safely OFF within microseconds.
+7. **Anti-Pop & DC Offset Guard (`K400–K403` + `LM339`):** Mutes cleanly when plugging/unplugging headphones and cuts output in `< 20 ms` if harmful DC voltage appears.
+8. **Static Drain & High-Voltage Creepage:** E-Ink high-voltage (`+22 V / −20 V`) traces maintain `≥ 0.40 mm` air/board spacing, and chassis metal bleeds static safely through `1 MΩ || 10 nF`.
+9. **Battery Crush/Abrasion Armor:** Dedicated Kapton + Poron foam pad (`Part 16`) isolates the lithium battery pack inside the CNC frame.
+10. **Staged Bring-Up Jumpers:** Seven isolated `0 Ω` test bridges let builders verify power rails empty first before connecting expensive chips.
+
+---
+
+## What It Costs to Build (Honest Prototype Reality Check)
+
+Unlike mass-produced consumer hardware, building **one** flagship custom mixed-signal prototype at home carries real prototype tooling costs (all components are **100% off-the-shelf DigiKey / Mouser / standard modules — zero scalped devices**):
+
+- **All On-Board Electronics (`263` unique parts / `1,074` populated parts):** **`$593.61`** (`specs/bom_cost_and_sourcing.json`)
+- **Off-Board Modules (6" E-Ink assembly `$104.99` + RPi Camera Module 3 `$25.00` + 2S LiPo `$24.00`):** **`$153.99`**
+- **8-Layer PCB Fabrication, Double-Sided Assembly Setup & CNC Metal/Acrylic Case:** **`$264.50`** amortized (`$495.00` first-proto MOQ outlay for 5 bare boards / 2 assembled)
+- **Total:** **`$1,012.10`** amortized unit cost (**`$1,242.60`** first prototype cash outlay)
+
+Every engineering justification, component comparison, SPICE derivation, thermal analysis, test-point map (`TP1–TP406`), and staged bring-up guide lives in the cumulative Typst Engineering Manual: [`docs/ereader_rev1_design_doc.pdf`](docs/ereader_rev1_design_doc.pdf).
+
+---
+
+## For Engineers: Quick Architecture, Flashing & Repository Guide
+
+### Core Specifications
+- **Schematic:** `22` pages in KiCad 10 (`ereader/ereader_rev1.kicad_sch`), `1,105` netlist components, `0` ERC errors / `0` warnings.
+- **PCB:** `112.0 × 154.0 × 1.6 mm`, **8-layer JLCPCB `JLC08161H-3313` ENIG** with **100% standard through-hole POFV (Via-in-Pad)** — **zero blind or buried vias** (`0.15/0.25 mm` & `0.20/0.35–0.40 mm` vias; `0.09/0.10 mm` trace/space; `0.40 mm` `EPD_HV` creepage).
+- **Control Buses:** `5` I2C domains (`17` target devices across `I2C_PD_LOCAL`, `I2C_PDB_LOCAL`, `I2C_PWR`, `I2C_SENS`, `IIC1_CAM`); `ESP32-C6` bridges to `RA8P1` via isolated **4-bit SDIO (`ESP-Hosted-MCU`)** + **4-wire flow-controlled UART**.
+
+### Flashing & Fuel Gauge (Bench Bring-Up)
+- **Renesas `RA8P1` (`U1`):** Standard 10-pin ARM Cortex SWD header **`J1`** (plugs straight into **SEGGER J-Link**, or **Renesas E2 Lite** with a `14→10` SWD adapter — no proprietary 14-pin RX72N header needed), plus **`TP1`** (`RESET`) & **`TP2`** (`BOOT_MD`) for USB-DFU recovery (`rfp-cli`) over either USB-C port.
+- **Espressif `ESP32-C6` (`U309`):** **`J303`** `1×5` `1.27 mm` UART/Boot header (`TX/RX/IO9/3V3/GND`) + **`TP310–TP312`** (`+3V3_RADIO`, `RADIO_PG`, `C6_EN`), or in-system recovery directly from `RA8P1`.
+- **Fuel Gauge (`U212` `MAX17261METD+T`):** Uses **ModelGauge m5 EZ** (`+3V3_AON`, `I2C_PWR @ 0x36`). **No flashing required** — `RA8P1` initializes 4 volatile I2C configuration registers on cold pack insertion.
+- **XMOS `XU316` (`U400`/`U401`):** Initial QSPI flash via `U401` SOIC-8 Pomona clip (`TP400–TP403` `xTAG`), then USB-C `dfu-util`.
+
+### Repository Map
+- `ereader/` — KiCad 10 project, `22`-sheet schematic, and 8-layer PCB (`ereader_rev1.kicad_pcb`, `ereader_rev1.kicad_dru`).
+- `docs/` — Cumulative Engineering Reference Manual ([`ereader_rev1_design_doc.pdf`](docs/ereader_rev1_design_doc.pdf)), Phase 0 trade studies (`docs/phase0/`), bring-up plan (`docs/phase5/`), and pinout authority (`docs/reference/`).
+- `mechanical/` — Build123d parametric V2.7 CNC CAD (`build_enclosure.py`), STEP/STL parts (`mechanical/exports/`), and Cycles + OIDN studio scripts (`render_enclosure_studio.py`, `render_pcb_studio.py`).
+- `exports/` — Schematic PDF (`ereader_rev1.pdf`), BOM CSV, XML netlist, DRC/ERC JSONs, fabrication outputs (`exports/fab/`), rendered PNGs (`exports/pages/`, `exports/renders/`).
+- `scripts/` — All verification scripts (`check_*.py`, `check_full_board.py`), C11/Win32 multithreaded PathFinder PCB router (`route_pcb.py`, `astar_pf_native.c`, `astar_pf_native.py`), BOM reconciler (`reconcile_bom.py`), and Typst figure generator (`gen_doc_figures.py`).
+- `sim/` — Complete **13-bench** `ngspice` analog, PD/wet-port, EPD, DAC LPF, noise/SNR, DC guard, OC latch, and mic bias regression suite (`python sim/run_all.py`).
+
+### Stacked PR Architecture (`#1 → #2 → #3 → #4 → #6`)
+- **`PR #1`** (`ra8hw-79-mcu-core -> main`) — Phase 1: `RA8P1` MCU core, SWD, clocks, 16-bit SDRAM & Octal-DDR NOR
+- **`PR #2`** (`epic/phase2-power-usb-battery -> #1`) — Phase 2: 2S LiPo charger/gauge, dual blind-plug USB-C PD & wet-port protection
+- **`PR #3`** (`epic/phase3-display-wireless-camera-ui -> #2`) — Phase 3: 6" E-Ink HV + `I_off` isolation, Wi-Fi 6/BLE (`ESP32-C6`), `IMX708` camera & UI
+- **`PR #4`** (`epic/phase4-audiophile-dac-bt-amp -> #3`) — Phase 4: `ES9039Q2M` DAC, `XU316` USB audio, `QCC5181` BT, `OPA1656` + `8× BUF634A` amp & safety
+- **`PR #6`** (`epic/phase6-v25-enclosure-blender-wip -> #4`) — Phase 5 + 6: Routed 8-layer Floorplan V4 PCB, fabrication outputs, V2.7 CNC case, Blender Cycles renders & final Rev 1 manual
+
+### Reproducible Verification Suite
 ```sh
 python scripts/check_power_budget.py
 python scripts/check_pinmux.py
@@ -45,8 +100,3 @@ python scripts/check_phase4_audio.py
 python scripts/check_full_board.py
 python sim/run_all.py
 ```
-
-## Phase Status (`purchasing_authorized: false`)
-
-- **Phase 0 (`RA8HW-70`):** `Completed` (`RA8HW-76..78`).
-- **Epics 1–5 (`RA8HW-71..75`):** Complete stacked PR chain (`PR #1`..`PR #5`) staged in `Peer Review` (`RA8HW-79..98`). Zero purchasing authorized until final Phase 5 sign-off.
