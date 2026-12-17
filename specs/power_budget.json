@@ -676,7 +676,7 @@
       "allocated_peak_a": 0.65,
       "efficiency": 0.88,
       "iq_ua": 1500.0,
-      "enable_signal": "AUDIO_DESK_EN (gated by PD_PWR_GOOD >= 9V/15V)",
+      "enable_signal": "AUDIO_DESK_EN (allowed on Battery/5V/PD; gated by AUDIO_OUT_SEL=4.4mm, OC latch, TMP1075 therm, MAIN_PWR_EN)",
       "consumers": [
         "2x OPA1656IDR + 8x BUF634AIDR desktop balanced stage (+rail: \u00b18.5V low-Z / \u00b112.0V high-Z, 27.6 mA total Iq)"
       ]
@@ -694,7 +694,7 @@
       "allocated_peak_a": 0.65,
       "efficiency": 0.86,
       "iq_ua": 1500.0,
-      "enable_signal": "AUDIO_DESK_EN (gated by PD_PWR_GOOD >= 9V/15V)",
+      "enable_signal": "AUDIO_DESK_EN (allowed on Battery/5V/PD; gated by AUDIO_OUT_SEL=4.4mm, OC latch, TMP1075 therm, MAIN_PWR_EN)",
       "consumers": [
         "2x OPA1656IDR + 8x BUF634AIDR desktop balanced stage (-rail: \u00b18.5V low-Z / \u00b112.0V high-Z, 27.6 mA total Iq)"
       ]
@@ -1145,7 +1145,13 @@
         "signal": "AUDIO_DESK_EN",
         "direction": "output",
         "domain_v": 3.3,
-        "dest": "LT8582 \u00b112V_HP EN (AND-gated with PD_PWR_GOOD & MAIN_PWR_EN)"
+        "dest": "LT8582 \u00b112V_HP EN (allowed on Battery/5V/PD; HW-gated by AUDIO_OUT_SEL=4.4mm, FAULT_N & THERM)"
+      },
+      {
+        "signal": "AUDIO_OUT_SEL",
+        "direction": "output",
+        "domain_v": 3.3,
+        "dest": "K404/K405 (2x G6K-2F-Y) & U456/U458 jack selector (HIGH=4.4mm J402, LOW=3.5mm J401 via 100k R554 PD)"
       },
       {
         "signal": "AUDIO_HP_RAIL_SEL",

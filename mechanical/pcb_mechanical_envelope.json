@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.6.0",
+  "schema_version": "2.7.0",
   "source_pcb": "ereader/ereader_rev1.kicad_pcb",
   "coordinate_system": {
     "kicad": "Origin (0,0) top-left, +X right, +Y down, mm",
@@ -158,6 +158,29 @@
       "kicad_bbox_mm": {
         "x_min": 8.585,
         "x_max": 19.415,
+        "y_min": 142.105,
+        "y_max": 153.755,
+        "w": 10.83,
+        "h": 11.65
+      }
+    },
+    {
+      "ref": "J200B",
+      "value": "12401610E4#2A",
+      "footprint": "USB_C_Receptacle_Amphenol_12401610E4-2A",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        34.0,
+        148.0
+      ],
+      "cad_xy_mm": [
+        22.0,
+        -71.0
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 28.585,
+        "x_max": 39.415,
         "y_min": 142.105,
         "y_max": 153.755,
         "w": 10.83,
@@ -1198,11 +1221,25 @@
     "rf_radome_y_split_mm": 63.5,
     "port_center_z_mm": {
       "J200_usbc": 14.42,
+      "J200B_usbc": 14.42,
       "J401_35mm": 13.45,
       "J402_44mm": 12.52,
       "J100_microsd": 15.05,
       "SW300_305_buttons": 15.1,
       "MK400_mic_pinhole": 18.25
+    },
+    "camera_module": {
+      "mpn": "SC1223",
+      "module_name": "Raspberry Pi Camera Module 3 (Sony IMX708 12MP PDAF)",
+      "dimensions_mm": [
+        25.0,
+        24.0,
+        11.5
+      ],
+      "m2_mounting_pattern_mm": [
+        21.0,
+        12.5
+      ]
     },
     "camera_lens_cad_xy_mm": [
       41.0,

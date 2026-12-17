@@ -5,35 +5,35 @@
   "date": "2026-12-16",
   "source_bom_csv": "exports/ereader_rev1_bom.csv",
   "reconciliation": {
-    "total_schematic_netlist_components": 1101,
-    "total_bom_csv_rows": 1070,
-    "total_pcb_placements": 1070,
+    "total_schematic_netlist_components": 1105,
+    "total_bom_csv_rows": 1074,
+    "total_pcb_placements": 1074,
     "excluded_bare_test_points": 26,
     "dnp_components": 5,
     "board_only_mounting_holes": 4,
     "non_rc_unique_mpns": 118,
-    "non_rc_placements": 295,
+    "non_rc_placements": 298,
     "rc_passive_unique_mpns": 135,
-    "rc_passive_placements": 775,
+    "rc_passive_placements": 776,
     "total_unique_pcb_mpns": 253,
-    "note_on_netlist_reconciliation": "1101 total schematic/netlist components = 1070 populated BOM placements in ereader_rev1_bom.csv + 26 bare copper test-point pads + 5 DNP footprints (['R250', 'R258', 'R259', 'R260', 'R262']). MH1..MH4 are board-only mechanical mounting holes.",
+    "note_on_netlist_reconciliation": "1105 total schematic/netlist components = 1074 populated BOM placements in ereader_rev1_bom.csv + 26 bare copper test-point pads + 5 DNP footprints (['R250', 'R258', 'R259', 'R260', 'R262']). MH1..MH4 are board-only mechanical mounting holes.",
     "note_on_fsc_bt1058": "FSC-BT1058 (U405, $13.90) is a surface-mount stamp module present in ereader_rev1_bom.csv and is included in Electronics BOM (Phase 4) \u2014 NOT duplicated in Off-Board Modules."
   },
   "cost_summary_usd": {
-    "electronics_bom_non_rc_qty1": 496.1,
-    "passives_rc_qty1_cut_tape": 92.15,
-    "total_onboard_pcb_components_qty1": 588.25,
+    "electronics_bom_non_rc_qty1": 501.58,
+    "passives_rc_qty1_cut_tape": 92.03,
+    "total_onboard_pcb_components_qty1": 593.61,
     "offboard_modules_and_battery_qty1": 153.99,
     "mech_fab_pcba_per_unit_amortized": 264.5,
     "mech_fab_pcba_first_proto_nre_moq": 495.0,
-    "grand_total_per_unit_amortized_usd": 1006.74,
-    "grand_total_first_prototype_cash_out_usd": 1237.24
+    "grand_total_per_unit_amortized_usd": 1012.1,
+    "grand_total_first_prototype_cash_out_usd": 1242.6
   },
   "subsystem_electronics_breakdown": {
     "Phase 4: Audiophile Audio": {
       "unique_mpns": 37,
-      "qty": 81,
-      "ext_usd": 247.74
+      "qty": 84,
+      "ext_usd": 253.22
     },
     "Phase 1: MCU & Memory": {
       "unique_mpns": 13,
@@ -79,8 +79,8 @@
     },
     "Resistor 0603": {
       "unique_mpns": 73,
-      "qty": 389,
-      "ext_usd": 23.91
+      "qty": 390,
+      "ext_usd": 23.79
     },
     "Capacitor 0402": {
       "unique_mpns": 7,
@@ -285,9 +285,9 @@
     {
       "mpn": "G6K-2F-Y DC3",
       "manufacturer": "Omron",
-      "qty": 5,
+      "qty": 6,
       "unit_price_usd": 4.66,
-      "ext_price_usd": 23.3,
+      "ext_price_usd": 27.96,
       "subsystem": "Phase 4: Audiophile Audio",
       "provenance": "verified_web_search_dk_mouser"
     },
@@ -456,12 +456,13 @@
         "K401",
         "K402",
         "K403",
-        "K404"
+        "K404",
+        "K405"
       ],
-      "qty": 5,
+      "qty": 6,
       "subsystem": "Phase 4: Audiophile Audio",
       "unit_price_usd": 4.66,
-      "ext_price_usd": 23.3,
+      "ext_price_usd": 27.96,
       "supplier": "DigiKey",
       "distributor_pn": "Z3221-ND",
       "url": "https://components.omron.com/us-en/products/relays/G6K",
@@ -1501,6 +1502,30 @@
       "notes": "TDK 2.2uH shielded power inductor (RA8P1 DCDC)"
     },
     {
+      "mpn": "PESD18VF1BL,315",
+      "manufacturer": "Nexperia",
+      "value": "PESD18VF1BL",
+      "footprint": "Diode_SMD:D_SOD-882",
+      "references": [
+        "D410",
+        "D411",
+        "D412",
+        "D413",
+        "D417",
+        "D418"
+      ],
+      "qty": 6,
+      "subsystem": "Phase 4: Audiophile Audio",
+      "unit_price_usd": 0.41,
+      "ext_price_usd": 2.46,
+      "supplier": "DigiKey",
+      "distributor_pn": "1727-1480-1-ND",
+      "url": "https://assets.nexperia.com/documents/data-sheet/PESD18VF1BL.pdf",
+      "provenance": "verified_web_search_dk_mouser",
+      "status": "active",
+      "notes": "Verified DigiKey qty-1 CT ($0.41, 1727-1480-1-ND / PESD18VF1BLYL, 11k+ in stock); 18V 0.35 pF bidirectional jack ESD TVS (Safety #2)."
+    },
+    {
       "mpn": "TPS63700DRCR",
       "manufacturer": "Texas Instruments",
       "value": "TPS63700DRCR",
@@ -1853,28 +1878,6 @@
       "provenance": "verified_ti_live",
       "status": "in_stock",
       "notes": "TI adjustable 1.28A current-limited reverse-blocking power switch SOT-23-6 (Port A/B 5V OTG protection)"
-    },
-    {
-      "mpn": "PESD18VF1BL,315",
-      "manufacturer": "Nexperia",
-      "value": "PESD18VF1BL",
-      "footprint": "Diode_SMD:D_SOD-882",
-      "references": [
-        "D410",
-        "D411",
-        "D412",
-        "D413"
-      ],
-      "qty": 4,
-      "subsystem": "Phase 4: Audiophile Audio",
-      "unit_price_usd": 0.41,
-      "ext_price_usd": 1.64,
-      "supplier": "DigiKey",
-      "distributor_pn": "1727-1480-1-ND",
-      "url": "https://assets.nexperia.com/documents/data-sheet/PESD18VF1BL.pdf",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "active",
-      "notes": "Verified DigiKey qty-1 CT ($0.41, 1727-1480-1-ND / PESD18VF1BLYL, 11k+ in stock); 18V 0.35 pF bidirectional jack ESD TVS (Safety #2)."
     },
     {
       "mpn": "OPT4001DTSR",
@@ -3301,14 +3304,17 @@
         "R496",
         "R497",
         "R536",
+        "R537",
+        "R538",
         "R539",
-        "R551"
+        "R551",
+        "R554"
       ],
-      "qty": 68,
+      "qty": 71,
       "kind": "Resistor",
       "package": "0603",
       "unit_price_usd": 0.025,
-      "ext_price_usd": 1.7,
+      "ext_price_usd": 1.78,
       "supplier": "DigiKey / Mouser (cut-tape tier)",
       "url": "",
       "provenance": "estimate_passives",
@@ -3500,33 +3506,6 @@
       "url": "",
       "provenance": "estimate_passives",
       "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=8"
-    },
-    {
-      "mpn": "RC0603FR-07100RL",
-      "manufacturer": "YAGEO",
-      "value": "100R 1%",
-      "footprint": "Resistor_SMD:R_0603_1608Metric",
-      "references": [
-        "R238",
-        "R241",
-        "R257",
-        "R288",
-        "R445",
-        "R447",
-        "R449",
-        "R451",
-        "R537",
-        "R538"
-      ],
-      "qty": 10,
-      "kind": "Resistor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 1.0,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=8"
     },
     {
       "mpn": "RC0603FR-074K7L",
@@ -3733,6 +3712,31 @@
       "url": "",
       "provenance": "estimate_passives",
       "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=18"
+    },
+    {
+      "mpn": "RC0603FR-07100RL",
+      "manufacturer": "YAGEO",
+      "value": "100R 1%",
+      "footprint": "Resistor_SMD:R_0603_1608Metric",
+      "references": [
+        "R238",
+        "R241",
+        "R257",
+        "R288",
+        "R445",
+        "R447",
+        "R449",
+        "R451"
+      ],
+      "qty": 8,
+      "kind": "Resistor",
+      "package": "0603",
+      "unit_price_usd": 0.1,
+      "ext_price_usd": 0.8,
+      "supplier": "DigiKey / Mouser (cut-tape tier)",
+      "url": "",
+      "provenance": "estimate_passives",
+      "notes": "Standard 0603 resistor cut-tape unit estimate for board qty=8"
     },
     {
       "mpn": "RC0603FR-074M7L",
@@ -5945,13 +5949,13 @@
       "notes": "JLCPCB 8-layer ENIG >100x100 mm tier (5-pc MOQ ~$120-$220; midpoint $185 for 112x154 mm + ENIG + impedance + free 8L POFV via-in-pad). Final quote requires Gerber upload."
     },
     {
-      "item": "PCBA SMT + THT Prototype Assembly Service (Double-sided, 1070 populated placements, ~32 extended feeders)",
+      "item": "PCBA SMT + THT Prototype Assembly Service (Double-sided, 1074 populated placements, ~32 extended feeders)",
       "supplier": "JLCPCB PCBA (or local prototype CM / hand + reflow)",
       "qty_min_order": 2,
       "min_order_total_usd": 165.0,
       "per_unit_amortized_usd": 82.5,
       "provenance": "estimate_fab_mech",
-      "notes": "Setup ($8x2) + stencil ($1.50x2) + extended feeder fees (~$90 for LCSC/consigned reels) + placement joints (~$13, double-sided Floorplan V4, 1070 populated placements) + hand-solder THT/connectors (~$40). Consigned DigiKey parts excluded (counted in Electronics BOM)."
+      "notes": "Setup ($8x2) + stencil ($1.50x2) + extended feeder fees (~$90 for LCSC/consigned reels) + placement joints (~$13, double-sided Floorplan V4, 1074 populated placements) + hand-solder THT/connectors (~$40). Consigned DigiKey parts excluded (counted in Electronics BOM)."
     },
     {
       "item": "V2.7 Questyle-Sigma Clear PMMA Showcase + Satin Silver CNC 6061-T6 Unibody + Dual USB-C + IMX708 Camera Pill + Al6061 Buttons & MicroSD Door",

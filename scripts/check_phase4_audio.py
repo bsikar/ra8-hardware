@@ -371,10 +371,14 @@ def main() -> int:
     assert "LT3042IMSE#PBF" in all_parts["U422"][0]["Manufacturer_Part_Number"]
 
     # 3. Dual-mode Headphone Amp & DC Protection (audio_headphones)
-    # CRIT-4: U438/U439/U448 1G97 pinouts
-    assert hp_p2n[("U438", "1")] == "GND" and hp_p2n[("U438", "3")] == "AUDIO_DESK_EN" and hp_p2n[("U438", "6")] == "PD_PWR_GOOD"
+    # CRIT-4: U438/U439/U448/U456/U458 1G97 pinouts (Battery/5V/PD planar mode + AUDIO_OUT_SEL jack mux)
+    assert hp_p2n[("U438", "1")] == "GND" and hp_p2n[("U438", "3")] == "AUDIO_DESK_EN"
+    assert hp_p2n[("U438", "6")] == hp_p2n[("R453", "1")] and hp_p2n[("R453", "2")] == "+3V3_MCU" and hp_p2n[("U438", "6")] != "PD_PWR_GOOD"
+    assert hp_p2n[("U458", "1")] == "GND" and hp_p2n[("U458", "3")] == "/DESK_GATE_3" and hp_p2n[("U458", "6")] == "AUDIO_OUT_SEL"
+    assert hp_p2n[("U456", "1")] == "/AUDIO_DESK_ACTIVE" and hp_p2n[("U456", "3")] == "+3V3_MCU" and hp_p2n[("U456", "6")] == "AUDIO_OUT_SEL"
     assert hp_p2n[("U439", "1")] == "AUDIO_AUX_EN" and hp_p2n[("U439", "3")] == "GND" and hp_p2n[("U439", "6")] == "/AUDIO_DESK_ACTIVE"
     assert hp_p2n[("U448", "1")] == "GND" and hp_p2n[("U448", "3")] == "AUDIO_MUTE_RELAY_N" and hp_p2n[("U448", "6")] == "AUDIO_FAULT_N"
+    assert "RC0603FR-07100KL" in all_parts["R554"][0]["Manufacturer_Part_Number"] and hp_p2n[("R554", "1")] == "AUDIO_OUT_SEL" and hp_p2n[("R554", "2")] == "GND"
     for uref in ("U425", "U426"):
         assert "OPA1622IDRCR" in all_parts[uref][0]["Manufacturer_Part_Number"]
         assert hp_p2n[(uref, "2")] == "+5V0_AUDIO" and hp_p2n[(uref, "4")] == "-5V0_AUDIO"
@@ -404,7 +408,7 @@ def main() -> int:
     assert "LT8582EDKD#TRPBF" in all_parts["U437"][0]["Manufacturer_Part_Number"]
     assert "MBRM140T3G" in all_parts["D400"][0]["Manufacturer_Part_Number"] and "MBRM140T3G" in all_parts["D401"][0]["Manufacturer_Part_Number"]
     # CRIT-5: K400/K401 COM->JACK, NO->HP, NC->100R bleed (never dead GND)
-    for kref in ("K400", "K401", "K402", "K403"):
+    for kref in ("K400", "K401", "K402", "K403", "K404", "K405"):
         assert "G6K-2F-Y DC3" in all_parts[kref][0]["Manufacturer_Part_Number"]
     assert hp_p2n[("K400", "11")] == "/JACK_L_P" and hp_p2n[("K400", "14")] == "/HP_L_P"
     assert hp_p2n[("K400", "21")] == "/JACK_L_N" and hp_p2n[("K400", "24")] == "/HP_L_N"
@@ -414,16 +418,20 @@ def main() -> int:
         for nc_pin in ("12", "22"):
             assert hp_p2n[(kref, nc_pin)] != "GND", f"{kref}.{nc_pin} must bleed via 100R, not short to GND"
     assert "4x100R" in all_parts["R504"][0]["Value"]
-    assert hp_p2n[("K404", "11")] == "/J401_L_P" and hp_p2n[("K404", "12")] == "/JACK_L_P"
-    assert hp_p2n[("K404", "21")] == "/J401_R_P" and hp_p2n[("K404", "22")] == "/JACK_R_P"
+    assert hp_p2n[("K404", "11")] == "/JACK_L_P" and hp_p2n[("K404", "12")] == "/J401_L_P" and hp_p2n[("K404", "14")] == "/J402_L_P"
+    assert hp_p2n[("K404", "21")] == "/JACK_R_P" and hp_p2n[("K404", "22")] == "/J401_R_P" and hp_p2n[("K404", "24")] == "/J402_R_P"
+    assert hp_p2n[("K405", "11")] == "/JACK_L_N" and hp_p2n[("K405", "14")] == "/J402_L_N"
+    assert hp_p2n[("K405", "21")] == "/JACK_R_N" and hp_p2n[("K405", "24")] == "/J402_R_N"
     assert hp_p2n[("J401", "2")] == "/J401_L_P" and hp_p2n[("J401", "3")] == "/J401_R_P"
+    assert hp_p2n[("J402", "T")] == "/J402_L_P" and hp_p2n[("J402", "R1")] == "/J402_L_N"
+    assert hp_p2n[("J402", "R2")] == "/J402_R_P" and hp_p2n[("J402", "R3")] == "/J402_R_N"
     assert hp_p2n[("U452", "1")] == "I2C_PWR_SDA" and hp_p2n[("U452", "2")] == "I2C_PWR_SCL" and hp_p2n[("U452", "3")] == "AUDIO_THERM_ALERT_N"
     assert hp_p2n[("R530", "1")] == "VSYS" and hp_p2n[("R530", "2")] == "VSYS_HP"
     assert hp_p2n[("U453", "3")] == "VSYS" and hp_p2n[("U453", "4")] == "VSYS_HP"
     assert hp_p2n[("R534", "1")] == "+12V0_HP_RAW" and hp_p2n[("R534", "2")] == "+12V0_HP"
     assert hp_p2n[("R535", "1")] == "-12V0_HP_RAW" and hp_p2n[("R535", "2")] == "-12V0_HP"
     assert hp_p2n[("R536", "1")] == "/AUDIO_IEM_EN" and hp_p2n[("R536", "2")] == "GND"
-    for d_esd in ("D410", "D411", "D412", "D413"):
+    for d_esd in ("D410", "D411", "D412", "D413", "D417", "D418"):
         assert "PESD18VF1BL" in all_parts[d_esd][0]["Manufacturer_Part_Number"]
     assert "TMP1075DGKR" in all_parts["U452"][0]["Manufacturer_Part_Number"]
     assert "INA180A2IDBVR" in all_parts["U453"][0]["Manufacturer_Part_Number"]

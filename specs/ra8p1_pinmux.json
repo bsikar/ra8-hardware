@@ -819,13 +819,13 @@
     {
       "ball": "K1",
       "port": "PC15",
-      "signal": "SPARE_PC15",
-      "subsystem": "spare",
-      "function": "GPIO_SPARE",
-      "direction": "nc_spare",
+      "signal": "AUDIO_OUT_SEL",
+      "subsystem": "audio",
+      "function": "GPIO_OUT",
+      "direction": "output",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "unused",
+      "external_domain": "3.3V",
       "table_1_17_tokens": [
         "A16",
         "IRQ30",
@@ -833,7 +833,7 @@
         "CRX1",
         "GTADSM0"
       ],
-      "notes": "Freed in 16-bit SDRAM / EPD GPT8 overhaul (No-Connect)"
+      "notes": "Software jack selector (HIGH=4.4mm J402 balanced via K404/K405 + hardware enables Desktop +/-8.5/+/-12V U458; LOW=3.5mm J401 SE via 100k R554 PD)"
     },
     {
       "ball": "A5",

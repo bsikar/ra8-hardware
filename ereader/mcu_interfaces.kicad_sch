@@ -19199,6 +19199,31 @@
 	)
 	(wire
 		(pts
+			(xy 330.2 160.02)
+			(xy 325.12 160.02)
+		)
+		(stroke (width 0) (type default))
+		(uuid "b8f420a1-12e1-59e1-8d01-f9c12011a410")
+	)
+	(global_label "AUDIO_OUT_SEL"
+		(shape output)
+		(at 325.12 160.02 180)
+		(fields_autoplaced yes)
+		(effects
+			(font (size 1.016 1.016))
+			(justify right)
+		)
+		(uuid "783a91c2-43bb-5c81-a1f1-8241d4f200b7")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 325.12 160.02 0)
+			(effects
+				(font (size 1.016 1.016))
+				(hide yes)
+			)
+		)
+	)
+	(wire
+		(pts
 			(xy 330.2 157.48)
 			(xy 325.12 157.48)
 		)
@@ -19814,9 +19839,6 @@
 		)
 	)
 
-	(no_connect (at 330.2 160.02)
-		(uuid "55a17880-ea70-51ed-9c6d-09503b4270f0")
-	)
 	(no_connect (at 330.2 154.94)
 		(uuid "55564476-0990-567c-bd29-629557b696ef")
 	)

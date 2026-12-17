@@ -459,14 +459,17 @@ R495 v3v3 fault_n 10k
 D415 fault_n outb DBAT
 R551 v3v3 outb 100k
 
-* Safety #5: K404 isolation switching from IEM to Desk: JACK_L_P=10Vrms vs J401_L_P via K404 NO 100R bleed (R537)
+* Safety #5: K404 / K405 software selector switching between J401 (3.5mm) and J402 (4.4mm) + 100k bleed (R537/R538)
 V_DESK jack_lp 0 DC 11.9
-V_ISO iso_ctrl 0 PWL(0 0 4.9m 0 5.0m 3.3 20m 3.3)
+V_3V3  v33     0 DC 3.3
+V_SEL  sel_44  0 PWL(0 0 4.9m 0 5.0m 3.3 20m 3.3)
 .model SW_NC SW(Ron=0.05 Roff=1e9 Vt=1.65 Vh=0.05)
-S_NC jack_lp j401_lp 0 iso_ctrl SW_NC
-S_NO j401_lp bleed_node iso_ctrl 0 SW_NC
-R537 bleed_node 0 100
+S_44_NO  jack_lp j402_lp sel_44 0 SW_NC
+S_35_NC  jack_lp j401_lp v33 sel_44 SW_NC
+R537 j401_lp 0 100k
+R538 j402_lp 0 100k
 C_TRRS j401_lp 0 1n IC=0
+C_PENT j402_lp 0 1n IC=0
 
 .control
 tran 20u 20m uic
@@ -474,8 +477,11 @@ meas tran oc_fault_normal find v(fault_n) at=4.5m
 meas tran oc_fault_short  find v(fault_n) at=6.5m
 meas tran oc_fault_latched find v(fault_n) at=11.0m
 meas tran oc_fault_reset  find v(fault_n) at=16.0m
+meas tran j401_v_iem  find v(j401_lp) at=4.0m
+meas tran j402_v_iem  find v(j402_lp) at=4.0m
 meas tran j401_v_desk find v(j401_lp) at=10.0m
-print oc_fault_normal oc_fault_short oc_fault_latched oc_fault_reset j401_v_desk
+meas tran j402_v_desk find v(j402_lp) at=10.0m
+print oc_fault_normal oc_fault_short oc_fault_latched oc_fault_reset j401_v_iem j402_v_iem j401_v_desk j402_v_desk
 quit
 .endc
 .end
@@ -485,7 +491,10 @@ quit
     assert m["oc_fault_short"] < 0.45, f"OC did not trip during 3.2A short: {m}"
     assert m["oc_fault_latched"] < 0.45, f"OC did not stay latched after LT8582 off: {m}"
     assert m["oc_fault_reset"] > 3.1, f"OC did not reset after AUDIO_DESK_EN=0: {m}"
-    assert m["j401_v_desk"] < 0.01, f"J401 not isolated during Desk mode: {m}"
+    assert m["j401_v_iem"] > 11.8, f"J401 not active when AUDIO_OUT_SEL=0: {m}"
+    assert m["j402_v_iem"] < 0.01, f"J402 not isolated when AUDIO_OUT_SEL=0: {m}"
+    assert m["j401_v_desk"] < 0.01, f"J401 not isolated when AUDIO_OUT_SEL=1: {m}"
+    assert m["j402_v_desk"] > 11.8, f"J402 not active when AUDIO_OUT_SEL=1: {m}"
     return m
 
 

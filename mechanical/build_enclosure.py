@@ -1,6 +1,6 @@
-"""Parametric B-Rep mechanical enclosure assembly (V2.6 "Questyle Sigma" Clear-Back) for RA8P1 E-Reader + DAP.
+"""Parametric B-Rep mechanical enclosure assembly (V2.7 "Questyle Sigma" Clear-Back) for RA8P1 E-Reader + DAP.
 
-Builds the complete V2.6 19-part multi-body enclosure in Build123d + bd_warehouse, derived
+Builds the complete V2.7 19-part multi-body enclosure in Build123d + bd_warehouse, derived
 1:1 from KiCad PCB datums in ``pcb_mechanical_envelope.json`` under rigid 3D
 transform Ry(180 deg) (F.Cu facing -Z rear at Z=16.00 mm, B.Cu facing +Z front
 at Z=17.60 mm):
@@ -290,16 +290,17 @@ def build_chassis_rear() -> Solid:
         bot_plane = Plane(origin=(0.0, -82.0 - 1.0, 0.0), x_dir=(1, 0, 0), z_dir=(0, 1, 0))
         bot_face_plane = Plane(origin=(0.0, -82.0 - 0.1, 0.0), x_dir=(1, 0, 0), z_dir=(0, 1, 0))
 
-        # J200 USB-C through-slot + chamfered collar recess
-        usbc_x = PORTS["J200"]["cad_xy_mm"][0]       # +42.0
-        with BuildSketch(bot_plane):
-            with Locations((usbc_x, -USBC_Z_C)):
-                RectangleRounded(9.4, 3.6, 1.5)
-        extrude(amount=WALL_T + 4.0, mode=Mode.SUBTRACT)
-        with BuildSketch(bot_face_plane):
-            with Locations((usbc_x, -USBC_Z_C)):
-                RectangleRounded(12.6, 6.6, 2.0)
-        extrude(amount=0.7, mode=Mode.SUBTRACT)
+        # J200 & J200B dual blind-plug USB-C through-slots + chamfered collar recesses
+        for usbc_ref in ("J200", "J200B"):
+            usbc_x = PORTS[usbc_ref]["cad_xy_mm"][0]  # +42.0 (Port A), +22.0 (Port B)
+            with BuildSketch(bot_plane):
+                with Locations((usbc_x, -USBC_Z_C)):
+                    RectangleRounded(9.4, 3.6, 1.5)
+            extrude(amount=WALL_T + 4.0, mode=Mode.SUBTRACT)
+            with BuildSketch(bot_face_plane):
+                with Locations((usbc_x, -USBC_Z_C)):
+                    RectangleRounded(12.6, 6.6, 2.0)
+            extrude(amount=0.7, mode=Mode.SUBTRACT)
 
         # J401 3.5mm TRS bore + recessed chamfered bezel collar
         j35_x = PORTS["J401"]["cad_xy_mm"][0]        # -20.0
@@ -644,12 +645,13 @@ def build_pcba_ref() -> Solid:
             with Locations((bx, by, PCB_B_CU_Z + 0.2)):
                 Hole(radius=1.35, depth=PCB_T + 0.5)
 
-        # J200 USB-C
-        ux, uy = PORTS["J200"]["cad_xy_mm"]
-        with BuildSketch(Plane.XY.offset(PCB_F_CU_Z)):
-            with Locations((ux, uy + 0.6)):
-                RectangleRounded(9.0, 9.8, 0.5)
-        extrude(amount=-3.25)
+        # J200 & J200B dual USB-C receptacles
+        for usbc_ref in ("J200", "J200B"):
+            ux, uy = PORTS[usbc_ref]["cad_xy_mm"]
+            with BuildSketch(Plane.XY.offset(PCB_F_CU_Z)):
+                with Locations((ux, uy + 0.6)):
+                    RectangleRounded(9.0, 9.8, 0.5)
+            extrude(amount=-3.25)
 
         # J401 3.5mm CTIA TRRS (SJ-43516-SMT-TR, 5.1 mm body + protruding barrel centered at Z=13.45)
         j35x, j35y = PORTS["J401"]["cad_xy_mm"]
@@ -939,7 +941,7 @@ def build_fasteners() -> list[Solid]:
 
 
 def build_camera_lens() -> list[Solid]:
-    """V2.6 sculpted 33x18mm anodized Al6061 top-left camera/flash pill + baffle, sapphire optic, and flash diffuser."""
+    """V2.7 sculpted 33x18mm anodized Al6061 top-left camera/flash pill + RPi Cam 3 (SC1223/IMX708) cradle."""
     with BuildPart() as bp_cam:
         # 1. Sculpted 33 x 18 mm (R=7.0) anodized Al6061 camera/flash pill bezel inset in clear PMMA (Z = -2.00 .. +1.80)
         with BuildSketch(Plane.XY.offset(CAM_PILL_Z_BOT)):
@@ -955,17 +957,27 @@ def build_camera_lens() -> list[Solid]:
                 RectangleRounded(35.0, 20.0, 8.0)
         extrude(amount=1.00)
 
-        # 3. Internal optical baffle collar isolating D306 High-CRI flash from Pcam 5C camera optics (Z = +1.80 .. +13.50)
+        # 3. Internal optical baffle collar isolating D306 High-CRI flash from IMX708 optics (Z = +1.80 .. +13.50)
         with BuildSketch(Plane.XY.offset(FLOOR_T)):
             with Locations((D306_X, D306_Y)):
-                Circle(3.9)
+                Circle(3.3)
         extrude(amount=11.7)
 
-        # 4. Pcam 5C vertical sensor PCB & M12 housing fused onto inner flange (Z = +2.80 .. +4.60)
+        # 4. RPi Camera Module 3 (SC1223, 25x24x11.5 mm) mounting carrier & 4x M2 standoffs (21.0 x 12.5 mm)
         with BuildSketch(Plane.XY.offset(FLOOR_T + 1.00)):
-            with Locations((CAM_LENS_X, CAM_LENS_Y + 5.5)):
-                RectangleRounded(18.0, 25.0, 1.5)
+            with Locations((CAM_LENS_X, CAM_LENS_Y + 3.0)):
+                RectangleRounded(24.0, 25.0, 1.5)
         extrude(amount=1.80)
+        for sx in (-10.5, 10.5):
+            for sy in (-6.25, 6.25):
+                with BuildSketch(Plane.XY.offset(FLOOR_T + 2.80)):
+                    with Locations((CAM_LENS_X + sx, CAM_LENS_Y + 3.0 + sy)):
+                        Circle(1.85)
+                extrude(amount=1.60)
+                with BuildSketch(Plane.XY.offset(FLOOR_T + 2.80)):
+                    with Locations((CAM_LENS_X + sx, CAM_LENS_Y + 3.0 + sy)):
+                        Circle(0.80)
+                extrude(amount=1.70, mode=Mode.SUBTRACT)
 
         # 5. Stepped camera optical bore (Ø12.8mm outer bevel step + Ø10.6mm sapphire optic pocket)
         with BuildSketch(Plane.XY.offset(CAM_PILL_Z_BOT - 0.1)):
@@ -1175,4 +1187,4 @@ def build_assembly() -> Compound:
 
 if __name__ == "__main__":
     assy = build_assembly()
-    print(f"V2.6 enclosure built: {len(assy.solids())} solids, bbox={assy.bounding_box()}")
+    print(f"V2.7 enclosure built: {len(assy.solids())} solids, bbox={assy.bounding_box()}")
