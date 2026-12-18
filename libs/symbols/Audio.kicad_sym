@@ -33,7 +33,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Phase4_Audio:QFN_F60B-C24_XMO"
+		(property "Footprint" "Audio:QFN_F60B-C24_XMO"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1287,7 +1287,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Phase4_Audio:FSC-BT1058"
+		(property "Footprint" "Audio:FSC-BT1058"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6634,7 +6634,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Phase4_Audio:NBA1-24-001"
+		(property "Footprint" "Audio:NBA1-24-001"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6919,7 +6919,7 @@
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify right))
 		)
-		(property "Footprint" "Phase4_Audio:SJ3-35063AG"
+		(property "Footprint" "Audio:SJ3-35063AG"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6966,7 +6966,7 @@
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J" (at -10.16 10.16 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Value" "SJ-43516-SMT-TR" (at 10.16 10.16 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)) (justify right)))
-		(property "Footprint" "Phase4_Audio:SJ-43516-SMT-TR" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Audio:SJ-43516-SMT-TR" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Datasheet" "https://www.sameskydevices.com/product/resource/sj-4351x-smt.pdf" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Description" "Same Sky 3.5mm 4-Conductor CTIA TRRS Audio Jack with Isolated Tip & Ring Switches, SMT" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(symbol "SJ-43516-SMT-TR_0_1"
@@ -6991,7 +6991,7 @@
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -12.7 13.97 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.016 1.016)) (justify left)))
 		(property "Value" "TLV320ADC5120IRTER" (at 12.7 13.97 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.016 1.016)) (justify right)))
-		(property "Footprint" "Phase4_Audio:WQFN-20_3x3mm_P0.5mm_EP" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Audio:WQFN-20_3x3mm_P0.5mm_EP" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv320adc5120.pdf" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Description" "TI 2-Ch 120dB DR 768kHz Burr-Brown Audio ADC with MICBIAS, WQFN-20 (I2C 0x4E)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(symbol "TLV320ADC5120IRTER_0_1"
@@ -7031,7 +7031,7 @@
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "MK" (at -7.62 6.35 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.016 1.016)) (justify left)))
 		(property "Value" "IM73A135V01XTSA1" (at 7.62 6.35 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.016 1.016)) (justify right)))
-		(property "Footprint" "Phase4_Audio:Infineon_IM73A135V01_LGA5" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Audio:Infineon_IM73A135V01_LGA5" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Datasheet" "https://www.infineon.com/cms/en/product/sensor/mems-microphones/im73a135v01/" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Description" "Infineon XENSIV 73dB SNR IP57 Analog Differential Bottom-Port MEMS Microphone, LGA-5" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)) (justify left)))
 		(symbol "IM73A135V01XTSA1_0_1"

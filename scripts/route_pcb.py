@@ -568,7 +568,7 @@ class PCBEngine:
                 )
                 self.pads.append(pi)
                 self.pads_by_ref[ref].append(pi)
-                if net_id > 0 and not nname.startswith("unconnected-") and has_cu:
+                if net_id > 0 and has_cu:
                     self.pads_by_net[net_id].append(pi)
                     self.uf_parent[net_id][pidx] = pidx
 
@@ -1200,8 +1200,21 @@ class PCBEngine:
                     continue
                 if self._uf_find(gnd_id, p.idx) == self._uf_find(gnd_id, -1):
                     continue
-                # Drop local via into In1/In3/In5 solid GND planes (with spiral fallback e.g. C249 under U213)
-                if self._drop_local_plane_via(p, gnd_id, inside_rect=None):
+                # Drop local via into In1/In3/In5 solid GND planes (for U300 QFN GND perimeter pins, tie inward to thermal center pad first!)
+                if p.ref == "U300":
+                    tied_center = False
+                    c_gnds = [cp for cp in self.pads_by_ref.get("U300", []) if cp.net_id == gnd_id and cp.idx != p.idx and cp.hx >= 0.45]
+                    c_gnds.sort(key=lambda cp: math.hypot(cp.x - p.x, cp.y - p.y))
+                    for cp in c_gnds:
+                        if self.exact_seg_ok(0, p.x, p.y, cp.x, cp.y, 0.14, gnd_id):
+                            self.commit_route(gnd_id, [(0, p.x, p.y, cp.x, cp.y, 0.14)], [], locked=True)
+                            self._uf_union(gnd_id, p.idx, cp.idx)
+                            tied_center = True
+                            break
+                    if tied_center:
+                        continue
+                pref_d = ((p.fp_x - p.x, p.fp_y - p.y) if p.ref == "U300" else ((0.0, 1.0) if p.ref == "J300" else None))
+                if self._drop_local_plane_via(p, gnd_id, inside_rect=None, prefer_dir=pref_d):
                     self._uf_union(gnd_id, p.idx, -1)
                     self.stats["stage1_gnd_vias"] += 1
                 else:
@@ -1279,32 +1292,34 @@ class PCBEngine:
                               prefer_dir: tuple[float, float] | None = None) -> bool:
         layer = 0 if (pad.layer_mask & 1) else (3 if (pad.layer_mask & 8) else 0)
         # First check if an existing same-net plane via is already within 1.25 mm on this side (share via to cut hole congestion!)
+        # Skip for U300/J300 GND so Stage 1 never drags a GND trace across EPD_HV pin-exits
+        skip_vip_hv = pad.ref in ("U300", "J300") and pad.net_name == "GND"
         bx, by = int(math.floor(pad.x)), int(math.floor(pad.y))
         best_v = None
         best_d = 1.25
-        for dx in (-1, 0, 1):
-            for dy in (-1, 0, 1):
-                for vid in self.via_buckets.get((bx + dx, by + dy), ()):
-                    vo = self.vias.get(vid)
-                    if vo is None or vo.net_id != net_id:
-                        continue
-                    if inside_rect is not None and not (inside_rect[0] <= vo.x <= inside_rect[2] and inside_rect[1] <= vo.y <= inside_rect[3]):
-                        continue
-                    d = math.hypot(vo.x - pad.x, vo.y - pad.y)
-                    if d < best_d:
-                        sw = 0.14 if pad.fine_pitch else 0.18
-                        if d < 0.05 or self.exact_seg_ok(layer, pad.x, pad.y, vo.x, vo.y, sw, net_id):
-                            best_d = d
-                            best_v = (vo, sw)
-        if best_v is not None:
-            vo, sw = best_v
-            if best_d >= 0.05:
-                self.commit_route(net_id, [(layer, pad.x, pad.y, vo.x, vo.y, sw)], [], locked=True)
-            return True
+        if not skip_vip_hv:
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    for vid in self.via_buckets.get((bx + dx, by + dy), ()):
+                        vo = self.vias.get(vid)
+                        if vo is None or vo.net_id != net_id:
+                            continue
+                        if inside_rect is not None and not (inside_rect[0] <= vo.x <= inside_rect[2] and inside_rect[1] <= vo.y <= inside_rect[3]):
+                            continue
+                        d = math.hypot(vo.x - pad.x, vo.y - pad.y)
+                        if d < best_d:
+                            sw = 0.14 if pad.fine_pitch else 0.18
+                            if d < 0.05 or self.exact_seg_ok(layer, pad.x, pad.y, vo.x, vo.y, sw, net_id):
+                                best_d = d
+                                best_v = (vo, sw)
+            if best_v is not None:
+                vo, sw = best_v
+                if best_d >= 0.05:
+                    self.commit_route(net_id, [(layer, pad.x, pad.y, vo.x, vo.y, sw)], [], locked=True)
+                return True
 
         use_pofv = pad.fine_pitch or (pad.hx <= 0.25 and pad.hy <= 0.25) or pad.ref.startswith(("U", "J", "K"))
-        vdiam, vdrill = (0.25, 0.15) if use_pofv else (0.35, 0.20)
-        stub_w = 0.14 if pad.fine_pitch else 0.22
+        via_tries = ((0.25, 0.15, 0.14 if pad.fine_pitch else 0.18),) if use_pofv else ((0.35, 0.20, 0.22), (0.25, 0.15, 0.14))
 
         # Outward bias vector away from footprint center
         if prefer_dir is not None:
@@ -1327,32 +1342,36 @@ class PCBEngine:
         base_ang = math.atan2(oy, ox)
 
         # Try 0.0 mm (via-in-pad for POFV / large pads) then expanding rings up to 2.2 mm
-        radii = [0.0] if (use_pofv or (pad.hx >= 0.45 and pad.hy >= 0.45)) else []
-        radii += [0.25, 0.38, 0.50, 0.65, 0.80, 1.00, 1.25, 1.50, 1.85, 2.20]
+        # Skip via-in-pad on U300/J300 GND so 0.25mm vias don't sit <=0.50mm from neighboring EPD_HV pads
+        radii = [0.0] if ((use_pofv or (pad.hx >= 0.45 and pad.hy >= 0.45)) and not skip_vip_hv) else []
+        radii += ([0.65, 0.80, 1.00, 1.25, 1.50] if skip_vip_hv else [0.25, 0.38, 0.50, 0.65, 0.80, 1.00, 1.25, 1.50, 1.85, 2.20])
 
-        for r in radii:
-            n_ang = 1 if r == 0.0 else max(8, int(2 * math.pi * r / 0.22))
-            for k in range(n_ang):
-                # Sweep outward direction first (0, +1, -1, +2, -2, ...)
-                signed_k = (k + 1) // 2 * (1 if k % 2 == 1 else -1) if k > 0 else 0
-                ang = base_ang + (2.0 * math.pi * signed_k / n_ang)
-                vx = pad.x + r * math.cos(ang)
-                vy = pad.y + r * math.sin(ang)
-                if inside_rect is not None:
-                    if not (inside_rect[0] <= vx <= inside_rect[2] and inside_rect[1] <= vy <= inside_rect[3]):
+        sx0 = pad.x
+        sy0 = (pad.y + 0.35) if (pad.ref == "J300" and pad.net_name == "GND") else pad.y
+        for vdiam, vdrill, stub_w in via_tries:
+            for r in radii:
+                n_ang = 1 if r == 0.0 else max(8, int(2 * math.pi * r / 0.22))
+                for k in range(n_ang):
+                    # Sweep outward direction first (0, +1, -1, +2, -2, ...)
+                    signed_k = (k + 1) // 2 * (1 if k % 2 == 1 else -1) if k > 0 else 0
+                    ang = base_ang + (2.0 * math.pi * signed_k / n_ang)
+                    vx = pad.x + r * math.cos(ang)
+                    vy = pad.y + r * math.sin(ang)
+                    if inside_rect is not None:
+                        if not (inside_rect[0] <= vx <= inside_rect[2] and inside_rect[1] <= vy <= inside_rect[3]):
+                            continue
+                    if not self.exact_via_ok(vx, vy, vdiam, vdrill, net_id, allow_in_pad=(r == 0.0)):
                         continue
-                if not self.exact_via_ok(vx, vy, vdiam, vdrill, net_id, allow_in_pad=(r == 0.0)):
-                    continue
-                if r > 0.0 and not self.exact_seg_ok(layer, pad.x, pad.y, vx, vy, stub_w, net_id):
-                    # Try thinner stub for fine-pitch
-                    if not self.exact_seg_ok(layer, pad.x, pad.y, vx, vy, 0.095, net_id):
-                        continue
-                    use_w = 0.095
-                else:
-                    use_w = stub_w
-                segs = [(layer, pad.x, pad.y, vx, vy, use_w)] if r > 1e-4 else []
-                self.commit_route(net_id, segs, [(vx, vy, vdiam, vdrill)], locked=True)
-                return True
+                    if r > 0.0 and not self.exact_seg_ok(layer, sx0, sy0, vx, vy, stub_w, net_id):
+                        # Try thinner stub for fine-pitch
+                        if not self.exact_seg_ok(layer, sx0, sy0, vx, vy, 0.095, net_id):
+                            continue
+                        use_w = 0.095
+                    else:
+                        use_w = stub_w
+                    segs = [(layer, sx0, sy0, vx, vy, use_w)] if r > 1e-4 else []
+                    self.commit_route(net_id, segs, [(vx, vy, vdiam, vdrill)], locked=True)
+                    return True
         return False
 
     # ------------------------------------------------------------------
@@ -1366,12 +1385,46 @@ class PCBEngine:
         self._escape_u101()
         self._escape_u320()
         self._escape_fine_pitch_qfns()
+        self._protect_local_pour_zones()
         print(f"[Stage 2] BGA/TSOP/QFN escapes={self.stats['stage2_bga_escapes']}, "
               f"POFV signal vias={self.stats['stage2_bga_pofv_vias']} ({time.time() - t0:.1f}s)")
 
+    def _protect_local_pour_zones(self) -> None:
+        """Reserve empty F.Cu MCU_SW & B.Cu MCU_VCORE pour cores so Stage 4 tracks never slice them."""
+        zone_specs = [
+            (0, self.net_name_to_id.get("/RA8P1 internal core regulator/MCU_SW", 0), (44.25, 60.55, 48.95, 67.65)),
+            (3, self.net_name_to_id.get(MCU_VCORE_NET, 0), (42.60, 68.60, 55.40, 79.40)),
+        ]
+        for lyr, znid, (zx0, zy0, zx1, zy1) in zone_specs:
+            if znid <= 0:
+                continue
+            lbit = 1 << lyr
+            foreign_pads = [
+                p for p in self.pads
+                if (p.layer_mask & lbit) and p.net_id != znid
+                and zx0 - 1.5 <= p.x <= zx1 + 1.5 and zy0 - 1.5 <= p.y <= zy1 + 1.5
+            ]
+            gx0 = max(2, int(math.ceil(zx0 / GRID)))
+            gx1 = min(NX - 3, int(math.floor(zx1 / GRID)))
+            gy0 = max(2, int(math.ceil(zy0 / GRID)))
+            gy1 = min(NY - 3, int(math.floor(zy1 / GRID)))
+            base_l = lyr * NXY
+            for gy in range(gy0, gy1 + 1):
+                py = gy * GRID
+                row = base_l + gy * NX
+                for gx in range(gx0, gx1 + 1):
+                    idx = row + gx
+                    if self.static_pad_net[idx] != 0 or self.dyn_net[idx] != 0:
+                        continue
+                    px = gx * GRID
+                    if any(abs(px - fp.x) < max(fp.hx, fp.hy) + 0.75 and abs(py - fp.y) < max(fp.hx, fp.hy) + 0.75 for fp in foreign_pads):
+                        continue
+                    self.static_pad_net[idx] = znid
+                    self.static_pad_wide[idx] = znid
+
     def _escape_fine_pitch_qfns(self) -> None:
-        """Staggered outward fanout for 0.40/0.50mm fine-pitch QFNs & FPC headers (skips U300 so Stage 3A-HV routes EPD_HV first!)."""
-        qfn_refs = ("U400", "U201", "U201B", "U200", "U200B", "U203", "U207", "U213", "U415", "U437", "U450", "J300", "J304", "U325", "U326")
+        """Staggered outward fanout for 0.40/0.50mm fine-pitch QFNs (skips U300/J300 so Stage 3A-HV routes EPD_HV first!)."""
+        qfn_refs = ("U400", "U201", "U201B", "U200", "U200B", "U203", "U207", "U213", "U415", "U419", "U429", "U437", "U442", "U450", "U314", "J304", "U325", "U326")
         bay_x0, bay_y0 = int(60.0 / GRID), int(70.0 / GRID)
         for ref in qfn_refs:
             pads = self.pads_by_ref.get(ref, [])
@@ -1418,7 +1471,7 @@ class PCBEngine:
                     can_in6 = (self.in6_island_mask[gy * NX + gx] == 0) and (is_aud or not (gx >= bay_x0 and gy >= bay_y0))
                     cand_lyrs = (1, 2, 4) if can_in6 else (1, 2)
                     lyr = cand_lyrs[idx % len(cand_lyrs)]
-                    self.commit_route(p.net_id, [(p_lyr, p.x, p.y, vx, vy, 0.10)], [(vx, vy, 0.25, 0.15)], locked=False)
+                    self.commit_route(p.net_id, [(p_lyr, p.x, p.y, vx, vy, 0.10)], [(vx, vy, 0.25, 0.15)], locked=True)
                     self.pad_escape[p.idx] = (lyr, gx, gy)
                     self.stats["stage2_bga_escapes"] += 1
                     self.stats["stage2_bga_pofv_vias"] += 1
@@ -1585,7 +1638,7 @@ class PCBEngine:
             escaped_inner = False
             for allow_shift in (False, True):
                 for side, _ in quad_sides:
-                    pref_lyrs = (1, 3, 2) if side in ("E", "W") else (2, 1, 3)
+                    pref_lyrs = (1, 2, 3) if side in ("E", "W") else (2, 1, 3)
                     for lyr in pref_lyrs:
                         base_ch = iy if side in ("E", "W") else ix
                         if not allow_shift:
@@ -1613,6 +1666,8 @@ class PCBEngine:
             if not escaped_inner:
                 # Exact 16x16 BGA midpoint-lattice BFS across In2.Cu, In4.Cu, B.Cu (keeps +3V3_MCU In6.Cu solid!)
                 if self._bga_lattice_escape(p, ix, iy, ux, uy, pitch, x_west_out, x_east_out, y_north_out, y_south_out, w=0.090, try_layers=(1, 2, 3)):
+                    escaped_inner = True
+                elif self._bga_lattice_escape(p, ix, iy, ux, uy, pitch, x_west_out, x_east_out, y_north_out, y_south_out, w=0.090, try_layers=(0, 1, 2, 3)):
                     escaped_inner = True
 
             if not escaped_inner:
@@ -1664,7 +1719,7 @@ class PCBEngine:
                 if exit_opts:
                     mx, my = mxy(cx, cy)
                     for side, ex0, ey0 in exit_opts:
-                        stags_l = (3.125, 3.625, 4.25, 4.875) if layer == 3 else (0.125, 0.375, 0.75, 1.125, 1.625, 2.25, 3.00, 3.875, 4.75, 5.625)
+                        stags_l = (3.125, 3.625, 4.25, 4.875, 5.625, 6.50) if layer == 3 else (0.125, 0.375, 0.75, 1.125, 1.625, 2.25, 3.00, 3.875, 4.75, 5.625, 6.50)
                         for stag in stags_l:
                             ex = ex0 + (-stag if side == "W" else (stag if side == "E" else 0.0))
                             ey = ey0 + (-stag if side == "N" else (stag if side == "S" else 0.0))
@@ -2590,6 +2645,117 @@ class PCBEngine:
     # Stage 3: Locked Critical & Mixed-Signal Routes
     # ------------------------------------------------------------------
 
+    def _open_pocket_cells(self, lyr: int, gx: int, gy: int, nid: int, limit: int = 28) -> int:
+        if not (2 <= gx < NX - 2 and 2 <= gy < NY - 2):
+            return 0
+        base = lyr * NXY
+        ni0 = base + gy * NX + gx
+        if self.static_pad_net[ni0] not in (0, nid) or self.dyn_net[ni0] not in (0, nid):
+            return 0
+        q = [(gx, gy)]
+        seen = {(gx, gy)}
+        while q and len(seen) < limit:
+            cx, cy = q.pop()
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = cx + dx, cy + dy
+                if 2 <= nx < NX - 2 and 2 <= ny < NY - 2 and (nx, ny) not in seen:
+                    ni = base + ny * NX + nx
+                    if self.static_pad_net[ni] in (0, nid) and self.dyn_net[ni] in (0, nid):
+                        seen.add((nx, ny))
+                        q.append((nx, ny))
+        return len(seen)
+
+    def _pofv_escape_pad(
+        self, p: PadInfo, nid: int, locked: bool,
+        try_layers: tuple[int, ...] = (1, 2, 3), min_pocket: int = 25,
+        w_stub: float = 0.095, prefer_vec: tuple[float, float] | None = None,
+    ) -> bool:
+        """Drop a 0.25/0.15 mm POFV via (straight or 2-segment L-dogleg) onto an open inner layer."""
+        if p.is_tht or p.idx in self.pad_escape:
+            return False
+        lyr_pe = 0 if (p.layer_mask & 1) else 3
+        cands_1seg: list[tuple[float, float]] = [(p.x, p.y), (round(p.x / GRID) * GRID, round(p.y / GRID) * GRID)]
+        if prefer_vec is not None:
+            ax, ay = prefer_vec
+            ol = math.hypot(ax, ay)
+            ax, ay = (ax / ol, ay / ol) if ol > 1e-4 else (1.0, 0.0)
+        elif (not p.is_circle) and abs(p.hx - p.hy) > 0.05:
+            ax, ay = (p.cos_a, -p.sin_a) if p.hx > p.hy else (p.sin_a, p.cos_a)
+            if ax * (p.x - p.fp_x) + ay * (p.y - p.fp_y) < 0.0:
+                ax, ay = -ax, -ay
+        else:
+            rx_fp, ry_fp = p.x - p.fp_x, p.y - p.fp_y
+            ol = math.hypot(rx_fp, ry_fp)
+            ax, ay = (rx_fp / ol, ry_fp / ol) if ol > 1e-4 else (1.0, 0.0)
+
+        for ds in (0.20, 0.30, 0.45, 0.60, 0.75, 0.90, 1.00, 1.125, 1.25, 1.375, 1.50, 1.625, 1.75, 2.00,
+                   -0.20, -0.30, -0.50, -0.75, -1.00, -1.25):
+            cx = p.x if abs(ax) < 0.05 else round((p.x + ax * ds) / GRID) * GRID
+            cy = p.y if abs(ay) < 0.05 else round((p.y + ay * ds) / GRID) * GRID
+            cands_1seg.append((cx, cy))
+        for ox, oy in ((0.20, 0.0), (-0.20, 0.0), (0.0, 0.20), (0.0, -0.20),
+                       (0.30, 0.0), (-0.30, 0.0), (0.0, 0.30), (0.0, -0.30),
+                       (-0.975, 0.0), (0.975, 0.0), (-1.125, 0.0), (1.125, 0.0),
+                       (0.0, -0.975), (0.0, 0.975)):
+            cands_1seg.append((round((p.x + ox) / GRID) * GRID, round((p.y + oy) / GRID) * GRID))
+
+        def _commit_if_open(segs_top: list[tuple[int, float, float, float, float, float]], vx_p: float, vy_p: float) -> bool:
+            gx, gy = int(round(vx_p / GRID)), int(round(vy_p / GRID))
+            if not (2 <= gx < NX - 2 and 2 <= gy < NY - 2):
+                return False
+            tx, ty = gx * GRID, gy * GRID
+            need_snap = math.hypot(tx - vx_p, ty - vy_p) > 1e-4
+            for esc_l in try_layers:
+                if self._open_pocket_cells(esc_l, gx, gy, nid, limit=min_pocket) < min_pocket:
+                    continue
+                if need_snap and not self.exact_seg_ok(esc_l, vx_p, vy_p, tx, ty, w_stub, nid):
+                    continue
+                segs_all = list(segs_top)
+                if need_snap:
+                    segs_all.append((esc_l, vx_p, vy_p, tx, ty, w_stub))
+                self.commit_route(nid, segs_all, [(vx_p, vy_p, 0.25, 0.15)], locked=locked)
+                self.pad_escape[p.idx] = (esc_l, gx, gy)
+                return True
+            return False
+
+        for vx_p, vy_p in cands_1seg:
+            allow_vip = math.hypot(vx_p - p.x, vy_p - p.y) < 0.35
+            if not self.exact_via_ok(vx_p, vy_p, 0.25, 0.15, nid, allow_in_pad=allow_vip):
+                continue
+            shifted = math.hypot(vx_p - p.x, vy_p - p.y) > 1e-4
+            use_w = w_stub
+            if shifted and not self.exact_seg_ok(lyr_pe, p.x, p.y, vx_p, vy_p, use_w, nid):
+                if use_w > 0.096 and self.exact_seg_ok(lyr_pe, p.x, p.y, vx_p, vy_p, 0.095, nid):
+                    use_w = 0.095
+                else:
+                    continue
+            segs_p = [(lyr_pe, p.x, p.y, vx_p, vy_p, use_w)] if shifted else []
+            if _commit_if_open(segs_p, vx_p, vy_p):
+                return True
+
+        # 2-segment L-dogleg fallback (e.g. U300 Pad 3 around adjacent R311/C309)
+        dogleg_offs: list[tuple[float, float]] = []
+        for rv in (0.125, 0.25, 0.375, 0.50, 0.625):
+            dogleg_offs.extend([
+                (0.0, rv), (0.0, -rv), (rv, 0.0), (-rv, 0.0),
+                (rv, rv), (rv, -rv), (-rv, rv), (-rv, -rv),
+            ])
+        for d_mid in (0.375, 0.50, 0.725, 0.875, 0.60, 1.00, -0.725):
+            mx = p.x if abs(ax) < 0.05 else round((p.x + ax * d_mid) / GRID) * GRID
+            my = p.y if abs(ay) < 0.05 else round((p.y + ay * d_mid) / GRID) * GRID
+            if not self.exact_seg_ok(lyr_pe, p.x, p.y, mx, my, 0.095, nid):
+                continue
+            for ox, oy in dogleg_offs:
+                vx_p = round((mx + ox) / GRID) * GRID
+                vy_p = round((my + oy) / GRID) * GRID
+                if not self.exact_via_ok(vx_p, vy_p, 0.25, 0.15, nid, allow_in_pad=False):
+                    continue
+                if not self.exact_seg_ok(lyr_pe, mx, my, vx_p, vy_p, 0.095, nid):
+                    continue
+                if _commit_if_open([(lyr_pe, p.x, p.y, mx, my, 0.095), (lyr_pe, mx, my, vx_p, vy_p, 0.095)], vx_p, vy_p):
+                    return True
+        return False
+
     def stage3_critical_and_mixed_signal(self) -> None:
         t0 = time.time()
         self._pending_reroute_nets: list[int] = []
@@ -2599,26 +2765,16 @@ class PCBEngine:
         for nid in epd_hv_nids:
             for p in self.pads_by_net.get(nid, []):
                 if p.ref in ("U300", "J300") and (not p.is_tht) and (p.idx not in self.pad_escape):
-                    pofv_cands: list[tuple[float, float]] = [(p.x, p.y)]
-                    if (not p.is_circle) and abs(p.hx - p.hy) > 0.05:
-                        ax, ay = (p.cos_a, -p.sin_a) if p.hx > p.hy else (p.sin_a, p.cos_a)
-                        for ds in (0.20, -0.20, 0.30, -0.30):
-                            pofv_cands.append((p.x + ax * ds, p.y + ay * ds))
-                    for ox, oy in ((0.20, 0.0), (-0.20, 0.0), (0.0, 0.20), (0.0, -0.20), (0.30, 0.0), (-0.30, 0.0), (0.0, 0.30), (0.0, -0.30)):
-                        pofv_cands.append((p.x + ox, p.y + oy))
-                    lyr_pe = 0 if (p.layer_mask & 1) else 3
-                    for vx_p, vy_p in pofv_cands:
-                        if not self.exact_via_ok(vx_p, vy_p, 0.25, 0.15, nid, allow_in_pad=True):
-                            continue
-                        shifted = math.hypot(vx_p - p.x, vy_p - p.y) > 1e-4
-                        if shifted and not self.exact_seg_ok(lyr_pe, p.x, p.y, vx_p, vy_p, 0.095, nid):
-                            continue
-                        segs_p = [(lyr_pe, p.x, p.y, vx_p, vy_p, 0.095)] if shifted else []
-                        self.commit_route(nid, segs_p, [(vx_p, vy_p, 0.25, 0.15)], locked=True)
-                        self.pad_escape[p.idx] = (1, int(round(vx_p / GRID)), int(round(vy_p / GRID)))
-                        break
+                    pref = (0.0, -1.0) if p.ref == "J300" else None
+                    self._pofv_escape_pad(p, nid, locked=True, try_layers=(1, 2, 3), min_pocket=25, w_stub=0.12, prefer_vec=pref)
         for nid in epd_hv_nids:
             self._route_net_mst(nid, allowed_layers=(0, 1, 2, 3), locked=True, allow_ripup=False)
+        # Fan out remaining non-HV J300 pins cleanly SOUTH (+Y) so Stage 4 never crowds J300 HV north exits
+        for p in self.pads_by_ref.get("J300", []):
+            if (p.idx not in self.pad_escape and not p.is_tht and p.net_id > 0
+                    and p.net_name != "GND" and p.net_name not in IN6_ISLANDS
+                    and not is_epd_hv_net(p.net_name) and len(self.pads_by_net.get(p.net_id, [])) >= 2):
+                self._pofv_escape_pad(p, p.net_id, locked=True, try_layers=(1, 2, 3), min_pocket=25, w_stub=0.10, prefer_vec=(0.0, 1.0))
         print(f"  [Stage 3A-HV] EPD_HV >=0.40mm creepage nets ({len(epd_hv_nids)}) done ({time.time() - t0:.1f}s)")
 
         crit_nets: list[int] = []
@@ -2648,10 +2804,8 @@ class PCBEngine:
         for np_name, nn_name, w, gap in AUDIO_DIFF_PAIRS:
             self._route_coupled_diff_pair(np_name, nn_name, w, gap, allowed_layers=(0, 1), guard_vias=True)
 
-        # Route any remaining AUDIO_SENSITIVE pads/branches strictly on F.Cu & In2.Cu
-        for nid, is_an in self.net_is_analog_audio.items():
-            if is_an and len(self.pads_by_net.get(nid, [])) >= 2:
-                self._route_net_mst(nid, allowed_layers=(0, 1), locked=True, allow_ripup=False)
+        # Remaining non-diff-pair AUDIO_SENSITIVE nets negotiate inside Stage 4 strictly on F.Cu & In2.Cu
+        # so they yield to neighboring pins around U442/U437/R493 instead of locking walls early.
         print(f"  [Stage 3D] Audiophile analog pairs done ({time.time() - t0:.1f}s)")
 
         # 3E. High-speed SDRAM, Octal NOR & microSD buses are routed first inside Stage 4 PathFinder
@@ -3094,61 +3248,47 @@ class PCBEngine:
             math.hypot(e[1].x - e[2].x, e[1].y - e[2].y) + (0.45 * (_tier_jit[id(e)] - 0.5) if seed > 0 else 0.0),
         ))
         n_edges = len(mst_edges)
-        # Stage 3B Pre-Stage-4 Fine-Pitch Escape Pass: guarantee every fine-pitch/BGA/QFN terminal has >= 160 open cells
+        # Stage 3B Pre-Stage-4 Pocket & Fine-Pitch Escape Pass: test EVERY SMD terminal for 25-cell open escape
         pre_escaped = 0
         seen_pre_p: set[int] = set()
+        pocket_refs = ("U300", "J300", "J304", "U203", "U207", "U201", "U201B", "U314", "U419", "U425", "U429", "U437", "U442")
         for nid_e, pa_e, pb_e, w_e, ly_e, _ in mst_edges:
+            nname_e = self.net_id_to_name.get(nid_e, "")
+            if nname_e == "GND":
+                continue
             for p_e in (pa_e, pb_e):
-                if p_e.idx in seen_pre_p or p_e.idx in self.pad_escape:
+                if p_e.idx in seen_pre_p or p_e.idx in self.pad_escape or p_e.is_tht:
                     continue
                 seen_pre_p.add(p_e.idx)
-                if p_e.fine_pitch or p_e.ref in ("U1", "U400", "U300", "U201", "U201B", "U200", "U200B", "U207", "U203", "U213", "U437", "U419", "J300", "J200", "J200B"):
-                    n_esc_before = len(self.pad_escape)
-                    t_pre = self._pad_entry_terminal(p_e, nid_e, min(w_e, 0.098), ly_e, locked_only_check=False)
-                    if len(self.pad_escape) > n_esc_before:
+                n_esc_before = len(self.pad_escape)
+                t_pre = self._pad_entry_terminal(p_e, nid_e, min(w_e, 0.098), ly_e, locked_only_check=False)
+                if len(self.pad_escape) > n_esc_before:
+                    pre_escaped += 1
+                    continue
+                is_pocket = (t_pre is None) or (self._open_pocket_cells(t_pre[0], t_pre[1], t_pre[2], nid_e, limit=25) < 25)
+                if (is_pocket or p_e.ref in pocket_refs) and (not any(math.hypot(self.vias[v].x - p_e.x, self.vias[v].y - p_e.y) < 0.08 for v in self.vias_by_net.get(nid_e, ()) if v in self.vias)):
+                    try_ls = (1,) if self.net_is_analog_audio.get(nid_e, False) else (1, 2, 3)
+                    if self._pofv_escape_pad(p_e, nid_e, locked=True, try_layers=try_ls, min_pocket=25, w_stub=0.095):
                         pre_escaped += 1
-                    elif (
-                        (t_pre is None or p_e.ref in ("U300", "J300", "J304", "U203", "U207", "U201", "U314", "U429", "U437"))
-                        and (not p_e.is_tht)
-                        and (p_e.idx not in self.pad_escape)
-                        and self.net_id_to_name.get(nid_e, "") not in IN6_ISLANDS
-                        and self.net_id_to_name.get(nid_e, "") != "GND"
-                        and not any(math.hypot(self.vias[v].x - p_e.x, self.vias[v].y - p_e.y) < 0.08 for v in self.vias_by_net.get(nid_e, ()) if v in self.vias)
-                    ):
-                        pofv_cands: list[tuple[float, float]] = [(p_e.x, p_e.y)]
-                        if (not p_e.is_circle) and abs(p_e.hx - p_e.hy) > 0.05:
-                            ax, ay = (p_e.cos_a, -p_e.sin_a) if p_e.hx > p_e.hy else (p_e.sin_a, p_e.cos_a)
-                            for ds in (0.20, -0.20, 0.30, -0.30):
-                                pofv_cands.append((p_e.x + ax * ds, p_e.y + ay * ds))
-                        for ox, oy in ((0.20, 0.0), (-0.20, 0.0), (0.0, 0.20), (0.0, -0.20), (0.30, 0.0), (-0.30, 0.0), (0.0, 0.30), (0.0, -0.30)):
-                            pofv_cands.append((p_e.x + ox, p_e.y + oy))
-                        lyr_pe = 0 if (p_e.layer_mask & 1) else 3
-                        for vx_p, vy_p in pofv_cands:
-                            if not self.exact_via_ok(vx_p, vy_p, 0.25, 0.15, nid_e, allow_in_pad=True):
-                                continue
-                            shifted = math.hypot(vx_p - p_e.x, vy_p - p_e.y) > 1e-4
-                            if shifted and not self.exact_seg_ok(lyr_pe, p_e.x, p_e.y, vx_p, vy_p, 0.095, nid_e):
-                                continue
-                            segs_p = [(lyr_pe, p_e.x, p_e.y, vx_p, vy_p, 0.095)] if shifted else []
-                            self.commit_route(nid_e, segs_p, [(vx_p, vy_p, 0.25, 0.15)], locked=True)
-                            self.pad_escape[p_e.idx] = (1, int(round(vx_p / GRID)), int(round(vy_p / GRID)))
-                            pre_escaped += 1
-                            break
         print(f"  [Stage 3B Fine-Pitch Escape] pre-escaped {pre_escaped} boxed-in fine-pitch terminals cleanly onto In2/In4")
         print(f"  [Stage 4 PathFinder] {n_edges} MST edges to negotiate ({short_direct} short direct hops already committed)")
 
         # Snapshot Stage 1-3 + direct-hop LOCKED obstacles so PathFinder NEVER collides with un-rippable routes!
         locked_net = array.array("i", self.dyn_net)
         locked_via_net = array.array("i", self.dyn_via_net)
+        base_locked_net = array.array(self.dyn_net.typecode, self.dyn_net)
+        base_locked_cnt = array.array(self.dyn_cnt.typecode, self.dyn_cnt)
+        base_locked_via_net = array.array(self.dyn_via_net.typecode, self.dyn_via_net)
+        base_locked_via_cnt = array.array(self.dyn_via_cnt.typecode, self.dyn_via_cnt)
         locked_via_buckets: dict[tuple[int, int], tuple[int, ...]] = {
-            k: tuple(v for v in vs if (vo := self.vias.get(v)) is not None and vo.fixed)
+            k: tuple(v for v in vs if v in self.vias)
             for k, vs in self.via_buckets.items()
         }
         locked_via_buckets = {k: v for k, v in locked_via_buckets.items() if v}
         locked_seg_buckets: list[dict[tuple[int, int], tuple[int, ...]]] = []
         for l_idx in range(NL):
             lb = {
-                k: tuple(s for s in ss if (so := self.segs.get(s)) is not None and so.fixed)
+                k: tuple(s for s in ss if s in self.segs)
                 for k, ss in self.seg_buckets[l_idx].items()
             }
             locked_seg_buckets.append({k: v for k, v in lb.items() if v})
@@ -3603,7 +3743,7 @@ class PCBEngine:
                         locked_net, locked_via_net, pf_hist, pf_via_hist,
                         pres_fac=pres_fac, allow_sharing=allow_sharing, stride=st_try,
                         enforce_domain=enforce_dom,
-                        max_exp=(120_000 if (st_try == 1 or not allow_sharing or dist_e > 18.0) else 64_000),
+                        max_exp=(220_000 if (dist_e > 45.0 or not allow_sharing) else (120_000 if (st_try == 1 or dist_e > 18.0) else 64_000)),
                         vdiam=vd_try, vdrill=0.15, use_wide=(w_try >= 0.18),
                         extra_blocked=ex_blk if ex_blk else None,
                     )
@@ -3645,11 +3785,33 @@ class PCBEngine:
                                             ex_blk.add(l_h * NXY + (gy + oy) * NX + (gx + ox))
             return False
 
-        # True PathFinder Iterations 1..45: smooth pf_cap=28.0 & low-pressure zero-dropout negotiation
+        def rebuild_dyn_from_locked() -> None:
+            """Reconstruct exact dyn_net/cnt/via_net/cnt IN-PLACE (keeps native C raw pointers valid!)."""
+            self.dyn_net[:] = base_locked_net
+            self.dyn_cnt[:] = base_locked_cnt
+            self.dyn_via_net[:] = base_locked_via_net
+            self.dyn_via_cnt[:] = base_locked_via_cnt
+            for rid in edge_rids:
+                if rid <= 0:
+                    continue
+                info = self.routes.get(rid)
+                if info is None:
+                    continue
+                _, sids_r, vids_r, _ = info
+                for sid_r in sids_r:
+                    so_r = self.segs.get(sid_r)
+                    if so_r is not None:
+                        self._stamp_seg_grid(so_r, +1)
+                for vid_r in vids_r:
+                    vo_r = self.vias.get(vid_r)
+                    if vo_r is not None:
+                        self._stamp_via_grid(vo_r, +1)
+
+        # True PathFinder Iterations 1..94: converge conflicts to 0 before strict handoff!
         try:
-            for pf_iter in range(1, 46):
+            for pf_iter in range(1, 95):
                 mult_s = 0.92 if seed == 1 else (1.08 if seed == 2 else 1.00)
-                pres_fac = min(28.0, 1.5 * mult_s * (1.095 ** (pf_iter - 1)))
+                pres_fac = min(140.0, 1.5 * mult_s * (1.075 ** (pf_iter - 1)))
                 if pf_iter == 1:
                     to_route = list(range(n_edges))
                     allow_sh = True
@@ -3657,17 +3819,18 @@ class PCBEngine:
                     enf_dom = True
                     w_cap = 9.0
                 else:
+                    rebuild_dyn_from_locked()
                     to_route = sorted(conf_eis | unrouted_set)
                     if (pf_iter + seed) % 2 == 0:
                         to_route.reverse()
-                    allow_sh = (pf_iter <= 38) and (len(to_route) > 6)
+                    allow_sh = (pf_iter <= 86) and (len(to_route) > 4)
                     st_base = 2 if pf_iter <= 26 else 1
                     enf_dom = (pf_iter <= 6)
                     w_cap = 0.095 if pf_iter >= 12 else (0.10 if pf_iter >= 5 else (0.12 if pf_iter >= 3 else 9.0))
 
                 # Parallel Win32 thread wave scheduling for early global iterations (rip ONLY current wave!)
                 parallel_done: set[int] = set()
-                if allow_sh and native_pf is not None and len(to_route) >= 16 and pf_iter <= 32:
+                if allow_sh and native_pf is not None and len(to_route) >= 16 and pf_iter <= 6:
                     idx_cursor = 0
                     while idx_cursor < len(to_route):
                         wave_eis: list[int] = []
@@ -3790,6 +3953,7 @@ class PCBEngine:
                     pf_via_hist[idx_v] = 400.0 if nv > 400.0 else nv
 
             # Final clean sanitizer: greedy minimum-vertex-cover rip so non-offending halves stay intact, then 2-pass strict reroute!
+            rebuild_dyn_from_locked()
             conf_eis, _, _ = scan_all_conflicts()
             if conf_eis:
                 ripped_final: list[int] = []
@@ -4248,7 +4412,9 @@ class PCBEngine:
             if not vo.fixed:
                 continue
             vclr = max(MIN_SPACE, self.net_clr.get(vo.net_id, MIN_SPACE))
-            rad_t = max(vo.diam * 0.5 + vclr, vo.drill * 0.5 + MIN_H2C) + 0.050
+            in_bga_pofv = (vo.diam <= 0.26 and vclr <= MIN_SPACE and in_u1_bga_box(vo.x, vo.y))
+            v_h2c = MIN_H2C_BGA if in_bga_pofv else MIN_H2C
+            rad_t = max(vo.diam * 0.5 + vclr, vo.drill * 0.5 + v_h2c) + (0.036 if in_bga_pofv else 0.050)
             ix0 = max(0, int(math.floor((vo.x - rad_t) / GRID)))
             ix1 = min(NX - 1, int(math.ceil((vo.x + rad_t) / GRID)))
             iy0 = max(0, int(math.floor((vo.y - rad_t) / GRID)))
@@ -4361,7 +4527,7 @@ class PCBEngine:
                 or (net_base(nm) in ("DAC_MCLK", "DAC_I2S_BCK", "DAC_I2S_LRCK", "DAC_I2S_DATA"))
             )
 
-        # 1. Phase 0 pad rescues & build initial active_edges from KiCad DRC unconnected_items
+        # 1. Stage 0 pad rescues & build initial active_edges from KiCad DRC unconnected_items
         active_edges: list[dict] = []
         edge_rids: list[int] = []
         active_disabled: set[int] = set()
@@ -5134,7 +5300,7 @@ class PCBEngine:
                 self._locked_via_net[:] = orig_lvn
             return solved_all, [r for r in edge_rids if r > 0]
 
-        # Phase 1: Strict zero-collision pass over all residual edges (0 disruption)
+        # MCU & Memory: Strict zero-collision pass over all residual edges (0 disruption)
         n_init = len(active_edges)
         n_strict_ok = 0
         rem_edges: list[dict] = []
@@ -5143,9 +5309,9 @@ class PCBEngine:
                 n_strict_ok += 1
             else:
                 rem_edges.append(ae)
-        print(f"[TruePF-Phase1 STRICT] routed {n_strict_ok}/{n_init}, remaining={len(rem_edges)} ({time.time() - t0:.1f}s)", flush=True)
+        print(f"[TruePF-Strict STRICT] routed {n_strict_ok}/{n_init}, remaining={len(rem_edges)} ({time.time() - t0:.1f}s)", flush=True)
 
-        # Phase 2: 3-Sweep Branch-Level Surgical Shove (O(|ripped|) local transactions)
+        # Power & Battery: 3-Sweep Branch-Level Surgical Shove (O(|ripped|) local transactions)
         for sweep in range(1, 4):
             if not rem_edges:
                 break
@@ -5343,10 +5509,11 @@ class PCBEngine:
 
             if (summary["errors"] == 0 and summary["unconnected"] == 0
                     and summary["by_type"].get("via_dangling", 0) == 0
-                    and summary["by_type"].get("track_dangling", 0) == 0):
+                    and summary["by_type"].get("track_dangling", 0) == 0
+                    and summary["by_type"].get("hole_to_hole", 0) == 0):
                 break
 
-            if (not truepf_done) and stage5_pf is not None and summary["errors"] == 0 and summary["unconnected"] > 0 and os.environ.get("PCB_ROUTER_TRUEPF", "1") == "1":
+            if (not truepf_done) and stage5_pf is not None and summary["errors"] == 0 and summary["unconnected"] > 0 and os.environ.get("PCB_ROUTER_TRUEPF", "0") == "1":
                 truepf_done = True
                 self.stage5_truepf_polish(pcb_path, drc_path, drc, stage5_pf)
                 self._decompose_unlocked_routes(max_chain=5)
@@ -5433,7 +5600,29 @@ class PCBEngine:
             if summary["unconnected"] == 0:
                 for v in drc.get("violations", []):
                     vt = v.get("type")
-                    if vt not in ("via_dangling", "track_dangling"):
+                    if vt not in ("via_dangling", "track_dangling", "hole_to_hole"):
+                        continue
+                    if vt == "hole_to_hole":
+                        for item in v.get("items", []):
+                            pos = item.get("pos", {})
+                            desc = item.get("description", "")
+                            if desc.startswith("Pad ") or desc.startswith("Footprint ") or "x" not in pos or "y" not in pos:
+                                continue
+                            hx, hy = float(pos["x"]), float(pos["y"])
+                            best_vo = None
+                            best_hd = 0.45
+                            for vo in self.vias.values():
+                                if not vo.fixed and vo.route_id > 0:
+                                    d = math.hypot(vo.x - hx, vo.y - hy)
+                                    if d < best_hd:
+                                        best_hd = d
+                                        best_vo = vo
+                            if best_vo is not None and best_vo.route_id in self.routes:
+                                self.repair_keepouts[best_vo.net_id].append((hx, hy, 0.35))
+                                self.ripup_route(best_vo.route_id)
+                                pruned_free += 1
+                                changed = True
+                                break
                         continue
                     for item in v.get("items", []):
                         pos = item.get("pos", {})
@@ -5455,7 +5644,7 @@ class PCBEngine:
                                         pruned_free += 1
                                         changed = True
             if pruned_free:
-                print(f"  [Stage 5 iter {it}] pruned {pruned_free} KiCad-verified dangling debris items")
+                print(f"  [Stage 5 iter {it}] pruned {pruned_free} KiCad-verified dangling/H2H items")
 
             # 2. Bridge ALL residual unconnected_items reported by KiCad DRC!
             unconn = drc.get("unconnected_items", [])
@@ -5540,7 +5729,7 @@ class PCBEngine:
                         # Otherwise island is sliced or pad is outside island -> route explicit copper bridge!
 
                     w = self.net_width.get(nid, 0.12)
-                    # Phase 0: U1 Lattice Rescue + Trapped SMD POFV Via-in-Pad Rescue (U300/J300/U203/U207/U429/U437)
+                    # Stage 0: U1 Lattice Rescue + Trapped SMD POFV Via-in-Pad Rescue (U300/J300/U203/U207/U429/U437)
                     for pp in (pa, pb):
                         if pp is not None and not pp.is_tht and nname not in IN6_ISLANDS and nname != "GND":
                             if pp.ref == "U1":
@@ -5571,28 +5760,43 @@ class PCBEngine:
                                     self.commit_route(nid, [], [(pp.x, pp.y, 0.25, 0.15)], locked=False)
                                     changed = True
 
-                    # Heal same-XY cross-layer gaps directly by dropping a local via
-                    if 0.001 <= math.hypot(x1 - x0, y1 - y0) < 0.45 or (math.hypot(x1 - x0, y1 - y0) < 0.05 and nname != MCU_VCORE_NET):
+                    # Heal same-XY / short cross-layer gaps directly by dropping a local via
+                    if 0.001 <= math.hypot(x1 - x0, y1 - y0) < 0.80 or (math.hypot(x1 - x0, y1 - y0) < 0.05 and nname != MCU_VCORE_NET):
                         mx_v, my_v = 0.5 * (x0 + x1), 0.5 * (y0 + y1)
-                        vd_v, vdr_v = (0.25, 0.15) if (self.net_touches_bga.get(nid) or is_epd_hv_net(nname)) else (0.35, 0.20)
+                        vd_v, vdr_v = 0.25, 0.15
+                        v_offs = [(0.0, 0.0)]
+                        for rv_o in (0.125, 0.25, 0.375, 0.50, 0.625):
+                            v_offs.extend([
+                                (rv_o, 0.0), (-rv_o, 0.0), (0.0, rv_o), (0.0, -rv_o),
+                                (rv_o, rv_o), (-rv_o, rv_o), (rv_o, -rv_o), (-rv_o, -rv_o),
+                            ])
                         dropped_local_v = False
-                        for vx_off, vy_off in ((0.0, 0.0), (0.125, 0.0), (-0.125, 0.0), (0.0, 0.125), (0.0, -0.125), (0.25, 0.0), (-0.25, 0.0), (0.0, 0.25), (0.0, -0.25)):
+                        for vx_off, vy_off in v_offs:
                             vx_c = round((mx_v + vx_off) / GRID) * GRID
                             vy_c = round((my_v + vy_off) / GRID) * GRID
                             if self.exact_via_ok(vx_c, vy_c, vd_v, vdr_v, nid, allow_in_pad=False):
                                 segs_j = []
                                 ok_j = True
-                                for lx_s, ly_s in ((x0, y0), (x1, y1)):
+                                for (lx_s, ly_s, ll_hint) in ((x0, y0, l0), (x1, y1, l1)):
                                     if math.hypot(vx_c - lx_s, vy_c - ly_s) > 0.03:
-                                        # bridge on nearest seg layer at endpoint
-                                        s_near = [self.segs[s] for s in self.segs_by_net.get(nid, ()) if s in self.segs and dist_pt_seg(lx_s, ly_s, self.segs[s].x0, self.segs[s].y0, self.segs[s].x1, self.segs[s].y1) < 0.15]
-                                        if s_near:
-                                            sl_n = s_near[0].layer
+                                        sl_n = ll_hint if ll_hint >= 0 else -1
+                                        if sl_n < 0:
+                                            s_near = [self.segs[s] for s in self.segs_by_net.get(nid, ()) if s in self.segs and dist_pt_seg(lx_s, ly_s, self.segs[s].x0, self.segs[s].y0, self.segs[s].x1, self.segs[s].y1) < 0.20]
+                                            if s_near:
+                                                sl_n = s_near[0].layer
+                                            else:
+                                                pn_s = self._find_nearest_pad(lx_s, ly_s, net_id=nid)
+                                                if pn_s is not None and not pn_s.is_tht:
+                                                    sl_n = 0 if (pn_s.layer_mask & 1) else 3
+                                        if sl_n >= 0:
                                             if self.exact_seg_ok(sl_n, lx_s, ly_s, vx_c, vy_c, min(w, 0.10), nid):
                                                 segs_j.append((sl_n, lx_s, ly_s, vx_c, vy_c, min(w, 0.10)))
                                             else:
                                                 ok_j = False
                                                 break
+                                        else:
+                                            ok_j = False
+                                            break
                                 if ok_j:
                                     self.commit_route(nid, segs_j, [(vx_c, vy_c, vd_v, vdr_v)], locked=False)
                                     dropped_local_v = True

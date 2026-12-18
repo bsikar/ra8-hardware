@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Phase 4 Audio SPICE verification bench (RA8HW-74 / 91 / 92):
+"""Audio SPICE verification bench (RA8HW-74 / 91 / 92):
 1. TPS629210 (+5.436V) + TPS63700DRCR (-5.495V) inverting buck-boost & duty margin.
 2. ES9039Q2M (+1.65V CM bias, 200R||4.7nF I/V, 100R/15nF LPF, 22uF AC-coupling) + OPA1622/OPA1656 headroom.
 3. Biased LM339 window detector (+/-350mV, BAT54S clamp, 2-pole LPF): 20 Hz 10Vpk bass immunity & +/-12V fault (<20ms, SENSE >= +0.3V).
@@ -66,7 +66,7 @@ def run_spice(ngspice_bin: str, name: str, netlist: str, timeout: int = 120) -> 
 def _sim_tps63700_neg_rail(ngspice_bin: str) -> dict[str, float]:
     """TPS629210 (5.436V) -> switched TPS63700DRCR inverting buck-boost (-5.495V) with MBRM140T3G."""
     netlist = """
-* Phase 4.2 TPS629210 (+5.436V) + TPS63700DRCR (-5.495V) Inverting Buck-Boost
+* Audio Power & DAC TPS629210 (+5.436V) + TPS63700DRCR (-5.495V) Inverting Buck-Boost
 .model D_SCHOTTKY D(Is=2u Rs=0.05 N=1.05 Cjo=80p BV=40)
 .model SW_HS SW(Ron=0.14 Roff=10MEG Vt=0.5 Vh=0.05)
 
@@ -107,7 +107,7 @@ quit
 .endc
 .end
 """
-    m = run_spice(ngspice_bin, "phase4_tps63700_neg", netlist)
+    m = run_spice(ngspice_bin, "audio_tps63700_neg", netlist)
     assert -5.70 <= m["vout_avg"] <= -5.30, f"TPS63700 Vout out of regulation (-5.495V nom): {m['vout_avg']} V"
     assert m["duty_avg"] < 0.70, f"TPS63700 duty cycle too high ({m['duty_avg']*100:.1f}% vs 87.5% max)"
     return m
@@ -116,7 +116,7 @@ quit
 def _sim_dac_iv_lpf(ngspice_bin: str) -> dict[str, float]:
     """AC + full-scale transient response of ES9039Q2M -> OPA1612 (+1.65V CM, 200R||4.7nF + 100R/15nF + 22uF AC) -> OPA1622/OPA1656."""
     netlist = """
-* Phase 4.2 ES9039Q2M + OPA1612 (+1.65V CM Bias, 200R/4.7nF, 22uF AC Coupling) + Amp Headroom
+* Audio Power & DAC ES9039Q2M + OPA1612 (+1.65V CM Bias, 200R/4.7nF, 22uF AC Coupling) + Amp Headroom
 .subckt OPA_BEH inp inn out vcc vee
 E1 n1 0 inp inn 3.16e6
 R1 n1 n2 100
@@ -187,7 +187,7 @@ quit
 .endc
 .end
 """
-    m = run_spice(ngspice_bin, "phase4_dac_iv_lpf", netlist)
+    m = run_spice(ngspice_bin, "audio_dac_iv_lpf", netlist)
     m["flat_20hz"] = m["g_20hz"] - m["g_1khz"]
     m["flat_20khz"] = m["g_20khz"] - m["g_1khz"]
     m["atten_1mhz"] = m["g_1khz"] - m["g_1mhz"]
@@ -210,7 +210,7 @@ def _sim_dc_fault_relay(ngspice_bin: str) -> dict[str, float]:
     """
     def _run_case(tag: str, ac_amp: float, ac_freq: float, fault_v: float, t_end: str) -> dict[str, float]:
         netlist = f"""
-* Phase 4.3 Biased LM339 Window Detector + BAT54S + 2-Pole LPF ({tag})
+* Headphone Amp Biased LM339 Window Detector + BAT54S + 2-Pole LPF ({tag})
 .model D_BAT54 D(Is=100n Rs=1.5 N=1.03 BV=30)
 V_5V0 p5v0 0 DC 5.0
 V_3V3 p3v3 0 DC 3.3
@@ -282,7 +282,7 @@ quit
 .endc
 .end
 """
-        return run_spice(ngspice_bin, f"phase4_dc_fault_{tag}", netlist)
+        return run_spice(ngspice_bin, f"audio_dc_fault_{tag}", netlist)
 
     m_bass = _run_case("bass20hz_10vpk", ac_amp=10.0, ac_freq=20.0, fault_v=0.0, t_end="500m")
     assert m_bass["v_fault_min"] > 3.0, f"20 Hz 10 Vpk bass triggered false fault: v_fault_min={m_bass['v_fault_min']} V"
@@ -307,7 +307,7 @@ quit
 def _sim_buf634a_sharing(ngspice_bin: str) -> dict[str, float]:
     """2x BUF634AIDR current sharing with 0.22 ohm ballast under +/-65 mV offset mismatch."""
     netlist = """
-* Phase 4.3 2x BUF634AIDR + 0.22 ohm Ballast Current Sharing @ 1.5W/ch 32 ohm (16 ohm/leg)
+* Headphone Amp 2x BUF634AIDR + 0.22 ohm Ballast Current Sharing @ 1.5W/ch 32 ohm (16 ohm/leg)
 .subckt OPA1656_BEH inp inn out
 E1 n1 0 inp inn 1e6
 R1 n1 n2 100
@@ -361,7 +361,7 @@ quit
         "meas tran i_b1_pk_ma max abs(i(R_BAL1))*1000 from=1m to=5m\nmeas tran i_b2_pk_ma max abs(i(R_BAL2))*1000 from=1m to=5m\nlet p_btl_w = (v_load_pk * v_load_pk) / 16.0\nlet i_b1_calc = max((v(b1_out)-v(desk_lp))/0.22)*1000\nlet i_b2_calc = max((v(b2_out)-v(desk_lp))/0.22)*1000\nprint v_load_pk p_btl_w i_b1_calc i_b2_calc",
         "meas tran i_b1_pk_ma max i(V_PRB1) from=1m to=5m\nmeas tran i_b2_pk_ma max i(V_PRB2) from=1m to=5m\nlet p_btl_w = (v_load_pk * v_load_pk) / 16.0\nlet ib1_ma = i_b1_pk_ma * 1000.0\nlet ib2_ma = i_b2_pk_ma * 1000.0\nprint v_load_pk p_btl_w ib1_ma ib2_ma",
     )
-    m = run_spice(ngspice_bin, "phase4_buf634a_ballast", netlist_probe)
+    m = run_spice(ngspice_bin, "audio_buf634a_ballast", netlist_probe)
     assert m["p_btl_w"] >= 1.45, f"Desktop BTL output power < 1.45 W @ 32 ohm: {m['p_btl_w']} W"
     assert m["ib1_ma"] < 250.0 and m["ib2_ma"] < 250.0, f"BUF634A current exceeds 250mA rating: {m['ib1_ma']}, {m['ib2_ma']}"
     return m
@@ -371,7 +371,7 @@ quit
 def _sim_trrs_mic_bias(ngspice_bin: str) -> dict[str, float]:
     """TRRS CTIA mic bias (2.5V / 2.2k + 2.2k ECM), RF EMI LPF (1k/220p), 3-pole TRS short current, and Tip_SW detect."""
     netlist = """
-* Phase 4.4 TRRS CTIA Mic Front-End + TRS Short Fault Safety + RF EMI LPF
+* Microphone Front-End TRRS CTIA Mic Front-End + TRS Short Fault Safety + RF EMI LPF
 V_MBIAS mbias 0 DC 2.50
 R523 mbias hs_filt 2.2k
 R_ECM_DC hs_filt gnd_mic 2.2k
@@ -416,7 +416,7 @@ quit
 .endc
 .end
 """
-    m = run_spice(ngspice_bin, "phase4_trrs_mic_bias", netlist)
+    m = run_spice(ngspice_bin, "audio_trrs_mic_bias", netlist)
     assert 1.15 <= m["hs_bias_v"] <= 1.35, f"CTIA bias V out of range: {m}"
     assert 1.00 <= m["trs_short_ma"] <= 1.25, f"3-pole TRS short current out of range: {m}"
     assert 4.0e5 < m["fc_rf_hz"] < 1.0e6, f"RF LPF cutoff unexpected: {m}"
@@ -486,7 +486,7 @@ quit
 .endc
 .end
 """
-    m = run_spice(ngspice_bin, "phase4_oc_latch_k404", oc_cir)
+    m = run_spice(ngspice_bin, "audio_oc_latch_k404", oc_cir)
     assert m["oc_fault_normal"] > 3.1, f"False OC trip under 1.55A sine: {m}"
     assert m["oc_fault_short"] < 0.45, f"OC did not trip during 3.2A short: {m}"
     assert m["oc_fault_latched"] < 0.45, f"OC did not stay latched after LT8582 off: {m}"
@@ -499,7 +499,7 @@ quit
 
 
 def test_dac_iv_lpf_and_hp_amp_dc_fault(ngspice_bin: str) -> dict:
-    """Exported Phase 4 SPICE verification entry point."""
+    """Exported Audio SPICE verification entry point."""
     neg = _sim_tps63700_neg_rail(ngspice_bin)
     iv = _sim_dac_iv_lpf(ngspice_bin)
     dc = _sim_dc_fault_relay(ngspice_bin)
@@ -546,7 +546,7 @@ def main() -> int:
     ngspice_bin = find_ngspice()
     res = test_dac_iv_lpf_and_hp_amp_dc_fault(ngspice_bin)
     print(json.dumps(res, indent=2))
-    print("PASS bench_phase4_audio")
+    print("PASS bench_audio")
     return 0
 
 

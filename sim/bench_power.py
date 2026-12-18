@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Phase 2 Power ngspice Behavioral & Circuit Verification Bench (RA8HW-72).
+"""Power ngspice Behavioral & Circuit Verification Bench (RA8HW-72).
 
 Exports `test_power_button_and_2s_sequencing(ngspice_bin: str) -> dict` matching
-the Phase 0/1 sim harness signature, and runs standalone when executed directly.
+the baseline sim harness signature, and runs standalone when executed directly.
 """
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ def test_power_button_and_2s_sequencing(ngspice_bin: str = NGSPICE_DEFAULT) -> d
     off-state +3V3_MCU backfeed isolation (BAT54 wired-OR BQ_CHG_CE_N, SN74LVC1G08 VBUS_DET gate).
     """
     # --- Simulation 1: TRUE Open-Drain 2S Sequencing, Pushbutton Latch, UVLO Cutoff (> 6.0 V), and Active Discharge ---
-    seq_cir = """* Phase 2 Power: TRUE Open-Drain MAIN_PWR_EN (R293=10k, R271/R280/R428=470k), UVLO & Active Discharge
+    seq_cir = """* Power: TRUE Open-Drain MAIN_PWR_EN (R293=10k, R271/R280/R428=470k), UVLO & Active Discharge
 .option reltol=1e-3 abstol=1e-9 vntol=1e-5 itl4=100
 
 V_VSYS vsys 0 PWL(0 0 2m 7.4 20m 7.4 60m 5.4 80m 5.4)
@@ -127,7 +127,7 @@ R_MCU_LOAD v33_mcu 0 33
     m_seq = _run_ngspice(ngspice_bin, "bench_p2_sequencing.cir", seq_cir)
 
     # --- Simulation 2: Wet-Port High-Side Q200/Q201 Vgs Clamp (0..35.5V), Wired-OR BQ_CHG_CE_N, & VBUS_DET Gate ---
-    wet_cir = """* Phase 2 Power: SBU Detect + High-Side Vgs Clamp (0..35.5V) + Backfeed-Free BQ_CHG_CE_N + VBUS_DET Gate
+    wet_cir = """* Power: SBU Detect + High-Side Vgs Clamp (0..35.5V) + Backfeed-Free BQ_CHG_CE_N + VBUS_DET Gate
 .option reltol=1e-3 abstol=1e-9 itl4=100
 
 V_LDO ldo_3v3 0 3.30
@@ -434,5 +434,5 @@ if __name__ == "__main__":
     if not res["pass"]:
         print("BENCH FAILED:", res["failed_checks"])
         sys.exit(1)
-    print("BENCH_PHASE2_POWER PASSED (all 18 assertions)")
+    print("BENCH_POWER PASSED (all 18 assertions)")
     sys.exit(0)

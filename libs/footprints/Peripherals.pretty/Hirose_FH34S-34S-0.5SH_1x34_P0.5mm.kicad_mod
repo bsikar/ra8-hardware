@@ -1,6 +1,6 @@
 (footprint "Hirose_FH34S-34S-0.5SH_1x34_P0.5mm"
 	(version 20241229)
-	(generator "phase3_gen")
+	(generator "ra8_pcb")
 	(layer "F.Cu")
 	(descr "Hirose FH34S/FH34SRJ 34-pos 0.5mm pitch horizontal back-flip FPC connector")
 	(tags "Hirose FH34 FPC FFC 0.5mm")

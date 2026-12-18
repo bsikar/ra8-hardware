@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "issue": "RA8HW-77",
-  "phase": "phase0",
+  "stage": "architecture_spec",
   "updated_date": "2026-12-15",
   "purchasing_authorized": false,
   "supersedes_articles": [
@@ -10,7 +10,7 @@
     "RA8HW-A-64"
   ],
   "sourcing_rule": {
-    "policy": "100% of PCB ICs, passives, and connectors must be Active and in-stock qty-1 at DigiKey or Mouser before Phase 5 purchasing (RA8HW-98). No purchasing in Phase 0-4.",
+    "policy": "100% of PCB ICs, passives, and connectors must be Active and in-stock qty-1 at DigiKey or Mouser before Rev 1 purchasing (RA8HW-98). No purchasing in Rev 1 design.",
     "specialty_modules_ref": "specs/specialty_modules.json"
   },
   "rev1_drops": [

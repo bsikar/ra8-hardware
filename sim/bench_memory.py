@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Phase 1.3 SPICE verification bench (RA8HW-81):
+"""microSD SPICE verification bench (RA8HW-81):
 TPS22950CDDCR slew/inrush onto DM3AT-SF-PEJM5 microSD (+3V3_SD),
 TPS3808G30DBVR SD_READY power-good delay & brownout trip,
 and R143 = 330 ohm discharge transient.
@@ -67,7 +67,7 @@ def test_microsd_power_cycle(ngspice_bin: str) -> dict[str, object]:
     TPS22950CDDCR slew/inrush onto DM3AT microSD, TPS3808G30DBVR SD_READY & brownout,
     and R143 = 330 ohm discharge transient.
     """
-    netlist = """* Phase 1.3 microSD Power Cycle: U104/U105 SN74LVC1G97 + R146/R147 10k PDs + TPS22950CDDCR + TPS3808G30DBVR + R143 330R
+    netlist = """* microSD microSD Power Cycle: U104/U105 SN74LVC1G97 + R146/R147 10k PDs + TPS22950CDDCR + TPS3808G30DBVR + R143 330R
 * Sequence:
 *   t = 0..2 ms: +3V3_SYS and +3V3_MCU ramp 0 -> 3.3 V; MCU_RESET_N=0 (held low until t=5 ms);
 *                MCU GPIOs Hi-Z with 20 uA boot leakage pulse -> R146/R147 (10k PDs) + U104/U105 keep SD_PWR_ON/SD_IO_EN = 0 V (0 glitch)
@@ -227,7 +227,7 @@ def main() -> int:
     ngspice_bin = find_ngspice()
     res = test_microsd_power_cycle(ngspice_bin)
     print(json.dumps({"ngspice_bin": ngspice_bin, "test_microsd_power_cycle": res}, indent=2))
-    print("PASS: Phase 1.3 microSD power-cycle SPICE bench verified.")
+    print("PASS: microSD microSD power-cycle SPICE bench verified.")
     return 0
 
 

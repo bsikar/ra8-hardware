@@ -306,7 +306,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase3_Peripherals:ESD441DPYR"
+		(symbol "Peripherals:ESD441DPYR"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -945,7 +945,7 @@
 		(uuid "b525099c-aab2-54b3-822b-101133c494b7")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:ESD441DPYR")
+		(lib_id "Peripherals:ESD441DPYR")
 		(at 76.2000 132.0800 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1153,7 +1153,7 @@
 		(uuid "b68c929c-cd1f-5361-83f7-1ef4a9b44964")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:ESD441DPYR")
+		(lib_id "Peripherals:ESD441DPYR")
 		(at 203.2000 132.0800 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1361,7 +1361,7 @@
 		(uuid "8ac9e676-bf42-565c-aba9-124268f9f526")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:ESD441DPYR")
+		(lib_id "Peripherals:ESD441DPYR")
 		(at 76.2000 218.4400 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1569,7 +1569,7 @@
 		(uuid "084f949f-90f5-5a04-b0e9-9038ad57b777")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:ESD441DPYR")
+		(lib_id "Peripherals:ESD441DPYR")
 		(at 203.2000 218.4400 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1777,7 +1777,7 @@
 		(uuid "5c3cbfdd-462e-56cc-9add-682115ae44ae")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:ESD441DPYR")
+		(lib_id "Peripherals:ESD441DPYR")
 		(at 330.2000 132.0800 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1949,7 +1949,7 @@
 		(uuid "797f5085-2fc7-422b-86ca-c8862f649ba2")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:ESD441DPYR")
+		(lib_id "Peripherals:ESD441DPYR")
 		(at 330.2000 218.4400 270)
 		(unit 1)
 		(exclude_from_sim no)

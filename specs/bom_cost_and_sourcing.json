@@ -17,7 +17,7 @@
     "rc_passive_placements": 776,
     "total_unique_pcb_mpns": 253,
     "note_on_netlist_reconciliation": "1105 total schematic/netlist components = 1074 populated BOM placements in ereader_rev1_bom.csv + 26 bare copper test-point pads + 5 DNP footprints (['R250', 'R258', 'R259', 'R260', 'R262']). MH1..MH4 are board-only mechanical mounting holes.",
-    "note_on_fsc_bt1058": "FSC-BT1058 (U405, $13.90) is a surface-mount stamp module present in ereader_rev1_bom.csv and is included in Electronics BOM (Phase 4) \u2014 NOT duplicated in Off-Board Modules."
+    "note_on_fsc_bt1058": "FSC-BT1058 (U405, $13.90) is a surface-mount stamp module present in ereader_rev1_bom.csv and is included in Electronics BOM (Audio) \u2014 NOT duplicated in Off-Board Modules."
   },
   "cost_summary_usd": {
     "electronics_bom_non_rc_qty1": 501.58,
@@ -30,22 +30,22 @@
     "grand_total_first_prototype_cash_out_usd": 1242.6
   },
   "subsystem_electronics_breakdown": {
-    "Phase 4: Audiophile Audio": {
+    "Audiophile Audio": {
       "unique_mpns": 37,
       "qty": 84,
       "ext_usd": 253.22
     },
-    "Phase 1: MCU & Memory": {
+    "MCU & Memory": {
       "unique_mpns": 13,
       "qty": 34,
       "ext_usd": 104.17
     },
-    "Phase 2: Power & Battery": {
+    "Power & Battery": {
       "unique_mpns": 37,
       "qty": 108,
       "ext_usd": 91.76
     },
-    "Phase 3: Display, Wireless & Peripherals": {
+    "Display, Wireless & Peripherals": {
       "unique_mpns": 31,
       "qty": 72,
       "ext_usd": 52.43
@@ -101,7 +101,7 @@
   "provenance_breakdown_non_rc_mpns": {
     "verified_ti_live": 43,
     "verified_web_search_dk_mouser": 74,
-    "phase0_audit": 1
+    "architecture_audit": 1
   },
   "sourcing_risks_and_flags": [
     {
@@ -195,7 +195,7 @@
       ],
       "qty": 1,
       "status": "direct_vendor_stock",
-      "notes": "Feasycom Qualcomm QCC5181 BT 5.3 / LE Audio module (Phase 0 audit $13.90; BCD Atlantik EU ~GBP 17.95)"
+      "notes": "Feasycom Qualcomm QCC5181 BT 5.3 / LE Audio module (architecture audit $13.90; BCD Atlantik EU ~GBP 17.95)"
     }
   ],
   "captcha_gated_urls": [
@@ -239,7 +239,7 @@
       "sample_url": "https://digilent.com/shop/pcam-5c-5-mp-fixed-focus-color-camera-module/",
       "http_status": 200,
       "captcha_gated": true,
-      "reason": "Page included reCAPTCHA script markers; skipped headless capture and verified $55.00 via web search index & Phase 0 audit."
+      "reason": "Page included reCAPTCHA script markers; skipped headless capture and verified $55.00 via web search index & architecture audit."
     },
     {
       "domain": "www.sameskydevices.com",
@@ -270,7 +270,7 @@
       "qty": 8,
       "unit_price_usd": 3.847,
       "ext_price_usd": 30.78,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "provenance": "verified_ti_live"
     },
     {
@@ -279,7 +279,7 @@
       "qty": 1,
       "unit_price_usd": 29.47,
       "ext_price_usd": 29.47,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -288,7 +288,7 @@
       "qty": 6,
       "unit_price_usd": 4.66,
       "ext_price_usd": 27.96,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -297,7 +297,7 @@
       "qty": 1,
       "unit_price_usd": 20.66,
       "ext_price_usd": 20.66,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -306,7 +306,7 @@
       "qty": 1,
       "unit_price_usd": 19.0,
       "ext_price_usd": 19.0,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -315,7 +315,7 @@
       "qty": 1,
       "unit_price_usd": 18.7,
       "ext_price_usd": 18.7,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -324,7 +324,7 @@
       "qty": 2,
       "unit_price_usd": 9.04,
       "ext_price_usd": 18.08,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -333,7 +333,7 @@
       "qty": 1,
       "unit_price_usd": 15.58,
       "ext_price_usd": 15.58,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -342,8 +342,8 @@
       "qty": 1,
       "unit_price_usd": 13.9,
       "ext_price_usd": 13.9,
-      "subsystem": "Phase 4: Audiophile Audio",
-      "provenance": "phase0_audit"
+      "subsystem": "Audiophile Audio",
+      "provenance": "architecture_audit"
     },
     {
       "mpn": "OPA1622IDRCR",
@@ -351,7 +351,7 @@
       "qty": 2,
       "unit_price_usd": 6.79,
       "ext_price_usd": 13.58,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "provenance": "verified_ti_live"
     },
     {
@@ -360,7 +360,7 @@
       "qty": 2,
       "unit_price_usd": 6.758,
       "ext_price_usd": 13.52,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "provenance": "verified_ti_live"
     },
     {
@@ -369,7 +369,7 @@
       "qty": 1,
       "unit_price_usd": 13.05,
       "ext_price_usd": 13.05,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -378,7 +378,7 @@
       "qty": 1,
       "unit_price_usd": 12.94,
       "ext_price_usd": 12.94,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -387,7 +387,7 @@
       "qty": 4,
       "unit_price_usd": 3.18,
       "ext_price_usd": 12.72,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -396,7 +396,7 @@
       "qty": 1,
       "unit_price_usd": 11.37,
       "ext_price_usd": 11.37,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "provenance": "verified_web_search_dk_mouser"
     }
   ],
@@ -417,7 +417,7 @@
         "U436"
       ],
       "qty": 8,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 3.847,
       "ext_price_usd": 30.78,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -436,7 +436,7 @@
         "U1"
       ],
       "qty": 1,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "unit_price_usd": 29.47,
       "ext_price_usd": 29.47,
       "supplier": "DigiKey / Mouser",
@@ -460,7 +460,7 @@
         "K405"
       ],
       "qty": 6,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 4.66,
       "ext_price_usd": 27.96,
       "supplier": "DigiKey",
@@ -479,7 +479,7 @@
         "U101"
       ],
       "qty": 1,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "unit_price_usd": 20.66,
       "ext_price_usd": 20.66,
       "supplier": "DigiKey",
@@ -493,12 +493,12 @@
       "mpn": "NBA1-24-001",
       "manufacturer": "Nippon Dics",
       "value": "NBA1-24-001",
-      "footprint": "Phase4_Audio:NBA1-24-001",
+      "footprint": "Audio:NBA1-24-001",
       "references": [
         "J402"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 19.0,
       "ext_price_usd": 19.0,
       "supplier": "Pentaconn Official Shop / Sengoku",
@@ -517,7 +517,7 @@
         "U415"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 18.7,
       "ext_price_usd": 18.7,
       "supplier": "Mouser",
@@ -537,7 +537,7 @@
         "U422"
       ],
       "qty": 2,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "unit_price_usd": 9.04,
       "ext_price_usd": 18.08,
       "supplier": "DigiKey",
@@ -551,12 +551,12 @@
       "mpn": "IS42S16320F-6BLI",
       "manufacturer": "ISSI",
       "value": "IS42S16320F-6BLI",
-      "footprint": "Phase1_Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm",
+      "footprint": "Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm",
       "references": [
         "U100"
       ],
       "qty": 1,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "unit_price_usd": 15.58,
       "ext_price_usd": 15.58,
       "supplier": "DigiKey",
@@ -570,20 +570,20 @@
       "mpn": "FSC-BT1058",
       "manufacturer": "Feasycom",
       "value": "FSC-BT1058",
-      "footprint": "Phase4_Audio:FSC-BT1058",
+      "footprint": "Audio:FSC-BT1058",
       "references": [
         "U405"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 13.9,
       "ext_price_usd": 13.9,
-      "supplier": "Feasystore (Phase 0 verified)",
+      "supplier": "Feasystore (Architecture verified)",
       "distributor_pn": "FSC-BT1058",
       "url": "https://www.feasystore.com/product/fsc-bt1058/",
-      "provenance": "phase0_audit",
+      "provenance": "architecture_audit",
       "status": "direct_vendor_stock",
-      "notes": "Feasycom Qualcomm QCC5181 BT 5.3 / LE Audio module (Phase 0 audit $13.90; BCD Atlantik EU ~GBP 17.95)"
+      "notes": "Feasycom Qualcomm QCC5181 BT 5.3 / LE Audio module (architecture audit $13.90; BCD Atlantik EU ~GBP 17.95)"
     },
     {
       "mpn": "OPA1622IDRCR",
@@ -595,7 +595,7 @@
         "U426"
       ],
       "qty": 2,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 6.79,
       "ext_price_usd": 13.58,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -615,7 +615,7 @@
         "U417"
       ],
       "qty": 2,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 6.758,
       "ext_price_usd": 13.52,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -629,12 +629,12 @@
       "mpn": "XU316-1024-QF60B-C24",
       "manufacturer": "XMOS",
       "value": "XU316-1024-QF60B-C24",
-      "footprint": "Phase4_Audio:QFN_F60B-C24_XMO",
+      "footprint": "Audio:QFN_F60B-C24_XMO",
       "references": [
         "U400"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 13.05,
       "ext_price_usd": 13.05,
       "supplier": "DigiKey",
@@ -653,7 +653,7 @@
         "U437"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 12.94,
       "ext_price_usd": 12.94,
       "supplier": "DigiKey",
@@ -675,7 +675,7 @@
         "U449"
       ],
       "qty": 4,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 3.18,
       "ext_price_usd": 12.72,
       "supplier": "DigiKey",
@@ -694,7 +694,7 @@
         "U420"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 11.37,
       "ext_price_usd": 11.37,
       "supplier": "DigiKey",
@@ -713,7 +713,7 @@
         "U421"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 10.0,
       "ext_price_usd": 10.0,
       "supplier": "DigiKey",
@@ -732,7 +732,7 @@
         "U232"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 7.83,
       "ext_price_usd": 7.83,
       "supplier": "DigiKey",
@@ -753,7 +753,7 @@
         "L409"
       ],
       "qty": 3,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 2.15,
       "ext_price_usd": 6.45,
       "supplier": "Coilcraft Direct / DK Mkt",
@@ -767,12 +767,12 @@
       "mpn": "TLV320ADC5120IRTER",
       "manufacturer": "Texas Instruments",
       "value": "TLV320ADC5120IRTER",
-      "footprint": "Phase4_Audio:WQFN-20_3x3mm_P0.5mm_EP",
+      "footprint": "Audio:WQFN-20_3x3mm_P0.5mm_EP",
       "references": [
         "U450"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 6.26,
       "ext_price_usd": 6.26,
       "supplier": "TI.com Direct / DigiKey (296-TLV320ADC5120IRTERCT-ND)",
@@ -791,7 +791,7 @@
         "U212"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 5.92,
       "ext_price_usd": 5.92,
       "supplier": "DigiKey",
@@ -811,7 +811,7 @@
         "U428"
       ],
       "qty": 2,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 2.931,
       "ext_price_usd": 5.86,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -825,12 +825,12 @@
       "mpn": "ESP32-C6-WROOM-1-N8",
       "manufacturer": "Espressif Systems",
       "value": "ESP32-C6-WROOM-1-N8",
-      "footprint": "Phase3_Peripherals:XCVR_ESP32-C6-WROOM-1-N8",
+      "footprint": "Peripherals:XCVR_ESP32-C6-WROOM-1-N8",
       "references": [
         "U309"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 5.55,
       "ext_price_usd": 5.55,
       "supplier": "DigiKey",
@@ -852,7 +852,7 @@
         "Q201B"
       ],
       "qty": 4,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 1.35,
       "ext_price_usd": 5.4,
       "supplier": "DigiKey",
@@ -883,7 +883,7 @@
         "Q402"
       ],
       "qty": 13,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.41,
       "ext_price_usd": 5.33,
       "supplier": "DigiKey",
@@ -903,7 +903,7 @@
         "U201B"
       ],
       "qty": 2,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 2.567,
       "ext_price_usd": 5.13,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -922,7 +922,7 @@
         "U213"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 5.038,
       "ext_price_usd": 5.04,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -956,7 +956,7 @@
         "D416"
       ],
       "qty": 16,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.3,
       "ext_price_usd": 4.8,
       "supplier": "DigiKey",
@@ -997,7 +997,7 @@
         "TP406"
       ],
       "qty": 23,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.2,
       "ext_price_usd": 4.6,
       "supplier": "DigiKey",
@@ -1020,7 +1020,7 @@
         "U403"
       ],
       "qty": 5,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.913,
       "ext_price_usd": 4.57,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1041,7 +1041,7 @@
         "U418"
       ],
       "qty": 3,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 1.465,
       "ext_price_usd": 4.4,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1061,7 +1061,7 @@
         "U311"
       ],
       "qty": 2,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "unit_price_usd": 2.15,
       "ext_price_usd": 4.3,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1080,7 +1080,7 @@
         "U401"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 4.23,
       "ext_price_usd": 4.23,
       "supplier": "DigiKey",
@@ -1100,7 +1100,7 @@
         "U308"
       ],
       "qty": 2,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 2.034,
       "ext_price_usd": 4.07,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1119,7 +1119,7 @@
         "U220"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 3.874,
       "ext_price_usd": 3.87,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1144,7 +1144,7 @@
         "Q213"
       ],
       "qty": 7,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.54,
       "ext_price_usd": 3.78,
       "supplier": "DigiKey",
@@ -1158,12 +1158,12 @@
       "mpn": "DM3AT-SF-PEJM5",
       "manufacturer": "Hirose",
       "value": "DM3AT-SF-PEJM5",
-      "footprint": "Phase1_Memory:DM3ATSFPEJM5",
+      "footprint": "Memory:DM3ATSFPEJM5",
       "references": [
         "J100"
       ],
       "qty": 1,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "unit_price_usd": 3.55,
       "ext_price_usd": 3.55,
       "supplier": "DigiKey",
@@ -1182,7 +1182,7 @@
         "U210"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 3.49,
       "ext_price_usd": 3.49,
       "supplier": "DigiKey",
@@ -1196,12 +1196,12 @@
       "mpn": "TPS651851RSLR",
       "manufacturer": "Texas Instruments",
       "value": "TPS651851RSLR",
-      "footprint": "Phase3_Peripherals:TI_VQFN-48-1EP_6x6mm_P0.4mm_EP4.2x4.2mm",
+      "footprint": "Peripherals:TI_VQFN-48-1EP_6x6mm_P0.4mm_EP4.2x4.2mm",
       "references": [
         "U300"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 3.369,
       "ext_price_usd": 3.37,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1221,7 +1221,7 @@
         "L212"
       ],
       "qty": 2,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 1.5,
       "ext_price_usd": 3.0,
       "supplier": "Mouser / DigiKey",
@@ -1240,7 +1240,7 @@
         "Y401"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 2.94,
       "ext_price_usd": 2.94,
       "supplier": "DigiKey (series match)",
@@ -1259,7 +1259,7 @@
         "Y402"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 2.94,
       "ext_price_usd": 2.94,
       "supplier": "DigiKey",
@@ -1279,7 +1279,7 @@
         "J200B"
       ],
       "qty": 2,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 1.43,
       "ext_price_usd": 2.86,
       "supplier": "DigiKey",
@@ -1309,7 +1309,7 @@
         "U458"
       ],
       "qty": 12,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 0.238,
       "ext_price_usd": 2.86,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1331,7 +1331,7 @@
         "U314"
       ],
       "qty": 4,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "unit_price_usd": 0.689,
       "ext_price_usd": 2.76,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1352,7 +1352,7 @@
         "U208"
       ],
       "qty": 3,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.91,
       "ext_price_usd": 2.73,
       "supplier": "DigiKey",
@@ -1366,12 +1366,12 @@
       "mpn": "IM73A135V01XTSA1",
       "manufacturer": "Infineon Technologies",
       "value": "IM73A135V01XTSA1",
-      "footprint": "Phase4_Audio:Infineon_IM73A135V01_LGA5",
+      "footprint": "Audio:Infineon_IM73A135V01_LGA5",
       "references": [
         "MK400"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 2.71,
       "ext_price_usd": 2.71,
       "supplier": "DigiKey / Mouser",
@@ -1392,7 +1392,7 @@
         "D216B"
       ],
       "qty": 3,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.9,
       "ext_price_usd": 2.7,
       "supplier": "DigiKey",
@@ -1412,7 +1412,7 @@
         "U326"
       ],
       "qty": 2,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 1.32,
       "ext_price_usd": 2.64,
       "supplier": "DigiKey / TI",
@@ -1432,7 +1432,7 @@
         "U404"
       ],
       "qty": 2,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 1.319,
       "ext_price_usd": 2.64,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1452,7 +1452,7 @@
         "U200B"
       ],
       "qty": 2,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 1.286,
       "ext_price_usd": 2.57,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1472,7 +1472,7 @@
         "Q211"
       ],
       "qty": 2,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 1.28,
       "ext_price_usd": 2.56,
       "supplier": "DigiKey",
@@ -1491,7 +1491,7 @@
         "L1"
       ],
       "qty": 1,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "unit_price_usd": 2.51,
       "ext_price_usd": 2.51,
       "supplier": "DigiKey / Mouser",
@@ -1515,7 +1515,7 @@
         "D418"
       ],
       "qty": 6,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 0.41,
       "ext_price_usd": 2.46,
       "supplier": "DigiKey",
@@ -1534,7 +1534,7 @@
         "U419"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 2.44,
       "ext_price_usd": 2.44,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1561,7 +1561,7 @@
         "Q306"
       ],
       "qty": 9,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.26,
       "ext_price_usd": 2.34,
       "supplier": "DigiKey",
@@ -1582,7 +1582,7 @@
         "D404"
       ],
       "qty": 3,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 0.73,
       "ext_price_usd": 2.19,
       "supplier": "DigiKey",
@@ -1601,7 +1601,7 @@
         "L405"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 2.15,
       "ext_price_usd": 2.15,
       "supplier": "Coilcraft Direct / DK Mkt",
@@ -1620,7 +1620,7 @@
         "L400"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 2.15,
       "ext_price_usd": 2.15,
       "supplier": "Coilcraft Direct / DK Mkt",
@@ -1639,7 +1639,7 @@
         "U320"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 2.1,
       "ext_price_usd": 2.1,
       "supplier": "DigiKey",
@@ -1658,7 +1658,7 @@
         "U231"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 2.061,
       "ext_price_usd": 2.06,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1677,7 +1677,7 @@
         "U103"
       ],
       "qty": 1,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "unit_price_usd": 1.891,
       "ext_price_usd": 1.89,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1696,7 +1696,7 @@
         "U319"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 1.833,
       "ext_price_usd": 1.83,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1715,7 +1715,7 @@
         "F200"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 1.81,
       "ext_price_usd": 1.81,
       "supplier": "DigiKey",
@@ -1734,7 +1734,7 @@
         "U310"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 1.779,
       "ext_price_usd": 1.78,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1767,7 +1767,7 @@
         "D409"
       ],
       "qty": 15,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "unit_price_usd": 0.117,
       "ext_price_usd": 1.76,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1786,7 +1786,7 @@
         "U203"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 1.76,
       "ext_price_usd": 1.76,
       "supplier": "DigiKey / Mouser",
@@ -1800,12 +1800,12 @@
       "mpn": "FH34SRJ-34S-0.5SH(50)",
       "manufacturer": "Hirose Electric Co Ltd",
       "value": "FH34SRJ-34S-0.5SH(50)",
-      "footprint": "Phase3_Peripherals:Hirose_FH34S-34S-0.5SH_1x34_P0.5mm",
+      "footprint": "Peripherals:Hirose_FH34S-34S-0.5SH_1x34_P0.5mm",
       "references": [
         "J300"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 1.75,
       "ext_price_usd": 1.75,
       "supplier": "DigiKey / Mouser",
@@ -1825,7 +1825,7 @@
         "U202B"
       ],
       "qty": 2,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.86,
       "ext_price_usd": 1.72,
       "supplier": "DigiKey",
@@ -1849,7 +1849,7 @@
         "SW305"
       ],
       "qty": 6,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.28,
       "ext_price_usd": 1.68,
       "supplier": "DigiKey",
@@ -1869,7 +1869,7 @@
         "U209B"
       ],
       "qty": 2,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.84,
       "ext_price_usd": 1.68,
       "supplier": "DigiKey / TI",
@@ -1883,12 +1883,12 @@
       "mpn": "OPT4001DTSR",
       "manufacturer": "Texas Instruments",
       "value": "OPT4001DTSR",
-      "footprint": "Phase3_Peripherals:TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm",
+      "footprint": "Peripherals:TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm",
       "references": [
         "U321"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 1.631,
       "ext_price_usd": 1.63,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1909,7 +1909,7 @@
         "U327"
       ],
       "qty": 3,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.543,
       "ext_price_usd": 1.63,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1923,12 +1923,12 @@
       "mpn": "SJ-43516-SMT-TR",
       "manufacturer": "Same Sky",
       "value": "SJ-43516-SMT-TR",
-      "footprint": "Phase4_Audio:SJ-43516-SMT-TR",
+      "footprint": "Audio:SJ-43516-SMT-TR",
       "references": [
         "J401"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 1.54,
       "ext_price_usd": 1.54,
       "supplier": "DigiKey / Same Sky Direct",
@@ -1947,7 +1947,7 @@
         "D306"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 1.5,
       "ext_price_usd": 1.5,
       "supplier": "DigiKey",
@@ -1966,7 +1966,7 @@
         "Y2"
       ],
       "qty": 1,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "unit_price_usd": 1.49,
       "ext_price_usd": 1.49,
       "supplier": "DigiKey",
@@ -1985,7 +1985,7 @@
         "U221"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 1.427,
       "ext_price_usd": 1.43,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1999,12 +1999,12 @@
       "mpn": "1-1734248-5",
       "manufacturer": "TE Connectivity AMP Connectors",
       "value": "1-1734248-5",
-      "footprint": "Phase3_Peripherals:TE_1-1734248-5_1x15_P1.0mm",
+      "footprint": "Peripherals:TE_1-1734248-5_1x15_P1.0mm",
       "references": [
         "J304"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 1.41,
       "ext_price_usd": 1.41,
       "supplier": "DigiKey",
@@ -2023,7 +2023,7 @@
         "U453"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 1.26,
       "ext_price_usd": 1.26,
       "supplier": "DigiKey",
@@ -2043,7 +2043,7 @@
         "U409"
       ],
       "qty": 2,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 0.63,
       "ext_price_usd": 1.26,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2062,7 +2062,7 @@
         "L200"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 1.18,
       "ext_price_usd": 1.18,
       "supplier": "DigiKey / Newark",
@@ -2083,7 +2083,7 @@
         "D414"
       ],
       "qty": 3,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 0.39,
       "ext_price_usd": 1.17,
       "supplier": "DigiKey",
@@ -2102,7 +2102,7 @@
         "J1"
       ],
       "qty": 1,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "unit_price_usd": 1.16,
       "ext_price_usd": 1.16,
       "supplier": "DigiKey",
@@ -2122,7 +2122,7 @@
         "D200B"
       ],
       "qty": 2,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.541,
       "ext_price_usd": 1.08,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2141,7 +2141,7 @@
         "U402"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 1.07,
       "ext_price_usd": 1.07,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2160,7 +2160,7 @@
         "U315"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 1.062,
       "ext_price_usd": 1.06,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2179,7 +2179,7 @@
         "U304"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 1.05,
       "ext_price_usd": 1.05,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2198,7 +2198,7 @@
         "L210"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 1.03,
       "ext_price_usd": 1.03,
       "supplier": "DigiKey",
@@ -2212,12 +2212,12 @@
       "mpn": "FH34SRJ-10S-0.5SH(50)",
       "manufacturer": "Hirose Electric Co Ltd",
       "value": "FH34SRJ-10S-0.5SH(50)",
-      "footprint": "Phase3_Peripherals:Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm",
+      "footprint": "Peripherals:Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm",
       "references": [
         "J301"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 1.02,
       "ext_price_usd": 1.02,
       "supplier": "DigiKey",
@@ -2236,7 +2236,7 @@
         "U211"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.998,
       "ext_price_usd": 1.0,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2250,12 +2250,12 @@
       "mpn": "FH34SRJ-6S-0.5SH(50)",
       "manufacturer": "Hirose Electric Co Ltd",
       "value": "FH34SRJ-6S-0.5SH(50)",
-      "footprint": "Phase3_Peripherals:Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm",
+      "footprint": "Peripherals:Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm",
       "references": [
         "J302"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.99,
       "ext_price_usd": 0.99,
       "supplier": "DigiKey",
@@ -2276,7 +2276,7 @@
         "Y400"
       ],
       "qty": 3,
-      "subsystem": "Phase 1: MCU & Memory",
+      "subsystem": "MCU & Memory",
       "unit_price_usd": 0.32,
       "ext_price_usd": 0.96,
       "supplier": "DigiKey / Mouser",
@@ -2298,7 +2298,7 @@
         "D408"
       ],
       "qty": 4,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 0.23,
       "ext_price_usd": 0.92,
       "supplier": "DigiKey",
@@ -2318,7 +2318,7 @@
         "L304"
       ],
       "qty": 2,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.4,
       "ext_price_usd": 0.8,
       "supplier": "DigiKey",
@@ -2338,7 +2338,7 @@
         "L303"
       ],
       "qty": 2,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.37,
       "ext_price_usd": 0.74,
       "supplier": "DigiKey",
@@ -2358,7 +2358,7 @@
         "U406"
       ],
       "qty": 2,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.37,
       "ext_price_usd": 0.74,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2381,7 +2381,7 @@
         "FB401"
       ],
       "qty": 5,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.14,
       "ext_price_usd": 0.7,
       "supplier": "DigiKey",
@@ -2403,7 +2403,7 @@
         "D205B"
       ],
       "qty": 4,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.17,
       "ext_price_usd": 0.68,
       "supplier": "DigiKey",
@@ -2422,7 +2422,7 @@
         "U452"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 0.65,
       "ext_price_usd": 0.65,
       "supplier": "DigiKey",
@@ -2442,7 +2442,7 @@
         "D305"
       ],
       "qty": 2,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.31,
       "ext_price_usd": 0.62,
       "supplier": "DigiKey",
@@ -2465,7 +2465,7 @@
         "Q403"
       ],
       "qty": 5,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.12,
       "ext_price_usd": 0.6,
       "supplier": "DigiKey",
@@ -2484,7 +2484,7 @@
         "D301"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.6,
       "ext_price_usd": 0.6,
       "supplier": "DigiKey",
@@ -2504,7 +2504,7 @@
         "U442"
       ],
       "qty": 2,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 0.273,
       "ext_price_usd": 0.55,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2523,7 +2523,7 @@
         "L406"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 0.51,
       "ext_price_usd": 0.51,
       "supplier": "Mouser / DigiKey",
@@ -2542,7 +2542,7 @@
         "U451"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 0.45,
       "ext_price_usd": 0.45,
       "supplier": "TI.com Direct / DigiKey",
@@ -2563,7 +2563,7 @@
         "U447"
       ],
       "qty": 3,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 0.132,
       "ext_price_usd": 0.4,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2584,7 +2584,7 @@
         "U324"
       ],
       "qty": 3,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.132,
       "ext_price_usd": 0.4,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2603,7 +2603,7 @@
         "L301"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.4,
       "ext_price_usd": 0.4,
       "supplier": "DigiKey",
@@ -2622,7 +2622,7 @@
         "U322"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.359,
       "ext_price_usd": 0.36,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2641,7 +2641,7 @@
         "U316"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.356,
       "ext_price_usd": 0.36,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2660,7 +2660,7 @@
         "J303"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.35,
       "ext_price_usd": 0.35,
       "supplier": "DigiKey",
@@ -2679,7 +2679,7 @@
         "U230"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.336,
       "ext_price_usd": 0.34,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2698,7 +2698,7 @@
         "D300"
       ],
       "qty": 1,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.33,
       "ext_price_usd": 0.33,
       "supplier": "DigiKey",
@@ -2717,7 +2717,7 @@
         "U454"
       ],
       "qty": 1,
-      "subsystem": "Phase 4: Audiophile Audio",
+      "subsystem": "Audiophile Audio",
       "unit_price_usd": 0.28,
       "ext_price_usd": 0.28,
       "supplier": "DigiKey",
@@ -2737,7 +2737,7 @@
         "D303"
       ],
       "qty": 2,
-      "subsystem": "Phase 3: Display, Wireless & Peripherals",
+      "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.13,
       "ext_price_usd": 0.26,
       "supplier": "DigiKey",
@@ -2756,7 +2756,7 @@
         "J201"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.17,
       "ext_price_usd": 0.17,
       "supplier": "DigiKey",
@@ -2775,7 +2775,7 @@
         "D203"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.16,
       "ext_price_usd": 0.16,
       "supplier": "DigiKey",
@@ -2794,7 +2794,7 @@
         "U233"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.11,
       "ext_price_usd": 0.11,
       "supplier": "DigiKey",
@@ -2813,7 +2813,7 @@
         "U205"
       ],
       "qty": 1,
-      "subsystem": "Phase 2: Power & Battery",
+      "subsystem": "Power & Battery",
       "unit_price_usd": 0.103,
       "ext_price_usd": 0.1,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -5922,7 +5922,7 @@
       "url": "https://www.digikey.com/en/products/detail/raspberry-pi/SC1223/17813731",
       "provenance": "verified_web_search_dk_mouser",
       "status": "in_stock",
-      "notes": "Verified $25.00 USD at DigiKey (2648-SC1223-ND); replaces Digilent Pcam 5C ($55.00) per Milestone 2."
+      "notes": "Verified $25.00 USD at DigiKey (2648-SC1223-ND); replaces Digilent Pcam 5C ($55.00) in Rev 1."
     },
     {
       "item": "2S1P 3500 mAh LiPo Battery Pack (7.4V nom, 25.9 Wh, 86x62x8.5 mm, JST XH 4-pin + 104JT NTC)",

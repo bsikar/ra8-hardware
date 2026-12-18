@@ -821,7 +821,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase1_Memory:DM3AT-SF-PEJM5"
+		(symbol "Memory:DM3AT-SF-PEJM5"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -843,7 +843,7 @@
 					(font (size 1.27 1.27))
 				)
 			)
-			(property "Footprint" "Phase1_Memory:DM3ATSFPEJM5"
+			(property "Footprint" "Memory:DM3ATSFPEJM5"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1130,7 +1130,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase1_Memory:TPS22950CDDCR"
+		(symbol "Memory:TPS22950CDDCR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1347,7 +1347,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase1_Memory:TPS3808G30DBVR"
+		(symbol "Memory:TPS3808G30DBVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1573,7 +1573,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase1_Memory:SN74LVC1G97DBVR"
+		(symbol "Memory:SN74LVC1G97DBVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1790,7 +1790,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase1_Memory:TMUX1511RSVR"
+		(symbol "Memory:TMUX1511RSVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2653,7 +2653,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:TMUX1511RSVR")
+		(lib_id "Memory:TMUX1511RSVR")
 		(at 91.44 45.72 0)
 		(unit 3)
 		(exclude_from_sim no)
@@ -3108,7 +3108,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:TMUX1511RSVR")
+		(lib_id "Memory:TMUX1511RSVR")
 		(at 91.44 71.12 0)
 		(unit 4)
 		(exclude_from_sim no)
@@ -3563,7 +3563,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:TMUX1511RSVR")
+		(lib_id "Memory:TMUX1511RSVR")
 		(at 91.44 96.52 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4018,7 +4018,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:TMUX1511RSVR")
+		(lib_id "Memory:TMUX1511RSVR")
 		(at 91.44 121.92 0)
 		(unit 2)
 		(exclude_from_sim no)
@@ -4473,7 +4473,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:TMUX1511RSVR")
+		(lib_id "Memory:TMUX1511RSVR")
 		(at 91.44 147.32 0)
 		(unit 2)
 		(exclude_from_sim no)
@@ -4928,7 +4928,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:TMUX1511RSVR")
+		(lib_id "Memory:TMUX1511RSVR")
 		(at 91.44 172.72 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5166,7 +5166,7 @@
 		(uuid "8e943660-b54b-56cb-82bf-d2f8cb5f7012")
 	)
 	(symbol
-		(lib_id "Phase1_Memory:DM3AT-SF-PEJM5")
+		(lib_id "Memory:DM3AT-SF-PEJM5")
 		(at 233.68 86.36 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5186,7 +5186,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Footprint" "Phase1_Memory:DM3ATSFPEJM5"
+		(property "Footprint" "Memory:DM3ATSFPEJM5"
 			(at 233.68 86.36 0)
 			(hide yes)
 			(effects
@@ -5947,7 +5947,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:TMUX1511RSVR")
+		(lib_id "Memory:TMUX1511RSVR")
 		(at 350.52 45.72 0)
 		(unit 3)
 		(exclude_from_sim no)
@@ -6072,7 +6072,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:TMUX1511RSVR")
+		(lib_id "Memory:TMUX1511RSVR")
 		(at 350.52 71.12 0)
 		(unit 4)
 		(exclude_from_sim no)
@@ -6197,7 +6197,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:TMUX1511RSVR")
+		(lib_id "Memory:TMUX1511RSVR")
 		(at 325.12 111.76 0)
 		(unit 5)
 		(exclude_from_sim no)
@@ -6557,7 +6557,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:TMUX1511RSVR")
+		(lib_id "Memory:TMUX1511RSVR")
 		(at 368.30 111.76 0)
 		(unit 5)
 		(exclude_from_sim no)
@@ -6917,7 +6917,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:SN74LVC1G97DBVR")
+		(lib_id "Memory:SN74LVC1G97DBVR")
 		(at 60.96 254.00 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7675,7 +7675,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:TPS22950CDDCR")
+		(lib_id "Memory:TPS22950CDDCR")
 		(at 121.92 213.36 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8704,7 +8704,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:TPS3808G30DBVR")
+		(lib_id "Memory:TPS3808G30DBVR")
 		(at 218.44 213.36 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9288,7 +9288,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:SN74LVC1G97DBVR")
+		(lib_id "Memory:SN74LVC1G97DBVR")
 		(at 172.72 254.00 0)
 		(unit 1)
 		(exclude_from_sim no)

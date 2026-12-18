@@ -11,7 +11,7 @@
 		(company "ra8-hardware")
 	)
 	(lib_symbols
-		(symbol "Phase2_Power:TPS7A1633DGNR"
+		(symbol "Power:TPS7A1633DGNR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1618,7 +1618,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase2_Power:TPS629210DRLR"
+		(symbol "Power:TPS629210DRLR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1868,7 +1868,7 @@
 		(uuid "b3b77b1b-dbc7-5066-8456-421e57f9afe1")
 	)
 	(symbol
-		(lib_id "Phase2_Power:TPS7A1633DGNR")
+		(lib_id "Power:TPS7A1633DGNR")
 		(at 73.660 73.660 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5041,7 +5041,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase2_Power:TPS629210DRLR")
+		(lib_id "Power:TPS629210DRLR")
 		(at 104.140 203.200 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5959,7 +5959,7 @@
 	)
 	(no_connect (at 121.920 205.740) (uuid "9703e803-8f57-5542-b610-9aca98a9dfa3"))
 	(symbol
-		(lib_id "Phase2_Power:TPS629210DRLR")
+		(lib_id "Power:TPS629210DRLR")
 		(at 302.260 203.200 0)
 		(unit 1)
 		(exclude_from_sim no)

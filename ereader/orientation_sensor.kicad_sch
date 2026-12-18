@@ -429,7 +429,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase3_Peripherals:DRV5032FADBZR"
+		(symbol "Peripherals:DRV5032FADBZR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -680,7 +680,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase3_Peripherals:ESD441DPYR"
+		(symbol "Peripherals:ESD441DPYR"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -724,7 +724,7 @@
 				)
 			)
 		)
-		(symbol "Phase3_Peripherals:LIS2DTW12TR"
+		(symbol "Peripherals:LIS2DTW12TR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1071,7 +1071,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase3_Peripherals:OPT4001DTSR"
+		(symbol "Peripherals:OPT4001DTSR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1097,7 +1097,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Phase3_Peripherals:TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm"
+			(property "Footprint" "Peripherals:TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1848,7 +1848,7 @@
 		(uuid "c4b6fab7-967e-5cbd-aad8-6a3c9a604273")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:LIS2DTW12TR")
+		(lib_id "Peripherals:LIS2DTW12TR")
 		(at 233.6800 111.7600 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2123,7 +2123,7 @@
 		(uuid "f9c9b7f9-7503-5a6e-94b9-6451816cfe7c")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:OPT4001DTSR")
+		(lib_id "Peripherals:OPT4001DTSR")
 		(at 73.6600 198.1200 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2133,7 +2133,7 @@
 		(uuid "6e83ccd6-5938-5495-b9f4-d9adafb37981")
 		(property "Reference" "U321" (at 62.2300 187.9600 0) (effects (font (size 1.27 1.27)) (justify right)))
 		(property "Value" "OPT4001DTSR" (at 77.4700 210.8200 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Phase3_Peripherals:TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm" (at 73.6600 198.1200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Peripherals:TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm" (at 73.6600 198.1200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opt4001.pdf" (at 73.6600 198.1200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 73.6600 198.1200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "OPT4001DTSR" (at 73.6600 198.1200 0) (hide yes) (effects (font (size 1.27 1.27))))
@@ -2295,7 +2295,7 @@
 		(uuid "fbf68ce2-259b-5e61-9d01-da68beef1674")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:DRV5032FADBZR")
+		(lib_id "Peripherals:DRV5032FADBZR")
 		(at 193.0400 228.6000 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2423,7 +2423,7 @@
 		(uuid "709ca77e-790a-5b98-a530-87fc2fdd55fa")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:ESD441DPYR")
+		(lib_id "Peripherals:ESD441DPYR")
 		(at 215.9000 238.7600 270)
 		(unit 1)
 		(exclude_from_sim no)

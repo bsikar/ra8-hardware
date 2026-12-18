@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "issue": "RA8HW-78",
-  "phase": "phase0",
+  "stage": "architecture_spec",
   "updated_date": "2026-12-16",
   "purchasing_authorized": false,
   "mcu": {

@@ -1,6 +1,6 @@
 # RA8P1 (R7KA8P1KFLCAC#UC0) Rev 1 Pinmux, Voltage Domains & Clock Tree
 
-**Issue:** `RA8HW-78` (Phase 0)  
+**Issue:** `RA8HW-78` (Architecture)  
 **Target MCU:** Renesas `R7KA8P1KFLCAC#UC0` (`PLBG0289JA-A` / 289-LFBGA, 12x12 mm, 0.65 mm pitch; 199 I/O port balls + 90 power/PHY/dedicated balls)  
 **Pinout Authority:** [`docs/reference/ra8p1_bga289_mipi.txt`](../reference/ra8p1_bga289_mipi.txt) (Renesas RA8P1 Group Datasheet `R01DS0439EJ`, Section 1.7 Table 1.17)  
 **Machine-Readable Spec:** [`specs/ra8p1_pinmux.json`](../../specs/ra8p1_pinmux.json)  

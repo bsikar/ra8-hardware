@@ -3211,7 +3211,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase2_Power:TPS25751SRSMR"
+		(symbol "Power:TPS25751SRSMR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3363,7 +3363,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase2_Power:CAT24C512WI-GT3"
+		(symbol "Power:CAT24C512WI-GT3"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3415,7 +3415,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase2_Power:USB2512B-AEZG"
+		(symbol "Power:USB2512B-AEZG"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -4155,7 +4155,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase2_Power:TVS2200DRVR"
+		(symbol "Power:TVS2200DRVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -4846,7 +4846,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "Phase2_Power:TS3USB221ARSER"
+			(symbol "Power:TS3USB221ARSER"
 			(pin_names
 				(offset 1.016)
 			)
@@ -5103,7 +5103,7 @@
 				)
 			)
 			(embedded_fonts no)
-		)		(symbol "Phase2_Power:TPS2553DDBVR"
+		)		(symbol "Power:TPS2553DDBVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -7599,7 +7599,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase2_Power:TPS25751SRSMR")
+		(lib_id "Power:TPS25751SRSMR")
 		(at 292.100 200.660 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9541,7 +9541,7 @@
 		(uuid "ec6dfa5e-d704-588e-aa12-9d1d80706798")
 	)
 	(symbol
-		(lib_id "Phase2_Power:CAT24C512WI-GT3")
+		(lib_id "Power:CAT24C512WI-GT3")
 		(at 292.100 297.180 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12402,7 +12402,7 @@
 		(uuid "3a225c40-7cef-58c4-bc8a-711f6519dd16")
 	)
 	(symbol
-		(lib_id "Phase2_Power:TVS2200DRVR")
+		(lib_id "Power:TVS2200DRVR")
 		(at 86.360 53.340 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14850,7 +14850,7 @@
 		(uuid "5c2f26a0-72a5-50e0-aca8-f6eb4ecfd8e6")
 	)
 	(symbol
-		(lib_id "Phase2_Power:TS3USB221ARSER")
+		(lib_id "Power:TS3USB221ARSER")
 		(at 464.82 66.04 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15576,7 +15576,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase2_Power:TPS2553DDBVR")
+		(lib_id "Power:TPS2553DDBVR")
 		(at 434.34 187.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16001,7 +16001,7 @@
 		(instances (project "ereader_rev1" (path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e8fe1831-5bcc-5b92-8581-76660a4f1144" (reference "#PWR2727") (unit 1))))
 	)
 	(symbol
-		(lib_id "Phase2_Power:TPS2553DDBVR")
+		(lib_id "Power:TPS2553DDBVR")
 		(at 525.78 187.96 0)
 		(unit 1)
 		(exclude_from_sim no)

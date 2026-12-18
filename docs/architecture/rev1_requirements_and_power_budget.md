@@ -1,11 +1,11 @@
 # Rev 1 System Requirements, 2S Power/Thermal Budget & Verification Standard (`RA8HW-77`)
 
-- **Document ID / Issue:** `RA8HW-77` (Phase 0 Freeze)
+- **Document ID / Issue:** `RA8HW-77` (Design Freeze)
 - **Date:** 2026-12-15
-- **Status:** Authoritative Rev 1 Phase 0 Electrical Contract (Post-Adversarial Audit Upgrade; Design Only — **NO PURCHASING**, **NO KiCad EDITS**)
+- **Status:** Authoritative Rev 1 Electrical Contract (Post-Adversarial Audit Upgrade; Design Only — **NO PURCHASING**, **NO KiCad EDITS**)
 - **Supersedes:** YouTrack KB `RA8HW-A-47` (prior e-reader requirements), `RA8HW-A-29` (7.6 W/ch @ 16 ohm / 63 W audio contract), and `RA8HW-A-64` (1S / `TPS63806` system-power basis).
 - **Machine-Readable Contract:** [`specs/power_budget.json`](../../specs/power_budget.json) and [`specs/specialty_modules.json`](../../specs/specialty_modules.json).
-- **Audit Report:** [`docs/phase0/audit_power_and_thermal.md`](audit_power_and_thermal.md).
+- **Audit Report:** [`docs/architecture/audit_power_and_thermal.md`](audit_power_and_thermal.md).
 - **Automated Verification:** [`scripts/check_power_budget.py`](../../scripts/check_power_budget.py) and [`sim/run_all.py`](../../sim/run_all.py).
 
 ---
@@ -38,8 +38,8 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
 
 ## 2. Procurement & Qty-1 Sourcing Rule
 
-- **Mandatory Policy:** 100% of PCB ICs, passives, and connectors MUST be **Active** and **in-stock qty-1** on **DigiKey or Mouser** before Phase 5 (`RA8HW-98`).
-- **Phase 0–4 Freeze:** **NO PURCHASING** during Phase 0–4 design and schematic capture.
+- **Mandatory Policy:** 100% of PCB ICs, passives, and connectors MUST be **Active** and **in-stock qty-1** on **DigiKey or Mouser** before Rev 1 (`RA8HW-98`).
+- **Rev 1 design Freeze:** **NO PURCHASING** during Rev 1 design design and schematic capture.
 
 | Subsystem / Role | Selected Exact MPN | Key Rating / Spec | DigiKey / Mouser Qty-1 Status (2026-12-14) |
 | --- | --- | --- | --- |
@@ -166,6 +166,6 @@ For stereo BTL Class-AB (`2x OPA1656IDR + 8x BUF634AIDR`, `4` driven legs, `6.9 
 
 ## 6. Math (`scripts/`) & SPICE (`sim/`) Verification Standard
 
-All Phase 1–4 schematic sheets (`RA8HW-79` through `RA8HW-94`) inherit these mandatory gates:
+All subsystem schematic sheets (`RA8HW-79` through `RA8HW-94`) inherit these mandatory gates:
 1. **`scripts/check_*.py` Standard:** Every subsystem sheet must have a self-contained Python 3 check script reading machine-readable parameters (`specs/*.json` or exported KiCad XML netlist), checking worst-case resistor/voltage/temperature corners (`assert` on every margin), printing exact numerical results, and exiting `0`.
 2. **`sim/run_all.py` SPICE Standard:** Every analog, power-sequencing, wet-port, EPD HV, and audio stability/protection study must register a deterministic batch `ngspice` test function in `sim/run_all.py`, write `.cir`/`.log` artifacts into `sim/out/`, enforce explicit numerical assertions (`meas` / `print`), and exit `0` across Windows (`C:\Spice64\bin\ngspice_con.exe`) and POSIX (`ngspice`).

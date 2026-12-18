@@ -470,7 +470,26 @@
 						)
 					)
 				)
-				(number "[A1,B1]"
+				(number "A1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 12.7 2.54 180)
+				(length 5.08)
+				(hide yes)
+				(name "VOUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B1"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -488,7 +507,26 @@
 						)
 					)
 				)
-				(number "[A2,B2]"
+				(number "A2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at -12.7 2.54 0)
+				(length 5.08)
+				(hide yes)
+				(name "VIN"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "B2"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2458,7 +2496,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Phase3_Peripherals:XCVR_ESP32-C6-WROOM-1-N8"
+		(property "Footprint" "Peripherals:XCVR_ESP32-C6-WROOM-1-N8"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3484,7 +3522,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Phase3_Peripherals:TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm"
+		(property "Footprint" "Peripherals:TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4003,7 +4041,7 @@
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J" (at 0 49.53 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 		(property "Value" "FH34S-34S-0.5SH(50)" (at 0 46.99 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Phase3_Peripherals:Hirose_FH34S-34S-0.5SH_1x34_P0.5mm" (at 0 -45.72 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Peripherals:Hirose_FH34S-34S-0.5SH_1x34_P0.5mm" (at 0 -45.72 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.hirose.com/product/document?clcode=&productname=&series=FH34S&documenttype=Catalog&lang=en&documentid=D49334_en" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "Hirose FH34S-34S-0.5SH(50) 34-pin 0.5mm pitch FPC connector for E Ink ED060KHE" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
@@ -4362,7 +4400,7 @@
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J" (at 0 19.05 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 		(property "Value" "FH34SRJ-10S-0.5SH(50)" (at 0 16.51 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Phase3_Peripherals:Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm" (at 0 -15.24 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Peripherals:Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm" (at 0 -15.24 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.hirose.com/product/p/CL0580-1240-9-50" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "Hirose FH34SRJ-10S-0.5SH(50) 10-pin 0.5mm pitch FPC connector for TT21100 Touch" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
@@ -4481,7 +4519,7 @@
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J" (at 0 13.97 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 		(property "Value" "FH34SRJ-6S-0.5SH(50)" (at 0 11.43 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Phase3_Peripherals:Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm" (at 0 -10.16 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Peripherals:Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm" (at 0 -10.16 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.hirose.com/product/p/CL0580-1236-1-50" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "Hirose FH34SRJ-6S-0.5SH(50) 6-pin 0.5mm pitch FPC connector for ED060KHE Frontlight" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
@@ -4560,7 +4598,7 @@
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "J" (at 0 24.13 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 		(property "Value" "1-1734248-5" (at 0 21.59 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Phase3_Peripherals:TE_1-1734248-5_1x15_P1.0mm" (at 0 -22.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Peripherals:TE_1-1734248-5_1x15_P1.0mm" (at 0 -22.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1734248&DocType=Customer+Drawing&DocLang=English" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "TE Connectivity 1-1734248-5 15-pin 1.0mm pitch vertical ZIF FFC connector (Raspberry Pi Camera Module 3 / Sony IMX708 12MP PDAF SC1223)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TE Connectivity AMP Connectors" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
@@ -4729,7 +4767,7 @@
 		(duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at 0 39.37 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 		(property "Value" "TPS651851RSLR" (at 0 36.83 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Phase3_Peripherals:TI_VQFN-48-1EP_6x6mm_P0.4mm_EP4.2x4.2mm" (at 0 -35.56 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Peripherals:TI_VQFN-48-1EP_6x6mm_P0.4mm_EP4.2x4.2mm" (at 0 -35.56 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps65185.pdf" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "TI TPS651851RSLR E Ink EPD HV PMIC (200mA VPOS/VNEG, VDDH +22V, VEE -20V, VCOM, I2C 0x68, RSL-48)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))

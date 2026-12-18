@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone & integrated Phase 3 Peripherals schematic, BOM, pinout, net & ERC checker."""
+"""Standalone & integrated Peripherals schematic, BOM, pinout, net & ERC checker."""
 
 from __future__ import annotations
 
@@ -168,7 +168,7 @@ def check_footprint_exists(fp: str, local_fp_pretty: Path) -> bool:
     if ":" not in fp:
         return False
     lib, name = fp.split(":", 1)
-    if lib == "Phase3_Peripherals":
+    if lib == "Peripherals":
         return (local_fp_pretty / f"{name}.kicad_mod").is_file()
     sys_pretty = KICAD_SYS_FP_DIR / f"{lib}.pretty"
     return (sys_pretty / f"{name}.kicad_mod").is_file()
@@ -184,7 +184,7 @@ def check_refdes_range(ref: str) -> tuple[bool, str]:
         return False, f"Disallowed RefDes prefix {prefix!r} in {ref!r}"
     lo, hi = REFDES_RANGES[prefix]
     if not (lo <= num <= hi):
-        return False, f"RefDes {ref!r} outside Phase 3 range [{lo}..{hi}]"
+        return False, f"RefDes {ref!r} outside Peripheral range [{lo}..{hi}]"
     return True, ""
 
 
@@ -313,7 +313,7 @@ def verify_netlist_contracts(
     epd_txt: str,
     errors: list[str],
 ) -> None:
-    """Assert Phase 3 Epic-3 audit fix contracts against the real KiCad netlist."""
+    """Assert Peripheral audit fix contracts against the real KiCad netlist."""
     def pnet(ref: str, pin: str) -> str:
         return pin_to_net.get((ref, pin), "<UNCONNECTED>")
 
@@ -444,17 +444,17 @@ def run_erc_and_netlist_checks(root: Path, ereader_dir: Path, errors: list[str])
                 assert canon_ereader is not None
                 shutil.copytree(canon_ereader, tmp_ereader)
                 shutil.copytree(canon_ereader.parent / "libs", tmp_libs)
-                # Overlay modified Phase 3 sheets and custom library from root
+                # Overlay modified Peripheral sheets and custom library from root
                 for f in ereader_dir.glob("*.kicad_sch"):
                     shutil.copy2(f, tmp_ereader / f.name)
                 shutil.copy2(
-                    root / "libs" / "symbols" / "Phase3_Peripherals.kicad_sym",
-                    tmp_libs / "symbols" / "Phase3_Peripherals.kicad_sym",
+                    root / "libs" / "symbols" / "Peripherals.kicad_sym",
+                    tmp_libs / "symbols" / "Peripherals.kicad_sym",
                 )
-                fp_src = root / "libs" / "footprints" / "Phase3_Peripherals.pretty"
+                fp_src = root / "libs" / "footprints" / "Peripherals.pretty"
                 if fp_src.is_dir():
-                    shutil.rmtree(tmp_libs / "footprints" / "Phase3_Peripherals.pretty", ignore_errors=True)
-                    shutil.copytree(fp_src, tmp_libs / "footprints" / "Phase3_Peripherals.pretty")
+                    shutil.rmtree(tmp_libs / "footprints" / "Peripherals.pretty", ignore_errors=True)
+                    shutil.copytree(fp_src, tmp_libs / "footprints" / "Peripherals.pretty")
 
             erc_json = tmp / "ereader_rev1.erc.json"
             proc = subprocess.run(
@@ -506,7 +506,7 @@ def run_erc_and_netlist_checks(root: Path, ereader_dir: Path, errors: list[str])
         (tmp_ereader / "fp-lib-table").write_text(
             '(fp_lib_table\n'
             '  (version 7)\n'
-            '  (lib (name "Phase3_Peripherals") (type "KiCad") (uri "${KIPRJMOD}/../libs/footprints/Phase3_Peripherals.pretty") (options "") (descr ""))\n'
+            '  (lib (name "Peripherals") (type "KiCad") (uri "${KIPRJMOD}/../libs/footprints/Peripherals.pretty") (options "") (descr ""))\n'
             ')\n',
             encoding="utf-8",
         )
@@ -554,7 +554,7 @@ def norm_sexpr(s: str) -> str:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify Phase 3 Peripherals deliverables.")
+    parser = argparse.ArgumentParser(description="Verify Peripherals deliverables.")
     default_root = Path(__file__).resolve().parent.parent
     parser.add_argument("--root", type=Path, default=default_root, help="Workspace/deliverable root containing ereader/ and libs/")
     parser.add_argument("--specs", type=Path, default=None, help="Path to specs/ directory (default: <root>/specs or canonical ra8-hardware/specs)")
@@ -562,8 +562,8 @@ def main() -> int:
 
     root = args.root.resolve()
     ereader_dir = root / "ereader"
-    sym_path = root / "libs" / "symbols" / "Phase3_Peripherals.kicad_sym"
-    fp_pretty = root / "libs" / "footprints" / "Phase3_Peripherals.pretty"
+    sym_path = root / "libs" / "symbols" / "Peripherals.kicad_sym"
+    fp_pretty = root / "libs" / "footprints" / "Peripherals.pretty"
     specs_dir = (args.specs or (root / "specs" if (root / "specs").is_dir() else DEFAULT_SPECS_DIR)).resolve()
 
     errors: list[str] = []
@@ -602,12 +602,12 @@ def main() -> int:
         for lid in used_libs:
             if lid not in embedded:
                 errors.append(f"{name}: lib_id {lid!r} missing from embedded (lib_symbols ...)")
-            elif lid.startswith("Phase3_Peripherals:"):
+            elif lid.startswith("Peripherals:"):
                 sname = lid.split(":", 1)[1]
                 if sname not in custom_syms:
-                    errors.append(f"{name}: custom symbol {sname!r} missing in Phase3_Peripherals.kicad_sym")
+                    errors.append(f"{name}: custom symbol {sname!r} missing in Peripherals.kicad_sym")
                 elif norm_sexpr(embedded[lid]) != norm_sexpr(custom_syms[sname].replace(f'(symbol "{sname}"', f'(symbol "{lid}"', 1)):
-                    errors.append(f"{name}: embedded symbol {lid!r} differs from Phase3_Peripherals.kicad_sym")
+                    errors.append(f"{name}: embedded symbol {lid!r} differs from Peripherals.kicad_sym")
 
         seen_units: dict[str, set[int]] = defaultdict(set)
         for s in syms:
@@ -748,7 +748,7 @@ def main() -> int:
     if pwr3504 and pwr3505 and abs(pwr3504["x"] - pwr3505["x"]) < 8.0 and abs(pwr3504["y"] - pwr3505["y"]) <= 8.0:
         errors.append("orientation_sensor #PWR3504 (+3V3_MCU) too close to #PWR3505 (GND)")
 
-    # Verify global pinmux signal coverage for Phase 3 subsystems from ra8p1_pinmux.json
+    # Verify global pinmux signal coverage for Peripheral subsystems from ra8p1_pinmux.json
     p3_subsystems = {"epd", "touch", "frontlight", "radio_esp32", "camera", "buttons_sensors", "i2c_pwr", "i2c_sens"}
     p3_expected_signals = {
         item["signal"]
@@ -760,7 +760,7 @@ def main() -> int:
     }
     missing_globals = sorted(s for s in p3_expected_signals if s not in all_globals)
     if missing_globals:
-        errors.append(f"Missing ra8p1_pinmux.json Phase 3 global labels: {missing_globals}")
+        errors.append(f"Missing ra8p1_pinmux.json Peripheral global labels: {missing_globals}")
 
     # Run KiCad CLI ERC & netlist verification
     erc_summary = run_erc_and_netlist_checks(root, ereader_dir, errors)

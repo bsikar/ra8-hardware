@@ -10,8 +10,101 @@
 		(rev "1.0-P4")
 		(company "ra8-hardware")
 	)
-	(lib_symbols)
-	(text "RA8P1 E-READER & AUDIOPHILE DAP — REV 1 (EPIC 4 / COMPLETE SCHEMATIC: RA8HW-74)"
+	(lib_symbols
+		(symbol "Connectors:MountingHole_Pad"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files no)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "MH"
+				(at 0 3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "MountingHole_2.7mm_M2.5_Pad_TopBottom"
+				(at 0 -5.08 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "M2.5 chassis mounting hole with top/bottom copper ring bonded to CHASSIS_GND"
+				(at 0 0 0)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "MountingHole_Pad_0_1"
+				(circle
+					(center 0 1.27)
+					(radius 1.27)
+					(stroke
+						(width 1.27)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "MountingHole_Pad_1_1"
+				(pin passive line
+					(at 0 -2.54 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(text "RA8P1 E-READER & AUDIOPHILE DAP — REV 1 COMPLETE SCHEMATIC (RA8HW-74)"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects
@@ -662,6 +755,215 @@
 					(page "22")
 				)
 			)
+		)
+	)
+	(text "CHASSIS MOUNTING HOLES (M2.5, CHASSIS_GND)"
+		(exclude_from_sim no)
+		(at 137.16 236.22 0)
+		(effects (font (size 1.27 1.27) (bold yes)) (justify left))
+		(uuid "6f0b2c31-91aa-4e82-9a11-000000000100")
+	)
+	(symbol
+		(lib_id "Connectors:MountingHole_Pad")
+		(at 147.32 243.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "6f0b2c31-91aa-4e82-9a11-000000000101")
+		(property "Reference" "MH1"
+			(at 147.32 240.03 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "MountingHole_2.7mm_M2.5_Pad_TopBottom"
+			(at 147.32 248.92 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom"
+			(at 147.32 243.84 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 147.32 243.84 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1"
+			(uuid "6f0b2c31-91aa-4e82-9a11-000000000102")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(reference "MH1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connectors:MountingHole_Pad")
+		(at 177.80 243.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "6f0b2c31-91aa-4e82-9a11-000000000201")
+		(property "Reference" "MH2"
+			(at 177.80 240.03 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "MountingHole_2.7mm_M2.5_Pad_TopBottom"
+			(at 177.80 248.92 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom"
+			(at 177.80 243.84 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 177.80 243.84 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1"
+			(uuid "6f0b2c31-91aa-4e82-9a11-000000000202")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(reference "MH2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connectors:MountingHole_Pad")
+		(at 208.28 243.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "6f0b2c31-91aa-4e82-9a11-000000000301")
+		(property "Reference" "MH3"
+			(at 208.28 240.03 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "MountingHole_2.7mm_M2.5_Pad_TopBottom"
+			(at 208.28 248.92 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom"
+			(at 208.28 243.84 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 208.28 243.84 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1"
+			(uuid "6f0b2c31-91aa-4e82-9a11-000000000302")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(reference "MH3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connectors:MountingHole_Pad")
+		(at 238.76 243.84 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "6f0b2c31-91aa-4e82-9a11-000000000401")
+		(property "Reference" "MH4"
+			(at 238.76 240.03 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "MountingHole_2.7mm_M2.5_Pad_TopBottom"
+			(at 238.76 248.92 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom"
+			(at 238.76 243.84 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 238.76 243.84 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1"
+			(uuid "6f0b2c31-91aa-4e82-9a11-000000000402")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(reference "MH4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 147.32 246.38) (xy 147.32 251.46))
+		(stroke (width 0) (type default))
+		(uuid "6f0b2c31-91aa-4e82-9a11-000000000501")
+	)
+	(wire
+		(pts (xy 177.80 246.38) (xy 177.80 251.46))
+		(stroke (width 0) (type default))
+		(uuid "6f0b2c31-91aa-4e82-9a11-000000000502")
+	)
+	(wire
+		(pts (xy 208.28 246.38) (xy 208.28 251.46))
+		(stroke (width 0) (type default))
+		(uuid "6f0b2c31-91aa-4e82-9a11-000000000503")
+	)
+	(wire
+		(pts (xy 238.76 246.38) (xy 238.76 251.46))
+		(stroke (width 0) (type default))
+		(uuid "6f0b2c31-91aa-4e82-9a11-000000000504")
+	)
+	(wire
+		(pts (xy 147.32 251.46) (xy 248.92 251.46))
+		(stroke (width 0) (type default))
+		(uuid "6f0b2c31-91aa-4e82-9a11-000000000505")
+	)
+	(junction (at 177.80 251.46) (diameter 0) (color 0 0 0 0) (uuid "6f0b2c31-91aa-4e82-9a11-000000000602"))
+	(junction (at 208.28 251.46) (diameter 0) (color 0 0 0 0) (uuid "6f0b2c31-91aa-4e82-9a11-000000000603"))
+	(junction (at 238.76 251.46) (diameter 0) (color 0 0 0 0) (uuid "6f0b2c31-91aa-4e82-9a11-000000000604"))
+	(global_label "CHASSIS_GND"
+		(shape bidirectional)
+		(at 248.92 251.46 0)
+		(fields_autoplaced yes)
+		(effects (font (size 1.016 1.016)) (justify left))
+		(uuid "6f0b2c31-91aa-4e82-9a11-000000000701")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 248.92 251.46 0)
+			(effects (font (size 1.016 1.016)) (hide yes))
 		)
 	)
 	(sheet_instances

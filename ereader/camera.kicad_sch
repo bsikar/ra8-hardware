@@ -808,7 +808,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase3_Peripherals:1-1734248-5"
+		(symbol "Peripherals:1-1734248-5"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -816,7 +816,7 @@
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J" (at 0 24.13 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 			(property "Value" "1-1734248-5" (at 0 21.59 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-			(property "Footprint" "Phase3_Peripherals:TE_1-1734248-5_1x15_P1.0mm" (at 0 -22.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "Peripherals:TE_1-1734248-5_1x15_P1.0mm" (at 0 -22.86 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(property "Datasheet" "https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocNm=1734248&DocType=Customer+Drawing&DocLang=English" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(property "Description" "TE Connectivity 1-1734248-5 15-pin 1.0mm pitch vertical ZIF FFC connector (Raspberry Pi Camera Module 3 / Sony IMX708 12MP PDAF SC1223)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(property "Manufacturer_Name" "TE Connectivity AMP Connectors" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
@@ -977,7 +977,7 @@
 				)
 			)
 		)
-		(symbol "Phase3_Peripherals:SN74LVC1G97DBVR"
+		(symbol "Peripherals:SN74LVC1G97DBVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1249,7 +1249,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase3_Peripherals:TPS61052DRCT"
+		(symbol "Peripherals:TPS61052DRCT"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2151,7 +2151,7 @@
 		(property "Datasheet" "" (at 109.2200 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:SN74LVC1G97DBVR")
+		(lib_id "Peripherals:SN74LVC1G97DBVR")
 		(at 91.4400 172.7200 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2417,7 +2417,7 @@
 		(uuid "21f56e03-9efb-5251-b41e-408e204120ae")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:1-1734248-5")
+		(lib_id "Peripherals:1-1734248-5")
 		(at 264.1600 139.7000 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2427,7 +2427,7 @@
 		(uuid "36d9b826-4847-5c5c-9324-4f5cdf2fb9d1")
 		(property "Reference" "J304" (at 264.1600 114.3000 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "1-1734248-5" (at 264.1600 116.8400 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Phase3_Peripherals:TE_1-1734248-5_1x15_P1.0mm" (at 264.1600 139.7000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Peripherals:TE_1-1734248-5_1x15_P1.0mm" (at 264.1600 139.7000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.te.com/" (at 264.1600 139.7000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TE Connectivity AMP Connectors" (at 264.1600 139.7000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "1-1734248-5" (at 264.1600 139.7000 0) (hide yes) (effects (font (size 1.27 1.27))))
@@ -2753,7 +2753,7 @@
 		(uuid "24bbd03f-e3ef-586f-a6b5-83c72b554e72")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TPS61052DRCT")
+		(lib_id "Peripherals:TPS61052DRCT")
 		(at 347.9800 127.0000 0)
 		(unit 1)
 		(exclude_from_sim no)

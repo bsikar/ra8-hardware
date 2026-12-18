@@ -674,7 +674,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase3_Peripherals:ESP32-C6-WROOM-1-N8"
+		(symbol "Peripherals:ESP32-C6-WROOM-1-N8"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -720,7 +720,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Phase3_Peripherals:XCVR_ESP32-C6-WROOM-1-N8"
+			(property "Footprint" "Peripherals:XCVR_ESP32-C6-WROOM-1-N8"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1373,7 +1373,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase3_Peripherals:SN74AXC1T45DBVR"
+		(symbol "Peripherals:SN74AXC1T45DBVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1452,7 +1452,7 @@
 				)
 			)
 		)
-		(symbol "Phase3_Peripherals:SN74LVC1G97DBVR"
+		(symbol "Peripherals:SN74LVC1G97DBVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1724,7 +1724,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase3_Peripherals:TMUX1511RSVR"
+		(symbol "Peripherals:TMUX1511RSVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2804,7 +2804,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase3_Peripherals:TPS22964CYZPT"
+		(symbol "Peripherals:TPS22964CYZPT"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3000,7 +3000,26 @@
 							)
 						)
 					)
-					(number "[A1,B1]"
+					(number "A1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 12.7 2.54 180)
+					(length 5.08)
+					(hide yes)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B1"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3018,7 +3037,26 @@
 							)
 						)
 					)
-					(number "[A2,B2]"
+					(number "A2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 2.54 0)
+					(length 5.08)
+					(hide yes)
+					(name "VIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "B2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3029,7 +3067,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase3_Peripherals:TPS389001DSET"
+		(symbol "Peripherals:TPS389001DSET"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3242,7 +3280,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase3_Peripherals:TXU0304PWR"
+		(symbol "Peripherals:TXU0304PWR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3960,7 +3998,7 @@
 			(embedded_fonts no)
 		)
 	
-		(symbol "Phase3_Peripherals:TS5A3166DBVR"
+		(symbol "Peripherals:TS5A3166DBVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -4159,7 +4197,7 @@
 			)
 		)
 	
-		(symbol "Phase3_Peripherals:SN74LVC1G07DBVR"
+		(symbol "Peripherals:SN74LVC1G07DBVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -4384,7 +4422,7 @@
 		(uuid "f75ebc9d-fa4d-5db7-958d-af676db6c2f1")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TPS22964CYZPT")
+		(lib_id "Peripherals:TPS22964CYZPT")
 		(at 66.0400 99.0600 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4570,7 +4608,7 @@
 		(property "Datasheet" "" (at 99.0600 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TPS389001DSET")
+		(lib_id "Peripherals:TPS389001DSET")
 		(at 66.0400 152.4000 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4784,7 +4822,7 @@
 		(property "Datasheet" "" (at 88.9000 144.7800 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:SN74LVC1G97DBVR")
+		(lib_id "Peripherals:SN74LVC1G97DBVR")
 		(at 127.0000 193.0400 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4986,7 +5024,7 @@
 		(uuid "a7b824d1-95e6-5ae6-bbe2-f99a69af2d53")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:SN74LVC1G07DBVR")
+		(lib_id "Peripherals:SN74LVC1G07DBVR")
 		(at 154.9400 195.5800 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5087,7 +5125,7 @@
 		(uuid "87cebdd3-37c1-5775-a752-295766291bef")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TMUX1511RSVR")
+		(lib_id "Peripherals:TMUX1511RSVR")
 		(at 236.2200 83.8200 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5134,7 +5172,7 @@
 		(uuid "1d032b2f-74c6-59a6-9bcb-89444a407b10")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TMUX1511RSVR")
+		(lib_id "Peripherals:TMUX1511RSVR")
 		(at 236.2200 101.6000 0)
 		(unit 2)
 		(exclude_from_sim no)
@@ -5181,7 +5219,7 @@
 		(uuid "068cd2bb-9082-5588-8f42-8ab8d71dcf8c")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TMUX1511RSVR")
+		(lib_id "Peripherals:TMUX1511RSVR")
 		(at 236.2200 119.3800 0)
 		(unit 3)
 		(exclude_from_sim no)
@@ -5228,7 +5266,7 @@
 		(uuid "a2fbfb76-98c1-5712-9d9d-57ff33a61616")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TMUX1511RSVR")
+		(lib_id "Peripherals:TMUX1511RSVR")
 		(at 236.2200 137.1600 0)
 		(unit 4)
 		(exclude_from_sim no)
@@ -5275,7 +5313,7 @@
 		(uuid "4386aa07-4c80-595f-96a3-b0f4c99d0f0a")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TMUX1511RSVR")
+		(lib_id "Peripherals:TMUX1511RSVR")
 		(at 210.8200 154.9400 0)
 		(unit 5)
 		(exclude_from_sim no)
@@ -5327,7 +5365,7 @@
 		(uuid "8f6ba7e2-03da-5370-a5ce-50dcd54823e0")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TMUX1511RSVR")
+		(lib_id "Peripherals:TMUX1511RSVR")
 		(at 236.2200 177.8000 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5374,7 +5412,7 @@
 		(uuid "a722aaba-c102-569c-88ce-fb853e2b1990")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TMUX1511RSVR")
+		(lib_id "Peripherals:TMUX1511RSVR")
 		(at 236.2200 195.5800 0)
 		(unit 2)
 		(exclude_from_sim no)
@@ -5421,7 +5459,7 @@
 		(uuid "a980585f-1a3e-544a-a44c-b2575e90a329")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TMUX1511RSVR")
+		(lib_id "Peripherals:TMUX1511RSVR")
 		(at 236.2200 213.3600 0)
 		(unit 3)
 		(exclude_from_sim no)
@@ -5468,7 +5506,7 @@
 		(uuid "97f948dd-d2ef-504c-bccb-e5e5f72b3a53")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TMUX1511RSVR")
+		(lib_id "Peripherals:TMUX1511RSVR")
 		(at 236.2200 231.1400 0)
 		(unit 4)
 		(exclude_from_sim no)
@@ -5515,7 +5553,7 @@
 		(uuid "c69beb28-811d-5669-b9a2-5a275a391da3")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TMUX1511RSVR")
+		(lib_id "Peripherals:TMUX1511RSVR")
 		(at 264.1600 154.9400 0)
 		(unit 5)
 		(exclude_from_sim no)
@@ -5580,7 +5618,7 @@
 		(uuid "c6fdfd7a-2d13-5fa2-892c-113458859f73")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TXU0304PWR")
+		(lib_id "Peripherals:TXU0304PWR")
 		(at 66.0400 264.1600 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5920,7 +5958,7 @@
 		(uuid "bbe48538-1b1d-5b01-b7a8-bb3ac5fc3588")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TS5A3166DBVR")
+		(lib_id "Peripherals:TS5A3166DBVR")
 		(at 137.1600 274.3200 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6038,7 +6076,7 @@
 		(uuid "17abffbb-667d-544e-a320-d02460a9f3a8")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:ESP32-C6-WROOM-1-N8")
+		(lib_id "Peripherals:ESP32-C6-WROOM-1-N8")
 		(at 355.6000 99.0600 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6048,7 +6086,7 @@
 		(uuid "87d367f5-454e-5a48-8d2a-a4323d2ad545")
 		(property "Reference" "U309" (at 355.6000 73.6600 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "ESP32-C6-WROOM-1-N8" (at 355.6000 76.2000 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Phase3_Peripherals:XCVR_ESP32-C6-WROOM-1-N8" (at 355.6000 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Peripherals:XCVR_ESP32-C6-WROOM-1-N8" (at 355.6000 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.espressif.com/sites/default/files/documentation/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf" (at 355.6000 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Espressif Systems" (at 355.6000 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "ESP32-C6-WROOM-1-N8" (at 355.6000 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
@@ -6601,7 +6639,7 @@
 		(uuid "9f9358e9-1ffb-5ce6-a778-8328a8d8e162")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:ESP32-C6-WROOM-1-N8")
+		(lib_id "Peripherals:ESP32-C6-WROOM-1-N8")
 		(at 360.6800 208.2800 0)
 		(unit 2)
 		(exclude_from_sim no)
@@ -6611,7 +6649,7 @@
 		(uuid "00c10320-aceb-52cf-806b-6b1ff78cc04d")
 		(property "Reference" "U309" (at 360.6800 195.5800 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "ESP32-C6-WROOM-1-N8" (at 360.6800 198.1200 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Phase3_Peripherals:XCVR_ESP32-C6-WROOM-1-N8" (at 360.6800 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Peripherals:XCVR_ESP32-C6-WROOM-1-N8" (at 360.6800 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.espressif.com/" (at 360.6800 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Espressif Systems" (at 360.6800 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "ESP32-C6-WROOM-1-N8" (at 360.6800 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))

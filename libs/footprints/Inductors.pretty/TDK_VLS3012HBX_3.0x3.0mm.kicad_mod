@@ -1,6 +1,6 @@
 (footprint "TDK_VLS3012HBX_3.0x3.0mm"
 	(version 20241229)
-	(generator "phase4_fix")
+	(generator "ra8_pcb")
 	(layer "F.Cu")
 	(descr "TDK VLS3012HBX 3.0x3.0x1.2mm shielded wound power inductor")
 	(tags "TDK VLS3012HBX inductor")

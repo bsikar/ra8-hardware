@@ -7,7 +7,7 @@ install paths such as C:\\Spice64\\bin\\ngspice_con.exe), executes registered
 SPICE verification benches in batch mode, stores netlists/logs under sim/out/,
 validates explicit numerical pass criteria, and writes sim/out/results.json.
 
-All downstream Phase 1-4 SPICE studies (wet-port OVP/inhibit, 2S power-button
+All downstream subsystem SPICE studies (wet-port OVP/inhibit, 2S power-button
 sequencing, TPS651851 HV rail startup/discharge, microSD power cycle, DAC I/V
 noise/stability, and headphone amp stability/SOA/DC-fault relay) register as
 named test functions in TESTS below.
@@ -33,15 +33,15 @@ from typing import Callable
 SIM = Path(__file__).resolve().parent
 if str(SIM) not in sys.path:
     sys.path.insert(0, str(SIM))
-from bench_phase1_memory import test_microsd_power_cycle  # noqa: E402
-from bench_phase2_power import (  # noqa: E402
+from bench_memory import test_microsd_power_cycle  # noqa: E402
+from bench_power import (  # noqa: E402
     test_dual_usbc_bbm_backfeed_reject,
     test_dual_usbc_otg_reverse_block_and_ilim,
     test_dual_usbc_simultaneous_20v_sink_5v_otg,
     test_power_button_and_2s_sequencing,
 )
-from bench_phase3_peripherals import test_epd_tps651851_hv_and_frontlight  # noqa: E402
-from bench_phase4_audio import test_dac_iv_lpf_and_hp_amp_dc_fault  # noqa: E402
+from bench_peripherals import test_epd_tps651851_hv_and_frontlight  # noqa: E402
+from bench_audio import test_dac_iv_lpf_and_hp_amp_dc_fault  # noqa: E402
 OUT = SIM / "out"
 
 WINDOWS_CANDIDATES = (
@@ -371,7 +371,7 @@ meas tran t_fb_ss find v(t_fb) at=2990
 
 
 def test_mcu_reset_and_lt3042_startup(ngspice_bin: str) -> dict[str, object]:
-    """Phase 1.1: Verify TPS389001 reset delay + brownout trip and LT3042 MIPI 1.8V startup."""
+    """MCU Core: Verify TPS389001 reset delay + brownout trip and LT3042 MIPI 1.8V startup."""
     rst_netlist = """* TPS389001DSET Reset Supervisor (U2): R67=33k, R74=20k, C95=10nF, R1=10k
 .model m_comp sw(vt=1.1535 vh=0.0035 ron=1 roff=1e9)
 .model m_dis sw(vt=0.5 vh=0.1 ron=20 roff=1e9)

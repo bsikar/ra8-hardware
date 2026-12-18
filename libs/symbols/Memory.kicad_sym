@@ -28,7 +28,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Phase1_Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"
+		(property "Footprint" "Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1208,7 +1208,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Phase1_Memory:DM3ATSFPEJM5"
+		(property "Footprint" "Memory:DM3ATSFPEJM5"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)

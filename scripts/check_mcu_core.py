@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Phase 1.1 verification gate (RA8HW-79): MCU core power, supplies, clocks/reset/debug, & 289-BGA netlist."""
+"""MCU Core verification gate (RA8HW-79): MCU core power, supplies, clocks/reset/debug, & 289-BGA netlist."""
 
 from __future__ import annotations
 
@@ -397,7 +397,7 @@ def main(argv: list[str] | None = None) -> int:
         "netlist": net_res,
     }
     print(json.dumps(summary, indent=2))
-    print("PASS: Phase 1.1 MCU core, power, clocks, debug, & 289-BGA netlist verified.")
+    print("PASS: MCU core, power, clocks, debug, & 289-BGA netlist verified.")
     return 0
 
 

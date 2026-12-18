@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Standalone & Integrated Phase 2 Power hardware verification script (RA8HW-72).
+"""Standalone & Integrated Power hardware verification script (RA8HW-72).
 
-Verifies all 4 Phase 2 schematics, custom symbols & footprints, RefDes bounds,
+Verifies all Power schematics, custom symbols & footprints, RefDes bounds,
 non-blank BOM metadata, footprint resolution, embedded lib_symbol fidelity,
 KiCad ERC cleanliness (0 errors, 0 lib_symbol_mismatch), and analytical math for:
   - MAIN_PWR_EN pull-up/down budget (R293=10k vs R271||R280||R428 = 156.7k -> 3.10 V; zero Q220 deadlock)
@@ -182,8 +182,8 @@ def resolve_footprint(root: Path, fp: str) -> bool:
     if ":" not in fp:
         return False
     lib, mod = fp.split(":", 1)
-    if lib == "Phase2_Power":
-        return (root / "libs" / "footprints" / "Phase2_Power.pretty" / f"{mod}.kicad_mod").is_file()
+    if lib == "Power":
+        return (root / "libs" / "footprints" / "Power.pretty" / f"{mod}.kicad_mod").is_file()
     if KICAD_FP_DIR.is_dir():
         return (KICAD_FP_DIR / f"{lib}.pretty" / f"{mod}.kicad_mod").is_file()
     return True
@@ -268,7 +268,7 @@ def export_netlist_map(kicad_cli: Path, sch: Path, tmp_dir: Path) -> dict[str, s
 def run_checks(root: Path, kicad_cli: Path | None) -> int:
     failures: list[str] = []
     ereader_dir = root / "ereader"
-    custom_sym_path = root / "libs" / "symbols" / "Phase2_Power.kicad_sym"
+    custom_sym_path = root / "libs" / "symbols" / "Power.kicad_sym"
 
     if not custom_sym_path.is_file():
         failures.append(f"Missing custom symbol library: {custom_sym_path}")
@@ -276,9 +276,9 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
         # Verify TPS3700DDCR DDC TSOT-23-6 pinout: Pin 3 = INA+, Pin 6 = OUTB
         tps_sym = extract_source_symbol(custom_sym_path, "TPS3700DDCR")
         if '(name "INA+"' not in tps_sym or not re.search(r'\(name "INA\+".*?\(number "3"', tps_sym, re.S):
-            failures.append("Phase2_Power.kicad_sym: TPS3700DDCR Pin 3 must be INA+")
+            failures.append("Power.kicad_sym: TPS3700DDCR Pin 3 must be INA+")
         if '(name "OUTB"' not in tps_sym or not re.search(r'\(name "OUTB".*?\(number "6"', tps_sym, re.S):
-            failures.append("Phase2_Power.kicad_sym: TPS3700DDCR Pin 6 must be OUTB")
+            failures.append("Power.kicad_sym: TPS3700DDCR Pin 6 must be OUTB")
 
     seen_bom_refs: dict[str, str] = {}
     bom_by_ref: dict[str, dict] = {}
@@ -308,7 +308,7 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
             mpn = props.get("Manufacturer_Part_Number", "")
 
             if not check_refdes(ref):
-                failures.append(f"{fname}: RefDes {ref!r} outside strict Phase 2 range")
+                failures.append(f"{fname}: RefDes {ref!r} outside strict Power range")
 
             if not ref.startswith("#"):
                 if ref in seen_bom_refs:
@@ -330,7 +330,7 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
             failures.append(f"{fname}: missing embedded lib_symbols")
         for lib_id, emb_sexpr in embedded.items():
             lib_name, sym_name = lib_id.split(":", 1)
-            src_path = custom_sym_path if lib_name == "Phase2_Power" else (KICAD_SYM_DIR / f"{lib_name}.kicad_sym")
+            src_path = custom_sym_path if lib_name == "Power" else (KICAD_SYM_DIR / f"{lib_name}.kicad_sym")
             if src_path.is_file():
                 try:
                     raw = extract_source_symbol(src_path, sym_name)
@@ -342,7 +342,7 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
                 except Exception as exc:
                     failures.append(f"{fname}: failed comparing {lib_id!r}: {exc}")
 
-    # Mandatory BOM assertions for Epic 2 audit fixes
+    # Mandatory BOM assertions for Power audit fixes
     if "Q220" in bom_by_ref or "R272" in bom_by_ref:
         failures.append("main_3v3_supply: Q220/R272 deadlock latch must be removed")
     for r, exp_mpn in [
@@ -561,18 +561,18 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
             assert_connected(n4, "power_button", "POWER_OFF_H", ["U233:4", "R296:1"])
 
     if failures:
-        print("PHASE 2 POWER CHECK FAILED:")
+        print("POWER CHECK FAILED:")
         for f in failures:
             print(f"  - {f}")
         return 1
 
-    print(f"PHASE 2 POWER CHECK PASSED ({len(SHEETS)} sheets, {len(seen_bom_refs)} unique non-power RefDes, 0 ERC errors, 0 lib_symbol_mismatch)")
+    print(f"POWER CHECK PASSED ({len(SHEETS)} sheets, {len(seen_bom_refs)} unique non-power RefDes, 0 ERC errors, 0 lib_symbol_mismatch)")
     return 0
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Verify Phase 2 Power KiCad deliverables.")
-    ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="Phase 2 root directory (containing ereader/, libs/)")
+    ap = argparse.ArgumentParser(description="Verify Power KiCad deliverables.")
+    ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="Repository root directory (containing ereader/, libs/)")
     ap.add_argument("--kicad-cli", type=Path, default=KICAD_CLI_DEFAULT, help="Path to kicad-cli.exe")
     args = ap.parse_args()
     kicad_cli = args.kicad_cli if args.kicad_cli.is_file() else None

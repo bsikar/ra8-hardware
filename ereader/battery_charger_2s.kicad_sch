@@ -1317,7 +1317,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase2_Power:S-8252AAG-M6T1U"
+		(symbol "Power:S-8252AAG-M6T1U"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1700,7 +1700,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase2_Power:BQ29209DRBR"
+		(symbol "Power:BQ29209DRBR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -4143,7 +4143,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Phase2_Power:Semitec_104JT-025"
+		(property "Footprint" "Power:Semitec_104JT-025"
 			(at 55.880 96.520 0)
 			(hide yes)
 			(effects
@@ -4494,7 +4494,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase2_Power:S-8252AAG-M6T1U")
+		(lib_id "Power:S-8252AAG-M6T1U")
 		(at 68.580 228.600 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5117,7 +5117,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase2_Power:BQ29209DRBR")
+		(lib_id "Power:BQ29209DRBR")
 		(at 238.760 78.740 0)
 		(unit 1)
 		(exclude_from_sim no)

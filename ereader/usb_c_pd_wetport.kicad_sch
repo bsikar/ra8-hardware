@@ -3211,7 +3211,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase2_Power:TPS25751SRSMR"
+		(symbol "Power:TPS25751SRSMR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3363,7 +3363,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase2_Power:CAT24C512WI-GT3"
+		(symbol "Power:CAT24C512WI-GT3"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -3415,7 +3415,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase2_Power:USB2512B-AEZG"
+		(symbol "Power:USB2512B-AEZG"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -4155,7 +4155,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase2_Power:TVS2200DRVR"
+		(symbol "Power:TVS2200DRVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -4846,7 +4846,7 @@
 			)
 			(embedded_fonts no)
 		)
-			(symbol "Phase2_Power:TS3USB221ARSER"
+			(symbol "Power:TS3USB221ARSER"
 			(pin_names
 				(offset 1.016)
 			)
@@ -7539,7 +7539,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase2_Power:TPS25751SRSMR")
+		(lib_id "Power:TPS25751SRSMR")
 		(at 292.100 200.660 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9701,7 +9701,7 @@
 		(uuid "ec6dfa5e-d704-588e-aa12-9d1d80706798")
 	)
 	(symbol
-		(lib_id "Phase2_Power:CAT24C512WI-GT3")
+		(lib_id "Power:CAT24C512WI-GT3")
 		(at 292.100 297.180 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10041,7 +10041,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase2_Power:USB2512B-AEZG")
+		(lib_id "Power:USB2512B-AEZG")
 		(at 477.520 104.140 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15532,7 +15532,7 @@
 		(uuid "3a225c40-7cef-58c4-bc8a-711f6519dd16")
 	)
 	(symbol
-		(lib_id "Phase2_Power:TVS2200DRVR")
+		(lib_id "Power:TVS2200DRVR")
 		(at 86.360 53.340 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -18798,7 +18798,7 @@
 		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "#PWR2350") (unit 1))))
 	)
 	(symbol
-		(lib_id "Phase2_Power:TS3USB221ARSER")
+		(lib_id "Power:TS3USB221ARSER")
 		(at 434.34 208.28 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -19000,7 +19000,7 @@
 		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "#PWR2354") (unit 1))))
 	)
 	(symbol
-		(lib_id "Phase2_Power:TS3USB221ARSER")
+		(lib_id "Power:TS3USB221ARSER")
 		(at 515.62 208.28 0)
 		(unit 1)
 		(exclude_from_sim no)

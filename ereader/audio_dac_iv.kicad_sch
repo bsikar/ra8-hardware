@@ -336,7 +336,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:SN74LVC1G97DBVR"
+		(symbol "Audio:SN74LVC1G97DBVR"
 			(pin_names
 				(offset 0.508)
 			)
@@ -612,7 +612,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:TPS629210DRLR"
+		(symbol "Audio:TPS629210DRLR"
 			(pin_names
 				(offset 0.508)
 			)
@@ -1661,7 +1661,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:TPS63700DRCR"
+		(symbol "Audio:TPS63700DRCR"
 			(pin_names
 				(offset 0.508)
 			)
@@ -1889,7 +1889,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:LT3094EMSE"
+		(symbol "Audio:LT3094EMSE"
 			(pin_names
 				(offset 0.508)
 			)
@@ -2145,7 +2145,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:ES9039Q2M"
+		(symbol "Audio:ES9039Q2M"
 			(pin_names
 				(offset 0.508)
 			)
@@ -3005,7 +3005,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:OPA1612AIDR"
+		(symbol "Audio:OPA1612AIDR"
 			(pin_names
 				(offset 0.508)
 			)
@@ -6501,7 +6501,7 @@
 		(at 340.36 142.24)
 		(uuid "141b81de-5fe2-5944-a405-e2c42e9dbe4e")
 	)
-	(text "PHASE 4.2 (RA8HW-91): ES9039Q2M (0x48) + 2x OPA1612 I/V LPF + QUIET +/-5V0_AUDIO & +3V3_DAC_AVCC"
+	(text "AUDIO DAC & I/V (RA8HW-91): ES9039Q2M (0x48) + 2x OPA1612 I/V LPF + QUIET +/-5V0_AUDIO & +3V3_DAC_AVCC"
 		(exclude_from_sim no)
 		(at 15.24 10.16 0)
 		(effects
@@ -6532,7 +6532,7 @@
 		(uuid "dc2757e3-1fdf-5613-83ee-7c74f9257960")
 	)
 	(symbol
-		(lib_id "Phase4_Audio:SN74LVC1G97DBVR")
+		(lib_id "Audio:SN74LVC1G97DBVR")
 		(at 64.77 48.26 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -7027,7 +7027,7 @@
 		(uuid "db261bea-29d4-584e-87b2-1750ca2a4903")
 	)
 	(symbol
-		(lib_id "Phase4_Audio:TPS629210DRLR")
+		(lib_id "Audio:TPS629210DRLR")
 		(at 137.16 49.53 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9268,7 +9268,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase4_Audio:TPS63700DRCR")
+		(lib_id "Audio:TPS63700DRCR")
 		(at 68.58 260.35 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10551,7 +10551,7 @@
 		(uuid "7c54d307-4599-5609-b72e-05f6d0cdd05e")
 	)
 	(symbol
-		(lib_id "Phase4_Audio:LT3094EMSE")
+		(lib_id "Audio:LT3094EMSE")
 		(at 172.72 260.35 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11532,7 +11532,7 @@
 		(uuid "28710f81-ebbb-5f51-9eb2-c1db72bdbcd5")
 	)
 	(symbol
-		(lib_id "Phase4_Audio:ES9039Q2M")
+		(lib_id "Audio:ES9039Q2M")
 		(at 322.58 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12921,7 +12921,7 @@
 		(uuid "d2baf108-475b-5911-8ded-60031dc5398d")
 	)
 	(symbol
-		(lib_id "Phase4_Audio:OPA1612AIDR")
+		(lib_id "Audio:OPA1612AIDR")
 		(at 464.82 66.04 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -13393,7 +13393,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase4_Audio:OPA1612AIDR")
+		(lib_id "Audio:OPA1612AIDR")
 		(at 464.82 132.08 0)
 		(unit 2)
 		(exclude_from_sim no)
@@ -13865,7 +13865,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase4_Audio:OPA1612AIDR")
+		(lib_id "Audio:OPA1612AIDR")
 		(at 464.82 198.12 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -14337,7 +14337,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase4_Audio:OPA1612AIDR")
+		(lib_id "Audio:OPA1612AIDR")
 		(at 464.82 264.16 0)
 		(unit 2)
 		(exclude_from_sim no)
@@ -14809,7 +14809,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase4_Audio:OPA1612AIDR")
+		(lib_id "Audio:OPA1612AIDR")
 		(at 424.18 330.2 0)
 		(unit 3)
 		(exclude_from_sim no)
@@ -15301,7 +15301,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase4_Audio:OPA1612AIDR")
+		(lib_id "Audio:OPA1612AIDR")
 		(at 495.3 330.2 0)
 		(unit 3)
 		(exclude_from_sim no)

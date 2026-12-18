@@ -1,6 +1,6 @@
 (footprint "TE_1-1734248-5_1x15_P1.0mm"
 	(version 20241229)
-	(generator "phase3_gen")
+	(generator "ra8_pcb")
 	(layer "F.Cu")
 	(descr "TE 1-1734248-5 15-pos 1.0mm pitch vertical FFC/FPC ZIF connector (C-1734248 Rev E1)")
 	(tags "TE 1-1734248-5 1734248 CSI-2 FFC 1.0mm")

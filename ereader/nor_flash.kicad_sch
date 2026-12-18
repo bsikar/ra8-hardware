@@ -558,7 +558,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase1_Memory:IS25LX512M-JHLE"
+		(symbol "Memory:IS25LX512M-JHLE"
 			(pin_names
 				(offset 1.016)
 			)
@@ -1193,7 +1193,7 @@
 		(uuid "5366b539-0492-5905-bea8-5d92eee435be")
 	)
 	(symbol
-		(lib_id "Phase1_Memory:IS25LX512M-JHLE")
+		(lib_id "Memory:IS25LX512M-JHLE")
 		(at 153.67 60.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1522,7 +1522,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:IS25LX512M-JHLE")
+		(lib_id "Memory:IS25LX512M-JHLE")
 		(at 280.67 60.96 0)
 		(unit 2)
 		(exclude_from_sim no)

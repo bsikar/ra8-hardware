@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Phase 1.2 & 1.3 verification gate (RA8HW-80 & RA8HW-81):
+"""Memory & Storage verification gate (RA8HW-80 & RA8HW-81):
 SDRAM (AS4C16M32SC-7TIN), Octal NOR (S28HL01GTFPBHI030), and microSD (DM3AT-SF-PEJM5).
 
 Supports both standalone execution in `.swarm_work/p1_mem/` and integrated
@@ -65,9 +65,9 @@ REFDES_RANGES = {
 }
 
 EXPECTED_KEY_PARTS = {
-    "U100": ("IS42S16320F-6BLI", "Phase1_Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"),
+    "U100": ("IS42S16320F-6BLI", "Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"),
     "U101": ("IS25LX512M-JHLE", "Package_BGA:BGA-24_6x8mm_Layout5x5_P1.0mm"),
-    "J100": ("DM3AT-SF-PEJM5", "Phase1_Memory:DM3ATSFPEJM5"),
+    "J100": ("DM3AT-SF-PEJM5", "Memory:DM3ATSFPEJM5"),
     "U102": ("TPS22950CDDCR", "Package_TO_SOT_SMD:TSOT-23-6"),
     "U103": ("TPS3808G30DBVR", "Package_TO_SOT_SMD:SOT-23-6"),
     "U104": ("SN74LVC1G97DBVR", "Package_TO_SOT_SMD:SOT-23-6"),
@@ -188,7 +188,7 @@ def check_refdes_and_bom(root: Path, libs_fp_dir: Path) -> dict[str, object]:
         num = int(num_s)
         assert prefix in REFDES_RANGES, f"Unexpected RefDes prefix {prefix!r} ({ref}) in {c['sheet']}"
         lo, hi = REFDES_RANGES[prefix]
-        assert lo <= num <= hi, f"RefDes {ref} outside Phase 1 Memory allowed range {prefix}{lo}..{prefix}{hi}"
+        assert lo <= num <= hi, f"RefDes {ref} outside Memory allowed range {prefix}{lo}..{prefix}{hi}"
 
         if ref in by_ref:
             # Multi-unit part must live on the same sheet with identical MPN/Footprint
@@ -210,7 +210,7 @@ def check_refdes_and_bom(root: Path, libs_fp_dir: Path) -> dict[str, object]:
                 bom_refs.add(ref)
 
     for ref, (exp_mpn, exp_fp) in EXPECTED_KEY_PARTS.items():
-        assert ref in by_ref, f"Missing mandatory Phase 1 Memory part {ref}"
+        assert ref in by_ref, f"Missing mandatory Memory part {ref}"
         assert by_ref[ref]["mpn"] == exp_mpn, f"{ref} MPN mismatch: {by_ref[ref]['mpn']} != {exp_mpn}"
         assert by_ref[ref]["fp"] == exp_fp, f"{ref} FP mismatch: {by_ref[ref]['fp']} != {exp_fp}"
 
@@ -281,19 +281,19 @@ def check_refdes_and_bom(root: Path, libs_fp_dir: Path) -> dict[str, object]:
         assert c3["mpn"] == "CL32B226MOJNNNE", f"C3 MPN must be CL32B226MOJNNNE, got {c3['mpn']!r}"
         assert c3["fp"] == "Capacitor_SMD:C_1210_3225Metric", f"C3 FP must be C_1210_3225Metric, got {c3['fp']!r}"
 
-    # 4. Check SN74LVC1G97DBVR pin 6 (IN2) is 'input' in both Phase1_Memory.kicad_sym and microsd.kicad_sch
+    # 4. Check SN74LVC1G97DBVR pin 6 (IN2) is 'input' in both Memory.kicad_sym and microsd.kicad_sch
     microsd_txt = (ereader / "microsd.kicad_sch").read_text(encoding="utf-8")
     m_emb = re.search(
-        r'\(symbol "Phase1_Memory:SN74LVC1G97DBVR".*?\(symbol "SN74LVC1G97DBVR_1_1"(.*?)\)\s*\(embedded_fonts',
+        r'\(symbol "Memory:SN74LVC1G97DBVR".*?\(symbol "SN74LVC1G97DBVR_1_1"(.*?)\)\s*\(embedded_fonts',
         microsd_txt,
         re.S,
     )
     assert m_emb and re.search(r'\(pin input line\s+\(at [^)]+\)\s+\(length [^)]+\)\s+\(name "IN2"', m_emb.group(1)), (
         "SN74LVC1G97DBVR pin 6 (IN2) must have pintype 'input' in microsd.kicad_sch lib_symbols"
     )
-    sym_lib = root / "libs" / "symbols" / "Phase1_Memory.kicad_sym"
+    sym_lib = root / "libs" / "symbols" / "Memory.kicad_sym"
     if not sym_lib.is_file():
-        sym_lib = Path(__file__).resolve().parent.parent / "libs" / "symbols" / "Phase1_Memory.kicad_sym"
+        sym_lib = Path(__file__).resolve().parent.parent / "libs" / "symbols" / "Memory.kicad_sym"
     sym_txt = sym_lib.read_text(encoding="utf-8")
     m_sym = re.search(
         r'\(symbol "SN74LVC1G97DBVR".*?\(symbol "SN74LVC1G97DBVR_1_1"(.*?)\)\s*\(embedded_fonts',
@@ -301,7 +301,7 @@ def check_refdes_and_bom(root: Path, libs_fp_dir: Path) -> dict[str, object]:
         re.S,
     )
     assert m_sym and re.search(r'\(pin input line\s+\(at [^)]+\)\s+\(length [^)]+\)\s+\(name "IN2"', m_sym.group(1)), (
-        "SN74LVC1G97DBVR pin 6 (IN2) must have pintype 'input' in Phase1_Memory.kicad_sym"
+        "SN74LVC1G97DBVR pin 6 (IN2) must have pintype 'input' in Memory.kicad_sym"
     )
 
     # Verify global labels and power rails against specs (if specs dir is reachable)
@@ -455,10 +455,10 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
 
     libs_fp_dir = root / "libs" / "footprints"
-    if not (libs_fp_dir / "Phase1_Memory.pretty").is_dir():
+    if not (libs_fp_dir / "Memory.pretty").is_dir():
         # Also allow fallback when invoked from repo scripts/ pointing to swarm work
         alt_fp = Path(__file__).resolve().parent.parent / "libs" / "footprints"
-        if (alt_fp / "Phase1_Memory.pretty").is_dir():
+        if (alt_fp / "Memory.pretty").is_dir():
             libs_fp_dir = alt_fp
 
     bom_res = check_refdes_and_bom(root, libs_fp_dir)
@@ -483,7 +483,7 @@ def main(argv: list[str] | None = None) -> int:
         "integrated": int_res,
     }
     print(json.dumps(summary, indent=2))
-    print("PASS: Phase 1.2 & 1.3 (SDRAM, Octal NOR, microSD) verified.")
+    print("PASS: Memory & Storage (SDRAM, Octal NOR, microSD) verified.")
     return 0
 
 

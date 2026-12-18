@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Phase 3 SPICE verification bench:
+"""Peripheral SPICE verification bench:
 1) TPS651851 HV EPD sequencing, BAV99 charge pumps (CP1/CP2) w/ R301..R304 feedback regulation, & discharge
 2) Dual TPS61165 frontlight boost LED current regulation
 3) PCA9306 (U304) EN==VREF2 1.8V I2C clamp & bidirectional pass-through
@@ -358,7 +358,7 @@ meas tran t_cam_pwup when v(cam_pwup)=1.65 rise=1
 .endc
 .end
 """
-    rc_vals = _run_spice(ngspice_bin, "phase3_rc_delays", rc_netlist)
+    rc_vals = _run_spice(ngspice_bin, "peripherals_rc_delays", rc_netlist)
     c6_rise_ms = (rc_vals["t_c6_75"] - rc_vals["t_c6_10"]) * 1e3
     cam_pwup_delay_ms = (rc_vals["t_cam_pwup"] - 1e-3) * 1e3
     assert 9.0 <= c6_rise_ms <= 16.0, f"C6_EN open-drain RC rise out of 10ms spec: {c6_rise_ms:.2f}ms"
@@ -417,7 +417,7 @@ def main(argv: list[str] | None = None) -> int:
     ngspice_bin = find_ngspice()
     res = test_epd_tps651851_hv_and_frontlight(ngspice_bin)
     print(json.dumps(res, indent=2))
-    print("PASS: Phase 3 EPD HV PMIC (BAV99 CP1/CP2), Frontlight, PCA9306 1.8V clamp & RC delays verified.")
+    print("PASS: Peripheral EPD HV PMIC (BAV99 CP1/CP2), Frontlight, PCA9306 1.8V clamp & RC delays verified.")
     return 0
 
 

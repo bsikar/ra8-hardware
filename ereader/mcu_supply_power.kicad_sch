@@ -611,7 +611,22 @@
 							(font (size 1.27 1.27))
 						)
 					)
-					(number "[1,2]"
+					(number "1"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at -12.7 2.54 0)
+					(length 5.08)
+					(hide yes)
+					(name "IN"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "2"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -625,7 +640,22 @@
 							(font (size 1.27 1.27))
 						)
 					)
-					(number "[8,11]"
+					(number "8"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -12.7 90)
+					(length 5.08)
+					(hide yes)
+					(name "GND"
+						(effects
+							(font (size 1.27 1.27))
+						)
+					)
+					(number "11"
 						(effects
 							(font (size 1.27 1.27))
 						)
@@ -13204,8 +13234,11 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(pin "[8,11]"
+		(pin "8"
 			(uuid "0e9a5efe-3521-4f9b-9231-fb929563550b")
+		)
+		(pin "11"
+			(uuid "1e9a5efe-3521-4f9b-9231-fb929563550c")
 		)
 		(pin "3"
 			(uuid "996d42f0-ccf9-4a3f-82cc-63bed6cdc286")
@@ -13228,8 +13261,11 @@
 		(pin "9"
 			(uuid "638f926f-a370-453b-bb3c-495d6175173c")
 		)
-		(pin "[1,2]"
+		(pin "1"
 			(uuid "72fa41c8-dcd8-4684-8c85-6d99fd096b24")
+		)
+		(pin "2"
+			(uuid "82fa41c8-dcd8-4684-8c85-6d99fd096b25")
 		)
 		(instances
 			(project "ereader_rev1"

@@ -5032,7 +5032,7 @@
 		)
 		(uuid "7c26d4d3-2888-47b0-80ed-9dddfc3e5a38")
 	)
-	(text "L1: TDK SPM5020T-2R2M-LR (2.2uH, DCR 40.7mOhm max <= 100mOhm).\nC9: Murata GRM32ER71A476KE15K (47uF, 10V, X7R, 1210) per RA8HW-A-45.\n+3V3_MCU comes from TPS62933DRLR (Phase 2); temporary PWR_FLAGs on +3V3_MCU/GND."
+	(text "L1: TDK SPM5020T-2R2M-LR (2.2uH, DCR 40.7mOhm max <= 100mOhm).\nC9: Murata GRM32ER71A476KE15K (47uF, 10V, X7R, 1210) per RA8HW-A-45.\n+3V3_MCU comes from TPS62933DRLR (+3V3_SYS) on +3V3_MCU/GND."
 		(exclude_from_sim no)
 		(at 269.24 220.98 0)
 		(effects

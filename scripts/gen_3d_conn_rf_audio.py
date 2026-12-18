@@ -116,7 +116,7 @@ def _scrub_step_header(step_path: pathlib.Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# 1. Phase3_Peripherals:XCVR_ESP32-C6-WROOM-1-N8
+# 1. Peripherals:XCVR_ESP32-C6-WROOM-1-N8
 # ---------------------------------------------------------------------------
 def build_esp32_c6_wroom_1() -> Compound:
     """ESP32-C6-WROOM-1-N8: 18.0 x 25.5 x 3.2 mm.
@@ -198,7 +198,7 @@ def build_esp32_c6_wroom_1() -> Compound:
 
 
 # ---------------------------------------------------------------------------
-# 2. Phase4_Audio:FSC-BT1058
+# 2. Audio:FSC-BT1058
 # ---------------------------------------------------------------------------
 def build_fsc_bt1058() -> Compound:
     """Feasycom FSC-BT1058 QCC5181 BT5.3 module: 13.0 x 26.9 x 2.2 mm.
@@ -273,7 +273,7 @@ def build_fsc_bt1058() -> Compound:
 
 
 # ---------------------------------------------------------------------------
-# 3. Phase4_Audio:SJ3-35063AG (3.5mm TRS Jack)
+# 3. Audio:SJ3-35063AG (3.5mm TRS Jack)
 # ---------------------------------------------------------------------------
 def build_sj3_35063ag() -> Compound:
     """Same Sky SJ3-35063AG 3.5mm Stereo TRS Jack (14.0 x 9.0 x 4.5 mm).
@@ -348,7 +348,7 @@ def build_sj3_35063ag() -> Compound:
 
 
 # ---------------------------------------------------------------------------
-# 4. Phase4_Audio:NBA1-24-001 (4.4mm Balanced Pentaconn Jack)
+# 4. Audio:NBA1-24-001 (4.4mm Balanced Pentaconn Jack)
 # ---------------------------------------------------------------------------
 def build_nba1_24_001() -> Compound:
     """Nippon Dics NBA1-24-001 4.4mm Balanced Pentaconn Jack.
@@ -549,7 +549,7 @@ def build_hirose_fh34(n_pins: int, name: str) -> Compound:
 
 
 # ---------------------------------------------------------------------------
-# 9. Phase3_Peripherals:TE_1-1734248-5_1x15_P1.0mm (7.7 mm tall Vertical FFC)
+# 9. Peripherals:TE_1-1734248-5_1x15_P1.0mm (7.7 mm tall Vertical FFC)
 # ---------------------------------------------------------------------------
 def build_te_ffc_15p() -> Compound:
     """TE Connectivity 1-1734248-5 15-pin 1.0mm-pitch Vertical FFC/FPC Connector.
@@ -680,7 +680,7 @@ def build_usb_c_amphenol() -> Compound:
 
 
 # ---------------------------------------------------------------------------
-# 11. Phase1_Memory:DM3ATSFPEJM5 (Hirose Push-Push microSD Cage)
+# 11. Memory:DM3ATSFPEJM5 (Hirose Push-Push microSD Cage)
 # ---------------------------------------------------------------------------
 def build_microsd_dm3at() -> Compound:
     """Hirose DM3AT-SF-PEJM5 push-push microSD card socket.
@@ -920,7 +920,7 @@ def build_sw_evqp7a() -> Compound:
 
 
 # ---------------------------------------------------------------------------
-# 16. Phase4_Audio:SJ-43516-SMT-TR (Same Sky 3.5mm 4-Pole CTIA TRRS SMT Jack)
+# 16. Audio:SJ-43516-SMT-TR (Same Sky 3.5mm 4-Pole CTIA TRRS SMT Jack)
 # ---------------------------------------------------------------------------
 def build_sj_43516_smt_tr() -> Compound:
     """Same Sky SJ-43516-SMT-TR 3.5mm 4-conductor CTIA TRRS SMT Audio Jack.
@@ -998,7 +998,7 @@ def build_sj_43516_smt_tr() -> Compound:
 
 
 # ---------------------------------------------------------------------------
-# 17. Phase4_Audio:WQFN-20_3x3mm_P0.5mm_EP (TI TLV320ADC5120IRTER)
+# 17. Audio:WQFN-20_3x3mm_P0.5mm_EP (TI TLV320ADC5120IRTER)
 # ---------------------------------------------------------------------------
 def build_tlv320adc5120irter() -> Compound:
     """TI TLV320ADC5120IRTER WQFN-20 (RTE0020A): 3.0 x 3.0 x 0.80 mm.
@@ -1050,7 +1050,7 @@ def build_tlv320adc5120irter() -> Compound:
 
 
 # ---------------------------------------------------------------------------
-# 18. Phase4_Audio:Infineon_IM73A135V01_LGA5 (Infineon Bottom-Port MEMS Mic)
+# 18. Audio:Infineon_IM73A135V01_LGA5 (Infineon Bottom-Port MEMS Mic)
 # ---------------------------------------------------------------------------
 def build_im73a135v01xtsa1() -> Compound:
     """Infineon IM73A135V01XTSA1 PG-LLGA-5-2 Bottom-Port Analog MEMS Mic.
@@ -1162,21 +1162,21 @@ def build_tps7a2025pdbvr() -> Compound:
 # Registry: Footprint ID (or MPN:<value>) -> (STEP filename, builder)
 # ---------------------------------------------------------------------------
 MODEL_SPECS: list[tuple[str, str, Callable[[], Compound]]] = [
-    ("Phase3_Peripherals:XCVR_ESP32-C6-WROOM-1-N8", "rf_esp32_c6_wroom_1.step", build_esp32_c6_wroom_1),
-    ("Phase4_Audio:FSC-BT1058", "rf_fsc_bt1058.step", build_fsc_bt1058),
-    ("Phase4_Audio:SJ3-35063AG", "audio_sj3_35063ag_3p5mm.step", build_sj3_35063ag),
-    ("Phase4_Audio:SJ-43516-SMT-TR", "SJ-43516-SMT-TR.step", build_sj_43516_smt_tr),
-    ("Phase4_Audio:WQFN-20_3x3mm_P0.5mm_EP", "TLV320ADC5120IRTER.step", build_tlv320adc5120irter),
-    ("Phase4_Audio:Infineon_IM73A135V01_LGA5", "IM73A135V01XTSA1.step", build_im73a135v01xtsa1),
+    ("Peripherals:XCVR_ESP32-C6-WROOM-1-N8", "rf_esp32_c6_wroom_1.step", build_esp32_c6_wroom_1),
+    ("Audio:FSC-BT1058", "rf_fsc_bt1058.step", build_fsc_bt1058),
+    ("Audio:SJ3-35063AG", "audio_sj3_35063ag_3p5mm.step", build_sj3_35063ag),
+    ("Audio:SJ-43516-SMT-TR", "SJ-43516-SMT-TR.step", build_sj_43516_smt_tr),
+    ("Audio:WQFN-20_3x3mm_P0.5mm_EP", "TLV320ADC5120IRTER.step", build_tlv320adc5120irter),
+    ("Audio:Infineon_IM73A135V01_LGA5", "IM73A135V01XTSA1.step", build_im73a135v01xtsa1),
     ("MPN:TPS7A2025PDBVR", "TPS7A2025PDBVR.step", build_tps7a2025pdbvr),
-    ("Phase4_Audio:NBA1-24-001", "audio_nba1_24_001_4p4mm.step", build_nba1_24_001),
+    ("Audio:NBA1-24-001", "audio_nba1_24_001_4p4mm.step", build_nba1_24_001),
     ("Relay_SMD:Relay_DPDT_Omron_G6K-2F-Y", "audio_relay_omron_g6k_2f_y.step", build_relay_omron_g6k),
-    ("Phase3_Peripherals:Hirose_FH34S-34S-0.5SH_1x34_P0.5mm", "conn_fpc_fh34s_34p.step", lambda: build_hirose_fh34(34, "FH34S_34S")),
-    ("Phase3_Peripherals:Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm", "conn_fpc_fh34srj_10p.step", lambda: build_hirose_fh34(10, "FH34SRJ_10S")),
-    ("Phase3_Peripherals:Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm", "conn_fpc_fh34srj_6p.step", lambda: build_hirose_fh34(6, "FH34SRJ_6S")),
-    ("Phase3_Peripherals:TE_1-1734248-5_1x15_P1.0mm", "conn_ffc_te_1_1734248_5_15p.step", build_te_ffc_15p),
+    ("Peripherals:Hirose_FH34S-34S-0.5SH_1x34_P0.5mm", "conn_fpc_fh34s_34p.step", lambda: build_hirose_fh34(34, "FH34S_34S")),
+    ("Peripherals:Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm", "conn_fpc_fh34srj_10p.step", lambda: build_hirose_fh34(10, "FH34SRJ_10S")),
+    ("Peripherals:Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm", "conn_fpc_fh34srj_6p.step", lambda: build_hirose_fh34(6, "FH34SRJ_6S")),
+    ("Peripherals:TE_1-1734248-5_1x15_P1.0mm", "conn_ffc_te_1_1734248_5_15p.step", build_te_ffc_15p),
     ("Connector_USB:USB_C_Receptacle_Amphenol_12401610E4-2A", "conn_usb_c_12401610e4_2a.step", build_usb_c_amphenol),
-    ("Phase1_Memory:DM3ATSFPEJM5", "conn_microsd_dm3at_sf_pejm5.step", build_microsd_dm3at),
+    ("Memory:DM3ATSFPEJM5", "conn_microsd_dm3at_sf_pejm5.step", build_microsd_dm3at),
     ("Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical", "conn_jst_xh_b4b_4p.step", build_jst_xh_4p),
     ("Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD", "conn_hdr_2x05_1p27_smd.step", build_pinheader_2x05_smd),
     ("Connector_PinHeader_1.27mm:PinHeader_1x05_P1.27mm_Vertical", "conn_hdr_1x05_1p27_tht.step", build_pinheader_1x05_tht),

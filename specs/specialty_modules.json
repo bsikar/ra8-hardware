@@ -1,7 +1,7 @@
 {
   "schema_version": "1.1.0",
   "issue": "RA8HW-76",
-  "phase": "phase0",
+  "stage": "architecture_spec",
   "updated_date": "2026-12-14",
   "purchasing_authorized": false,
   "modules": {
@@ -410,7 +410,7 @@
           "aptX",
           "aptX-HD"
         ],
-        "at_command_set_gap": "AT+A2DPCFG in AT Command Set V1.0.1 exposes AAC/APTX/APTX-LL/APTX-HD/APTX-AD/LDAC but does not yet list an aptX Lossless toggle bit; confirm licensed firmware build with Feasycom (or evaluate FSC-BT1038A) before Phase 4/5"
+        "at_command_set_gap": "AT+A2DPCFG in AT Command Set V1.0.1 exposes AAC/APTX/APTX-LL/APTX-HD/APTX-AD/LDAC but does not yet list an aptX Lossless toggle bit; confirm licensed firmware build with Feasycom (or evaluate FSC-BT1038A) before Audio/5"
       },
       "dnp_bypass_fallback": {
         "trigger": "If omitted (DigiKey-only BOM or lead-time issue)",
@@ -459,7 +459,7 @@
         "implication": "Raw Bayer sensors (IMX219, RPi Cam 3 IMX708) require CPU software demosaic/AE/AWB (Simple ISP) and NDA Sony PDAF init tables; OV5640 onboard ISP is architecturally optimal for bare-metal/RTOS RA8P1.",
         "alternatives_evaluated": [
           "Leopard Imaging LI-OV5640-MIPI-AF ($60 DK 2289-LI-OV5640-MIPI-AF-ND, AF OV5640, rejected due to 24-pin FPC + 4 separate rails + no onboard osc)",
-          "Digilent Pcam 5C (OV5640, $55 DK 1286-1208-ND, earlier baseline replaced in Milestone 2 by Raspberry Pi Camera Module 3 SC1223 $25.00)",
+          "Digilent Pcam 5C (OV5640, $55 DK 1286-1208-ND, earlier baseline replaced with Raspberry Pi Camera Module 3 SC1223 $25.00)",
           "3rd-party 15-pin OV5640 AF modules (rejected as primary due to zero DigiKey/Mouser qty-1 stock and missing schematics; J3 pinout compatible)"
         ],
         "focus_note": "RPi Camera Module 3 (SC1223, Sony IMX708) features integrated VCM closed-loop autofocus (DW9807 @ 0x0C on IIC1_CAM), f/1.8 66 deg HFoV lens, and PDAF."

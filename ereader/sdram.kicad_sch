@@ -675,7 +675,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase1_Memory:IS42S16320F-6BLI"
+		(symbol "Memory:IS42S16320F-6BLI"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -701,7 +701,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Phase1_Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"
+			(property "Footprint" "Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1863,7 +1863,7 @@
 		(uuid "802bc247-b039-555e-ab11-eba8d0bf8554")
 	)
 	(symbol
-		(lib_id "Phase1_Memory:IS42S16320F-6BLI")
+		(lib_id "Memory:IS42S16320F-6BLI")
 		(at 71.12 50.80 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -1879,7 +1879,7 @@
 			(at 71.12 41.91 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Phase1_Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"
+		(property "Footprint" "Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"
 			(at 71.12 50.80 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -2346,7 +2346,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:IS42S16320F-6BLI")
+		(lib_id "Memory:IS42S16320F-6BLI")
 		(at 177.80 50.80 0)
 		(unit 2)
 		(exclude_from_sim no)
@@ -2362,7 +2362,7 @@
 			(at 177.80 41.91 0)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Footprint" "Phase1_Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"
+		(property "Footprint" "Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"
 			(at 177.80 50.80 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -3356,7 +3356,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase1_Memory:IS42S16320F-6BLI")
+		(lib_id "Memory:IS42S16320F-6BLI")
 		(at 71.12 167.64 0)
 		(unit 3)
 		(exclude_from_sim no)
@@ -3366,7 +3366,7 @@
 		(uuid "bc196ffe-688a-53c8-89b3-75da2a338897")
 		(property "Reference" "U100" (at 71.12 156.21 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "IS42S16320F-6BLI" (at 71.12 158.75 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Phase1_Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm" (at 71.12 167.64 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm" (at 71.12 167.64 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.issi.com/WW/pdf/42-45R-S-86400F-16320F.pdf" (at 71.12 167.64 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "ISSI" (at 71.12 167.64 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "IS42S16320F-6BLI" (at 71.12 167.64 0) (hide yes) (effects (font (size 1.27 1.27))))

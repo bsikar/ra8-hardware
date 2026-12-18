@@ -1224,7 +1224,7 @@
 		)
 			(embedded_fonts no)
 		)
-		(symbol "Phase3_Peripherals:FH34SRJ-10S-0.5SH(50)"
+		(symbol "Peripherals:FH34SRJ-10S-0.5SH(50)"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1232,7 +1232,7 @@
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J" (at 0 19.05 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 			(property "Value" "FH34SRJ-10S-0.5SH(50)" (at 0 16.51 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-			(property "Footprint" "Phase3_Peripherals:Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm" (at 0 -15.24 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "Peripherals:Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm" (at 0 -15.24 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(property "Datasheet" "https://www.hirose.com/product/p/CL0580-1240-9-50" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(property "Description" "Hirose FH34SRJ-10S-0.5SH(50) 10-pin 0.5mm pitch FPC connector for TT21100 Touch" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
@@ -1343,7 +1343,7 @@
 				)
 			)
 		)
-		(symbol "Phase3_Peripherals:FH34SRJ-6S-0.5SH(50)"
+		(symbol "Peripherals:FH34SRJ-6S-0.5SH(50)"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1351,7 +1351,7 @@
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J" (at 0 13.97 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
 			(property "Value" "FH34SRJ-6S-0.5SH(50)" (at 0 11.43 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-			(property "Footprint" "Phase3_Peripherals:Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm" (at 0 -10.16 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+			(property "Footprint" "Peripherals:Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm" (at 0 -10.16 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(property "Datasheet" "https://www.hirose.com/product/p/CL0580-1236-1-50" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(property "Description" "Hirose FH34SRJ-6S-0.5SH(50) 6-pin 0.5mm pitch FPC connector for ED060KHE Frontlight" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 			(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
@@ -1422,7 +1422,7 @@
 				)
 			)
 		)
-		(symbol "Phase3_Peripherals:SN74AXC1T45DBVR"
+		(symbol "Peripherals:SN74AXC1T45DBVR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -1501,7 +1501,7 @@
 				)
 			)
 		)
-		(symbol "Phase3_Peripherals:TPS22950CDDCR"
+		(symbol "Peripherals:TPS22950CDDCR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2169,7 +2169,7 @@
 		(uuid "ed1e36d6-3998-5013-b888-f6c1b50a2e6c")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TPS22950CDDCR")
+		(lib_id "Peripherals:TPS22950CDDCR")
 		(at 81.2800 99.0600 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2357,7 +2357,7 @@
 		(uuid "66a6b635-30ad-556b-9899-f9cfc221381b")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:TPS22950CDDCR")
+		(lib_id "Peripherals:TPS22950CDDCR")
 		(at 81.2800 152.4000 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2849,7 +2849,7 @@
 		(uuid "25daf1e7-d09f-55f7-a061-638ea5db18ac")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:SN74AXC1T45DBVR")
+		(lib_id "Peripherals:SN74AXC1T45DBVR")
 		(at 226.0600 154.9400 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2998,7 +2998,7 @@
 		(property "Datasheet" "" (at 246.3800 160.0200 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:SN74AXC1T45DBVR")
+		(lib_id "Peripherals:SN74AXC1T45DBVR")
 		(at 226.0600 200.6600 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -3199,7 +3199,7 @@
 		(uuid "0c2c3083-9c5a-597f-b7c4-013a1f3f7578")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:FH34SRJ-10S-0.5SH(50)")
+		(lib_id "Peripherals:FH34SRJ-10S-0.5SH(50)")
 		(at 375.9200 104.1400 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -3209,7 +3209,7 @@
 		(uuid "73919af0-984b-50e6-b391-e9f2e549cbb6")
 		(property "Reference" "J301" (at 375.9200 82.5500 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "FH34SRJ-10S-0.5SH(50)" (at 375.9200 85.0900 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Phase3_Peripherals:Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm" (at 375.9200 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Peripherals:Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm" (at 375.9200 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.hirose.com/" (at 375.9200 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 375.9200 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "FH34SRJ-10S-0.5SH(50)" (at 375.9200 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
@@ -3897,7 +3897,7 @@
 		(uuid "971c8504-cb34-556a-9255-8073b7b68617")
 	)
 	(symbol
-		(lib_id "Phase3_Peripherals:FH34SRJ-6S-0.5SH(50)")
+		(lib_id "Peripherals:FH34SRJ-6S-0.5SH(50)")
 		(at 243.8400 269.2400 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -3907,7 +3907,7 @@
 		(uuid "e0f22c70-fe26-5913-a710-6960c86dc21a")
 		(property "Reference" "J302" (at 243.8400 252.7300 0) (effects (font (size 1.27 1.27))))
 		(property "Value" "FH34SRJ-6S-0.5SH(50)" (at 243.8400 255.2700 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "Phase3_Peripherals:Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm" (at 243.8400 269.2400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "Peripherals:Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm" (at 243.8400 269.2400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.hirose.com/" (at 243.8400 269.2400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 243.8400 269.2400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "FH34SRJ-6S-0.5SH(50)" (at 243.8400 269.2400 0) (hide yes) (effects (font (size 1.27 1.27))))

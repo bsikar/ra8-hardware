@@ -1,6 +1,6 @@
-# Phase 0 Adversarial Audit & Trade Study: Power, Wet-Port, Gauge, Thermals & Verification (`RA8HW-77`)
+# Adversarial Audit & Trade Study: Power, Wet-Port, Gauge, Thermals & Verification (`RA8HW-77`)
 
-- **Document ID / Issue:** `RA8HW-77` (Phase 0 Adversarial Audit)
+- **Document ID / Issue:** `RA8HW-77` (Adversarial Audit)
 - **Date:** 2026-12-15
 - **Author:** `audit-power`
 - **Status:** Complete — All findings reconciled in [`rev1_requirements_and_power_budget.md`](rev1_requirements_and_power_budget.md), [`specs/power_budget.json`](../../specs/power_budget.json), [`scripts/check_power_budget.py`](../../scripts/check_power_budget.py), and [`sim/run_all.py`](../../sim/run_all.py). (**NO PURCHASING**, **NO KiCad EDITS**.)

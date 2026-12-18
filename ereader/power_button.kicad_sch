@@ -885,7 +885,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase2_Power:TPS3700DDCR"
+		(symbol "Power:TPS3700DDCR"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -929,7 +929,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase2_Power:LTC2954ITS8-1"
+		(symbol "Power:LTC2954ITS8-1"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
@@ -2322,7 +2322,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase2_Power:TPS3700DDCR")
+		(lib_id "Power:TPS3700DDCR")
 		(at 106.680 203.200 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -2930,7 +2930,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase2_Power:LTC2954ITS8-1")
+		(lib_id "Power:LTC2954ITS8-1")
 		(at 287.020 86.360 0)
 		(unit 1)
 		(exclude_from_sim no)

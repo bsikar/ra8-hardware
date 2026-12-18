@@ -1,7 +1,7 @@
-# Phase 0 Specialty Modules, USB-C Hub & Headphone Amp Interface Lock (`RA8HW-76` Audited)
+# Specialty Modules, USB-C Hub & Headphone Amp Interface Lock (`RA8HW-76` Audited)
 
-**Status:** Audited Phase 0 paper verification & electrical interface lock (NO purchasing executed; ordering deferred to Phase 5 / `RA8HW-98`).
-**Audit Trade Study:** [`docs/phase0/audit_modules_and_audio.md`](./audit_modules_and_audio.md)
+**Status:** Audited paper verification & electrical interface lock (NO purchasing executed; ordering deferred to Rev 1 / `RA8HW-98`).
+**Audit Trade Study:** [`docs/architecture/audit_modules_and_audio.md`](./audit_modules_and_audio.md)
 **Machine-Readable Spec:** [`specs/specialty_modules.json`](../../specs/specialty_modules.json)
 **Date:** 2026-12-14  
 

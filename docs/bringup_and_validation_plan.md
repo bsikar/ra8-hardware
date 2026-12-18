@@ -1,8 +1,8 @@
-# Phase 5 Bring-Up & Validation Plan (`RA8HW-98`)
+# Rev 1 Bring-Up & Validation Plan (`RA8HW-98`)
 
 - **Project:** RA8P1 Direct-Drive E-Reader & Portable/Desktop DAC/Amp (`ereader_rev1`)
-- **Epic / Task:** `RA8HW-75` / `RA8HW-98`
-- **Procurement Gate:** **`purchasing_authorized: false`** — *Zero parts, PCBs, or specialty modules may be purchased until all Phase 5 sign-off gates (`check_full_board.py`, DRC `0` shorts/courtyard overlaps, and explicit user authorization) are complete.*
+- **Tracked Work:** `RA8HW-75` / `RA8HW-98`
+- **Procurement Gate:** **`purchasing_authorized: false`** — *Zero parts, PCBs, or specialty modules may be purchased until all Rev 1 sign-off gates (`check_full_board.py`, DRC `0` shorts/courtyard overlaps, and explicit user authorization) are complete.*
 
 ---
 
@@ -83,7 +83,7 @@
 ### Stage 7 — Audio Digital, Quiet `±5V0_AUDIO` Rails & Headphone DC-Fault Guard
 1. Enable `AUDIO_DIG_EN` & `XU_CORE_EN` (`+0V9_XU316` `0.90 V` + `+3V3_AUDIO_DIG` `3.30 V`); verify `Y401` (`45.1584 MHz`) / `Y402` (`49.152 MHz`) clock switching and `ES9039Q2M` (`0x48`) register readback.
 2. **Pre-DAC/Amp Rail Verification (`±5V5_AUDIO_PRE` / `±5V0_AUDIO`):**
-   - Check `U418` (`+5V5_AUDIO_PRE`) and `U419` (`TPS63710DRRR` `-5V5_AUDIO_PRE`) **under load** before enabling `U420`/`U421` (`LT3042`/`LT3094`); note the Phase 4 ECO audit item (`TPS63710` `D_max = 70%` duty margin at `VIN = +5.5 V` -> `-5.5 V` — verify `-5V5_AUDIO_PRE` dropout margin under `140 mA` load and confirm `-5V0_AUDIO` stays `-5.00 V ± 0.05 V`).
+   - Check `U418` (`+5V5_AUDIO_PRE`) and `U419` (`TPS63710DRRR` `-5V5_AUDIO_PRE`) **under load** before enabling `U420`/`U421` (`LT3042`/`LT3094`); note the Audio ECO audit item (`TPS63710` `D_max = 70%` duty margin at `VIN = +5.5 V` -> `-5.5 V` — verify `-5V5_AUDIO_PRE` dropout margin under `140 mA` load and confirm `-5V0_AUDIO` stays `-5.00 V ± 0.05 V`).
 3. **4-Leg DC Fault Guard (`U441`/`U442` `LM339` & `K400..K403` `G6K-2F-Y`):**
    - With no headphones plugged in, inject `+1.5 V` / `-1.5 V` test fault at amp output node and confirm `AUDIO_FAULT_N` trips `< 10 ms` and opens `K400..K403` relays before connecting `3.5 mm` (`J401`) or `4.4 mm` (`J402`) loads.
 4. **Desktop Balanced Mode (`±8.5 V / ±12.0 V` via `LT8582`):** Verify `AUDIO_DESK_EN` is interlocked with `PD_PWR_GOOD` (`>= 9 V / 15 V` PD profile).

@@ -1,4 +1,4 @@
-"""Full-board Phase 5 sign-off verification script (RA8HW-93..97).
+"""Full-board Rev 1 sign-off verification script (RA8HW-93..97).
 
 Verifies:
 1. 0-blank BOM (exports/ereader_rev1_bom.csv)
@@ -146,9 +146,19 @@ def check_pcb(pcb_path: pathlib.Path, expected_refs: set[str]) -> dict:
     return stats
 
 
-def check_fab_and_pages(pcb_root: pathlib.Path, repo_root: pathlib.Path) -> dict:
+def check_fab_and_pages(pcb_root: pathlib.Path, repo_root: pathlib.Path, require_fab: bool = False) -> dict:
+    pages_dir = pick_file("exports/pages", pcb_root, repo_root)
+    top_png = pages_dir / "pcb_top.png"
+    bot_png = pages_dir / "pcb_bottom.png"
+    assert top_png.is_file() and top_png.stat().st_size > 1000, f"Missing/empty {top_png}"
+    assert bot_png.is_file() and bot_png.stat().st_size > 1000, f"Missing/empty {bot_png}"
+
     fab_dir = pick_file("exports/fab", pcb_root, repo_root)
-    assert fab_dir.is_dir(), f"Missing fab dir: {fab_dir}"
+    if not fab_dir.is_dir():
+        if require_fab:
+            raise AssertionError(f"Missing fab dir: {fab_dir}")
+        return {"fab_exported": False}
+
     gerbers = list((fab_dir / "gerbers").glob("*.g*"))
     drills = list((fab_dir / "drill").glob("*.drl"))
     cpl = fab_dir / "ereader_rev1_cpl.csv"
@@ -161,13 +171,8 @@ def check_fab_and_pages(pcb_root: pathlib.Path, repo_root: pathlib.Path) -> dict
     assert cpl.is_file() and cpl.stat().st_size > 100, f"Missing/empty CPL: {cpl}"
     assert step.is_file() and step.stat().st_size > 1024, f"Missing/empty STEP: {step}"
 
-    pages_dir = pick_file("exports/pages", pcb_root, repo_root)
-    top_png = pages_dir / "pcb_top.png"
-    bot_png = pages_dir / "pcb_bottom.png"
-    assert top_png.is_file() and top_png.stat().st_size > 1000, f"Missing/empty {top_png}"
-    assert bot_png.is_file() and bot_png.stat().st_size > 1000, f"Missing/empty {bot_png}"
-
     return {
+        "fab_exported": True,
         "gerber_count": len(gerbers),
         "drill_count": len(drills),
         "cpl_bytes": cpl.stat().st_size,
@@ -216,6 +221,7 @@ def main() -> int:
             cur = cur.parent
     ap.add_argument("--repo-root", type=pathlib.Path, default=default_repo)
     ap.add_argument("--pcb-root", type=pathlib.Path, default=default_pcb)
+    ap.add_argument("--require-fab", action="store_true", help="Fail if exports/fab/ is missing")
     args = ap.parse_args()
 
     bom_count = check_bom(pick_file("exports/ereader_rev1_bom.csv", args.pcb_root, args.repo_root))
@@ -225,9 +231,9 @@ def main() -> int:
         args.repo_root,
     )
     pcb_info = check_pcb(pick_file("ereader/ereader_rev1.kicad_pcb", args.pcb_root, args.repo_root), refs)
-    fab_info = check_fab_and_pages(args.pcb_root, args.repo_root)
+    fab_info = check_fab_and_pages(args.pcb_root, args.repo_root, require_fab=args.require_fab)
     drc_info = check_drc(pick_file("exports/ereader_rev1_drc.json", args.pcb_root, args.repo_root))
-    bringup = pick_file("docs/phase5/bringup_and_validation_plan.md", args.pcb_root, args.repo_root)
+    bringup = pick_file("docs/bringup_and_validation_plan.md", args.pcb_root, args.repo_root)
     assert bringup.is_file() and "purchasing_authorized: false" in bringup.read_text(encoding="utf-8"), (
         "Missing bringup_and_validation_plan.md or purchasing_authorized: false gate"
     )

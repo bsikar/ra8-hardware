@@ -1,6 +1,6 @@
 (footprint "TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm"
 	(version 20241229)
-	(generator "phase3_gen")
+	(generator "ra8_pcb")
 	(layer "F.Cu")
 	(descr "TI DTS0008A 8-pin SOT-5X3 2.1x1.9mm P0.5mm optical sensor package (OPT4001DTSR)")
 	(tags "TI DTS0008A SOT5X3 OPT4001 0.5mm")

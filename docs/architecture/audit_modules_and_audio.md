@@ -1,8 +1,8 @@
-# Phase 0 Adversarial Audit & Trade Study: Specialty Modules, USB-C Hub & Headphone Amp (`RA8HW-76` / Audio / USB)
+# Adversarial Audit & Trade Study: Specialty Modules, USB-C Hub & Headphone Amp (`RA8HW-76` / Audio / USB)
 
 - **Role:** `audit-modules` (Adversarial Auditor & Upgrader — Design Only, **NO PURCHASING**, **NO KiCad EDITS**)
 - **Date:** 2026-12-14
-- **Updated Contracts:** [`docs/phase0/specialty_modules.md`](./specialty_modules.md) and [`specs/specialty_modules.json`](../../specs/specialty_modules.json)
+- **Updated Contracts:** [`docs/architecture/specialty_modules.md`](./specialty_modules.md) and [`specs/specialty_modules.json`](../../specs/specialty_modules.json)
 - **Cross-Team Consumers:** `@audit-power` (`RA8HW-77`), `@audit-pinmux` (`RA8HW-78`), `@audit-verifier`
 
 ---

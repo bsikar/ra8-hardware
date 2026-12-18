@@ -2,12 +2,12 @@
 
 An open-hardware pocket **6" E-Ink E-Reader**, **studio-grade DAC & balanced headphone amplifier**, and **12 MP autofocus point-and-shoot camera** — housed inside a bead-blasted **satin silver aluminum frame** with a **crystal-clear rear window** showcasing the gold-plated 8-layer circuit board inside.
 
-> **Project Status (`purchasing_authorized: false`):** All **22 schematic sheets** (`0` ERC errors/warnings), **13 Ngspice analog/power/safety simulations**, **V2.7 CNC enclosure** (`0.0000 mm³` collisions), and **8-layer Floorplan V4 PCB** checks are verified in this repository. Do not purchase components until the final fabrication signoff PR merges.
+> **Project Status (`purchasing_authorized: false`):** All **22 KiCad 10 schematic sheets** (`0` ERC errors/warnings), **13 Ngspice analog/power/safety simulations**, and the **CNC aluminum/PMMA enclosure** (`0.0000 mm³` interference) are verified in this repository. The **8-layer PCB** currently passes KiCad 10 DRC with **`0` DRC errors**, **`0` schematic parity issues**, and **`0` blind/buried vias** (`69` unconnected nets remain — board routing is still in progress). Do not purchase parts or submit fabrication orders until routing finishes (`0` unconnected) and signoff is complete.
 
 | Front 3/4 — Satin Silver Al-6061 & 6" E-Ink | Rear — Questyle-Style Clear PMMA Showcase & Camera |
 | :---: | :---: |
 | ![Hero Front 3/4](exports/renders/hero_front_34.png) | ![Hero Rear Camera & Flash](exports/renders/hero_rear_camera_flash.png) |
-| **Internal Cutaway — 2S Battery, V2.7 Frame & 8-Layer PCB** | **Top Circuit Board (`F.Cu`) — Floorplan V4** |
+| **Internal Cutaway — 2S Battery, Aluminum Frame & 8-Layer PCB** | **Top Circuit Board (`F.Cu`)** |
 | ![Enclosure Cutaway](exports/renders/enclosure_cutaway.png) | ![PCB Top Render](exports/pages/pcb_top.png) |
 
 ---
@@ -26,7 +26,7 @@ If you don't normally read datasheets or circuit specs, here is what every major
 | **Lossless Wireless** | **ESP32-C6** (Wi-Fi 6 + BLE) + **Qualcomm QCC5181** (`FSC-BT1058`: **LDAC, aptX Lossless, LE Audio**) | Fast Wi-Fi library sync without slow, bloated OS background apps, plus wireless CD/hi-res Bluetooth streaming. |
 | **Main Brain** | **Renesas RA8P1** (`1 GHz` Arm Cortex-M85 + M33) + `64 MiB` SDRAM + `64 MiB` Flash | Fast microcontroller instead of a power-hungry phone processor: turns on almost instantly and stretches battery life instead of draining overnight. |
 | **Point-and-Shoot Camera & Controls** | **12 MP autofocus camera** (`RPi Camera Module 3 / IMX708`) + **LED flash** + **side shutter button** + **side microSD door** | Embedded rear camera in a chamfered anodized pill on the top-left back, quick-access phone-style side microSD card tray, and crisp tactile page-turn & volume buttons. |
-| **Clear-Back CNC Case (`V2.7`)** | Bead-blasted **6061-T6 Aluminum** + **crystal-clear PMMA back window** + **bottom polycarbonate wireless crown** | Tough metal perimeter with exposed flush top screws, clear rear window showing the routed electronics inside, and a plastic bottom wireless window (where your hand holds the top-edge clean) so Wi-Fi and Bluetooth signals escape without getting blocked by metal. |
+| **Clear-Back CNC Case** | Bead-blasted **6061-T6 Aluminum** + **crystal-clear PMMA back window** + **bottom polycarbonate wireless crown** | Tough metal perimeter with exposed flush top screws, clear rear window showing the routed electronics inside, and a plastic bottom wireless window (where your hand holds the top-edge clean) so Wi-Fi and Bluetooth signals escape without getting blocked by metal. |
 
 ---
 
@@ -56,7 +56,7 @@ Unlike mass-produced consumer hardware, building **one** flagship custom mixed-s
 - **8-Layer PCB Fabrication, Double-Sided Assembly Setup & CNC Metal/Acrylic Case:** **`$264.50`** amortized (`$495.00` first-proto MOQ outlay for 5 bare boards / 2 assembled)
 - **Total:** **`$1,012.10`** amortized unit cost (**`$1,242.60`** first prototype cash outlay)
 
-Every engineering justification, component comparison, SPICE derivation, thermal analysis, test-point map (`TP1–TP406`), and staged bring-up guide lives in the cumulative Typst Engineering Manual: [`docs/ereader_rev1_design_doc.pdf`](docs/ereader_rev1_design_doc.pdf).
+Every engineering justification, component comparison, SPICE derivation, thermal analysis, test-point map (`TP1–TP406`), and staged bring-up guide lives in the [`ereader_rev1_design_doc.pdf`](docs/ereader_rev1_design_doc.pdf) Engineering Reference Manual and [`ereader_rev1_engineering_primer.pdf`](docs/ereader_rev1_engineering_primer.pdf) Engineering Primer.
 
 ---
 
@@ -75,28 +75,21 @@ Every engineering justification, component comparison, SPICE derivation, thermal
 
 ### Repository Map
 - `ereader/` — KiCad 10 project, `22`-sheet schematic, and 8-layer PCB (`ereader_rev1.kicad_pcb`, `ereader_rev1.kicad_dru`).
-- `docs/` — Cumulative Engineering Reference Manual ([`ereader_rev1_design_doc.pdf`](docs/ereader_rev1_design_doc.pdf)), Phase 0 trade studies (`docs/phase0/`), bring-up plan (`docs/phase5/`), and pinout authority (`docs/reference/`).
-- `mechanical/` — Build123d parametric V2.7 CNC CAD (`build_enclosure.py`), STEP/STL parts (`mechanical/exports/`), and Cycles + OIDN studio scripts (`render_enclosure_studio.py`, `render_pcb_studio.py`).
-- `exports/` — Schematic PDF (`ereader_rev1.pdf`), BOM CSV, XML netlist, DRC/ERC JSONs, fabrication outputs (`exports/fab/`), rendered PNGs (`exports/pages/`, `exports/renders/`).
-- `scripts/` — All verification scripts (`check_*.py`, `check_full_board.py`), C11/Win32 multithreaded PathFinder PCB router (`route_pcb.py`, `astar_pf_native.c`, `astar_pf_native.py`), BOM reconciler (`reconcile_bom.py`), and Typst figure generator (`gen_doc_figures.py`).
+- `docs/` — Engineering Reference Manual ([`ereader_rev1_design_doc.pdf`](docs/ereader_rev1_design_doc.pdf)), First-Principles Engineering Primer ([`ereader_rev1_engineering_primer.pdf`](docs/ereader_rev1_engineering_primer.pdf)), architecture & trade studies (`docs/architecture/`), bring-up plan ([`bringup_and_validation_plan.md`](docs/bringup_and_validation_plan.md)), and pinout authority (`docs/reference/`).
+- `mechanical/` — Build123d parametric CNC CAD (`build_enclosure.py`), STEP/STL parts (`mechanical/exports/`), and Cycles + OIDN studio scripts (`render_enclosure_studio.py`, `render_pcb_studio.py`).
+- `exports/` — Schematic PDF (`ereader_rev1.pdf`), BOM CSV, XML netlist, DRC/ERC JSONs, and rendered PNGs (`exports/pages/`, `exports/renders/`).
+- `scripts/` — All verification scripts (`check_*.py`, `check_full_board.py`), C11/Win32 multithreaded PathFinder PCB router (`route_pcb.py`, `astar_pf_native.c`, `astar_pf_native.py`), BOM reconciler, and Typst figure generator (`gen_doc_figures.py`).
 - `sim/` — Complete **13-bench** `ngspice` analog, PD/wet-port, EPD, DAC LPF, noise/SNR, DC guard, OC latch, and mic bias regression suite (`python sim/run_all.py`).
-
-### Stacked PR Architecture (`#1 → #2 → #3 → #4 → #6`)
-- **`PR #1`** (`ra8hw-79-mcu-core -> main`) — Phase 1: `RA8P1` MCU core, SWD, clocks, 16-bit SDRAM & Octal-DDR NOR
-- **`PR #2`** (`epic/phase2-power-usb-battery -> #1`) — Phase 2: 2S LiPo charger/gauge, dual blind-plug USB-C PD & wet-port protection
-- **`PR #3`** (`epic/phase3-display-wireless-camera-ui -> #2`) — Phase 3: 6" E-Ink HV + `I_off` isolation, Wi-Fi 6/BLE (`ESP32-C6`), `IMX708` camera & UI
-- **`PR #4`** (`epic/phase4-audiophile-dac-bt-amp -> #3`) — Phase 4: `ES9039Q2M` DAC, `XU316` USB audio, `QCC5181` BT, `OPA1656` + `8× BUF634A` amp & safety
-- **`PR #6`** (`epic/phase6-v25-enclosure-blender-wip -> #4`) — Phase 5 + 6: Routed 8-layer Floorplan V4 PCB, fabrication outputs, V2.7 CNC case, Blender Cycles renders & final Rev 1 manual
 
 ### Reproducible Verification Suite
 ```sh
 python scripts/check_power_budget.py
 python scripts/check_pinmux.py
 python scripts/check_mcu_core.py
-python scripts/check_phase1_memory.py
-python scripts/check_phase2_power.py
-python scripts/check_phase3_peripherals.py
-python scripts/check_phase4_audio.py
+python scripts/check_memory.py
+python scripts/check_power.py
+python scripts/check_peripherals.py
+python scripts/check_audio.py
 python scripts/check_full_board.py
 python sim/run_all.py
 ```

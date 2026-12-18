@@ -151,10 +151,10 @@ def run_ngspice_wrdata(ngspice_bin: str, netlist: str, dat_names: list[str]) -> 
 
 
 # ============================================================================
-# 1. NGSPICE PLOT: Phase 2 Power Sequencing & Wet-Port High-Side Clamp
+# 1. NGSPICE PLOT: Power Sequencing & Wet-Port High-Side Clamp
 # ============================================================================
 def gen_sim_p2_power_rails(ngspice_bin: str) -> dict:
-    seq_cir = """* Phase 2 Power: 2S Sequencing, Pushbutton Latch, UVLO Cutoff & Active Discharge
+    seq_cir = """* Power: 2S Sequencing, Pushbutton Latch, UVLO Cutoff & Active Discharge
 .option reltol=1e-3 abstol=1e-9 vntol=1e-5 itl4=100
 V_VSYS vsys 0 PWL(0 0 2m 7.4 20m 7.4 60m 5.4 80m 5.4)
 R270 vsys ldo_en 100k
@@ -208,7 +208,7 @@ quit
 .end
 """
 
-    wet_cir = """* Phase 2 Power: SBU Liquid Detect + High-Side Vgs Clamp + Wired-OR BQ_CHG_CE_N
+    wet_cir = """* Power: SBU Liquid Detect + High-Side Vgs Clamp + Wired-OR BQ_CHG_CE_N
 .option reltol=1e-3 abstol=1e-9 itl4=100
 V_LDO ldo_3v3 0 3.30
 V_AON v33_aon 0 0.0
@@ -343,7 +343,7 @@ quit
 
 
 # ============================================================================
-# 2. NGSPICE PLOT: Phase 3 EPD HV PMIC, Frontlight Boost & PCA9306 I2C Clamp
+# 2. NGSPICE PLOT: Peripheral EPD HV PMIC, Frontlight Boost & PCA9306 I2C Clamp
 # ============================================================================
 def gen_sim_p3_epd_fl_i2c(ngspice_bin: str) -> dict:
     epd_cir = """* TPS651851 HV EPD Sequenced Ramp & Active Discharge
@@ -584,10 +584,10 @@ quit
 
 
 # ============================================================================
-# 3. NGSPICE PLOT: Phase 4 DAC I/V + LPF Bode Magnitude, Phase & Group Delay
+# 3. NGSPICE PLOT: Audio DAC I/V + LPF Bode Magnitude, Phase & Group Delay
 # ============================================================================
 def gen_sim_p4_dac_lpf_bode(ngspice_bin: str) -> dict:
-    cir = """* Phase 4 ES9039Q2M + OPA1612 I/V (200R||4.7nF) + Post-LPF (100R/15nF) + 22uF AC Coupling
+    cir = """* Audio ES9039Q2M + OPA1612 I/V (200R||4.7nF) + Post-LPF (100R/15nF) + 22uF AC Coupling
 .subckt OPA_BEH inp inn out vcc vee
 E1 n1 0 inp inn 3.16e6
 R1 n1 n2 100
@@ -725,7 +725,7 @@ quit
 
 
 # ============================================================================
-# 4. NGSPICE PLOT: Phase 4 Analog Stage .noise Spectral Density & Integrated SNR
+# 4. NGSPICE PLOT: Audio Analog Stage .noise Spectral Density & Integrated SNR
 # ============================================================================
 def gen_sim_p4_audio_noise_snr(ngspice_bin: str) -> dict:
     # Exact noise model at T = 300 K (27 C):
@@ -736,7 +736,7 @@ def gen_sim_p4_audio_noise_snr(ngspice_bin: str) -> dict:
     def make_noise_cir(include_opamp_noise: bool) -> str:
         rv_gain = "1.0" if include_opamp_noise else "0.0"
         ri_gain = "1.0" if include_opamp_noise else "0.0"
-        return f"""* Phase 4 ES9039Q2M + OPA1612 Differential I/V + Post-LPF Ngspice .noise Analysis
+        return f"""* Audio ES9039Q2M + OPA1612 Differential I/V + Post-LPF Ngspice .noise Analysis
 .temp 27
 .subckt OPA_NOISE inp inn out
 * Equivalent white voltage noise source (1.1 nV/rtHz -> 73.05 ohm thermal resistor)
@@ -878,11 +878,11 @@ quit
 
 
 # ============================================================================
-# 5. NGSPICE PLOT: Phase 4 LM339 DC-Guard Relay & 2x BUF634A Ballast Sharing
+# 5. NGSPICE PLOT: Audio LM339 DC-Guard Relay & 2x BUF634A Ballast Sharing
 # ============================================================================
 def gen_sim_p4_hp_amp_dc_guard(ngspice_bin: str) -> dict:
     def dc_cir(ac_amp: float, ac_freq: float, fault_v: float, t_end: str) -> str:
-        return f"""* Phase 4 Biased LM339 Window Detector + G6K-2F-Y Relay
+        return f"""* Audio Biased LM339 Window Detector + G6K-2F-Y Relay
 .model D_BAT54 D(Is=100n Rs=1.5 N=1.03 BV=30)
 V_5V0 p5v0 0 DC 5.0
 V_3V3 p3v3 0 DC 3.3
@@ -923,7 +923,7 @@ quit
 .end
 """
 
-    buf_cir = """* Phase 4 2x BUF634AIDR + 0.22 ohm Ballast Current Sharing @ 1.49 W/ch 32 ohm BTL
+    buf_cir = """* Audio 2x BUF634AIDR + 0.22 ohm Ballast Current Sharing @ 1.49 W/ch 32 ohm BTL
 .subckt OPA1656_BEH inp inn out
 E1 n1 0 inp inn 1e6
 R1 n1 n2 100
@@ -958,7 +958,7 @@ quit
 
     d_pos = run_ngspice_wrdata(ngspice_bin, dc_cir(4.0, 1000.0, 12.0, "110m"), ["dc.dat"])["dc.dat"]
     d_neg = run_ngspice_wrdata(ngspice_bin, dc_cir(4.0, 1000.0, -12.0, "110m"), ["dc.dat"])["dc.dat"]
-    # Run 20 Hz 10 Vpk bass for 410 ms and inspect steady-state 300..410 ms (matching bench_phase4_audio.py)
+    # Run 20 Hz 10 Vpk bass for 410 ms and inspect steady-state 300..410 ms (matching bench_audio.py)
     d_bass = run_ngspice_wrdata(ngspice_bin, dc_cir(10.0, 20.0, 0.0, "410m"), ["dc.dat"])["dc.dat"]
     d_buf = run_ngspice_wrdata(ngspice_bin, buf_cir, ["buf.dat"])["buf.dat"]
 
@@ -1278,7 +1278,7 @@ quit
 # 5D. NGSPICE PLOT: CTIA TRRS Mic Bias, TRS Short Safety, Tip_SW & RF-LPF
 # ============================================================================
 def gen_sim_p4_trrs_mic(ngspice_bin: str) -> dict:
-    cir = """* Phase 4.4 TRRS CTIA Mic Front-End + TRS Short Fault Safety + RF EMI LPF
+    cir = """* Microphone Front-End TRRS CTIA Mic Front-End + TRS Short Fault Safety + RF EMI LPF
 V_MBIAS mbias 0 DC 2.50
 R523 mbias hs_filt 2.2k
 R_ECM_DC hs_filt gnd_mic 2.2k
@@ -2667,7 +2667,7 @@ def main() -> int:
     plates_meta = gen_3d_plates()
 
     print("Generating 300-DPI dimensioned orthographic blueprints (V2.5 Enclosure & Detail Sheets)...")
-    # Keep pcb_dimensioned_drawing.png from existing run until Wave 2B (post-router) if flag set;
+    # Keep pcb_dimensioned_drawing.png from existing run until post-router if flag set;
     # here regenerate V2.5 enclosure + CAD detail + critical domains, preserving existing PCB blueprint metadata.
     pcb_bp_path = ASSETS_V2 / "pcb_dimensioned_drawing.png"
     blueprints_meta = {
@@ -2675,7 +2675,7 @@ def main() -> int:
             "file": str(pcb_bp_path.relative_to(REPO_ROOT)).replace("\\", "/"),
             "board_mm": [112.0, 154.0, 1.6],
             "stackup_code": "JLC08161H-3313",
-            "caption": "Dimensioned orthographic PCB blueprint (112.00 x 154.00 mm, R2.00 corners), mounting holes MH1-MH4, edge I/O datums, RF keepouts, Quiet SE Analog Bay, test-point map, and JLC08161H-3313 8-layer dielectric stackup (pending Wave 2B post-router refresh).",
+            "caption": "Dimensioned orthographic PCB blueprint (112.00 x 154.00 mm, R2.00 corners), mounting holes MH1-MH4, edge I/O datums, RF keepouts, Quiet SE Analog Bay, test-point map, and JLC08161H-3313 8-layer dielectric stackup (8-layer layout blueprint).",
         } if pcb_bp_path.is_file() else gen_pcb_dimensioned_drawing(),
         "enclosure_dimensioned_drawing": gen_enclosure_dimensioned_drawing(),
         "cad_detail_ports_buttons_optics": gen_cad_detail_ports_buttons_optics(),

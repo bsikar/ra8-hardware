@@ -1,7 +1,7 @@
-"""Standalone verification script for Phase 4 Audio schematics (RA8HW-74 / 90 / 91 / 92).
+"""Standalone verification script for Audio schematics (RA8HW-74 / 90 / 91 / 92).
 
 Usage:
-    python scripts/check_phase4_audio.py --root <path_to_p4_audio_root>
+    python scripts/check_audio.py --root <path_to_p4_audio_root>
 """
 
 from __future__ import annotations
@@ -117,18 +117,18 @@ def parse_symbol_props(block: str) -> dict[str, str]:
 
 def check_refdes(ref: str) -> None:
     m = re.match(r"^(#PWR|#FLG|MK|FB|TP|[UKQDCRLJVXY])(\d+)$", ref)
-    assert m, f"Invalid Phase 4 RefDes format: {ref!r}"
+    assert m, f"Invalid Audio RefDes format: {ref!r}"
     prefix, num_s = m.group(1), m.group(2)
     num = int(num_s)
-    assert prefix in REFDES_RANGES, f"Forbidden Phase 4 RefDes prefix: {ref!r}"
+    assert prefix in REFDES_RANGES, f"Forbidden Audio RefDes prefix: {ref!r}"
     lo, hi = REFDES_RANGES[prefix]
-    assert lo <= num <= hi, f"RefDes {ref!r} out of Phase 4 range [{lo}..{hi}]"
+    assert lo <= num <= hi, f"RefDes {ref!r} out of Audio range [{lo}..{hi}]"
 
 
 def resolve_footprint(fp: str, local_pretty: pathlib.Path, sys_fp_dir: pathlib.Path) -> pathlib.Path:
     assert ":" in fp and fp.strip() == fp, f"Malformed footprint {fp!r}"
     lib, name = fp.split(":", 1)
-    if lib == "Phase4_Audio":
+    if lib == "Audio":
         p = local_pretty / f"{name}.kicad_mod"
     elif lib == "Inductors":
         p = local_pretty.parent / "Inductors.pretty" / f"{name}.kicad_mod"
@@ -141,7 +141,7 @@ def resolve_footprint(fp: str, local_pretty: pathlib.Path, sys_fp_dir: pathlib.P
 def export_and_check_erc(kcli: str, sch_path: pathlib.Path, tmpdir: pathlib.Path) -> ET.Element:
     net_xml = tmpdir / f"net_{sch_path.stem}.xml"
     # When standalone (subsheet without ereader_rev1.kicad_sch), global upstream/cross-sheet
-    # #PWR symbols are driven by Phase 1/2/3 or sibling Phase 4 sheets when integrated.
+    # #PWR symbols are driven by MCU/power/peripheral or sibling Audio sheets when integrated.
     CROSS_SHEET_POWER_RAILS = {"GND", "+3V3_MCU", "+3V3_SYS", "+1V8_SYS", "+5V0_PERIPH", "VSYS", "+5V0_AUDIO", "-5V0_AUDIO"}
     txt = sch_path.read_text(encoding="utf-8")
     pwr_ref_to_val: dict[str, str] = {}
@@ -229,7 +229,7 @@ def build_net_maps(net_root: ET.Element) -> tuple[dict[str, set[str]], dict[tupl
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Verify Phase 4 Audio schematics & BOM/ERC/architecture.")
+    parser = argparse.ArgumentParser(description="Verify Audio schematics & BOM/ERC/architecture.")
     parser.add_argument(
         "--root",
         type=pathlib.Path,
@@ -239,8 +239,8 @@ def main() -> int:
     args = parser.parse_args()
     root = args.root.resolve()
 
-    local_sym = root / "libs" / "symbols" / "Phase4_Audio.kicad_sym"
-    local_pretty = root / "libs" / "footprints" / "Phase4_Audio.pretty"
+    local_sym = root / "libs" / "symbols" / "Audio.kicad_sym"
+    local_pretty = root / "libs" / "footprints" / "Audio.pretty"
     assert local_sym.exists(), f"Missing custom symbol library: {local_sym}"
     assert local_pretty.exists(), f"Missing custom footprint library: {local_pretty}"
 
@@ -462,7 +462,7 @@ def main() -> int:
         assert sig in dac_nets and sig in hp_nets, f"Cross-sheet signal {sig} missing between audio_dac_iv & audio_headphones"
 
     print(
-        f"PASS check_phase4_audio: {len(all_parts)} unique components verified across 3 A3 sheets, "
+        f"PASS check_audio: {len(all_parts)} unique components verified across 3 A3 sheets, "
         f"0 ERC errors, all footprints resolved, TCA9517A/FSC-BT1058/ES9039Q2M/OPA1612/OPA1622/OPA1656+8xBUF634A/G6K-2F-Y OK."
     )
     return 0

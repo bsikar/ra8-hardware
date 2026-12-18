@@ -1,6 +1,6 @@
 (footprint "Coilcraft_XGL4020_4.0x4.0mm"
 	(version 20241229)
-	(generator "phase4_fix")
+	(generator "ra8_pcb")
 	(layer "F.Cu")
 	(descr "Coilcraft XGL4020 4.0x4.0x2.1mm shielded molded power inductor")
 	(tags "Coilcraft XGL4020 inductor")

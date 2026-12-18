@@ -1,10 +1,10 @@
 # RA8HW-78 Adversarial Pinmux, GLCDC EPD & I2C Isolation Audit
 
-**Issue:** `RA8HW-78` (Phase 0 Adversarial Audit & Alternatives Pass)  
+**Issue:** `RA8HW-78` (Adversarial Audit & Alternatives Pass)  
 **Date:** 2026-12-15  
 **Target MCU:** Renesas `R7KA8P1KFLCAC#UC0` (`PLBG0289JA-A`, 289-LFBGA, pin-compatible with RA8D2)  
 **Authority Reference:** [`docs/reference/ra8p1_bga289_mipi.txt`](../reference/ra8p1_bga289_mipi.txt) (Table 1.17), `Renesas_RA8D2_MCU_Hardware_User_Manual.pdf` (`R01UH1065EJ0130`), and `E-Ink_ED060KHE_Display_Simplified_Specification.pdf`  
-**Updated Artifacts:** [`specs/ra8p1_pinmux.json`](../../specs/ra8p1_pinmux.json), [`docs/phase0/ra8p1_pinmux_and_clocks.md`](ra8p1_pinmux_and_clocks.md), [`scripts/check_pinmux.py`](../../scripts/check_pinmux.py)
+**Updated Artifacts:** [`specs/ra8p1_pinmux.json`](../../specs/ra8p1_pinmux.json), [`docs/architecture/ra8p1_pinmux_and_clocks.md`](ra8p1_pinmux_and_clocks.md), [`scripts/check_pinmux.py`](../../scripts/check_pinmux.py)
 
 ---
 

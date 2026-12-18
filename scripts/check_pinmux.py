@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate specs/ra8p1_pinmux.json against Renesas Table 1.17 and Phase 0 specs.
+"""Validate specs/ra8p1_pinmux.json against Renesas Table 1.17 and architecture specs.
 
 Parses docs/reference/ra8p1_bga289_mipi.txt directly (Sections 1, 2, and 3)
 and enforces:

@@ -336,7 +336,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:TPS62825DMQR"
+		(symbol "Audio:TPS62825DMQR"
 			(pin_names
 				(offset 0.508)
 			)
@@ -1002,7 +1002,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:TPS22950CDDCR"
+		(symbol "Audio:TPS22950CDDCR"
 			(pin_names
 				(offset 0.508)
 			)
@@ -1534,7 +1534,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:SN74LVC1G04DBVR"
+		(symbol "Audio:SN74LVC1G04DBVR"
 			(pin_names
 				(offset 0.508)
 			)
@@ -1678,7 +1678,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:NZ2520SDA_OSC"
+		(symbol "Audio:NZ2520SDA_OSC"
 			(pin_names
 				(offset 0.508)
 			)
@@ -1808,7 +1808,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:SN74CB3Q3253PWR"
+		(symbol "Audio:SN74CB3Q3253PWR"
 			(pin_names
 				(offset 0.508)
 			)
@@ -2430,7 +2430,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:XU316-1024-QF60B-C24"
+		(symbol "Audio:XU316-1024-QF60B-C24"
 			(pin_names
 				(offset 0.508)
 			)
@@ -2457,7 +2457,7 @@
 					(justify right)
 				)
 			)
-			(property "Footprint" "Phase4_Audio:QFN_F60B-C24_XMO"
+			(property "Footprint" "Audio:QFN_F60B-C24_XMO"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3802,7 +3802,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:W25Q64JVSSIQ"
+		(symbol "Audio:W25Q64JVSSIQ"
 			(pin_names
 				(offset 0.508)
 			)
@@ -3988,7 +3988,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:TPS7A2033PDBVR"
+		(symbol "Audio:TPS7A2033PDBVR"
 			(pin_names
 				(offset 0.508)
 			)
@@ -4132,7 +4132,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Phase4_Audio:FSC-BT1058"
+		(symbol "Audio:FSC-BT1058"
 			(pin_names
 				(offset 0.508)
 			)
@@ -4159,7 +4159,7 @@
 					(justify right)
 				)
 			)
-			(property "Footprint" "Phase4_Audio:FSC-BT1058"
+			(property "Footprint" "Audio:FSC-BT1058"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -8025,7 +8025,7 @@
 		(at 553.72 187.96)
 		(uuid "fabb8c9e-a390-564e-a59f-d621a315111e")
 	)
-	(text "PHASE 4.1 (RA8HW-90): DIGITAL AUDIO — XU316-1024-QF60B-C24 + FSC-BT1058 + TCA9517A + MCLK + MUX"
+	(text "DIGITAL AUDIO (RA8HW-90): — XU316-1024-QF60B-C24 + FSC-BT1058 + TCA9517A + MCLK + MUX"
 		(exclude_from_sim no)
 		(at 15.24 10.16 0)
 		(effects
@@ -8220,7 +8220,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase4_Audio:TPS62825DMQR")
+		(lib_id "Audio:TPS62825DMQR")
 		(at 78.74 48.26 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -9079,7 +9079,7 @@
 		(uuid "b2203eb7-57ea-592f-964c-e327d54db38a")
 	)
 	(symbol
-		(lib_id "Phase4_Audio:TPS22950CDDCR")
+		(lib_id "Audio:TPS22950CDDCR")
 		(at 53.34 132.08 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10357,7 +10357,7 @@
 		(uuid "7626bcb7-e5cb-5bbb-aa67-8f9a2e78c8e3")
 	)
 	(symbol
-		(lib_id "Phase4_Audio:SN74LVC1G04DBVR")
+		(lib_id "Audio:SN74LVC1G04DBVR")
 		(at 48.26 204.47 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10530,7 +10530,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase4_Audio:NZ2520SDA_OSC")
+		(lib_id "Audio:NZ2520SDA_OSC")
 		(at 114.3 204.47 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -10700,7 +10700,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase4_Audio:NZ2520SDA_OSC")
+		(lib_id "Audio:NZ2520SDA_OSC")
 		(at 114.3 243.84 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -11578,7 +11578,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase4_Audio:SN74CB3Q3253PWR")
+		(lib_id "Audio:SN74CB3Q3253PWR")
 		(at 124.46 314.96 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12131,7 +12131,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase4_Audio:SN74CB3Q3253PWR")
+		(lib_id "Audio:SN74CB3Q3253PWR")
 		(at 124.46 377.19 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12691,7 +12691,7 @@
 		(uuid "f3a62978-a306-5ba2-8eb1-2c43371a3971")
 	)
 	(symbol
-		(lib_id "Phase4_Audio:XU316-1024-QF60B-C24")
+		(lib_id "Audio:XU316-1024-QF60B-C24")
 		(at 302.26 134.62 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -12713,7 +12713,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "Phase4_Audio:QFN_F60B-C24_XMO"
+		(property "Footprint" "Audio:QFN_F60B-C24_XMO"
 			(at 302.26 134.62 0)
 			(effects
 				(font (size 1.27 1.27))
@@ -15074,7 +15074,7 @@
 		(uuid "f04ef2f4-05b5-5df8-8b74-f0c16b5e6a4f")
 	)
 	(symbol
-		(lib_id "Phase4_Audio:W25Q64JVSSIQ")
+		(lib_id "Audio:W25Q64JVSSIQ")
 		(at 342.9 344.17 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -15604,7 +15604,7 @@
 		(uuid "8cff2e44-edb8-5817-bf80-a03a81afe053")
 	)
 	(symbol
-		(lib_id "Phase4_Audio:TPS7A2033PDBVR")
+		(lib_id "Audio:TPS7A2033PDBVR")
 		(at 472.44 50.8 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16170,7 +16170,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Phase4_Audio:FSC-BT1058")
+		(lib_id "Audio:FSC-BT1058")
 		(at 533.4 160.02 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -16192,7 +16192,7 @@
 				(justify left top)
 			)
 		)
-		(property "Footprint" "Phase4_Audio:FSC-BT1058"
+		(property "Footprint" "Audio:FSC-BT1058"
 			(at 533.4 160.02 0)
 			(effects
 				(font (size 1.27 1.27))

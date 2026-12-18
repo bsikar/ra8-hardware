@@ -1,6 +1,6 @@
 (footprint "TI_VQFN-48-1EP_6x6mm_P0.4mm_EP4.2x4.2mm"
 	(version 20241229)
-	(generator "phase3_gen")
+	(generator "ra8_pcb")
 	(layer "F.Cu")
 	(descr "TI RSL0048A 48-VQFN 6x6mm P0.4mm EP 4.1x4.1mm (TPS651851RSLR)")
 	(tags "VQFN QFN 48 RSL0048A 0.4mm")

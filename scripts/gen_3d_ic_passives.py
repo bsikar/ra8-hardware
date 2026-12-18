@@ -1184,7 +1184,7 @@ def get_all_models() -> dict[str, tuple[str, callable]]:
         for x in (-3.2, -2.4, -1.6, 1.6, 2.4, 3.2)
         for y in (-3.2, -2.4, -1.6, -0.8, 0.0, 0.8, 1.6, 2.4, 3.2)
     ]
-    models["Phase1_Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"] = (
+    models["Memory:ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm"] = (
         "bga_54_8x13_p0p8.step",
         lambda: build_bga(
             "bga_54_8x13_p0p8",
@@ -1204,13 +1204,13 @@ def get_all_models() -> dict[str, tuple[str, callable]]:
     )
 
     # === 2. Optical ALS Sensor (1) ===
-    models["Phase3_Peripherals:TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm"] = (
+    models["Peripherals:TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm"] = (
         "sot_dts0008a_sot5x3_8_als.step",
         lambda: build_sot_als("sot_dts0008a_sot5x3_8_als"),
     )
 
     # === 3. Fine-pitch Leaded ICs: TSOP-II, SOIC, SO-4, TSSOP, MSOP, VSSOP, PowerPAK (12) ===
-    models["Phase1_Memory:SOP50P1176X120-86N"] = (
+    models["Memory:SOP50P1176X120-86N"] = (
         "tssop_tsop2_86_10x22.step",
         lambda: build_tsop2_86_instanced("tssop_tsop2_86_10x22"),
     )
@@ -1394,7 +1394,7 @@ def get_all_models() -> dict[str, tuple[str, callable]]:
     )
 
     # === 5. All QFN / DFN / WSON / VSON / LGA (18) ===
-    models["Phase4_Audio:QFN_F60B-C24_XMO"] = (
+    models["Audio:QFN_F60B-C24_XMO"] = (
         "qfn_60_7x7_p0p4_xmos.step",
         lambda: build_qfn_instanced(
             "qfn_60_7x7_p0p4_xmos",
@@ -1402,7 +1402,7 @@ def get_all_models() -> dict[str, tuple[str, callable]]:
             pad_len=0.42, pad_w=0.22, ep_size=(3.66, 3.66),
         ),
     )
-    models["Phase3_Peripherals:TI_VQFN-48-1EP_6x6mm_P0.4mm_EP4.2x4.2mm"] = (
+    models["Peripherals:TI_VQFN-48-1EP_6x6mm_P0.4mm_EP4.2x4.2mm"] = (
         "qfn_vqfn48_6x6_p0p4.step",
         lambda: build_qfn_instanced(
             "qfn_vqfn48_6x6_p0p4",

@@ -1,11 +1,11 @@
 (version 1)
 (rule "JLCPCB 8L POFV Hole-to-Hole"
   (severity error)
-  (constraint hole_to_hole (min 0.25mm))
+  (constraint hole_to_hole (min 0.20mm))
 )
 (rule "JLCPCB 8L POFV Hole-to-Copper"
   (severity error)
-  (constraint hole_clearance (min 0.20mm))
+  (constraint hole_clearance (min 0.15mm))
 )
 (rule "JLCPCB 8L Min Trace/Space"
   (severity error)

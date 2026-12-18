@@ -769,7 +769,8 @@ static int astar_pf_run_multi_core(
                     if (layer_blk) continue;
 
                     int32_t dv = dvn[vi_xy];
-                    if (allow_sharing || dv == 0 || dv == net_id) {
+                    int dv_conflict = (dv != 0 && !(dv == net_id && lv == net_id && dvc[vi_xy] <= 1));
+                    if (allow_sharing || !dv_conflict) {
                         int via_ok = 0;
                         if (allow_sharing && g->scene) {
                             if (global_vcache && global_vcache[vi_xy] == 1) {
@@ -807,14 +808,19 @@ static int astar_pf_run_multi_core(
                                 int ok_c = (global_vcache && global_vcache[vi_xy] == 1)
                                     ? 1
                                     : exact_via_ok_locked_c(g->scene, x * GRID, y * GRID, j->vdiam, j->vdrill, net_id, j->my_clr);
+                                if (ok_c && dv_conflict) ok_c = 0;
                                 if (ok_c) {
-                                    const int32_t offs[5][2] = {{0,0},{1,0},{-1,0},{0,1},{0,-1}};
-                                    for (int oi = 0; oi < 5 && ok_c; ++oi) {
-                                        int nx2 = x + offs[oi][0], ny2 = y + offs[oi][1];
+                                    static const int32_t offs9[9][2] = {
+                                        {0,0},{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}
+                                    };
+                                    for (int oi = 0; oi < 9 && ok_c; ++oi) {
+                                        int nx2 = x + offs9[oi][0], ny2 = y + offs9[oi][1];
                                         if (nx2 < 0 || nx2 >= NX || ny2 < 0 || ny2 >= NY) { ok_c = 0; break; }
                                         int32_t nxy2 = ny2 * NX + nx2;
-                                        int32_t dvn2 = dvn[nxy2];
-                                        if (dvn2 != 0 && dvn2 != net_id) { ok_c = 0; break; }
+                                        if (oi > 0 && oi <= 4 && j->my_clr > 0.20f) {
+                                            int32_t dvn2 = dvn[nxy2];
+                                            if (dvn2 != 0 && dvn2 != net_id) { ok_c = 0; break; }
+                                        }
                                         for (int kl = 0; kl < NL; ++kl) {
                                             int32_t dn2 = dn[kl * NXY + nxy2];
                                             if (dn2 != 0 && dn2 != net_id) { ok_c = 0; break; }
@@ -828,15 +834,25 @@ static int astar_pf_run_multi_core(
                         }
                         if (!via_ok) continue;
 
+                        static const int32_t offs9_p[9][2] = {
+                            {0,0},{1,0},{-1,0},{0,1},{0,-1},{1,1},{1,-1},{-1,1},{-1,-1}
+                        };
+                        static const double offs9_w[9] = {2.5, 1.8, 1.8, 1.8, 1.8, 1.2, 1.2, 1.2, 1.2};
                         double v_pen = via_cost + (double)pf_via_hist[vi_xy];
-                        if (dv != 0 && dv != net_id) {
-                            v_pen += (double)pres_fac * 3.0 * (1.0 + (double)dvc[vi_xy]);
+                        if (dv_conflict) {
+                            v_pen += (double)pres_fac * 3.5 * (1.0 + (double)dvc[vi_xy]);
                         }
-                        for (int k_l = 0; k_l < NL; ++k_l) {
-                            int32_t idx_k = k_l * NXY + vi_xy;
-                            int32_t dk = dn[idx_k];
-                            if (dk != 0 && dk != net_id) {
-                                v_pen += (double)pres_fac * 2.5 * (1.0 + (double)dc[idx_k]);
+                        for (int oi = 0; oi < 9; ++oi) {
+                            int nx2 = x + offs9_p[oi][0], ny2 = y + offs9_p[oi][1];
+                            if (nx2 < 0 || nx2 >= NX || ny2 < 0 || ny2 >= NY) continue;
+                            int32_t nxy2 = ny2 * NX + nx2;
+                            double ow = offs9_w[oi];
+                            for (int k_l = 0; k_l < NL; ++k_l) {
+                                int32_t idx_k = k_l * NXY + nxy2;
+                                int32_t dk = dn[idx_k];
+                                if (dk != 0 && dk != net_id) {
+                                    v_pen += (double)pres_fac * ow * (1.0 + (double)dc[idx_k]);
+                                }
                             }
                         }
                         for (int nl = 0; nl < NL; ++nl) {
