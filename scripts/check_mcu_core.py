@@ -55,8 +55,8 @@ LOCAL_CLOCK_DEBUG_SIGNALS = frozenset(
 EXPECTED_KEY_PARTS = {
     "U1": ("R7KA8P1KFLCAC#UC0", "Processors:BGA289C65P17X17_1200X1200X138"),
     "C3": ("CL32B226MOJNNNE", "Capacitor_SMD:C_1210_3225Metric"),
-    "C9": ("GRM32ER71A476KE15K", "Capacitor_SMD:C_1210_3225Metric"),
-    "J1": ("20021121-00010T4LF", "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD"),
+    "C9": ("C1210C476K8RACTU", "Capacitor_SMD:C_1210_3225Metric"),
+    "J1": ("20021221-00010C4LF", "Peripherals:Amphenol_Minitek127_20021221-00010C4LF_2x05_P1.27mm_Vertical_SMD"),
     "L1": ("SPM5020T-2R2M-LR", "Inductors:TDK_SPM5020"),
     "U2": ("TPS389001DSET", "Package_SON:WSON-6_1.5x1.5mm_P0.5mm"),
     "U23": ("LT3042IMSE#PBF", "Package_SO:MSOP-10-1EP_3x3mm_P0.5mm_EP1.68x1.88mm"),
@@ -352,11 +352,21 @@ def check_netlist_289_balls(netlist_root: ET.Element) -> dict[str, object]:
 
     assert ball_to_net["K17"].split("/")[-1] == "OSC_EXTAL" and ball_to_net["K16"].split("/")[-1] == "OSC_XTAL"
     assert any(r == "Y1" for r, _, _ in net_to_nodes["OSC_EXTAL"]) and any(r == "C35" for r, _, _ in net_to_nodes["OSC_EXTAL"])
-    assert any(r == "Y1" for r, _, _ in net_to_nodes["OSC_XTAL"]) and any(r == "C36" for r, _, _ in net_to_nodes["OSC_XTAL"])
+    # Wave 1A: R7 series drive-level resistor between U1.K16 (OSC_XTAL) and Y1.3/C36.1
+    assert any(r == "R7" for r, _, _ in net_to_nodes["OSC_XTAL"]), "R7 must connect to OSC_XTAL"
+    y1_p3_net = next((n for n, nds in net_to_nodes.items() if any(r == "Y1" and p == "3" for r, p, _ in nds)), None)
+    assert y1_p3_net is not None and any(r == "C36" for r, _, _ in net_to_nodes[y1_p3_net]) and any(r == "R7" for r, _, _ in net_to_nodes[y1_p3_net]), (
+        f"R7 must bridge OSC_XTAL to Y1:3/C36 (got {y1_p3_net})"
+    )
 
     assert ball_to_net["L17"].split("/")[-1] == "RTC_XCIN" and ball_to_net["L16"].split("/")[-1] == "RTC_XCOUT"
     assert any(r == "Y2" for r, _, _ in net_to_nodes["RTC_XCIN"]) and any(r == "C37" for r, _, _ in net_to_nodes["RTC_XCIN"])
-    assert any(r == "Y2" for r, _, _ in net_to_nodes["RTC_XCOUT"]) and any(r == "C38" for r, _, _ in net_to_nodes["RTC_XCOUT"])
+    # Wave 1A: R8 series drive-level resistor between U1.L16 (RTC_XCOUT) and Y2.2/C38.1
+    assert any(r == "R8" for r, _, _ in net_to_nodes["RTC_XCOUT"]), "R8 must connect to RTC_XCOUT"
+    y2_p2_net = next((n for n, nds in net_to_nodes.items() if any(r == "Y2" and p == "2" for r, p, _ in nds)), None)
+    assert y2_p2_net is not None and any(r == "C38" for r, _, _ in net_to_nodes[y2_p2_net]) and any(r == "R8" for r, _, _ in net_to_nodes[y2_p2_net]), (
+        f"R8 must bridge RTC_XCOUT to Y2:2/C38 (got {y2_p2_net})"
+    )
 
     vcl_balls = [b for b, fn in ball_to_func.items() if fn.startswith("VCL")]
     assert len(vcl_balls) == 12, f"Expected 12 VCL balls, got {len(vcl_balls)}"

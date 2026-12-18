@@ -1,0 +1,1254 @@
+{
+  "subsystem": "Display, Touch, Frontlight, Radio, Camera, Controls & Sensors (P13-P18)",
+  "dpi": 220,
+  "existing_pdf_cache": ".swarm_work/design_doc/datasheets/periph",
+  "extra_pdf_dir": ".swarm_work/design_doc/datasheets/extra_periph",
+  "assets_dir": "docs/chip_verification_manual/assets/ds_periph",
+  "summary": {
+    "total_indexed_entries": 33,
+    "new_pdfs_fetched": 11,
+    "total_cropped_pngs": 76,
+    "visually_inspected_crops": [
+      "docs/chip_verification_manual/assets/ds_periph/ds_tps651851_app.png",
+      "docs/chip_verification_manual/assets/ds_periph/ds_tps651851_land.png",
+      "docs/chip_verification_manual/assets/ds_periph/ds_esp32c6_antenna_keepout.png",
+      "docs/chip_verification_manual/assets/ds_periph/ds_esp32c6_wroom1_pinout.png",
+      "docs/chip_verification_manual/assets/ds_periph/ds_evqp7a01p_land.png",
+      "docs/chip_verification_manual/assets/ds_periph/ds_fh34srj_land.png",
+      "docs/chip_verification_manual/assets/ds_periph/ds_xqeawt_land.png",
+      "docs/chip_verification_manual/assets/ds_periph/ds_lis2dtw12_app.png",
+      "docs/chip_verification_manual/assets/ds_periph/ds_tps61052_app.png",
+      "docs/chip_verification_manual/assets/ds_periph/ds_opt4001_layout.png",
+      "docs/chip_verification_manual/assets/ds_periph/ds_sn74axc8t245_pinout.png"
+    ],
+    "unavailable_or_nda": [
+      "Sony IMX708 bare sensor datasheet (NDA-restricted; official Raspberry Pi Camera Module 3 Product Brief + Mechanical Drawing fetched instead)",
+      "E Ink ED060KHE / X-N365-NTX-EPD-0 full datasheet & .wbf LUT (NDA-restricted)",
+      "Cree XLamp XQ-B main DS (EOL; schematic actually uses XLamp XQ-E XQEAWT-4000K-1A whose official 128-page datasheet CLD-DS83 was fetched)",
+      "MBR0560 generic MCC DS (not needed \u2014 schematic D304/D305 actually use ST STPS0560Z 60V/0.5A SOD-123, fetched; onsemi MBR0540T1G also fetched for cross-check)"
+    ]
+  },
+  "parts": {
+    "TPS651851RSLR": {
+      "aliases": [
+        "TPS651851",
+        "TPS65185"
+      ],
+      "sheet": "P13 (display_epd)",
+      "refdes": [
+        "U300"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "Single-Chip E Ink Vizplex EPD PMIC (VDDH +22V, VEE -20V, VPOS +15V, VNEG -15V, VCOM, V3P3)",
+      "package": "VQFN-48 (RSL0048G), 6.0x6.0x1.0 mm, 0.4 mm pitch, EP 4.2x4.2 mm",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/TPS651851.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps65185.pdf",
+      "key_limits": {
+        "vin_range": "3.0 V to 6.0 V (abs max 6.5 V)",
+        "rails": "VDDH +22V (12mA), VEE -20V (12mA), VPOS +15V (200mA), VNEG -15V (200mA), VCOM -0.3V to -5.11V (9-bit DAC), V3P3 switch (120mA)",
+        "i2c_addr": "0x68 (7-bit)",
+        "temp_range": "-40\u00b0C to +85\u00b0C",
+        "critical_notes": "HV outputs up to +22V/-20V require >=0.40 mm creepage (EPD_HV); 2.2uH (L300) on VB_SW and 4.7uH (L301) on VN_SW; exposed thermal pad tied to PGND/AGND with 0.2mm thermal vias."
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps651851_pinout.png",
+          "page": 4,
+          "caption": "RSL 48-Pin VQFN Pinout (Top View)"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps651851_app.png",
+          "page": 49,
+          "caption": "Figure 46. Typical Application Schematic"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps651851_land.png",
+          "page": 60,
+          "caption": "RSL0048G VQFN-48 Example Board Layout"
+        }
+      }
+    },
+    "PCA9306DCUR": {
+      "aliases": [
+        "PCA9306"
+      ],
+      "sheet": "P13 (display_epd), P14 (display_touch_frontlight), P16 (camera)",
+      "refdes": [
+        "U301",
+        "U304",
+        "U328"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "Dual Bidirectional I2C-Bus and SMBus Voltage-Level Translator",
+      "package": "VSSOP-8 (DCU0008A), 2.3x2.0 mm, 0.5 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/PCA9306.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/pca9306.pdf",
+      "key_limits": {
+        "vref1_range": "1.0 V to 3.6 V",
+        "vref2_range": "1.8 V to 5.5 V (must satisfy VREF2 >= VREF1 + 0.6 V for pass-FET bias)",
+        "ron_typ": "3.5 ohm (max 11 ohm)",
+        "speed": "Up to 400 kHz Fast-Mode I2C (passive pass-FET, no direction pin)",
+        "critical_notes": "VREF2 must be connected to EN via 200 kohm resistor + 0.1uF cap to GND; pull-ups required on both VREF1 and VREF2 sides."
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_pca9306_pinout.png",
+          "page": 4,
+          "caption": "Figure 5-2. DCU 8-Pin VSSOP Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_pca9306_app.png",
+          "page": 17,
+          "caption": "Figure 9-1. Typical Application Circuit"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_pca9306_land.png",
+          "page": 32,
+          "caption": "DCU0008A VSSOP-8 Example Board Layout"
+        }
+      }
+    },
+    "TPS22950CDDCR": {
+      "aliases": [
+        "TPS22950",
+        "TPS22950C"
+      ],
+      "sheet": "P13 (display_epd), P14 (display_touch_frontlight)",
+      "refdes": [
+        "U323",
+        "U302",
+        "U303"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "5.5V, 2A Adjustable Current-Limit Load Switch with Quick Output Discharge (QOD) and Thermal Shutdown",
+      "package": "TSOT-23-6 (DDC0006A), 2.9x1.6 mm, 0.95 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/TPS22950.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps22950.pdf",
+      "key_limits": {
+        "vin_range": "1.8 V to 5.5 V (abs max 6.0 V)",
+        "imax": "2.0 A continuous; adjustable ILIM via R_ILIM (0.1 A to 2.0 A)",
+        "ron_typ": "34 mohm @ 3.3 V",
+        "rcb": "True reverse current blocking (RCB) when disabled",
+        "temp_range": "-40\u00b0C to +125\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps22950_pinout.png",
+          "page": 4,
+          "caption": "Figure 6-2. TPS22950x SOT-6 Top View"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps22950_app.png",
+          "page": 16,
+          "caption": "Figure 10-1. Typical Application"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps22950_land.png",
+          "page": 29,
+          "caption": "DDC0006A TSOT-23-6 Example Board Layout"
+        }
+      }
+    },
+    "SN74AXC8T245PWR": {
+      "aliases": [
+        "SN74AXC8T245"
+      ],
+      "sheet": "P13 (display_epd)",
+      "refdes": [
+        "U325",
+        "U326"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "8-Bit Dual-Supply Bus Transceiver with Configurable Voltage Translation and Tri-State Outputs",
+      "package": "TSSOP-24 (PW0024A), 7.8x4.4 mm, 0.65 mm pitch",
+      "pdf_status": "fetched_new",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_periph/SN74AXC8T245.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74axc8t245.pdf",
+      "key_limits": {
+        "vcca_vccb_range": "0.65 V to 3.6 V (abs max 4.2 V)",
+        "max_data_rate": "Up to 380 Mbps (1.8 V <-> 3.3 V)",
+        "ioff_isolation": "Partial power-down (Ioff) and VCC isolation prevent back-powering when either rail is 0 V",
+        "control_ref": "DIR1, DIR2, nOE referenced to VCCA",
+        "temp_range": "-40\u00b0C to +125\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_sn74axc8t245_pinout.png",
+          "page": 2,
+          "caption": "Figure 4-1. PW 24-Pin TSSOP Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_sn74axc8t245_app.png",
+          "page": 21,
+          "caption": "Figure 8-1. Typical Application Schematic"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_sn74axc8t245_land.png",
+          "page": 30,
+          "caption": "PW0024A TSSOP-24 Example Board Layout"
+        }
+      }
+    },
+    "SN74AXC1T45DBVR": {
+      "aliases": [
+        "SN74AXC1T45"
+      ],
+      "sheet": "P13 (display_epd), P14 (display_touch_frontlight)",
+      "refdes": [
+        "U327",
+        "U305",
+        "U306"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "Single-Bit Dual-Supply Bus Transceiver with Configurable Voltage Translation",
+      "package": "SOT-23-6 (DBV0006A), 2.9x1.6 mm, 0.95 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/SN74AXC1T45.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74axc1t45.pdf",
+      "key_limits": {
+        "vcca_vccb_range": "0.65 V to 3.6 V (abs max 4.2 V)",
+        "max_data_rate": "Up to 500 Mbps (1.8 V <-> 3.3 V)",
+        "ioff_isolation": "Ioff partial power-down & VCC isolation supported",
+        "control_ref": "DIR referenced to VCCA",
+        "temp_range": "-40\u00b0C to +125\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_sn74axc1t45_pinout.png",
+          "page": 3,
+          "caption": "Figure 4-1. DBV 6-Pin SOT-23 Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_sn74axc1t45_app.png",
+          "page": 19,
+          "caption": "Figure 8-1. Unidirectional Logic Level-Shifting Application"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_sn74axc1t45_land.png",
+          "page": 40,
+          "caption": "DBV0006A SOT-23-6 Example Board Layout"
+        }
+      }
+    },
+    "TPS61165DBVR": {
+      "aliases": [
+        "TPS61165"
+      ],
+      "sheet": "P14 (display_touch_frontlight)",
+      "refdes": [
+        "U307",
+        "U308"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "High-Brightness White LED Boost Driver (38V, 1.2A Switch, 1.2MHz, PWM/EasyScale Dimming)",
+      "package": "SOT-23-6 (DBV0006A), 2.9x1.6 mm, 0.95 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/TPS61165.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps61165.pdf",
+      "key_limits": {
+        "vin_range": "3.0 V to 18.0 V (abs max 20 V)",
+        "vout_max": "Up to 38 V (internal OVP threshold 38 V typ; SW abs max 40 V)",
+        "isw_limit": "1.2 A min switch current limit",
+        "vfb_ref": "200 mV +/-2% feedback voltage (ILED = 0.200 V / RSET)",
+        "fsw": "1.2 MHz fixed switching frequency; PWM dimming 5 kHz to 100 kHz",
+        "temp_range": "-40\u00b0C to +85\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps61165_pinout.png",
+          "page": 3,
+          "caption": "DBV 6-Pin SOT-23 Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps61165_app.png",
+          "page": 12,
+          "caption": "Figure 8. TPS61165 Typical Application"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps61165_land.png",
+          "page": 29,
+          "caption": "DBV0006A SOT-23-6 Example Board Layout"
+        }
+      }
+    },
+    "STPS0560Z": {
+      "aliases": [
+        "MBR0560",
+        "STPS0540Z"
+      ],
+      "sheet": "P14 (display_touch_frontlight)",
+      "refdes": [
+        "D304",
+        "D305"
+      ],
+      "vendor": "STMicroelectronics",
+      "description": "60V, 0.5A Power Schottky Rectifier (used as TPS61165 boost catch diode; schematic uses STPS0560Z instead of MBR0540/MBR0560)",
+      "package": "SOD-123, 2.7x1.6 mm",
+      "pdf_status": "fetched_new",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_periph/STPS0560Z.pdf",
+      "source_url": "https://www.st.com/resource/en/datasheet/stps0560z.pdf",
+      "key_limits": {
+        "vrrm": "60 V (covers TPS61165 38V OVP with >57% voltage margin)",
+        "if_av": "0.5 A average (IF(RMS) = 2 A)",
+        "vf_max": "0.53 V typ / 0.50 V @ 100\u00b0C (0.5 A); 0.66 V max @ 1 A, 25\u00b0C",
+        "rth_ja": "340 \u00b0C/W",
+        "critical_notes": "Brief also referenced MBR0540/MBR0560; MBR0540 (40V) is fetched as reference below, while schematic BOM uses 60V STPS0560Z for safe margin above 38V OVP."
+      },
+      "crops": {
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_stps0560z_pkg.png",
+          "page": 5,
+          "caption": "SOD-123 Mechanical Outline & Footprint"
+        }
+      }
+    },
+    "MBR0540T1G": {
+      "aliases": [
+        "MBR0540"
+      ],
+      "sheet": "Reference (P14 frontlight diode cross-check)",
+      "refdes": [],
+      "vendor": "onsemi",
+      "description": "40V, 0.5A Surface Mount Schottky Power Rectifier (reference datasheet; schematic uses 60V STPS0560Z on D304/D305)",
+      "package": "SOD-123 (Case 425), 2.69x1.60 mm",
+      "pdf_status": "fetched_new",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_periph/MBR0540.pdf",
+      "source_url": "https://www.onsemi.com/pdf/datasheet/mbr0540t1-d.pdf",
+      "key_limits": {
+        "vrrm": "40 V",
+        "if_av": "0.5 A (IFRM 1.0 A, IFSM 5.5 A)",
+        "tj_range": "-55\u00b0C to +150\u00b0C",
+        "critical_notes": "40V rating leaves minimal headroom vs TPS61165 38V OVP \u2014 schematic upgraded D304/D305 to 60V STPS0560Z."
+      },
+      "crops": {
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_mbr0540_pkg.png",
+          "page": 5,
+          "caption": "SOD-123 Case 425 Package & Soldering Footprint"
+        }
+      }
+    },
+    "MBR130T1G": {
+      "aliases": [
+        "MBR130"
+      ],
+      "sheet": "P13 (display_epd)",
+      "refdes": [
+        "D300"
+      ],
+      "vendor": "onsemi",
+      "description": "30V, 1.0A Schottky Power Rectifier (TPS651851 VB boost diode)",
+      "package": "SOD-123 (Case 425), 2.69x1.60 mm",
+      "pdf_status": "fetched_new",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_periph/MBR130T1G.pdf",
+      "source_url": "https://www.onsemi.com/pdf/datasheet/mbr130t1-d.pdf",
+      "key_limits": {
+        "vrrm": "30 V (VB rail is +16V -> ~1.87x margin)",
+        "if_av": "1.0 A",
+        "tj_max": "+125\u00b0C"
+      },
+      "crops": {
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_mbr130_pkg.png",
+          "page": 5,
+          "caption": "SOD-123 Case 425 Package & Soldering Footprint"
+        }
+      }
+    },
+    "MBR140SFT1G": {
+      "aliases": [
+        "MBR140SF"
+      ],
+      "sheet": "P13 (display_epd)",
+      "refdes": [
+        "D301"
+      ],
+      "vendor": "onsemi",
+      "description": "40V, 1.0A Schottky Power Rectifier (TPS651851 VN inverting boost diode)",
+      "package": "SOD-123FL (Case 498), 2.70x1.65 mm",
+      "pdf_status": "fetched_new",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_periph/MBR140SFT1G.pdf",
+      "source_url": "https://www.onsemi.com/pdf/datasheet/mbr140sft1-d.pdf",
+      "key_limits": {
+        "vrrm": "40 V (VN rail -16V + VIN up to 5V -> ~21V peak reverse stress, ~1.9x margin)",
+        "if_av": "1.0 A",
+        "tj_max": "+125\u00b0C"
+      },
+      "crops": {
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_mbr140sf_pkg.png",
+          "page": 5,
+          "caption": "SOD-123FL Case 498 Package & Soldering Footprint"
+        }
+      }
+    },
+    "BAV99": {
+      "aliases": [
+        "BAV99LT1G"
+      ],
+      "sheet": "P13 (display_epd)",
+      "refdes": [
+        "D302",
+        "D303"
+      ],
+      "vendor": "onsemi",
+      "description": "Dual Series Switching Diode (TPS651851 VDDH +22V and VEE -20V charge pump rectifiers)",
+      "package": "SOT-23 (Case 318), 2.90x1.30 mm",
+      "pdf_status": "fetched_new",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_periph/BAV99.pdf",
+      "source_url": "https://www.onsemi.com/pdf/datasheet/bav99lt1-d.pdf",
+      "key_limits": {
+        "vr": "70 V to 100 V (onsemi BAV99L = 100 V reverse voltage)",
+        "if_max": "200 mA continuous",
+        "trr_max": "6 ns"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_bav99_pinout.png",
+          "page": 1,
+          "caption": "Dual Series Switching Diode Schematic & SOT-23 Pinout"
+        }
+      }
+    },
+    "2N7002LT1G": {
+      "aliases": [
+        "2N7002",
+        "2N7002L"
+      ],
+      "sheet": "P13 (display_epd)",
+      "refdes": [
+        "Q306"
+      ],
+      "vendor": "onsemi",
+      "description": "60V, 115mA Small-Signal N-Channel MOSFET",
+      "package": "SOT-23 (Case 318), 2.90x1.30 mm",
+      "pdf_status": "fetched_new",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_periph/2N7002LT1G.pdf",
+      "source_url": "https://www.onsemi.com/pdf/datasheet/2n7002l-d.pdf",
+      "key_limits": {
+        "vdss": "60 V",
+        "id_cont": "115 mA @ 25\u00b0C (800 mA pulsed)",
+        "vgs_th": "1.0 V min to 2.5 V max (note: verify gate drive voltage >= 3.3V!)",
+        "rds_on": "7.5 ohm max @ VGS=10V"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_2n7002l_pinout.png",
+          "page": 1,
+          "caption": "N-Channel MOSFET Symbol & SOT-23 Pinout"
+        }
+      }
+    },
+    "ESP32-C6-WROOM-1-N8": {
+      "aliases": [
+        "ESP32-C6-WROOM-1",
+        "ESP32-C6"
+      ],
+      "sheet": "P15 (radio_esp32)",
+      "refdes": [
+        "U309"
+      ],
+      "vendor": "Espressif Systems",
+      "description": "Wi-Fi 6 (802.11ax), Bluetooth 5 (LE), Zigbee/Thread (802.15.4) Module with 8 MB Flash & PCB Antenna",
+      "package": "28-pin SMD module + 9-pad central thermal GND array, 18.0x25.5x3.1 mm, 1.27 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/ESP32-C6-WROOM-1.pdf",
+      "supplemental_pdfs": [
+        ".swarm_work/design_doc/datasheets/periph/ESP32-C6_Datasheet.pdf",
+        ".swarm_work/design_doc/datasheets/periph/ESP32-C6_Hardware_Design_Guidelines.pdf"
+      ],
+      "source_url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf",
+      "key_limits": {
+        "vdd_range": "3.0 V to 3.6 V (abs max 3.6 V)",
+        "peak_tx_current": "Up to 500 mA supply current recommended (382 mA typ 802.11b TX)",
+        "strapping_pins": "GPIO4, GPIO5, GPIO8, GPIO9, GPIO15 (boot mode: GPIO8=H, GPIO9=H for SPI boot; GPIO9=L for download)",
+        "antenna_keepout": "PCB antenna extends 6.00 mm; >=15 mm clearance left of antenna on base board, zero copper/traces/components underneath antenna on all layers",
+        "temp_range": "-40\u00b0C to +85\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_esp32c6_wroom1_pinout.png",
+          "page": 10,
+          "caption": "Figure 3-1. Pin Layout (Top View) & Keepout Zone"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_esp32c6_wroom1_app.png",
+          "page": 40,
+          "caption": "Figure 9-1. Peripheral Schematics"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_esp32c6_wroom1_land.png",
+          "page": 44,
+          "caption": "Figure 11-1. Recommended PCB Land Pattern"
+        },
+        "antenna_keepout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_esp32c6_antenna_keepout.png",
+          "page": 28,
+          "caption": "Fig. 25 (HDG): Keepout Zone for ESP32-C6 Module Antenna"
+        }
+      }
+    },
+    "TPS22964CYZPT": {
+      "aliases": [
+        "TPS22964C"
+      ],
+      "sheet": "P15 (radio_esp32)",
+      "refdes": [
+        "U310"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "5.5V, 3A, 14 mohm Ultra-Small Low-Ron Load Switch with Controlled Slew Rate & QOD",
+      "package": "DSBGA-6 (YZP0006), 0.9x1.4 mm, 0.5 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/TPS22964C.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps22964c.pdf",
+      "key_limits": {
+        "vin_range": "1.1 V to 5.5 V (abs max 6.0 V)",
+        "imax": "3.0 A continuous",
+        "ron_typ": "13.5 mohm @ 3.6 V (14 mohm @ 3.3 V)",
+        "qod": "TPS22964C includes 150 ohm Quick Output Discharge (QOD)",
+        "temp_range": "-40\u00b0C to +85\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps22964c_pinout.png",
+          "page": 3,
+          "caption": "6-Pin YZP DSBGA Pin Assignments"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps22964c_app.png",
+          "page": 17,
+          "caption": "Figure 41. Typical Application Circuit"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps22964c_land.png",
+          "page": 26,
+          "caption": "YZP DSBGA-6 Example Board Layout"
+        }
+      }
+    },
+    "TPS389001DSET": {
+      "aliases": [
+        "TPS389001",
+        "TPS3890"
+      ],
+      "sheet": "P15 (radio_esp32)",
+      "refdes": [
+        "U311"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "Precision Low-Quiescent-Current Voltage Supervisor with Programmable Delay (Adjustable 1.15V Sense)",
+      "package": "WSON-6 (DSE0006A), 1.5x1.5 mm, 0.5 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/TPS389001.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps3890.pdf",
+      "key_limits": {
+        "vdd_range": "1.7 V to 6.5 V (abs max 7.0 V)",
+        "vit_adj": "1.15 V typ (+/-1% accuracy over temp) on TPS389001 adjustable version",
+        "iq_typ": "1.9 uA",
+        "delay": "Programmable reset delay via CT pin (25 us to 30 s); open-drain nRESET",
+        "temp_range": "-40\u00b0C to +125\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps389001_pinout.png",
+          "page": 3,
+          "caption": "DSE 6-Pin WSON Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps389001_app.png",
+          "page": 15,
+          "caption": "Figure 25. Typical Application Circuit"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps389001_land.png",
+          "page": 25,
+          "caption": "DSE0006A WSON-6 Example Board Layout"
+        }
+      }
+    },
+    "SN74LVC1G97DBVR": {
+      "aliases": [
+        "SN74LVC1G97"
+      ],
+      "sheet": "P15 (radio_esp32), P16 (camera)",
+      "refdes": [
+        "U312",
+        "U318"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "Configurable Multiple-Function Gate (2:1 MUX / AND / OR / NAND / NOR / Inverter)",
+      "package": "SOT-23-6 (DBV0006A), 2.9x1.6 mm, 0.95 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/SN74LVC1G97.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf",
+      "key_limits": {
+        "vcc_range": "1.65 V to 5.5 V (inputs 5.5 V tolerant)",
+        "ioff": "Supports partial power-down (Ioff)",
+        "ioh_iol": "+/-24 mA @ 3.0 V",
+        "temp_range": "-40\u00b0C to +125\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_sn74lvc1g97_pinout.png",
+          "page": 3,
+          "caption": "Figure 4-1. DBV 6-Pin SOT-23 Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_sn74lvc1g97_app.png",
+          "page": 12,
+          "caption": "Figure 8-1. Typical Application Schematic"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_sn74lvc1g97_land.png",
+          "page": 40,
+          "caption": "DBV0006A SOT-23-6 Example Board Layout"
+        }
+      }
+    },
+    "TMUX1511RSVR": {
+      "aliases": [
+        "TMUX1511"
+      ],
+      "sheet": "P15 (radio_esp32)",
+      "refdes": [
+        "U313",
+        "U314"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "4-Channel 1:1 SPST Analog/Digital Switch with Powered-Off Protection (1.8V-5.5V, 2 ohm Ron)",
+      "package": "UQFN-16 (RSV0016A), 2.6x1.8 mm, 0.4 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/TMUX1511.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tmux1511.pdf",
+      "key_limits": {
+        "vdd_range": "1.5 V to 5.5 V",
+        "powered_off_protection": "High-Z up to 3.6 V on Sx/Dx pins when VDD = 0 V (prevents back-powering when ESP32 is powered down!)",
+        "ron_typ": "2.0 ohm",
+        "bandwidth": "900 MHz (CON = 3.3 pF)",
+        "control_logic": "1.8 V logic-compatible SEL inputs",
+        "temp_range": "-40\u00b0C to +125\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tmux1511_pinout.png",
+          "page": 3,
+          "caption": "Figure 4-3. RSV 16-Pin UQFN Top View"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tmux1511_app.png",
+          "page": 23,
+          "caption": "Figure 8-1. Isolation of JTAG, SPI, and GPIO Signals"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tmux1511_land.png",
+          "page": 37,
+          "caption": "RSV0016A UQFN-16 Example Board Layout"
+        }
+      }
+    },
+    "TXU0304PWR": {
+      "aliases": [
+        "TXU0304"
+      ],
+      "sheet": "P15 (radio_esp32)",
+      "refdes": [
+        "U315"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "4-Bit Fixed-Direction (3-Ch A->B, 1-Ch B->A) SPI Voltage-Level Translator with Schmitt-Trigger Inputs",
+      "package": "TSSOP-14 (PW0014A), 5.0x4.4 mm, 0.65 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/TXU0304.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/txu0304.pdf",
+      "key_limits": {
+        "vcca_vccb_range": "1.1 V to 5.5 V (abs max 6.5 V)",
+        "max_data_rate": "Up to 200 Mbps (3.3 V <-> 5 V); >100 Mbps (1.8 V <-> 3.3 V)",
+        "vcc_disconnect": "Ioff and VCC isolation force outputs Hi-Z when either VCCA or VCCB = 0 V",
+        "oe_ref": "OE referenced to VCCA or VCCB (whichever is lower)",
+        "temp_range": "-40\u00b0C to +125\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_txu0304_pinout.png",
+          "page": 4,
+          "caption": "Figure 6-1. PW 14-Pin TSSOP Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_txu0304_app.png",
+          "page": 24,
+          "caption": "Figure 10-1. TXU0304 SPI Interface Application"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_txu0304_land.png",
+          "page": 43,
+          "caption": "PW0014A TSSOP-14 Example Board Layout"
+        }
+      }
+    },
+    "TS5A3166DBVR": {
+      "aliases": [
+        "TS5A3166"
+      ],
+      "sheet": "P15 (radio_esp32)",
+      "refdes": [
+        "U316"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "0.9-ohm Single-Pole Single-Throw (SPST) Analog Switch (5V)",
+      "package": "SOT-23-5 (DBV0005A), 2.9x1.6 mm, 0.95 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/TS5A3166.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/ts5a3166.pdf",
+      "key_limits": {
+        "vcc_range": "1.65 V to 5.5 V",
+        "ron_max": "0.9 ohm @ 5 V (1.5 ohm @ 3.3 V)",
+        "ioff": "Partial power-down current protection (Ioff)",
+        "temp_range": "-40\u00b0C to +85\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_ts5a3166_pinout.png",
+          "page": 3,
+          "caption": "DBV 5-Pin SOT-23 Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_ts5a3166_app.png",
+          "page": 18,
+          "caption": "Figure 24. Typical Application Circuit"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_ts5a3166_land.png",
+          "page": 34,
+          "caption": "DBV0005A SOT-23-5 Example Board Layout"
+        }
+      }
+    },
+    "SN74LVC1G07DBVR": {
+      "aliases": [
+        "SN74LVC1G07"
+      ],
+      "sheet": "P15 (radio_esp32)",
+      "refdes": [
+        "U324"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "Single Buffer/Driver with Open-Drain Output",
+      "package": "SOT-23-5 (DBV0005A), 2.9x1.6 mm, 0.95 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/SN74LVC1G07.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf",
+      "key_limits": {
+        "vcc_range": "1.65 V to 5.5 V (inputs & open-drain output 5.5 V tolerant)",
+        "iol_max": "24 mA @ 3.0 V (32 mA @ 4.5 V)",
+        "ioff": "Supports partial power-down (Ioff)",
+        "temp_range": "-40\u00b0C to +125\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_sn74lvc1g07_pinout.png",
+          "page": 3,
+          "caption": "DBV 5-Pin SOT-23 Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_sn74lvc1g07_app.png",
+          "page": 10,
+          "caption": "Section 8.2 Typical Application"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_sn74lvc1g07_land.png",
+          "page": 34,
+          "caption": "DBV0005A SOT-23-5 Example Board Layout"
+        }
+      }
+    },
+    "TPS7A2033PDBVR": {
+      "aliases": [
+        "TPS7A2033",
+        "TPS7A20"
+      ],
+      "sheet": "P16 (camera)",
+      "refdes": [
+        "U317"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "300mA, Ultra-Low-Noise (6.2 uVrms), High-PSRR (95 dB @ 1 kHz) Fixed 3.3V LDO Regulator",
+      "package": "SOT-23-5 (DBV0005A), 2.9x1.6 mm, 0.95 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/TPS7A2033.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+      "key_limits": {
+        "vin_range": "1.6 V to 6.0 V (abs max 6.5 V)",
+        "vout": "3.3 V fixed (+/-1.5% over temp)",
+        "iout_max": "300 mA",
+        "vdo_max": "140 mV @ 300 mA (VOUT=3.3V)",
+        "noise_psrr": "6.2 uVrms (10Hz-100kHz), 95 dB PSRR @ 1 kHz; active discharge ('P' suffix)",
+        "temp_range": "-40\u00b0C to +125\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps7a2033_pinout.png",
+          "page": 4,
+          "caption": "Figure 4-4. DBV 5-Pin SOT-23 Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps7a2033_app.png",
+          "page": 30,
+          "caption": "Figure 7-4. TPS7A20 Typical Application"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps7a2033_land.png",
+          "page": 57,
+          "caption": "DBV0005A SOT-23-5 Example Board Layout"
+        }
+      }
+    },
+    "TPS61052DRCT": {
+      "aliases": [
+        "TPS61052",
+        "TPS61050"
+      ],
+      "sheet": "P16 (camera)",
+      "refdes": [
+        "U319"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "1.2A High-Power White LED Camera Flash Driver with I2C Interface and 2 MHz Synchronous Boost",
+      "package": "VSON-10 (DRC0010J), 3.0x3.0 mm, 0.5 mm pitch, EP 1.65x2.4 mm",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/TPS61052.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps61052.pdf",
+      "key_limits": {
+        "vin_range": "2.5 V to 6.0 V (abs max 7.0 V)",
+        "iled_max": "Up to 1200 mA flash mode / 250 mA torch mode (programmable via I2C)",
+        "i2c_addr": "0x33 (7-bit)",
+        "fsw": "2.0 MHz synchronous boost; requires 2.2 uH inductor (L304) and 10 uF CIN/COUT",
+        "temp_range": "-40\u00b0C to +85\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps61052_pinout.png",
+          "page": 3,
+          "caption": "DRC 10-Pin VSON Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps61052_app.png",
+          "page": 29,
+          "caption": "Figure 40. Typical Application Schematic"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_tps61052_land.png",
+          "page": 48,
+          "caption": "DRC0010J VSON-10 Example Board Layout"
+        }
+      }
+    },
+    "RPi_Camera_Module_3_IMX708": {
+      "aliases": [
+        "IMX708",
+        "RPi Camera Module 3",
+        "Pcam 5C"
+      ],
+      "sheet": "P16 (camera \u2014 mated to J304)",
+      "refdes": [
+        "J304 (mated module)"
+      ],
+      "vendor": "Raspberry Pi Ltd / Sony Semiconductor",
+      "description": "11.9 MP Back-Illuminated Stacked CMOS Camera Module (Sony IMX708, PDAF, MIPI CSI-2 2-lane, 15-pin 1.0mm FFC)",
+      "package": "25.0x24.0x11.5 mm module, 15-pin 1.0 mm FFC interface",
+      "pdf_status": "nda_restricted_brief_fetched",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_periph/RPi_Camera_Module_3_Brief.pdf",
+      "supplemental_pdfs": [
+        ".swarm_work/design_doc/datasheets/extra_periph/RPi_Camera_Module_3_Mechanical.pdf",
+        ".swarm_work/design_doc/datasheets/periph/Pcam_5C_RefManual.pdf",
+        ".swarm_work/design_doc/datasheets/periph/Pcam_5C_Schematic.pdf"
+      ],
+      "source_url": "https://datasheets.raspberrypi.com/camera/camera-module-3-product-brief.pdf",
+      "key_limits": {
+        "vdd_module": "3.3 V supply on 15-pin FFC pin 15 (on-module regulators generate sensor 2.8V/1.8V/1.05V rails)",
+        "interface": "MIPI CSI-2 2-lane (DATA0/DATA1 + CLK) + 3.3V I2C (SCL/SDA) + CAM_GPIO enable",
+        "resolution": "4608 x 2592 (11.9 MP), 1.4 um pixel, RAW10, PDAF autofocus",
+        "temp_range": "0\u00b0C to +50\u00b0C",
+        "critical_notes": "Sony IMX708 bare sensor datasheet is NDA-restricted and not publicly downloadable; official Raspberry Pi Camera Module 3 Product Brief + Mechanical Drawing fetched. Pcam 5C RefManual/Schematic also cached for 15-pin CSI-2 pinout compatibility cross-check."
+      },
+      "crops": {
+        "mech": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_rpi_cam3_mech.png",
+          "page": 1,
+          "caption": "Raspberry Pi Camera Module 3 Standard Mechanical Drawing"
+        },
+        "phys": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_rpi_cam3_phys.png",
+          "page": 4,
+          "caption": "Camera Module 3 Physical Specification (Product Brief)"
+        }
+      }
+    },
+    "XQEAWT-4000K-1A": {
+      "aliases": [
+        "XQEAWT",
+        "XQBWT",
+        "XLamp XQ-E"
+      ],
+      "sheet": "P16 (camera)",
+      "refdes": [
+        "D306"
+      ],
+      "vendor": "Cree LED",
+      "description": "XLamp XQ-E White High-Intensity/High-Density Flash LED (4000K, 1.6x1.6 mm Ceramic Package)",
+      "package": "Cree XQ-E 1616 SMD, 1.6x1.6 mm, 2-pad symmetric (0.60x1.50 mm pads, 0.30 mm gap)",
+      "pdf_status": "fetched_new",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_periph/XQEAWT_XLampXQE.pdf",
+      "supplemental_pdfs": [
+        ".swarm_work/design_doc/datasheets/periph/XQBWT_Cree_XQB_Soldering.pdf",
+        ".swarm_work/design_doc/datasheets/periph/XQBWT_Cree_XQ_Binning.pdf"
+      ],
+      "source_url": "https://downloads.cree-led.com/files/ds/x/XLamp-XQE.pdf",
+      "key_limits": {
+        "if_max": "1000 mA DC max (XQ-E White)",
+        "vf_typ": "2.9 V typ @ 350 mA (max 3.25 V); ~3.15 V @ 1000 mA",
+        "rth_js": "3.5 \u00b0C/W (junction to solder point)",
+        "tj_max": "+150\u00b0C",
+        "critical_notes": "XLamp XQ-E official 128-page datasheet (CLD-DS83 Rev 22B) fetched directly from Cree LED. Note XQ-B series is EOL; schematic uses XQEAWT-4000K-1A (XQ-E series)."
+      },
+      "crops": {
+        "dims": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_xqeawt_dims.png",
+          "page": 113,
+          "caption": "XLamp XQ-E Mechanical Dimensions & Polarity"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_xqeawt_land.png",
+          "page": 116,
+          "caption": "XLamp XQ-E Recommended Solder Pad & Stencil Opening"
+        }
+      }
+    },
+    "LIS2DTW12TR": {
+      "aliases": [
+        "LIS2DTW12"
+      ],
+      "sheet": "P18 (orientation_sensor)",
+      "refdes": [
+        "U320"
+      ],
+      "vendor": "STMicroelectronics",
+      "description": "Ultra-Low-Power 3-Axis MEMS Accelerometer + Temperature Sensor (+/-2/4/8/16g, 14-bit)",
+      "package": "LGA-12L, 2.0x2.0x0.7 mm, 0.5 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/LIS2DTW12.pdf",
+      "source_url": "https://www.st.com/resource/en/datasheet/lis2dtw12.pdf",
+      "key_limits": {
+        "vdd_range": "1.62 V to 3.6 V (Vdd_IO 1.62 V to 3.6 V)",
+        "idd": "50 nA power-down; 0.38 uA to 90 uA active",
+        "i2c_addr": "0x18 (SA0=0) or 0x19 (SA0=1); CS tied HIGH to Vdd_IO for I2C mode",
+        "temp_range": "-40\u00b0C to +85\u00b0C",
+        "critical_notes": "Pin 7 (RES) and Pin 6,8 (GND) must be tied to GND; 100nF + 10uF decoupling on Vdd and 100nF on Vdd_IO."
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_lis2dtw12_pinout.png",
+          "page": 4,
+          "caption": "Figure 2. LGA-12 Pin Connections"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_lis2dtw12_app.png",
+          "page": 19,
+          "caption": "Figure 6. Electrical Connections (Top View)"
+        },
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_lis2dtw12_pkg.png",
+          "page": 56,
+          "caption": "Figure 18. LGA-12L 2.0x2.0mm Package Outline"
+        }
+      }
+    },
+    "OPT4001DTSR": {
+      "aliases": [
+        "OPT4001"
+      ],
+      "sheet": "P18 (orientation_sensor)",
+      "refdes": [
+        "U321"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "High-Speed High-Precision Digital Ambient Light Sensor (ALS) with Human-Eye Spectral Response",
+      "package": "SOT-5X3-8 (DTS0008A), 2.1x1.9x0.6 mm, 0.5 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/OPT4001.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/opt4001.pdf",
+      "key_limits": {
+        "vdd_range": "1.6 V to 3.6 V (abs max 6.0 V)",
+        "idd_active": "30 uA typ (1.4 uA standby)",
+        "lux_range": "437.5 ulux to 114 klux (23-bit dynamic range)",
+        "i2c_addr": "0x44 (ADDR=GND), 0x45 (VDD), 0x46 (SDA), 0x47 (SCL)",
+        "temp_range": "-40\u00b0C to +85\u00b0C",
+        "critical_notes": "Optical package requires clean top window / aperture alignment; DTS0008A SOT-5X3-8 uses 6 active + 2 NC pads (verify Pin 1 orientation and optical keepout)."
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_opt4001_pinout.png",
+          "page": 4,
+          "caption": "Figure 6-2. DTS Package Pinout (Top View)"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_opt4001_app.png",
+          "page": 34,
+          "caption": "Figure 9-1. Typical Application Schematic"
+        },
+        "layout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_opt4001_layout.png",
+          "page": 40,
+          "caption": "Figures 9-11 to 9-13. SOT-5X3 Layout & Optical Cutout Examples"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_opt4001_land.png",
+          "page": 49,
+          "caption": "DTS0008A SOT-5X3-8 Example Board Layout"
+        }
+      }
+    },
+    "DRV5032FADBZR": {
+      "aliases": [
+        "DRV5032",
+        "DRV5032FA"
+      ],
+      "sheet": "P18 (orientation_sensor)",
+      "refdes": [
+        "U322"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "Ultra-Low-Power Omnipolar Digital-Switch Hall Effect Sensor (Sleep Cover Detect, Push-Pull, 5 Hz)",
+      "package": "SOT-23-3 (DBZ0003A), 2.9x1.3 mm",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/DRV5032.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/drv5032.pdf",
+      "key_limits": {
+        "vcc_range": "1.65 V to 5.5 V (abs max 6.0 V)",
+        "icc_avg": "0.54 uA typ @ 1.8 V (FA 5 Hz sampling)",
+        "bop_brp": "BOP = +/-3.0 mT typ (max 4.8 mT), BRP = +/-1.5 mT typ (omnipolar)",
+        "output": "FA variant has push-pull active-low output (no external pull-up required)",
+        "temp_range": "-40\u00b0C to +85\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_drv5032_pinout.png",
+          "page": 3,
+          "caption": "Figure 5-1. FA Version DBZ 3-Pin SOT-23 Top View"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_drv5032_app.png",
+          "page": 16,
+          "caption": "Figure 8-1. Typical Application Diagram"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_drv5032_land.png",
+          "page": 31,
+          "caption": "DBZ0003A SOT-23-3 Example Board Layout"
+        }
+      }
+    },
+    "ESD441DPYR": {
+      "aliases": [
+        "ESD441"
+      ],
+      "sheet": "P17 (user_controls), P18 (orientation_sensor)",
+      "refdes": [
+        "D307",
+        "D308",
+        "D309",
+        "D310",
+        "D311",
+        "D312",
+        "D313"
+      ],
+      "vendor": "Texas Instruments",
+      "description": "1-Channel +/-30kV Unidirectional ESD Protection Diode (5.5V VRWM, 1 pF)",
+      "package": "X1SON-2 / DFN1006 (DPY0002A), 1.0x0.6 mm, 0.65 mm pitch",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/ESD441.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/esd441.pdf",
+      "key_limits": {
+        "vrwm": "5.5 V max reverse standoff voltage",
+        "vbr": "6.5 V min breakdown voltage",
+        "esd_rating": "+/-30 kV IEC 61000-4-2 contact & air discharge",
+        "cio_typ": "1.0 pF",
+        "ipp": "6 A (8/20 us surge)",
+        "temp_range": "-55\u00b0C to +150\u00b0C"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_esd441_pinout.png",
+          "page": 3,
+          "caption": "Figure 4-2. DPY 2-Pin DFN1006 Pinout"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_esd441_land.png",
+          "page": 18,
+          "caption": "DPY0002A X1SON-2 Example Board Layout"
+        }
+      }
+    },
+    "EVQP7A01P": {
+      "aliases": [
+        "EVQ-P7A01P"
+      ],
+      "sheet": "P17 (user_controls)",
+      "refdes": [
+        "SW300",
+        "SW301",
+        "SW302",
+        "SW303",
+        "SW304",
+        "SW305"
+      ],
+      "vendor": "Panasonic Industry",
+      "description": "Side-Operational SMD Light Touch Tactile Switch (SPST-NO, 2.2 N, 1.35 mm Height, Straight Terminals, No Boss)",
+      "package": "3.5x2.9x1.35 mm side-actuated SMD (4 pads, 5.0x2.5 mm land pattern)",
+      "pdf_status": "fetched_new",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_periph/EVQP7A01P.pdf",
+      "source_url": "https://www.farnell.com/datasheets/2609099.pdf",
+      "key_limits": {
+        "rating": "10 uA @ 2 VDC to 50 mA @ 12 VDC (resistive)",
+        "contact_res": "500 mohm max",
+        "bounce_max": "10 ms max (ON/OFF)",
+        "force_travel": "2.2 N operating force, 0.2 mm travel, 100,000 cycles min",
+        "temp_range": "-20\u00b0C to +70\u00b0C"
+      },
+      "crops": {
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_evqp7a01p_land.png",
+          "page": 2,
+          "caption": "EVQP7A01P Mechanical Dimensions, Circuit Diagram & PWB Land Pattern"
+        }
+      }
+    },
+    "FH34SRJ-34S/10S/6S-0.5SH(50)": {
+      "aliases": [
+        "FH34S-34S",
+        "FH34SRJ-34S-0.5SH(50)",
+        "FH34SRJ-10S-0.5SH(50)",
+        "FH34SRJ-6S-0.5SH(50)"
+      ],
+      "sheet": "P13 (display_epd: J300), P14 (display_touch_frontlight: J301, J302)",
+      "refdes": [
+        "J300",
+        "J301",
+        "J302"
+      ],
+      "vendor": "Hirose Electric",
+      "description": "0.5 mm Pitch, 1.0 mm Height Top/Bottom-Contact Back-Flip ZIF FPC/FFC Connectors (34-pin EPD, 10-pin Touch, 6-pin Frontlight)",
+      "package": "0.5 mm pitch SMD ZIF FPC connector (0.30+/-0.03 mm FPC thickness)",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/FH34S_FH34SRJ.pdf",
+      "source_url": "https://www.farnell.com/datasheets/2691085.pdf",
+      "key_limits": {
+        "voltage_rating": "50 V AC/DC (safe for +22V/-20V EPD HV pins on J300)",
+        "current_rating": "0.5 A per contact",
+        "pitch": "0.5 mm (pad width 0.30+/-0.05 mm, gap 0.20 mm)",
+        "temp_range": "-55\u00b0C to +85\u00b0C",
+        "critical_notes": "Back-flip actuator; ensure >=0.1 mm stencil thickness and clear keepout zone behind actuator for flip clearance."
+      },
+      "crops": {
+        "dims": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_fh34srj_dims.png",
+          "page": 3,
+          "caption": "FH34SRJ Connector Mechanical Dimensions"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_fh34srj_land.png",
+          "page": 4,
+          "caption": "FH34SRJ Recommended PCB Mounting Pattern, Stencil & FPC Dimensions"
+        }
+      }
+    },
+    "1-1734248-5": {
+      "aliases": [
+        "TE 1-1734248-5"
+      ],
+      "sheet": "P16 (camera)",
+      "refdes": [
+        "J304"
+      ],
+      "vendor": "TE Connectivity",
+      "description": "15-Position, 1.0 mm Pitch Vertical/Right-Angle FPC/FFC Camera Connector (RPi CSI-2 Standard)",
+      "package": "15-pin 1.0 mm pitch SMD FPC connector",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/TE_1-1734248-5.pdf",
+      "supplemental_pdfs": [
+        ".swarm_work/design_doc/datasheets/periph/TE_1-1734248-5_Drawing.pdf"
+      ],
+      "source_url": "https://docs.rs-online.com/5c88/A700000009171051.pdf",
+      "key_limits": {
+        "voltage_rating": "50 V AC/DC",
+        "current_rating": "0.5 A per contact",
+        "pitch": "1.0 mm (15 positions)",
+        "temp_range": "-20\u00b0C to +85\u00b0C"
+      },
+      "crops": {
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_te_1734248_land.png",
+          "page": 1,
+          "caption": "TE 1-1734248-5 Customer Drawing & Recommended PCB Layout"
+        }
+      }
+    },
+    "SRN4018": {
+      "aliases": [
+        "SRN4018-2R2M",
+        "SRN4018-4R7M",
+        "SRN4018-100M"
+      ],
+      "sheet": "P13 (L300 2.2uH, L301 4.7uH), P14 (L302/L303 10uH), P16 (L304 2.2uH)",
+      "refdes": [
+        "L300",
+        "L301",
+        "L302",
+        "L303",
+        "L304"
+      ],
+      "vendor": "Bourns Inc.",
+      "description": "Semi-Shielded SMD Power Inductors (4.0x4.0x1.8 mm)",
+      "package": "4.0x4.0x1.8 mm SMD",
+      "pdf_status": "cached",
+      "pdf_path": ".swarm_work/design_doc/datasheets/periph/SRN4018.pdf",
+      "source_url": "https://www.bourns.com/docs/Product-Datasheets/SRN4018.pdf",
+      "key_limits": {
+        "2R2M": "2.2 uH +/-20%, Isat=2.70 A, Irms=2.20 A, DCR=60 mohm max",
+        "4R7M": "4.7 uH +/-20%, Isat=2.00 A, Irms=1.70 A, DCR=117 mohm max",
+        "100M": "10 uH +/-20%, Isat=1.40 A, Irms=1.10 A, DCR=234 mohm max",
+        "temp_range": "-40\u00b0C to +125\u00b0C"
+      },
+      "crops": {
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_periph/ds_srn4018_pkg.png",
+          "page": 1,
+          "caption": "Bourns SRN4018 Mechanical Dimensions & Recommended Layout"
+        }
+      }
+    },
+    "ED060KHE_EPD_Panel": {
+      "aliases": [
+        "X-N365-NTX-EPD-0",
+        "ED060KHE"
+      ],
+      "sheet": "P13 (display_epd \u2014 mated to J300)",
+      "refdes": [
+        "J300 (mated panel)"
+      ],
+      "vendor": "E Ink Holdings / Kobo",
+      "description": "6.0-inch Carta 1300 E Ink EPD Display Assembly (34-pin FPC)",
+      "package": "34-pin 0.5 mm FPC assembly",
+      "pdf_status": "nda_restricted",
+      "pdf_path": null,
+      "source_url": "https://www.ifixit.com/products/kobo-clara-bw-n365-screen-assembly-genuine",
+      "key_limits": {
+        "critical_notes": "Full E Ink ED060KHE electrical datasheet and .wbf waveform LUT are NDA-restricted and unavailable publicly; transparently marked."
+      },
+      "crops": {}
+    }
+  }
+}

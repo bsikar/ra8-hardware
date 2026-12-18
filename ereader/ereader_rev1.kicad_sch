@@ -5,9 +5,9 @@
 	(uuid "0586cc51-9c57-495b-a0c9-c29ba0d48166")
 	(paper "A3")
 	(title_block
-		(title "RA8P1 E-Reader & Audiophile DAP - Rev 1 Schematic Index")
-		(date "2026-12-14")
-		(rev "1.0-P4")
+		(title "RA8P1 E-Reader & Audiophile DAP - Rev 1.1 Schematic Index")
+		(date "2026-12-18")
+		(rev "1.1")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
@@ -104,7 +104,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "RA8P1 E-READER & AUDIOPHILE DAP — REV 1 COMPLETE SCHEMATIC (RA8HW-74)"
+	(text "RA8P1 E-READER & AUDIOPHILE DAP — REV 1.1 COMPLETE SCHEMATIC (RA8HW-74)"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects
@@ -116,7 +116,7 @@
 		)
 		(uuid "023f4914-df49-4ef4-b2e2-f8b0e743c5f5")
 	)
-	(text "Complete Rev 1 Schematic Architecture (Phases 1-4 / RA8HW-71..74, 20 subsystem sheets + index): Core MCU, Memory, microSD, USB-C PD/Wet-Port, 2S Battery/Power Tree,\nDirect-Drive EPD, Touch/FL, ESP32-C6 Wi-Fi, Pcam 5C CSI-2, Controls/Sensors, XU316 UAC2, FSC-BT1058 BT, ES9039Q2M DAC + OPA1612 I/V, and Dual-Mode Headphone Amps."
+	(text "Complete Rev 1.1 Schematic Architecture (22 subsystem sheets + index = 23 pages): Core MCU, 16-bit SDRAM, 64 MiB Octal NOR, microSD, Dual USB-C PD 3.1/OTG/Crossbar, 2S Battery/Power Tree,\nDirect-Drive EPD, Touch/FL, ESP32-C6 Wi-Fi, Rear Camera (RPi IMX708) & Flash, Controls/Sensors, XU316 UAC2, FSC-BT1058 BT, ES9039Q2M DAC + OPA1612 I/V, Headphone Amps & Guard/Jacks/ADC."
 		(exclude_from_sim no)
 		(at 20.32 30.48 0)
 		(effects
@@ -257,7 +257,7 @@
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
 		(uuid "bdd9e120-c294-4af7-af9d-22e9276b8118")
-		(property "Sheetname" "External 64 MiB 32-bit SDRAM"
+		(property "Sheetname" "External 64 MiB 16-bit SDRAM"
 			(at 25.4 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -287,7 +287,7 @@
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
 		(uuid "a609cdd1-f97d-4f5e-9a0e-7ded243f5c99")
-		(property "Sheetname" "External 128 MiB Octal NOR Flash"
+		(property "Sheetname" "External 64 MiB Octal NOR Flash"
 			(at 121.92 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -557,7 +557,7 @@
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
 		(uuid "ae3a48cf-d759-412f-a6bb-486d2e0826e9")
-		(property "Sheetname" "Rear Pcam 5C & Flash LED"
+		(property "Sheetname" "Rear Camera (RPi IMX708) & Flash"
 			(at 218.44 161.29 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -707,7 +707,7 @@
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
 		(uuid "affa1310-46cd-41d7-a639-9b0fef6816cf")
-		(property "Sheetname" "Dual-Mode Headphone Amp & DC Guard"
+		(property "Sheetname" "Headphone Power & Amplifiers"
 			(at 314.96 196.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -736,14 +736,14 @@
 		(dnp no)
 		(stroke (width 0.1524) (type solid))
 		(fill (color 0 0 0 0))
-		(uuid "e8fe1831-5bcc-5b92-8581-76660a4f1144")
-		(property "Sheetname" "USB-C Port B, Dual OTG & Crossbar"
+		(uuid "e8a7f6c2-5b4d-4e91-8c3a-7f1d9b2e6a22")
+		(property "Sheetname" "Headphone Guard, Jacks & Audio ADC"
 			(at 25.4 232.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Sheetfile" "usb_c_port_b_crossbar.kicad_sch"
+		(property "Sheetfile" "audio_hp_guard_jacks_adc.kicad_sch"
 			(at 25.4 257.81 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -757,15 +757,45 @@
 			)
 		)
 	)
+	(sheet
+		(at 121.92 233.68)
+		(size 86.36 22.86)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0))
+		(uuid "e8fe1831-5bcc-5b92-8581-76660a4f1144")
+		(property "Sheetname" "USB-C Port B, Dual OTG & Crossbar"
+			(at 121.92 232.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Sheetfile" "usb_c_port_b_crossbar.kicad_sch"
+			(at 121.92 257.81 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
+					(page "23")
+				)
+			)
+		)
+	)
 	(text "CHASSIS MOUNTING HOLES (M2.5, CHASSIS_GND)"
 		(exclude_from_sim no)
-		(at 137.16 236.22 0)
+		(at 223.52 232.41 0)
 		(effects (font (size 1.27 1.27) (bold yes)) (justify left))
 		(uuid "6f0b2c31-91aa-4e82-9a11-000000000100")
 	)
 	(symbol
 		(lib_id "Connectors:MountingHole_Pad")
-		(at 147.32 243.84 0)
+		(at 228.60 241.30 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -774,21 +804,21 @@
 		(dnp no)
 		(uuid "6f0b2c31-91aa-4e82-9a11-000000000101")
 		(property "Reference" "MH1"
-			(at 147.32 240.03 0)
+			(at 228.60 237.49 0)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Value" "MountingHole_2.7mm_M2.5_Pad_TopBottom"
-			(at 147.32 248.92 0)
+			(at 228.60 246.38 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom"
-			(at 147.32 243.84 0)
+			(at 228.60 241.30 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" ""
-			(at 147.32 243.84 0)
+			(at 228.60 241.30 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -806,7 +836,7 @@
 	)
 	(symbol
 		(lib_id "Connectors:MountingHole_Pad")
-		(at 177.80 243.84 0)
+		(at 248.92 241.30 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -815,21 +845,21 @@
 		(dnp no)
 		(uuid "6f0b2c31-91aa-4e82-9a11-000000000201")
 		(property "Reference" "MH2"
-			(at 177.80 240.03 0)
+			(at 248.92 237.49 0)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Value" "MountingHole_2.7mm_M2.5_Pad_TopBottom"
-			(at 177.80 248.92 0)
+			(at 248.92 246.38 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom"
-			(at 177.80 243.84 0)
+			(at 248.92 241.30 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" ""
-			(at 177.80 243.84 0)
+			(at 248.92 241.30 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -847,7 +877,7 @@
 	)
 	(symbol
 		(lib_id "Connectors:MountingHole_Pad")
-		(at 208.28 243.84 0)
+		(at 269.24 241.30 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -856,21 +886,21 @@
 		(dnp no)
 		(uuid "6f0b2c31-91aa-4e82-9a11-000000000301")
 		(property "Reference" "MH3"
-			(at 208.28 240.03 0)
+			(at 269.24 237.49 0)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Value" "MountingHole_2.7mm_M2.5_Pad_TopBottom"
-			(at 208.28 248.92 0)
+			(at 269.24 246.38 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom"
-			(at 208.28 243.84 0)
+			(at 269.24 241.30 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" ""
-			(at 208.28 243.84 0)
+			(at 269.24 241.30 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -888,7 +918,7 @@
 	)
 	(symbol
 		(lib_id "Connectors:MountingHole_Pad")
-		(at 238.76 243.84 0)
+		(at 289.56 241.30 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -897,21 +927,21 @@
 		(dnp no)
 		(uuid "6f0b2c31-91aa-4e82-9a11-000000000401")
 		(property "Reference" "MH4"
-			(at 238.76 240.03 0)
+			(at 289.56 237.49 0)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Value" "MountingHole_2.7mm_M2.5_Pad_TopBottom"
-			(at 238.76 248.92 0)
+			(at 289.56 246.38 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" "MountingHole:MountingHole_2.7mm_M2.5_Pad_TopBottom"
-			(at 238.76 243.84 0)
+			(at 289.56 241.30 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" ""
-			(at 238.76 243.84 0)
+			(at 289.56 241.30 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -928,43 +958,113 @@
 		)
 	)
 	(wire
-		(pts (xy 147.32 246.38) (xy 147.32 251.46))
+		(pts (xy 228.60 243.84) (xy 228.60 248.92))
 		(stroke (width 0) (type default))
 		(uuid "6f0b2c31-91aa-4e82-9a11-000000000501")
 	)
 	(wire
-		(pts (xy 177.80 246.38) (xy 177.80 251.46))
+		(pts (xy 248.92 243.84) (xy 248.92 248.92))
 		(stroke (width 0) (type default))
 		(uuid "6f0b2c31-91aa-4e82-9a11-000000000502")
 	)
 	(wire
-		(pts (xy 208.28 246.38) (xy 208.28 251.46))
+		(pts (xy 269.24 243.84) (xy 269.24 248.92))
 		(stroke (width 0) (type default))
 		(uuid "6f0b2c31-91aa-4e82-9a11-000000000503")
 	)
 	(wire
-		(pts (xy 238.76 246.38) (xy 238.76 251.46))
+		(pts (xy 289.56 243.84) (xy 289.56 248.92))
 		(stroke (width 0) (type default))
 		(uuid "6f0b2c31-91aa-4e82-9a11-000000000504")
 	)
 	(wire
-		(pts (xy 147.32 251.46) (xy 248.92 251.46))
+		(pts (xy 228.60 248.92) (xy 299.72 248.92))
 		(stroke (width 0) (type default))
 		(uuid "6f0b2c31-91aa-4e82-9a11-000000000505")
 	)
-	(junction (at 177.80 251.46) (diameter 0) (color 0 0 0 0) (uuid "6f0b2c31-91aa-4e82-9a11-000000000602"))
-	(junction (at 208.28 251.46) (diameter 0) (color 0 0 0 0) (uuid "6f0b2c31-91aa-4e82-9a11-000000000603"))
-	(junction (at 238.76 251.46) (diameter 0) (color 0 0 0 0) (uuid "6f0b2c31-91aa-4e82-9a11-000000000604"))
+	(junction (at 248.92 248.92) (diameter 0) (color 0 0 0 0) (uuid "6f0b2c31-91aa-4e82-9a11-000000000602"))
+	(junction (at 269.24 248.92) (diameter 0) (color 0 0 0 0) (uuid "6f0b2c31-91aa-4e82-9a11-000000000603"))
+	(junction (at 289.56 248.92) (diameter 0) (color 0 0 0 0) (uuid "6f0b2c31-91aa-4e82-9a11-000000000604"))
 	(global_label "CHASSIS_GND"
 		(shape bidirectional)
-		(at 248.92 251.46 0)
+		(at 299.72 248.92 0)
 		(fields_autoplaced yes)
 		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "6f0b2c31-91aa-4e82-9a11-000000000701")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 248.92 251.46 0)
+			(at 299.72 248.92 0)
 			(effects (font (size 1.016 1.016)) (hide yes))
 		)
+	)
+	(rectangle
+		(start 25.4 261.62)
+		(end 294.64 284.48)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "74bbe004-d873-57e2-9f7d-ffc91bdea47e")
+	)
+	(text "MASTER FAB, STACKUP & KEEP-OUT NOTES (REV 1.1)"
+		(exclude_from_sim no)
+		(at 27.94 263.525 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "2c034963-e3cf-5a69-86f9-0c9e2b557cad")
+	)
+	(text "1. Stackup & Impedance: JLCPCB 8-layer controlled-impedance (JLC08161H-3313, 1.6 mm FR-4, ENIG); 90 ohm diff (USB 2.0 HS/OTG), 100 ohm diff (MIPI CSI-2), 50 ohm SE (SDRAM/Octal-NOR/SDIO/RF).\n2. POFV & Thermal Vias: Resin-plugged & copper-capped via-in-pad (POFV) required on all exposed-pad (EP) ICs and 0.4-0.5 mm BGA/QFN pads (U1, U201/B, U213, U300 [VN_N16V], U400, U429-U436 [-12V0_HP], U437).\n3. Waterproof Flange / O-Ring Keep-Outs: Mechanical seal keep-outs at J200/J200B (Rev 1 12401610E4#2A relies on enclosure O-ring; see P09/P23 IPX8 notes), J401 (3.5 mm), J402 (4.4 mm), J100 (bare-card O-ring plug door; see P08), MK400 (mic port).\n4. Conformal Coat: KEEP-IN on USB-C wet-port front-ends (D200/U200/Q200/Q201 + SBU/CC passives, P09/P23) & EPD HV rails (P13). KEEP-OUT (masked) on all connectors, SW300-SW305, all TP* pads, MK400 port, U321 ALS, RF antennas (U309/U405), & TIM tops (U213/U429-U436/U437).\n5. PCB Release Gate (ECO Sync): Run KiCad Update PCB from Schematic before Gerber/CPL release to sync all Wave 1/2 footprint & part ECOs, enable board-setup POFV plugging/capping, and verify 0 DRC & 0 unrouted nets."
+		(exclude_from_sim no)
+		(at 27.94 266.7 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left top)
+		)
+		(uuid "6cc7315e-b895-5024-a0bc-813dae2f0a50")
+	)
+	(rectangle
+		(start 316.23 227.33)
+		(end 406.4 250.19)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "a4f31e2c-8b59-4c7a-9e21-5d8f0c1a3b71")
+	)
+	(text "MASTER DNP PLACEMENT GUIDE (6 PARTS)"
+		(exclude_from_sim no)
+		(at 318.135 229.235 0)
+		(effects
+			(font
+				(size 1.143 1.143)
+				(bold yes)
+			)
+			(justify left top)
+		)
+		(uuid "b5e42f3d-9c6a-4d8b-af32-6e9a1d2b4c82")
+	)
+	(text "1. P10 R250 (100k NTC): DNP w/ 4-wire pack NTC (J201.4); populate ONLY for 3-wire pack w/o NTC.\n2. P10 R258, R259 (4.7k I2C_PWR): DNP (P09 R213/R214 2.2k active); pop ONLY for P10 debug.\n3. P10 R260, R262 (4.7k I2C_PD_LOCAL): DNP (P09 R210/R211 2.2k active); pop ONLY for P10 debug.\n4. P23 R235B (100k ADCIN1): DNP for U201B 0x21 (DIV=0.0, SafeMode #2); pop ONLY to override.\nRule: All 6 parts (R250, R258, R259, R260, R262, R235B) are dnp=yes, in_bom=no (off BOM/CPL)."
+		(exclude_from_sim no)
+		(at 318.135 232.41 0)
+		(effects
+			(font
+				(size 0.9525 0.9525)
+			)
+			(justify left top)
+		)
+		(uuid "c6f53a4e-ad7b-4e9c-b043-7fab2e3c5d93")
 	)
 	(sheet_instances
 		(path "/"

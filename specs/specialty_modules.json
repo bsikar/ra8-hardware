@@ -61,7 +61,7 @@
         "interface": "8-bit parallel direct-drive (no internal TCON/IT8951)",
         "fpc_pin_count": 34,
         "fpc_pitch_mm": 0.5,
-        "recommended_host_connector": "Hirose FH34S-34S-0.5SH(50)",
+        "recommended_host_connector": "Hirose FH34SRJ-34S-0.5SH(50)",
         "logic_voltage_v": 3.3,
         "host_pmic": {
           "mpn": "TPS651851",
@@ -442,8 +442,8 @@
       ],
       "digikey_part_number": "2648-SC1223-ND",
       "datasheet_sources": [
-        "https://media.digikey.com/pdf/Data%20Sheets/Digilent%20PDFs/Pcam_5C_RefManual_Web.pdf",
-        "https://digilent.com/reference/_media/reference/add-ons/pcam-5c/pcam_5c_sch.pdf",
+        "https://datasheets.raspberrypi.com/camera/camera-module-3-product-brief.pdf",
+        "https://www.raspberrypi.com/documentation/accessories/camera.html",
         "YouTrack KB RA8HW-A-40 (CMS-014, CMS-015)"
       ],
       "ra8p1_vin0_isp_audit": {
@@ -465,7 +465,7 @@
         "focus_note": "RPi Camera Module 3 (SC1223, Sony IMX708) features integrated VCM closed-loop autofocus (DW9807 @ 0x0C on IIC1_CAM), f/1.8 66 deg HFoV lens, and PDAF."
       },
       "host_connector_and_cable": {
-        "host_connector_ref": "J3",
+        "host_connector_ref": "J304",
         "host_connector_mpn": "1-1734248-5",
         "host_connector_manufacturer": "TE Connectivity",
         "host_connector_digikey": "A101418CT-ND",
@@ -473,7 +473,7 @@
         "pin_count": 15,
         "pitch_mm": 1.0,
         "flex_thickness_mm": "0.30 +/- 0.05",
-        "mating_cable_mpn": "Wurth 686715100001 (100mm, 15-pin, 1.0mm pitch, Type 2 opposite exposed ends; compatible with 15-pin RPi Camera Module 3 FFC)"
+        "mating_cable_mpn": "Wurth 686715050001 (50mm) / 686715060001 (60mm) (15-pin, 1.0mm pitch, Type 2 opposite-side exposed contacts, 0.30mm thick; direct connection to J304, zero extenders)"
       },
       "interface": {
         "mipi_csi2_lanes": 2,
@@ -485,9 +485,9 @@
           "i2c_address_8bit_write_in_manual": "0x34",
           "optional_vcm_reserved_7bit": "0x0C",
           "max_freq_khz": 400,
-          "host_pullups_ohm": 1500,
+          "host_pullups_ohm": 3300,
           "pullup_rail_v": 3.3,
-          "mcu_peripheral_requirement": "Dedicated RA8P1 IIC1 with ICFER.FMPE=1 (15mA sink rating) due to combined ~3.0mA sink across GTL2002 + onboard 1.5k 1.8V pull-ups"
+          "mcu_peripheral_requirement": "Dedicated RA8P1 IIC1 with ICFER.FMPE=1 (15mA sink rating); U328 PCA9306DCUR isolates IIC1_CAM (3.3k pull-ups both sides; combined <= 2.6 mA sink with onboard 1.8V pull-ups, zero back-power when CAM_3V3 OFF)"
         },
         "pwup_timing": {
           "logic_voltage_v": 3.3,
@@ -708,7 +708,7 @@
     {
       "device": "TLV320ADC5120IRTER (Audio ADC)",
       "i2c_address_7bit": "0x4E",
-      "bus": "I2C_SENS (via TCA9517A)",
+      "bus": "I2C_SENS (via U404 PCA9306DCUR)",
       "bus_voltage_v": 3.3
     },
     {

@@ -52,7 +52,7 @@ REFDES_RANGES = {
     "J": (200, 219),
     "Y": (200, 209),
     "SW": (200, 209),
-    "TP": (200, 219),
+    "TP": (200, 249),
     "#PWR": (2000, 2999),
     "#FLG": (2000, 2999),
 }
@@ -82,10 +82,10 @@ def extract_top_symbols(sch_text: str) -> list[dict]:
 
     symbols: list[dict] = []
     idx = 0
-    while True:
-        pos = body.find("\t(symbol\n", idx)
-        if pos < 0:
-            break
+    for m_sym in re.finditer(r'(?:^|\n)\t\(symbol(?=\s)', body):
+        pos = m_sym.start() + (1 if body[m_sym.start()] == "\n" else 0)
+        if pos < idx:
+            continue
         depth = 0
         end = pos
         for i in range(pos, len(body)):
@@ -240,11 +240,11 @@ def verify_divider_math(failures: list[str]) -> None:
     if abs(cellx_ratio - 4.000) > 1e-6:
         failures.append(f"MAX17261 CELLX divider ratio error: {cellx_ratio:.4f} != 4.000")
 
-    # 5. Buck feedback dividers (TPS62933 31.6k/10.0k -> 3.328V, TPS629210 VFB=0.6V)
-    v_3v3 = 0.8 * (1.0 + 31.6 / 10.0)
+    # 5. Buck feedback dividers (TPS62933 32.4k/10.0k -> 3.392V, TPS629210 VFB=0.6V)
+    v_3v3 = 0.8 * (1.0 + 32.4 / 10.0)
     v_1v8 = 0.6 * (1.0 + 20.0 / 10.0)
     v_5v0 = 0.6 * (1.0 + 73.2 / 10.0)
-    if abs(v_3v3 - 3.328) > 0.01 or abs(v_1v8 - 1.80) > 0.02 or abs(v_5v0 - 5.00) > 0.02:
+    if abs(v_3v3 - 3.392) > 0.01 or abs(v_1v8 - 1.80) > 0.02 or abs(v_5v0 - 5.00) > 0.02:
         failures.append(f"Buck FB math error: 3v3={v_3v3:.3f}, 1v8={v_1v8:.3f}, 5v0={v_5v0:.3f}")
 
 
@@ -349,7 +349,8 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
         ("R293", "RC0603FR-0710KL"),
         ("R271", "RC0603FR-07470KL"),
         ("R280", "RC0603FR-07470KL"),
-        ("R274", "RC0603FR-0731K6L"),
+        ("R274", "RC0603FR-0732K4L"),
+        ("FB200", "BLM18SG121TN1D"),
         ("C276", "CL32B226MOJNNNE"),
         ("C277", "CL32B226MOJNNNE"),
         ("D200", "TVS2200DRVR"),
@@ -357,12 +358,26 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
         ("Q206", "2N7002LT1G"),
         ("Q209", "BC857B,215"),
         ("Q215", "BC857B,215"),
+        ("Q212", "2N7002LT1G"),
+        ("Q224", "2N7002LT1G"),
         ("D204", "MMSZ5245BT1G"),
         ("D205", "MMSZ5245BT1G"),
         ("U204", "SN74LVC1G07DBVR"),
         ("U205", "SN74LVC1G08DBVR"),
-        ("C219", "C0603C104K4RACTU"),
-        ("C220", "C0603C104K4RACTU"),
+        ("U214", "TMUXHS221FRSWR"),
+        ("U215", "TMUXHS221FRSWR"),
+        ("C295", "GRM188R71C104KA01D"),
+        ("C296", "GRM188R71C104KA01D"),
+        ("C219", "GRM188R71C104KA01D"),
+        ("C220", "GRM188R71C104KA01D"),
+        ("C202", "GRM31CR71H475KA12L"),
+        ("C202B", "GRM31CR71H475KA12L"),
+        ("C205", "GRM32ER71H106KA12L"),
+        ("C205B", "GRM32ER71H106KA12L"),
+        ("C237", "GRM32ER71H106KA12L"),
+        ("C238", "GRM32ER71H106KA12L"),
+        ("R243A", "RC0603FR-0743K2L"),
+        ("R243B", "RC0603FR-0743K2L"),
         ("C221", "C1005NP01H080D050BA"),
         ("C222", "C1005NP01H080D050BA"),
         ("R226", "RC0603FR-07100KL"),
@@ -450,6 +465,16 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
                     if rn not in nodes:
                         failures.append(f"{sheet}: net {net_substr!r} missing node {rn} (has {sorted(nodes)[:12]})")
 
+            def assert_connected_any(nmap: dict[str, set[str]], sheet: str, net_substr: str, req_node_groups: list[tuple[str, ...]]) -> None:
+                matched = [k for k in nmap if k == net_substr or k.endswith(f"/{net_substr}")]
+                if not matched:
+                    failures.append(f"{sheet}: missing net {net_substr!r}")
+                    return
+                nodes = nmap[matched[0]]
+                for grp in req_node_groups:
+                    if not any(rn in nodes for rn in grp):
+                        failures.append(f"{sheet}: net {net_substr!r} missing any of {grp} (has {sorted(nodes)[:12]})")
+
             # Sheet 1: PD + wet port + USB hub
             assert_connected(n1, "usb_c_pd_wetport", "VBUS_IN", ["J200:A4", "Q200:1", "D200:4", "D201:2", "D204:2", "Q209:3", "U201:26"])
             assert_connected(n1, "usb_c_pd_wetport", "CHASSIS_GND", ["J200:SH", "R298:1", "C298:1"])
@@ -461,14 +486,17 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
                     failures.append(f"usb_c_pd_wetport: WET_INHIBIT_H shorted to high-voltage node {bad_node}")
             assert_connected(n1, "usb_c_pd_wetport", "LDO_3V3", ["U201:1", "U200:10", "C203:1", "R200:1"])
             assert_connected(n1, "usb_c_pd_wetport", "TPD_FLT_N", ["U200:9", "U201:18", "R200:2"])
-            assert_connected(n1, "usb_c_pd_wetport", "I2C_PD_LOCAL_SCL", ["U201:16", "U202:6", "R211:1"])
-            assert_connected(n1, "usb_c_pd_wetport", "I2C_PD_LOCAL_SDA", ["U201:15", "U202:5", "R210:1"])
+            assert_connected(n1, "usb_c_pd_wetport", "I2C_PD_LOCAL_SCL", ["U201:16", "U202:6"])
+            assert_connected_any(n1, "usb_c_pd_wetport", "I2C_PD_LOCAL_SCL", [("R211:1", "R211:2")])
+            assert_connected(n1, "usb_c_pd_wetport", "I2C_PD_LOCAL_SDA", ["U201:15", "U202:5"])
+            assert_connected_any(n1, "usb_c_pd_wetport", "I2C_PD_LOCAL_SDA", [("R210:1", "R210:2")])
             assert_connected(n1, "usb_c_pd_wetport", "I2C_PWR_SCL", ["U201:9", "R214:2"])
             assert_connected(n1, "usb_c_pd_wetport", "I2C_PWR_SDA", ["U201:8", "R213:2"])
             assert_connected(n1, "usb_c_pd_wetport", "BQ_CHG_CE_N", ["D206:1"])
             if "Q208:3" in n1.get("BQ_CHG_CE_N", set()):
                 failures.append("usb_c_pd_wetport: Q208:3 must be isolated from BQ_CHG_CE_N via D206")
-            assert_connected(n1, "usb_c_pd_wetport", "WET_PORT_FAULT_N", ["U201:6", "R217:1"])
+            assert_connected(n1, "usb_c_pd_wetport", "WET_PORT_FAULT_N", ["U201:6"])
+            assert_connected_any(n1, "usb_c_pd_wetport", "WET_PORT_FAULT_N", [("R217:1", "R217:2")])
             assert_connected(n1, "usb_c_pd_wetport", "PD_PWR_GOOD_RAW", ["U201:5", "U204:2", "R216:1"])
             assert_connected(n1, "usb_c_pd_wetport", "PD_PWR_GOOD", ["U204:4", "R233:2"])
             assert_connected(n1, "usb_c_pd_wetport", "PD_INT_N", ["U201:10", "R215:2"])
@@ -479,16 +507,19 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
             assert_connected(n1, "usb_c_pd_wetport", "USBHS_DP", ["U207:8"])
             assert_connected(n1, "usb_c_pd_wetport", "USBHS_DM", ["U207:7"])
             assert_connected(n1, "usb_c_pd_wetport", "USB_OTG_HOST_EN", ["D218A:1", "U206:9", "U207:9", "R249:1"])
-            assert_connected(n1, "usb_c_pd_wetport", "USB_A_DP", ["J200:A6", "U200:20"])
-            assert_connected(n1, "usb_c_pd_wetport", "USB_A_DM", ["J200:A7", "U200:19"])
+            assert_connected(n1, "usb_c_pd_wetport", "USB_A_DP_CON", ["J200:A6", "U214:1"])
+            assert_connected(n1, "usb_c_pd_wetport", "USB_A_DM_CON", ["J200:A7", "U214:2"])
+            assert_connected(n1, "usb_c_pd_wetport", "USB_A_DP", ["U214:5", "U200:20"])
+            assert_connected(n1, "usb_c_pd_wetport", "USB_A_DM", ["U214:4", "U200:19"])
             assert_connected(n1, "usb_c_pd_wetport", "USB_SEL_DP", ["U206:8"])
             assert_connected(n1, "usb_c_pd_wetport", "USB_SEL_DM", ["U206:7"])
             assert_connected(n1, "usb_c_pd_wetport", "USB_HUB_P2_DP", ["U203:4"])
             assert_connected(n1, "usb_c_pd_wetport", "USB_HUB_P2_DM", ["U203:3"])
             assert_connected(n1, "usb_c_pd_wetport", "USB_HUB_RESET_N", ["U203:26", "R221:1"])
+            assert_connected(n1, "usb_c_pd_wetport", "PP5V_A", ["U201:28", "U201:29", "C291:1"])
             if "U203:13" in n1.get("+3V3_USB", set()):
                 failures.append("usb_c_pd_wetport: U203:13 (OCS_N1) shorted directly to +3V3_USB")
-            if "R228:1" not in n1.get("GND", set()):
+            if not ({"R228:1", "R228:2"} & n1.get("GND", set())):
                 failures.append("usb_c_pd_wetport: R228 (NON_REM0) must be pulled down to GND for NON_REM=10")
             for k in ("I2C_PWR_SCL", "I2C_PWR_SDA"):
                 if any(node.startswith("U202:") for node in n1.get(k, set())):
@@ -503,51 +534,62 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
             assert_connected(n2, "battery_charger_2s", "+3V3_AON", ["U212:6", "Q213:2"])
             assert_connected(n2, "battery_charger_2s", "VSYS_RAW", ["U213:25", "C246:1", "TP206:1", "R299:1"])
             assert_connected(n2, "battery_charger_2s", "VSYS", ["R299:2"])
-            assert_connected(n2, "battery_charger_2s", "PACK_PLUS", ["U213:22", "F200:2", "D215:1", "R263:1"])
+            assert_connected(n2, "battery_charger_2s", "BATT_PLUS_FUSED", ["F200:2", "Q223:5"])
+            assert_connected(n2, "battery_charger_2s", "PACK_PLUS", ["U213:22", "Q223:1", "D215:1", "R263:1"])
             assert_connected(n2, "battery_charger_2s", "BATT_MINUS", ["J201:3", "D215:2"])
             assert_connected(n2, "battery_charger_2s", "BATT_NTC", ["J201:4", "R250:1", "U213:16"])
             assert_connected(n2, "battery_charger_2s", "BQ_CHG_CE_N", ["U213:13", "D210:1", "D211:1", "R251:2"])
             assert_connected(n2, "battery_charger_2s", "CHG_CE_N", ["D211:2", "R256:1"])
             if "R251:1" not in n2.get("GND", set()):
                 failures.append("battery_charger_2s: R251 must pull BQ_CHG_CE_N to GND (default enable on dead battery)")
-            assert_connected(n2, "battery_charger_2s", "VBUS_IN", ["U213:9"])
-            assert_connected(n2, "battery_charger_2s", "VBUS_B_IN", ["U213:8"])
-            assert_connected(n2, "battery_charger_2s", "BQ_ACDRV1", ["U213:11"])
-            assert_connected(n2, "battery_charger_2s", "BQ_ACDRV2", ["U213:10"])
+            assert_connected(n2, "battery_charger_2s", "VBUS_PROT", ["U213:2", "U213:3", "U213:8", "U213:9"])
+            assert_connected(n2, "battery_charger_2s", "GND", ["U213:10", "U213:11"])
 
-            # Sheet 22: USB-C Port B, Stage-1 Crossbar, Dual OTG & BBM Interlock
-            assert_connected(n5, "usb_c_port_b_crossbar", "VBUS_B_IN", ["J200B:A4", "Q200B:1", "D200B:4", "U201B:26", "D216B:1"])
-            assert_connected(n5, "usb_c_port_b_crossbar", "VBUS_IN", ["D216A:1"])
+            # Sheet 23: USB-C Port B, Stage-1 Crossbar, Dual OTG (PP5V_A/B) & BBM Interlock
+            assert_connected(n5, "usb_c_port_b_crossbar", "VBUS_B_IN", ["J200B:A4", "Q200B:1", "D200B:4", "U201B:26"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "+5V0_PERIPH", ["U209A:1", "U209B:1"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "PP5V_A", ["U209A:6"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "PP5V_B", ["U209B:6", "U201B:28", "U201B:29", "C292:1"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "PD_B_ADCIN1", ["U201B:2", "R235B:2", "R236B:1"])
             assert_connected(n5, "usb_c_port_b_crossbar", "VBUS_PROT", ["Q201B:1", "U201B:19"])
-            assert_connected(n5, "usb_c_port_b_crossbar", "I2C_PDB_LOCAL_SCL", ["U201B:16", "U202B:6", "R211B:1"])
-            assert_connected(n5, "usb_c_port_b_crossbar", "I2C_PDB_LOCAL_SDA", ["U201B:15", "U202B:5", "R210B:1"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "I2C_PDB_LOCAL_SCL", ["U201B:16", "U202B:6"])
+            assert_connected_any(n5, "usb_c_port_b_crossbar", "I2C_PDB_LOCAL_SCL", [("R211B:1", "R211B:2")])
+            assert_connected(n5, "usb_c_port_b_crossbar", "I2C_PDB_LOCAL_SDA", ["U201B:15", "U202B:5"])
+            assert_connected_any(n5, "usb_c_port_b_crossbar", "I2C_PDB_LOCAL_SDA", [("R210B:1", "R210B:2")])
             assert_connected(n5, "usb_c_port_b_crossbar", "PD_B_INT_N", ["U201B:10", "R215B:2"])
-            assert_connected(n5, "usb_c_port_b_crossbar", "WET_PORT_B_FAULT_N", ["U201B:6", "R217B:1"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "WET_PORT_B_FAULT_N", ["U201B:6"])
+            assert_connected_any(n5, "usb_c_port_b_crossbar", "WET_PORT_B_FAULT_N", [("R217B:1", "R217B:2")])
             assert_connected(n5, "usb_c_port_b_crossbar", "PD_B_PWR_GOOD", ["U204B:4", "R233B:2"])
             assert_connected(n5, "usb_c_port_b_crossbar", "USB_A_DP", ["U208:1"])
-            assert_connected(n5, "usb_c_port_b_crossbar", "USB_B_DP", ["J200B:A6", "U200B:20", "U208:3"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "USB_B_DP_CON", ["J200B:A6", "U215:1"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "USB_B_DM_CON", ["J200B:A7", "U215:2"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "USB_B_DP", ["U215:5", "U200B:20", "U208:3"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "USB_B_DM", ["U215:4", "U200B:19", "U208:4"])
             assert_connected(n5, "usb_c_port_b_crossbar", "USB_SEL_DP", ["U208:8"])
             assert_connected(n5, "usb_c_port_b_crossbar", "USB_PORT_SEL", ["U208:9", "R240B:1"])
             assert_connected(n5, "usb_c_port_b_crossbar", "PORTA_CLAMP_N", ["Q216A:3"])
             assert_connected(n5, "usb_c_port_b_crossbar", "PORTB_CLAMP_N", ["Q206B:3", "Q216B:3"])
             assert_connected(n5, "usb_c_port_b_crossbar", "USB_OTG_A_EN", ["R245A:1", "D218C:2"])
             assert_connected(n5, "usb_c_port_b_crossbar", "USB_OTG_B_EN", ["R245B:1", "D218B:2"])
-            assert_connected(n5, "usb_c_port_b_crossbar", "USB_OTG_FAULT_N", ["U209A:4", "U209B:4", "R244B:1"])
+            assert_connected(n5, "usb_c_port_b_crossbar", "USB_OTG_FAULT_N", ["U209A:4", "U209B:4"])
+            assert_connected_any(n5, "usb_c_port_b_crossbar", "USB_OTG_FAULT_N", [("R244A:1", "R244A:2")])
             if any(node.startswith("U213:14") or node.startswith("U213:15") for k in ("I2C_PWR_SCL", "I2C_PWR_SDA") for node in n2.get(k, set())):
                 failures.append("battery_charger_2s: BQ25798 leaked onto I2C_PWR")
 
-            # Sheet 3: Main supplies
+            # Sheet 3: Main supplies (staged 0-ohm jumpers R284/R285/R286)
             assert_connected(n3, "main_3v3_supply", "+3V3_AON", ["U220:1", "C257:1", "TP210:1"])
             assert_connected(n3, "main_3v3_supply", "+3V3_SYS_RAW", ["L210:2", "R274:1", "R284:1"])
             assert_connected(n3, "main_3v3_supply", "+3V3_SYS", ["R284:2", "FB200:1", "FB201:1", "TP211:1"])
             assert_connected(n3, "main_3v3_supply", "+3V3_MCU", ["FB200:2", "C267:1", "TP212:1"])
             assert_connected(n3, "main_3v3_supply", "+3V3_USB", ["FB201:2", "C269:1"])
-            assert_connected(n3, "main_3v3_supply", "+1V8_SYS", ["L211:2", "U222:3", "R278:1", "TP213:1"])
-            assert_connected(n3, "main_3v3_supply", "+5V0_PERIPH", ["L212:2", "U223:3", "R281:1", "C276:1", "C277:1", "TP214:1"])
+            assert_connected(n3, "main_3v3_supply", "+1V8_SYS_RAW", ["L211:2", "U222:3", "R278:1", "R285:1"])
+            assert_connected(n3, "main_3v3_supply", "+1V8_SYS", ["R285:2", "TP213:1"])
+            assert_connected(n3, "main_3v3_supply", "+5V0_PERIPH_RAW", ["L212:2", "U223:3", "R281:1", "C276:1", "C277:1", "R286:1"])
+            assert_connected(n3, "main_3v3_supply", "+5V0_PERIPH", ["R286:2", "TP214:1"])
             assert_connected(n3, "main_3v3_supply", "MAIN_PWR_EN", ["U221:2", "U222:7", "R271:1", "R280:1"])
             assert_connected(n3, "main_3v3_supply", "PERIPH_5V_EN", ["U223:7", "R283:1"])
 
-            # Sheet 4: Power button & TPS3700 UVLO
+            # Sheet 4: Power button & TPS3700 UVLO (R287 470R series contention guard on POWER_KILL_N -> KILL_N_INT)
             assert_connected(n4, "power_button", "+3V3_AON_HOLD", ["R288:2", "U231:5", "U232:1", "U233:5", "R293:1"])
             if not any("U230:6" in nds and "U230:3" in nds and "R288:1" in nds for nds in n4.values()):
                 failures.append("power_button: U230:3 (~CE) must connect to U230:6 (VOUT) and R288:1")
@@ -557,7 +599,8 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
             assert_connected(n4, "power_button", "MAIN_PWR_EN", ["U231:1", "U232:6", "U233:2", "R293:2"])
             assert_connected(n4, "power_button", "POWER_SW_PB_N", ["R291:1"])
             assert_connected(n4, "power_button", "POWER_BUTTON_N", ["U232:5", "R294:2"])
-            assert_connected(n4, "power_button", "POWER_KILL_N", ["U232:8", "Q225:3", "R295:1"])
+            assert_connected(n4, "power_button", "KILL_N_INT", ["U232:8", "Q225:3", "R295:1", "R287:1"])
+            assert_connected(n4, "power_button", "POWER_KILL_N", ["R287:2"])
             assert_connected(n4, "power_button", "POWER_OFF_H", ["U233:4", "R296:1"])
 
     if failures:

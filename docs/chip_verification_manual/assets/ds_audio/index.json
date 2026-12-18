@@ -1,0 +1,1845 @@
+{
+  "subsystem": "Audio Subsystem (P19 audio_digital, P20 audio_dac_iv, P21 audio_headphones)",
+  "generated_by": "ds-fetch-audio",
+  "dpi": 240,
+  "directories": {
+    "existing_cache_audio": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio",
+    "existing_cache_periph_shared": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\periph",
+    "new_downloads_extra_audio": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\extra_audio",
+    "assets_dir": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio"
+  },
+  "summary": {
+    "total_mpns": 45,
+    "pdfs_available": 32,
+    "pdfs_blocked_or_unavailable": 13,
+    "total_png_crops": 88
+  },
+  "parts": {
+    "XU316-1024-QF60B-C24": {
+      "mpn": "XU316-1024-QF60B-C24",
+      "refs": [
+        "U400"
+      ],
+      "sheet": "P19 audio_digital",
+      "vendor": "XMOS",
+      "package": "QF60B (60-pin QFN, 7x7mm, 0.4mm pitch, EP)",
+      "status": "blocked_by_vendor_waf",
+      "source_url": "https://www.xmos.com/download/XU316-1024-QF60B-xcore.ai-Datasheet(3).pdf",
+      "pdf_path": null,
+      "pdf_pages": 0,
+      "pdf_bytes": 0,
+      "pdf_sha256_16": "",
+      "key_limits": {
+        "VDD_core": "0.855\u20130.945 V (0.90 V nom, abs max 1.05 V)",
+        "VDDIO_3V3": "3.0\u20133.6 V (3.3 V nom)",
+        "VDDIOB18": "1.62\u20131.98 V (1.8 V nom; supplies RST_N pin 21 and JTAG pins 18/20/23/24 \u2014 NOT 3.3V tolerant, V_max = VDDIOB18 + 0.5V = 2.3V)",
+        "PLL_AVDD": "0.9 V filtered via ferrite bead (XMOS recommends 600 \u03a9 @ 100 MHz)",
+        "crystal_osc": "24 MHz fundamental, ESR <= 60 \u03a9 recommended, C_L = 6\u201312 pF",
+        "temp_range": "0\u00b0C to +70\u00b0C (-C24 commercial grade)",
+        "usb_phy": "Integrated USB 2.0 HS PHY (VDD_USB = 3.3V)"
+      },
+      "crops": {},
+      "status_note": "XMOS CDN returns HTTP 406 to automated curl/urllib clients; not bypassed. Limits cross-checked against official XMOS QF60B public documentation."
+    },
+    "W25Q64JVSSIQ": {
+      "mpn": "W25Q64JVSSIQ",
+      "refs": [
+        "U401"
+      ],
+      "sheet": "P19 audio_digital",
+      "vendor": "Winbond",
+      "package": "SOIC-8 208-mil (Package Code SS)",
+      "status": "ok",
+      "source_url": "https://www.winbond.com/resource-files/w25q64jv%20revj%2003272018%20plus.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\W25Q64JVSSIQ.pdf",
+      "pdf_pages": 78,
+      "pdf_bytes": 2565802,
+      "pdf_sha256_16": "452d906c3be0da07",
+      "key_limits": {
+        "VCC": "2.7\u20133.6 V (abs max 4.0 V)",
+        "clock_max": "133 MHz Quad SPI (532 Mb/s equivalent)",
+        "I_active_read": "4\u201320 mA typ; Standby 10\u201350 uA; Power-down 1 uA",
+        "V_IO_abs_max": "-0.6 V to VCC + 0.4 V",
+        "temp_range": "-40\u00b0C to +85\u00b0C (Industrial IQ)"
+      },
+      "crops": {
+        "ds_w25q64jv_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_w25q64jv_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_w25q64jv_pinout.png",
+          "page": 6,
+          "width_px": 1569,
+          "height_px": 614,
+          "dpi": 240
+        },
+        "ds_w25q64jv_block.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_w25q64jv_block.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_w25q64jv_block.png",
+          "page": 11,
+          "width_px": 1620,
+          "height_px": 1948,
+          "dpi": 240
+        },
+        "ds_w25q64jv_pkg.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_w25q64jv_pkg.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_w25q64jv_pkg.png",
+          "page": 67,
+          "width_px": 1604,
+          "height_px": 2033,
+          "dpi": 240
+        }
+      }
+    },
+    "TPS62825DMQR": {
+      "mpn": "TPS62825DMQR",
+      "refs": [
+        "U402"
+      ],
+      "sheet": "P19 audio_digital",
+      "vendor": "Texas Instruments",
+      "package": "DMQ (6-pin VSON-HR, 1.5x1.5mm, 0.5mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps62825.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\TPS62825DMQR.pdf",
+      "pdf_pages": 35,
+      "pdf_bytes": 2138207,
+      "pdf_sha256_16": "8a309f2a40486a38",
+      "key_limits": {
+        "VIN": "2.4\u20135.5 V (abs max 6.0 V)",
+        "VOUT_range": "0.6\u20134.0 V (V_FB = 0.600 V \u00b11%)",
+        "IOUT_max": "2.0 A continuous",
+        "f_sw": "2.2 MHz nominal",
+        "I_q": "4 uA typical",
+        "theta_JA": "94.7 \u00b0C/W (JEDEC)",
+        "T_j_max": "150 \u00b0C (op -40 to +125 \u00b0C)"
+      },
+      "crops": {
+        "ds_tps62825_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps62825_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps62825_pinout.png",
+          "page": 3,
+          "width_px": 949,
+          "height_px": 404,
+          "dpi": 240
+        },
+        "ds_tps62825_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps62825_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps62825_app.png",
+          "page": 11,
+          "width_px": 1200,
+          "height_px": 554,
+          "dpi": 240
+        },
+        "ds_tps62825_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps62825_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps62825_land.png",
+          "page": 33,
+          "width_px": 1743,
+          "height_px": 2066,
+          "dpi": 240
+        }
+      }
+    },
+    "TPS22950CDDCR": {
+      "mpn": "TPS22950CDDCR",
+      "refs": [
+        "U403"
+      ],
+      "sheet": "P19 audio_digital",
+      "vendor": "Texas Instruments",
+      "package": "DDC (6-pin TSOT-23)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps22950.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\periph\\TPS22950.pdf",
+      "pdf_pages": 31,
+      "pdf_bytes": 1649886,
+      "pdf_sha256_16": "e0f4f5766ba30309",
+      "key_limits": {
+        "VIN": "1.8\u20135.5 V (abs max 6.0 V)",
+        "I_LIM_formula": "I_LIM(A) = 1.18 * (R_ILIM_kOhm)^(-1.072) (range 0.2\u20132.0 A; R=1k -> 1.18 A)",
+        "R_ON": "34 m\u03a9 typ @ 3.3 V",
+        "reverse_current_blocking": "Always-on true RCB when disabled or VOUT > VIN",
+        "T_j_max": "150 \u00b0C (op -40 to +125 \u00b0C)"
+      },
+      "crops": {
+        "ds_tps22950_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps22950_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps22950_pinout.png",
+          "page": 4,
+          "width_px": 933,
+          "height_px": 613,
+          "dpi": 240
+        },
+        "ds_tps22950_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps22950_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps22950_app.png",
+          "page": 16,
+          "width_px": 1237,
+          "height_px": 535,
+          "dpi": 240
+        },
+        "ds_tps22950_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps22950_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps22950_land.png",
+          "page": 29,
+          "width_px": 1743,
+          "height_px": 2100,
+          "dpi": 240
+        }
+      }
+    },
+    "PCA9306DCUR": {
+      "mpn": "PCA9306DCUR",
+      "refs": [
+        "U404"
+      ],
+      "sheet": "P19 audio_digital",
+      "vendor": "Texas Instruments",
+      "package": "DCU (8-pin VSSOP, 2.3x2.0mm, 0.5mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/pca9306.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\periph\\PCA9306.pdf",
+      "pdf_pages": 38,
+      "pdf_bytes": 1546898,
+      "pdf_sha256_16": "1cd97c734729f2bf",
+      "key_limits": {
+        "VREF1": "1.0\u20133.6 V",
+        "VREF2": "1.8\u20135.5 V (must satisfy VREF2 >= VREF1 + 0.6 V for translation, or equal in switch mode)",
+        "I_pass_max": "64 mA continuous (128 mA abs max)",
+        "R_ON": "3.5\u201315 \u03a9 typ",
+        "EN_bias": "Connect VREF2 + EN via 200 k\u03a9 pull-up to high-side supply with 0.1 uF filter cap"
+      },
+      "crops": {
+        "ds_pca9306_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_pca9306_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_pca9306_pinout.png",
+          "page": 4,
+          "width_px": 837,
+          "height_px": 461,
+          "dpi": 240
+        },
+        "ds_pca9306_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_pca9306_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_pca9306_app.png",
+          "page": 18,
+          "width_px": 1394,
+          "height_px": 1040,
+          "dpi": 240
+        },
+        "ds_pca9306_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_pca9306_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_pca9306_land.png",
+          "page": 32,
+          "width_px": 1743,
+          "height_px": 2078,
+          "dpi": 240
+        }
+      }
+    },
+    "TCA9517ADGKR": {
+      "mpn": "TCA9517ADGKR",
+      "refs": [
+        "U404_legacy_ref"
+      ],
+      "sheet": "P19 audio_digital (reference/earlier rev)",
+      "vendor": "Texas Instruments",
+      "package": "DGK (8-pin VSSOP, 3x3mm, 0.65mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tca9517a.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\TCA9517ADGKR.pdf",
+      "pdf_pages": 31,
+      "pdf_bytes": 1119704,
+      "pdf_sha256_16": "1bf833786b711e0b",
+      "key_limits": {
+        "VCCA": "0.9\u20135.5 V",
+        "VCCB": "2.7\u20135.5 V",
+        "V_OLB": "0.52 V typ static offset (B-side cannot connect to another static-offset B-side)",
+        "f_SCL_max": "400 kHz Fast-Mode I2C",
+        "I_off": "Partial power-down Hi-Z I2C isolation"
+      },
+      "crops": {
+        "ds_tca9517a_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tca9517a_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tca9517a_pinout.png",
+          "page": 4,
+          "width_px": 674,
+          "height_px": 533,
+          "dpi": 240
+        },
+        "ds_tca9517a_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tca9517a_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tca9517a_app.png",
+          "page": 13,
+          "width_px": 801,
+          "height_px": 532,
+          "dpi": 240
+        },
+        "ds_tca9517a_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tca9517a_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tca9517a_land.png",
+          "page": 23,
+          "width_px": 1736,
+          "height_px": 2152,
+          "dpi": 240
+        }
+      }
+    },
+    "FSC-BT1058": {
+      "mpn": "FSC-BT1058",
+      "refs": [
+        "U405"
+      ],
+      "sheet": "P19 audio_digital",
+      "vendor": "Feasycom",
+      "package": "37-pin LGA Castellated Module (13.0 x 26.9 x 2.2 mm)",
+      "status": "ok",
+      "source_url": "https://document.feasycom.com/docs/datasheet/BT1058/FSC-BT1058_Datasheet_EN.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\FSC-BT1058.pdf",
+      "pdf_pages": 41,
+      "pdf_bytes": 3614630,
+      "pdf_sha256_16": "eae0984d2ccaaa06",
+      "key_limits": {
+        "BAT_IN": "2.8\u20134.3 V (3.3\u20134.2 V typ; U406 supplies 3.3 V)",
+        "VDD_IO": "1.8 V / 3.3 V (check PIO domain strap; internal LDO 3.3V max 50 mA out on pin 31)",
+        "radio": "Bluetooth 5.3 Dual Mode + LE Audio (Qualcomm QCC5181/QCC308x class, LDAC/aptX)",
+        "antenna_keepout": "No copper/ground/components in internal PCB antenna restricted zone (>=5 mm clearance per Fig. 9-1/9-3)",
+        "temp_range": "-40\u00b0C to +85\u00b0C"
+      },
+      "crops": {
+        "ds_fsc_bt1058_block.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_fsc_bt1058_block.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_fsc_bt1058_block.png",
+          "page": 8,
+          "width_px": 1442,
+          "height_px": 1071,
+          "dpi": 240
+        },
+        "ds_fsc_bt1058_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_fsc_bt1058_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_fsc_bt1058_pinout.png",
+          "page": 9,
+          "width_px": 1099,
+          "height_px": 1587,
+          "dpi": 240
+        },
+        "ds_fsc_bt1058_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_fsc_bt1058_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_fsc_bt1058_land.png",
+          "page": 36,
+          "width_px": 1309,
+          "height_px": 1254,
+          "dpi": 240
+        },
+        "ds_fsc_bt1058_ant_keepout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_fsc_bt1058_ant_keepout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_fsc_bt1058_ant_keepout.png",
+          "page": 37,
+          "width_px": 1390,
+          "height_px": 968,
+          "dpi": 240
+        },
+        "ds_fsc_bt1058_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_fsc_bt1058_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_fsc_bt1058_app.png",
+          "page": 41,
+          "width_px": 1740,
+          "height_px": 2206,
+          "dpi": 240
+        }
+      }
+    },
+    "TPS7A2033PDBVR": {
+      "mpn": "TPS7A2033PDBVR",
+      "refs": [
+        "U406",
+        "U451 (TPS7A2025PDBVR)"
+      ],
+      "sheet": "P19 audio_digital & P21 audio_headphones",
+      "vendor": "Texas Instruments",
+      "package": "DBV (5-pin SOT-23)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps7a20.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\periph\\TPS7A2033.pdf",
+      "pdf_pages": 63,
+      "pdf_bytes": 8987703,
+      "pdf_sha256_16": "3b7c1495906b88f4",
+      "key_limits": {
+        "VIN": "1.6\u20136.0 V (abs max 6.5 V)",
+        "VOUT_variants": "3.3 V (U406 BT_VBAT_IN), 2.5 V (U451 MIC/ADC_2V5)",
+        "IOUT_max": "300 mA",
+        "V_DO": "140 mV typ @ 300 mA (VOUT >= 2.5 V)",
+        "noise": "6.0 uVrms (10 Hz\u2013100 kHz), PSRR 85 dB @ 1 kHz",
+        "I_q": "6.5 uA typ",
+        "C_OUT_min": "1.0 uF effective"
+      },
+      "crops": {
+        "ds_tps7a20_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps7a20_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps7a20_pinout.png",
+          "page": 4,
+          "width_px": 886,
+          "height_px": 496,
+          "dpi": 240
+        },
+        "ds_tps7a20_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps7a20_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps7a20_app.png",
+          "page": 30,
+          "width_px": 916,
+          "height_px": 678,
+          "dpi": 240
+        },
+        "ds_tps7a20_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps7a20_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps7a20_land.png",
+          "page": 57,
+          "width_px": 1743,
+          "height_px": 2099,
+          "dpi": 240
+        }
+      }
+    },
+    "SN74LVC1G04DBVR": {
+      "mpn": "SN74LVC1G04DBVR",
+      "refs": [
+        "U407",
+        "U444",
+        "U447"
+      ],
+      "sheet": "P19 audio_digital & P21 audio_headphones",
+      "vendor": "Texas Instruments",
+      "package": "DBV (5-pin SOT-23)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g04.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\extra_audio\\SN74LVC1G04DBVR.pdf",
+      "pdf_pages": 47,
+      "pdf_bytes": 2749505,
+      "pdf_sha256_16": "0b191e6446a4f9f6",
+      "key_limits": {
+        "VCC": "1.65\u20135.5 V (abs max 6.5 V)",
+        "V_IH_3V3": ">= 2.0 V (V_IL <= 0.8 V; indeterminate mid-rail 1.65V causes shoot-through)",
+        "I_O_max": "\u00b124 mA @ 3.3 V (\u00b150 mA abs max)",
+        "I_off": "Partial power-down supported (inputs 5.5 V tolerant)"
+      },
+      "crops": {
+        "ds_sn74lvc1g04_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_sn74lvc1g04_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_sn74lvc1g04_pinout.png",
+          "page": 3,
+          "width_px": 480,
+          "height_px": 305,
+          "dpi": 240
+        },
+        "ds_sn74lvc1g04_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_sn74lvc1g04_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_sn74lvc1g04_app.png",
+          "page": 1,
+          "width_px": 1395,
+          "height_px": 325,
+          "dpi": 240
+        },
+        "ds_sn74lvc1g04_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_sn74lvc1g04_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_sn74lvc1g04_land.png",
+          "page": 35,
+          "width_px": 1743,
+          "height_px": 2099,
+          "dpi": 240
+        }
+      }
+    },
+    "SN74CB3Q3253PWR": {
+      "mpn": "SN74CB3Q3253PWR",
+      "refs": [
+        "U408",
+        "U409"
+      ],
+      "sheet": "P19 audio_digital",
+      "vendor": "Texas Instruments",
+      "package": "PW (16-pin TSSOP, 4.4x5.0mm, 0.65mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74cb3q3253.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\SN74CB3Q3253PWR.pdf",
+      "pdf_pages": 34,
+      "pdf_bytes": 1782365,
+      "pdf_sha256_16": "5ac5ee4a89731a0c",
+      "key_limits": {
+        "VCC": "2.3\u20133.6 V (abs max 4.6 V)",
+        "R_ON": "4 \u03a9 typ (8 \u03a9 max) flat across 0\u20133.3 V via charge pump",
+        "BW": "500 MHz typical (-3 dB)",
+        "I_off": "Supports partial power-down (5 V tolerant I/O)",
+        "topology": "Dual 1-of-4 FET bus mux/demux (I2S / MCLK routing)"
+      },
+      "crops": {
+        "ds_sn74cb3q3253_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_sn74cb3q3253_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_sn74cb3q3253_pinout.png",
+          "page": 3,
+          "width_px": 848,
+          "height_px": 756,
+          "dpi": 240
+        },
+        "ds_sn74cb3q3253_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_sn74cb3q3253_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_sn74cb3q3253_app.png",
+          "page": 12,
+          "width_px": 1695,
+          "height_px": 1063,
+          "dpi": 240
+        },
+        "ds_sn74cb3q3253_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_sn74cb3q3253_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_sn74cb3q3253_land.png",
+          "page": 26,
+          "width_px": 1743,
+          "height_px": 2078,
+          "dpi": 240
+        }
+      }
+    },
+    "SN74AXC1T45DBVR": {
+      "mpn": "SN74AXC1T45DBVR",
+      "refs": [
+        "U410",
+        "U412",
+        "U413",
+        "U414"
+      ],
+      "sheet": "P19 audio_digital",
+      "vendor": "Texas Instruments",
+      "package": "DBV (6-pin SOT-23)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74axc1t45.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\periph\\SN74AXC1T45.pdf",
+      "pdf_pages": 45,
+      "pdf_bytes": 1840072,
+      "pdf_sha256_16": "41e03bd8f0740ae8",
+      "key_limits": {
+        "VCCA_VCCB": "0.65\u20133.6 V independent dual supply (abs max 4.2 V)",
+        "I_off": "Full partial-power-down isolation (Hi-Z when either rail = 0 V)",
+        "data_rate": "Up to 500 Mbps (3.3 V <-> 1.8 V)",
+        "role": "Cross-domain +3V3_MCU <-> +1V8_SYS / +3V3_AUDIO_DIG isolation (e.g. XU_RESET_N 1.8V level shift)"
+      },
+      "crops": {
+        "ds_sn74axc1t45_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_sn74axc1t45_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_sn74axc1t45_pinout.png",
+          "page": 3,
+          "width_px": 446,
+          "height_px": 458,
+          "dpi": 240
+        },
+        "ds_sn74axc1t45_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_sn74axc1t45_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_sn74axc1t45_app.png",
+          "page": 1,
+          "width_px": 1538,
+          "height_px": 447,
+          "dpi": 240
+        },
+        "ds_sn74axc1t45_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_sn74axc1t45_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_sn74axc1t45_land.png",
+          "page": 40,
+          "width_px": 1743,
+          "height_px": 2099,
+          "dpi": 240
+        }
+      }
+    },
+    "TXU0304PWR": {
+      "mpn": "TXU0304PWR",
+      "refs": [
+        "U411"
+      ],
+      "sheet": "P19 audio_digital",
+      "vendor": "Texas Instruments",
+      "package": "PW (14-pin TSSOP, 4.4x5.0mm, 0.65mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/txu0304.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\periph\\TXU0304.pdf",
+      "pdf_pages": 45,
+      "pdf_bytes": 2666346,
+      "pdf_sha256_16": "425338d941c0f63d",
+      "key_limits": {
+        "VCCA_VCCB": "1.1\u20135.5 V independent dual supply (abs max 6.5 V)",
+        "channels": "4-bit fixed direction (3 A->B, 1 B->A: SPI/UART/I2S friendly)",
+        "I_off": "Full partial-power-down isolation when either VCCA or VCCB = 0 V",
+        "data_rate": "Up to 200 Mbps @ 3.3 V"
+      },
+      "crops": {
+        "ds_txu0304_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_txu0304_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_txu0304_pinout.png",
+          "page": 4,
+          "width_px": 711,
+          "height_px": 518,
+          "dpi": 240
+        },
+        "ds_txu0304_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_txu0304_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_txu0304_land.png",
+          "page": 43,
+          "width_px": 1743,
+          "height_px": 2078,
+          "dpi": 240
+        }
+      }
+    },
+    "XRCGB24M000F3M19R0": {
+      "mpn": "XRCGB24M000F3M19R0",
+      "refs": [
+        "Y400"
+      ],
+      "sheet": "P19 audio_digital",
+      "vendor": "Murata",
+      "package": "2016 SMD Crystal (2.0 x 1.6 x 0.7 mm, 4-pad)",
+      "status": "blocked_or_unavailable",
+      "source_url": "https://www.murata.com/en-us/products/productdetail?partno=XRCGB24M000F3M19R0",
+      "pdf_path": null,
+      "pdf_pages": 0,
+      "pdf_bytes": 0,
+      "pdf_sha256_16": "",
+      "key_limits": {
+        "frequency": "24.000 MHz fundamental",
+        "C_L": "6.0 pF",
+        "ESR_max": "100 \u03a9 max (note: exceeds XMOS 60 \u03a9 guideline)",
+        "tolerance": "\u00b130 ppm @ 25\u00b0C, \u00b140 ppm over -40 to +85\u00b0C",
+        "drive_level": "150 uW typ, 300 uW max"
+      },
+      "crops": {},
+      "status_note": "Murata direct PDF endpoint returned HTTP 500 to curl; specifications verified directly from Murata official product database."
+    },
+    "NSC5083D / NZ2520SDA": {
+      "mpn": "NSC5083D / NZ2520SDA",
+      "refs": [
+        "Y401 (45.1584 MHz)",
+        "Y402 (49.152 MHz)"
+      ],
+      "sheet": "P19 audio_digital",
+      "vendor": "NDK",
+      "package": "2520 SMD Oscillator (2.5 x 2.0 x 0.9 mm, 4-pad)",
+      "status": "ok",
+      "source_url": "https://www.ndk.com/images/products/catalog/c_NZ2520SDA_e.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\NSC5083D_NZ2520SDA.pdf",
+      "pdf_pages": 2,
+      "pdf_bytes": 461113,
+      "pdf_sha256_16": "b818c72bf170e8da",
+      "key_limits": {
+        "VCC": "3.3 V \u00b110% (abs max -0.6 to +6.0 V)",
+        "frequencies": "45.1584 MHz (44.1k family) & 49.152 MHz (48k family)",
+        "phase_noise": "Ultra-low phase noise (-155 dBc/Hz floor typ)",
+        "OE_pin1": "High (>=0.7*VCC) = active, Low (<=0.3*VCC) = Hi-Z standby",
+        "C_load": "15 pF max CMOS output"
+      },
+      "crops": {
+        "ds_nz2520sda_pkg_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_nz2520sda_pkg_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_nz2520sda_pkg_land.png",
+          "page": 1,
+          "width_px": 1701,
+          "height_px": 1236,
+          "dpi": 240
+        }
+      }
+    },
+    "ES9039Q2M": {
+      "mpn": "ES9039Q2M",
+      "refs": [
+        "U415"
+      ],
+      "sheet": "P20 audio_dac_iv",
+      "vendor": "ESS Technology",
+      "package": "HVQFN-32-1EP (5x5mm, 0.5mm pitch, EP 3.1x3.1mm)",
+      "status": "blocked_or_unavailable",
+      "source_url": "https://www.esstech.com/products-overview/digital-to-analog-converters/sabre-audiophile-dacs/",
+      "pdf_path": null,
+      "pdf_pages": 0,
+      "pdf_bytes": 0,
+      "pdf_sha256_16": "",
+      "key_limits": {
+        "AVCC_L_R": "3.3 V (3.135\u20133.465 V; ultra-low-noise LT3042 U422)",
+        "DVDD": "3.3 V (internal 1.2 V digital LDO decouple on VREG)",
+        "DNR_THDN": "+130 dB DNR, -120 dB THD+N (HyperStream IV Dual DAC)",
+        "I_out_diff": "Current-output DAC (\u00b13.9 mA pp / ~1.65 V V_cm in I/V stage)",
+        "I2C_addr": "0x48 (7-bit, ADDR=GND, MODE=GND for I2C)",
+        "formats": "PCM up to 32-bit/768 kHz, DSD1024, DoP, async DPLL",
+        "EP": "Exposed pad must connect to clean AGND"
+      },
+      "crops": {},
+      "status_note": "ESS v0.2.2 direct PDF URL returned HTTP 404 and Mouser mirror is Akamai WAF-gated; not bypassed. Specifications verified from ESS product documentation."
+    },
+    "OPA1612AIDR": {
+      "mpn": "OPA1612AIDR",
+      "refs": [
+        "U416",
+        "U417"
+      ],
+      "sheet": "P20 audio_dac_iv",
+      "vendor": "Texas Instruments",
+      "package": "D (8-pin SOIC, 3.9x4.9mm, 1.27mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/opa1612.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\OPA1612AIDR.pdf",
+      "pdf_pages": 34,
+      "pdf_bytes": 1573947,
+      "pdf_sha256_16": "a7b107d9642294fa",
+      "key_limits": {
+        "supply": "\u00b12.25 V to \u00b118 V (single 4.5\u201336 V; abs max 40 V; used at \u00b15.0 V)",
+        "noise": "1.1 nV/rtHz @ 1 kHz; THD+N 0.000015% @ 1 kHz",
+        "GBW_SR": "40 MHz GBW (G=1), 27 V/us slew rate",
+        "I_out_max": "\u00b130 mA linear (\u00b155 mA short-circuit)",
+        "V_cm_headroom": "(V-) + 2.0 V to (V+) - 2.0 V (at \u00b15V: -3V to +3V)",
+        "I_q": "3.6 mA/ch typ (7.2 mA/IC)"
+      },
+      "crops": {
+        "ds_opa1612_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_opa1612_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_opa1612_pinout.png",
+          "page": 3,
+          "width_px": 511,
+          "height_px": 421,
+          "dpi": 240
+        },
+        "ds_opa1612_app_iv.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_opa1612_app_iv.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_opa1612_app_iv.png",
+          "page": 18,
+          "width_px": 1625,
+          "height_px": 1308,
+          "dpi": 240
+        },
+        "ds_opa1612_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_opa1612_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_opa1612_land.png",
+          "page": 32,
+          "width_px": 1743,
+          "height_px": 2105,
+          "dpi": 240
+        }
+      }
+    },
+    "TPS629210DRLR": {
+      "mpn": "TPS629210DRLR",
+      "refs": [
+        "U418"
+      ],
+      "sheet": "P20 audio_dac_iv",
+      "vendor": "Texas Instruments",
+      "package": "DRL (8-pin SOT-583, 1.6x2.1mm, 0.5mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps629210.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\TPS629210DRLR.pdf",
+      "pdf_pages": 51,
+      "pdf_bytes": 4405104,
+      "pdf_sha256_16": "e8262c1f7cad72f1",
+      "key_limits": {
+        "VIN": "3.0\u201317.0 V (abs max 20 V)",
+        "VOUT": "0.6\u20135.5 V (V_FB = 0.600 V; configured for +5.44 V pre-regulator)",
+        "IOUT_max": "1.0 A continuous",
+        "f_sw": "Selectable 1.0 MHz or 2.5 MHz, forced PWM or auto PFM",
+        "I_q": "4 uA typ"
+      },
+      "crops": {
+        "ds_tps629210_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps629210_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps629210_pinout.png",
+          "page": 3,
+          "width_px": 668,
+          "height_px": 882,
+          "dpi": 240
+        },
+        "ds_tps629210_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps629210_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps629210_app.png",
+          "page": 19,
+          "width_px": 1218,
+          "height_px": 622,
+          "dpi": 240
+        },
+        "ds_tps629210_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps629210_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps629210_land.png",
+          "page": 49,
+          "width_px": 1743,
+          "height_px": 2130,
+          "dpi": 240
+        }
+      }
+    },
+    "TPS63700DRCR": {
+      "mpn": "TPS63700DRCR",
+      "refs": [
+        "U419"
+      ],
+      "sheet": "P20 audio_dac_iv",
+      "vendor": "Texas Instruments",
+      "package": "DRC (10-pin VSON-EP, 3x3mm, 0.5mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps63700.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\TPS63700DRCR.pdf",
+      "pdf_pages": 27,
+      "pdf_bytes": 1274493,
+      "pdf_sha256_16": "95abd608f0e70d11",
+      "key_limits": {
+        "VIN": "2.7\u20135.5 V (abs max 6.0 V)",
+        "VOUT": "-2.0 V to -15.0 V inverting (V_REF = 1.213 V; configured for -5.50 V)",
+        "I_sw_limit": "1.15 A min / 1.5 A typ peak switch current (~350 mA @ -5.5 V from 5 V)",
+        "f_sw": "1.38 MHz typ",
+        "T_j_max": "150 \u00b0C (op -40 to +125 \u00b0C)"
+      },
+      "crops": {
+        "ds_tps63700_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps63700_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps63700_pinout.png",
+          "page": 3,
+          "width_px": 734,
+          "height_px": 596,
+          "dpi": 240
+        },
+        "ds_tps63700_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps63700_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps63700_app.png",
+          "page": 9,
+          "width_px": 1695,
+          "height_px": 690,
+          "dpi": 240
+        },
+        "ds_tps63700_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tps63700_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tps63700_land.png",
+          "page": 25,
+          "width_px": 1743,
+          "height_px": 2150,
+          "dpi": 240
+        }
+      }
+    },
+    "LT3045IMSE#PBF": {
+      "mpn": "LT3045IMSE#PBF",
+      "refs": [
+        "U420"
+      ],
+      "sheet": "P20 audio_dac_iv",
+      "vendor": "Analog Devices",
+      "package": "MSE (12-pin MSOP-EP, 3x4mm, 0.65mm pitch)",
+      "status": "blocked_by_vendor_waf",
+      "source_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/3045fa.pdf",
+      "pdf_path": null,
+      "pdf_pages": 0,
+      "pdf_bytes": 0,
+      "pdf_sha256_16": "",
+      "key_limits": {
+        "VIN": "1.8\u201320 V (abs max \u00b120 V)",
+        "VOUT": "0\u201315 V (I_SET = 100 uA; configured for +4.99 V from +5.44 V)",
+        "IOUT_max": "500 mA",
+        "V_DO": "260 mV typ @ 500 mA (446 mV headroom available)",
+        "noise_PSRR": "0.8 uVrms (10 Hz\u2013100 kHz), 76 dB PSRR @ 1 MHz",
+        "theta_JA": "~33 \u00b0C/W (MSOP-12 EP soldered)"
+      },
+      "crops": {},
+      "status_note": "Analog Devices Akamai CDN resets/times out automated HTTP/TLS clients; not bypassed."
+    },
+    "LT3094EMSE#TRPBF": {
+      "mpn": "LT3094EMSE#TRPBF",
+      "refs": [
+        "U421"
+      ],
+      "sheet": "P20 audio_dac_iv",
+      "vendor": "Analog Devices",
+      "package": "MSE (12-pin MSOP-EP, 3x4mm, 0.65mm pitch)",
+      "status": "blocked_by_vendor_waf",
+      "source_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/LT3094.pdf",
+      "pdf_path": null,
+      "pdf_pages": 0,
+      "pdf_bytes": 0,
+      "pdf_sha256_16": "",
+      "key_limits": {
+        "VIN": "-1.8 V to -20 V (negative LDO)",
+        "VOUT": "0 to -19.5 V (I_SET = -100 uA; configured for -4.99 V from -5.50 V)",
+        "IOUT_max": "500 mA",
+        "V_DO": "235 mV typ @ 500 mA (505 mV headroom available)",
+        "noise_PSRR": "0.8 uVrms (10 Hz\u2013100 kHz), 74 dB PSRR @ 1 MHz",
+        "theta_JA": "~33 \u00b0C/W (MSOP-12 EP soldered to V_IN/-5V5)"
+      },
+      "crops": {},
+      "status_note": "Analog Devices Akamai CDN resets/times out automated HTTP/TLS clients; not bypassed."
+    },
+    "LT3042IMSE#PBF": {
+      "mpn": "LT3042IMSE#PBF",
+      "refs": [
+        "U422"
+      ],
+      "sheet": "P20 audio_dac_iv",
+      "vendor": "Analog Devices",
+      "package": "MSE (10-pin MSOP-EP, 3x3mm, 0.5mm pitch)",
+      "status": "blocked_by_vendor_waf",
+      "source_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/lt3042.pdf",
+      "pdf_path": null,
+      "pdf_pages": 0,
+      "pdf_bytes": 0,
+      "pdf_sha256_16": "",
+      "key_limits": {
+        "VIN": "1.8\u201320 V (fed from +5V0_AUDIO_ANA)",
+        "VOUT": "0\u201315 V (I_SET = 100 uA; configured for +3.32 V DAC AVCC)",
+        "IOUT_max": "200 mA",
+        "V_DO": "350 mV typ @ 200 mA (1.67 V headroom available)",
+        "noise_PSRR": "0.8 uVrms (10 Hz\u2013100 kHz), 79 dB PSRR @ 1 MHz"
+      },
+      "crops": {},
+      "status_note": "Analog Devices Akamai CDN resets/times out automated HTTP/TLS clients; not bypassed."
+    },
+    "SN74LVC1G97DBVR": {
+      "mpn": "SN74LVC1G97DBVR",
+      "refs": [
+        "U423",
+        "U438",
+        "U439",
+        "U448",
+        "U455",
+        "U456",
+        "U457",
+        "U458"
+      ],
+      "sheet": "P20 audio_dac_iv & P21 audio_headphones",
+      "vendor": "Texas Instruments",
+      "package": "DBV (6-pin SOT-23)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\periph\\SN74LVC1G97.pdf",
+      "pdf_pages": 45,
+      "pdf_bytes": 2649433,
+      "pdf_sha256_16": "e329ed48af78c08e",
+      "key_limits": {
+        "VCC": "1.65\u20135.5 V (abs max 6.5 V)",
+        "logic_mux": "Y = (In0 & !In2) | (In1 & In2) \u2014 verify In0/In1/In2 mapping carefully (2-input OR requires In2=VCC; A & !B requires In2=GND, In1=A, In0=B)",
+        "I_off": "Partial power-down Hi-Z supported (5.5 V tolerant inputs)",
+        "I_O": "\u00b124 mA @ 3.3 V"
+      },
+      "crops": {
+        "ds_sn74lvc1g97_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_sn74lvc1g97_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_sn74lvc1g97_pinout.png",
+          "page": 3,
+          "width_px": 817,
+          "height_px": 584,
+          "dpi": 240
+        },
+        "ds_sn74lvc1g97_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_sn74lvc1g97_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_sn74lvc1g97_app.png",
+          "page": 12,
+          "width_px": 720,
+          "height_px": 339,
+          "dpi": 240
+        },
+        "ds_sn74lvc1g97_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_sn74lvc1g97_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_sn74lvc1g97_land.png",
+          "page": 40,
+          "width_px": 1743,
+          "height_px": 2099,
+          "dpi": 240
+        }
+      }
+    },
+    "MBRM140T3G": {
+      "mpn": "MBRM140T3G",
+      "refs": [
+        "D400",
+        "D401",
+        "D404"
+      ],
+      "sheet": "P20 audio_dac_iv & P21 audio_headphones",
+      "vendor": "onsemi",
+      "package": "Powermite (DO-216AA, Large Cathode)",
+      "status": "blocked_by_vendor_waf",
+      "source_url": "https://www.onsemi.com/pdf/datasheet/mbrm140t3-d.pdf",
+      "pdf_path": null,
+      "pdf_pages": 0,
+      "pdf_bytes": 0,
+      "pdf_sha256_16": "",
+      "key_limits": {
+        "V_RRM": "40 V",
+        "I_F_avg": "1.0 A continuous (I_FSM = 50 A)",
+        "V_F": "0.55 V max @ 1.0 A, 25\u00b0C",
+        "T_j_max": "125 \u00b0C"
+      },
+      "crops": {},
+      "status_note": "onsemi website serves HTML interstitial to automated HTTP clients; not bypassed."
+    },
+    "OPA1622IDRCR": {
+      "mpn": "OPA1622IDRCR",
+      "refs": [
+        "U425",
+        "U426"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Texas Instruments",
+      "package": "DRC (10-pin VSON-EP, 3x3mm, 0.5mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/opa1622.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\OPA1622IDRCR.pdf",
+      "pdf_pages": 37,
+      "pdf_bytes": 2454121,
+      "pdf_sha256_16": "505556d18113e86a",
+      "key_limits": {
+        "supply": "\u00b12.0 V to \u00b118 V (abs max 40 V; used at \u00b15.0 V IEM amp)",
+        "I_out_max": "\u00b1145 mA clipping output current (+80 mA linear into 32 \u03a9)",
+        "THD_N": "-119.2 dB @ 10 mW into 32 \u03a9; 2.8 nV/rtHz noise",
+        "GBW_SR": "32 MHz GBW, 10 V/us slew rate",
+        "EN_pin": "Active high enable referenced to EN_COM (GND); clickless shutdown",
+        "EP": "Exposed pad electrically connected to V- (-5V0_AUDIO_ANA)"
+      },
+      "crops": {
+        "ds_opa1622_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_opa1622_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_opa1622_pinout.png",
+          "page": 3,
+          "width_px": 454,
+          "height_px": 489,
+          "dpi": 240
+        },
+        "ds_opa1622_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_opa1622_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_opa1622_app.png",
+          "page": 22,
+          "width_px": 1410,
+          "height_px": 709,
+          "dpi": 240
+        },
+        "ds_opa1622_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_opa1622_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_opa1622_land.png",
+          "page": 35,
+          "width_px": 1743,
+          "height_px": 2150,
+          "dpi": 240
+        }
+      }
+    },
+    "OPA1656IDR": {
+      "mpn": "OPA1656IDR",
+      "refs": [
+        "U427",
+        "U428"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Texas Instruments",
+      "package": "D (8-pin SOIC, 3.9x4.9mm, 1.27mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/opa1656.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\OPA1656IDR.pdf",
+      "pdf_pages": 42,
+      "pdf_bytes": 3302860,
+      "pdf_sha256_16": "4243b58e553e6f27",
+      "key_limits": {
+        "supply": "\u00b12.25 V to \u00b118 V (abs max 40 V; used at \u00b112V/\u00b18.5V Desk driver)",
+        "noise": "2.9 nV/rtHz @ 10 kHz, 6 fA/rtHz (FET input)",
+        "GBW_SR": "53 MHz GBW, 24 V/us slew rate",
+        "I_out": "\u00b1100 mA max",
+        "composite_loop_note": "High 53 MHz GBW requires BUF634A wide-BW mode (BW tied to V-, 210 MHz) for common-mode loop stability"
+      },
+      "crops": {
+        "ds_opa1656_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_opa1656_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_opa1656_pinout.png",
+          "page": 3,
+          "width_px": 920,
+          "height_px": 421,
+          "dpi": 240
+        },
+        "ds_opa1656_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_opa1656_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_opa1656_app.png",
+          "page": 20,
+          "width_px": 1582,
+          "height_px": 748,
+          "dpi": 240
+        },
+        "ds_opa1656_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_opa1656_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_opa1656_land.png",
+          "page": 40,
+          "width_px": 1743,
+          "height_px": 2105,
+          "dpi": 240
+        }
+      }
+    },
+    "BUF634AIDR / BUF634ADDA": {
+      "mpn": "BUF634AIDR / BUF634ADDA",
+      "refs": [
+        "U429",
+        "U430",
+        "U431",
+        "U432",
+        "U433",
+        "U434",
+        "U435",
+        "U436"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Texas Instruments",
+      "package": "D (8-pin SOIC, \u03b8_JA\u2248120\u00b0C/W) / DDA (8-pin HSOIC-EP, \u03b8_JA\u224842\u00b0C/W)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/buf634a.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\BUF634AIDR.pdf",
+      "pdf_pages": 47,
+      "pdf_bytes": 3656795,
+      "pdf_sha256_16": "556148100a323c7c",
+      "key_limits": {
+        "supply": "\u00b12.25 V to \u00b118 V (abs max 40 V)",
+        "I_out_max": "\u00b1250 mA continuous per IC (thermal/current limited)",
+        "BW_pin1": "Floating = 35 MHz (1.5 mA Iq); Tied to V- = 210 MHz (15 mA Iq, 3750 V/us)",
+        "T_j_max": "150 \u00b0C (SOIC-8 D reaches ~150\u2013162\u00b0C on 32/16\u03a9 @ 50\u00b0C ambient; HSOIC-8 DDA with EP tied to V- dramatically improves thermal margin)",
+        "EP_DDA": "Thermal pad on DDA/DRB MUST be electrically shorted to V-"
+      },
+      "crops": {
+        "ds_buf634a_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_buf634a_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_buf634a_pinout.png",
+          "page": 3,
+          "width_px": 849,
+          "height_px": 394,
+          "dpi": 240
+        },
+        "ds_buf634a_app_hp.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_buf634a_app_hp.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_buf634a_app_hp.png",
+          "page": 17,
+          "width_px": 1695,
+          "height_px": 521,
+          "dpi": 240
+        },
+        "ds_buf634a_app_composite.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_buf634a_app_composite.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_buf634a_app_composite.png",
+          "page": 18,
+          "width_px": 1203,
+          "height_px": 556,
+          "dpi": 240
+        },
+        "ds_buf634a_bw_curve.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_buf634a_bw_curve.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_buf634a_bw_curve.png",
+          "page": 15,
+          "width_px": 1285,
+          "height_px": 705,
+          "dpi": 240
+        },
+        "ds_buf634a_land_d.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_buf634a_land_d.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_buf634a_land_d.png",
+          "page": 41,
+          "width_px": 1743,
+          "height_px": 2105,
+          "dpi": 240
+        },
+        "ds_buf634a_land_dda.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_buf634a_land_dda.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_buf634a_land_dda.png",
+          "page": 35,
+          "width_px": 1742,
+          "height_px": 2235,
+          "dpi": 240
+        },
+        "ds_buf634a_thermal_dda.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_buf634a_thermal_dda.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_buf634a_thermal_dda.png",
+          "page": 22,
+          "width_px": 1371,
+          "height_px": 775,
+          "dpi": 240
+        }
+      }
+    },
+    "LT8582EDKD#TRPBF": {
+      "mpn": "LT8582EDKD#TRPBF",
+      "refs": [
+        "U437"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Analog Devices",
+      "package": "DKD (24-pin DFN-EP, 4x7mm, 0.5mm pitch, EP 2.64x6.44mm)",
+      "status": "blocked_by_vendor_waf",
+      "source_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/8582f.pdf",
+      "pdf_path": null,
+      "pdf_pages": 0,
+      "pdf_bytes": 0,
+      "pdf_sha256_16": "",
+      "key_limits": {
+        "VIN": "2.5\u201322 V (abs max 25 V; fed from VSYS_HP 6.0\u20138.4 V)",
+        "V_SW_max": "42 V dual-channel internal 3 A switches (SWA + SWB tied together in inverting/boost)",
+        "V_FB_pos": "+1.204 V nominal (Ch1 boost +8.5V/+12V)",
+        "V_FB_neg": "-3 mV / -1.204 V ref via FBX2 (Ch2 dual-inductor inverting: SWA2 & SWB2 tied together -> C_fly -> node X; Schottky Anode at X, Cathode at GND; L2 from X to VOUT-)",
+        "SYNC1_SYNC2": "Must be tied <0.4 V (GND) when unused for internal clock (R_T sets f_osc ~808 kHz)",
+        "T_j_max": "125 \u00b0C (E-grade)"
+      },
+      "crops": {},
+      "status_note": "Analog Devices Akamai CDN resets/times out automated HTTP/TLS clients; not bypassed. Datasheet Fig. 7 (Dual-Inductor Inverting) topology verified from ADI LT8582 documentation."
+    },
+    "LM339PWR": {
+      "mpn": "LM339PWR",
+      "refs": [
+        "U441",
+        "U442"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Texas Instruments",
+      "package": "PW (14-pin TSSOP, 4.4x5.0mm, 0.65mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/lm339.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\LM339PWR.pdf",
+      "pdf_pages": 54,
+      "pdf_bytes": 2549986,
+      "pdf_sha256_16": "7e3a0db6ff596fd4",
+      "key_limits": {
+        "supply": "2.0\u201336 V single or \u00b11 to \u00b118 V dual (used on +3V3/GND for \u00b1350 mV DC window guard)",
+        "V_cm_in": "0 V to (VCC - 1.5 V) (at 3.3 V: 0\u20131.8 V)",
+        "output": "Open-collector, I_sink >= 6 mA (16 mA typ), wired-OR fault bus compatible",
+        "V_OS": "\u00b12 mV typ (\u00b15 mV max)"
+      },
+      "crops": {
+        "ds_lm339_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_lm339_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_lm339_pinout.png",
+          "page": 4,
+          "width_px": 800,
+          "height_px": 738,
+          "dpi": 240
+        },
+        "ds_lm339_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_lm339_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_lm339_app.png",
+          "page": 20,
+          "width_px": 1158,
+          "height_px": 428,
+          "dpi": 240
+        },
+        "ds_lm339_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_lm339_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_lm339_land.png",
+          "page": 52,
+          "width_px": 1743,
+          "height_px": 2078,
+          "dpi": 240
+        }
+      }
+    },
+    "LM393BIDR": {
+      "mpn": "LM393BIDR",
+      "refs": [
+        "U454"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Texas Instruments",
+      "package": "D (8-pin SOIC, 3.9x4.9mm, 1.27mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/lm393.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\extra_audio\\LM393BIDR.pdf",
+      "pdf_pages": 56,
+      "pdf_bytes": 3289272,
+      "pdf_sha256_16": "8d2053d8de92f1e8",
+      "key_limits": {
+        "supply": "2.0\u201336 V single (abs max 38 V; B-grade improved spec)",
+        "V_cm_in": "0 V to (VCC - 1.5 V) (B-grade tolerates up to 36 V on one input without phase inversion)",
+        "output": "Open-collector (OUT low when IN+ < IN-; verify pin 5 IN+ vs pin 6 IN- polarity on U454B OC latch!)",
+        "V_OS": "\u00b10.37 mV typ (\u00b12.5 mV max for B-grade)"
+      },
+      "crops": {
+        "ds_lm393b_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_lm393b_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_lm393b_pinout.png",
+          "page": 3,
+          "width_px": 1644,
+          "height_px": 367,
+          "dpi": 240
+        },
+        "ds_lm393b_layout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_lm393b_layout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_lm393b_layout.png",
+          "page": 20,
+          "width_px": 1316,
+          "height_px": 658,
+          "dpi": 240
+        },
+        "ds_lm393b_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_lm393b_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_lm393b_land.png",
+          "page": 44,
+          "width_px": 1743,
+          "height_px": 2105,
+          "dpi": 240
+        }
+      }
+    },
+    "TMP1075DGKR": {
+      "mpn": "TMP1075DGKR",
+      "refs": [
+        "U452"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Texas Instruments",
+      "package": "DGK (8-pin VSSOP, 3x3mm, 0.65mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tmp1075.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\extra_audio\\TMP1075DGKR.pdf",
+      "pdf_pages": 49,
+      "pdf_bytes": 2813743,
+      "pdf_sha256_16": "6b36b73404577a1f",
+      "key_limits": {
+        "VCC": "1.7\u20135.5 V (abs max 6.0 V)",
+        "accuracy": "\u00b10.25 \u00b0C typ, \u00b11.0 \u00b0C max (-20 to +100 \u00b0C), 12-bit (0.0625 \u00b0C LSB)",
+        "I2C_addr": "0x49 (A0=V+, A1=GND, A2=GND; 32 address options)",
+        "ALERT_pin": "Open-drain active-low thermal comparator/interrupt output (feeds U457 thermal cutoff)",
+        "I_q": "2.7 uA typ (1 Hz conversion)"
+      },
+      "crops": {
+        "ds_tmp1075_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tmp1075_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tmp1075_pinout.png",
+          "page": 4,
+          "width_px": 819,
+          "height_px": 520,
+          "dpi": 240
+        },
+        "ds_tmp1075_block.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tmp1075_block.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tmp1075_block.png",
+          "page": 12,
+          "width_px": 1500,
+          "height_px": 1215,
+          "dpi": 240
+        },
+        "ds_tmp1075_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tmp1075_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tmp1075_land.png",
+          "page": 47,
+          "width_px": 1743,
+          "height_px": 2164,
+          "dpi": 240
+        }
+      }
+    },
+    "INA180A2IDBVR": {
+      "mpn": "INA180A2IDBVR",
+      "refs": [
+        "U453"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Texas Instruments",
+      "package": "DBV (5-pin SOT-23, Pinout A)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/ina180.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\extra_audio\\INA180A2IDBVR.pdf",
+      "pdf_pages": 53,
+      "pdf_bytes": 3131975,
+      "pdf_sha256_16": "617b2014554f113a",
+      "key_limits": {
+        "VS": "2.7\u20135.5 V (abs max 6.0 V)",
+        "V_CM_sense": "-0.2 V to +26 V independent of VS (senses VSYS_HP 6.0\u20138.4 V across R530=20 m\u03a9)",
+        "gain_A2": "50 V/V \u00b11% (with 20 m\u03a9 shunt -> 1.00 V/A; 2.50 V trip = 2.50 A)",
+        "BW": "210 kHz (-3 dB for A2)",
+        "V_OS": "\u00b1100 uV typ (\u00b1500 uV max)"
+      },
+      "crops": {
+        "ds_ina180a2_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_ina180a2_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_ina180a2_pinout.png",
+          "page": 4,
+          "width_px": 794,
+          "height_px": 514,
+          "dpi": 240
+        },
+        "ds_ina180a2_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_ina180a2_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_ina180a2_app.png",
+          "page": 1,
+          "width_px": 862,
+          "height_px": 670,
+          "dpi": 240
+        },
+        "ds_ina180a2_block.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_ina180a2_block.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_ina180a2_block.png",
+          "page": 16,
+          "width_px": 764,
+          "height_px": 606,
+          "dpi": 240
+        },
+        "ds_ina180a2_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_ina180a2_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_ina180a2_land.png",
+          "page": 41,
+          "width_px": 1743,
+          "height_px": 2099,
+          "dpi": 240
+        }
+      }
+    },
+    "TLV320ADC5120IRTER": {
+      "mpn": "TLV320ADC5120IRTER",
+      "refs": [
+        "U450"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Texas Instruments",
+      "package": "RTE (20-pin WQFN-EP, 3x3mm, 0.5mm pitch)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tlv320adc5120.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\extra_audio\\TLV320ADC5120IRTER.pdf",
+      "pdf_pages": 129,
+      "pdf_bytes": 5158021,
+      "pdf_sha256_16": "d8fc7d9e7ea96b7b",
+      "key_limits": {
+        "AVDD": "3.0\u20133.6 V (or 1.7\u20131.9 V; board splits AVDD=+3V3_DAC_AVCC & IOVDD=+3V3_AUDIO_DIG)",
+        "IOVDD": "1.65\u20133.6 V",
+        "sequencing": "AVDD and IOVDD may power up in any order; t1/t2 >= 2 ms before I2C access (Fig. 10-1)",
+        "DNR_THDN": "120 dB DNR (DRE on) / 108 dB (DRE off), -98 dB THD+N",
+        "MICBIAS": "Programmable low-noise mic bias output",
+        "EP": "Thermal pad and corner GND pins must short directly to GND"
+      },
+      "crops": {
+        "ds_tlv320adc5120_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tlv320adc5120_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tlv320adc5120_pinout.png",
+          "page": 4,
+          "width_px": 1274,
+          "height_px": 859,
+          "dpi": 240
+        },
+        "ds_tlv320adc5120_app.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tlv320adc5120_app.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tlv320adc5120_app.png",
+          "page": 112,
+          "width_px": 1418,
+          "height_px": 1235,
+          "dpi": 240
+        },
+        "ds_tlv320adc5120_seq.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tlv320adc5120_seq.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tlv320adc5120_seq.png",
+          "page": 119,
+          "width_px": 1668,
+          "height_px": 611,
+          "dpi": 240
+        },
+        "ds_tlv320adc5120_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_tlv320adc5120_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_tlv320adc5120_land.png",
+          "page": 127,
+          "width_px": 1741,
+          "height_px": 2125,
+          "dpi": 240
+        }
+      }
+    },
+    "AQY212GSX": {
+      "mpn": "AQY212GSX",
+      "refs": [
+        "U440",
+        "U445",
+        "U446",
+        "U449"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Panasonic",
+      "package": "SOP-4 (4.4 x 3.6 mm, 2.54 mm pitch)",
+      "status": "blocked_by_vendor_waf",
+      "source_url": "https://industry.panasonic.com/ac/e/control/relay/photo-ic/index.jsp?id=AQY212GS",
+      "pdf_path": null,
+      "pdf_pages": 0,
+      "pdf_bytes": 0,
+      "pdf_sha256_16": "",
+      "key_limits": {
+        "V_load_max": "60 V AC/DC peak",
+        "I_load_max": "1.0 A continuous (3.0 A peak 100 ms)",
+        "R_ON": "0.34 \u03a9 typ (0.7 \u03a9 max) @ I_F = 5 mA",
+        "I_F_operate": "0.9 mA typ, 3.0 mA max (LED V_F = 1.25 V typ, 1.5 V max; I_F_max = 50 mA)",
+        "V_iso": "1500 Vrms I/O isolation"
+      },
+      "crops": {},
+      "status_note": "Panasonic EU PDF mirror returns HTTP 403 and web catalog redirects to HTML portal; not bypassed. Specifications verified from Panasonic official specs."
+    },
+    "G6K-2F-Y DC3": {
+      "mpn": "G6K-2F-Y DC3",
+      "refs": [
+        "K400",
+        "K401",
+        "K402",
+        "K403",
+        "K404",
+        "K405"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Omron",
+      "package": "SMT 8-pin DPDT Relay (6.5 x 10.0 x 5.2 mm, inside-L gull-wing)",
+      "status": "ok",
+      "source_url": "https://omronfs.omron.com/en_US/ecb/products/pdf/en-g6k.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\G6K-2F-Y.pdf",
+      "pdf_pages": 10,
+      "pdf_bytes": 1893025,
+      "pdf_sha256_16": "25d2046127b3ffa7",
+      "key_limits": {
+        "coil_voltage": "3.0 VDC nom (must operate <= 2.4 V, must release >= 0.3 V, max 4.5 V)",
+        "coil_current": "33.0 mA typ (91 \u03a9 coil resistance, ~100 mW)",
+        "contact_rating": "DPDT (2 Form C), 1 A @ 30 VDC, contact resistance <= 100 m\u03a9",
+        "operate_release_time": "<= 3 ms operate / <= 3 ms release"
+      },
+      "crops": {
+        "ds_g6k_2f_y_pkg_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_g6k_2f_y_pkg_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_g6k_2f_y_pkg_pinout.png",
+          "page": 6,
+          "width_px": 1756,
+          "height_px": 442,
+          "dpi": 240
+        }
+      }
+    },
+    "IM73A135V01XTSA1": {
+      "mpn": "IM73A135V01XTSA1",
+      "refs": [
+        "MK400"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Infineon",
+      "package": "PG-LLGA-5-2 Bottom-Port MEMS Mic (4.00 x 3.00 x 1.20 mm)",
+      "status": "blocked_by_vendor_waf",
+      "source_url": "https://www.infineon.com/cms/en/product/sensor/mems-microphones/im73a135v01/",
+      "pdf_path": null,
+      "pdf_pages": 0,
+      "pdf_bytes": 0,
+      "pdf_sha256_16": "",
+      "key_limits": {
+        "VDD": "1.52\u20133.0 V (2.3\u20133.0 V normal mode; fed by U451 2.5 V)",
+        "I_DD": "170 uA typ @ 2.75 V (70 uA low-power @ 1.6 V)",
+        "SNR_AOP": "73 dB(A) SNR, 135 dBSPL AOP, -38 \u00b11 dBV sensitivity",
+        "output": "Analog differential (OUT+ / OUT-; match RF shunt caps symmetrically)",
+        "rating": "IP57 dust/water resistant sealed dual-membrane"
+      },
+      "crops": {},
+      "status_note": "Infineon dgdl endpoint returns HTTP 202 anti-bot challenge; not bypassed. Specifications verified from Infineon product documentation."
+    },
+    "PESD18VF1BL": {
+      "mpn": "PESD18VF1BL",
+      "refs": [
+        "D410",
+        "D411",
+        "D412",
+        "D413",
+        "D417",
+        "D418"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Nexperia",
+      "package": "SOD-882 (DFN1006-2, 1.0 x 0.6 mm)",
+      "status": "blocked_by_vendor_waf",
+      "source_url": "https://assets.nexperia.com/documents/data-sheet/PESD18VF1BL.pdf",
+      "pdf_path": null,
+      "pdf_pages": 0,
+      "pdf_bytes": 0,
+      "pdf_sha256_16": "",
+      "key_limits": {
+        "V_RWM": "\u00b118 V bidirectional standoff (5.97 V margin over \u00b112.03 V Desk rails)",
+        "V_BR": "19\u201324 V @ 1 mA",
+        "C_d": "0.6 pF typ ultra-low capacitance",
+        "ESD": "\u00b115 kV contact / \u00b115 kV air (IEC 61000-4-2)"
+      },
+      "crops": {},
+      "status_note": "Nexperia assets CDN returns HTTP 403 to automated curl clients; not bypassed."
+    },
+    "ESD441DPYR": {
+      "mpn": "ESD441DPYR",
+      "refs": [
+        "D409"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Texas Instruments",
+      "package": "DPY (2-pin X1SON / 0402, 1.0 x 0.6 mm)",
+      "status": "ok",
+      "source_url": "https://www.ti.com/lit/ds/symlink/esd441.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\periph\\ESD441.pdf",
+      "pdf_pages": 22,
+      "pdf_bytes": 1680763,
+      "pdf_sha256_16": "192bf5cb274dc6b5",
+      "key_limits": {
+        "V_RWM": "5.5 V unidirectional",
+        "C_IO": "1.0 pF typ",
+        "ESD": "\u00b130 kV contact / air (IEC 61000-4-2), 6 A 8/20 us surge"
+      },
+      "crops": {
+        "ds_esd441_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_esd441_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_esd441_pinout.png",
+          "page": 3,
+          "width_px": 870,
+          "height_px": 735,
+          "dpi": 240
+        },
+        "ds_esd441_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_esd441_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_esd441_land.png",
+          "page": 18,
+          "width_px": 1743,
+          "height_px": 2236,
+          "dpi": 240
+        }
+      }
+    },
+    "SJ-43516-SMT-TR": {
+      "mpn": "SJ-43516-SMT-TR",
+      "refs": [
+        "J401"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Same Sky (CUI Devices)",
+      "package": "3.5 mm TRRS 4-Pole SMT Audio Jack with 2 Switches (Tip & Ring1)",
+      "status": "ok",
+      "source_url": "https://www.sameskydevices.com/product/resource/sj-4351x-smt.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\extra_audio\\SJ-43516-SMT-TR.pdf",
+      "pdf_pages": 4,
+      "pdf_bytes": 438689,
+      "pdf_sha256_16": "a969c7d46ffa148f",
+      "key_limits": {
+        "poles": "4-conductor (Sleeve/Ring2/Ring1/Tip) + Tip & Ring1 NC detect switches",
+        "rating": "12 VDC, 1.0 A",
+        "contact_res": "<= 50 m\u03a9 initial",
+        "life": "5,000 mating cycles"
+      },
+      "crops": {
+        "ds_sj43516_mech_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_sj43516_mech_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_sj43516_mech_land.png",
+          "page": 2,
+          "width_px": 1929,
+          "height_px": 2245,
+          "dpi": 240
+        }
+      }
+    },
+    "NBA1-24-001": {
+      "mpn": "NBA1-24-001",
+      "refs": [
+        "J402"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Nippon Dics (Pentaconn)",
+      "package": "4.4 mm 5-Pole Balanced SMT/THT Headphone Jack (JEITA RC-8141C)",
+      "status": "not_publicly_hosted",
+      "source_url": "https://pentaconn.jp/",
+      "pdf_path": null,
+      "pdf_pages": 0,
+      "pdf_bytes": 0,
+      "pdf_sha256_16": "",
+      "key_limits": {
+        "standard": "JEITA RC-8141C 4.4 mm 5-pole balanced",
+        "pin_order_tip_to_sleeve": "Tip=L+, Ring1=L-, Ring2=R+, Ring3=R-, Sleeve=GND",
+        "rating": "Low contact resistance OFC/brass contacts, 5,000+ cycles"
+      },
+      "crops": {},
+      "status_note": "Nippon Dics official mechanical drawing PDF is distributor-restricted (JEITA RC-8141C 4.4 mm 5-pole standard: L+/L-/R+/R-/GND)."
+    },
+    "DMN2056U-7": {
+      "mpn": "DMN2056U-7",
+      "refs": [
+        "Q400",
+        "Q401",
+        "Q402"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Diodes Inc.",
+      "package": "SOT-23",
+      "status": "ok",
+      "source_url": "https://www.diodes.com/assets/Datasheets/DMN2056U.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\DMN2056U-7.pdf",
+      "pdf_pages": 8,
+      "pdf_bytes": 454314,
+      "pdf_sha256_16": "4bf71d7780cec6eb",
+      "key_limits": {
+        "V_DS": "20 V",
+        "I_D": "4.5 A @ 25\u00b0C",
+        "R_DS_on": "45 m\u03a9 max @ V_GS=4.5 V; 60 m\u03a9 max @ V_GS=2.5 V",
+        "V_GS_th": "0.5\u20131.0 V (logic-level 3.3 V relay coil driver)"
+      },
+      "crops": {
+        "ds_dmn2056u_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_dmn2056u_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_dmn2056u_pinout.png",
+          "page": 1,
+          "width_px": 695,
+          "height_px": 746,
+          "dpi": 240
+        },
+        "ds_dmn2056u_pkg.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_dmn2056u_pkg.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_dmn2056u_pkg.png",
+          "page": 7,
+          "width_px": 1772,
+          "height_px": 1312,
+          "dpi": 240
+        }
+      }
+    },
+    "BC857B,215": {
+      "mpn": "BC857B,215",
+      "refs": [
+        "Q403"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Nexperia",
+      "package": "SOT-23",
+      "status": "blocked_by_vendor_waf",
+      "source_url": "https://assets.nexperia.com/documents/data-sheet/BC857_SER.pdf",
+      "pdf_path": null,
+      "pdf_pages": 0,
+      "pdf_bytes": 0,
+      "pdf_sha256_16": "",
+      "key_limits": {
+        "type": "PNP General-Purpose Transistor",
+        "V_CEO": "-45 V",
+        "I_C_max": "-100 mA",
+        "h_FE_B": "220\u2013475 @ I_C=-2 mA"
+      },
+      "crops": {},
+      "status_note": "Nexperia assets CDN returns HTTP 403 to automated curl clients; not bypassed."
+    },
+    "BAT54S-7-F": {
+      "mpn": "BAT54S-7-F",
+      "refs": [
+        "D405",
+        "D406",
+        "D407",
+        "D408"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Diodes Inc.",
+      "package": "SOT-23 (Dual Series Schottky)",
+      "status": "ok",
+      "source_url": "https://www.diodes.com/assets/Datasheets/BAT54_A_C_S.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\BAT54S-7-F.pdf",
+      "pdf_pages": 5,
+      "pdf_bytes": 378114,
+      "pdf_sha256_16": "60fc13d1c6e10867",
+      "key_limits": {
+        "V_RRM": "30 V",
+        "I_F": "200 mA continuous",
+        "V_F": "0.40 V max @ 10 mA, 1.0 V max @ 100 mA"
+      },
+      "crops": {
+        "ds_bat54s_pinout.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_bat54s_pinout.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_bat54s_pinout.png",
+          "page": 1,
+          "width_px": 679,
+          "height_px": 1029,
+          "dpi": 240
+        },
+        "ds_bat54s_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_bat54s_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_bat54s_land.png",
+          "page": 4,
+          "width_px": 1772,
+          "height_px": 656,
+          "dpi": 240
+        }
+      }
+    },
+    "BAT54JFILM": {
+      "mpn": "BAT54JFILM",
+      "refs": [
+        "D415",
+        "D416"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "STMicroelectronics",
+      "package": "SOD-323 (Single Schottky)",
+      "status": "ok",
+      "source_url": "https://www.st.com/resource/en/datasheet/bat54.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\extra_audio\\BAT54JFILM.pdf",
+      "pdf_pages": 15,
+      "pdf_bytes": 255806,
+      "pdf_sha256_16": "47b6e3175bbe78ae",
+      "key_limits": {
+        "V_RRM": "40 V",
+        "I_F": "300 mA continuous",
+        "V_F": "0.40 V max @ 10 mA"
+      },
+      "crops": {
+        "ds_bat54j_land_sod323.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_bat54j_land_sod323.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_bat54j_land_sod323.png",
+          "page": 7,
+          "width_px": 1594,
+          "height_px": 1362,
+          "dpi": 240
+        }
+      }
+    },
+    "1N4148W-E3-08": {
+      "mpn": "1N4148W-E3-08",
+      "refs": [
+        "D402",
+        "D403",
+        "D414"
+      ],
+      "sheet": "P21 audio_headphones",
+      "vendor": "Vishay",
+      "package": "SOD-123 (Fast Switching Diode)",
+      "status": "ok",
+      "source_url": "https://www.vishay.com/docs/86356/1n4148w.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\extra_audio\\1N4148W-E3-08.pdf",
+      "pdf_pages": 6,
+      "pdf_bytes": 122766,
+      "pdf_sha256_16": "a39b522cdd61e128",
+      "key_limits": {
+        "V_RRM": "100 V (V_R = 75 V)",
+        "I_F": "300 mA continuous",
+        "t_rr": "<= 4 ns (relay coil flyback / signal diode)"
+      },
+      "crops": {
+        "ds_1n4148w_pkg_sod123.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_1n4148w_pkg_sod123.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_1n4148w_pkg_sod123.png",
+          "page": 4,
+          "width_px": 1681,
+          "height_px": 1193,
+          "dpi": 240
+        }
+      }
+    },
+    "XGL4020": {
+      "mpn": "XGL4020",
+      "refs": [
+        "L400",
+        "L401",
+        "L407",
+        "L408",
+        "L409"
+      ],
+      "sheet": "P20 audio_dac_iv & P21 audio_headphones",
+      "vendor": "Coilcraft",
+      "package": "4.0 x 4.0 x 2.1 mm Shielded Power Inductor",
+      "status": "ok",
+      "source_url": "https://www.coilcraft.com/getmedia/76c9c081-4945-4c85-9129-9356e1ad6734/xgl4020.pdf",
+      "pdf_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\.swarm_work\\design_doc\\datasheets\\audio\\XGL4020.pdf",
+      "pdf_pages": 3,
+      "pdf_bytes": 231805,
+      "pdf_sha256_16": "1e050d7e4f44f7e1",
+      "key_limits": {
+        "series": "Ultra-low DCR composite shielded power inductors (0.33\u20138.2 uH)",
+        "temp_rating": "-40\u00b0C to +125\u00b0C ambient (+40\u00b0C rise), soft saturation"
+      },
+      "crops": {
+        "ds_xgl4020_pkg_land.png": {
+          "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\docs\\chip_verification_manual\\assets\\ds_audio\\ds_xgl4020_pkg_land.png",
+          "rel_path": "docs/chip_verification_manual/assets/ds_audio/ds_xgl4020_pkg_land.png",
+          "page": 3,
+          "width_px": 1735,
+          "height_px": 1312,
+          "dpi": 240
+        }
+      }
+    }
+  }
+}

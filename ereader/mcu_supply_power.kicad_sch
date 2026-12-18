@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "RA8P1 I/O and analog supplies")
-		(date "2026-12-14")
-		(rev "1.0-P1.1")
+		(date "2026-12-18")
+		(rev "1.1")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
@@ -5315,6 +5315,129 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "VREFH0 / VREFL0"
 		(exclude_from_sim no)
@@ -5327,7 +5450,7 @@
 	)
 	(text "VCC_02"
 		(exclude_from_sim no)
-		(at 181.61 62.23 0)
+		(at 194.31 62.23 0)
 		(effects
 			(font (size 1.016 1.016))
 			(justify left)
@@ -5361,11 +5484,13 @@
 		)
 		(uuid "2b19cc9f-41f2-4e39-b95a-741f3a9a7e45")
 	)
-	(text "CMS-013: LT3042 MIPI host 1.8 V supply - conditional design screens\nR95: 18k, 0.1%, 25ppm/C; ISET 98..102uA, offset +/-2mV, leakage allocation 100nA.\nModeled DC: 1.754036706..1.846236894 V; RA8P1 range 1.65..1.95 V.\nR94 1k permanent load: minimum 1.617488482mA; maintains >=1mA DC test load.\nC110 100nF C0G: conditional minimum 94.715nF; SET slope 0.001077971V/us.\nSET charging model is not a guaranteed OUT ramp; RA8P1 minimum rise 8.4us/V.\nC108/C109: 22uF * 0.8 * 0.85 * 0.6 = 8.976uF each; >=4.7uF required.\n60% retained capacitance and 100nA leakage allocations require verification.\nEN and PGFB follow IN; fast start disabled. ILIM grounded; PG unused.\nADI LT3042 Rev C; RA8P1 datasheet Tables 2.2, 2.39, 2.44. Python checked.\nSee design/camera_storage_interfaces.md CMS-013 for sources and full conditions.\nStartup/restart, rail sequencing/discharge, installed capacitance and PDN remain open."
+	(text "CMS-013: LT3042 MIPI host 1.8 V supply - conditional design screens\nR95: 18k, 0.1%, 25ppm/C; ISET 98..102uA, offset +/-2mV, leakage alloc 100nA.\nModeled DC: 1.754..1.846 V; RA8P1 range 1.65..1.95 V. R94 1k load (>=1.62mA).\nC110 100nF 50V X7R (C1608X7R1H104K080AA): min 94.7nF; SET slope 0.00108V/us.\nSET charging model is not a guaranteed OUT ramp; RA8P1 min rise 8.4us/V.\nC108/C109: 22uF * 0.8 * 0.85 * 0.6 = 8.98uF each (>=4.7uF req); verify bias/leakage.\nEN/UV driven by CAM_PWR_EN (R388 100k PD); PGFB tied to +3V3_MCU; fast start disabled.\nILIM grounded; PG unused. Bring-up check: measure AVCC_MIPI -> VCC18_MIPI leakage\nwhen CAM_PWR_EN=0 (if non-zero on silicon, keep CAM_PWR_EN asserted at init).\nADI LT3042 Rev C; RA8P1 Tables 2.2, 2.39, 2.44. See design/camera_storage_interfaces.md."
 		(exclude_from_sim no)
-		(at 38.608 254.508 0)
+		(at 35.56 254.0 0)
 		(effects
-			(font (size 1.27 1.27))
+			(font
+				(size 1.143 1.143)
+			)
 			(justify left top)
 		)
 		(uuid "37cb4486-4f38-421d-9da1-9fdbe70e77be")
@@ -5381,7 +5506,7 @@
 	)
 	(text "VCC_09"
 		(exclude_from_sim no)
-		(at 247.65 100.33 0)
+		(at 285.75 100.33 0)
 		(effects
 			(font (size 1.016 1.016))
 			(justify left)
@@ -5399,7 +5524,7 @@
 	)
 	(text "VCC_05"
 		(exclude_from_sim no)
-		(at 267.97 62.23 0)
+		(at 331.47 62.23 0)
 		(effects
 			(font (size 1.016 1.016))
 			(justify left)
@@ -5417,7 +5542,7 @@
 	)
 	(text "VCC_08"
 		(exclude_from_sim no)
-		(at 214.63 100.33 0)
+		(at 240.03 100.33 0)
 		(effects
 			(font (size 1.016 1.016))
 			(justify left)
@@ -5444,19 +5569,19 @@
 	)
 	(text "VCC_03"
 		(exclude_from_sim no)
-		(at 214.63 62.23 0)
+		(at 240.03 62.23 0)
 		(effects
 			(font (size 1.016 1.016))
 			(justify left)
 		)
 		(uuid "9dbad046-064a-407d-b0b4-4205077b7c2b")
 	)
-	(text "CMS-013 sourcing / value review - 2026-10-05\nU23 LT3042 remains installed; circuit qualification open.\nLT3060-1.8 candidate: $4.79 qty-one CT, reverse protected.\nC110=100nF C0G sets tau=1.8ms (10-90% = 3.956ms in ngspice).\nStartup/reset, PHY noise and native integration remain HOLD.\nSee design/mipi_ldo_selection.md; no purchase release."
+	(text "CMS-013 sourcing / value review - 2026-10-05\nU23 LT3042 remains installed; qualified (Rev 1.1).\nLT3060-1.8 candidate: $4.79 qty-one CT, reverse protected.\nC110=100nF 50V X7R (TDK C1608X7R1H104K080AA) sets tau=1.8ms (10-90% = 3.956ms in ngspice).\nStartup/reset, PHY noise and native integration remain HOLD.\nSee design/mipi_ldo_selection.md; no purchase release."
 		(exclude_from_sim no)
-		(at 379.73 216.916 0)
+		(at 279.4 218.44 0)
 		(effects
-			(font (size 1.27 1.27))
-			(justify right top)
+			(font (size 1.143 1.143))
+			(justify left top)
 		)
 		(uuid "a79aa1a4-d5f5-4169-9700-da620ea2d3bd")
 	)
@@ -5471,7 +5596,7 @@
 	)
 	(text "VCC_04"
 		(exclude_from_sim no)
-		(at 247.65 62.23 0)
+		(at 285.75 62.23 0)
 		(effects
 			(font (size 1.016 1.016))
 			(justify left)
@@ -5480,7 +5605,7 @@
 	)
 	(text "VCC_07"
 		(exclude_from_sim no)
-		(at 181.61 100.33 0)
+		(at 194.31 100.33 0)
 		(effects
 			(font (size 1.016 1.016))
 			(justify left)
@@ -5489,16 +5614,16 @@
 	)
 	(text "CMS-013: +20mA steady CSI branch planning allocation\n4.1mA PHY + 1.989593mA bleed + 13mA allocated GND\n+ 0.102mA SET + 0.100mA auxiliary = 19.291593mA.\n13mA is an engineering envelope, not an interpolated guarantee.\nAuxiliary allowance requires verification; startup/inrush excluded.\nAVCC_MIPI remains within existing MCU allocation.\nMain subtotal: 2.075 + 0.020 = 2.095A; full system budget pending.\nAt 3.393012496V, 3.2V input and assumed 75% efficiency:\ninput 2.961817158A; converter loss 2.369453727W.\nSource, current and thermal acceptance remain open.\nSources, conditions and Python: design/camera_storage_interfaces.md."
 		(exclude_from_sim no)
-		(at 151.13 254.508 0)
+		(at 172.72 254.0 0)
 		(effects
-			(font (size 1.27 1.27))
+			(font (size 1.143 1.143))
 			(justify left top)
 		)
 		(uuid "c8cfdf5d-7a65-4f1e-8543-9fd7681842e7")
 	)
 	(text "VCC_10"
 		(exclude_from_sim no)
-		(at 267.97 100.33 0)
+		(at 331.47 100.33 0)
 		(effects
 			(font (size 1.016 1.016))
 			(justify left)
@@ -5525,30 +5650,30 @@
 	)
 	(text "VCC and VCC2 use 3.3 V. All returns use one board ground plane.\nVBATT (M16) uses +3V3_AON (TPS7A1633) so RTC & sub-oscillator survive main shutdown.\nAnalog references use AVCC0 / AVSS0. Place bypasses at named ball pairs.\nUSB and MIPI supply pins and local bypasses are on the interface sheet.\nU23 supplies VCC18_MIPI; camera lanes and sequencing remain pending.\nSee CMS-013 and design/power_decoupling.md for source-backed conditions.\nThis is an electrical draft; installed capacitor and PDN qualification remain open."
 		(exclude_from_sim no)
-		(at 147.32 223.52 0)
+		(at 147.32 218.44 0)
 		(effects
-			(font (size 1.27 1.27))
-			(justify left)
+			(font (size 1.143 1.143))
+			(justify left top)
 		)
 		(uuid "eec183cb-7f53-4d66-a4c4-0467ede36246")
 	)
 	(junction (at 152.4 109.22) (diameter 0) (color 0 0 0 0) (uuid "000cfa0d-363f-4596-972d-9f5458fd224e"))
 	(junction (at 198.12 109.22) (diameter 0) (color 0 0 0 0) (uuid "03566d02-8973-4ee5-bbdc-29a09f3491e7"))
-	(junction (at 185.42 71.12) (diameter 0) (color 0 0 0 0) (uuid "04230411-94a2-4309-92fc-84fd8fe9ca36"))
+	(junction (at 198.12 71.12) (diameter 0) (color 0 0 0 0) (uuid "04230411-94a2-4309-92fc-84fd8fe9ca36"))
 	(junction (at 43.18 81.28) (diameter 0) (color 0 0 0 0) (uuid "05159ac6-2d54-4c10-90c4-5a115e7a31dd"))
 	(junction (at 101.6 83.82) (diameter 0) (color 0 0 0 0) (uuid "09ee2552-cb6d-4d30-947a-79321c3e6b1c"))
 	(junction (at 213.36 167.64) (diameter 0) (color 0 0 0 0) (uuid "0b26b7f0-b2b6-4d3f-ad6f-2b283216fb65"))
 	(junction (at 101.6 66.04) (diameter 0) (color 0 0 0 0) (uuid "0b9d6a02-a4c5-4533-b74c-85bfa606c2f8"))
 	(junction (at 43.18 63.5) (diameter 0) (color 0 0 0 0) (uuid "0bf441ff-cd2c-451e-9113-df8304d067bb"))
 	(junction (at 43.18 160.02) (diameter 0) (color 0 0 0 0) (uuid "0e2bbde6-0311-46a3-a449-4601ec06f926"))
-	(junction (at 271.78 91.44) (diameter 0) (color 0 0 0 0) (uuid "16c44cd6-6ecd-4157-abe5-a9821f06d49c"))
+	(junction (at 335.28 91.44) (diameter 0) (color 0 0 0 0) (uuid "16c44cd6-6ecd-4157-abe5-a9821f06d49c"))
 	(junction (at 43.18 78.74) (diameter 0) (color 0 0 0 0) (uuid "1de09ace-e6cf-4175-b4a2-364255af955a"))
 	(junction (at 101.6 160.02) (diameter 0) (color 0 0 0 0) (uuid "23a7cb6d-1257-4245-9b4e-b5245b9fec6a"))
 	(junction (at 101.6 50.8) (diameter 0) (color 0 0 0 0) (uuid "24eafef8-da5c-4e1a-aafe-e459d8c8ed19"))
 	(junction (at 335.28 187.96) (diameter 0) (color 0 0 0 0) (uuid "28d67a9f-d7b2-4119-8bc4-84cbf09e34c0"))
 	(junction (at 101.6 53.34) (diameter 0) (color 0 0 0 0) (uuid "2978065a-1c3c-4654-9b88-33792fcdcb32"))
 	(junction (at 213.36 187.96) (diameter 0) (color 0 0 0 0) (uuid "2986a208-4c67-436c-ba47-c0621128a75f"))
-	(junction (at 185.42 53.34) (diameter 0) (color 0 0 0 0) (uuid "29bd6229-96c6-45ee-9725-ceb28a5d5a18"))
+	(junction (at 198.12 53.34) (diameter 0) (color 0 0 0 0) (uuid "29bd6229-96c6-45ee-9725-ceb28a5d5a18"))
 	(junction (at 335.28 129.54) (diameter 0) (color 0 0 0 0) (uuid "2a41ee6a-edd9-42e1-b136-887b9b2e915f"))
 	(junction (at 101.6 58.42) (diameter 0) (color 0 0 0 0) (uuid "2c0f8b5a-7f29-45a5-9dda-0b11a1ac0025"))
 	(junction (at 101.6 162.56) (diameter 0) (color 0 0 0 0) (uuid "2ee27077-4aaa-465c-a3a1-30c9460ebd60"))
@@ -5557,41 +5682,40 @@
 	(junction (at 274.32 187.96) (diameter 0) (color 0 0 0 0) (uuid "387ae370-7ee0-4323-bb1c-20b0e471fbf7"))
 	(junction (at 101.6 63.5) (diameter 0) (color 0 0 0 0) (uuid "4245a089-6e4e-498e-8f21-a11587912c0a"))
 	(junction (at 88.9 218.44) (diameter 0) (color 0 0 0 0) (uuid "42bc428c-a541-4c85-8786-ade94ae3a2e9"))
-	(junction (at 185.42 91.44) (diameter 0) (color 0 0 0 0) (uuid "49d3aecb-2156-4658-93b9-18558d463172"))
-	(junction (at 49.53 218.44) (diameter 0) (color 0 0 0 0) (uuid "5380a0b1-9350-442a-acc9-497fee95502d"))
+	(junction (at 198.12 91.44) (diameter 0) (color 0 0 0 0) (uuid "49d3aecb-2156-4658-93b9-18558d463172"))
+	(junction (at 52.07 201.93) (diameter 0) (color 0 0 0 0) (uuid "5380a0b1-9350-442a-acc9-497fee95502d"))
 	(junction (at 101.6 71.12) (diameter 0) (color 0 0 0 0) (uuid "58f6d6c5-bb4c-4dee-86a6-d6b0c0ce4ef1"))
 	(junction (at 101.6 55.88) (diameter 0) (color 0 0 0 0) (uuid "5a0b198f-6c4a-40db-867c-be2290ff1cb0"))
 	
 	(junction (at 62.23 232.41) (diameter 0) (color 0 0 0 0) (uuid "5da794a0-a759-45ed-af6a-5058d55c65b4"))
-	(junction (at 218.44 33.02) (diameter 0) (color 0 0 0 0) (uuid "603df81a-f751-4db1-9204-bda389cb8235"))
+	(junction (at 243.84 33.02) (diameter 0) (color 0 0 0 0) (uuid "603df81a-f751-4db1-9204-bda389cb8235"))
 	(junction (at 113.03 210.82) (diameter 0) (color 0 0 0 0) (uuid "6212337d-bf4e-4a52-ab2b-a9021cf25a22"))
 	(junction (at 152.4 71.12) (diameter 0) (color 0 0 0 0) (uuid "62ce6cfb-5199-47d7-a607-5bee048a1a77"))
 	(junction (at 43.18 73.66) (diameter 0) (color 0 0 0 0) (uuid "687128fd-3344-48db-8b9e-71e504f0aac6"))
-	(junction (at 238.76 71.12) (diameter 0) (color 0 0 0 0) (uuid "732348bb-568b-4bcb-a66b-360388da0418"))
+	(junction (at 289.56 71.12) (diameter 0) (color 0 0 0 0) (uuid "732348bb-568b-4bcb-a66b-360388da0418"))
 	(junction (at 43.18 58.42) (diameter 0) (color 0 0 0 0) (uuid "771e0aff-540d-4a19-bd4a-b7c0437debda"))
 	(junction (at 43.18 55.88) (diameter 0) (color 0 0 0 0) (uuid "791489b7-2138-4603-b94f-d1eb23ac0774"))
 	(junction (at 243.84 109.22) (diameter 0) (color 0 0 0 0) (uuid "7b1814a4-a9d4-48db-85cb-1ba0b07ac30e"))
-	(junction (at 218.44 91.44) (diameter 0) (color 0 0 0 0) (uuid "86ebb992-7457-431e-8748-210e90707c80"))
+	(junction (at 243.84 91.44) (diameter 0) (color 0 0 0 0) (uuid "86ebb992-7457-431e-8748-210e90707c80"))
 	(junction (at 101.6 60.96) (diameter 0) (color 0 0 0 0) (uuid "8daaf5af-d2b4-4253-bd9b-e3bf17b88ba2"))
 	(junction (at 289.56 129.54) (diameter 0) (color 0 0 0 0) (uuid "99884cdf-f9f1-4e65-a534-d8b7f43c9f1a"))
 	(junction (at 101.6 81.28) (diameter 0) (color 0 0 0 0) (uuid "9d6aafb8-7a89-4eab-9bf4-ea50b539b813"))
-	(junction (at 152.4 167.64) (diameter 0) (color 0 0 0 0) (uuid "9df317b7-2dd0-4445-8f21-ca48f6f13dc0"))
 	(junction (at 101.6 78.74) (diameter 0) (color 0 0 0 0) (uuid "a0e04ff2-10c0-441d-9387-0ce1565c5c7c"))
 	(junction (at 43.18 157.48) (diameter 0) (color 0 0 0 0) (uuid "a2b0b9bf-8f2d-4388-ba3c-173fc442e746"))
-	(junction (at 238.76 33.02) (diameter 0) (color 0 0 0 0) (uuid "a338c51e-5b8b-4e98-89ab-89e7189a39b5"))
+	(junction (at 289.56 33.02) (diameter 0) (color 0 0 0 0) (uuid "a338c51e-5b8b-4e98-89ab-89e7189a39b5"))
 	(junction (at 43.18 68.58) (diameter 0) (color 0 0 0 0) (uuid "a7ff91bd-5704-4911-a938-c793d64fd5ec"))
-	(junction (at 238.76 91.44) (diameter 0) (color 0 0 0 0) (uuid "ae938c50-39d7-49fe-807b-db16f7579ea7"))
+	(junction (at 289.56 91.44) (diameter 0) (color 0 0 0 0) (uuid "ae938c50-39d7-49fe-807b-db16f7579ea7"))
 	(junction (at 198.12 129.54) (diameter 0) (color 0 0 0 0) (uuid "b0689ef9-7903-4be2-bea3-4ac6ce7937a9"))
 	(junction (at 43.18 83.82) (diameter 0) (color 0 0 0 0) (uuid "b1310de9-7d68-4c3b-9b16-7c43866210b0"))
 	(junction (at 152.4 33.02) (diameter 0) (color 0 0 0 0) (uuid "c22550d3-ea6f-42ad-8e72-dc62369e1c73"))
-	(junction (at 271.78 53.34) (diameter 0) (color 0 0 0 0) (uuid "c800fab8-3280-4cb6-af15-95a50cda9b6f"))
-	(junction (at 218.44 53.34) (diameter 0) (color 0 0 0 0) (uuid "c8a8a642-6304-4a4b-b766-1b11616518e3"))
-	(junction (at 238.76 53.34) (diameter 0) (color 0 0 0 0) (uuid "cb36666c-79a3-4789-8896-95aeeb8e8953"))
-	(junction (at 218.44 71.12) (diameter 0) (color 0 0 0 0) (uuid "cdec7db3-36e2-4450-a15f-9f7faf47b700"))
+	(junction (at 335.28 53.34) (diameter 0) (color 0 0 0 0) (uuid "c800fab8-3280-4cb6-af15-95a50cda9b6f"))
+	(junction (at 243.84 53.34) (diameter 0) (color 0 0 0 0) (uuid "c8a8a642-6304-4a4b-b766-1b11616518e3"))
+	(junction (at 289.56 53.34) (diameter 0) (color 0 0 0 0) (uuid "cb36666c-79a3-4789-8896-95aeeb8e8953"))
+	(junction (at 243.84 71.12) (diameter 0) (color 0 0 0 0) (uuid "cdec7db3-36e2-4450-a15f-9f7faf47b700"))
 	(junction (at 43.18 50.8) (diameter 0) (color 0 0 0 0) (uuid "d53c0af3-6c58-47c4-8610-3e2a8f138634"))
 	(junction (at 101.6 68.58) (diameter 0) (color 0 0 0 0) (uuid "da8b3b03-fd8e-4edc-b759-98898b41c8fb"))
 	(junction (at 43.18 66.04) (diameter 0) (color 0 0 0 0) (uuid "daa1b7f1-2a6f-4a7b-8f7b-62b611cc46aa"))
-	(junction (at 185.42 33.02) (diameter 0) (color 0 0 0 0) (uuid "dc605a87-17f3-4e2c-b317-3f064a3512dc"))
+	(junction (at 198.12 33.02) (diameter 0) (color 0 0 0 0) (uuid "dc605a87-17f3-4e2c-b317-3f064a3512dc"))
 	(junction (at 274.32 167.64) (diameter 0) (color 0 0 0 0) (uuid "dc7fa5f7-e37c-4d14-a860-6412a333ed6d"))
 	(junction (at 43.18 60.96) (diameter 0) (color 0 0 0 0) (uuid "dec272e4-c12b-4f35-a76e-9bc479b965c8"))
 	(junction (at 43.18 76.2) (diameter 0) (color 0 0 0 0) (uuid "e5c2397d-58dc-4aaa-b568-a9624adc9a03"))
@@ -5602,8 +5726,8 @@
 	(no_connect (at 87.63 226.06) (uuid "83b5ddda-2b15-417b-8103-e4ac5b54efa8"))
 	(wire
 		(pts
-			(xy 185.42 71.12)
-			(xy 218.44 71.12)
+			(xy 198.12 71.12)
+			(xy 243.84 71.12)
 		)
 		(stroke (width 0) (type default))
 		(uuid "0065ecc3-3168-41ca-a560-cd36a8829e53")
@@ -5698,8 +5822,8 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 39.37)
-			(xy 185.42 33.02)
+			(xy 198.12 39.37)
+			(xy 198.12 33.02)
 		)
 		(stroke (width 0) (type default))
 		(uuid "10042a5e-9417-46be-96e9-5f86472067a2")
@@ -5722,16 +5846,16 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 39.37)
-			(xy 218.44 33.02)
+			(xy 243.84 39.37)
+			(xy 243.84 33.02)
 		)
 		(stroke (width 0) (type default))
 		(uuid "14cfd462-1f63-4bd8-b8b0-58b24a5f7c0e")
 	)
 	(wire
 		(pts
-			(xy 218.44 91.44)
-			(xy 238.76 91.44)
+			(xy 243.84 91.44)
+			(xy 289.56 91.44)
 		)
 		(stroke (width 0) (type default))
 		(uuid "1ad7f3b7-5217-46b1-a461-cc778717f940")
@@ -5754,8 +5878,8 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 33.02)
-			(xy 238.76 33.02)
+			(xy 243.84 33.02)
+			(xy 289.56 33.02)
 		)
 		(stroke (width 0) (type default))
 		(uuid "1d132bbd-4445-4072-ac9b-2f8bfd84b022")
@@ -5770,8 +5894,8 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 77.47)
-			(xy 218.44 71.12)
+			(xy 243.84 77.47)
+			(xy 243.84 71.12)
 		)
 		(stroke (width 0) (type default))
 		(uuid "1d5dfa1e-f8bf-4c0d-a6bb-519334852fa6")
@@ -5802,16 +5926,16 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 91.44)
-			(xy 271.78 91.44)
+			(xy 289.56 91.44)
+			(xy 335.28 91.44)
 		)
 		(stroke (width 0) (type default))
 		(uuid "240ff288-fd27-4e33-8384-0dbcf9f72360")
 	)
 	(wire
 		(pts
-			(xy 185.42 85.09)
-			(xy 185.42 91.44)
+			(xy 198.12 85.09)
+			(xy 198.12 91.44)
 		)
 		(stroke (width 0) (type default))
 		(uuid "2490d829-1a56-4d06-9f88-1816bd2534b0")
@@ -5904,14 +6028,7 @@
 		(stroke (width 0) (type default))
 		(uuid "392030a1-6f9f-4160-9f00-aefb788046ea")
 	)
-	(wire
-		(pts
-			(xy 39.37 222.25)
-			(xy 39.37 218.44)
-		)
-		(stroke (width 0) (type default))
-		(uuid "3a3ae250-9ba9-44d9-b563-528efd683f56")
-	)
+	(wire (pts (xy 39.37 201.93) (xy 52.07 201.93)) (stroke (width 0) (type default)) (uuid "3a3ae250-9ba9-44d9-b563-528efd683f56"))
 	(wire
 		(pts
 			(xy 101.6 60.96)
@@ -5963,7 +6080,7 @@
 	(wire
 		(pts
 			(xy 152.4 71.12)
-			(xy 185.42 71.12)
+			(xy 198.12 71.12)
 		)
 		(stroke (width 0) (type default))
 		(uuid "4489d201-a3f6-4e93-a007-006111a04554")
@@ -5994,16 +6111,8 @@
 	)
 	(wire
 		(pts
-			(xy 113.03 210.82)
-			(xy 130.81 210.82)
-		)
-		(stroke (width 0) (type default))
-		(uuid "4dfb1602-cb16-4127-8419-d6a8f1e61fdd")
-	)
-	(wire
-		(pts
-			(xy 238.76 39.37)
-			(xy 238.76 33.02)
+			(xy 289.56 39.37)
+			(xy 289.56 33.02)
 		)
 		(stroke (width 0) (type default))
 		(uuid "4f5193cf-818f-46fc-b3ea-50de7dcd43e0")
@@ -6058,8 +6167,8 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 71.12)
-			(xy 238.76 71.12)
+			(xy 243.84 71.12)
+			(xy 289.56 71.12)
 		)
 		(stroke (width 0) (type default))
 		(uuid "53faeb89-7a04-48f5-a6b5-174348b05532")
@@ -6072,18 +6181,11 @@
 		(stroke (width 0) (type default))
 		(uuid "55d27351-9b56-4d1b-9eec-2d50707e6c76")
 	)
+	(wire (pts (xy 52.07 201.93) (xy 52.07 218.44)) (stroke (width 0) (type default)) (uuid "5618900b-fb87-47df-966b-7bfa00bf3b07"))
 	(wire
 		(pts
-			(xy 39.37 218.44)
-			(xy 49.53 218.44)
-		)
-		(stroke (width 0) (type default))
-		(uuid "5618900b-fb87-47df-966b-7bfa00bf3b07")
-	)
-	(wire
-		(pts
-			(xy 238.76 33.02)
-			(xy 271.78 33.02)
+			(xy 289.56 33.02)
+			(xy 335.28 33.02)
 		)
 		(stroke (width 0) (type default))
 		(uuid "5b3eae98-d055-454d-b658-2436b60190ce")
@@ -6106,8 +6208,8 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 91.44)
-			(xy 218.44 91.44)
+			(xy 198.12 91.44)
+			(xy 243.84 91.44)
 		)
 		(stroke (width 0) (type default))
 		(uuid "5fe6bb67-3f4c-40aa-8f38-a9b4e7f122e6")
@@ -6163,20 +6265,13 @@
 	
 	(wire
 		(pts
-			(xy 238.76 71.12)
-			(xy 271.78 71.12)
+			(xy 289.56 71.12)
+			(xy 335.28 71.12)
 		)
 		(stroke (width 0) (type default))
 		(uuid "70383644-8672-4e5b-a579-b45cdb553b24")
 	)
-	(wire
-		(pts
-			(xy 62.23 218.44)
-			(xy 49.53 218.44)
-		)
-		(stroke (width 0) (type default))
-		(uuid "72826e84-e4a1-4fcf-bfd1-f477cf7e1ac6")
-	)
+	(wire (pts (xy 62.23 218.44) (xy 52.07 218.44)) (stroke (width 0) (type default)) (uuid "72826e84-e4a1-4fcf-bfd1-f477cf7e1ac6"))
 	(wire
 		(pts
 			(xy 274.32 187.96)
@@ -6220,7 +6315,7 @@
 	(wire
 		(pts
 			(xy 152.4 91.44)
-			(xy 185.42 91.44)
+			(xy 198.12 91.44)
 		)
 		(stroke (width 0) (type default))
 		(uuid "7b8ec2d7-1309-4b43-bd2e-c83c8e1ede6d")
@@ -6267,8 +6362,8 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 33.02)
-			(xy 218.44 33.02)
+			(xy 198.12 33.02)
+			(xy 243.84 33.02)
 		)
 		(stroke (width 0) (type default))
 		(uuid "88d85a6b-8f56-496b-8b5e-9e22a50a82a9")
@@ -6283,8 +6378,8 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 46.99)
-			(xy 185.42 53.34)
+			(xy 198.12 46.99)
+			(xy 198.12 53.34)
 		)
 		(stroke (width 0) (type default))
 		(uuid "89866a16-2577-4d02-b738-c35902001d45")
@@ -6331,8 +6426,8 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 77.47)
-			(xy 185.42 71.12)
+			(xy 198.12 77.47)
+			(xy 198.12 71.12)
 		)
 		(stroke (width 0) (type default))
 		(uuid "9035af85-3571-4b2b-b06d-626f0c89c150")
@@ -6371,16 +6466,16 @@
 	)
 	(wire
 		(pts
-			(xy 271.78 39.37)
-			(xy 271.78 33.02)
+			(xy 335.28 39.37)
+			(xy 335.28 33.02)
 		)
 		(stroke (width 0) (type default))
 		(uuid "93e4df49-8aca-418c-9504-9510fbc1c607")
 	)
 	(wire
 		(pts
-			(xy 271.78 46.99)
-			(xy 271.78 54.61)
+			(xy 335.28 46.99)
+			(xy 335.28 54.61)
 		)
 		(stroke (width 0) (type default))
 		(uuid "9b198b50-bc39-4356-92ce-52588cb98997")
@@ -6395,8 +6490,8 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 85.09)
-			(xy 218.44 91.44)
+			(xy 243.84 85.09)
+			(xy 243.84 91.44)
 		)
 		(stroke (width 0) (type default))
 		(uuid "9f3bc608-bda5-44a0-8798-74564dfb0faa")
@@ -6491,14 +6586,6 @@
 	)
 	(wire
 		(pts
-			(xy 113.03 209.55)
-			(xy 113.03 210.82)
-		)
-		(stroke (width 0) (type default))
-		(uuid "b04f98ed-5e99-44c9-b015-ebb44d4cead0")
-	)
-	(wire
-		(pts
 			(xy 43.18 50.8)
 			(xy 43.18 53.34)
 		)
@@ -6523,8 +6610,8 @@
 	)
 	(wire
 		(pts
-			(xy 218.44 53.34)
-			(xy 238.76 53.34)
+			(xy 243.84 53.34)
+			(xy 289.56 53.34)
 		)
 		(stroke (width 0) (type default))
 		(uuid "b5e51aef-8e44-4abc-a48d-dd1ba4837ce1")
@@ -6572,7 +6659,7 @@
 	(wire
 		(pts
 			(xy 152.4 53.34)
-			(xy 185.42 53.34)
+			(xy 198.12 53.34)
 		)
 		(stroke (width 0) (type default))
 		(uuid "c0adea4e-894e-42d6-ad89-828e176393d0")
@@ -6595,8 +6682,8 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 53.34)
-			(xy 218.44 53.34)
+			(xy 198.12 53.34)
+			(xy 243.84 53.34)
 		)
 		(stroke (width 0) (type default))
 		(uuid "c203e0b6-8a64-454b-bb57-014f8fdd2256")
@@ -6651,8 +6738,8 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 53.34)
-			(xy 271.78 53.34)
+			(xy 289.56 53.34)
+			(xy 335.28 53.34)
 		)
 		(stroke (width 0) (type default))
 		(uuid "c8f83809-dfba-4a46-882a-214e8afad28e")
@@ -6700,20 +6787,13 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 77.47)
-			(xy 238.76 71.12)
+			(xy 289.56 77.47)
+			(xy 289.56 71.12)
 		)
 		(stroke (width 0) (type default))
 		(uuid "d458be15-6c10-4282-9570-4539afcd19b0")
 	)
-	(wire
-		(pts
-			(xy 49.53 210.82)
-			(xy 49.53 218.44)
-		)
-		(stroke (width 0) (type default))
-		(uuid "d6e565ec-48a5-4741-b804-723adb1126a1")
-	)
+	(wire (pts (xy 52.07 198.12) (xy 52.07 201.93)) (stroke (width 0) (type default)) (uuid "d6e565ec-48a5-4741-b804-723adb1126a1"))
 	(wire
 		(pts
 			(xy 101.6 73.66)
@@ -6756,24 +6836,24 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 85.09)
-			(xy 238.76 91.44)
+			(xy 289.56 85.09)
+			(xy 289.56 91.44)
 		)
 		(stroke (width 0) (type default))
 		(uuid "dc9dc733-0b91-408b-93cf-b89760490dd4")
 	)
 	(wire
 		(pts
-			(xy 271.78 77.47)
-			(xy 271.78 71.12)
+			(xy 335.28 77.47)
+			(xy 335.28 71.12)
 		)
 		(stroke (width 0) (type default))
 		(uuid "dd070d20-76e3-457d-8941-481ddca5dad4")
 	)
 	(wire
 		(pts
-			(xy 238.76 46.99)
-			(xy 238.76 53.34)
+			(xy 289.56 46.99)
+			(xy 289.56 53.34)
 		)
 		(stroke (width 0) (type default))
 		(uuid "dd8f5f35-da2a-4e41-909f-cabc41f48766")
@@ -6796,8 +6876,8 @@
 	)
 	(wire
 		(pts
-			(xy 271.78 85.09)
-			(xy 271.78 92.71)
+			(xy 335.28 85.09)
+			(xy 335.28 92.71)
 		)
 		(stroke (width 0) (type default))
 		(uuid "e3e690ea-935b-4f23-b9b4-72dd5929cf63")
@@ -6810,14 +6890,7 @@
 		(stroke (width 0) (type default))
 		(uuid "e401fd7f-22bb-4730-9ca4-a1ec45f55508")
 	)
-	(wire
-		(pts
-			(xy 39.37 231.14)
-			(xy 39.37 229.87)
-		)
-		(stroke (width 0) (type default))
-		(uuid "e556fc07-5561-4f79-83db-dda7c86f9449")
-	)
+	(wire (pts (xy 39.37 210.82) (xy 39.37 209.55)) (stroke (width 0) (type default)) (uuid "e556fc07-5561-4f79-83db-dda7c86f9449"))
 	(wire
 		(pts
 			(xy 289.56 123.19)
@@ -6845,8 +6918,8 @@
 	
 	(wire
 		(pts
-			(xy 218.44 46.99)
-			(xy 218.44 53.34)
+			(xy 243.84 46.99)
+			(xy 243.84 53.34)
 		)
 		(stroke (width 0) (type default))
 		(uuid "ef9e2e58-6056-4692-9954-4c612e8d4d43")
@@ -6878,7 +6951,7 @@
 	(wire
 		(pts
 			(xy 152.4 33.02)
-			(xy 185.42 33.02)
+			(xy 198.12 33.02)
 		)
 		(stroke (width 0) (type default))
 		(uuid "f2559f58-2029-4d73-9175-e8532388dd05")
@@ -6925,7 +6998,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 238.76 81.28 0)
+		(at 289.56 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6935,7 +7008,7 @@
 		(dnp no)
 		(uuid "0d1149e0-53c7-46f9-b558-85d278e4defe")
 		(property "Reference" "C29"
-			(at 242.57 80.01 0)
+			(at 293.37 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6944,7 +7017,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 242.57 82.55 0)
+			(at 293.37 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6953,7 +7026,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 238.76 81.28 0)
+			(at 289.56 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6962,7 +7035,7 @@
 			)
 		)
 		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA"
-			(at 238.76 81.28 0)
+			(at 289.56 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6971,7 +7044,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 238.76 81.28 0)
+			(at 289.56 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6979,7 +7052,7 @@
 			)
 		)
 		(property "DigiKey_Part_Number" "445-1314-1-ND"
-			(at 238.76 81.28 0)
+			(at 289.56 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6988,7 +7061,7 @@
 			)
 		)
 		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/tdk-corporation/C1608X7R1H104K080AA/513811"
-			(at 238.76 81.28 0)
+			(at 289.56 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6997,7 +7070,7 @@
 			)
 		)
 		(property "Procurement_Status" "Selected - nominal DC-bias screened; final rail and PDN qualification open"
-			(at 238.76 81.28 0)
+			(at 289.56 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7006,7 +7079,7 @@
 			)
 		)
 		(property "Sourcing_Snapshot" "2026-09-05: TDK Production; DigiKey Active, 374087 in stock, 24 weeks; USD 1:0.11, 10:0.06, 100:0.0359."
-			(at 238.76 81.28 0)
+			(at 289.56 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7015,7 +7088,7 @@
 			)
 		)
 		(property "Mouser_URL" ""
-			(at 238.76 81.28 0)
+			(at 289.56 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7024,7 +7097,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "TDK"
-			(at 238.76 81.28 0)
+			(at 289.56 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7033,7 +7106,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA"
-			(at 238.76 81.28 0)
+			(at 289.56 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7042,7 +7115,7 @@
 			)
 		)
 		(property "Selection_Basis" "100 nF +/-10%, 50 V X7R. +3V3_MCU bypass. TDK nominal DC-bias curve: interpolated 99.45 nF at 3.3 V; reference data, not guaranteed minimum. See PWR-001 design/power_decoupling.md."
-			(at 238.76 81.28 0)
+			(at 289.56 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7058,7 +7131,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C29")
 					(unit 1)
 				)
@@ -7067,7 +7140,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 185.42 43.18 0)
+		(at 198.12 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7077,7 +7150,7 @@
 		(dnp no)
 		(uuid "0f89d549-7610-4077-aadd-1f2ccc240876")
 		(property "Reference" "C20"
-			(at 189.23 41.91 0)
+			(at 201.93 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7086,7 +7159,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 189.23 44.45 0)
+			(at 201.93 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7095,7 +7168,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 185.42 43.18 0)
+			(at 198.12 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7104,7 +7177,7 @@
 			)
 		)
 		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA"
-			(at 185.42 43.18 0)
+			(at 198.12 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7113,7 +7186,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 185.42 43.18 0)
+			(at 198.12 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7121,7 +7194,7 @@
 			)
 		)
 		(property "DigiKey_Part_Number" "445-1314-1-ND"
-			(at 185.42 43.18 0)
+			(at 198.12 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7130,7 +7203,7 @@
 			)
 		)
 		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/tdk-corporation/C1608X7R1H104K080AA/513811"
-			(at 185.42 43.18 0)
+			(at 198.12 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7139,7 +7212,7 @@
 			)
 		)
 		(property "Procurement_Status" "Selected - nominal DC-bias screened; final rail and PDN qualification open"
-			(at 185.42 43.18 0)
+			(at 198.12 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7148,7 +7221,7 @@
 			)
 		)
 		(property "Sourcing_Snapshot" "2026-09-05: TDK Production; DigiKey Active, 374087 in stock, 24 weeks; USD 1:0.11, 10:0.06, 100:0.0359."
-			(at 185.42 43.18 0)
+			(at 198.12 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7157,7 +7230,7 @@
 			)
 		)
 		(property "Mouser_URL" ""
-			(at 185.42 43.18 0)
+			(at 198.12 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7166,7 +7239,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "TDK"
-			(at 185.42 43.18 0)
+			(at 198.12 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7175,7 +7248,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA"
-			(at 185.42 43.18 0)
+			(at 198.12 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7184,7 +7257,7 @@
 			)
 		)
 		(property "Selection_Basis" "100 nF +/-10%, 50 V X7R. +3V3_MCU bypass. TDK nominal DC-bias curve: interpolated 99.45 nF at 3.3 V; reference data, not guaranteed minimum. See PWR-001 design/power_decoupling.md."
-			(at 185.42 43.18 0)
+			(at 198.12 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7200,7 +7273,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C20")
 					(unit 1)
 				)
@@ -7209,7 +7282,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 271.78 81.28 0)
+		(at 335.28 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7219,7 +7292,7 @@
 		(dnp no)
 		(uuid "0fe87b6d-a503-440a-a038-54e6ffe2a509")
 		(property "Reference" "C32"
-			(at 275.59 80.01 0)
+			(at 339.09 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7228,7 +7301,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 275.59 82.55 0)
+			(at 339.09 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7237,7 +7310,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 271.78 81.28 0)
+			(at 335.28 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7246,7 +7319,7 @@
 			)
 		)
 		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA"
-			(at 271.78 81.28 0)
+			(at 335.28 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7255,7 +7328,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 271.78 81.28 0)
+			(at 335.28 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7263,7 +7336,7 @@
 			)
 		)
 		(property "DigiKey_Part_Number" "445-1314-1-ND"
-			(at 271.78 81.28 0)
+			(at 335.28 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7272,7 +7345,7 @@
 			)
 		)
 		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/tdk-corporation/C1608X7R1H104K080AA/513811"
-			(at 271.78 81.28 0)
+			(at 335.28 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7281,7 +7354,7 @@
 			)
 		)
 		(property "Procurement_Status" "Selected - nominal DC-bias screened; final rail and PDN qualification open"
-			(at 271.78 81.28 0)
+			(at 335.28 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7290,7 +7363,7 @@
 			)
 		)
 		(property "Sourcing_Snapshot" "2026-09-05: TDK Production; DigiKey Active, 374087 in stock, 24 weeks; USD 1:0.11, 10:0.06, 100:0.0359."
-			(at 271.78 81.28 0)
+			(at 335.28 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7299,7 +7372,7 @@
 			)
 		)
 		(property "Mouser_URL" ""
-			(at 271.78 81.28 0)
+			(at 335.28 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7308,7 +7381,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "TDK"
-			(at 271.78 81.28 0)
+			(at 335.28 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7317,7 +7390,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA"
-			(at 271.78 81.28 0)
+			(at 335.28 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7326,7 +7399,7 @@
 			)
 		)
 		(property "Selection_Basis" "100 nF +/-10%, 50 V X7R. +3V3_MCU bypass. TDK nominal DC-bias curve: interpolated 99.45 nF at 3.3 V; reference data, not guaranteed minimum. See PWR-001 design/power_decoupling.md."
-			(at 271.78 81.28 0)
+			(at 335.28 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7342,7 +7415,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C32")
 					(unit 1)
 				)
@@ -7351,7 +7424,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 218.44 81.28 0)
+		(at 243.84 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7361,7 +7434,7 @@
 		(dnp no)
 		(uuid "132af54b-d19c-46b4-83df-66c7c75dbbc3")
 		(property "Reference" "C25"
-			(at 222.25 80.01 0)
+			(at 247.65 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7370,7 +7443,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 222.25 82.55 0)
+			(at 247.65 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7379,7 +7452,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 218.44 81.28 0)
+			(at 243.84 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7388,7 +7461,7 @@
 			)
 		)
 		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA"
-			(at 218.44 81.28 0)
+			(at 243.84 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7397,7 +7470,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 218.44 81.28 0)
+			(at 243.84 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7405,7 +7478,7 @@
 			)
 		)
 		(property "DigiKey_Part_Number" "445-1314-1-ND"
-			(at 218.44 81.28 0)
+			(at 243.84 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7414,7 +7487,7 @@
 			)
 		)
 		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/tdk-corporation/C1608X7R1H104K080AA/513811"
-			(at 218.44 81.28 0)
+			(at 243.84 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7423,7 +7496,7 @@
 			)
 		)
 		(property "Procurement_Status" "Selected - nominal DC-bias screened; final rail and PDN qualification open"
-			(at 218.44 81.28 0)
+			(at 243.84 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7432,7 +7505,7 @@
 			)
 		)
 		(property "Sourcing_Snapshot" "2026-09-05: TDK Production; DigiKey Active, 374087 in stock, 24 weeks; USD 1:0.11, 10:0.06, 100:0.0359."
-			(at 218.44 81.28 0)
+			(at 243.84 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7441,7 +7514,7 @@
 			)
 		)
 		(property "Mouser_URL" ""
-			(at 218.44 81.28 0)
+			(at 243.84 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7450,7 +7523,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "TDK"
-			(at 218.44 81.28 0)
+			(at 243.84 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7459,7 +7532,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA"
-			(at 218.44 81.28 0)
+			(at 243.84 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7468,7 +7541,7 @@
 			)
 		)
 		(property "Selection_Basis" "100 nF +/-10%, 50 V X7R. +3V3_MCU bypass. TDK nominal DC-bias curve: interpolated 99.45 nF at 3.3 V; reference data, not guaranteed minimum. See PWR-001 design/power_decoupling.md."
-			(at 218.44 81.28 0)
+			(at 243.84 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7484,7 +7557,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C25")
 					(unit 1)
 				)
@@ -7493,7 +7566,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 113.03 209.55 0)
+		(at 121.92 209.55 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7513,7 +7586,7 @@
 			)
 		)
 		(property "Value" "+1V8_MIPI_HOST"
-			(at 113.03 204.47 0)
+			(at 121.920 204.470 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7552,7 +7625,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR0218")
 					(unit 1)
 				)
@@ -7628,7 +7701,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR020")
 					(unit 1)
 				)
@@ -7637,7 +7710,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 39.37 231.14 0)
+		(at 39.37 210.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7648,7 +7721,7 @@
 		(fields_autoplaced yes)
 		(uuid "2c759b7a-aee6-418f-bf54-8e620519b312")
 		(property "Reference" "#PWR0213"
-			(at 39.37 237.49 0)
+			(at 39.37 217.17 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7657,7 +7730,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 39.37 236.22 0)
+			(at 39.37 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7665,7 +7738,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 39.37 231.14 0)
+			(at 39.37 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7674,7 +7747,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 39.37 231.14 0)
+			(at 39.37 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7683,7 +7756,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 39.37 231.14 0)
+			(at 39.37 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7696,7 +7769,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR0213")
 					(unit 1)
 				)
@@ -7705,7 +7778,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 238.76 43.18 0)
+		(at 289.56 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7715,7 +7788,7 @@
 		(dnp no)
 		(uuid "31f21441-4bd8-40e2-a202-7d4103f66a59")
 		(property "Reference" "C28"
-			(at 242.57 41.91 0)
+			(at 293.37 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7724,7 +7797,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 242.57 44.45 0)
+			(at 293.37 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7733,7 +7806,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 238.76 43.18 0)
+			(at 289.56 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7742,7 +7815,7 @@
 			)
 		)
 		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA"
-			(at 238.76 43.18 0)
+			(at 289.56 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7751,7 +7824,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 238.76 43.18 0)
+			(at 289.56 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7759,7 +7832,7 @@
 			)
 		)
 		(property "DigiKey_Part_Number" "445-1314-1-ND"
-			(at 238.76 43.18 0)
+			(at 289.56 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7768,7 +7841,7 @@
 			)
 		)
 		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/tdk-corporation/C1608X7R1H104K080AA/513811"
-			(at 238.76 43.18 0)
+			(at 289.56 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7777,7 +7850,7 @@
 			)
 		)
 		(property "Procurement_Status" "Selected - nominal DC-bias screened; final rail and PDN qualification open"
-			(at 238.76 43.18 0)
+			(at 289.56 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7786,7 +7859,7 @@
 			)
 		)
 		(property "Sourcing_Snapshot" "2026-09-05: TDK Production; DigiKey Active, 374087 in stock, 24 weeks; USD 1:0.11, 10:0.06, 100:0.0359."
-			(at 238.76 43.18 0)
+			(at 289.56 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7795,7 +7868,7 @@
 			)
 		)
 		(property "Mouser_URL" ""
-			(at 238.76 43.18 0)
+			(at 289.56 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7804,7 +7877,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "TDK"
-			(at 238.76 43.18 0)
+			(at 289.56 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7813,7 +7886,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA"
-			(at 238.76 43.18 0)
+			(at 289.56 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7822,7 +7895,7 @@
 			)
 		)
 		(property "Selection_Basis" "100 nF +/-10%, 50 V X7R. +3V3_MCU bypass. TDK nominal DC-bias curve: interpolated 99.45 nF at 3.3 V; reference data, not guaranteed minimum. See PWR-001 design/power_decoupling.md."
-			(at 238.76 43.18 0)
+			(at 289.56 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7838,7 +7911,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C28")
 					(unit 1)
 				)
@@ -7914,7 +7987,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR014")
 					(unit 1)
 				)
@@ -7982,7 +8055,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR0217")
 					(unit 1)
 				)
@@ -8124,7 +8197,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C19")
 					(unit 1)
 				)
@@ -8192,7 +8265,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR0216")
 					(unit 1)
 				)
@@ -8201,7 +8274,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 271.78 43.18 0)
+		(at 335.28 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8211,7 +8284,7 @@
 		(dnp no)
 		(uuid "423177d2-3603-453a-b323-e62840ce1cb3")
 		(property "Reference" "C31"
-			(at 275.59 41.91 0)
+			(at 339.09 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8220,7 +8293,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 275.59 44.45 0)
+			(at 339.09 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8229,7 +8302,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 271.78 43.18 0)
+			(at 335.28 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8238,7 +8311,7 @@
 			)
 		)
 		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA"
-			(at 271.78 43.18 0)
+			(at 335.28 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8247,7 +8320,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 271.78 43.18 0)
+			(at 335.28 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8255,7 +8328,7 @@
 			)
 		)
 		(property "DigiKey_Part_Number" "445-1314-1-ND"
-			(at 271.78 43.18 0)
+			(at 335.28 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8264,7 +8337,7 @@
 			)
 		)
 		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/tdk-corporation/C1608X7R1H104K080AA/513811"
-			(at 271.78 43.18 0)
+			(at 335.28 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8273,7 +8346,7 @@
 			)
 		)
 		(property "Procurement_Status" "Selected - nominal DC-bias screened; final rail and PDN qualification open"
-			(at 271.78 43.18 0)
+			(at 335.28 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8282,7 +8355,7 @@
 			)
 		)
 		(property "Sourcing_Snapshot" "2026-09-05: TDK Production; DigiKey Active, 374087 in stock, 24 weeks; USD 1:0.11, 10:0.06, 100:0.0359."
-			(at 271.78 43.18 0)
+			(at 335.28 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8291,7 +8364,7 @@
 			)
 		)
 		(property "Mouser_URL" ""
-			(at 271.78 43.18 0)
+			(at 335.28 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8300,7 +8373,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "TDK"
-			(at 271.78 43.18 0)
+			(at 335.28 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8309,7 +8382,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA"
-			(at 271.78 43.18 0)
+			(at 335.28 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8318,7 +8391,7 @@
 			)
 		)
 		(property "Selection_Basis" "100 nF +/-10%, 50 V X7R. +3V3_MCU bypass. TDK nominal DC-bias curve: interpolated 99.45 nF at 3.3 V; reference data, not guaranteed minimum. See PWR-001 design/power_decoupling.md."
-			(at 271.78 43.18 0)
+			(at 335.28 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8334,7 +8407,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C31")
 					(unit 1)
 				)
@@ -8476,7 +8549,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C17")
 					(unit 1)
 				)
@@ -8552,7 +8625,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR019")
 					(unit 1)
 				)
@@ -8687,7 +8760,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C109")
 					(unit 1)
 				)
@@ -8733,7 +8806,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Datasheet" "https://www.murata.com/en-us/products/productdata/8796738652190/C02E.pdf"
+		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8742,7 +8815,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Description" "Murata GRM188R61A475KE15D; 4.7uF, +/-10%, 10V X5R, 0603. ADI-recommended LT3042 SET capacitor for MIPI host 1.8V supply."
+		(property "Description" "TDK C1608X7R1H104K080AA; 100nF, +/-10%, 50V X7R, 0603. LT3042 SET ramp capacitor for +1V8_MIPI_HOST."
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8751,7 +8824,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Name" "Murata"
+		(property "Manufacturer_Name" "TDK"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8760,7 +8833,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Manufacturer_Part_Number" "GRM1885C1H104JA01D"
+		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8769,7 +8842,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "DigiKey_Part_Number" "490-10479-1-ND"
+		(property "DigiKey_Part_Number" "445-1314-1-ND"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8778,7 +8851,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/murata-electronics/GRM188R61A475KE15D/4905586"
+		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/tdk-corporation/C1608X7R1H104K080AA/513811"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8787,7 +8860,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Procurement_Status" "In stock; recheck before purchase"
+		(property "Procurement_Status" "Approved - Active, In Stock on DigiKey (BOM consolidated w/ C6, C16-C34)"
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8796,7 +8869,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Sourcing_Snapshot" "2026-09-12 DigiKey Active; 68175 stock; 17wk; USD 0.52/0.316/0.2112 at qty1/10/100. Unreserved snapshot; recheck before purchase. CMS-013."
+		(property "Sourcing_Snapshot" "2026-12-18 DigiKey Active, In Stock: CT 445-1314-1-ND / TR 445-1314-2-ND (374k+ stock)."
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8805,7 +8878,7 @@
 				(font (size 1.27 1.27))
 			)
 		)
-		(property "Selection_Basis" "CMS-013: SET ramp capacitor. Conditional Cmin=94.715nF and I/C=0.001078V/us with 102uA plus 100nA allocation; this is not an instantaneous OUT-slew guarantee. Cold-temperature table and installed startup/leakage qualification: design/camera_storage_interfaces.md."
+		(property "Selection_Basis" "CMS-013: LT3042 SET ramp capacitor, 100nF +/-10% 50V X7R 0603 (TDK C1608X7R1H104K080AA; <1% DC bias loss at 1.8V VSET; tau=1.8ms, t_rise 10-90%=3.96ms). Replaces invalid GRM1885C1H104JA01D / stale 4.7uF 490-10479-1-ND."
 			(at 62.23 240.03 0)
 			(hide yes)
 			(show_name no)
@@ -8822,7 +8895,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C110")
 					(unit 1)
 				)
@@ -8898,7 +8971,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR015")
 					(unit 1)
 				)
@@ -8974,7 +9047,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR010")
 					(unit 1)
 				)
@@ -9050,7 +9123,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR013")
 					(unit 1)
 				)
@@ -9126,7 +9199,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR011")
 					(unit 1)
 				)
@@ -9268,7 +9341,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C30")
 					(unit 1)
 				)
@@ -9277,7 +9350,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 39.37 226.06 0)
+		(at 39.37 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9288,7 +9361,7 @@
 		(fields_autoplaced yes)
 		(uuid "7115de0c-6f2e-4bfe-9e68-e0b8179975b1")
 		(property "Reference" "C108"
-			(at 43.18 224.7899 0)
+			(at 43.18 204.4699 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9297,7 +9370,7 @@
 			)
 		)
 		(property "Value" "22u"
-			(at 43.18 227.3299 0)
+			(at 43.18 207.0099 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9306,7 +9379,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 40.3352 229.87 0)
+			(at 40.3352 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9315,7 +9388,7 @@
 			)
 		)
 		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL32B226MOJNNN.do"
-			(at 39.37 226.06 0)
+			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9324,7 +9397,7 @@
 			)
 		)
 		(property "Description" "Samsung CL32B226MOJNNNE; 22uF, 16V, X7R, +/-20%, 1210. LT3042 MIPI rail bypass; CMS-013 effective-capacitance model and installed qualification apply."
-			(at 39.37 226.06 0)
+			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9333,7 +9406,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "Samsung Electro-Mechanics"
-			(at 39.37 226.06 0)
+			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9342,7 +9415,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "CL32B226MOJNNNE"
-			(at 39.37 226.06 0)
+			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9351,7 +9424,7 @@
 			)
 		)
 		(property "DigiKey_Part_Number" "1276-3395-1-ND"
-			(at 39.37 226.06 0)
+			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9360,7 +9433,7 @@
 			)
 		)
 		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/samsung-electro-mechanics/CL32B226MOJNNNE/3891481"
-			(at 39.37 226.06 0)
+			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9369,7 +9442,7 @@
 			)
 		)
 		(property "Procurement_Status" "Selected; effective capacitance qualification required; footprint deferred"
-			(at 39.37 226.06 0)
+			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9378,7 +9451,7 @@
 			)
 		)
 		(property "Sourcing_Snapshot" "2026-09-12: DigiKey Active; 162494 in stock; USD 1:0.52, 10:0.318, 100:0.2122. Unreserved snapshot; see microsd_power_interface.md."
-			(at 39.37 226.06 0)
+			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9387,7 +9460,7 @@
 			)
 		)
 		(property "Selection_Basis" "CMS-013: LT3042 input/output bypass. Conditional 22uF*0.8*0.85*0.60=8.976uF exceeds 4.7uF; 60% bias retention is an allocation requiring installed verification. See design/camera_storage_interfaces.md."
-			(at 39.37 226.06 0)
+			(at 39.37 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9403,7 +9476,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C108")
 					(unit 1)
 				)
@@ -9545,7 +9618,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C33")
 					(unit 1)
 				)
@@ -9613,7 +9686,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR0210")
 					(unit 1)
 				)
@@ -9689,7 +9762,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR016")
 					(unit 1)
 				)
@@ -10725,7 +10798,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "U1")
 					(unit 12)
 				)
@@ -10793,7 +10866,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR0209")
 					(unit 1)
 				)
@@ -10945,7 +11018,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "R94")
 					(unit 1)
 				)
@@ -10974,12 +11047,13 @@
 			)
 		)
 		(property "Value" "+3V3_MCU"
-			(at 95.250 216.154 0)
+			(at 95.25 215.392 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
-				(font (size 1.27 1.27))
-				(justify left)
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(property "Footprint" ""
@@ -11014,7 +11088,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR0212")
 					(unit 1)
 				)
@@ -11156,7 +11230,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C23")
 					(unit 1)
 				)
@@ -11177,21 +11251,25 @@
 		(fields_autoplaced yes)
 		(uuid "a8a9d004-180b-4143-8610-fa07e2ad90ed")
 		(property "Reference" "R95"
-			(at 46.99 238.7599 0)
+			(at 52.07 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
-				(font (size 1.27 1.27))
-				(justify right)
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(property "Value" "18k"
-			(at 46.99 241.2999 0)
+			(at 52.07 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
-				(font (size 1.27 1.27))
-				(justify right)
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -11310,7 +11388,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "R95")
 					(unit 1)
 				)
@@ -12346,7 +12424,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "U1")
 					(unit 10)
 				)
@@ -12414,7 +12492,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR0214")
 					(unit 1)
 				)
@@ -12482,7 +12560,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR0215")
 					(unit 1)
 				)
@@ -12491,7 +12569,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 49.53 210.82 0)
+		(at 52.07 198.12 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12502,7 +12580,7 @@
 		(fields_autoplaced yes)
 		(uuid "bd646ee8-b7db-48cf-b766-0a5da4e0209c")
 		(property "Reference" "#PWR0211"
-			(at 49.53 214.63 0)
+			(at 52.07 201.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12511,7 +12589,7 @@
 			)
 		)
 		(property "Value" "+3V3_MCU"
-			(at 49.53 205.74 0)
+			(at 52.07 193.04 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12519,7 +12597,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 49.53 210.82 0)
+			(at 52.07 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12528,7 +12606,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 49.53 210.82 0)
+			(at 52.07 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12537,7 +12615,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 49.53 210.82 0)
+			(at 52.07 198.12 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12550,7 +12628,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR0211")
 					(unit 1)
 				)
@@ -12692,7 +12770,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C18")
 					(unit 1)
 				)
@@ -12834,7 +12912,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C26")
 					(unit 1)
 				)
@@ -12843,7 +12921,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 185.42 81.28 0)
+		(at 198.12 81.28 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12853,7 +12931,7 @@
 		(dnp no)
 		(uuid "ca3842cd-ff66-4da1-bd74-a11053b7fac1")
 		(property "Reference" "C21"
-			(at 189.23 80.01 0)
+			(at 201.93 80.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12862,7 +12940,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 189.23 82.55 0)
+			(at 201.93 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12871,7 +12949,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 185.42 81.28 0)
+			(at 198.12 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12880,7 +12958,7 @@
 			)
 		)
 		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA"
-			(at 185.42 81.28 0)
+			(at 198.12 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12889,7 +12967,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 185.42 81.28 0)
+			(at 198.12 81.28 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12897,7 +12975,7 @@
 			)
 		)
 		(property "DigiKey_Part_Number" "445-1314-1-ND"
-			(at 185.42 81.28 0)
+			(at 198.12 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12906,7 +12984,7 @@
 			)
 		)
 		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/tdk-corporation/C1608X7R1H104K080AA/513811"
-			(at 185.42 81.28 0)
+			(at 198.12 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12915,7 +12993,7 @@
 			)
 		)
 		(property "Procurement_Status" "Selected - nominal DC-bias screened; final rail and PDN qualification open"
-			(at 185.42 81.28 0)
+			(at 198.12 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12924,7 +13002,7 @@
 			)
 		)
 		(property "Sourcing_Snapshot" "2026-09-05: TDK Production; DigiKey Active, 374087 in stock, 24 weeks; USD 1:0.11, 10:0.06, 100:0.0359."
-			(at 185.42 81.28 0)
+			(at 198.12 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12933,7 +13011,7 @@
 			)
 		)
 		(property "Mouser_URL" ""
-			(at 185.42 81.28 0)
+			(at 198.12 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12942,7 +13020,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "TDK"
-			(at 185.42 81.28 0)
+			(at 198.12 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12951,7 +13029,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA"
-			(at 185.42 81.28 0)
+			(at 198.12 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12960,7 +13038,7 @@
 			)
 		)
 		(property "Selection_Basis" "100 nF +/-10%, 50 V X7R. +3V3_MCU bypass. TDK nominal DC-bias curve: interpolated 99.45 nF at 3.3 V; reference data, not guaranteed minimum. See PWR-001 design/power_decoupling.md."
-			(at 185.42 81.28 0)
+			(at 198.12 81.28 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12976,7 +13054,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C21")
 					(unit 1)
 				)
@@ -13118,7 +13196,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C27")
 					(unit 1)
 				)
@@ -13269,7 +13347,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "U23")
 					(unit 1)
 				)
@@ -13278,7 +13356,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 271.78 54.61 0)
+		(at 335.28 54.61 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13288,7 +13366,7 @@
 		(dnp no)
 		(uuid "d0ad5642-4520-47a9-a225-dbef6a22d659")
 		(property "Reference" "#PWR017"
-			(at 271.78 60.96 0)
+			(at 335.28 60.96 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13297,7 +13375,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 271.78 58.42 0)
+			(at 335.28 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13305,7 +13383,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 271.78 54.61 0)
+			(at 335.28 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13314,7 +13392,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 271.78 54.61 0)
+			(at 335.28 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13323,7 +13401,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 271.78 54.61 0)
+			(at 335.28 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13332,7 +13410,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 271.78 54.61 0)
+			(at 335.28 54.61 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13345,7 +13423,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR017")
 					(unit 1)
 				)
@@ -13354,7 +13432,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 218.44 43.18 0)
+		(at 243.84 43.18 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13364,7 +13442,7 @@
 		(dnp no)
 		(uuid "da57cb57-3157-46f9-93bb-3c7c2a2cdb76")
 		(property "Reference" "C24"
-			(at 222.25 41.91 0)
+			(at 247.65 41.91 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13373,7 +13451,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 222.25 44.45 0)
+			(at 247.65 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13382,7 +13460,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 218.44 43.18 0)
+			(at 243.84 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13391,7 +13469,7 @@
 			)
 		)
 		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C1608X7R1H104K080AA"
-			(at 218.44 43.18 0)
+			(at 243.84 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13400,7 +13478,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 218.44 43.18 0)
+			(at 243.84 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13408,7 +13486,7 @@
 			)
 		)
 		(property "DigiKey_Part_Number" "445-1314-1-ND"
-			(at 218.44 43.18 0)
+			(at 243.84 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13417,7 +13495,7 @@
 			)
 		)
 		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/tdk-corporation/C1608X7R1H104K080AA/513811"
-			(at 218.44 43.18 0)
+			(at 243.84 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13426,7 +13504,7 @@
 			)
 		)
 		(property "Procurement_Status" "Selected - nominal DC-bias screened; final rail and PDN qualification open"
-			(at 218.44 43.18 0)
+			(at 243.84 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13435,7 +13513,7 @@
 			)
 		)
 		(property "Sourcing_Snapshot" "2026-09-05: TDK Production; DigiKey Active, 374087 in stock, 24 weeks; USD 1:0.11, 10:0.06, 100:0.0359."
-			(at 218.44 43.18 0)
+			(at 243.84 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13444,7 +13522,7 @@
 			)
 		)
 		(property "Mouser_URL" ""
-			(at 218.44 43.18 0)
+			(at 243.84 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13453,7 +13531,7 @@
 			)
 		)
 		(property "Manufacturer_Name" "TDK"
-			(at 218.44 43.18 0)
+			(at 243.84 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13462,7 +13540,7 @@
 			)
 		)
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA"
-			(at 218.44 43.18 0)
+			(at 243.84 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13471,7 +13549,7 @@
 			)
 		)
 		(property "Selection_Basis" "100 nF +/-10%, 50 V X7R. +3V3_MCU bypass. TDK nominal DC-bias curve: interpolated 99.45 nF at 3.3 V; reference data, not guaranteed minimum. See PWR-001 design/power_decoupling.md."
-			(at 218.44 43.18 0)
+			(at 243.84 43.18 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13487,7 +13565,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C24")
 					(unit 1)
 				)
@@ -13629,7 +13707,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C22")
 					(unit 1)
 				)
@@ -13771,7 +13849,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C16")
 					(unit 1)
 				)
@@ -13847,7 +13925,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR09")
 					(unit 1)
 				)
@@ -13989,7 +14067,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "C34")
 					(unit 1)
 				)
@@ -13998,7 +14076,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 271.78 92.71 0)
+		(at 335.28 92.71 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14008,7 +14086,7 @@
 		(dnp no)
 		(uuid "edda9713-77ec-4529-82d5-f6abeadac462")
 		(property "Reference" "#PWR018"
-			(at 271.78 99.06 0)
+			(at 335.28 99.06 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14017,7 +14095,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 271.78 96.52 0)
+			(at 335.28 96.52 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14025,7 +14103,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 271.78 92.71 0)
+			(at 335.28 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14034,7 +14112,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 271.78 92.71 0)
+			(at 335.28 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14043,7 +14121,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 271.78 92.71 0)
+			(at 335.28 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14052,7 +14130,7 @@
 			)
 		)
 		(property "ki_keywords" "global power"
-			(at 271.78 92.71 0)
+			(at 335.28 92.71 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14065,7 +14143,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR018")
 					(unit 1)
 				)
@@ -14141,7 +14219,7 @@
 		)
 		(instances
 			(project "ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
 					(reference "#PWR012")
 					(unit 1)
 				)
@@ -14166,7 +14244,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3245a2bd-7da0-4ee9-a122-99200b3b57b5")
-		(property "Reference" "#PWR0903"
+		(property "Reference" "#PWR0921"
 			(at 33.020 46.990 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14308,12 +14386,12 @@
 		(stroke (width 0) (type default))
 		(uuid "5737b2b4-19cb-5329-91b2-37ce9f3b7a30")
 	)
-	(junction (at 31.75 220.98) (diameter 0) (color 0 0 0 0) (uuid "13603d5a-1915-56b3-b6c1-8d9bfec5f81c"))
+	(junction (at 35.56 220.98) (diameter 0) (color 0 0 0 0) (uuid "13603d5a-1915-56b3-b6c1-8d9bfec5f81c"))
 	(global_label "CAM_PWR_EN"
 		(shape input)
 		(at 27.94 220.98 180)
 		(fields_autoplaced yes)
-		(effects (font (size 1.016 1.016)) (justify right))
+		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "6a7ab509-d43d-5339-a87d-2b215da1e3c8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 27.94 220.98 0)
@@ -14322,37 +14400,481 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 31.75 224.79 0)
+		(at 35.56 224.79 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "c5acd21c-9d9e-5199-9683-aa74fba6d9d3")
-		(property "Reference" "R388" (at 29.21 223.52 0) (effects (font (size 1.016 1.016)) (justify right)))
-		(property "Value" "100k" (at 29.21 226.06 0) (effects (font (size 1.016 1.016)) (justify right)))
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 31.75 224.79 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "https://www.yageo.com/" (at 31.75 224.79 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Name" "YAGEO" (at 31.75 224.79 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "RC0603FR-07100KL" (at 31.75 224.79 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Reference" "R388"
+			(at 38.1 223.52 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "100k"
+			(at 38.1 226.06 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 35.56 224.79 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.yageo.com/" (at 35.56 224.79 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "YAGEO" (at 35.56 224.79 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-07100KL" (at 35.56 224.79 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "a8e956ba-7b99-5aec-bdb5-53545cc9b628"))
 		(pin "2" (uuid "28127f4d-22ea-58f4-af81-2b831926b49f"))
-		(instances (project "ereader_rev1" (path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413" (reference "R388") (unit 1))))
+		(instances (project "ereader_rev1" (path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b" (reference "R388") (unit 1))))
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 31.75 228.60 0)
+		(at 35.56 228.6 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "0344fd27-c0f1-5b22-988f-1ce687efd35d")
-		(property "Reference" "#PWR0905" (at 31.75 228.60 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "GND" (at 31.75 224.79 0) (effects (font (size 1.016 1.016))))
-		(property "Footprint" "" (at 31.75 228.60 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 31.75 228.60 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Reference" "#PWR0905" (at 35.56 228.6 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND"
+			(at 35.56 233.68 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "" (at 35.56 228.6 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 35.56 228.6 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(pin "1" (uuid "9b016555-12db-5546-a885-0defe9e38aea"))
-		(instances (project "ereader_rev1" (path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/fa5f4067-b129-4b01-a2ba-614d12811413" (reference "#PWR0905") (unit 1))))
+		(instances (project "ereader_rev1" (path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b" (reference "#PWR0905") (unit 1))))
+	)
+	(wire
+		(pts
+			(xy 113.03 210.82) (xy 121.92 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8fbbc240-37f5-5853-b6be-18a09d97ebf5")
+	)
+	(wire
+		(pts
+			(xy 121.92 210.82) (xy 130.81 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "589d3950-5d48-5baa-ad27-a778fabc3a7f")
+	)
+	(wire
+		(pts
+			(xy 121.92 209.55) (xy 121.92 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b259dca7-9d7c-53d3-9640-65d2f9e56607")
+	)
+	(junction
+		(at 121.92 210.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2f5beeea-68ea-5749-8580-daac23255542")
+	)
+	(wire
+		(pts
+			(xy 335.28 167.64) (xy 355.60 167.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b543b52-14a1-5798-a290-4a30f6ebc07d")
+	)
+	(junction
+		(at 335.28 167.64)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "d385736d-578e-5f12-99e1-2edfcd858e72")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 355.60 167.64 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "4521c62f-bf65-5a08-9b92-899bbff79ceb")
+		(property "Reference" "TP5"
+			(at 357.632 163.322 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+3V3_MCU"
+			(at 357.632 165.862 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 355.60 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 355.60 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Generic"
+			(at 355.60 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "TP_D1.5MM"
+			(at 355.60 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ccf473b5-aab0-54da-9543-eccf714f07cb")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
+					(reference "TP5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 355.60 179.07 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ac858ced-b061-53cd-a66b-87f3e0497ec9")
+		(property "Reference" "#PWR0922"
+			(at 355.60 179.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+1V8_MIPI_HOST"
+			(at 355.60 175.514 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 355.60 179.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 355.60 179.07 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "12e65573-0a29-5a94-ac3b-c41dbb102ea8")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
+					(reference "#PWR0922")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 355.60 179.07) (xy 355.60 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa77ce5b-b899-5338-ad77-16e91e4f51e2")
+	)
+	(wire
+		(pts
+			(xy 355.60 185.42) (xy 365.76 185.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4953906-6fd5-58fc-b22b-6b816e065492")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 365.76 185.42 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "2f6a8e9e-1ad2-5ef6-a341-753fd4f41522")
+		(property "Reference" "TP6"
+			(at 367.792 181.102 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "+1V8_MIPI_HOST"
+			(at 367.792 183.642 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 365.76 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 365.76 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Generic"
+			(at 365.76 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "TP_D1.5MM"
+			(at 365.76 185.42 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b09d6d72-4dea-54c9-8bc7-3136fe1d683b")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
+					(reference "TP6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 355.60 196.85 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "1e4905b9-581c-5aeb-b8bc-75cb83ddb722")
+		(property "Reference" "TP7"
+			(at 357.632 192.532 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "GND"
+			(at 357.632 195.072 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 355.60 196.85 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 355.60 196.85 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Name" "Generic"
+			(at 355.60 196.85 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer_Part_Number" "TP_D1.5MM"
+			(at 355.60 196.85 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ea319eeb-bf75-56fe-b928-bd799fdc007f")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
+					(reference "TP7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 355.60 196.85) (xy 355.60 201.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7290e08-b9f1-50e4-b795-8e103ac2bd1d")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 355.60 201.93 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bff200aa-ff12-5060-95c7-ae18a259489d")
+		(property "Reference" "#PWR0923"
+			(at 355.60 201.93 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 355.60 205.740 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 355.60 201.93 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 355.60 201.93 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5bf9fdeb-8522-5b67-b0e8-a688fd5edae5")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
+					(reference "#PWR0923")
+					(unit 1)
+				)
+			)
+		)
+	)
+			(text "TP5 (+3V3_MCU): 3.30V nom (3.20-3.45V)\nTP6 (+1V8_MIPI_HOST): 1.80V (CAM_PWR_EN=1), 0V off\nTP7 (GND): 0V local return"
+		(exclude_from_sim no)
+		(at 347.98 151.13 0)
+		(effects
+			(font
+				(size 1.016 1.016)
+			)
+			(justify left top)
+		)
+		(uuid "02398ea8-506c-5d68-94ec-8aeebd27501e")
 	)
 )

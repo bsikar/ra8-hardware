@@ -243,7 +243,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": "0.3 DRAFT"
+      "sch_revision": "1.1"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -476,7 +476,7 @@
       "similar_labels": "warning",
       "similar_power": "warning",
       "simulation_model_issue": "ignore",
-      "single_global_label": "ignore",
+      "single_global_label": "warning",
       "stacked_pin_name": "warning",
       "unannotated": "error",
       "unconnected_wire_endpoint": "warning",
@@ -653,6 +653,38 @@
         "pattern": "*EPD_VSL*"
       },
       {
+        "netclass": "EPD_HV",
+        "pattern": "*VB_16V*"
+      },
+      {
+        "netclass": "EPD_HV",
+        "pattern": "*VB_SW*"
+      },
+      {
+        "netclass": "EPD_HV",
+        "pattern": "*VN_N16V*"
+      },
+      {
+        "netclass": "EPD_HV",
+        "pattern": "*VN_SW*"
+      },
+      {
+        "netclass": "EPD_HV",
+        "pattern": "*VDDH_*"
+      },
+      {
+        "netclass": "EPD_HV",
+        "pattern": "*VEE_*"
+      },
+      {
+        "netclass": "EPD_HV",
+        "pattern": "*FL_COOL_P*"
+      },
+      {
+        "netclass": "EPD_HV",
+        "pattern": "*FL_WARM_P*"
+      },
+      {
         "netclass": "PWR",
         "pattern": "GND"
       },
@@ -746,43 +778,43 @@
       },
       {
         "netclass": "BGA_ESCAPE",
-        "pattern": "/External 128 MiB Octal NOR Flash/NOR_CK"
+        "pattern": "/External 64 MiB Octal NOR Flash/NOR_CK"
       },
       {
         "netclass": "BGA_ESCAPE",
-        "pattern": "/External 128 MiB Octal NOR Flash/NOR_DQ0"
+        "pattern": "/External 64 MiB Octal NOR Flash/NOR_DQ0"
       },
       {
         "netclass": "BGA_ESCAPE",
-        "pattern": "/External 128 MiB Octal NOR Flash/NOR_DQ1"
+        "pattern": "/External 64 MiB Octal NOR Flash/NOR_DQ1"
       },
       {
         "netclass": "BGA_ESCAPE",
-        "pattern": "/External 128 MiB Octal NOR Flash/NOR_DQ2"
+        "pattern": "/External 64 MiB Octal NOR Flash/NOR_DQ2"
       },
       {
         "netclass": "BGA_ESCAPE",
-        "pattern": "/External 128 MiB Octal NOR Flash/NOR_DQ3"
+        "pattern": "/External 64 MiB Octal NOR Flash/NOR_DQ3"
       },
       {
         "netclass": "BGA_ESCAPE",
-        "pattern": "/External 128 MiB Octal NOR Flash/NOR_DQ4"
+        "pattern": "/External 64 MiB Octal NOR Flash/NOR_DQ4"
       },
       {
         "netclass": "BGA_ESCAPE",
-        "pattern": "/External 128 MiB Octal NOR Flash/NOR_DQ5"
+        "pattern": "/External 64 MiB Octal NOR Flash/NOR_DQ5"
       },
       {
         "netclass": "BGA_ESCAPE",
-        "pattern": "/External 128 MiB Octal NOR Flash/NOR_DQ6"
+        "pattern": "/External 64 MiB Octal NOR Flash/NOR_DQ6"
       },
       {
         "netclass": "BGA_ESCAPE",
-        "pattern": "/External 128 MiB Octal NOR Flash/NOR_DQ7"
+        "pattern": "/External 64 MiB Octal NOR Flash/NOR_DQ7"
       },
       {
         "netclass": "BGA_ESCAPE",
-        "pattern": "/External 128 MiB Octal NOR Flash/NOR_DS"
+        "pattern": "/External 64 MiB Octal NOR Flash/NOR_DS"
       },
       {
         "netclass": "BGA_ESCAPE",
@@ -1800,60 +1832,92 @@
       "ereader_rev1"
     ],
     [
-      "33c39500-46ef-4bfe-91bb-bf0f803ca6e5",
-      "RA8P1 IO allocation"
-    ],
-    [
-      "959e090e-e670-4625-b284-7df7298868e8",
+      "54d783e1-4b99-4022-8488-16692793f6ae",
       "RA8P1 internal core regulator"
     ],
     [
-      "fa5f4067-b129-4b01-a2ba-614d12811413",
-      "RA8P1 IO and analog supplies"
+      "198cc37d-6c5c-468c-9fd6-b5d3ced7957b",
+      "RA8P1 I/O and analog supplies"
     ],
     [
-      "29d11a66-d141-4e93-8408-b9f3c692a4bc",
+      "6dce6b5a-c81c-4dc3-ac97-61fe42b6daf0",
       "RA8P1 clocks, reset and debug"
     ],
     [
-      "9b84c337-6879-4714-899e-3993bcc30b88",
-      "ESP32-C6 radio"
+      "d7bc3faf-d3e9-4239-859b-3950f24bf571",
+      "RA8P1 IO allocation"
     ],
     [
-      "b061757d-547c-4864-baf0-6ef9e16e1a8a",
-      "Power button and source control"
+      "bdd9e120-c294-4af7-af9d-22e9276b8118",
+      "External 64 MiB 16-bit SDRAM"
     ],
     [
-      "271b8555-8f60-4788-b897-ce1f320a6eb6",
-      "Page and volume buttons"
+      "a609cdd1-f97d-4f5e-9a0e-7ded243f5c99",
+      "External 64 MiB Octal NOR Flash"
     ],
     [
-      "19124216-d47e-4431-bd15-7eeda34acc7b",
-      "Main 3V3 digital supply"
+      "d692980d-88f9-4247-a793-922025c8647f",
+      "Removable microSD Storage"
     ],
     [
-      "80804c03-d2be-4fa8-acf9-a14fac82df14",
-      "64 MiB SDRAM"
+      "d210a06e-943e-451c-b275-d537489a4069",
+      "USB-C PD 3.1, Wet-Port & USB Hub"
     ],
     [
-      "23859413-ab36-480e-aeef-d0e8a227b709",
-      "128 MiB Octal NOR"
+      "89ce909c-24d1-4f81-aba1-363984ed465b",
+      "2S LiPo Pack, Gauge & Charger"
     ],
     [
-      "56afd4f3-07e7-49f9-a338-a5473efb7ed6",
-      "microSD removable storage"
+      "5fc3c792-8629-44ea-83c9-fa4b1867195b",
+      "2S Main 3.3V / 1.8V / 5.0V Supplies"
     ],
     [
-      "7d952ccb-a30d-45e8-8e9c-d5f216640cd3",
-      "Pcam 5C camera"
+      "f963c3e1-4bf0-4772-8611-f72fa334a059",
+      "Power Button & TPS3700 UVLO"
     ],
     [
-      "d59ec418-2c7b-439f-857e-b8ddd452e261",
-      "Orientation sensor"
+      "c1eb9dc0-61da-4ac8-ac77-0164861b11c4",
+      "Direct-Drive EPD & TPS651851"
     ],
     [
-      "ea4141e8-6d62-4e1f-95c0-8a93ddf9070a",
-      "Headphone audio"
+      "5b62e3e7-7e8c-4c30-bf92-751b77e82f7e",
+      "Capacitive Touch & Frontlight"
+    ],
+    [
+      "baa62e99-01c2-4f28-a82b-7a2ba31134c7",
+      "ESP32-C6 Wi-Fi 6 / BLE Radio"
+    ],
+    [
+      "ae3a48cf-d759-412f-a6bb-486d2e0826e9",
+      "Rear Camera (RPi IMX708) & Flash"
+    ],
+    [
+      "dbe0da87-bd51-4317-8829-d03d5996934f",
+      "Physical Controls & Switches"
+    ],
+    [
+      "e1607c56-5716-4c63-a6ff-c35ec0c377a0",
+      "Motion, ALS & Hall Cover Sensors"
+    ],
+    [
+      "a9f8fb6d-b4db-4be5-808f-a1c4989d9d4d",
+      "Digital Audio Front-End (XU316 & BT)"
+    ],
+    [
+      "07e99d46-c365-4455-a42c-2c604e3d7a39",
+      "ES9039Q2M DAC, I/V LPF & Quiet Rails"
+    ],
+    [
+      "affa1310-46cd-41d7-a639-9b0fef6816cf",
+      "Headphone Power & Amplifiers"
+    ],
+    [
+      "e8a7f6c2-5b4d-4e91-8c3a-7f1d9b2e6a22",
+      "Headphone Guard, Jacks & Audio ADC"
+    ],
+    [
+      "e8fe1831-5bcc-5b92-8581-76660a4f1144",
+      "USB-C Port B, Dual OTG & Crossbar"
     ]
   ],
   "text_variables": {},

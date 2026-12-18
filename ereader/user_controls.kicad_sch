@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "User Controls: 4 Page/Vol + Power + Photo")
-		(date "2026-12-15")
-		(rev "1.0-P3")
+		(date "2026-12-18")
+		(rev "1.1")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
@@ -307,49 +307,49 @@
 			(embedded_fonts no)
 		)
 		(symbol "Peripherals:ESD441DPYR"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D" (at 0 6.35 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-			(property "Value" "ESD441DPYR" (at 0 3.81 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-			(property "Footprint" "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm" (at 0 -5.08 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd441.pdf" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Description" "TI ESD441DPYR +/-30kV unidirectional ESD protection diode, DPY/SOD-882" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Manufacturer_Name" "Texas Instruments" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Manufacturer_Part_Number" "ESD441DPYR" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(symbol "ESD441DPYR_0_1"
-				(polyline (pts (xy -1.27 1.27) (xy 1.27 0) (xy -1.27 -1.27) (xy -1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
-				(polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
-			)
-			(symbol "ESD441DPYR_1_1"
-				(pin passive line
-					(at -5.08 0.00 0)
-					(length 3.81)
-					(name "IO"
-						(effects (font (size 1.27 1.27)))
+				(pin_names
+					(offset 1.016)
+					(hide yes)
+				)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "D" (at 0 6.35 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+				(property "Value" "ESD441DPYR" (at 0 3.81 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+				(property "Footprint" "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm" (at 0 -5.08 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd441.pdf" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Description" "TI ESD441DPYR +/-30kV unidirectional ESD protection diode, DPY/SOD-882" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Manufacturer_Name" "Texas Instruments" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Manufacturer_Part_Number" "ESD441DPYR" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(symbol "ESD441DPYR_0_1"
+					(polyline (pts (xy -1.27 1.27) (xy 1.27 0) (xy -1.27 -1.27) (xy -1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
+					(polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
+				)
+				(symbol "ESD441DPYR_1_1"
+					(pin passive line
+						(at -5.08 0.00 0)
+						(length 3.81)
+						(name "IO"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "1"
+							(effects (font (size 1.27 1.27)))
+						)
 					)
-					(number "1"
-						(effects (font (size 1.27 1.27)))
+					(pin passive line
+						(at 5.08 0.00 180)
+						(length 3.81)
+						(name "GND"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "2"
+							(effects (font (size 1.27 1.27)))
+						)
 					)
 				)
-				(pin passive line
-					(at 5.08 0.00 180)
-					(length 3.81)
-					(name "GND"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "2"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
 			)
-		)
 		(symbol "Switch:SW_Push"
 			(pin_numbers
 				(hide yes)
@@ -884,7 +884,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "RA8HW-89: USER CONTROLS — 6 TACTILE SWITCHES + RC DEBOUNCE + ESD441DPYR PROTECTION"
+	(text "RA8HW-89A: USER CONTROLS — 6 TACTILE SWITCHES + RC DEBOUNCE + ESD441DPYR PROTECTION"
 		(exclude_from_sim no)
 		(at 20.3200 20.3200 0)
 		(effects (font (size 2.0 2.0) (bold yes)) (justify left top))
@@ -924,6 +924,14 @@
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/ATK0000/ATK0000C406.pdf" (at 66.0400 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Panasonic Electronic Components" (at 66.0400 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "EVQP7A01P" (at 66.0400 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "SW300")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -938,6 +946,14 @@
 		(property "Value" "GND" (at 55.8800 125.7300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 55.8800 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 55.8800 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3400")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 60.9600 121.9200) (xy 55.8800 121.9200))
@@ -959,6 +975,14 @@
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd441.pdf" (at 76.2000 132.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 76.2000 132.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "ESD441DPYR" (at 76.2000 132.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "D307")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 71.1200 121.9200) (xy 76.2000 121.9200))
@@ -994,6 +1018,14 @@
 		(property "Value" "GND" (at 76.2000 140.9700 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 76.2000 137.1600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 76.2000 137.1600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3401")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -1010,6 +1042,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 82.5500 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 82.5500 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-071KL" (at 82.5500 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "R350")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 86.3600 121.9200) (xy 91.4400 121.9200))
@@ -1059,6 +1099,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 91.4400 118.1100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 91.4400 118.1100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL" (at 91.4400 118.1100 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "R351")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -1073,6 +1121,14 @@
 		(property "Value" "+3V3_MCU" (at 91.4400 110.4900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 91.4400 114.3000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 91.4400 114.3000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3402")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -1089,6 +1145,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 101.6000 125.7300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 101.6000 125.7300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA" (at 101.6000 125.7300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "C353")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1103,6 +1167,14 @@
 		(property "Value" "GND" (at 101.6000 133.3500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 101.6000 129.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 101.6000 129.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3403")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(rectangle
 		(start 167.6400 86.3600)
@@ -1132,6 +1204,14 @@
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/ATK0000/ATK0000C406.pdf" (at 193.0400 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Panasonic Electronic Components" (at 193.0400 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "EVQP7A01P" (at 193.0400 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "SW301")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1146,6 +1226,14 @@
 		(property "Value" "GND" (at 182.8800 125.7300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 182.8800 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 182.8800 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3404")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 187.9600 121.9200) (xy 182.8800 121.9200))
@@ -1167,6 +1255,14 @@
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd441.pdf" (at 203.2000 132.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 203.2000 132.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "ESD441DPYR" (at 203.2000 132.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "D308")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 198.1200 121.9200) (xy 203.2000 121.9200))
@@ -1202,6 +1298,14 @@
 		(property "Value" "GND" (at 203.2000 140.9700 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 203.2000 137.1600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 203.2000 137.1600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3405")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -1218,6 +1322,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 209.5500 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 209.5500 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-071KL" (at 209.5500 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "R352")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 213.3600 121.9200) (xy 218.4400 121.9200))
@@ -1267,6 +1379,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 218.4400 118.1100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 218.4400 118.1100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL" (at 218.4400 118.1100 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "R353")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -1281,6 +1401,14 @@
 		(property "Value" "+3V3_MCU" (at 218.4400 110.4900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 218.4400 114.3000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 218.4400 114.3000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3406")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -1297,6 +1425,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 228.6000 125.7300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 228.6000 125.7300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA" (at 228.6000 125.7300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "C354")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1311,6 +1447,14 @@
 		(property "Value" "GND" (at 228.6000 133.3500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 228.6000 129.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 228.6000 129.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3407")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(rectangle
 		(start 40.6400 172.7200)
@@ -1340,6 +1484,14 @@
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/ATK0000/ATK0000C406.pdf" (at 66.0400 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Panasonic Electronic Components" (at 66.0400 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "EVQP7A01P" (at 66.0400 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "SW302")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1354,6 +1506,14 @@
 		(property "Value" "GND" (at 55.8800 212.0900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 55.8800 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 55.8800 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3408")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 60.9600 208.2800) (xy 55.8800 208.2800))
@@ -1375,6 +1535,14 @@
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd441.pdf" (at 76.2000 218.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 76.2000 218.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "ESD441DPYR" (at 76.2000 218.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "D309")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 71.1200 208.2800) (xy 76.2000 208.2800))
@@ -1410,6 +1578,14 @@
 		(property "Value" "GND" (at 76.2000 227.3300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 76.2000 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 76.2000 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3409")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -1426,6 +1602,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 82.5500 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 82.5500 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-071KL" (at 82.5500 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "R354")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 86.3600 208.2800) (xy 91.4400 208.2800))
@@ -1475,6 +1659,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 91.4400 204.4700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 91.4400 204.4700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL" (at 91.4400 204.4700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "R355")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -1489,6 +1681,14 @@
 		(property "Value" "+3V3_MCU" (at 91.4400 196.8500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 91.4400 200.6600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 91.4400 200.6600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3410")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -1505,6 +1705,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 101.6000 212.0900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 101.6000 212.0900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA" (at 101.6000 212.0900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "C355")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1519,6 +1727,14 @@
 		(property "Value" "GND" (at 101.6000 219.7100 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 101.6000 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 101.6000 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3411")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(rectangle
 		(start 167.6400 172.7200)
@@ -1548,6 +1764,14 @@
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/ATK0000/ATK0000C406.pdf" (at 193.0400 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Panasonic Electronic Components" (at 193.0400 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "EVQP7A01P" (at 193.0400 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "SW303")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1562,6 +1786,14 @@
 		(property "Value" "GND" (at 182.8800 212.0900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 182.8800 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 182.8800 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3412")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 187.9600 208.2800) (xy 182.8800 208.2800))
@@ -1583,6 +1815,14 @@
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd441.pdf" (at 203.2000 218.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 203.2000 218.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "ESD441DPYR" (at 203.2000 218.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "D310")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 198.1200 208.2800) (xy 203.2000 208.2800))
@@ -1618,6 +1858,14 @@
 		(property "Value" "GND" (at 203.2000 227.3300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 203.2000 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 203.2000 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3413")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -1634,6 +1882,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 209.5500 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 209.5500 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-071KL" (at 209.5500 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "R356")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 213.3600 208.2800) (xy 218.4400 208.2800))
@@ -1683,6 +1939,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 218.4400 204.4700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 218.4400 204.4700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL" (at 218.4400 204.4700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "R357")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -1697,6 +1961,14 @@
 		(property "Value" "+3V3_MCU" (at 218.4400 196.8500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 218.4400 200.6600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 218.4400 200.6600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3414")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -1713,6 +1985,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 228.6000 212.0900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 228.6000 212.0900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA" (at 228.6000 212.0900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "C356")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1727,6 +2007,14 @@
 		(property "Value" "GND" (at 228.6000 219.7100 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 228.6000 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 228.6000 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3415")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(rectangle
 		(start 294.6400 86.3600)
@@ -1756,6 +2044,14 @@
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/ATK0000/ATK0000C406.pdf" (at 320.0400 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Panasonic Electronic Components" (at 320.0400 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "EVQP7A01P" (at 320.0400 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "SW304")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1770,6 +2066,14 @@
 		(property "Value" "GND" (at 309.8800 125.7300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 309.8800 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 309.8800 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3416")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 314.9600 121.9200) (xy 309.8800 121.9200))
@@ -1791,6 +2095,14 @@
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd441.pdf" (at 330.2000 132.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 330.2000 132.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "ESD441DPYR" (at 330.2000 132.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "D311")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 325.1200 121.9200) (xy 330.2000 121.9200))
@@ -1826,6 +2138,14 @@
 		(property "Value" "GND" (at 330.2000 140.9700 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 330.2000 137.1600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 330.2000 137.1600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3417")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -1842,6 +2162,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 336.5500 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 336.5500 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-071KL" (at 336.5500 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "R358")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 340.3600 121.9200) (xy 355.6000 121.9200))
@@ -1880,6 +2208,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 355.6000 125.7300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 355.6000 125.7300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA" (at 355.6000 125.7300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "C357")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1894,6 +2230,14 @@
 		(property "Value" "GND" (at 355.6000 133.3500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 355.6000 129.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 355.6000 129.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3419")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(rectangle
 		(start 294.6400 172.7200)
@@ -1928,6 +2272,14 @@
 		(property "Datasheet" "https://industrial.panasonic.com/cdbs/www-data/pdf/ATK0000/ATK0000C406.pdf" (at 320.0400 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Panasonic Electronic Components" (at 320.0400 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "EVQP7A01P" (at 320.0400 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "SW305")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -1942,6 +2294,14 @@
 		(property "Value" "GND" (at 309.8800 212.0900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 309.8800 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 309.8800 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3420")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 314.9600 208.2800) (xy 309.8800 208.2800))
@@ -1963,6 +2323,14 @@
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd441.pdf" (at 330.2000 218.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 330.2000 218.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "ESD441DPYR" (at 330.2000 218.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "D313")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 325.1200 208.2800) (xy 330.2000 208.2800))
@@ -1998,6 +2366,14 @@
 		(property "Value" "GND" (at 330.2000 227.3300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 330.2000 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 330.2000 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3421")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2014,6 +2390,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 336.5500 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 336.5500 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-071KL" (at 336.5500 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "R375")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 340.3600 208.2800) (xy 345.4400 208.2800))
@@ -2063,6 +2447,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 345.4400 204.4700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 345.4400 204.4700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL" (at 345.4400 204.4700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "R376")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2077,6 +2469,14 @@
 		(property "Value" "+3V3_MCU" (at 345.4400 196.8500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 345.4400 200.6600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 345.4400 200.6600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3422")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2093,6 +2493,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 355.6000 212.0900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 355.6000 212.0900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1608X7R1H104K080AA" (at 355.6000 212.0900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "C368")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2107,5 +2515,13 @@
 		(property "Value" "GND" (at 355.6000 219.7100 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 355.6000 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 355.6000 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f"
+					(reference "#PWR3423")
+					(unit 1)
+				)
+			)
+		)
 	)
 )

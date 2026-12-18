@@ -13,21 +13,21 @@
     "board_only_mounting_holes": 4,
     "non_rc_unique_mpns": 118,
     "non_rc_placements": 298,
-    "rc_passive_unique_mpns": 135,
+    "rc_passive_unique_mpns": 134,
     "rc_passive_placements": 776,
-    "total_unique_pcb_mpns": 253,
+    "total_unique_pcb_mpns": 252,
     "note_on_netlist_reconciliation": "1105 total schematic/netlist components = 1074 populated BOM placements in ereader_rev1_bom.csv + 26 bare copper test-point pads + 5 DNP footprints (['R250', 'R258', 'R259', 'R260', 'R262']). MH1..MH4 are board-only mechanical mounting holes.",
     "note_on_fsc_bt1058": "FSC-BT1058 (U405, $13.90) is a surface-mount stamp module present in ereader_rev1_bom.csv and is included in Electronics BOM (Audio) \u2014 NOT duplicated in Off-Board Modules."
   },
   "cost_summary_usd": {
     "electronics_bom_non_rc_qty1": 501.58,
-    "passives_rc_qty1_cut_tape": 92.03,
-    "total_onboard_pcb_components_qty1": 593.61,
+    "passives_rc_qty1_cut_tape": 91.96,
+    "total_onboard_pcb_components_qty1": 593.54,
     "offboard_modules_and_battery_qty1": 153.99,
     "mech_fab_pcba_per_unit_amortized": 264.5,
     "mech_fab_pcba_first_proto_nre_moq": 495.0,
-    "grand_total_per_unit_amortized_usd": 1012.1,
-    "grand_total_first_prototype_cash_out_usd": 1242.6
+    "grand_total_per_unit_amortized_usd": 1012.03,
+    "grand_total_first_prototype_cash_out_usd": 1242.53
   },
   "subsystem_electronics_breakdown": {
     "Audiophile Audio": {
@@ -68,9 +68,9 @@
       "ext_usd": 10.08
     },
     "Capacitor 0603": {
-      "unique_mpns": 29,
+      "unique_mpns": 28,
       "qty": 232,
-      "ext_usd": 13.1
+      "ext_usd": 13.03
     },
     "Capacitor 1206": {
       "unique_mpns": 5,
@@ -2978,6 +2978,7 @@
         "C39",
         "C40",
         "C44",
+        "C110",
         "C111",
         "C120",
         "C121",
@@ -3057,11 +3058,11 @@
         "C508",
         "C510"
       ],
-      "qty": 101,
+      "qty": 102,
       "kind": "Capacitor",
       "package": "0603",
       "unit_price_usd": 0.03,
-      "ext_price_usd": 3.03,
+      "ext_price_usd": 3.06,
       "supplier": "DigiKey / Mouser (cut-tape tier)",
       "url": "",
       "provenance": "estimate_passives",
@@ -3483,7 +3484,7 @@
     {
       "mpn": "GRM188R71H104KA93D",
       "manufacturer": "Murata",
-      "value": "100n 50V",
+      "value": "100n 50V X7R",
       "footprint": "Capacitor_SMD:C_0603_1608Metric",
       "references": [
         "C204",
@@ -3495,17 +3496,18 @@
         "C256",
         "C261",
         "C272",
-        "C275"
+        "C275",
+        "C289"
       ],
-      "qty": 10,
+      "qty": 11,
       "kind": "Capacitor",
       "package": "0603",
       "unit_price_usd": 0.1,
-      "ext_price_usd": 1.0,
+      "ext_price_usd": 1.1,
       "supplier": "DigiKey / Mouser (cut-tape tier)",
       "url": "",
       "provenance": "estimate_passives",
-      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=8"
+      "notes": "Standard 0603 50V X7R capacitor cut-tape unit estimate for board qty=11 (consolidated C289)"
     },
     {
       "mpn": "RC0603FR-074K7L",
@@ -4861,25 +4863,6 @@
       "url": "",
       "provenance": "estimate_passives",
       "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=2"
-    },
-    {
-      "mpn": "GRM1885C1H104JA01D",
-      "manufacturer": "Murata",
-      "value": "100n 16V C0G",
-      "footprint": "Capacitor_SMD:C_0603_1608Metric",
-      "references": [
-        "C110",
-        "C289"
-      ],
-      "qty": 2,
-      "kind": "Capacitor",
-      "package": "0603",
-      "unit_price_usd": 0.1,
-      "ext_price_usd": 0.2,
-      "supplier": "DigiKey / Mouser (cut-tape tier)",
-      "url": "",
-      "provenance": "estimate_passives",
-      "notes": "Standard 0603 capacitor cut-tape unit estimate for board qty=1"
     },
     {
       "mpn": "GRM1885C1H221JA01D",

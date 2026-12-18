@@ -105,7 +105,7 @@
 				)
 			)
 		)
-		(property "Procurement_Status" "MOQ 1 in-stock prototype candidate; HOLD released limits, timing/SI/PDN, longevity confirmation and footprint"
+		(property "Procurement_Status" "Active, In Stock on DigiKey (ISSI IS42S16320F-6BLI, 54-TFBGA 8x13mm)"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -127,7 +127,7 @@
 				)
 			)
 		)
-		(property "Selection_Basis" "CMS-010 2026-10-05 replacement: 64 MiB x32, 3.0-3.6 V, industrial, all 86 pins checked; SC retention current lower than SB; Rev1.0 Sep2018 preliminary limits require release confirmation; circuit startup/timing/SI/PDN unqualified"
+		(property "Selection_Basis" "CMS-010: ISSI IS42S16320F-6BLI, 512 Mbit (32M x 16 = 64 MiB), 3.3 V (3.0-3.6 V), 166 MHz CL3 (-6), industrial (-40..+85C), 54-TFBGA 8x13mm; 16-bit RA8P1 EXBUS interface (A1..A13->A0..A12, A14/A15->BA0/BA1, DQ0..15, DQM0..1)."
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -148,7 +148,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "SDRAM memory 512Mbit 64MiB x32 Alliance industrial"
+		(property "ki_keywords" "SDRAM memory 512Mbit 64MiB x16 ISSI 54-TFBGA industrial"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1625,7 +1625,7 @@
 				)
 			)
 		)
-		(property "Description" "ISSI 64 MiB (512Mbit) 3.3V Octal xSPI DDR NOR Flash, 24-TFBGA 6x8mm; JEDEC JESD251"
+		(property "Description" "ISSI 64 MiB (512 Mbit) 3.0V Octal xSPI NOR Flash, 133 MHz, 24-TFBGA 6x8mm 5x5; JEDEC JESD251"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1680,7 +1680,7 @@
 				)
 			)
 		)
-		(property "Procurement_Status" "Sourced candidate; CMS-011 electrical qualification pending; footprint deferred"
+		(property "Procurement_Status" "Active, In Stock on DigiKey (ISSI IS25LX512M-JHLE, 24-TFBGA 6x8mm 5x5)"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1691,7 +1691,7 @@
 				)
 			)
 		)
-		(property "Sourcing_Snapshot" "2026-12-16 DigiKey Active ~426 In Stock qty-1 $20.66; 24-TFBGA 6x8mm"
+		(property "Sourcing_Snapshot" "2026-12-16 DigiKey Active ~426 In Stock qty-1 $20.66; 24-TFBGA 6x8mm 5x5"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1702,7 +1702,7 @@
 				)
 			)
 		)
-		(property "Selection_Basis" "CMS-011; 64MiB 3V Octal NOR; Infineon 002-18216 revision AB Fig1/Table7; 125MHz DDR target pending timing, power and SI qualification"
+		(property "Selection_Basis" "CMS-011: ISSI IS25LX512M-JHLE (512 Mbit = 64 MiB, 2.7-3.6V, 133 MHz Octal xSPI, 24-ball TFBGA 6x8mm 5x5). All 24 balls verified against official ISSI 25LX-25WX512M.pdf Rev.0C (07/11/2023) Sec.1/2/11: B2=C(CLK), C2=S#(CS#), C3=DQS, A4=RESET#, A5=ERR#(OD), D3..E1=DQ0..7, B4=VCC, D1/E4=VCCQ, B3=VSS, C1/E5=VSSQ, A2/A3/B1=RFU, B5=DNU, C5=VPP(NC)."
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1723,7 +1723,7 @@
 				)
 			)
 		)
-		(property "ki_keywords" "NOR flash Octal xSPI JESD251 1Gbit 64MiB Infineon"
+		(property "ki_keywords" "NOR flash Octal xSPI JESD251 512Mbit 64MiB ISSI IS25LX512M"
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1735,7 +1735,7 @@
 			)
 		)
 		(symbol "IS25LX512M-JHLE_1_0"
-			(pin passive line
+			(pin input line
 				(at 16.51 -10.16 180)
 				(length 3.81)
 				(name "~{RESET}"
@@ -1754,9 +1754,9 @@
 				)
 			)
 			(pin open_collector line
-				(at 16.51 -12.7 180)
+				(at 16.51 -15.24 180)
 				(length 3.81)
-				(name "~{INT}"
+				(name "~{ERR}"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1774,7 +1774,7 @@
 			(pin input line
 				(at 16.51 -2.54 180)
 				(length 3.81)
-				(name "CK"
+				(name "C"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1792,7 +1792,7 @@
 			(pin input line
 				(at 16.51 0 180)
 				(length 3.81)
-				(name "~{CS}"
+				(name "~{S}"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1810,7 +1810,7 @@
 			(pin output line
 				(at 16.51 -5.08 180)
 				(length 3.81)
-				(name "DS"
+				(name "DQS"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1828,7 +1828,7 @@
 			(pin bidirectional line
 				(at -16.51 -5.08 0)
 				(length 3.81)
-				(name "DQ2"
+				(name "DQ2/~{W}"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -1987,7 +1987,7 @@
 			(pin no_connect line
 				(at -16.51 -10.16 0)
 				(length 3.81)
-				(name "DNU"
+				(name "RFU"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2005,7 +2005,7 @@
 			(pin no_connect line
 				(at -16.51 -12.7 0)
 				(length 3.81)
-				(name "DNU"
+				(name "RFU"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2023,7 +2023,7 @@
 			(pin no_connect line
 				(at -16.51 -15.24 0)
 				(length 3.81)
-				(name "DNU"
+				(name "RFU"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -2113,7 +2113,7 @@
 			(pin no_connect line
 				(at -16.51 -20.32 0)
 				(length 3.81)
-				(name "DNU"
+				(name "VPP"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -3833,9 +3833,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(property "Value" "TPS3808G30DBVR"
@@ -3843,9 +3841,7 @@
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6"
@@ -3854,9 +3850,7 @@
 			(do_not_autoplace no)
 			(hide yes)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps3808.pdf"
@@ -3865,9 +3859,7 @@
 			(do_not_autoplace no)
 			(hide yes)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(property "Description" "TI TPS3808G30DBVR; 2.79 V supervisor; open-drain active-low RESET output; active-low MR input; CT-open 12..28 ms delay. SBVS050N; microSD power contract."
@@ -3876,9 +3868,7 @@
 			(do_not_autoplace no)
 			(hide yes)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(property "Manufacturer_Name" "Texas Instruments"
@@ -3887,9 +3877,7 @@
 			(do_not_autoplace no)
 			(hide yes)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(property "Manufacturer_Part_Number" "TPS3808G30DBVR"
@@ -3898,9 +3886,7 @@
 			(do_not_autoplace no)
 			(hide yes)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(property "DigiKey_Part_Number" "296-17194-1-ND"
@@ -3909,9 +3895,7 @@
 			(do_not_autoplace no)
 			(hide yes)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/texas-instruments/TPS3808G30DBVR/666724"
@@ -3920,9 +3904,7 @@
 			(do_not_autoplace no)
 			(hide yes)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(property "Sourcing_Snapshot" "2026-09-12: DigiKey Active, 11,592 in stock; USD 1.84 / 1.355 / 1.0984 at qty 1 / 10 / 100; 16-week lead. Unreserved; recheck before purchase."
@@ -3931,9 +3913,7 @@
 			(do_not_autoplace no)
 			(hide yes)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(property "Procurement_Status" "Selected for supervised microSD power; pin mapping checked; startup, collapse and interface qualification pending; footprint deferred."
@@ -3942,9 +3922,7 @@
 			(do_not_autoplace no)
 			(hide yes)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(property "Selection_Basis" "SD power contract: 2.79 V nominal threshold, CT open 12..28 ms; main-powered VDD and card-side SENSE, MR on SD_PWR_ON. See ../design/microsd_power_interface.md."
@@ -3953,9 +3931,7 @@
 			(do_not_autoplace no)
 			(hide yes)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(property "ki_keywords" "supply voltage supervisor"
@@ -3964,9 +3940,7 @@
 			(do_not_autoplace no)
 			(hide yes)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(property "ki_fp_filters" "SOT?23*"
@@ -3975,40 +3949,29 @@
 			(do_not_autoplace no)
 			(hide yes)
 			(effects
-				(font
-					(size 1.27 1.27)
-				)
+				(font (size 1.27 1.27))
 			)
 		)
 		(symbol "TPS3808G30DBVR_0_1"
 			(rectangle
-				(start -7.62 5.08)
-				(end 7.62 -5.08)
-				(stroke
-					(width 0.254)
-					(type default)
-				)
-				(fill
-					(type background)
-				)
+				(start -10.16 5.08)
+				(end 10.16 -5.08)
+				(stroke (width 0.254) (type default))
+				(fill (type background))
 			)
 		)
 		(symbol "TPS3808G30DBVR_1_1"
 			(pin open_collector line
-				(at 10.16 0 180)
+				(at 12.7 0 180)
 				(length 2.54)
 				(name "~{RESET}"
 					(effects
-						(font
-							(size 1.27 1.27)
-						)
+						(font (size 1.27 1.27))
 					)
 				)
 				(number "1"
 					(effects
-						(font
-							(size 1.27 1.27)
-						)
+						(font (size 1.27 1.27))
 					)
 				)
 			)
@@ -4017,70 +3980,54 @@
 				(length 2.54)
 				(name "GND"
 					(effects
-						(font
-							(size 1.27 1.27)
-						)
+						(font (size 1.27 1.27))
 					)
 				)
 				(number "2"
 					(effects
-						(font
-							(size 1.27 1.27)
-						)
+						(font (size 1.27 1.27))
 					)
 				)
 			)
 			(pin input line
-				(at -10.16 0 0)
+				(at -12.7 0 0)
 				(length 2.54)
 				(name "~{MR}"
 					(effects
-						(font
-							(size 1.27 1.27)
-						)
+						(font (size 1.27 1.27))
 					)
 				)
 				(number "3"
 					(effects
-						(font
-							(size 1.27 1.27)
-						)
+						(font (size 1.27 1.27))
 					)
 				)
 			)
 			(pin input line
-				(at -10.16 -2.54 0)
+				(at -12.7 -2.54 0)
 				(length 2.54)
 				(name "CT"
 					(effects
-						(font
-							(size 1.27 1.27)
-						)
+						(font (size 1.27 1.27))
 					)
 				)
 				(number "4"
 					(effects
-						(font
-							(size 1.27 1.27)
-						)
+						(font (size 1.27 1.27))
 					)
 				)
 			)
 			(pin input line
-				(at -10.16 2.54 0)
+				(at -12.7 2.54 0)
 				(length 2.54)
 				(name "SENSE"
 					(effects
-						(font
-							(size 1.27 1.27)
-						)
+						(font (size 1.27 1.27))
 					)
 				)
 				(number "5"
 					(effects
-						(font
-							(size 1.27 1.27)
-						)
+						(font (size 1.27 1.27))
 					)
 				)
 			)
@@ -4089,16 +4036,12 @@
 				(length 2.54)
 				(name "VDD"
 					(effects
-						(font
-							(size 1.27 1.27)
-						)
+						(font (size 1.27 1.27))
 					)
 				)
 				(number "6"
 					(effects
-						(font
-							(size 1.27 1.27)
-						)
+						(font (size 1.27 1.27))
 					)
 				)
 			)

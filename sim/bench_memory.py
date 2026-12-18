@@ -182,6 +182,10 @@ meas tran t_sd_cross_2v81 when v(v_sd)=2.815 rise=1
 meas tran t_brownout_trip when v(sd_ready)=1.65 fall=1
 meas tran v_sd_at_brownout find v(v_sd) at=t_brownout_trip
 meas tran t_off_0v3 when v(v_sd)=0.30 fall=1 from=84m to=150m
+set wr_singlescale
+set wr_vecnames
+wrdata out/microsd_power_cycle.dat v(v_sys) v(v_sd) v(sd_ready) v(sd_io_en) v(sd_pwr_on) i_sw
+quit
 .endc
 .end
 """

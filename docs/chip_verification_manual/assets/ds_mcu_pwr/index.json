@@ -1,0 +1,1334 @@
+{
+  "domain": "MCU, Memory & Power (P01-P12, P23)",
+  "dpi": 220,
+  "total_parts": 36,
+  "available_pdfs": 32,
+  "blocked_or_unavailable": [
+    "IS42S16320F-6BLI",
+    "LT3042",
+    "74LVC1G14GW",
+    "PMEG4050EP"
+  ],
+  "total_crops": 88,
+  "parts": {
+    "R7KA8P1KFLCAC": {
+      "bom_mpn": "R7KA8P1KFLCAC#UC0",
+      "vendor": "Renesas Electronics",
+      "refdes": [
+        "U1"
+      ],
+      "sheets": [
+        "mcu_core_power",
+        "mcu_supply_power",
+        "mcu_clocks_debug",
+        "mcu_interfaces"
+      ],
+      "package": "PLBG0289JA-A (289-LFBGA, 12x12 mm, 0.65 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/R7KA8P1KFLCAC_Renesas_RA8P1.pdf",
+      "source_url": "https://www.renesas.com/en/document/dst/ra8p1-group-datasheet",
+      "key_spec_limits": {
+        "vcc_range_v": "1.68-3.6 V (VCC >= 3.0 V for max SDCLK=133 MHz)",
+        "core_vdd_v": "Internal DCDC VCL = 0.95 V (2.2 uH <= 100 mOhm DCR + 47 uF)",
+        "cpu_freq_max": "Cortex-M85 1 GHz + Cortex-M33 250 MHz + Ethos-U55 NPU",
+        "memory": "1 MB MRAM, 2 MB SRAM; OSPI0 DDR 166 MHz; SDRAM 133 MHz",
+        "temp_range_c": "-40 to +85 C"
+      },
+      "crops": {
+        "ballout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_r7ka8p1kflcac_ballout.png",
+          "page": 20,
+          "caption": "Figure 1.3: Pin assignment for BGA 289-pin (PLBG0289JA-A)"
+        },
+        "block": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_r7ka8p1kflcac_block.png",
+          "page": 8,
+          "caption": "Figure 1.1: RA8P1 MCU Superset Block Diagram"
+        },
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_r7ka8p1kflcac_pkg.png",
+          "page": 282,
+          "caption": "Figure A2.1: PLBG0289JA-A 289-pin LFBGA Package Dimensions"
+        }
+      }
+    },
+    "IS42S16320F-6BLI": {
+      "bom_mpn": "IS42S16320F-6BLI",
+      "vendor": "ISSI (Integrated Silicon Solution, Inc.)",
+      "refdes": [
+        "U100"
+      ],
+      "sheets": [
+        "sdram"
+      ],
+      "package": "54-ball TFBGA (8x13 mm, 0.8 mm pitch)",
+      "status": "blocked_or_unavailable",
+      "pdf_path": null,
+      "source_url": "https://www.issi.com/WW/pdf/42-45R-S86400F_16320F.pdf",
+      "unavailable_reason": "ISSI direct PDF endpoint returns JS/HTML anti-bot interstitial (1158 bytes); not bypassed per policy.",
+      "key_spec_limits": {
+        "vdd_range_v": "3.0-3.6 V (3.3 V nominal)",
+        "organization": "512 Mbit (32M x 16, 4 banks x 8192 rows x 1024 cols)",
+        "speed_grade": "-6: 166 MHz max @ CL=3 (tCK >= 6.0 ns)",
+        "refresh": "8192 refresh cycles / 64 ms",
+        "temp_range_c": "-40 to +85 C (Industrial I-grade)"
+      },
+      "crops": {}
+    },
+    "IS25LX512M-JHLE": {
+      "bom_mpn": "IS25LX512M-JHLE",
+      "vendor": "ISSI (Integrated Silicon Solution, Inc.)",
+      "refdes": [
+        "U101"
+      ],
+      "sheets": [
+        "nor_flash"
+      ],
+      "package": "24-ball TFBGA (6x8 mm, 5x5 ball array, 1.0 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/25LX-25WX512M.pdf",
+      "source_url": "https://www.issi.com/WW/pdf/25LX-25WX512M.pdf",
+      "key_spec_limits": {
+        "vcc_range_v": "2.7-3.6 V (3.0 V nominal)",
+        "density": "512 Mbit (64 MiB) Octal xSPI NOR Flash",
+        "clock_max_mhz": "166 MHz SDR / 166 MHz DDR (332 MB/s) with DQS",
+        "temp_range_c": "-40 to +105 C (Extended E-grade)"
+      },
+      "crops": {
+        "ballout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_is25lx512m_ballout.png",
+          "page": 6,
+          "caption": "Section 1: 24-ball TFBGA (5x5 Array) Pin Configuration"
+        },
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_is25lx512m_pkg.png",
+          "page": 92,
+          "caption": "Section 10.1: 24-ball TFBGA 6x8 mm (5x5 Array) Package Drawing"
+        }
+      }
+    },
+    "TPS389001": {
+      "bom_mpn": "TPS389001DSET",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U2"
+      ],
+      "sheets": [
+        "mcu_clocks_debug"
+      ],
+      "package": "DSE0006A (WSON-6, 1.5x1.5 mm, 0.5 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/TPS389001DSET_TI.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps3890.pdf",
+      "key_spec_limits": {
+        "vdd_range_v": "1.7-5.5 V",
+        "vit_threshold_v": "Adj VITN = 1.15 V (+/-0.5% typ, +/-1% max), VITP = 1.157 V",
+        "iq_typ_ua": "1.8 uA typ",
+        "reset_delay": "Programmable via CT pin (0.04 ms to 30 s)",
+        "output": "Open-drain active-low RESET"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps389001_pinout.png",
+          "page": 3,
+          "caption": "Section 6: DSE 6-Pin WSON Pin Configuration and Functions"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps389001_app.png",
+          "page": 13,
+          "caption": "Figure 24: Using TPS389001 to Monitor User-Defined Threshold Voltage"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps389001_land.png",
+          "page": 25,
+          "caption": "DSE0006A WSON-6 Example Board Layout / Land Pattern"
+        }
+      }
+    },
+    "LT3042": {
+      "bom_mpn": "LT3042IMSE#PBF",
+      "vendor": "Analog Devices",
+      "refdes": [
+        "U23"
+      ],
+      "sheets": [
+        "mcu_supply_power"
+      ],
+      "package": "MSOP-10-1EP (3.0x3.0 mm, 0.5 mm pitch)",
+      "status": "blocked_or_unavailable",
+      "pdf_path": null,
+      "source_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/lt3042.pdf",
+      "unavailable_reason": "analog.com media PDF endpoint timed out on direct HTTP fetch; not bypassed per policy.",
+      "key_spec_limits": {
+        "vin_range_v": "1.8-20 V",
+        "iout_max_ma": "200 mA",
+        "noise_rms": "0.8 uVrms (10 Hz to 100 kHz)",
+        "psrr_1mhz_db": "79 dB @ 1 MHz",
+        "iset_ua": "100 uA (+/-2%) -> VOUT = ISET * RSET (18.0 kOhm => 1.800 V)"
+      },
+      "crops": {}
+    },
+    "TPS22950": {
+      "bom_mpn": "TPS22950CDDCR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U102"
+      ],
+      "sheets": [
+        "microsd"
+      ],
+      "package": "DDC0006A (TSOT-23-6 / SOT-23-THIN-6, 0.95 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/TPS22950CDDCR_TI.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps22950.pdf",
+      "key_spec_limits": {
+        "vin_range_v": "1.8-5.5 V",
+        "imax_a": "2.0 A cont (TPS22950C auto-retry, adjustable ILIM up to 3.2 A peak)",
+        "ron_mohm": "41 mOhm typ @ 3.3 V",
+        "rcb": "Always-on reverse current blocking",
+        "ilim_formula": "RILIM = 1105 / ILIM (e.g. 2.21 kOhm -> 500 mA typ)"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps22950_pinout.png",
+          "page": 4,
+          "caption": "Figure 6-2 & Table 6-1: TPS22950x SOT-6 Pinout and Functions"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps22950_app.png",
+          "page": 16,
+          "caption": "Figure 10-1: TPS22950 Typical Application"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps22950_land.png",
+          "page": 29,
+          "caption": "DDC0006A SOT-23-THIN-6 Example Board Layout"
+        }
+      }
+    },
+    "TPS3808G30": {
+      "bom_mpn": "TPS3808G30DBVR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U103"
+      ],
+      "sheets": [
+        "microsd"
+      ],
+      "package": "DBV0006A (SOT-23-6, 0.95 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/TPS3808G30DBVR_TI.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+      "key_spec_limits": {
+        "vdd_range_v": "1.7-6.5 V",
+        "vit_threshold_v": "Fixed 2.79 V typ (+/-0.5% typ, +/-1.25% max) for G30 (3.0 V nominal)",
+        "reset_delay": "CT open -> 20 ms typ; CT=VDD -> 300 ms typ; adjustable via external CT",
+        "iq_typ_ua": "2.4 uA typ",
+        "output": "Open-drain active-low RESET"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps3808g30_pinout.png",
+          "page": 4,
+          "caption": "Figure 5-1 & Table 5-1: DBV 6-Pin SOT-23 Pinout and Functions"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps3808g30_app.png",
+          "page": 14,
+          "caption": "Figure 8-1: TPS3808 Typical Application Schematic"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps3808g30_land.png",
+          "page": 37,
+          "caption": "DBV0006A SOT-23-6 Example Board Layout"
+        }
+      }
+    },
+    "SN74LVC1G97": {
+      "bom_mpn": "SN74LVC1G97DBVR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U104",
+        "U105"
+      ],
+      "sheets": [
+        "microsd"
+      ],
+      "package": "DBV0006A (SOT-23-6, 0.95 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/SN74LVC1G97DBVR_TI.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf",
+      "key_spec_limits": {
+        "vcc_range_v": "1.65-5.5 V",
+        "io_drive_ma": "+/-24 mA @ 3.3 V",
+        "ioff": "Supports partial-power-down (Ioff) & 5.5 V tolerant inputs",
+        "logic_cfg": "Pin 1 (B) = GND => Y = A AND C (2-input AND gate)"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sn74lvc1g97_pinout.png",
+          "page": 3,
+          "caption": "Figure 4-1: DBV 6-Pin SOT-23 Pin Configuration"
+        },
+        "logic": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sn74lvc1g97_logic.png",
+          "page": 11,
+          "caption": "Table 7-2 & Figures 7-3..7-9: Configurable Logic Gate Functions"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sn74lvc1g97_app.png",
+          "page": 12,
+          "caption": "Figure 8-1: SN74LVC1G97 Typical Application Schematic"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sn74lvc1g97_land.png",
+          "page": 40,
+          "caption": "DBV0006A SOT-23-6 Example Board Layout"
+        }
+      }
+    },
+    "TMUX1511": {
+      "bom_mpn": "TMUX1511RSVR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U106",
+        "U107"
+      ],
+      "sheets": [
+        "microsd"
+      ],
+      "package": "RSV0016A (UQFN-16, 1.8x2.6 mm, 0.4 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/TMUX1511RSVR_TI.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tmux1511.pdf",
+      "key_spec_limits": {
+        "vdd_range_v": "1.5-5.5 V (1.8 V logic compatible SEL inputs)",
+        "ron_ohm": "2.0 Ohm typ @ 3.3 V",
+        "con_pf": "3.3 pF typ",
+        "bandwidth_ghz": "3 GHz (-3 dB)",
+        "powered_off_prot": "Up to 3.6 V when VDD = 0 V (prevents back-powering)"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tmux1511_pinout.png",
+          "page": 3,
+          "caption": "Figure 4-3: RSV Package 16-Pin UQFN Pin Configuration"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tmux1511_app.png",
+          "page": 23,
+          "caption": "Figure 8-1: Isolation of JTAG, SPI, and GPIO Signals"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tmux1511_land.png",
+          "page": 37,
+          "caption": "RSV0016A UQFN-16 Example Board Layout"
+        }
+      }
+    },
+    "ESD441": {
+      "bom_mpn": "ESD441DPYR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "D100",
+        "D101",
+        "D102",
+        "D103",
+        "D104",
+        "D105",
+        "D106"
+      ],
+      "sheets": [
+        "microsd"
+      ],
+      "package": "DPY0002A (X1SON-2 / DFN1006, 1.0x0.6 mm)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/ESD441DPYR_TI.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/esd441.pdf",
+      "key_spec_limits": {
+        "vrwm_v": "+/-3.6 V bidirectional standoff",
+        "cio_pf": "0.65 pF typ (0.85 pF max)",
+        "esd_rating": "+/-30 kV IEC 61000-4-2 contact & air discharge",
+        "vclamp_v": "6.0 V typ @ 16 A TLP"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_esd441_pinout.png",
+          "page": 3,
+          "caption": "Figure 4-2 & Table 4-1: DPY 2-Pin DFN1006 Pinout and Functions"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_esd441_land.png",
+          "page": 18,
+          "caption": "DPY0002A X1SON-2 Example Board Layout"
+        }
+      }
+    },
+    "TPD6S300A": {
+      "bom_mpn": "TPD6S300ARUKR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U200",
+        "U200B"
+      ],
+      "sheets": [
+        "usb_c_pd_wetport",
+        "usb_c_port_b_crossbar"
+      ],
+      "package": "RUK0020B (WQFN-20-1EP, 3.0x3.0 mm, 0.4 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/TPD6S300A_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tpd6s300a.pdf",
+      "key_spec_limits": {
+        "short_to_vbus_v": "Up to 20 V DC (24 V abs max) on C_CC1/2 and C_SBU1/2",
+        "vpwr_v": "2.85-5.5 V",
+        "ovp_trip_v": "5.85 V typ on CC/SBU",
+        "esd_rating": "+/-15 kV air, +/-8 kV contact IEC 61000-4-2 (6 ch: CC1/2, SBU1/2, D+/D-)",
+        "dead_battery_rd": "Integrated dead-battery 5.1 kOhm Rd resistors"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tpd6s300a_pinout.png",
+          "page": 4,
+          "caption": "Section 6: RUK 20-Pin WQFN Pin Configuration"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tpd6s300a_app.png",
+          "page": 21,
+          "caption": "Figure 30: TPD6S300A Typical Application Diagram"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tpd6s300a_land.png",
+          "page": 34,
+          "caption": "RUK0020B WQFN-20 Example Board Layout"
+        }
+      }
+    },
+    "TPS25751S": {
+      "bom_mpn": "TPS25751SRSMR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U201",
+        "U201B"
+      ],
+      "sheets": [
+        "usb_c_pd_wetport",
+        "usb_c_port_b_crossbar"
+      ],
+      "package": "RSM0032B (VQFN-32-1EP, 4.0x4.0 mm, 0.4 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/TPS25751_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps25751.pdf",
+      "key_spec_limits": {
+        "usb_pd": "USB-PD 3.1 / Type-C DRP controller (5-20 V sink/source, external power path)",
+        "vin_3v3_v": "3.0-3.6 V (plus LDO_3V3 from VBUS dead-battery)",
+        "vbus_max_v": "24 V operating / 28 V abs max",
+        "liquid_detect": "Integrated SBU/CC impedance liquid/moisture detection",
+        "eeprom_i2c": "I2Cc master for external EEPROM (CAT24C512) & BQ25798 charger control"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps25751s_pinout.png",
+          "page": 4,
+          "caption": "Figure 5-2: Top View of TPS25751S 32-Pin VQFN Package"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps25751s_app.png",
+          "page": 48,
+          "caption": "Figure 9-2: TPS25751S Battery Charger & Full System Block Diagram"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps25751s_land.png",
+          "page": 85,
+          "caption": "RSM0032B VQFN-32 Example Board Layout"
+        }
+      }
+    },
+    "CAT24C512": {
+      "bom_mpn": "CAT24C512WI-GT3",
+      "vendor": "onsemi",
+      "refdes": [
+        "U202",
+        "U202B"
+      ],
+      "sheets": [
+        "usb_c_pd_wetport",
+        "usb_c_port_b_crossbar"
+      ],
+      "package": "SOIC-8 (CASE 751BD, 3.9x4.9 mm, 1.27 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/CAT24C512_onsemi.pdf",
+      "source_url": "https://www.onsemi.com/pdf/datasheet/cat24c512-d.pdf",
+      "key_spec_limits": {
+        "vcc_range_v": "1.8-5.5 V (1.7 V @ 400 kHz)",
+        "density": "512 Kbit (64 KB) I2C Serial EEPROM, 128-byte page write",
+        "i2c_freq_max": "1 MHz Fast-Mode Plus (400 kHz @ 1.8 V)",
+        "write_cycle_ms": "5 ms max",
+        "endurance": "1,000,000 program/erase cycles, 100-year data retention"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_cat24c512_pinout.png",
+          "page": 1,
+          "caption": "Figure 1 & Pin Configurations: SOIC-8 Pinout and Functional Symbol"
+        },
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_cat24c512_pkg.png",
+          "page": 12,
+          "caption": "CASE 751BD SOIC-8 Package Dimensions and Soldering Footprint"
+        }
+      }
+    },
+    "USB2512B": {
+      "bom_mpn": "USB2512B-AEZG",
+      "vendor": "Microchip Technology",
+      "refdes": [
+        "U203"
+      ],
+      "sheets": [
+        "usb_c_pd_wetport"
+      ],
+      "package": "36-pin QFN (6.0x6.0 mm, 0.5 mm pitch, 4.1x4.1 mm EP)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/USB2512B_microchip.pdf",
+      "source_url": "https://ww1.microchip.com/downloads/en/DeviceDoc/00001692C.pdf",
+      "key_spec_limits": {
+        "vdd33_v": "3.0-3.6 V (3.3 V nominal; internal 1.8 V core LDO)",
+        "ports": "2-port USB 2.0 Hi-Speed (480 Mbps) hub with MultiTRAK",
+        "clock": "24 MHz crystal / clock input",
+        "rbias_kohm": "12.0 kOhm +/-1% external bias resistor",
+        "temp_range_c": "0 to +70 C (commercial) / -40 to +85 C (i-grade)"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_usb2512b_pinout.png",
+          "page": 7,
+          "caption": "Figure 3-1: USB2512B 36-Pin QFN Pin Diagram"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_usb2512b_app.png",
+          "page": 6,
+          "caption": "Figure 2-1: USB251xB Hub Family Block Diagram"
+        },
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_usb2512b_pkg.png",
+          "page": 49,
+          "caption": "Figure 9-2: 36-Pin QFN Package Mechanical Drawing"
+        }
+      }
+    },
+    "SN74LVC1G07": {
+      "bom_mpn": "SN74LVC1G07DBVR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U204",
+        "U204B"
+      ],
+      "sheets": [
+        "usb_c_pd_wetport",
+        "usb_c_port_b_crossbar"
+      ],
+      "package": "DBV0005A (SOT-23-5, 0.95 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/SN74LVC1G07_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf",
+      "key_spec_limits": {
+        "vcc_range_v": "1.65-5.5 V",
+        "output": "Open-drain buffer, 5.5 V tolerant output & input, IOL = 24 mA @ 3.3 V",
+        "ioff": "Partial-power-down (Ioff) disables backflow when VCC = 0 V"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sn74lvc1g07_pinout.png",
+          "page": 3,
+          "caption": "Section 4: DBV 5-Pin SOT-23 Pin Configuration"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sn74lvc1g07_app.png",
+          "page": 10,
+          "caption": "Section 8.2: SN74LVC1G07 Typical Open-Drain Application"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sn74lvc1g07_land.png",
+          "page": 34,
+          "caption": "DBV0005A SOT-23-5 Example Board Layout"
+        }
+      }
+    },
+    "SN74LVC1G08": {
+      "bom_mpn": "SN74LVC1G08DBVR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U205"
+      ],
+      "sheets": [
+        "usb_c_pd_wetport"
+      ],
+      "package": "DBV0005A (SOT-23-5, 0.95 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/SN74LVC1G08_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+      "key_spec_limits": {
+        "vcc_range_v": "1.65-5.5 V",
+        "function": "Single 2-input positive-AND gate (Y = A * B)",
+        "io_drive_ma": "+/-24 mA @ 3.3 V",
+        "ioff": "Partial-power-down (Ioff) & 5.5 V tolerant inputs"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sn74lvc1g08_pinout.png",
+          "page": 3,
+          "caption": "Section 4: DBV 5-Pin SOT-23 Pin Configuration"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sn74lvc1g08_app.png",
+          "page": 12,
+          "caption": "Figure 8-1: Power Sequencing Typical Application"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sn74lvc1g08_land.png",
+          "page": 38,
+          "caption": "DBV0005A SOT-23-5 Example Board Layout"
+        }
+      }
+    },
+    "TS3USB221": {
+      "bom_mpn": "TS3USB221ARSER",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U206",
+        "U207",
+        "U208"
+      ],
+      "sheets": [
+        "usb_c_pd_wetport",
+        "usb_c_port_b_crossbar"
+      ],
+      "package": "RSE0010A (UQFN-10, 1.5x2.0 mm, 0.5 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/TS3USB221_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/ts3usb221.pdf",
+      "key_spec_limits": {
+        "vcc_range_v": "2.3-3.6 V (5.5 V tolerant I/O when powered off)",
+        "bandwidth_ghz": "1.1 GHz (-3 dB) USB 2.0 High-Speed 480 Mbps 1:2 mux/demux",
+        "ron_ohm": "6 Ohm typ",
+        "con_pf": "6 pF typ",
+        "ioff": "Powered-off high-Z isolation"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_ts3usb221_pinout.png",
+          "page": 3,
+          "caption": "Figures 4-2/4-3 & Table 4-1: RSE 10-Pin UQFN Pinout and Functions"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_ts3usb221_app.png",
+          "page": 13,
+          "caption": "Figure 8-1: TS3USB221 Simplified Application Schematic"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_ts3usb221_land.png",
+          "page": 24,
+          "caption": "RSE0010A UQFN-10 Example Board Layout"
+        }
+      }
+    },
+    "TPS2553": {
+      "bom_mpn": "TPS2553DDBVR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U209A",
+        "U209B"
+      ],
+      "sheets": [
+        "usb_c_port_b_crossbar"
+      ],
+      "package": "DBV0006A (SOT-23-6, 0.95 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/TPS2553_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps2553.pdf",
+      "key_spec_limits": {
+        "vin_range_v": "2.5-6.5 V",
+        "ilim_range": "Adjustable 75 mA to 1.7 A (+/-6% accuracy) via RILIM",
+        "ron_mohm": "85 mOhm typ @ 5 V (DBV)",
+        "response_us": "2 us fast short-circuit response, active-high EN (TPS2553D), auto-retry / constant-current + FAULTn",
+        "reverse_blocking": "Reverse-voltage protection when disabled"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps2553_pinout.png",
+          "page": 4,
+          "caption": "Figure 5-1 & Table 5-1: TPS255x DBV 6-Pin SOT-23 Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps2553_app.png",
+          "page": 23,
+          "caption": "Figure 9-6: Typical Application as USB Power Switch"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps2553_land.png",
+          "page": 37,
+          "caption": "DBV0006A SOT-23-6 Example Board Layout"
+        }
+      }
+    },
+    "S-8252AAG": {
+      "bom_mpn": "S-8252AAG-M6T1U",
+      "vendor": "ABLIC Inc.",
+      "refdes": [
+        "U210"
+      ],
+      "sheets": [
+        "battery_charger_2s"
+      ],
+      "package": "SOT-23-6 (MP006-A-P-SD)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/S-8252A_ablic.pdf",
+      "source_url": "https://www.ablic.com/en/doc/datasheet/battery_protection/S8252_E.pdf",
+      "key_spec_limits": {
+        "topology": "2-series-cell Li-ion primary protection IC (CO/DO FET drivers)",
+        "vcu_overcharge": "4.20-4.35 V range (+/-25 mV precision, AAG variant specific)",
+        "vdl_overdischarge": "2.00-3.00 V range (+/-80 mV)",
+        "abs_max_v": "VDD-VSS: -0.3 to +12 V; VM: VDD-28 V to VDD+0.3 V",
+        "iq_ua": "3.0 uA typ (normal), 0.1 uA max (power-down)"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_s8252aag_pinout.png",
+          "page": 8,
+          "caption": "Figure 2 & Table 6: SOT-23-6 Pin Configuration"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_s8252aag_app.png",
+          "page": 22,
+          "caption": "Figure 14: 2-Series-Cell Battery Protection IC Connection Example"
+        },
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_s8252aag_pkg.png",
+          "page": 30,
+          "caption": "MP006-A-P-SD SOT-23-6 Package Dimensions"
+        }
+      }
+    },
+    "BQ29209": {
+      "bom_mpn": "BQ29209DRBR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U211"
+      ],
+      "sheets": [
+        "battery_charger_2s"
+      ],
+      "package": "DRB0008B (VSON-8-1EP, 3.0x3.0 mm, 0.65 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/BQ29209_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/bq29209.pdf",
+      "key_spec_limits": {
+        "topology": "2-series-cell Li-ion secondary OV protector + automatic cell balancing",
+        "vov_v": "4.30 V fixed OV threshold (+/-25 mV)",
+        "cell_balance": "Internal mismatch detection (VMM ~ 30 mV typ) with CB_EN control",
+        "iq_ua": "3 uA typ",
+        "abs_max_v": "VDD up to 25 V"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_bq29209_pinout.png",
+          "page": 4,
+          "caption": "Section 6: DRB 8-Pin VSON Pin Configuration and Functions"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_bq29209_app.png",
+          "page": 13,
+          "caption": "Figure 9: 2-Series Cell Configuration with Cell Balancing"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_bq29209_land.png",
+          "page": 23,
+          "caption": "DRB0008B VSON-8 Example Board Layout"
+        }
+      }
+    },
+    "MAX17261": {
+      "bom_mpn": "MAX17261METD+T",
+      "vendor": "Analog Devices (Maxim Integrated)",
+      "refdes": [
+        "U212"
+      ],
+      "sheets": [
+        "battery_charger_2s"
+      ],
+      "package": "TDFN-14-1EP (3.0x3.0 mm, 0.4 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/MAX17261_adi.pdf",
+      "source_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17261.pdf",
+      "key_spec_limits": {
+        "algorithm": "ModelGauge m5 EZ 1-to-multi-cell Li-ion fuel gauge (I2C 400 kHz)",
+        "batt_v": "2.3-4.9 V supply (external LDO + divider on CELLX for 2S pack)",
+        "iq_ua": "5.1 uA typ hibernate / 15 uA active",
+        "sense_resistor": "External low-side Rsense (e.g. 10 mOhm) between CSN and GND"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_max17261_pinout.png",
+          "page": 11,
+          "caption": "TDFN-14 Pin Configuration (Top View)"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_max17261_app.png",
+          "page": 31,
+          "caption": "Figure 5: Multiple-Series Battery Typical Application Circuit"
+        },
+        "layout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_max17261_layout.png",
+          "page": 29,
+          "caption": "Figure 3: MAX17261 Kelvin Sense PCB Layout Guide"
+        }
+      }
+    },
+    "BQ25798": {
+      "bom_mpn": "BQ25798RQMR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U213"
+      ],
+      "sheets": [
+        "battery_charger_2s"
+      ],
+      "package": "RQM0029A (VQFN-HR-29, 4.0x4.0 mm, 0.4 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/BQ25798_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/bq25798.pdf",
+      "key_spec_limits": {
+        "vin_range_v": "3.6-24 V operating (28 V abs max); dual input ACDRV1/ACDRV2 mux",
+        "cells": "1-4S Li-ion NVDC buck-boost charger (PROG pin configures 2S + fSW)",
+        "ichg_max_a": "5.0 A max charging, 3.3 A USB OTG boost (2.8-22 V)",
+        "fsw": "750 kHz (2.2 uH) or 1.5 MHz (1.0 uH)",
+        "interface": "I2C 400 kHz/1 MHz + 16-bit integrated ADC"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_bq25798_pinout.png",
+          "page": 4,
+          "caption": "Figure 5-1: RQM Package 29-Pin VQFN-HR Pin Configuration"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_bq25798_app.png",
+          "page": 130,
+          "caption": "Figure 8-1: BQ25798 Dual-Input Buck-Boost Charger Application Schematic"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_bq25798_land.png",
+          "page": 149,
+          "caption": "RQM0029A VQFN-29 Example Board Layout"
+        }
+      }
+    },
+    "TPS7A1633": {
+      "bom_mpn": "TPS7A1633DGNR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U220"
+      ],
+      "sheets": [
+        "main_3v3_supply"
+      ],
+      "package": "DGN0008C (HVSSOP-8-1EP / MSOP-8-EP, 3.0x3.0 mm, 0.65 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/TPS7A16_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps7a16.pdf",
+      "key_spec_limits": {
+        "vin_range_v": "3.0-60 V wide input",
+        "vout_v": "3.3 V fixed (+/-2% accuracy)",
+        "iout_max_ma": "100 mA",
+        "iq_ua": "5 uA typ (1 uA shutdown)",
+        "features": "Open-drain Power-Good (PG) with programmable delay"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps7a1633_pinout.png",
+          "page": 4,
+          "caption": "Section 5: DGN 8-Pin HVSSOP Pin Configuration"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps7a1633_app.png",
+          "page": 13,
+          "caption": "Figure 14: TPS7A16 Typical Application Schematic"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps7a1633_land.png",
+          "page": 35,
+          "caption": "DGN0008C HVSSOP-8 Example Board Layout"
+        }
+      }
+    },
+    "TPS62933": {
+      "bom_mpn": "TPS62933DRLR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U221"
+      ],
+      "sheets": [
+        "main_3v3_supply"
+      ],
+      "package": "DRL0008A (SOT-583-8, 1.6x2.1 mm, 0.5 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/TPS62933_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
+      "key_spec_limits": {
+        "vin_range_v": "3.8-30 V",
+        "vout_range_v": "0.8-22 V (VFB = 0.8 V +/-1%)",
+        "iout_max_a": "3.0 A continuous synchronous buck",
+        "iq_ua": "12 uA typ low-Iq Eco-mode",
+        "fsw": "Adjustable 200 kHz to 2.2 MHz via RT pin (500 kHz default floating)"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps62933_pinout.png",
+          "page": 3,
+          "caption": "Figure 7-1 & Table 7-1: TPS62933 8-Pin SOT-583 Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps62933_app.png",
+          "page": 28,
+          "caption": "Figure 10-1: TPS62933 Reference Design Application Schematic"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps62933_land.png",
+          "page": 49,
+          "caption": "DRL0008A SOT-583-8 Example Board Layout"
+        }
+      }
+    },
+    "TPS629210": {
+      "bom_mpn": "TPS629210DRLR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U222",
+        "U223"
+      ],
+      "sheets": [
+        "main_3v3_supply"
+      ],
+      "package": "DRL0008A (SOT-583-8, 1.6x2.1 mm, 0.5 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/TPS629210_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps629210.pdf",
+      "key_spec_limits": {
+        "vin_range_v": "3.0-17 V",
+        "vout_range_v": "0.6-5.5 V (VFB = 0.6 V +/-1% or VSET resistor)",
+        "iout_max_a": "1.0 A continuous synchronous buck",
+        "iq_ua": "4 uA typ ultralow Iq",
+        "fsw": "Selectable 1.0 MHz or 2.5 MHz, auto PWM/PFM or FPWM via S-CONF"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps629210_pinout.png",
+          "page": 3,
+          "caption": "Figure 6-1 & Table 6-1: TPS629210 8-Pin SOT-583 Pinout"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps629210_app.png",
+          "page": 19,
+          "caption": "Figure 9-1: TPS629210 Typical Application Setup"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps629210_land.png",
+          "page": 49,
+          "caption": "DRL0008A SOT-583-8 Example Board Layout"
+        }
+      }
+    },
+    "LM66100": {
+      "bom_mpn": "LM66100DCKR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U230"
+      ],
+      "sheets": [
+        "power_button"
+      ],
+      "package": "DCK0006A (SC-70-6 / SOT-363, 0.65 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/LM66100_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/lm66100.pdf",
+      "key_spec_limits": {
+        "vin_range_v": "1.5-5.5 V",
+        "imax_a": "1.5 A ideal diode with integrated PMOS (RON = 79 mOhm typ @ 3.6 V)",
+        "iq_na": "150 nA typ",
+        "rcb": "Integrated reverse current blocking & reverse polarity protection"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_lm66100_pinout.png",
+          "page": 3,
+          "caption": "Section 5: DCK 6-Pin SC-70 Pin Configuration and Functions"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_lm66100_app.png",
+          "page": 10,
+          "caption": "Figure 15: Dual LM66100 Ideal Diode ORing Application"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_lm66100_land.png",
+          "page": 21,
+          "caption": "DCK0006A SC-70-6 Example Board Layout"
+        }
+      }
+    },
+    "TPS3700": {
+      "bom_mpn": "TPS3700DDCR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "U231"
+      ],
+      "sheets": [
+        "power_button"
+      ],
+      "package": "DDC0006A (TSOT-23-6 / SOT-23-THIN-6, 0.95 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/TPS3700_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tps3700.pdf",
+      "key_spec_limits": {
+        "vdd_range_v": "1.8-18 V wide supply",
+        "threshold_mv": "400 mV internal reference (+/-0.75% over temp, 5.5 mV hyst)",
+        "iq_ua": "5.5 uA typ",
+        "outputs": "Dual open-drain outputs (OUTA OV, OUTB UV) rated up to 18 V"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps3700_pinout.png",
+          "page": 4,
+          "caption": "Section 5: DDC 6-Pin SOT-23-THIN Pin Configuration"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps3700_app.png",
+          "page": 16,
+          "caption": "Figure 20: TPS3700 Window Voltage Detector Typical Application"
+        },
+        "block": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tps3700_block.png",
+          "page": 11,
+          "caption": "Figure 14: Window Voltage Detector Functional Block Diagram"
+        }
+      }
+    },
+    "LTC2954": {
+      "bom_mpn": "LTC2954ITS8-1",
+      "vendor": "Analog Devices (Linear Technology)",
+      "refdes": [
+        "U232"
+      ],
+      "sheets": [
+        "power_button"
+      ],
+      "package": "TS8 (TSOT-23-8, 0.65 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/LTC2954_adi.pdf",
+      "source_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/2954fb.pdf",
+      "key_spec_limits": {
+        "vin_range_v": "2.7-26.4 V operating (33 V abs max)",
+        "iq_ua": "6 uA typ",
+        "pb_esd": "+/-10 kV HBM ESD on PB pin (-6 V to +33 V tolerant)",
+        "timers": "Adjustable turn-on debounce (ONT) and turn-off delay (PDT); LTC2954-1 high-true open-drain EN + INTn/KILLn handshake"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_ltc2954_pinout.png",
+          "page": 2,
+          "caption": "TS8 8-Lead TSOT-23 Pin Configuration"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_ltc2954_app.png",
+          "page": 1,
+          "caption": "LTC2954-1 Typical Pushbutton On/Off Application"
+        },
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_ltc2954_pkg.png",
+          "page": 16,
+          "caption": "TS8 8-Lead Plastic TSOT-23 Package Outline and Recommended Pad Layout"
+        }
+      }
+    },
+    "74LVC1G14GW": {
+      "bom_mpn": "74LVC1G14GW,125",
+      "vendor": "Nexperia",
+      "refdes": [
+        "U233"
+      ],
+      "sheets": [
+        "power_button"
+      ],
+      "package": "TSSOP5 / SOT353-1 (SC-70-5, 0.65 mm pitch)",
+      "status": "blocked_or_unavailable",
+      "pdf_path": null,
+      "source_url": "https://assets.nexperia.com/documents/data-sheet/74LVC1G14.pdf",
+      "unavailable_reason": "assets.nexperia.com returned HTTP 403 WAF block to automated HTTP clients; not bypassed per policy.",
+      "key_spec_limits": {
+        "vcc_range_v": "1.65-5.5 V",
+        "function": "Single inverting Schmitt trigger (Y = NOT A)",
+        "io_drive_ma": "+/-24 mA @ 3.0 V",
+        "ioff": "Supports partial-power-down (Ioff) & 5.5 V tolerant input"
+      },
+      "crops": {}
+    },
+    "DMN2056U": {
+      "bom_mpn": "DMN2056U-7",
+      "vendor": "Diodes Incorporated",
+      "refdes": [
+        "Q204",
+        "Q205",
+        "Q207",
+        "Q204B",
+        "Q205B",
+        "Q207B",
+        "Q212",
+        "Q214",
+        "Q221",
+        "Q225"
+      ],
+      "sheets": [
+        "usb_c_pd_wetport",
+        "usb_c_port_b_crossbar",
+        "battery_charger_2s",
+        "main_3v3_supply",
+        "power_button"
+      ],
+      "package": "SOT-23 (3-pin)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/DMN2056U_diodes.pdf",
+      "source_url": "https://www.diodes.com/assets/Datasheets/DMN2056U.pdf",
+      "key_spec_limits": {
+        "vds_max_v": "20 V N-channel enhancement MOSFET",
+        "vgs_max_v": "+/-8 V",
+        "id_cont_a": "4.0 A @ VGS=4.5 V, TA=25 C",
+        "rds_on_mohm": "38 mOhm max @ VGS=4.5 V; 45 mOhm max @ VGS=2.5 V",
+        "vgs_th_v": "0.4-1.0 V"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_dmn2056u_pinout.png",
+          "page": 1,
+          "caption": "SOT-23 Top View Pinout and Internal Schematic"
+        },
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_dmn2056u_pkg.png",
+          "page": 7,
+          "caption": "SOT-23 Package Outline Dimensions and Suggested Pad Layout"
+        }
+      }
+    },
+    "DMP2035U": {
+      "bom_mpn": "DMP2035U-7",
+      "vendor": "Diodes Incorporated",
+      "refdes": [
+        "Q202",
+        "Q203",
+        "Q208",
+        "Q202B",
+        "Q203B",
+        "Q208B",
+        "Q213"
+      ],
+      "sheets": [
+        "usb_c_pd_wetport",
+        "usb_c_port_b_crossbar",
+        "battery_charger_2s"
+      ],
+      "package": "SOT-23 (3-pin)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/DMP2035U_diodes.pdf",
+      "source_url": "https://www.diodes.com/assets/Datasheets/DMP2035U.pdf",
+      "key_spec_limits": {
+        "vds_max_v": "-20 V P-channel enhancement MOSFET",
+        "vgs_max_v": "+/-10 V",
+        "id_cont_a": "-4.9 A @ VGS=-4.5 V, TA=25 C",
+        "rds_on_mohm": "35 mOhm max @ VGS=-4.5 V; 45 mOhm max @ VGS=-2.5 V; 70 mOhm max @ VGS=-1.8 V",
+        "vgs_th_v": "-0.4 to -1.0 V"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_dmp2035u_pinout.png",
+          "page": 1,
+          "caption": "SOT-23 Top View Pinout and Internal Schematic"
+        },
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_dmp2035u_pkg.png",
+          "page": 6,
+          "caption": "SOT-23 Package Outline Dimensions and Suggested Pad Layout"
+        }
+      }
+    },
+    "PMEG4050EP": {
+      "bom_mpn": "PMEG4050EP,115",
+      "vendor": "Nexperia",
+      "refdes": [
+        "D215"
+      ],
+      "sheets": [
+        "battery_charger_2s"
+      ],
+      "package": "SOD128 (CFP5, 3.8x2.5 mm)",
+      "status": "blocked_or_unavailable",
+      "pdf_path": null,
+      "source_url": "https://assets.nexperia.com/documents/data-sheet/PMEG4050EP.pdf",
+      "unavailable_reason": "assets.nexperia.com returned HTTP 403 WAF block to automated HTTP clients; not bypassed per policy.",
+      "key_spec_limits": {
+        "vr_max_v": "40 V Schottky barrier rectifier",
+        "if_av_a": "5.0 A continuous forward current",
+        "vf_max_mv": "490 mV max @ IF = 5 A, Tj = 25 C",
+        "tj_max_c": "150 C"
+      },
+      "crops": {}
+    },
+    "BAT54JFILM": {
+      "bom_mpn": "BAT54JFILM",
+      "vendor": "STMicroelectronics",
+      "refdes": [
+        "D201",
+        "D202",
+        "D206",
+        "D210",
+        "D211",
+        "D212",
+        "D217A",
+        "D217B",
+        "D218A",
+        "D218B",
+        "D218C"
+      ],
+      "sheets": [
+        "usb_c_pd_wetport",
+        "usb_c_port_b_crossbar",
+        "battery_charger_2s"
+      ],
+      "package": "SOD-323 (2-pin)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/BAT54J_st.pdf",
+      "source_url": "https://www.st.com/resource/en/datasheet/bat54.pdf",
+      "key_spec_limits": {
+        "vrrm_v": "40 V single Schottky barrier diode",
+        "if_cont_ma": "300 mA continuous",
+        "vf_max_mv": "320 mV @ 1 mA; 400 mV @ 10 mA; 1000 mV @ 100 mA",
+        "c_typ_pf": "7 pF @ VR=1 V, 1 MHz",
+        "tj_max_c": "150 C"
+      },
+      "crops": {
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_bat54jfilm_pkg.png",
+          "page": 7,
+          "caption": "Figures 13 & 14 & Table 7: SOD-323 Package Dimensions and Footprint"
+        }
+      }
+    },
+    "SiS406DN": {
+      "bom_mpn": "SiS406DN-T1-GE3",
+      "vendor": "Vishay Siliconix",
+      "refdes": [
+        "Q210",
+        "Q211"
+      ],
+      "sheets": [
+        "battery_charger_2s"
+      ],
+      "package": "PowerPAK 1212-8 Single (3.3x3.3 mm, 0.65 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/SiS406DN_vishay.pdf",
+      "source_url": "https://www.vishay.com/docs/68805/sis406dn.pdf",
+      "key_spec_limits": {
+        "vds_max_v": "30 V TrenchFET N-channel MOSFET",
+        "vgs_max_v": "+/-20 V",
+        "id_cont_a": "14 A (TC=25 C)",
+        "rds_on_mohm": "11.0 mOhm max @ VGS=10 V; 14.5 mOhm max @ VGS=4.5 V",
+        "qg_typ_nc": "8.4 nC @ VGS=4.5 V"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sis406dn_pinout.png",
+          "page": 1,
+          "caption": "PowerPAK 1212-8 Single Pinout and N-Channel Symbol"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sis406dn_land.png",
+          "page": 12,
+          "caption": "Recommended Minimum Pads for PowerPAK 1212-8 Single"
+        }
+      }
+    },
+    "SiS412DN": {
+      "bom_mpn": "SiS412DN-T1-GE3",
+      "vendor": "Vishay Siliconix",
+      "refdes": [
+        "Q200",
+        "Q201",
+        "Q200B",
+        "Q201B"
+      ],
+      "sheets": [
+        "usb_c_pd_wetport",
+        "usb_c_port_b_crossbar"
+      ],
+      "package": "PowerPAK 1212-8 Single (3.3x3.3 mm, 0.65 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/SiS412DN_vishay.pdf",
+      "source_url": "https://www.vishay.com/docs/69006/sis412dn.pdf",
+      "key_spec_limits": {
+        "vds_max_v": "30 V TrenchFET N-channel MOSFET (USB-PD 20 V VBUS back-to-back)",
+        "vgs_max_v": "+/-20 V",
+        "id_cont_a": "12 A (package limited, TC=25 C), 8.7 A @ TA=25 C",
+        "rds_on_mohm": "24 mOhm max @ VGS=10 V; 30 mOhm max @ VGS=4.5 V",
+        "qg_typ_nc": "3.8 nC @ VGS=4.5 V"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sis412dn_pinout.png",
+          "page": 1,
+          "caption": "PowerPAK 1212-8 Single Pinout and N-Channel Symbol"
+        },
+        "pkg": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_sis412dn_pkg.png",
+          "page": 7,
+          "caption": "PowerPAK 1212-8 Single Mechanical Package Outline"
+        }
+      }
+    },
+    "TVS2200": {
+      "bom_mpn": "TVS2200DRVR",
+      "vendor": "Texas Instruments",
+      "refdes": [
+        "D200",
+        "D200B"
+      ],
+      "sheets": [
+        "usb_c_pd_wetport",
+        "usb_c_port_b_crossbar"
+      ],
+      "package": "DRV0006A (WSON-6-1EP, 2.0x2.0 mm, 0.65 mm pitch)",
+      "status": "available",
+      "pdf_path": ".swarm_work/design_doc/datasheets/power/TVS2200_ti.pdf",
+      "source_url": "https://www.ti.com/lit/ds/symlink/tvs2200.pdf",
+      "key_spec_limits": {
+        "vrwm_v": "22 V flat-clamp surge protector for 20 V USB-C PD VBUS",
+        "vclamp_v": "26.5 V typ @ 35 A (8/20 us)",
+        "ipp_max_a": "40 A (8/20 us surge)",
+        "esd_rating": "+/-30 kV IEC 61000-4-2 contact & air"
+      },
+      "crops": {
+        "pinout": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tvs2200_pinout.png",
+          "page": 3,
+          "caption": "Figure 6-1 & Table 6-1: DRV 6-Pin WSON Pinout and Functions"
+        },
+        "app": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tvs2200_app.png",
+          "page": 10,
+          "caption": "Figure 9-1: TVS2200 Surge Protection Application"
+        },
+        "land": {
+          "path": "docs/chip_verification_manual/assets/ds_mcu_pwr/ds_tvs2200_land.png",
+          "page": 19,
+          "caption": "DRV0006A WSON-6 Example Board Layout"
+        }
+      }
+    }
+  }
+}

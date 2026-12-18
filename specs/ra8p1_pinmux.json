@@ -2,7 +2,7 @@
   "schema_version": "1.1.0",
   "issue": "RA8HW-78",
   "stage": "architecture_spec",
-  "updated_date": "2026-12-16",
+  "updated_date": "2026-12-18",
   "purchasing_authorized": false,
   "mcu": {
     "part_number": "R7KA8P1KFLCAC#UC0",
@@ -32,13 +32,13 @@
           "ball": "B14",
           "port": "P909",
           "old_signal": "CEU_D2",
-          "new_signal": "SPARE_P909 (FLASH_TORCH_EN retired w/ TPS61052)"
+          "new_signal": "CAM_SHUTTER_N"
         },
         {
           "ball": "B13",
           "port": "P908",
           "old_signal": "CEU_D3",
-          "new_signal": "SPARE_P908 (FLASH_HWEN retired w/ TPS61052)"
+          "new_signal": "AUDIO_ADC_INT_N"
         },
         {
           "ball": "A15",
@@ -131,7 +131,7 @@
         "AVCC_USBHS",
         "AVCC_MIPI"
       ],
-      "notes": "Both VCC and VCC2 MUST stay >=3.00 V for 32-bit SDRAM (RA8P1 Datasheet Table 2.2/2.4). 1.8V touch (TT21100) isolates/translates externally via PCA9306DCUR + 2x SN74AXC1T45DBVR (Ioff)."
+      "notes": "Both VCC and VCC2 MUST stay >=3.00 V for 16-bit SDRAM (IS42S16320F-6BLI, 64 MiB, DQ0..15, DQM0..1; RA8P1 Datasheet Table 2.2/2.4). 1.8V touch (TT21100) isolates/translates externally via U304 PCA9306DCUR + 2x SN74AXC1T45DBVR (Ioff)."
     },
     "+1V8_MIPI_HOST": {
       "nominal_v": 1.8,
@@ -205,7 +205,7 @@
       "pullup_domain_v": 3.3,
       "pullup_rail": "+3V3_MCU",
       "pullup_ohm": 2200,
-      "arbitration_note": "Single-master RA8P1 IIC2_A bus; BQ25798 (0x6B) moved to private I2C_PD_LOCAL (TPS25751 I2Cc), eliminating multi-master collision. TPS651851 (0x68) isolated via TCA9517ADGKR (EN=PERIPH_5V_EN) so +5V0_PERIPH=0V at boot cannot clamp I2C_PWR.",
+      "arbitration_note": "Single-master RA8P1 IIC2_A bus; BQ25798 (0x6B) moved to private I2C_PD_LOCAL (TPS25751 I2Cc), eliminating multi-master collision. TPS651851 (0x68) isolated via U301 PCA9306DCUR (VREF1=+3V3_MCU, VREF2=EN via 200k R378 to +3V3_EPD_LOGIC gated by PERIPH_5V_EN; 0V-offset LOWs < 0.4V V_IL & zero back-power when +5V0_PERIPH off).",
       "devices": [
         {
           "device": "TPS25751SRSMR (USB-PD + Wet Port I2Ct)",
@@ -249,7 +249,7 @@
           "power_domain": "+5V0_PERIPH / +3V3_SYS",
           "power_gated": true,
           "enable_signal": "PERIPH_5V_EN",
-          "isolator": "TI TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_SYS, EN=PERIPH_5V_EN; Ioff Hi-Z when +5V0_PERIPH off)",
+          "isolator": "TI PCA9306DCUR (U301; VREF1=+3V3_MCU, VREF2=EN via 200k R378 to +3V3_EPD_LOGIC gated by PERIPH_5V_EN; 0V-offset LOWs < 0.4V V_IL & Ioff Hi-Z when +5V0_PERIPH off)",
           "notes": "Default 0x68 (alt 0x48 not used); isolated when PERIPH_5V_EN=0 to prevent SDA/SCL ESD clamping before +5V0_PERIPH rises"
         },
         {
@@ -291,11 +291,11 @@
       "speed_khz": 400,
       "pullup_domain_v": 3.3,
       "pullup_rail": "+3V3_MCU",
-      "pullup_ohm": 3300,
-      "level_translation": "TT21100 (0x24) sits behind TI PCA9306DCUR (VREF1=VDD_TOUCH_1V8, VREF2=+3V3_MCU, EN=TP_PWR_EN; 4.7k PU to VDD_TOUCH_1V8). XU316 (0x42) & ES9039Q2M (0x48) sit behind TI TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN; 3.3k PU to +3V3_AUDIO_DIG). Prevents unpowered-device ~0.3V clamping of LIS2DTW12/OPT4001.",
+      "pullup_ohm": 4700,
+      "level_translation": "TT21100 (0x24) sits behind TI PCA9306DCUR (U304; VREF1=VDD_TOUCH_1V8, VREF2=+3V3_MCU, EN=TP_PWR_EN; 4.7k PU to VDD_TOUCH_1V8). XU316 (0x42) & TLV320ADC5120 (0x4E) sit behind TI PCA9306DCUR (U404; VREF1=+3V3_MCU, VREF2=EN via 200k R556 to +3V3_AUDIO_DIG; 0V-offset LOWs & Ioff when AUDIO_DIG_EN=0), and ES9039Q2M (0x48) sits behind U404 + U424 PCA9306DCUR (VREF2=EN via 200k R559 to +3V3_DAC_AVCC; zero back-power when AUDIO_AUX_EN=0 & <0.4V V_IL). Prevents unpowered-device ~0.3V clamping of LIS2DTW12/OPT4001.",
       "isolators": {
-        "touch_1v8": "TI PCA9306DCUR (EN=TP_PWR_EN)",
-        "audio_3v3_dig": "TI TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN)"
+        "touch_1v8": "TI PCA9306DCUR (U304; EN=TP_PWR_EN)",
+        "audio_3v3_dig": "TI PCA9306DCUR (U404 on +3V3_AUDIO_DIG; plus U424 PCA9306DCUR on +3V3_DAC_AVCC for ES9039Q2M 0x48)"
       },
       "devices": [
         {
@@ -315,7 +315,7 @@
           "power_domain": "VDD_TOUCH_1V8",
           "power_gated": true,
           "enable_signal": "TP_PWR_EN",
-          "isolator": "TI PCA9306DCUR (VREF1=VDD_TOUCH_1V8, VREF2=+3V3_MCU, EN=TP_PWR_EN)"
+          "isolator": "TI PCA9306DCUR (U304; VREF1=VDD_TOUCH_1V8, VREF2=+3V3_MCU, EN=TP_PWR_EN)"
         },
         {
           "device": "XU316-1024-QF60B-C24 (Control I2C Target, fw-defined)",
@@ -325,8 +325,8 @@
           "power_domain": "+3V3_AUDIO_DIG",
           "power_gated": true,
           "enable_signal": "AUDIO_DIG_EN",
-          "isolator": "TI TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN)",
-          "notes": "Firmware-assigned I2C target address; isolated via TCA9517ADGKR (Ioff Hi-Z) when +3V3_AUDIO_DIG off"
+          "isolator": "TI PCA9306DCUR (U404; VREF1=+3V3_MCU, VREF2=EN via 200k R556 to +3V3_AUDIO_DIG, gated by AUDIO_DIG_EN)",
+          "notes": "Firmware-assigned I2C target address; isolated via U404 PCA9306DCUR (0V-offset LOWs & Ioff Hi-Z) when +3V3_AUDIO_DIG off"
         },
         {
           "device": "OPT4001DTSR (Ambient Light Sensor)",
@@ -342,10 +342,10 @@
           "address_7bit": "0x48",
           "alt_addresses_7bit": [],
           "voltage_v": 3.3,
-          "power_domain": "+3V3_AUDIO_DIG",
+          "power_domain": "+3V3_AUDIO_DIG / +3V3_DAC_AVCC",
           "power_gated": true,
           "enable_signal": "AUDIO_DIG_EN",
-          "isolator": "TI TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN)"
+          "isolator": "TI PCA9306DCUR (U404 on +3V3_AUDIO_DIG + U424 on +3V3_DAC_AVCC; 0V-offset LOWs < 0.4V V_IL & zero back-power when AUDIO_AUX_EN=0)"
         },
         {
           "device": "TLV320ADC5120IRTER (2-Ch 120dB Audio ADC)",
@@ -357,7 +357,7 @@
           "power_domain": "+3V3_AUDIO_DIG",
           "power_gated": true,
           "enable_signal": "AUDIO_DIG_EN",
-          "isolator": "TI TCA9517ADGKR (VCCA=+3V3_MCU, VCCB=+3V3_AUDIO_DIG, EN=AUDIO_DIG_EN)",
+          "isolator": "TI PCA9306DCUR (U404; VREF1=+3V3_MCU, VREF2=EN via 200k R556 to +3V3_AUDIO_DIG, gated by AUDIO_DIG_EN)",
           "notes": "Hardware fixed 7-bit I2C address 0x4E (0x4C broadcast); captures 3.5mm CTIA TRRS mic + on-board IM73A135V01 MEMS mic"
         }
       ]
@@ -379,9 +379,9 @@
       "speed_khz": 400,
       "pullup_domain_v": 3.3,
       "pullup_rail": "+3V3_MCU",
-      "pullup_ohm": 1500,
+      "pullup_ohm": 4700,
       "icfer_fmpe": true,
-      "notes": "Dedicated IIC1 with ICFER.FMPE=1 (15mA sink) per Pcam 5C 1.5k pull-ups + onboard GTL2002 isolation; optional 0x0C VCM AF address reserved",
+      "notes": "Dedicated IIC1 with ICFER.FMPE=1 (15mA sink) + U328 PCA9306DCUR isolator (R366/R367=3.3k -> +3V3_MCU, R391/R392=3.3k -> CAM_3V3, VREF2=EN via 200k R390 -> CAM_3V3; zero back-power when CAM_PWR_EN=0); hosts RPi Camera Module 3 IMX708 (0x1A) + DW9807 VCM AF (0x0C)",
       "devices": [
         {
           "device": "Sony IMX708 (RPi Camera Module 3 12MP PDAF Sensor)",
@@ -391,8 +391,8 @@
           "power_domain": "CAM_3V3 (onboard 1.8V LDO)",
           "power_gated": true,
           "enable_signal": "CAM_PWR_EN",
-          "isolator": "TI GTL2002DCUR (VREF1=1.8V switched, VREF2=3.3V)",
-          "notes": "12MP BSI CMOS MIPI CSI-2 image sensor; open-source Linux imx708.c driver"
+          "isolator": "TI PCA9306DCUR (U328; VREF1=+3V3_MCU, VREF2=EN via 200k R390 to CAM_3V3, zero back-power when CAM_PWR_EN=0)",
+          "notes": "12MP BSI CMOS MIPI CSI-2 image sensor; 24.000 MHz onboard osc; open-source Linux imx708.c driver"
         },
         {
           "device": "Dongwoon DW9807 VCM AF Actuator (onboard RPi Cam 3)",
@@ -402,7 +402,7 @@
           "power_domain": "CAM_3V3 (onboard 1.8V/2.8V LDO)",
           "power_gated": true,
           "enable_signal": "CAM_PWR_EN",
-          "isolator": "TI GTL2002DCUR",
+          "isolator": "TI PCA9306DCUR (U328; VREF1=+3V3_MCU, VREF2=EN via 200k R390 to CAM_3V3)",
           "notes": "Hardware PDAF voice-coil autofocus lens driver inside RPi Camera Module 3"
         }
       ]
@@ -498,10 +498,11 @@
       "ra8p1_ssi_note": "RA8P1 SSI1_B (P700/P701/P702) operates in I2S slave mode clocked by XU316/audio clock bank for <=192 kHz local playback (respecting 12.5 MHz SSI limit); PCM384/768 & DSD512 stream over USBHS -> XU316."
     },
     "camera_clock": {
-      "source": "Onboard 12.000 MHz XVCLK on Digilent Pcam 5C (410-358)",
+      "source": "Onboard 24.000 MHz XVCLK on Raspberry Pi Camera Module 3 (SC1223 / Sony IMX708)",
+      "frequency_mhz": 24.0,
       "host_mclk_required": false,
       "mipi_csi2_bitrate_mbps_per_lane": 672.0,
-      "ov5640_pll_note": "Camera firmware MUST program OV5640 PLL for 12.000 MHz XVCLK (not 24 MHz EK-RA8P1 CU450 config)."
+      "imx708_pll_note": "RPi Camera Module 3 (Sony IMX708) has an onboard 24.000 MHz oscillator; firmware programs IMX708 PLL for 24.000 MHz XVCLK (336 MHz MIPI DDR clock, 672 Mbps/lane <= 720 Mbps/lane RA8P1 Table 2.96 HS-RX max) and controls DW9807 VCM AF at 0x0C on IIC1_CAM."
     }
   },
   "pinmux": [
@@ -1791,7 +1792,7 @@
         "GTIOC7B",
         "VIO_D13"
       ],
-      "notes": "SDRAM CS#"
+      "notes": "IS42S16320F-6BLI (U100, 16-bit SDRAM, DQ0..15, DQM0..1, 64 MiB) CS#"
     },
     {
       "ball": "M6",
@@ -1813,7 +1814,7 @@
         "GTIOC1B",
         "AD0FLAG1"
       ],
-      "notes": "S28HL01GTFPBHI030 CS# (OM_0_CS1)"
+      "notes": "IS25LX512M-JHLE (U101, 64 MiB Octal NOR, ball C2=S#) CS# (OM_0_CS1)"
     },
     {
       "ball": "U5",
@@ -1833,7 +1834,7 @@
         "OM_0_SCLK",
         "GTIOC13B"
       ],
-      "notes": "Octal NOR clock (30R series damping)"
+      "notes": "IS25LX512M-JHLE (U101, ball B2=C) Octal NOR clock (30R series damping)"
     },
     {
       "ball": "P6",
@@ -2060,7 +2061,7 @@
         "ULPTO1-DS",
         "ADSYNC"
       ],
-      "notes": "Octal NOR INT# GPIO/IRQ0 input"
+      "notes": "IS25LX512M-JHLE (U101, ball A5=ERR#/INT#) open-drain ECC interrupt GPIO/IRQ0 input"
     },
     {
       "ball": "P17",
@@ -3076,7 +3077,7 @@
         "ET1_INT",
         "GTIOC0A"
       ],
-      "notes": "Dedicated IIC1_CAM SCL (ICFER.FMPE=1, 1.5k PU)"
+      "notes": "Dedicated IIC1_CAM SCL (U328 PCA9306DCUR isolator, R366=3.3k PU to +3V3_MCU, ICFER.FMPE=1)"
     },
     {
       "ball": "U15",
@@ -3098,7 +3099,7 @@
         "ET1_LINKSTA",
         "GTIOC0B"
       ],
-      "notes": "Dedicated IIC1_CAM SDA (ICFER.FMPE=1, 1.5k PU)"
+      "notes": "Dedicated IIC1_CAM SDA (U328 PCA9306DCUR isolator, R367=3.3k PU to +3V3_MCU, ICFER.FMPE=1)"
     },
     {
       "ball": "R15",
@@ -3893,7 +3894,7 @@
         "AGTOA0",
         "ADST0"
       ],
-      "notes": "\u00b15V_AUDIO pre-reg & LT3042/LT3094 EN (HW gated by MAIN_PWR_EN)"
+      "notes": "\u00b15V5_AUDIO_PRE (U418 TPS629210 / U419 TPS63700) & U420 LT3045 (+5V0) / U421 LT3094 (-5V0) / U422 LT3042 (+3V3_DAC_AVCC) EN (HW gated by MAIN_PWR_EN via U423)"
     },
     {
       "ball": "A16",
@@ -3930,7 +3931,7 @@
         "MOSI7_B",
         "OM_0_SCLKN"
       ],
-      "notes": "LT8582 \u00b112V_HP EN (HW ANDed w/ PD_PWR_GOOD & MAIN_PWR_EN)"
+      "notes": "LT8582 \u00b18.5V/\u00b112V_HP EN (allowed on Battery/5V/PD; HW gated by AUDIO_FAULT_N, AUDIO_THERM_ALERT_N, AUDIO_OUT_SEL=4.4mm, MAIN_PWR_EN)"
     },
     {
       "ball": "P8",
@@ -4111,7 +4112,7 @@
         "GTCPPO5",
         "VIO_D13"
       ],
-      "notes": "IIC2_A SCL -> TPS25751 I2Ct(0x20), TPS61052(0x33), MAX17261(0x36), TPS651851(0x68 via TCA9517ADGKR)"
+      "notes": "IIC2_A SCL -> TPS25751 Port A (0x20), Port B (0x21), TPS61052 (0x33), MAX17261 (0x36), TMP1075 (0x49), TPS651851 (0x68 via U301 PCA9306DCUR)"
     },
     {
       "ball": "N12",
@@ -4163,7 +4164,7 @@
         "AGTOB1",
         "ADST0"
       ],
-      "notes": "IIC0_A SCL -> LIS2DTW12(0x18), TT21100(0x24 via PCA9306DCUR), XU316(0x42) & ES9039Q2M(0x48 via TCA9517ADGKR), OPT4001(0x44)"
+      "notes": "IIC0_A SCL -> LIS2DTW12 (0x18), TT21100 (0x24 via U304 PCA9306DCUR), OPT4001 (0x44), XU316 (0x42) & TLV320ADC5120 (0x4E via U404 PCA9306DCUR), ES9039Q2M (0x48 via U404+U424 PCA9306DCUR)"
     },
     {
       "ball": "R16",
@@ -4771,10 +4772,10 @@
     {
       "ball": "R12",
       "port": "P003",
-      "signal": "SPARE_P003",
-      "subsystem": "spare",
-      "function": "ANALOG/SPARE",
-      "direction": "spare",
+      "signal": "JACK35_MOIST_ADC",
+      "subsystem": "audio",
+      "function": "AN003",
+      "direction": "input",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -4783,15 +4784,15 @@
         "AN003",
         "IVCMP3"
       ],
-      "notes": "Spare AN003 analog/GPIO"
+      "notes": "3.5mm TRRS aux-jack passive moisture ADC sense (P22 DET35_FILT via R572 10k / C521 100n / D421 clamp; ~3.3V dry empty, 0.5-2.8V wet, ~0V dry plug)"
     },
     {
       "ball": "T12",
       "port": "P007",
-      "signal": "SPARE_P007",
-      "subsystem": "spare",
-      "function": "ANALOG/SPARE",
-      "direction": "spare",
+      "signal": "JACK44_MOIST_ADC",
+      "subsystem": "audio",
+      "function": "AN007",
+      "direction": "input",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -4800,7 +4801,7 @@
         "AN007",
         "IVCMP3"
       ],
-      "notes": "Spare AN007 analog/GPIO"
+      "notes": "4.4mm balanced aux-jack passive moisture ADC sense (P22 DET44_FILT via R573 10k / C522 100n / D420 clamp; ~3.3V dry empty, 0.5-2.8V wet, ~0V dry plug)"
     },
     {
       "ball": "N9",

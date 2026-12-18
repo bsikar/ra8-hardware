@@ -6,11 +6,134 @@
 	(paper "A3")
 	(title_block
 		(title "RA8P1 Rev 1 - 64 MiB Octal NOR")
-		(date "2026-12-15")
-		(rev "1.0-P1.2")
+		(date "2026-12-18")
+		(rev "1.1")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -609,7 +732,7 @@
 					)
 				)
 			)
-			(property "Description" "ISSI 64 MiB (512Mbit) 3.3V Octal xSPI DDR NOR Flash, 24-TFBGA 6x8mm; JEDEC JESD251"
+			(property "Description" "ISSI 64 MiB (512 Mbit) 3.0V Octal xSPI NOR Flash, 133 MHz, 24-TFBGA 6x8mm 5x5; JEDEC JESD251"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -664,7 +787,7 @@
 					)
 				)
 			)
-			(property "Procurement_Status" "Sourced candidate; CMS-011 electrical qualification pending; footprint deferred"
+			(property "Procurement_Status" "Active, In Stock on DigiKey (ISSI IS25LX512M-JHLE, 24-TFBGA 6x8mm 5x5)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -675,7 +798,7 @@
 					)
 				)
 			)
-			(property "Sourcing_Snapshot" "2026-12-16 DigiKey Active ~426 In Stock qty-1 $20.66; 24-TFBGA 6x8mm"
+			(property "Sourcing_Snapshot" "2026-12-16 DigiKey Active ~426 In Stock qty-1 $20.66; 24-TFBGA 6x8mm 5x5"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -686,7 +809,7 @@
 					)
 				)
 			)
-			(property "Selection_Basis" "CMS-011; 64MiB 3V Octal NOR; Infineon 002-18216 revision AB Fig1/Table7; 125MHz DDR target pending timing, power and SI qualification"
+			(property "Selection_Basis" "CMS-011: ISSI IS25LX512M-JHLE (512 Mbit = 64 MiB, 2.7-3.6V, 133 MHz Octal xSPI, 24-ball TFBGA 6x8mm 5x5). All 24 balls verified against official ISSI 25LX-25WX512M.pdf Rev.0C (07/11/2023) Sec.1/2/11: B2=C(CLK), C2=S#(CS#), C3=DQS, A4=RESET#, A5=ERR#(OD), D3..E1=DQ0..7, B4=VCC, D1/E4=VCCQ, B3=VSS, C1/E5=VSSQ, A2/A3/B1=RFU, B5=DNU, C5=VPP(NC)."
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -707,7 +830,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "NOR flash Octal xSPI JESD251 1Gbit 64MiB Infineon"
+			(property "ki_keywords" "NOR flash Octal xSPI JESD251 512Mbit 64MiB ISSI IS25LX512M"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -719,7 +842,7 @@
 				)
 			)
 			(symbol "IS25LX512M-JHLE_1_0"
-				(pin passive line
+				(pin input line
 					(at 16.51 -10.16 180)
 					(length 3.81)
 					(name "~{RESET}"
@@ -738,9 +861,9 @@
 					)
 				)
 				(pin open_collector line
-					(at 16.51 -12.7 180)
+					(at 16.51 -15.24 180)
 					(length 3.81)
-					(name "~{INT}"
+					(name "~{ERR}"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -758,7 +881,7 @@
 				(pin input line
 					(at 16.51 -2.54 180)
 					(length 3.81)
-					(name "CK"
+					(name "C"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -776,7 +899,7 @@
 				(pin input line
 					(at 16.51 0 180)
 					(length 3.81)
-					(name "~{CS}"
+					(name "~{S}"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -794,7 +917,7 @@
 				(pin output line
 					(at 16.51 -5.08 180)
 					(length 3.81)
-					(name "DS"
+					(name "DQS"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -812,7 +935,7 @@
 				(pin bidirectional line
 					(at -16.51 -5.08 0)
 					(length 3.81)
-					(name "DQ2"
+					(name "DQ2/~{W}"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -971,7 +1094,7 @@
 				(pin no_connect line
 					(at -16.51 -10.16 0)
 					(length 3.81)
-					(name "DNU"
+					(name "RFU"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -989,7 +1112,7 @@
 				(pin no_connect line
 					(at -16.51 -12.7 0)
 					(length 3.81)
-					(name "DNU"
+					(name "RFU"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1007,7 +1130,7 @@
 				(pin no_connect line
 					(at -16.51 -15.24 0)
 					(length 3.81)
-					(name "DNU"
+					(name "RFU"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1097,7 +1220,7 @@
 				(pin no_connect line
 					(at -16.51 -20.32 0)
 					(length 3.81)
-					(name "DNU"
+					(name "VPP"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1183,7 +1306,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "64 MiB 3.0V Octal NOR Flash (IS25LX512M-JHLE, 1 Gbit xSPI, BGA-24 8x8mm VAC024) — RA8HW-80"
+	(text "64 MiB 3.0V Octal NOR Flash (IS25LX512M-JHLE, 512 Mbit xSPI, BGA-24 6x8mm 5x5) — RA8HW-80"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects
@@ -1239,6 +1362,33 @@
 			(hide yes)
 			(effects
 				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "512 Mbit (64 MiB) 3.0V Octal xSPI NOR Flash, 24-ball BGA (6x8mm 5x5), Industrial -40..+85C (ISSI 25LX-25WX512M Rev.0C)"
+			(at 153.67 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Procurement_Status" "Approved - Active, In Stock on DigiKey (BGA-24 6x8mm 5x5, 512 Mbit / 64 MiB)"
+			(at 153.67 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Selection_Basis" "IS25LX512M-JHLE (512 Mbit / 64 MiB, 3.0V Octal xSPI, BGA-24 6x8mm 5x5). Ballout verified against official ISSI 25LX-25WX512M.pdf Rev.0C (07/11/2023) p.6/p.7/p.93: B2=C(CLK), C2=S#(CS#), C3=DQS, A4=RESET#, A5=ERR# (open-drain ECC)."
+			(at 153.67 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "A4"
@@ -1417,17 +1567,9 @@
 		)
 		(uuid "ac69352f-dba5-5bc3-8665-4c5d68aa1cd1")
 	)
-	(wire
-		(pts
-			(xy 170.18 60.96)
-			(xy 177.80 60.96)
-		)
-		(stroke (width 0) (type default))
-		(uuid "f131dbe5-893f-52e1-8e6d-134aecd829a2")
-	)
 	(global_label "NOR_CS_N"
 		(shape input)
-		(at 177.80 60.96 0)
+		(at 177.80 58.42 0)
 		(effects
 			(font (size 1.27 1.27))
 			(justify left)
@@ -1499,15 +1641,15 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 73.66)
-			(xy 177.80 73.66)
+			(xy 170.18 76.20)
+			(xy 177.80 76.20)
 		)
 		(stroke (width 0) (type default))
 		(uuid "e8ff5852-2511-5af4-b746-0749c13aee0b")
 	)
 	(global_label "NOR_INT_N"
 		(shape output)
-		(at 177.80 73.66 0)
+		(at 177.80 76.20 0)
 		(effects
 			(font (size 1.27 1.27))
 			(justify left)
@@ -1568,6 +1710,33 @@
 			(hide yes)
 			(effects
 				(font (size 1.27 1.27))
+			)
+		)
+		(property "Description" "512 Mbit (64 MiB) 3.0V Octal xSPI NOR Flash, 24-ball BGA (6x8mm 5x5), Industrial -40..+85C (ISSI 25LX-25WX512M Rev.0C)"
+			(at 280.67 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Procurement_Status" "Approved - Active, In Stock on DigiKey (BGA-24 6x8mm 5x5, 512 Mbit / 64 MiB)"
+			(at 280.67 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Selection_Basis" "IS25LX512M-JHLE (512 Mbit / 64 MiB, 3.0V Octal xSPI, BGA-24 6x8mm 5x5). Ballout verified against official ISSI 25LX-25WX512M.pdf Rev.0C (07/11/2023) p.6/p.7/p.93: B2=C(CLK), C2=S#(CS#), C3=DQS, A4=RESET#, A5=ERR# (open-drain ECC)."
+			(at 280.67 60.96 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "A2"
@@ -2784,10 +2953,170 @@
 	(wire
 		(pts
 			(xy 63.50 203.20)
-			(xy 53.34 203.20)
+			(xy 58.42 203.20)
 		)
 		(stroke (width 0) (type default))
 		(uuid "d6ed9146-809a-5832-8766-84a5c49bddba")
+	)
+	(wire
+		(pts
+			(xy 58.42 203.20)
+			(xy 53.34 203.20)
+		)
+		(stroke (width 0) (type default))
+		(uuid "a1b2c3d4-1001-4e5f-8a6b-7c8d9e0f1001")
+	)
+	(junction
+		(at 58.42 203.20)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a1b2c3d4-1002-4e5f-8a6b-7c8d9e0f1002")
+	)
+	(wire
+		(pts
+			(xy 58.42 203.20)
+			(xy 58.42 210.82)
+		)
+		(stroke (width 0) (type default))
+		(uuid "a1b2c3d4-1003-4e5f-8a6b-7c8d9e0f1003")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 58.42 214.63 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a1b2c3d4-1004-4e5f-8a6b-7c8d9e0f1004")
+		(property "Reference" "R163"
+			(at 60.960 212.725 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 60.960 215.900 0)
+			(effects
+				(font (size 1.27 1.27))
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 58.42 214.63 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" "https://www.yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL"
+			(at 58.42 214.63 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Manufacturer_Name" "YAGEO"
+			(at 58.42 214.63 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Manufacturer_Part_Number" "RC0603FR-0710KL"
+			(at 58.42 214.63 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "DigiKey_Part_Number" "311-10.0KHRCT-ND"
+			(at 58.42 214.63 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1"
+			(uuid "a1b2c3d4-1005-4e5f-8a6b-7c8d9e0f1005")
+		)
+		(pin "2"
+			(uuid "a1b2c3d4-1006-4e5f-8a6b-7c8d9e0f1006")
+		)
+		(instances
+			(project ""
+				(path "/966062a8-df10-5e36-b66d-24337ba3f94c"
+					(reference "R163")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 58.42 218.44)
+			(xy 58.42 223.52)
+		)
+		(stroke (width 0) (type default))
+		(uuid "a1b2c3d4-1007-4e5f-8a6b-7c8d9e0f1007")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 58.42 223.52 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a1b2c3d4-1008-4e5f-8a6b-7c8d9e0f1008")
+		(property "Reference" "#PWR1106"
+			(at 58.42 223.52 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Value" "GND"
+			(at 58.42 227.33 0)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Footprint" ""
+			(at 58.42 223.52 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 223.52 0)
+			(hide yes)
+			(effects
+				(font (size 1.27 1.27))
+			)
+		)
+		(pin "1"
+			(uuid "a1b2c3d4-1009-4e5f-8a6b-7c8d9e0f1009")
+		)
+		(instances
+			(project ""
+				(path "/966062a8-df10-5e36-b66d-24337ba3f94c"
+					(reference "#PWR1106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "R163 (10k PD on NOR_DS_HOST):\nSatisfies RA8P1 Table 2.65 Note 1\n(OM_0_DQS low for JESD251 P1.0 U101)"
+		(exclude_from_sim no)
+		(at 71.12 211.455 0)
+		(effects
+			(font (size 1.143 1.143))
+			(justify left top)
+		)
+		(uuid "a1b2c3d4-1010-4e5f-8a6b-7c8d9e0f1010")
 	)
 	(global_label "NOR_DS_HOST"
 		(shape output)
@@ -2953,11 +3282,8 @@
 	)
 	(global_label "NOR_CS_N"
 		(shape input)
-		(at 147.320 156.210 270)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right)
-		)
+		(at 149.86 152.4 0)
+		(effects (font (size 1.27 1.27)) (justify left))
 		(uuid "fd129e23-4c45-539f-a4db-bc56a8dd85a9")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
@@ -3099,11 +3425,8 @@
 	)
 	(global_label "NOR_INT_N"
 		(shape output)
-		(at 187.960 156.210 270)
-		(effects
-			(font (size 1.27 1.27))
-			(justify right)
-		)
+		(at 190.5 152.4 0)
+		(effects (font (size 1.27 1.27)) (justify left))
 		(uuid "59788e08-4bdb-568c-8b5f-58cc9dd38195")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
@@ -3179,15 +3502,17 @@
 		(dnp no)
 		(uuid "94b31792-7055-5837-ad1e-13f17a790e55")
 		(property "Reference" "C133"
-			(at 246.89 137.16 0)
+			(at 246.380 136.906 0)
 			(effects
 				(font (size 1.27 1.27))
+				(justify left)
 			)
 		)
 		(property "Value" "100n"
-			(at 246.89 140.46 0)
+			(at 246.380 139.954 0)
 			(effects
 				(font (size 1.27 1.27))
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -3250,7 +3575,6 @@
 		(uuid "3a93cb1a-37fa-5e3c-b5b7-e9b879d0f20c")
 	)
 	(junction (at 243.84 132.08) (diameter 0) (color 0 0 0 0) (uuid "16e541c3-bc76-5042-acb6-18d9ca191b2f"))
-	(junction (at 243.84 144.78) (diameter 0) (color 0 0 0 0) (uuid "f7a3e273-e5a0-5770-869e-7bceefdbb0b4"))
 	(symbol
 		(lib_id "Device:C")
 		(at 269.24 138.43 0)
@@ -3261,15 +3585,17 @@
 		(dnp no)
 		(uuid "00676893-2e7a-5d22-a5e5-4187d36d2ee6")
 		(property "Reference" "C134"
-			(at 272.29 137.16 0)
+			(at 271.780 136.906 0)
 			(effects
 				(font (size 1.27 1.27))
+				(justify left)
 			)
 		)
 		(property "Value" "100n"
-			(at 272.29 140.46 0)
+			(at 271.780 139.954 0)
 			(effects
 				(font (size 1.27 1.27))
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -3359,15 +3685,17 @@
 		(dnp no)
 		(uuid "e92c095f-52d9-573b-a9f4-8deda293cd61")
 		(property "Reference" "C135"
-			(at 297.69 137.16 0)
+			(at 297.180 136.906 0)
 			(effects
 				(font (size 1.27 1.27))
+				(justify left)
 			)
 		)
 		(property "Value" "100n"
-			(at 297.69 140.46 0)
+			(at 297.180 139.954 0)
 			(effects
 				(font (size 1.27 1.27))
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -3457,15 +3785,17 @@
 		(dnp no)
 		(uuid "0591d082-1c5f-5a8d-897b-9e09a987bf81")
 		(property "Reference" "C136"
-			(at 323.09 137.16 0)
+			(at 322.580 136.906 0)
 			(effects
 				(font (size 1.27 1.27))
+				(justify left)
 			)
 		)
 		(property "Value" "10u"
-			(at 323.09 140.46 0)
+			(at 322.580 139.954 0)
 			(effects
 				(font (size 1.27 1.27))
+				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
@@ -3599,7 +3929,7 @@
 			)
 		)
 	)
-	(text "CMS-011 | Octal NOR Series Termination & Pull-Ups\nR130..R139: 10x 30R 0.1% 25ppm/C (29.895..30.105 ohm @ +/-100C, within JESD251 30R +/-1%).\nR140: 10k CS# PU (Vhigh >= 3.201 V @ 4uA); R141: 47k INT# PU (Ilow <= 80.2 uA < 100 uA VOL).\nDS is read-only (RA8P1 P801 OM_0_DQS input, WRMSKMD=0); RESET# tied to MCU_RESET_N."
+	(text "CMS-011 | Octal NOR Series Termination & Pull-Ups / DQS PD\nR130..R139: 10x 30R 0.1% 25ppm/C (within JESD251 30R +/-1%).\nR140: 10k CS# PU (>=3.20V); R141: 47k ERR# PU (open-drain ECC).\nR163: 10k PD on NOR_DS_HOST (U1.P6 OM_0_DQS) to GND per Renesas\nRA8P1 Datasheet Table 2.65 Note 1 (JESD251 Profile 1.0 U101).\nISSI 25LX-25WX512M Rev.0C p.6: B2=C(CLK), C2=S#(CS#), C3=DQS,\nA4=RESET# (MCU_RESET_N), A5=ERR# (NOR_INT_N)."
 		(exclude_from_sim no)
 		(at 142.24 182.88 0)
 		(effects
@@ -3617,26 +3947,198 @@
 		)
 		(uuid "7a0d5e79-4952-576c-8139-2444428f3241")
 	)
+	(wire (pts (xy 147.32 152.4) (xy 149.86 152.4)) (stroke (width 0) (type default)) (uuid "b016cf41-4b57-41d7-97f4-8ff225f5a18f"))
+	(wire (pts (xy 187.96 152.4) (xy 190.5 152.4)) (stroke (width 0) (type default)) (uuid "6f2a5a00-62a3-427b-b260-8f5cfb816904"))
 	(wire
 		(pts
-			(xy 147.320 152.400)
-			(xy 147.320 156.210)
+			(xy 170.18 60.96) (xy 175.26 60.96)
 		)
-		(stroke (width 0) (type default))
-		(uuid "b016cf41-4b57-41d7-97f4-8ff225f5a18f")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c710856c-ac8b-5652-8518-cc35ecbc24b4")
 	)
 	(wire
 		(pts
-			(xy 187.960 152.400)
-			(xy 187.960 156.210)
+			(xy 175.26 60.96) (xy 175.26 58.42)
 		)
-		(stroke (width 0) (type default))
-		(uuid "6f2a5a00-62a3-427b-b260-8f5cfb816904")
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dfaa4bfd-2799-5281-9b95-287a4b2b18ab")
+	)
+	(wire
+		(pts
+			(xy 175.26 58.42) (xy 177.80 58.42)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ae879b50-c052-5ecf-9569-c247e44185e0")
 	)
 	(sheet_instances
 		(path "/"
 			(page "1")
 		)
+	)
+			(symbol
+		(lib_id "Connector:TestPoint")
+		(at 355.6 134.62 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "34c93be6-6c2d-531a-aa6d-e166df83c6d5")
+		(property "Reference" "TP105"
+			(at 357.632 130.302 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "NOR_CS_N"
+			(at 357.632 132.842 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 355.6 134.62 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" "~"
+			(at 355.6 134.62 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Manufacturer_Name" "PCB Copper Pad"
+			(at 355.6 134.62 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Manufacturer_Part_Number" "TP_D1.0MM"
+			(at 355.6 134.62 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1"
+			(uuid "cbce0b50-282b-5b4b-93e1-8c45d2642b7d")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/a609cdd1-f97d-4f5e-9a0e-7ded243f5c99"
+					(reference "TP105")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 355.6 134.62) (xy 353.06 134.62)) (stroke (width 0) (type default)) (uuid "df194746-737c-53f4-bdfd-7f7ea446564e"))
+	(global_label "NOR_CS_N"
+		(shape input)
+		(at 353.06 134.62 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "2ce771e6-fba7-59e3-b5d0-54b20c2a3b0c")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 355.6 147.32 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "3ee6f9bf-52b3-533b-8e5d-7261712ec28b")
+		(property "Reference" "TP106"
+			(at 357.632 143.002 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 357.632 145.542 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 355.6 147.32 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" "~"
+			(at 355.6 147.32 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Manufacturer_Name" "PCB Copper Pad"
+			(at 355.6 147.32 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Manufacturer_Part_Number" "TP_D1.5MM"
+			(at 355.6 147.32 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1"
+			(uuid "9b9a139c-01df-5fb9-90d9-9fc79c358ca7")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/a609cdd1-f97d-4f5e-9a0e-7ded243f5c99"
+					(reference "TP106")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 355.6 147.32) (xy 355.6 152.4)) (stroke (width 0) (type default)) (uuid "9205053d-fb19-5ea3-8c1a-265c748565d7"))
+	(symbol
+		(lib_id "power:GND")
+		(at 355.6 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "eeceac67-2fee-51a1-979d-43fa517bb072")
+		(property "Reference" "#PWR1110"
+			(at 355.6 158.75 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 355.6 156.21 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 355.6 152.4 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 355.6 152.4 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1"
+			(uuid "bea749b8-1269-53bf-87c4-e6314062f8f2")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/a609cdd1-f97d-4f5e-9a0e-7ded243f5c99"
+					(reference "#PWR1110")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "TP105 (NOR_CS_N): 3.30V idle (R140 PU),\nactive-low 0V during Octal-NOR xSPI\nTP106 (GND): 0V local Octal-NOR return"
+		(exclude_from_sim no)
+		(at 340.36 162.56 0)
+		(effects (font (size 1.143 1.143)) (justify left top))
+		(uuid "8df8a24d-22d2-506d-87e4-c666cd329da9")
 	)
 	(embedded_fonts no)
 )

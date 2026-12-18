@@ -26,6 +26,7 @@ SHEETS = [
     "ereader/audio_digital.kicad_sch",
     "ereader/audio_dac_iv.kicad_sch",
     "ereader/audio_headphones.kicad_sch",
+    "ereader/audio_hp_guard_jacks_adc.kicad_sch",
 ]
 
 REFDES_RANGES: dict[str, tuple[int, int]] = {
@@ -34,13 +35,13 @@ REFDES_RANGES: dict[str, tuple[int, int]] = {
     "K": (400, 409),
     "Q": (400, 419),
     "D": (400, 439),
-    "C": (400, 519),
+    "C": (400, 549),
     "R": (400, 599),
     "L": (400, 419),
     "FB": (400, 419),
     "J": (400, 409),
     "Y": (400, 409),
-    "TP": (400, 419),
+    "TP": (400, 469),
     "#PWR": (4000, 4999),
     "#FLG": (4000, 4999),
 }
@@ -110,6 +111,8 @@ def parse_symbol_props(block: str) -> dict[str, str]:
     props["unit"] = m_unit.group(1) if m_unit else "1"
     m_dnp = re.search(r'\(dnp\s+(yes|no)\)', block)
     props["dnp"] = m_dnp.group(1) if m_dnp else "no"
+    m_bom = re.search(r'\(in_bom\s+(yes|no)\)', block)
+    props["in_bom"] = m_bom.group(1) if m_bom else "yes"
     for pm in re.finditer(r'\(property\s+"([^"]+)"\s+"([^"]*)"', block):
         props[pm.group(1)] = pm.group(2)
     return props
@@ -272,7 +275,8 @@ def main() -> int:
                 if ref.startswith("#PWR") or ref.startswith("#FLG"):
                     continue
 
-                for req_field in ("Reference", "Value", "Footprint", "Manufacturer_Name", "Manufacturer_Part_Number"):
+                req_fields = ("Reference", "Value", "Footprint") if props.get("in_bom") == "no" else ("Reference", "Value", "Footprint", "Manufacturer_Name", "Manufacturer_Part_Number")
+                for req_field in req_fields:
                     val = props.get(req_field, "").strip()
                     assert val != "", f"Blank field {req_field!r} on {ref} in {rel}"
 
@@ -285,6 +289,7 @@ def main() -> int:
     dig_nets, dig_p2n = build_net_maps(net_roots["ereader/audio_digital.kicad_sch"])
     dac_nets, dac_p2n = build_net_maps(net_roots["ereader/audio_dac_iv.kicad_sch"])
     hp_nets, hp_p2n = build_net_maps(net_roots["ereader/audio_headphones.kicad_sch"])
+    guard_nets, guard_p2n = build_net_maps(net_roots["ereader/audio_hp_guard_jacks_adc.kicad_sch"])
 
     # 1. Digital Audio Front-End (audio_digital)
     assert any("XU316-1024-QF60B-C24" in p["Value"] for p in all_parts.get("U400", [])), "Missing XU316 U400"
@@ -303,20 +308,33 @@ def main() -> int:
     assert dig_p2n[("U402", "1")] == "XU_CORE_EN", "TPS62825 must be gated by XU_CORE_EN"
     assert dig_p2n[("U403", "1")] == "AUDIO_DIG_EN", "TPS22950 must be gated by AUDIO_DIG_EN"
     assert dig_p2n[("U403", "5")] == "+3V3_AUDIO_DIG", "TPS22950 must output +3V3_AUDIO_DIG"
+    assert "Audio:TI_DMQ0006A_VQFN-HR-6_1.5x1.5mm" == all_parts["U402"][0]["Footprint"], f"U402 DMQ0006A footprint mismatch: {all_parts['U402'][0]['Footprint']}"
+    assert "Package_TO_SOT_SMD:TSOT-23-6" == all_parts["U403"][0]["Footprint"], f"U403 TSOT-23-6 footprint mismatch: {all_parts['U403'][0]['Footprint']}"
     assert "Coilcraft_XGL4020_4.0x4.0mm" in all_parts["L400"][0]["Footprint"]
     pll_net = dig_p2n[("U400", "22")]
     assert dig_p2n[("FB400", "2")] == pll_net and pll_net != "+0V9_XU316"
     assert dig_p2n[("C417", "1")] == pll_net and dig_p2n[("C484", "1")] == pll_net, "C417/C484 must decouple IC side of FB400"
 
-    # TCA9517A I2C isolator on ES9039Q2M & XU316
-    assert "TCA9517ADGKR" in all_parts["U404"][0]["Manufacturer_Part_Number"], "U404 must be TCA9517ADGKR"
-    assert dig_p2n[("U404", "1")] == "+3V3_MCU", "TCA9517 VCCA must be +3V3_MCU"
-    assert dig_p2n[("U404", "8")] == "+3V3_AUDIO_DIG", "TCA9517 VCCB must be +3V3_AUDIO_DIG"
-    assert dig_p2n[("U404", "5")] == "AUDIO_DIG_EN", "TCA9517 EN must be AUDIO_DIG_EN"
-    assert dig_p2n[("U404", "2")] == "I2C_SENS_SCL" and dig_p2n[("U404", "3")] == "I2C_SENS_SDA"
-    assert dig_p2n[("U404", "7")] == "I2C_AUDIO_DIG_SCL" and dig_p2n[("U404", "6")] == "I2C_AUDIO_DIG_SDA"
+    # Wave 1A: PCA9306DCUR 0V-offset I2C isolators (U404 on P19, U424 on P20) + I_off domain isolators (U410..U414, U443)
+    assert "PCA9306DCUR" in all_parts["U404"][0]["Manufacturer_Part_Number"], "U404 must be PCA9306DCUR"
+    assert "100p" in all_parts["C404"][0]["Value"] and "100p" in all_parts["C514"][0]["Value"], "C404/C514 must be 100p C0G"
+    assert "560p" in all_parts["C520"][0]["Value"], "C520 U402 Cff must be 560p C0G"
+    assert "PMR10EZPJ000" in all_parts["R568"][0]["Manufacturer_Part_Number"], "R568 +0V9_XU316 staged jumper must be PMR10EZPJ000"
+    assert dig_p2n[("R568", "1")] == "/+0V9_XU316_RAW" and dig_p2n[("R568", "2")] == "+0V9_XU316"
+    assert dig_p2n[("R569", "1")] == "XU_CLK_SEL", "R569 must isolate XU_CLK_SEL -> Y402.OE"
+    assert dig_p2n[("U404", "1")] == "GND" and dig_p2n[("U404", "2")] == "+3V3_MCU"
+    assert dig_p2n[("U404", "3")] == "I2C_SENS_SCL" and dig_p2n[("U404", "4")] == "I2C_SENS_SDA"
+    assert dig_p2n[("U404", "6")] == "I2C_AUDIO_DIG_SCL" and dig_p2n[("U404", "5")] == "I2C_AUDIO_DIG_SDA"
+    assert dig_p2n[("U404", "7")] == dig_p2n[("U404", "8")], "U404 VREF2 must tie to EN"
     assert dig_p2n[("U400", "7")] == "I2C_AUDIO_DIG_SCL" and dig_p2n[("U400", "6")] == "I2C_AUDIO_DIG_SDA"
-    assert dac_p2n[("U415", "15")] == "I2C_AUDIO_DIG_SCL" and dac_p2n[("U415", "16")] == "I2C_AUDIO_DIG_SDA"
+    assert "SN74AXC1T45DBVR" in all_parts["U410"][0]["Manufacturer_Part_Number"]
+    assert dig_p2n[("U410", "3")] == "XU_RESET_N" and dig_p2n[("U410", "6")] == "+1V8_SYS"
+    assert "TXU0304PWR" in all_parts["U411"][0]["Manufacturer_Part_Number"]
+    for u_iso in ("U412", "U413", "U414", "U443"):
+        assert "SN74AXC1T45DBVR" in all_parts[u_iso][0]["Manufacturer_Part_Number"], f"{u_iso} must be SN74AXC1T45DBVR"
+    assert "PCA9306DCUR" in all_parts["U424"][0]["Manufacturer_Part_Number"], "U424 must be PCA9306DCUR"
+    assert dac_p2n[("U424", "2")] == "+3V3_AUDIO_DIG" and dac_p2n[("U424", "3")] == "I2C_AUDIO_DIG_SCL" and dac_p2n[("U424", "4")] == "I2C_AUDIO_DIG_SDA"
+    assert dac_p2n[("U424", "6")] == dac_p2n[("U415", "15")] and dac_p2n[("U424", "5")] == dac_p2n[("U415", "16")]
     assert dac_p2n[("U415", "19")] == "GND" and dac_p2n[("U415", "20")] == "GND" and dac_p2n[("U415", "29")] == "GND", "ES9039Q2M must be I2C 0x48"
 
     # FSC-BT1058 power & 0-ohm populated bypass network (MAJ-4)
@@ -370,21 +388,24 @@ def main() -> int:
     assert dac_p2n[("U421", "9")] == "/AUDIO_AUX_EN_GATED" and dac_p2n[("U421", "10")] == "AUDIO_AUX_PG"
     assert "LT3042IMSE#PBF" in all_parts["U422"][0]["Manufacturer_Part_Number"]
 
-    # 3. Dual-mode Headphone Amp & DC Protection (audio_headphones)
+    # 3. Headphone Power & Amplifiers (P21 audio_headphones) + Guard, Jacks & Audio ADC (P22 audio_hp_guard_jacks_adc)
     # CRIT-4: U438/U439/U448/U456/U458 1G97 pinouts (Battery/5V/PD planar mode + AUDIO_OUT_SEL jack mux)
     assert hp_p2n[("U438", "1")] == "GND" and hp_p2n[("U438", "3")] == "AUDIO_DESK_EN"
-    assert hp_p2n[("U438", "6")] == hp_p2n[("R453", "1")] and hp_p2n[("R453", "2")] == "+3V3_MCU" and hp_p2n[("U438", "6")] != "PD_PWR_GOOD"
+    assert {hp_p2n[("R453", "1")], hp_p2n[("R453", "2")]} == {hp_p2n[("U438", "6")], "+3V3_MCU"} and hp_p2n[("U438", "6")] != "PD_PWR_GOOD"
     assert hp_p2n[("U458", "1")] == "GND" and hp_p2n[("U458", "3")] == "/DESK_GATE_3" and hp_p2n[("U458", "6")] == "AUDIO_OUT_SEL"
-    assert hp_p2n[("U456", "1")] == "/AUDIO_DESK_ACTIVE" and hp_p2n[("U456", "3")] == "+3V3_MCU" and hp_p2n[("U456", "6")] == "AUDIO_OUT_SEL"
-    assert hp_p2n[("U439", "1")] == "AUDIO_AUX_EN" and hp_p2n[("U439", "3")] == "GND" and hp_p2n[("U439", "6")] == "/AUDIO_DESK_ACTIVE"
-    assert hp_p2n[("U448", "1")] == "GND" and hp_p2n[("U448", "3")] == "AUDIO_MUTE_RELAY_N" and hp_p2n[("U448", "6")] == "AUDIO_FAULT_N"
+    assert hp_p2n[("U456", "1")] == "AUDIO_DESK_ACTIVE" and hp_p2n[("U456", "3")] == "+3V3_MCU" and hp_p2n[("U456", "6")] == "AUDIO_OUT_SEL"
+    assert hp_p2n[("U439", "1")] == "AUDIO_AUX_PG" and hp_p2n[("U439", "3")] == "GND" and hp_p2n[("U439", "6")] == "AUDIO_DESK_ACTIVE"
+    assert hp_p2n[("R570", "1")] == hp_p2n[("U439", "4")] and hp_p2n[("R570", "2")] == "/AUDIO_IEM_EN", "R570 must bridge U439.Y -> AUDIO_IEM_EN"
+    assert guard_p2n[("U448", "1")] == "GND" and guard_p2n[("U448", "3")] == "AUDIO_MUTE_RELAY_N" and guard_p2n[("U448", "6")] == "AUDIO_FAULT_N"
     assert "RC0603FR-07100KL" in all_parts["R554"][0]["Manufacturer_Part_Number"] and hp_p2n[("R554", "1")] == "AUDIO_OUT_SEL" and hp_p2n[("R554", "2")] == "GND"
     for uref in ("U425", "U426"):
         assert "OPA1622IDRCR" in all_parts[uref][0]["Manufacturer_Part_Number"]
         assert hp_p2n[(uref, "2")] == "+5V0_AUDIO" and hp_p2n[(uref, "4")] == "-5V0_AUDIO"
     assert "4x10k" in all_parts["R471"][0]["Value"], "R471 DAC GND bias must be 4x10k"
-    for r_led in ("R460", "R488", "R472", "R489"):
+    for r_led in ("R460", "R488"):
         assert all_parts[r_led][0]["Value"] == "270R", f"AQY212GSX parallel LED resistor {r_led} must be 270R"
+    for r_led in ("R472", "R489"):
+        assert all_parts[r_led][0]["Value"] == "470R", f"AQY212GSX gain LED resistor {r_led} must be 470R"
     assert hp_p2n[("U440", "2")] == "GND" and hp_p2n[("U445", "2")] == "GND", "U440/U445 LEDs must be parallel to GND"
     assert hp_p2n[("U446", "2")] == "GND" and hp_p2n[("U449", "2")] == "GND", "U446/U449 LEDs must be parallel to GND"
     for r_vc in ("R517", "R518"):
@@ -392,6 +413,8 @@ def main() -> int:
     for c_hf in ("C485", "C486"):
         assert all_parts[c_hf][0]["Value"] == "47p", f"LT8582 VC HF cap {c_hf} must be 47p"
     assert "GRM32ER71H475KA88L" in all_parts["C459"][0]["Manufacturer_Part_Number"]
+    for lref in ("L407", "L408"):
+        assert "XGL4030-682MEC" in all_parts[lref][0]["Manufacturer_Part_Number"], f"{lref} must be XGL4030-682MEC"
     for lref in ("L407", "L408", "L409"):
         assert "Coilcraft_XGL4020_4.0x4.0mm" in all_parts[lref][0]["Footprint"]
     for uref in ("U427", "U428"):
@@ -401,69 +424,84 @@ def main() -> int:
         assert "5.49k" in all_parts[r_fb][0]["Value"], f"Desktop feedback resistor {r_fb} must be 5.49k 0.1%"
     buf_refs = [f"U{n}" for n in range(429, 437)]
     for uref in buf_refs:
-        assert "BUF634AIDR" in all_parts[uref][0]["Manufacturer_Part_Number"]
-        assert (uref, "1") not in hp_p2n or hp_p2n[(uref, "1")].startswith("unconnected-"), f"{uref} BW pin 1 must float"
+        assert "BUF634AIDDAR" in all_parts[uref][0]["Manufacturer_Part_Number"], f"{uref} must be BUF634AIDDAR HSOIC-8 PowerPAD"
+        assert hp_p2n[(uref, "1")] == "-12V0_HP" and hp_p2n[(uref, "4")] == "-12V0_HP" and hp_p2n[(uref, "9")] == "-12V0_HP", f"{uref} BW/V-/EP must tie to -12V0_HP"
     ballast_022 = [r for r, plist in all_parts.items() if r.startswith("R") and "0.22R" in plist[0]["Value"]]
     assert len(ballast_022) == 8, f"Expected 8x 0.22R BUF634A ballast resistors, found {len(ballast_022)}"
     assert "LT8582EDKD#TRPBF" in all_parts["U437"][0]["Manufacturer_Part_Number"]
-    assert "MBRM140T3G" in all_parts["D400"][0]["Manufacturer_Part_Number"] and "MBRM140T3G" in all_parts["D401"][0]["Manufacturer_Part_Number"]
-    # CRIT-5: K400/K401 COM->JACK, NO->HP, NC->100R bleed (never dead GND)
-    for kref in ("K400", "K401", "K402", "K403", "K404", "K405"):
-        assert "G6K-2F-Y DC3" in all_parts[kref][0]["Manufacturer_Part_Number"]
-    assert hp_p2n[("K400", "11")] == "/JACK_L_P" and hp_p2n[("K400", "14")] == "/HP_L_P"
-    assert hp_p2n[("K400", "21")] == "/JACK_L_N" and hp_p2n[("K400", "24")] == "/HP_L_N"
-    assert hp_p2n[("K401", "11")] == "/JACK_R_P" and hp_p2n[("K401", "14")] == "/HP_R_P"
-    assert hp_p2n[("K401", "21")] == "/JACK_R_N" and hp_p2n[("K401", "24")] == "/HP_R_N"
-    for kref in ("K400", "K401"):
-        for nc_pin in ("12", "22"):
-            assert hp_p2n[(kref, nc_pin)] != "GND", f"{kref}.{nc_pin} must bleed via 100R, not short to GND"
-    assert "4x100R" in all_parts["R504"][0]["Value"]
-    assert hp_p2n[("K404", "11")] == "/JACK_L_P" and hp_p2n[("K404", "12")] == "/J401_L_P" and hp_p2n[("K404", "14")] == "/J402_L_P"
-    assert hp_p2n[("K404", "21")] == "/JACK_R_P" and hp_p2n[("K404", "22")] == "/J401_R_P" and hp_p2n[("K404", "24")] == "/J402_R_P"
-    assert hp_p2n[("K405", "11")] == "/JACK_L_N" and hp_p2n[("K405", "14")] == "/J402_L_N"
-    assert hp_p2n[("K405", "21")] == "/JACK_R_N" and hp_p2n[("K405", "24")] == "/J402_R_N"
-    assert hp_p2n[("J401", "2")] == "/J401_L_P" and hp_p2n[("J401", "3")] == "/J401_R_P"
-    assert hp_p2n[("J402", "T")] == "/J402_L_P" and hp_p2n[("J402", "R1")] == "/J402_L_N"
-    assert hp_p2n[("J402", "R2")] == "/J402_R_P" and hp_p2n[("J402", "R3")] == "/J402_R_N"
-    assert hp_p2n[("U452", "1")] == "I2C_PWR_SDA" and hp_p2n[("U452", "2")] == "I2C_PWR_SCL" and hp_p2n[("U452", "3")] == "AUDIO_THERM_ALERT_N"
-    assert hp_p2n[("R530", "1")] == "VSYS" and hp_p2n[("R530", "2")] == "VSYS_HP"
-    assert hp_p2n[("U453", "3")] == "VSYS" and hp_p2n[("U453", "4")] == "VSYS_HP"
+    assert hp_p2n[("U437", "12")] == hp_p2n[("U437", "13")], "LT8582 SWA2(12) and SWB2(13) must tie together"
+    assert hp_p2n[("U437", "18")] == "GND" and hp_p2n[("U437", "19")] == "GND", "LT8582 SYNC1/SYNC2 must tie to GND"
+    assert "B340A-13-F" in all_parts["D400"][0]["Manufacturer_Part_Number"] and "B340A-13-F" in all_parts["D401"][0]["Manufacturer_Part_Number"]
     assert hp_p2n[("R534", "1")] == "+12V0_HP_RAW" and hp_p2n[("R534", "2")] == "+12V0_HP"
     assert hp_p2n[("R535", "1")] == "-12V0_HP_RAW" and hp_p2n[("R535", "2")] == "-12V0_HP"
     assert hp_p2n[("R536", "1")] == "/AUDIO_IEM_EN" and hp_p2n[("R536", "2")] == "GND"
-    for d_esd in ("D410", "D411", "D412", "D413", "D417", "D418"):
+
+    # P22 (audio_hp_guard_jacks_adc): Relays, DC/OC/Therm Guard, Jacks & Audio ADC
+    for kref in ("K400", "K401", "K402", "K403", "K404", "K405"):
+        assert "G6K-2F-Y DC3" in all_parts[kref][0]["Manufacturer_Part_Number"]
+    assert guard_p2n[("K404", "A1")] == "+3V3_MCU" and guard_p2n[("K405", "A1")] == "+3V3_MCU", "K404/K405 coils must tie to +3V3_MCU"
+    assert guard_p2n[("K400", "11")] == "/JACK_L_P" and guard_p2n[("K400", "14")] == "/HP_L_P"
+    assert guard_p2n[("K400", "21")] == "/JACK_L_N" and guard_p2n[("K400", "24")] == "/HP_L_N"
+    assert guard_p2n[("K401", "11")] == "/JACK_R_P" and guard_p2n[("K401", "14")] == "/HP_R_P"
+    assert guard_p2n[("K401", "21")] == "/JACK_R_N" and guard_p2n[("K401", "24")] == "/HP_R_N"
+    for kref in ("K400", "K401"):
+        for nc_pin in ("12", "22"):
+            assert guard_p2n[(kref, nc_pin)] != "GND", f"{kref}.{nc_pin} must bleed via 100R, not short to GND"
+    assert "4x100R" in all_parts["R504"][0]["Value"]
+    assert guard_p2n[("K404", "11")] == "/JACK_L_P" and guard_p2n[("K404", "12")] == "/J401_L_P" and guard_p2n[("K404", "14")] == "/J402_L_P"
+    assert guard_p2n[("K404", "21")] == "/JACK_R_P" and guard_p2n[("K404", "22")] == "/J401_R_P" and guard_p2n[("K404", "24")] == "/J402_R_P"
+    assert guard_p2n[("K405", "11")] == "/JACK_L_N" and guard_p2n[("K405", "14")] == "/J402_L_N"
+    assert guard_p2n[("K405", "21")] == "/JACK_R_N" and guard_p2n[("K405", "24")] == "/J402_R_N"
+    assert guard_p2n[("J401", "2")] == "/J401_L_P" and guard_p2n[("J401", "3")] == "/J401_R_P"
+    assert guard_p2n[("J402", "T")] == "/J402_L_P" and guard_p2n[("J402", "R1")] == "/J402_L_N"
+    assert guard_p2n[("J402", "R2")] == "/J402_R_P" and guard_p2n[("J402", "R3")] == "/J402_R_N"
+    assert guard_p2n[("U452", "1")] == "I2C_PWR_SDA" and guard_p2n[("U452", "2")] == "I2C_PWR_SCL" and guard_p2n[("U452", "3")] == "AUDIO_THERM_ALERT_N"
+    assert guard_p2n[("R530", "1")] == "VSYS" and guard_p2n[("R530", "2")] == "VSYS_HP"
+    assert guard_p2n[("U453", "3")] == "VSYS" and guard_p2n[("U453", "4")] == "VSYS_HP"
+    assert guard_p2n[("U454", "5")] == "/OC_REF_1V65" and guard_p2n[("U454", "6")] == "/OC_LATCH_H", "U454B pins 5/6 polarity mismatch"
+    assert guard_p2n[("R561", "1")] == "/DET35_RAW" and guard_p2n[("R561", "2")] == "/DET35_FILT", "R561 DET35 series protection missing"
+    assert "SN74LVC1G17DBVR" in all_parts["U459"][0]["Manufacturer_Part_Number"], "U459 must be SN74LVC1G17DBVR"
+    assert guard_p2n[("U459", "2")] == "/DET44_FILT" and guard_p2n[("U459", "4")] == "HP_JACK_DET_44_N"
+    assert {guard_p2n[("R571", "1")], guard_p2n[("R571", "2")]} == {"/DET44_RAW", "/DET44_FILT"}
+    assert "PESD18VF1BL" in all_parts["D419"][0]["Manufacturer_Part_Number"] and "BAT54S-7-F" in all_parts["D420"][0]["Manufacturer_Part_Number"]
+    for d_esd in ("D409", "D410", "D411", "D412", "D413", "D417", "D418", "D419"):
         assert "PESD18VF1BL" in all_parts[d_esd][0]["Manufacturer_Part_Number"]
     assert "TMP1075DGKR" in all_parts["U452"][0]["Manufacturer_Part_Number"]
     assert "INA180A2IDBVR" in all_parts["U453"][0]["Manufacturer_Part_Number"]
     assert "LM393BIDR" in all_parts["U454"][0]["Manufacturer_Part_Number"]
     assert "BAT54JFILM" in all_parts["D415"][0]["Manufacturer_Part_Number"] and "BAT54JFILM" in all_parts["D416"][0]["Manufacturer_Part_Number"]
-    # CTIA TRRS J401 (SJ-43516-SMT-TR) + TLV320ADC5120 + IM73A135V01
+    # CTIA TRRS J401 (SJ-43516-SMT-TR) + TLV320ADC5120 + IM73A135V01 + U443 I_off isolator
     assert "SJ-43516-SMT-TR" in all_parts["J401"][0]["Manufacturer_Part_Number"]
-    assert hp_p2n[("J401", "5")] == "/DET35_RAW" and hp_p2n[("J401", "4")] == "GND"
-    assert hp_p2n[("J401", "1")] == "/HEADSET_MIC_RAW"
+    assert guard_p2n[("J401", "5")] == "/DET35_RAW" and guard_p2n[("J401", "4")] == "GND"
+    assert guard_p2n[("J401", "1")] == "/HEADSET_MIC_RAW"
     assert "TLV320ADC5120IRTER" in all_parts["U450"][0]["Manufacturer_Part_Number"]
     assert "IM73A135V01XTSA1" in all_parts["MK400"][0]["Manufacturer_Part_Number"]
     assert "TPS7A2025PDBVR" in all_parts["U451"][0]["Manufacturer_Part_Number"]
-    assert hp_p2n[("U450", "6")] == "Net-(U450-SDOUT)" and "AUDIO_ADC_DATA" in hp_nets
-    assert hp_p2n[("U450", "11")] == "AUDIO_ADC_INT_N"
+    assert guard_p2n[("U450", "6")] == "Net-(U450-SDOUT)" and "AUDIO_ADC_DATA" in guard_nets
+    assert guard_p2n[("U450", "11")] == "/ADC_INT_DIG_N" and guard_p2n[("U443", "3")] == "/ADC_INT_DIG_N" and guard_p2n[("U443", "4")] == "AUDIO_ADC_INT_N"
     assert "NBA1-24-001" in all_parts["J402"][0]["Manufacturer_Part_Number"]
-    # MAJ-1: LM339 + BAT54S biased window detector
-    assert "LM339PWR" in all_parts["U441"][0]["Manufacturer_Part_Number"]
-    assert "LM339PWR" in all_parts["U442"][0]["Manufacturer_Part_Number"]
+    # MAJ-1: LM339BPWR + BAT54S biased window detector + R493 4x22k + C480..483 4.7u
+    assert "LM339BPWR" in all_parts["U441"][0]["Manufacturer_Part_Number"]
+    assert "LM339BPWR" in all_parts["U442"][0]["Manufacturer_Part_Number"]
+    assert "22k" in all_parts["R493"][0]["Value"], "R493 DC sense filter must be 4x22k"
+    for cref in ("C480", "C481", "C482", "C483"):
+        assert "4.7u" in all_parts[cref][0]["Value"], f"{cref} DC sense cap must be 4.7u"
     for d_clamp in ("D405", "D406", "D407", "D408"):
         assert "BAT54S-7-F" in all_parts[d_clamp][0]["Manufacturer_Part_Number"]
-        assert hp_p2n[(d_clamp, "1")] == "GND" and hp_p2n[(d_clamp, "2")] == "+5V0_AUDIO"
-    assert len(hp_nets.get("AUDIO_FAULT_N", set())) >= 10, "AUDIO_FAULT_N must connect 8 comparator outputs + PU + U448"
+        assert guard_p2n[(d_clamp, "1")] == "GND" and guard_p2n[(d_clamp, "2")] == "+5V0_AUDIO"
+    assert len(guard_nets.get("AUDIO_FAULT_N", set())) >= 10, "AUDIO_FAULT_N must connect 8 comparator outputs + PU + U448"
 
     # Cross-sheet global continuity checks
     for sig in ("DAC_MCLK", "DAC_I2S_BCK", "DAC_I2S_LRCK", "DAC_I2S_DATA", "I2C_AUDIO_DIG_SCL", "I2C_AUDIO_DIG_SDA"):
         assert sig in dig_nets and sig in dac_nets, f"Cross-sheet signal {sig} missing between audio_digital & audio_dac_iv"
     for sig in ("DAC_L_P", "DAC_L_N", "DAC_R_P", "DAC_R_N", "+5V0_AUDIO", "-5V0_AUDIO"):
         assert sig in dac_nets and sig in hp_nets, f"Cross-sheet signal {sig} missing between audio_dac_iv & audio_headphones"
+    for sig in ("IEM_L_P", "IEM_L_N", "IEM_R_P", "IEM_R_N", "DESK_L_P", "DESK_L_N", "DESK_R_P", "DESK_R_N", "AUDIO_DESK_ACTIVE", "J401_ISOLATE", "VSYS_HP"):
+        assert sig in hp_nets and sig in guard_nets, f"Cross-sheet signal {sig} missing between audio_headphones & audio_hp_guard_jacks_adc"
 
     print(
-        f"PASS check_audio: {len(all_parts)} unique components verified across 3 A3 sheets, "
-        f"0 ERC errors, all footprints resolved, TCA9517A/FSC-BT1058/ES9039Q2M/OPA1612/OPA1622/OPA1656+8xBUF634A/G6K-2F-Y OK."
+        f"PASS check_audio: {len(all_parts)} unique components verified across 4 A2 sheets, "
+        f"0 ERC errors, all footprints resolved, PCA9306/I_off/FSC-BT1058/ES9039Q2M/OPA1612/OPA1622/OPA1656+8xBUF634AIDDAR/G6K-2F-Y OK."
     )
     return 0
 

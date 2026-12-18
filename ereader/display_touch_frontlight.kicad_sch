@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "Capacitive Touch (TT21100) & Frontlight (2x TPS61165)")
-		(date "2026-12-15")
-		(rev "1.0-P3")
+		(date "2026-12-18")
+		(rev "1.1")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
@@ -1225,554 +1225,554 @@
 			(embedded_fonts no)
 		)
 		(symbol "Peripherals:FH34SRJ-10S-0.5SH(50)"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J" (at 0 19.05 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-			(property "Value" "FH34SRJ-10S-0.5SH(50)" (at 0 16.51 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-			(property "Footprint" "Peripherals:Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm" (at 0 -15.24 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Datasheet" "https://www.hirose.com/product/p/CL0580-1240-9-50" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Description" "Hirose FH34SRJ-10S-0.5SH(50) 10-pin 0.5mm pitch FPC connector for TT21100 Touch" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Manufacturer_Part_Number" "FH34SRJ-10S-0.5SH(50)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(symbol "FH34SRJ-10S-0.5SH(50)_0_1"
-				(rectangle (start -7.62 15.24) (end 7.62 -12.70) (stroke (width 0.254) (type default)) (fill (type background)))
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "J" (at 0 19.05 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+				(property "Value" "FH34SRJ-10S-0.5SH(50)" (at 0 16.51 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+				(property "Footprint" "Peripherals:Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm" (at 0 -15.24 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Datasheet" "https://www.hirose.com/product/p/CL0580-1240-9-50" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Description" "Hirose FH34SRJ-10S-0.5SH(50) 10-pin 0.5mm pitch FPC connector for TT21100 Touch" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Manufacturer_Part_Number" "FH34SRJ-10S-0.5SH(50)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(symbol "FH34SRJ-10S-0.5SH(50)_0_1"
+					(rectangle (start -7.62 15.24) (end 12.70 -12.70) (stroke (width 0.254) (type default)) (fill (type background)))
+				)
+				(symbol "FH34SRJ-10S-0.5SH(50)_1_1"
+					(pin passive line
+						(at -12.70 12.70 0)
+						(length 5.08)
+						(name "GND"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "1"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 10.16 0)
+						(length 5.08)
+						(name "VDD_TOUCH_1V8"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "2"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 7.62 0)
+						(length 5.08)
+						(name "XRES"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "3"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 5.08 0)
+						(length 5.08)
+						(name "INT"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "4"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 2.54 0)
+						(length 5.08)
+						(name "SDA"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "5"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 0.00 0)
+						(length 5.08)
+						(name "SCL"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "6"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 -2.54 0)
+						(length 5.08)
+						(name "NC_7"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "7"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 -5.08 0)
+						(length 5.08)
+						(name "VDDA_TP"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "8"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 -7.62 0)
+						(length 5.08)
+						(name "NC_9"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "9"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 -10.16 0)
+						(length 5.08)
+						(name "NC_10"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "10"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+				)
 			)
-			(symbol "FH34SRJ-10S-0.5SH(50)_1_1"
-				(pin passive line
-					(at -12.70 12.70 0)
-					(length 5.08)
-					(name "GND"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "1"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 10.16 0)
-					(length 5.08)
-					(name "VDD_TOUCH_1V8"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "2"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 7.62 0)
-					(length 5.08)
-					(name "XRES"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "3"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 5.08 0)
-					(length 5.08)
-					(name "INT"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "4"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 2.54 0)
-					(length 5.08)
-					(name "SDA"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "5"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 0.00 0)
-					(length 5.08)
-					(name "SCL"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "6"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 -2.54 0)
-					(length 5.08)
-					(name "NC_7"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "7"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 -5.08 0)
-					(length 5.08)
-					(name "VDDA_TP"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "8"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 -7.62 0)
-					(length 5.08)
-					(name "NC_9"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "9"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 -10.16 0)
-					(length 5.08)
-					(name "NC_10"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "10"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-			)
-		)
 		(symbol "Peripherals:FH34SRJ-6S-0.5SH(50)"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J" (at 0 13.97 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-			(property "Value" "FH34SRJ-6S-0.5SH(50)" (at 0 11.43 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-			(property "Footprint" "Peripherals:Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm" (at 0 -10.16 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Datasheet" "https://www.hirose.com/product/p/CL0580-1236-1-50" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Description" "Hirose FH34SRJ-6S-0.5SH(50) 6-pin 0.5mm pitch FPC connector for ED060KHE Frontlight" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Manufacturer_Part_Number" "FH34SRJ-6S-0.5SH(50)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(symbol "FH34SRJ-6S-0.5SH(50)_0_1"
-				(rectangle (start -7.62 10.16) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "J" (at 0 13.97 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+				(property "Value" "FH34SRJ-6S-0.5SH(50)" (at 0 11.43 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+				(property "Footprint" "Peripherals:Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm" (at 0 -10.16 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Datasheet" "https://www.hirose.com/product/p/CL0580-1236-1-50" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Description" "Hirose FH34SRJ-6S-0.5SH(50) 6-pin 0.5mm pitch FPC connector for ED060KHE Frontlight" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Manufacturer_Part_Number" "FH34SRJ-6S-0.5SH(50)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(symbol "FH34SRJ-6S-0.5SH(50)_0_1"
+					(rectangle (start -7.62 10.16) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
+				)
+				(symbol "FH34SRJ-6S-0.5SH(50)_1_1"
+					(pin passive line
+						(at -12.70 7.62 0)
+						(length 5.08)
+						(name "COOL_1P_A"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "1"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 5.08 0)
+						(length 5.08)
+						(name "COOL_1P_B"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "2"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 2.54 0)
+						(length 5.08)
+						(name "WARM_1P"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "3"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 0.00 0)
+						(length 5.08)
+						(name "WARM_1N"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "4"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 -2.54 0)
+						(length 5.08)
+						(name "COOL_1N_A"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "5"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin passive line
+						(at -12.70 -5.08 0)
+						(length 5.08)
+						(name "COOL_1N_B"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "6"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+				)
 			)
-			(symbol "FH34SRJ-6S-0.5SH(50)_1_1"
-				(pin passive line
-					(at -12.70 7.62 0)
-					(length 5.08)
-					(name "COOL_1P_A"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "1"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 5.08 0)
-					(length 5.08)
-					(name "COOL_1P_B"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "2"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 2.54 0)
-					(length 5.08)
-					(name "WARM_1P"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "3"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 0.00 0)
-					(length 5.08)
-					(name "WARM_1N"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "4"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 -2.54 0)
-					(length 5.08)
-					(name "COOL_1N_A"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "5"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin passive line
-					(at -12.70 -5.08 0)
-					(length 5.08)
-					(name "COOL_1N_B"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "6"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-			)
-		)
 		(symbol "Peripherals:SN74AXC1T45DBVR"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U" (at 0 11.43 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-			(property "Value" "SN74AXC1T45DBVR" (at 0 8.89 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 -10.16 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74axc1t45.pdf" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Description" "TI SN74AXC1T45DBVR 1-bit dual-supply level translator (0.65-3.6V, Ioff Hi-Z), SOT-23-6" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Manufacturer_Name" "Texas Instruments" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Manufacturer_Part_Number" "SN74AXC1T45DBVR" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(symbol "SN74AXC1T45DBVR_0_1"
-				(rectangle (start -10.16 7.62) (end 10.16 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "U" (at 0 11.43 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+				(property "Value" "SN74AXC1T45DBVR" (at 0 8.89 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+				(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 -10.16 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74axc1t45.pdf" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Description" "TI SN74AXC1T45DBVR 1-bit dual-supply level translator (0.65-3.6V, Ioff Hi-Z), SOT-23-6" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Manufacturer_Name" "Texas Instruments" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Manufacturer_Part_Number" "SN74AXC1T45DBVR" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(symbol "SN74AXC1T45DBVR_0_1"
+					(rectangle (start -10.16 7.62) (end 10.16 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
+				)
+				(symbol "SN74AXC1T45DBVR_1_1"
+					(pin power_in line
+						(at -15.24 5.08 0)
+						(length 5.08)
+						(name "VCCA"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "1"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin bidirectional line
+						(at -15.24 0.00 0)
+						(length 5.08)
+						(name "A"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "3"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin input line
+						(at -15.24 -5.08 0)
+						(length 5.08)
+						(name "DIR"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "5"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin power_in line
+						(at 15.24 5.08 180)
+						(length 5.08)
+						(name "VCCB"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "6"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin bidirectional line
+						(at 15.24 0.00 180)
+						(length 5.08)
+						(name "B"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "4"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+					(pin power_in line
+						(at 15.24 -5.08 180)
+						(length 5.08)
+						(name "GND"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "2"
+							(effects (font (size 1.27 1.27)))
+						)
+					)
+				)
 			)
-			(symbol "SN74AXC1T45DBVR_1_1"
-				(pin power_in line
-					(at -15.24 5.08 0)
-					(length 5.08)
-					(name "VCCA"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "1"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin bidirectional line
-					(at -15.24 0.00 0)
-					(length 5.08)
-					(name "A"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "3"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin input line
-					(at -15.24 -5.08 0)
-					(length 5.08)
-					(name "DIR"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "5"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin power_in line
-					(at 15.24 5.08 180)
-					(length 5.08)
-					(name "VCCB"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "6"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin bidirectional line
-					(at 15.24 0.00 180)
-					(length 5.08)
-					(name "B"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "4"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-				(pin power_in line
-					(at 15.24 -5.08 180)
-					(length 5.08)
-					(name "GND"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "2"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
-			)
-		)
 		(symbol "Peripherals:TPS22950CDDCR"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -6.35 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TPS22950CDDCR"
-				(at 2.54 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
-				(at 0 12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22950.pdf"
-				(at 1.27 -17.78 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "TI TPS22950CDDCR; 1.8..5.5 V current-limited load switch, reverse blocking and QOD. DDC6: ON1 VIN2 GND3 ILIM4 VOUT5 FLT6. FLT reports thermal/reverse faults, not current limiting alone."
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer_Name" "Texas Instruments"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer_Part_Number" "TPS22950CDDCR"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "DigiKey_Part_Number" "296-TPS22950CDDCRCT-ND"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/texas-instruments/TPS22950CDDCR/18187757"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sourcing_Snapshot" "2026-09-12: DigiKey Active, 7,698 in stock; USD 0.87 / 0.620 / 0.4898 at qty 1 / 10 / 100; 9-week lead. Unreserved; recheck before purchase."
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Procurement_Status" "Sourced candidate; rail budget, transient and sequencing qualification pending; footprint qualification deferred."
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Selection_Basis" "Supervised VDD_SD island; ILIM 2.21k gives table 0.38/0.50/0.62 A min/typ/max under stated conditions. Keep external 330R discharge and G30 undervoltage monitor. See ../design/microsd_power_interface.md."
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "high-side power distribution switch"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TPS22950CDDCR_0_1"
-				(rectangle
-					(start -7.62 5.08)
-					(end 7.62 -5.08)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "TPS22950CDDCR_1_1"
-				(pin input line
-					(at -10.16 -2.54 0)
-					(length 2.54)
-					(name "ON"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "U"
+					(at -6.35 6.35 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
 						)
 					)
 				)
-				(pin power_in line
-					(at -10.16 2.54 0)
-					(length 2.54)
-					(name "VIN"
-						(effects
-							(font
-								(size 1.27 1.27)
+				(property "Value" "TPS22950CDDCR"
+					(at 2.54 6.35 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Footprint" "Package_TO_SOT_SMD:TSOT-23-6"
+					(at 0 12.7 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22950.pdf"
+					(at 1.27 -17.78 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Description" "TI TPS22950CDDCR; 1.8..5.5 V current-limited load switch, reverse blocking and QOD. DDC6: ON1 VIN2 GND3 ILIM4 VOUT5 FLT6. FLT reports thermal/reverse faults, not current limiting alone."
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Manufacturer_Name" "Texas Instruments"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Manufacturer_Part_Number" "TPS22950CDDCR"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "DigiKey_Part_Number" "296-TPS22950CDDCRCT-ND"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/texas-instruments/TPS22950CDDCR/18187757"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Sourcing_Snapshot" "2026-09-12: DigiKey Active, 7,698 in stock; USD 0.87 / 0.620 / 0.4898 at qty 1 / 10 / 100; 9-week lead. Unreserved; recheck before purchase."
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Procurement_Status" "Sourced candidate; rail budget, transient and sequencing qualification pending; footprint qualification deferred."
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Selection_Basis" "Supervised VDD_SD island; ILIM 2.21k gives table 0.38/0.50/0.62 A min/typ/max under stated conditions. Keep external 330R discharge and G30 undervoltage monitor. See ../design/microsd_power_interface.md."
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "ki_keywords" "high-side power distribution switch"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(symbol "TPS22950CDDCR_0_1"
+					(rectangle
+						(start -7.62 5.08)
+						(end 7.62 -5.08)
+						(stroke
+							(width 0.254)
+							(type default)
+						)
+						(fill
+							(type background)
+						)
+					)
+				)
+				(symbol "TPS22950CDDCR_1_1"
+					(pin input line
+						(at -10.16 -2.54 0)
+						(length 2.54)
+						(name "ON"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
 							)
 						)
 					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
+					(pin power_in line
+						(at -10.16 2.54 0)
+						(length 2.54)
+						(name "VIN"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "2"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin power_in line
+						(at 0 -7.62 90)
+						(length 2.54)
+						(name "GND"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "3"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin passive line
+						(at -10.16 0 0)
+						(length 2.54)
+						(name "ILIM"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "4"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin power_out line
+						(at 10.16 2.54 180)
+						(length 2.54)
+						(name "VOUT"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "5"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin open_collector line
+						(at 10.16 -2.54 180)
+						(length 2.54)
+						(name "~{FLT}"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "6"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
 							)
 						)
 					)
 				)
-				(pin power_in line
-					(at 0 -7.62 90)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -10.16 0 0)
-					(length 2.54)
-					(name "ILIM"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_out line
-					(at 10.16 2.54 180)
-					(length 2.54)
-					(name "VOUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin open_collector line
-					(at 10.16 -2.54 180)
-					(length 2.54)
-					(name "~{FLT}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
+				(embedded_fonts no)
 			)
-			(embedded_fonts no)
-		)
 		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
@@ -2149,10 +2149,10 @@
 		(effects (font (size 2.0 2.0) (bold yes)) (justify left top))
 		(uuid "aa3b62ac-2a32-58fc-9c36-5944512b046e")
 	)
-	(text "Touch Isolation & Frontlight Notes:\n- TP_PWR_EN gates U302 (+3V3_TP) & U303 (VDD_TOUCH_1V8) and drives U304 PCA9306DCUR VREF2==EN via R317 (200k) + C328 (100nF) (~1.8V clamp on 0x24).\n- U305 & U306 SN74AXC1T45DBVR provide Ioff-rated 3.3V<->1.8V translation on TP_XRES_N & TP_INT_N.\n- Dual TPS61165DBVR boost LED drivers (C333/C336 4.7uF 25V 0805 X7R, FL_COOL_PWM / FL_WARM_PWM, 100k PD) drive Cool (7 LED) & Warm (6 LED) strings via J302.\n- R326/R327 provisional 10 ohm (20 mA = 200 mV / 10 R) gated by open_for_sample_receipt curve-trace."
+	(text "Touch Isolation & Frontlight Notes:\n- TP_PWR_EN gates U302 (+3V3_TP) & U303 (VDD_TOUCH_1V8) via TPS22950CDDCR (R328/R329=2.21k 1% -> 0.50 A min I_LIM spec) and drives U304 PCA9306DCUR VREF2==EN via R317 (200k) + C328 (100pF C0G/NP0) (~1.8V clamp on 0x24).\n- U305 & U306 SN74AXC1T45DBVR provide Ioff-rated 3.3V<->1.8V translation on TP_XRES_N & TP_INT_N.\n- Dual TPS61165DBVR boost LED drivers (C333/C336 4.7uF 25V 0805 X7R, D304/D305 STPS0560Z 60V, C334/C337 2.2uF 100V X7R 1210 GRM32ER72A225KA35L -> 2.63x @ 38V OVP) drive Cool & Warm strings via J302.\n- R326/R327 provisional 10 ohm (20 mA = 200 mV / 10 R) gated by open_for_sample_receipt curve-trace."
 		(exclude_from_sim no)
-		(at 20.3200 30.4800 0)
-		(effects (font (size 1.15 1.15)) (justify left top))
+		(at 20.3200 28.5750 0)
+		(effects (font (size 1.05 1.05)) (justify left top))
 		(uuid "d6089811-bb19-588d-865a-a33a9920aeca")
 	)
 	(rectangle
@@ -2183,6 +2183,14 @@
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22950.pdf" (at 81.2800 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 81.2800 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "TPS22950CDDCR" (at 81.2800 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "U302")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2197,6 +2205,14 @@
 		(property "Value" "+3V3_SYS" (at 45.7200 80.0100 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 50.8000 96.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 50.8000 96.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3100")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2213,6 +2229,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 60.9600 100.3300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 60.9600 100.3300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "GRM155R61C105KA12D" (at 60.9600 100.3300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C323")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2227,6 +2251,14 @@
 		(property "Value" "GND" (at 55.8800 95.2500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 60.9600 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 60.9600 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3101")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2238,11 +2270,19 @@
 		(dnp no)
 		(uuid "97c90e05-16ba-5888-bb9f-671da1259f58")
 		(property "Reference" "R328" (at 58.4200 101.6000 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "4.99k" (at 58.4200 104.1400 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "2.21k" (at 58.4200 104.1400 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 62.2300 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.yageo.com/" (at 62.2300 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 62.2300 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "RC0603FR-074K99L" (at 62.2300 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-072K21L" (at 62.2300 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R328")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2257,6 +2297,14 @@
 		(property "Value" "GND" (at 60.9600 110.4900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 58.4200 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 58.4200 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3102")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2273,6 +2321,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 48.2600 105.4100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 48.2600 105.4100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-07100KL" (at 48.2600 105.4100 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R315")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2287,6 +2343,14 @@
 		(property "Value" "GND" (at 48.2600 125.7300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 48.2600 109.2200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 48.2600 109.2200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3103")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(global_label "TP_PWR_EN"
 		(shape input)
@@ -2307,6 +2371,14 @@
 		(property "Value" "GND" (at 81.2800 110.4900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 81.2800 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 81.2800 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3104")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2321,6 +2393,14 @@
 		(property "Value" "+3V3_TP" (at 114.3000 92.7100 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 106.6800 96.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 106.6800 96.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3105")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2337,6 +2417,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 99.0600 100.3300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 99.0600 100.3300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "GRM155R61C105KA12D" (at 99.0600 100.3300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C324")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2351,6 +2439,14 @@
 		(property "Value" "GND" (at 99.0600 107.9500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 99.0600 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 99.0600 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3106")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(no_connect
 		(at 91.4400 101.6000)
@@ -2371,6 +2467,14 @@
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22950.pdf" (at 81.2800 152.4000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 81.2800 152.4000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "TPS22950CDDCR" (at 81.2800 152.4000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "U303")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2385,6 +2489,14 @@
 		(property "Value" "+1V8_SYS" (at 45.7200 135.8900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 50.8000 144.7800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 50.8000 144.7800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3107")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2401,6 +2513,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 60.9600 148.5900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 60.9600 148.5900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "GRM155R61C105KA12D" (at 60.9600 148.5900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C325")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2415,6 +2535,14 @@
 		(property "Value" "GND" (at 55.8800 151.1300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 60.9600 152.4000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 60.9600 152.4000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3108")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2426,11 +2554,19 @@
 		(dnp no)
 		(uuid "c84d534c-5e05-5251-9ec3-1dd212d5d527")
 		(property "Reference" "R329" (at 58.4200 154.9400 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "4.99k" (at 58.4200 157.4800 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "2.21k" (at 58.4200 157.4800 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 62.2300 147.3200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.yageo.com/" (at 62.2300 147.3200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 62.2300 147.3200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "RC0603FR-074K99L" (at 62.2300 147.3200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-072K21L" (at 62.2300 147.3200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R329")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2445,6 +2581,14 @@
 		(property "Value" "GND" (at 60.9600 163.8300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 58.4200 147.3200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 58.4200 147.3200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3109")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(global_label "TP_PWR_EN"
 		(shape input)
@@ -2465,6 +2609,14 @@
 		(property "Value" "GND" (at 81.2800 163.8300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 81.2800 160.0200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 81.2800 160.0200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3110")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2479,6 +2631,14 @@
 		(property "Value" "VDD_TOUCH_1V8" (at 114.3000 146.0500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 106.6800 144.7800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 106.6800 144.7800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3111")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2495,6 +2655,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 99.0600 148.5900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 99.0600 148.5900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "GRM155R61C105KA12D" (at 99.0600 148.5900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C326")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2509,6 +2677,14 @@
 		(property "Value" "GND" (at 99.0600 161.2900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 99.0600 152.4000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 99.0600 152.4000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3112")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(no_connect
 		(at 91.4400 154.9400)
@@ -2529,6 +2705,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 132.0800 82.5500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 132.0800 82.5500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL" (at 132.0800 82.5500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R318")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2543,6 +2727,14 @@
 		(property "Value" "VDD_TOUCH_1V8" (at 132.0800 74.9300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 132.0800 78.7400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 132.0800 78.7400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3113")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2557,6 +2749,14 @@
 		(property "Value" "GND" (at 132.0800 90.1700 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 132.0800 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 132.0800 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3114")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(rectangle
 		(start 152.4000 63.5000)
@@ -2586,6 +2786,14 @@
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/pca9306.pdf" (at 226.0600 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 226.0600 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "PCA9306DCUR" (at 226.0600 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "U304")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2600,6 +2808,14 @@
 		(property "Value" "VDD_TOUCH_1V8" (at 218.4400 85.0900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 223.5200 88.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 223.5200 88.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3115")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2616,6 +2832,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 213.3600 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 213.3600 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1005X7R1C104K050BC" (at 213.3600 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C327")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2630,6 +2854,14 @@
 		(property "Value" "GND" (at 208.2800 102.8700 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 213.3600 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 213.3600 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3116")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 228.6000 83.8200) (xy 228.6000 91.4400))
@@ -2660,6 +2892,14 @@
 		(property "Value" "PWR_FLAG" (at 231.1400 80.0100 0) (effects (font (size 1.0 1.0)) (justify left)))
 		(property "Footprint" "" (at 228.6000 83.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 228.6000 83.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#FLG3100")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 236.2200 91.4400) (xy 236.2200 104.1400))
@@ -2682,11 +2922,20 @@
 		(dnp no)
 		(uuid "a52bc9de-4227-54c1-b6f3-46d8d808c1cf")
 		(property "Reference" "C328" (at 243.8400 95.2500 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "100nF" (at 243.8400 97.7900 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100pF" (at 243.8400 97.7900 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 238.7600 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://product.tdk.com/" (at 238.7600 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Name" "TDK Corporation" (at 238.7600 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "C1005X7R1C104K050BC" (at 238.7600 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "Murata Electronics" (at 238.7600 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "DigiKey_Part_Number" "490-5922-1-ND" (at 241.3000 96.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRM1555C1H101JA01D" (at 238.7600 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C328")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2701,6 +2950,14 @@
 		(property "Value" "GND" (at 241.3000 104.1400 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 238.7600 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 238.7600 99.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3117")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2717,12 +2974,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 245.1100 91.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 245.1100 91.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-07200KL" (at 245.1100 91.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
-	)
-	(global_label "TP_PWR_EN"
-		(shape input)
-		(at 259.0800 104.1400 0)
-		(effects (font (size 1.27 1.27)) (justify left))
-		(uuid "b58a16f9-ff9d-5a10-936f-28c0eac1b7a5")
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R317")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2737,6 +2996,14 @@
 		(property "Value" "GND" (at 226.0600 123.1900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 226.0600 119.3800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 226.0600 119.3800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3118")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 180.3400 106.6800) (xy 198.1200 106.6800))
@@ -2795,6 +3062,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 198.1200 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 198.1200 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-074K7L" (at 198.1200 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R319")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2811,6 +3086,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 187.9600 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 187.9600 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-074K7L" (at 187.9600 95.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R320")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2825,6 +3108,14 @@
 		(property "Value" "VDD_TOUCH_1V8" (at 191.7700 87.6300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 193.0400 91.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 193.0400 91.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3119")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 236.2200 106.6800) (xy 259.0800 106.6800))
@@ -2836,17 +3127,6 @@
 		(at 259.0800 106.6800 0)
 		(effects (font (size 1.27 1.27)) (justify left))
 		(uuid "0eb99b2d-1cc3-55a1-9349-dd2d7f36100d")
-	)
-	(wire
-		(pts (xy 236.2200 109.2200) (xy 259.0800 109.2200))
-		(stroke (width 0) (type default))
-		(uuid "56a27c3f-1fe7-5153-9ad6-fc430f1796ae")
-	)
-	(global_label "I2C_SENS_SDA"
-		(shape bidirectional)
-		(at 259.0800 109.2200 0)
-		(effects (font (size 1.27 1.27)) (justify left))
-		(uuid "25daf1e7-d09f-55f7-a061-638ea5db18ac")
 	)
 	(symbol
 		(lib_id "Peripherals:SN74AXC1T45DBVR")
@@ -2863,6 +3143,14 @@
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74axc1t45.pdf" (at 226.0600 154.9400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 226.0600 154.9400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "SN74AXC1T45DBVR" (at 226.0600 154.9400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "U305")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2877,6 +3165,14 @@
 		(property "Value" "+3V3_MCU" (at 203.2000 135.8900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 203.2000 149.8600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 203.2000 149.8600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3120")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 210.8200 160.0200) (xy 208.2800 160.0200))
@@ -2898,6 +3194,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 195.5800 153.6700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 195.5800 153.6700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1005X7R1C104K050BC" (at 195.5800 153.6700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C329")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2912,6 +3216,14 @@
 		(property "Value" "GND" (at 193.0400 151.1300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 195.5800 157.4800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 195.5800 157.4800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3121")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 210.8200 154.9400) (xy 185.4200 154.9400))
@@ -2937,6 +3249,14 @@
 		(property "Value" "VDD_TOUCH_1V8" (at 248.9200 135.8900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 248.9200 149.8600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 248.9200 149.8600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3122")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2953,6 +3273,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 256.5400 153.6700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 256.5400 153.6700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1005X7R1C104K050BC" (at 256.5400 153.6700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C330")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2967,6 +3295,14 @@
 		(property "Value" "GND" (at 259.0800 151.1300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 256.5400 157.4800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 256.5400 157.4800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3123")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 241.3000 154.9400) (xy 264.1600 154.9400))
@@ -2996,6 +3332,14 @@
 		(property "Value" "GND" (at 246.3800 163.8300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 246.3800 160.0200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 246.3800 160.0200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3124")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Peripherals:SN74AXC1T45DBVR")
@@ -3012,6 +3356,14 @@
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74axc1t45.pdf" (at 226.0600 200.6600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 226.0600 200.6600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "SN74AXC1T45DBVR" (at 226.0600 200.6600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "U306")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -3026,6 +3378,14 @@
 		(property "Value" "+3V3_MCU" (at 203.2000 181.6100 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 203.2000 195.5800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 203.2000 195.5800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3125")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3042,6 +3402,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 193.0400 199.3900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 193.0400 199.3900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1005X7R1C104K050BC" (at 193.0400 199.3900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C331")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3056,42 +3424,20 @@
 		(property "Value" "GND" (at 193.0400 196.8500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 193.0400 203.2000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 193.0400 203.2000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3126")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(global_label "TP_INT_N"
 		(shape output)
 		(at 185.4200 200.6600 180)
 		(effects (font (size 1.27 1.27)) (justify right))
 		(uuid "198df4b7-0b4a-5430-99fc-2f2f854f2c86")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 198.1200 208.2800 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "3a69ade7-3848-51ae-9625-e19fd8939544")
-		(property "Reference" "R321" (at 195.5800 207.0100 0) (effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "10k" (at 195.5800 209.5500 0) (effects (font (size 1.27 1.27)) (justify right)))
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 200.6600 204.4700 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "https://www.yageo.com/" (at 200.6600 204.4700 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Name" "YAGEO" (at 200.6600 204.4700 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "RC0603FR-0710KL" (at 200.6600 204.4700 0) (hide yes) (effects (font (size 1.27 1.27))))
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 198.1200 212.0900 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "e463c6ed-a4f1-589d-80dd-032a01bdccf8")
-		(property "Reference" "#PWR3127" (at 200.6600 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "+3V3_MCU" (at 198.1200 215.9000 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "" (at 200.6600 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 200.6600 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 	)
 	(wire
 		(pts (xy 210.8200 205.7400) (xy 208.2800 205.7400))
@@ -3111,6 +3457,14 @@
 		(property "Value" "GND" (at 208.2800 213.3600 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 208.2800 205.7400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 208.2800 205.7400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3128")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -3125,6 +3479,14 @@
 		(property "Value" "VDD_TOUCH_1V8" (at 248.9200 181.6100 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 248.9200 195.5800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 248.9200 195.5800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3129")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3141,6 +3503,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 256.5400 199.3900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 256.5400 199.3900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1005X7R1C104K050BC" (at 256.5400 199.3900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C332")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3155,6 +3525,14 @@
 		(property "Value" "GND" (at 259.0800 196.8500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 256.5400 203.2000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 256.5400 203.2000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3130")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 241.3000 200.6600) (xy 264.1600 200.6600))
@@ -3184,6 +3562,14 @@
 		(property "Value" "GND" (at 246.3800 209.5500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 246.3800 205.7400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 246.3800 205.7400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3131")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(rectangle
 		(start 294.6400 63.5000)
@@ -3213,20 +3599,36 @@
 		(property "Datasheet" "https://www.hirose.com/" (at 375.9200 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 375.9200 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "FH34SRJ-10S-0.5SH(50)" (at 375.9200 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "J301")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 355.6000 83.8200 0)
+		(at 360.6800 83.8200 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "a4cd37e2-d040-52b8-93fb-acd76fe62f1b")
-		(property "Reference" "#PWR3132" (at 355.6000 91.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "GND" (at 355.6000 87.6300 0) (effects (font (size 1.27 1.27))))
+		(property "Reference" "#PWR3132" (at 360.6800 83.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 360.6800 87.6300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 355.6000 91.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 355.6000 91.4400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3132")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -3241,6 +3643,14 @@
 		(property "Value" "VDD_TOUCH_1V8" (at 345.4400 85.0900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 353.0600 93.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 353.0600 93.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3133")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "TP_XRES_1V8_N"
 		(at 342.9000 96.5200 180)
@@ -3268,17 +3678,25 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 345.4400 114.3000 0)
+		(at 337.8200 109.2200 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "cd6bb2b3-2bdc-5270-be37-37c7aa9e7152")
-		(property "Reference" "#PWR3134" (at 353.0600 109.2200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "+3V3_TP" (at 345.4400 110.4900 0) (effects (font (size 1.27 1.27))))
+		(property "Reference" "#PWR3134" (at 337.8200 109.2200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "+3V3_TP" (at 337.8200 105.4100 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 353.0600 109.2200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 353.0600 109.2200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3134")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(no_connect
 		(at 363.2200 111.7600)
@@ -3303,6 +3721,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 304.8000 82.5500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 304.8000 82.5500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL" (at 304.8000 82.5500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R316")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -3317,6 +3743,14 @@
 		(property "Value" "VDD_TOUCH_1V8" (at 304.8000 74.9300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 304.8000 78.7400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 304.8000 78.7400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3135")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "TP_XRES_1V8_N"
 		(at 308.6100 90.1700 0)
@@ -3338,6 +3772,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 325.1200 82.5500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 325.1200 82.5500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL" (at 325.1200 82.5500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R322")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -3352,6 +3794,14 @@
 		(property "Value" "VDD_TOUCH_1V8" (at 325.1200 74.9300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 325.1200 78.7400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 325.1200 78.7400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3136")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "TP_INT_1V8_N"
 		(at 328.9300 90.1700 0)
@@ -3360,7 +3810,7 @@
 	)
 	(rectangle
 		(start 294.6400 149.8600)
-		(end 406.4000 256.5400)
+		(end 406.4000 251.4600)
 		(stroke (width 0.254) (type dash))
 		(fill (type none))
 		(uuid "d4e00baa-6818-5fe3-9974-7f597ae9f842")
@@ -3380,12 +3830,20 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "4f91bf8a-4f76-5add-94c9-e29342b3e27f")
-		(property "Reference" "U307" (at 342.9000 170.1800 0) (effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "TPS61165DBVR" (at 345.4400 198.1200 0) (effects (font (size 1.27 1.27))))
+		(property "Reference" "U307" (at 345.4400 167.6400 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "TPS61165DBVR" (at 345.4400 170.1800 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 345.4400 180.3400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61165.pdf" (at 345.4400 180.3400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 345.4400 180.3400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "TPS61165DBVR" (at 345.4400 180.3400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "U307")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -3400,6 +3858,14 @@
 		(property "Value" "VSYS" (at 320.0400 158.7500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 322.5800 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 322.5800 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3137")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3416,6 +3882,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 327.6600 173.9900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Samsung Electro-Mechanics" (at 327.6600 173.9900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "CL21B475KAFNNNE" (at 327.6600 173.9900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C333")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3430,6 +3904,14 @@
 		(property "Value" "GND" (at 327.6600 173.9900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 327.6600 177.8000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 327.6600 177.8000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3138")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(global_label "FL_COOL_PWM"
 		(shape input)
@@ -3452,6 +3934,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 317.5000 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 317.5000 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-07100KL" (at 317.5000 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R323")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3466,6 +3956,14 @@
 		(property "Value" "GND" (at 320.0400 189.2300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 317.5000 180.3400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 317.5000 180.3400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3139")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3482,6 +3980,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 335.2800 179.0700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 335.2800 179.0700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1005X7R1C224K050BB" (at 335.2800 179.0700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C335")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3496,6 +4002,14 @@
 		(property "Value" "GND" (at 332.7400 193.0400 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 335.2800 182.8800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 335.2800 182.8800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3140")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3510,6 +4024,14 @@
 		(property "Value" "GND" (at 345.4400 194.3100 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 345.4400 185.4200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 345.4400 185.4200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3141")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:L")
@@ -3526,6 +4048,14 @@
 		(property "Datasheet" "https://www.bourns.com/" (at 355.6000 166.3700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Bourns Inc." (at 355.6000 166.3700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "SRN4018-100M" (at 355.6000 166.3700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "L302")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -3540,6 +4070,14 @@
 		(property "Value" "VSYS" (at 358.1400 154.9400 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 355.6000 162.5600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 355.6000 162.5600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3142")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
@@ -3551,11 +4089,20 @@
 		(dnp no)
 		(uuid "f6e84428-d770-5510-a76e-8de0e6be2298")
 		(property "Reference" "D304" (at 367.0300 170.1800 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "MBR0540T1G" (at 367.0300 172.7200 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "STPS0560Z" (at 367.0300 172.7200 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Diode_SMD:D_SOD-123" (at 361.9500 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "https://www.onsemi.com/" (at 361.9500 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Name" "onsemi" (at 361.9500 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "MBR0540T1G" (at 361.9500 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps0560z.pdf" (at 361.9500 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "STMicroelectronics" (at 361.9500 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "STPS0560Z" (at 361.9500 170.1800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "DigiKey_Part_Number" "497-3787-1-ND" (at 367.0300 175.2600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "D304")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "FL_COOL_P"
 		(at 393.7000 175.2600 0)
@@ -3572,11 +4119,19 @@
 		(dnp no)
 		(uuid "03696936-584a-5bf5-8115-9ef07255e097")
 		(property "Reference" "C334" (at 383.5400 177.8000 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "2.2uF/50V" (at 383.5400 180.3400 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (at 375.9200 173.9900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "2.2uF/100V" (at 383.5400 180.3400 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric" (at 375.9200 173.9900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://product.tdk.com/" (at 375.9200 173.9900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 375.9200 173.9900 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "GRM31CR71H225KA88L" (at 375.9200 173.9900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRM32ER72A225KA35L" (at 375.9200 173.9900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C334")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3591,6 +4146,14 @@
 		(property "Value" "GND" (at 381.0000 186.6900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 375.9200 177.8000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 375.9200 177.8000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3143")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "FL_COOL_N"
 		(at 393.7000 193.0400 0)
@@ -3607,11 +4170,19 @@
 		(dnp no)
 		(uuid "47938da8-4b3d-592a-99b8-07599a829b77")
 		(property "Reference" "R326" (at 365.7600 185.4200 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "10R (20mA)" (at 365.7600 187.9600 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "10R" (at 365.7600 187.9600 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 360.6800 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.yageo.com/" (at 360.6800 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 360.6800 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-0710RL" (at 360.6800 176.5300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R326")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3626,6 +4197,14 @@
 		(property "Value" "GND" (at 363.2200 194.3100 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 360.6800 180.3400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 360.6800 180.3400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3144")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Driver_LED:TPS61165DBV")
@@ -3636,12 +4215,20 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "7e20409c-2482-504e-8f1b-5bb5ebc92fcf")
-		(property "Reference" "U308" (at 342.9000 220.9800 0) (effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "TPS61165DBVR" (at 345.4400 248.9200 0) (effects (font (size 1.27 1.27))))
+		(property "Reference" "U308" (at 345.4400 218.4400 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "TPS61165DBVR" (at 345.4400 220.9800 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 345.4400 231.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps61165.pdf" (at 345.4400 231.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 345.4400 231.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "TPS61165DBVR" (at 345.4400 231.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "U308")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -3656,6 +4243,14 @@
 		(property "Value" "VSYS" (at 320.0400 209.5500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 322.5800 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 322.5800 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3145")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3672,6 +4267,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 327.6600 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Samsung Electro-Mechanics" (at 327.6600 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "CL21B475KAFNNNE" (at 327.6600 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C336")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3686,6 +4289,14 @@
 		(property "Value" "GND" (at 327.6600 224.7900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 327.6600 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 327.6600 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3146")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(global_label "FL_WARM_PWM"
 		(shape input)
@@ -3708,6 +4319,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 317.5000 222.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 317.5000 222.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-07100KL" (at 317.5000 222.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R324")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3722,6 +4341,14 @@
 		(property "Value" "GND" (at 320.0400 240.0300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 317.5000 226.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 317.5000 226.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3147")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3738,6 +4365,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 335.2800 224.7900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 335.2800 224.7900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1005X7R1C224K050BB" (at 335.2800 224.7900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C338")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3752,6 +4387,14 @@
 		(property "Value" "GND" (at 332.7400 243.8400 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 335.2800 228.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 335.2800 228.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3148")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3766,6 +4409,14 @@
 		(property "Value" "GND" (at 345.4400 245.1100 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 345.4400 231.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 345.4400 231.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3149")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:L")
@@ -3782,6 +4433,14 @@
 		(property "Datasheet" "https://www.bourns.com/" (at 355.6000 212.0900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Bourns Inc." (at 355.6000 212.0900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "SRN4018-100M" (at 355.6000 212.0900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "L303")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -3796,6 +4455,14 @@
 		(property "Value" "VSYS" (at 358.1400 205.7400 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 355.6000 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 355.6000 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3150")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
@@ -3807,11 +4474,20 @@
 		(dnp no)
 		(uuid "07e99404-e5ad-5d3d-a8c9-1ef4b3408007")
 		(property "Reference" "D305" (at 367.0300 220.9800 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "MBR0540T1G" (at 367.0300 223.5200 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "STPS0560Z" (at 367.0300 223.5200 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Diode_SMD:D_SOD-123" (at 361.9500 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "https://www.onsemi.com/" (at 361.9500 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Name" "onsemi" (at 361.9500 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "MBR0540T1G" (at 361.9500 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.st.com/resource/en/datasheet/stps0560z.pdf" (at 361.9500 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "STMicroelectronics" (at 361.9500 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "STPS0560Z" (at 361.9500 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "DigiKey_Part_Number" "497-3787-1-ND" (at 367.0300 226.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "D305")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "FL_WARM_P"
 		(at 393.7000 226.0600 0)
@@ -3828,11 +4504,19 @@
 		(dnp no)
 		(uuid "5d0743a4-615d-5bf1-a879-da09b62b2209")
 		(property "Reference" "C337" (at 383.5400 228.6000 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "2.2uF/50V" (at 383.5400 231.1400 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (at 375.9200 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "2.2uF/100V" (at 383.5400 231.1400 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric" (at 375.9200 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://product.tdk.com/" (at 375.9200 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 375.9200 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "GRM31CR71H225KA88L" (at 375.9200 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRM32ER72A225KA35L" (at 375.9200 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "C337")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3847,6 +4531,14 @@
 		(property "Value" "GND" (at 381.0000 237.4900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 375.9200 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 375.9200 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3151")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(label "FL_WARM_N"
 		(at 393.7000 243.8400 0)
@@ -3863,11 +4555,19 @@
 		(dnp no)
 		(uuid "35839d0d-3e33-5ed6-a072-48768b703f39")
 		(property "Reference" "R327" (at 365.7600 236.2200 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "10R (20mA)" (at 365.7600 238.7600 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "10R" (at 365.7600 238.7600 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 360.6800 222.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.yageo.com/" (at 360.6800 222.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 360.6800 222.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-0710RL" (at 360.6800 222.2500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R327")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -3882,10 +4582,18 @@
 		(property "Value" "GND" (at 363.2200 245.1100 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 360.6800 226.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 360.6800 226.0600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3152")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(rectangle
 		(start 152.4000 238.7600)
-		(end 289.5600 289.5600)
+		(end 289.5600 281.9400)
 		(stroke (width 0.254) (type dash))
 		(fill (type none))
 		(uuid "a50fb0cc-56c6-5294-a8d7-175b01a1dc80")
@@ -3911,6 +4619,14 @@
 		(property "Datasheet" "https://www.hirose.com/" (at 243.8400 269.2400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 243.8400 269.2400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "FH34SRJ-6S-0.5SH(50)" (at 243.8400 269.2400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "J302")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 231.1400 261.6200) (xy 218.4400 261.6200))
@@ -3974,138 +4690,16 @@
 	)
 	(rectangle
 		(start 20.3200 190.5000)
-		(end 147.3200 289.5600)
+		(end 147.3200 281.9400)
 		(stroke (width 0.254) (type dash))
 		(fill (type none))
 		(uuid "25ad8d91-f61e-51a4-bba7-0cc957ac6a50")
 	)
-	(text "TEST POINTS & STANDALONE PWR_FLAGS"
+	(text "TOUCH & FRONTLIGHT TEST POINTS (WITH GND)"
 		(exclude_from_sim no)
 		(at 25.4000 194.3100 0)
 		(effects (font (size 1.27 1.27) (bold yes)) (justify left top))
 		(uuid "a84ab02f-b182-5cd0-92dd-56c1f52cdaa2")
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 35.5600 213.3600 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "042889ab-cd4f-5231-a7a3-364df63448da")
-		(property "Reference" "TP306" (at 35.5600 219.7100 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "+3V3_TP" (at 35.5600 222.2500 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 35.5600 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 35.5600 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Name" "Keystone Electronics" (at 35.5600 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "5015" (at 35.5600 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-	)
-	(wire
-		(pts (xy 35.5600 213.3600) (xy 35.5600 208.2800))
-		(stroke (width 0) (type default))
-		(uuid "d3c7bb42-8f00-53b8-87b5-3b9bac93f3fa")
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 35.5600 208.2800 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "629bb8ae-5254-5cc2-a7d4-ae8086ec018d")
-		(property "Reference" "#PWR3153" (at 35.5600 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "+3V3_TP" (at 35.5600 204.4700 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "" (at 35.5600 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 35.5600 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 63.5000 213.3600 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "3ef4e2c3-01df-5ed7-825a-e52133972f9e")
-		(property "Reference" "TP307" (at 63.5000 219.7100 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "VDD_TOUCH_1V8" (at 63.5000 222.2500 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 63.5000 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 63.5000 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Name" "Keystone Electronics" (at 63.5000 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "5015" (at 63.5000 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-	)
-	(wire
-		(pts (xy 63.5000 213.3600) (xy 63.5000 208.2800))
-		(stroke (width 0) (type default))
-		(uuid "ceb23c18-9c21-541c-8dbd-60daee6380d2")
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 63.5000 208.2800 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "cd186e79-1f5b-5641-be7b-0e0a59b50938")
-		(property "Reference" "#PWR3154" (at 63.5000 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "VDD_TOUCH_1V8" (at 63.5000 204.4700 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "" (at 63.5000 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 63.5000 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 91.4400 213.3600 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "f990ad3c-9972-59a2-8c24-df95d4634261")
-		(property "Reference" "TP308" (at 91.4400 219.7100 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "FL_COOL_P" (at 91.4400 222.2500 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 91.4400 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 91.4400 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Name" "Keystone Electronics" (at 91.4400 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "5015" (at 91.4400 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-	)
-	(wire
-		(pts (xy 91.4400 213.3600) (xy 91.4400 208.2800))
-		(stroke (width 0) (type default))
-		(uuid "f182cc4b-a2b8-5f7e-867a-642b646d2641")
-	)
-	(label "FL_COOL_P"
-		(at 91.4400 208.2800 90)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "52db0231-e33e-5c69-a15e-22f0ac4a6ba7")
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 119.3800 213.3600 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "10b7ee99-2362-5f9f-8ed6-39918e124af3")
-		(property "Reference" "TP309" (at 119.3800 219.7100 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "FL_WARM_P" (at 119.3800 222.2500 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 119.3800 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 119.3800 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Name" "Keystone Electronics" (at 119.3800 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "5015" (at 119.3800 210.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
-	)
-	(wire
-		(pts (xy 119.3800 213.3600) (xy 119.3800 208.2800))
-		(stroke (width 0) (type default))
-		(uuid "b9fb5063-31f6-5d25-8a48-19b4e60c40fb")
-	)
-	(label "FL_WARM_P"
-		(at 119.3800 208.2800 90)
-		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "5756602a-e05c-5a11-9973-ac2796cf1dfe")
 	)
 	(wire
 		(pts (xy 71.1200 96.5200) (xy 71.1200 83.8200))
@@ -4290,21 +4884,6 @@
 		(uuid "d91a15c2-f4fd-49a7-b157-7127741404e1")
 	)
 	(wire
-		(pts (xy 252.7300 86.3600) (xy 256.5400 86.3600))
-		(stroke (width 0) (type default))
-		(uuid "173fb372-6de5-4c93-9241-fbd9ac9132c0")
-	)
-	(wire
-		(pts (xy 256.5400 86.3600) (xy 256.5400 104.1400))
-		(stroke (width 0) (type default))
-		(uuid "5078f4c8-6111-4d9c-8534-ab769fbf6567")
-	)
-	(wire
-		(pts (xy 256.5400 104.1400) (xy 259.0800 104.1400))
-		(stroke (width 0) (type default))
-		(uuid "2b3e2a81-ce78-48d1-b01b-80cb889b5e36")
-	)
-	(wire
 		(pts (xy 185.4200 91.4400) (xy 191.7700 91.4400))
 		(stroke (width 0) (type default))
 		(uuid "6ac42185-5008-4d6b-9e2c-806efcfc5aa7")
@@ -4378,11 +4957,6 @@
 		(stroke (width 0) (type default))
 		(uuid "d7ae53a9-122f-46e3-931a-99474aced978")
 	)
-	(wire
-		(pts (xy 210.8200 185.4200) (xy 193.0400 185.4200))
-		(stroke (width 0) (type default))
-		(uuid "13851908-b614-4b88-a74b-f4d2a3e2518f")
-	)
 	(junction
 		(at 203.2000 185.4200)
 		(diameter 0)
@@ -4406,27 +4980,6 @@
 		(uuid "909ee85a-3677-4c56-84a7-aa3a853c0105")
 	)
 	(wire
-		(pts (xy 185.4200 200.6600) (xy 198.1200 200.6600))
-		(stroke (width 0) (type default))
-		(uuid "b939d6b1-9da3-4481-b676-4430469ef3cd")
-	)
-	(wire
-		(pts (xy 198.1200 200.6600) (xy 210.8200 200.6600))
-		(stroke (width 0) (type default))
-		(uuid "dc30540f-0a86-4d5e-8231-1c87d3b87e30")
-	)
-	(junction
-		(at 198.1200 200.6600)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "fafb345d-d02b-42be-8b98-2436ce6df427")
-	)
-	(wire
-		(pts (xy 198.1200 200.6600) (xy 198.1200 204.4700))
-		(stroke (width 0) (type default))
-		(uuid "b61bcd85-a9f2-4fda-a418-ab902a9f6253")
-	)
-	(wire
 		(pts (xy 208.2800 205.7400) (xy 208.2800 209.5500))
 		(stroke (width 0) (type default))
 		(uuid "60a43bd4-d97d-4db9-9d3b-9a73a5d98e1b")
@@ -4440,11 +4993,6 @@
 		(pts (xy 358.1400 91.4400) (xy 358.1400 83.8200))
 		(stroke (width 0) (type default))
 		(uuid "93ff8c73-73cb-4285-9dca-796915564e8c")
-	)
-	(wire
-		(pts (xy 358.1400 83.8200) (xy 355.6000 83.8200))
-		(stroke (width 0) (type default))
-		(uuid "6a69f3b9-2634-46e1-a3be-e69da1282563")
 	)
 	(wire
 		(pts (xy 363.2200 93.9800) (xy 345.4400 93.9800))
@@ -4475,21 +5023,6 @@
 		(pts (xy 363.2200 104.1400) (xy 342.9000 104.1400))
 		(stroke (width 0) (type default))
 		(uuid "59330848-9718-4b69-ad4e-546524ec86b2")
-	)
-	(wire
-		(pts (xy 363.2200 109.2200) (xy 353.0600 109.2200))
-		(stroke (width 0) (type default))
-		(uuid "b4321cd4-8b6c-451c-8490-ce5cc8830b18")
-	)
-	(wire
-		(pts (xy 353.0600 109.2200) (xy 353.0600 114.3000))
-		(stroke (width 0) (type default))
-		(uuid "52600fea-7766-4d48-ac7d-3b41d9601719")
-	)
-	(wire
-		(pts (xy 353.0600 114.3000) (xy 345.4400 114.3000))
-		(stroke (width 0) (type default))
-		(uuid "bf621882-e1f2-4f6b-82ea-27a98e272414")
 	)
 	(wire
 		(pts (xy 304.8000 86.3600) (xy 304.8000 90.1700))
@@ -4730,6 +5263,358 @@
 		(pts (xy 375.9200 243.8400) (xy 393.7000 243.8400))
 		(stroke (width 0) (type default))
 		(uuid "77755f03-0b2c-4e5b-b7a1-d73682934023")
+	)
+	(wire
+		(pts (xy 252.7300 86.3600) (xy 259.0800 86.3600))
+		(stroke (width 0) (type default))
+		(uuid "294785f3-9e92-5a2c-8f53-b0e3b602be3b")
+	)
+	(global_label "TP_PWR_EN"
+		(shape input)
+		(at 259.0800 86.3600 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "51769f5d-0104-564f-ab12-98af657afef7")
+	)
+	(wire
+		(pts (xy 236.2200 109.2200) (xy 254.0000 109.2200))
+		(stroke (width 0) (type default))
+		(uuid "d21e71ff-814c-5952-b531-42e83c9a0cc8")
+	)
+	(wire
+		(pts (xy 254.0000 109.2200) (xy 254.0000 111.7600))
+		(stroke (width 0) (type default))
+		(uuid "75c9b7f8-b613-59e8-bff4-84b468032659")
+	)
+	(wire
+		(pts (xy 254.0000 111.7600) (xy 259.0800 111.7600))
+		(stroke (width 0) (type default))
+		(uuid "b4dab295-01cf-5aa4-940a-f5235505865d")
+	)
+	(global_label "I2C_SENS_SDA"
+		(shape bidirectional)
+		(at 259.0800 111.7600 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "d972fb1e-cfc1-5244-a0aa-07c12c31f1fb")
+	)
+	(wire
+		(pts (xy 193.0400 185.4200) (xy 203.2000 185.4200))
+		(stroke (width 0) (type default))
+		(uuid "c1f10223-b3eb-5509-a95e-660db4c3b4d1")
+	)
+	(wire
+		(pts (xy 203.2000 185.4200) (xy 205.7400 185.4200))
+		(stroke (width 0) (type default))
+		(uuid "a6c265cb-bb1a-5761-a562-51d80df8abea")
+	)
+	(wire
+		(pts (xy 205.7400 185.4200) (xy 210.8200 185.4200))
+		(stroke (width 0) (type default))
+		(uuid "ee904caa-b5f1-52d4-a259-61b263d707d0")
+	)
+	(wire
+		(pts (xy 205.7400 185.4200) (xy 205.7400 189.2300))
+		(stroke (width 0) (type default))
+		(uuid "75e837c2-9efb-5eea-b647-dce5bf2dcd8e")
+	)
+	(junction
+		(at 205.7400 185.4200)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "95b1d1f7-88a2-5f19-b6c1-b3c08639f72b")
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 205.7400 193.0400 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "111c868c-a89a-565f-b611-a7a66c63d68f")
+		(property "Reference" "R321" (at 203.2000 191.7700 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Value" "10k" (at 203.2000 194.3100 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 205.7400 193.0400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.yageo.com/" (at 205.7400 193.0400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "YAGEO" (at 205.7400 193.0400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-0710KL" (at 205.7400 193.0400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "R321")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 205.7400 196.8500) (xy 205.7400 200.6600))
+		(stroke (width 0) (type default))
+		(uuid "0bfc109d-3e31-550b-88e4-5268a5663d94")
+	)
+	(wire
+		(pts (xy 185.4200 200.6600) (xy 205.7400 200.6600))
+		(stroke (width 0) (type default))
+		(uuid "e45ddd0e-924a-564a-9936-95c6305d4cce")
+	)
+	(wire
+		(pts (xy 205.7400 200.6600) (xy 210.8200 200.6600))
+		(stroke (width 0) (type default))
+		(uuid "62578981-2cca-518c-be24-d56f6c616596")
+	)
+	(junction
+		(at 205.7400 200.6600)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "f32181f3-17ca-5135-bf90-cd9814d3b08f")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 40.6400 220.9800 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "e84864fd-d26f-5b3c-a575-72e773f725f8")
+		(property "Reference" "TP306" (at 40.6400 227.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "+3V3_TP" (at 40.6400 229.8700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 40.6400 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 40.6400 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "PCB Copper Pad" (at 40.6400 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "TP_D1.0MM" (at 40.6400 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "TP306")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 40.6400 220.9800) (xy 40.6400 215.9000))
+		(stroke (width 0) (type default))
+		(uuid "9498bbe8-567e-58dd-a184-614ccc748611")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 40.6400 215.9000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "451add31-501d-5e3b-bfdd-7f43ac5946a5")
+		(property "Reference" "#PWR3153" (at 40.6400 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "+3V3_TP" (at 40.6400 212.0900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 40.6400 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 40.6400 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3153")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 81.2800 220.9800 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "6b4791de-5d04-5e6f-bdfb-9e96ca54cc09")
+		(property "Reference" "TP307" (at 81.2800 227.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "VDD_TOUCH_1V8" (at 81.2800 229.8700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 81.2800 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 81.2800 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "PCB Copper Pad" (at 81.2800 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "TP_D1.0MM" (at 81.2800 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "TP307")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 81.2800 220.9800) (xy 81.2800 215.9000))
+		(stroke (width 0) (type default))
+		(uuid "a3c14d39-1c3d-550d-9377-ae9c98b4ab0c")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 81.2800 215.9000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bd743af9-bdc6-51d2-83c3-ad6752d06590")
+		(property "Reference" "#PWR3154" (at 81.2800 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "VDD_TOUCH_1V8" (at 81.2800 212.0900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 81.2800 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 81.2800 215.9000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3154")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 121.9200 220.9800 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "74c5ec44-55f4-504a-a96d-d7b9057e9bec")
+		(property "Reference" "TP308" (at 121.9200 227.3300 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "FL_COOL_P" (at 121.9200 229.8700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 121.9200 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 121.9200 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "PCB Copper Pad" (at 121.9200 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "TP_D1.0MM" (at 121.9200 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "TP308")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 121.9200 220.9800) (xy 121.9200 215.9000))
+		(stroke (width 0) (type default))
+		(uuid "c9ac3d1e-35d7-5829-beb8-30069e3e78be")
+	)
+	(label "FL_COOL_P"
+		(at 121.9200 215.9000 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "73df5499-7b0a-5dd6-a4a6-efc1947c8a04")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 58.4200 256.5400 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "2128a8f9-d29f-5edf-9333-84e123799519")
+		(property "Reference" "TP309" (at 58.4200 262.8900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "FL_WARM_P" (at 58.4200 265.4300 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 58.4200 256.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 58.4200 256.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "PCB Copper Pad" (at 58.4200 256.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "TP_D1.0MM" (at 58.4200 256.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "TP309")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 58.4200 256.5400) (xy 58.4200 251.4600))
+		(stroke (width 0) (type default))
+		(uuid "edcae112-dd57-5ed1-a75c-274fa4cb94f5")
+	)
+	(label "FL_WARM_P"
+		(at 58.4200 251.4600 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "596fe4bc-3a51-5702-8471-11b6ec7a6d47")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 104.1400 256.5400 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "ae8d27b9-14cb-5b9c-b72b-c86f6e33a778")
+		(property "Reference" "TP318" (at 106.6800 251.4600 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "GND" (at 106.6800 254.0000 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 104.1400 256.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 104.1400 256.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "PCB Copper Pad" (at 104.1400 256.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "TP_D1.0MM" (at 104.1400 256.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "TP318")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 104.1400 256.5400) (xy 104.1400 259.0800))
+		(stroke (width 0) (type default))
+		(uuid "837d0bbb-85bc-5e5d-b50b-80b7baa52168")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 104.1400 259.0800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0ad7dec6-071b-50ae-a2c6-393512e1bbba")
+		(property "Reference" "#PWR3155" (at 104.1400 259.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 104.1400 262.8900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 104.1400 259.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 104.1400 259.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e"
+					(reference "#PWR3155")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 363.2200 109.2200) (xy 337.8200 109.2200))
+		(stroke (width 0) (type default))
+		(uuid "f19265a2-2012-5849-9b57-6f4f46e6f140")
+	)
+	(text "SAMPLE RECEIPT WARNING (J301): Verify X-N365-NTX-EPD-0 touch FPC width\n(8-pin 4.5mm vs 10-pin 5.5mm). If 8-pin, swap J301 -> FH34SRJ-8S-0.5SH(50)\n(HRS 580-1231-8 50) or flush-align Pin 1. Dual-contact FFC, zero extenders."
+		(exclude_from_sim no)
+		(at 299.7200 125.7300 0)
+		(effects (font (size 1.0 1.0)) (justify left top))
+		(uuid "ba565502-1b1c-5406-b7fd-177cfbca3e18")
+	)
+	(text "J302 Frontlight FFC:\nFH34SRJ-6S-0.5SH(50) dual-contact\n0.5mm pitch, pin-1 keyed,\ndirect panel tail (zero extenders)."
+		(exclude_from_sim no)
+		(at 157.4800 256.5400 0)
+		(effects (font (size 1.0 1.0)) (justify left top))
+		(uuid "9d56d767-a4cc-5c67-bada-80a53f003732")
+	)
+	(text "Expected Voltages (TP_PWR_EN=1):\nTP306 +3.30V | TP307 +1.80V | TP318 0V GND\nTP308/TP309: ~18-24V active LED string (38V OVP max)."
+		(exclude_from_sim no)
+		(at 25.4000 269.2400 0)
+		(effects (font (size 1.0 1.0)) (justify left top))
+		(uuid "1556c42e-958d-5f6c-957f-d48f7ff54048")
+	)
+	(wire
+		(pts (xy 358.1400 83.8200) (xy 360.6800 83.8200))
+		(stroke (width 0) (type default))
+		(uuid "3d0cd473-23e1-5d5a-8d1f-3727c469aa19")
 	)
 	(sheet_instances
 		(path "/"

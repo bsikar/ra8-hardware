@@ -1,12 +1,8 @@
 {
     "$schema": "https://schemas.kicad.org/erc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-18T10:03:49",
+    "date": "2026-12-18T15:51:17",
     "ignored_checks": [
-        {
-            "description": "Global label only appears once in the schematic",
-            "key": "single_global_label"
-        },
         {
             "description": "Four connection points are joined together",
             "key": "four_way_junction"
@@ -53,12 +49,12 @@
             "violations": []
         },
         {
-            "path": "/External 64 MiB 32-bit SDRAM/",
+            "path": "/External 64 MiB 16-bit SDRAM/",
             "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/bdd9e120-c294-4af7-af9d-22e9276b8118",
             "violations": []
         },
         {
-            "path": "/External 128 MiB Octal NOR Flash/",
+            "path": "/External 64 MiB Octal NOR Flash/",
             "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/a609cdd1-f97d-4f5e-9a0e-7ded243f5c99",
             "violations": []
         },
@@ -103,7 +99,7 @@
             "violations": []
         },
         {
-            "path": "/Rear Pcam 5C & Flash LED/",
+            "path": "/Rear Camera (RPi IMX708) & Flash/",
             "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/ae3a48cf-d759-412f-a6bb-486d2e0826e9",
             "violations": []
         },
@@ -128,8 +124,13 @@
             "violations": []
         },
         {
-            "path": "/Dual-Mode Headphone Amp & DC Guard/",
+            "path": "/Headphone Power & Amplifiers/",
             "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/affa1310-46cd-41d7-a639-9b0fef6816cf",
+            "violations": []
+        },
+        {
+            "path": "/Headphone Guard, Jacks & Audio ADC/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e8a7f6c2-5b4d-4e91-8c3a-7f1d9b2e6a22",
             "violations": []
         },
         {

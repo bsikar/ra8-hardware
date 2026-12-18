@@ -5,12 +5,135 @@
 	(uuid "73cc20d4-9cd1-5bab-8d9c-84ba9d8aac7d")
 	(paper "A3")
 	(title_block
-		(title "RA8P1 Rev 1 - 64 MiB 32-bit SDRAM")
-		(date "2026-12-15")
-		(rev "1.0-P1.2")
+		(title "RA8P1 Rev 1 - 64 MiB 16-bit SDRAM")
+		(date "2026-12-18")
+		(rev "1.1")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -778,7 +901,7 @@
 					)
 				)
 			)
-			(property "Procurement_Status" "MOQ 1 in-stock prototype candidate; HOLD released limits, timing/SI/PDN, longevity confirmation and footprint"
+			(property "Procurement_Status" "Active, In Stock on DigiKey (ISSI IS42S16320F-6BLI, 54-TFBGA 8x13mm)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -800,7 +923,7 @@
 					)
 				)
 			)
-			(property "Selection_Basis" "CMS-010 2026-10-05 replacement: 64 MiB x32, 3.0-3.6 V, industrial, all 86 pins checked; SC retention current lower than SB; Rev1.0 Sep2018 preliminary limits require release confirmation; circuit startup/timing/SI/PDN unqualified"
+			(property "Selection_Basis" "CMS-010: ISSI IS42S16320F-6BLI, 512 Mbit (32M x 16 = 64 MiB), 3.3 V (3.0-3.6 V), 166 MHz CL3 (-6), industrial (-40..+85C), 54-TFBGA 8x13mm; 16-bit RA8P1 EXBUS interface (A1..A13->A0..A12, A14/A15->BA0/BA1, DQ0..15, DQM0..1)."
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -821,7 +944,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "SDRAM memory 512Mbit 64MiB x32 Alliance industrial"
+			(property "ki_keywords" "SDRAM memory 512Mbit 64MiB x16 ISSI 54-TFBGA industrial"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1576,7 +1699,7 @@
 					)
 				)
 			)
-	
+		
 			(symbol "IS42S16320F-6BLI_3_1"
 				(rectangle (start -11.43 2.54) (end 11.43 -30.48)
 					(stroke (width 0.254) (type default))
@@ -1856,7 +1979,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "64 MiB 32-bit SDRAM (IS42S16320F-6BLI, 32M x 16, 3.3V, 133 MHz CL3, 54-TFBGA 8x13mm) — RA8HW-80"
+	(text "64 MiB 16-bit SDRAM (IS42S16320F-6BLI, 32M x 16, 3.3V, 166 MHz CL3, 54-TFBGA 8x13mm) — RA8HW-80"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects (font (size 1.778 1.778) (bold yes)) (justify left top))
@@ -1899,6 +2022,33 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "Description" "512 Mbit (32M x 16) 3.3V 166MHz CL3 Synchronous DRAM, 54-TFBGA (8x13mm), Industrial -40..+85C"
+			(at 71.12 50.80 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Procurement_Status" "Approved - Active, In Stock on DigiKey (54-TFBGA, 32M x 16, 166 MHz)"
+			(at 71.12 50.80 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Selection_Basis" "IS42S16320F-6BLI (32M x 16 = 64 MiB, 54-TFBGA 8x13mm, 166 MHz CL3, 3.0-3.6V); matches RA8P1 16-bit SDRAM controller (DQ0..15, DQM0..1)."
+			(at 71.12 50.80 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "E8" (uuid "4fc9ebbf-cc2f-5b5a-baca-3340b964e626"))
 		(pin "F9" (uuid "d231f9d1-9158-5cda-a6eb-051e2b4c9883"))
 		(pin "F7" (uuid "2e2fd0b3-5580-5a24-8792-9df2a01c7d91"))
@@ -1940,13 +2090,13 @@
 	)
 	(global_label "SDRAM_A0"
 		(shape input)
-		(at 48.26 50.80 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(at 48.26 50.8 180)
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "18c49b1a-b190-5210-886b-1e8c4fd342b2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -1959,12 +2109,12 @@
 	(global_label "SDRAM_A1"
 		(shape input)
 		(at 48.26 53.34 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "e764acfc-cf41-5dfc-a396-767e669a2d81")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -1977,12 +2127,12 @@
 	(global_label "SDRAM_A2"
 		(shape input)
 		(at 48.26 55.88 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "33ac00d6-99e0-5221-897b-7c1dc22f9bde")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -1995,12 +2145,12 @@
 	(global_label "SDRAM_A3"
 		(shape input)
 		(at 48.26 58.42 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "4851be17-103b-52db-90ec-ecf38dd451c7")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2013,12 +2163,12 @@
 	(global_label "SDRAM_A4"
 		(shape input)
 		(at 48.26 60.96 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "52d1011d-623e-5e8f-b7e3-463b2457c449")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2030,13 +2180,13 @@
 	)
 	(global_label "SDRAM_A5"
 		(shape input)
-		(at 48.26 63.50 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(at 48.26 63.5 180)
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "f363d723-db36-591b-bac6-5f30893e1634")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2049,12 +2199,12 @@
 	(global_label "SDRAM_A6"
 		(shape input)
 		(at 48.26 66.04 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "267a61e3-8224-5778-a0ac-c17512086e9e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2067,12 +2217,12 @@
 	(global_label "SDRAM_A7"
 		(shape input)
 		(at 48.26 68.58 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "83ded979-e53a-51df-8a6a-1286e9574c33")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2085,12 +2235,12 @@
 	(global_label "SDRAM_A8"
 		(shape input)
 		(at 48.26 71.12 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "ed45963a-9741-5929-aba8-9291a54084de")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2103,12 +2253,12 @@
 	(global_label "SDRAM_A9"
 		(shape input)
 		(at 48.26 73.66 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "d2b0ccce-08e4-511c-abc5-a7efa2881e13")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2120,13 +2270,13 @@
 	)
 	(global_label "SDRAM_A10"
 		(shape input)
-		(at 48.26 76.20 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(at 48.26 76.2 180)
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "188cdab4-2e6e-5eaf-a4a0-76ec30336bd4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2139,12 +2289,12 @@
 	(global_label "SDRAM_A11"
 		(shape input)
 		(at 48.26 78.74 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "c76235bb-c359-597a-a649-a1981feef4bb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2157,12 +2307,12 @@
 	(global_label "SDRAM_A12"
 		(shape input)
 		(at 48.26 81.28 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "f4ec3924-5672-5243-a7a8-58fdff67e9d6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2175,12 +2325,12 @@
 	(global_label "SDRAM_BA0"
 		(shape input)
 		(at 48.26 83.82 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "1c150555-3182-5373-990a-a6eb17bab0ee")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2193,12 +2343,12 @@
 	(global_label "SDRAM_BA1"
 		(shape input)
 		(at 48.26 86.36 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "296752d4-63bb-5bef-96ae-d124eb454224")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2211,12 +2361,12 @@
 	(global_label "SDRAM_CAS_N"
 		(shape input)
 		(at 93.98 50.80 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "ea879594-8df4-50ba-b1cf-76dbc27152a2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2229,12 +2379,12 @@
 	(global_label "SDRAM_CS_N"
 		(shape input)
 		(at 93.98 53.34 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "f90d17d9-91de-566d-af45-b08b1158b261")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2247,12 +2397,12 @@
 	(global_label "SDRAM_RAS_N"
 		(shape input)
 		(at 93.98 55.88 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "eac24618-21bb-5755-8c26-add0cc576e6c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2265,12 +2415,12 @@
 	(global_label "SDRAM_WE_N"
 		(shape input)
 		(at 93.98 58.42 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "b2e4fb50-5aae-5ea2-9173-063d19278c6d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2283,12 +2433,12 @@
 	(global_label "SDRAM_CKE"
 		(shape input)
 		(at 93.98 60.96 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "732b1627-5bf0-52c0-bb42-b876d0c9d025")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2300,13 +2450,13 @@
 	)
 	(global_label "SDRAM_CLK"
 		(shape input)
-		(at 93.98 63.50 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(at 93.98 63.5 0)
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "188bcdbc-c4ce-51ff-96c4-b2e93f1a579f")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2319,12 +2469,12 @@
 	(global_label "SDRAM_DQM0"
 		(shape input)
 		(at 93.98 66.04 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "670deb57-2ef3-5e5e-bd70-cad9963b2114")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2337,12 +2487,12 @@
 	(global_label "SDRAM_DQM1"
 		(shape input)
 		(at 93.98 68.58 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "d6ead532-6c5b-5210-a29b-51dc21c7e712")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(symbol
@@ -2382,6 +2532,33 @@
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
+		(property "Description" "512 Mbit (32M x 16) 3.3V 166MHz CL3 Synchronous DRAM, 54-TFBGA (8x13mm), Industrial -40..+85C"
+			(at 177.80 50.80 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Procurement_Status" "Approved - Active, In Stock on DigiKey (54-TFBGA, 32M x 16, 166 MHz)"
+			(at 177.80 50.80 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Selection_Basis" "IS42S16320F-6BLI (32M x 16 = 64 MiB, 54-TFBGA 8x13mm, 166 MHz CL3, 3.0-3.6V); matches RA8P1 16-bit SDRAM controller (DQ0..15, DQM0..1)."
+			(at 177.80 50.80 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "A8" (uuid "808f2acf-c4b9-5a76-a702-98bd312b76f3"))
 		(pin "B9" (uuid "df373868-0d52-5885-8721-77c49ed707a7"))
 		(pin "B8" (uuid "efd85c2c-64a5-5057-b4cb-48e595c20d7d"))
@@ -2416,13 +2593,13 @@
 	)
 	(global_label "SDRAM_DQ0"
 		(shape bidirectional)
-		(at 160.02 50.80 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(at 160.02 50.8 180)
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "ca0dd644-f275-5a02-b706-bb449029c052")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2435,12 +2612,12 @@
 	(global_label "SDRAM_DQ1"
 		(shape bidirectional)
 		(at 160.02 53.34 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "a6e6ad01-7a62-54e0-9f5e-9711a3ccaf48")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2453,12 +2630,12 @@
 	(global_label "SDRAM_DQ2"
 		(shape bidirectional)
 		(at 160.02 55.88 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "f4d093a5-6deb-52d9-9c8a-91a95d319cbb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2471,12 +2648,12 @@
 	(global_label "SDRAM_DQ3"
 		(shape bidirectional)
 		(at 160.02 58.42 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "37743cc8-4fa5-5435-89f7-98632a0b2731")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2489,12 +2666,12 @@
 	(global_label "SDRAM_DQ4"
 		(shape bidirectional)
 		(at 160.02 60.96 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "ef833ea7-ee1c-5105-94c1-6a2c7bc0bf52")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2506,13 +2683,13 @@
 	)
 	(global_label "SDRAM_DQ5"
 		(shape bidirectional)
-		(at 160.02 63.50 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(at 160.02 63.5 180)
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "447b8f51-d3a1-5ec1-80a2-d20967474eb6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2525,12 +2702,12 @@
 	(global_label "SDRAM_DQ6"
 		(shape bidirectional)
 		(at 160.02 66.04 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "647c3560-a07c-58a3-91ee-0854610aeaa4")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2543,12 +2720,12 @@
 	(global_label "SDRAM_DQ7"
 		(shape bidirectional)
 		(at 160.02 68.58 180)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "58a084ab-9876-50c8-b24b-9d6e4f2db920")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2560,13 +2737,13 @@
 	)
 	(global_label "SDRAM_DQ8"
 		(shape bidirectional)
-		(at 195.58 50.80 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(at 195.58 50.8 0)
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "38470f8e-c288-543d-a9fd-5b41e5f081b6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2579,12 +2756,12 @@
 	(global_label "SDRAM_DQ9"
 		(shape bidirectional)
 		(at 195.58 53.34 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "79503901-7e17-552a-b10e-e646200c2375")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2597,12 +2774,12 @@
 	(global_label "SDRAM_DQ10"
 		(shape bidirectional)
 		(at 195.58 55.88 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "e7040d38-4146-5833-b62d-dce936a2f048")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2615,12 +2792,12 @@
 	(global_label "SDRAM_DQ11"
 		(shape bidirectional)
 		(at 195.58 58.42 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "a887efac-afd2-54c7-a941-914a2462ebeb")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2633,12 +2810,12 @@
 	(global_label "SDRAM_DQ12"
 		(shape bidirectional)
 		(at 195.58 60.96 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "6587ed99-b807-5f30-b0b0-0ffe70e838ca")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2650,13 +2827,13 @@
 	)
 	(global_label "SDRAM_DQ13"
 		(shape bidirectional)
-		(at 195.58 63.50 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(at 195.58 63.5 0)
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "bffad89f-e817-561b-8ef2-42601bf066bc")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2669,12 +2846,12 @@
 	(global_label "SDRAM_DQ14"
 		(shape bidirectional)
 		(at 195.58 66.04 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "0694ea36-69a4-59a0-a73b-370194bbd001")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2687,12 +2864,12 @@
 	(global_label "SDRAM_DQ15"
 		(shape bidirectional)
 		(at 195.58 68.58 0)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "afeed706-2d77-5341-ad1b-5baa15bc47b2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 
@@ -2744,12 +2921,12 @@
 	(global_label "SDRAM_CKE"
 		(shape input)
 		(at 142.24 109.22 90)
-		(effects (font (size 1.27 1.27)) (justify left))
+		(effects (font (size 1.016 1.016)) (justify left))
 		(uuid "9c780224-b681-53e4-8eae-82f085cb86b0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
@@ -2769,12 +2946,14 @@
 		(dnp no)
 		(uuid "9a6cc62b-86ba-527c-97ae-7bbdd9fd32aa")
 		(property "Reference" "R120"
-			(at 144.78 116.84 0)
-			(effects (font (size 1.27 1.27)))
+			(at 144.780 116.586 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "10k"
-			(at 144.78 120.14 0)
-			(effects (font (size 1.27 1.27)))
+			(at 144.780 119.634 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 142.24 118.11 0)
@@ -2862,12 +3041,14 @@
 		(dnp no)
 		(uuid "95d64028-4cc4-5cf6-9770-833e0efa8189")
 		(property "Reference" "R121"
-			(at 170.18 116.84 0)
-			(effects (font (size 1.27 1.27)))
+			(at 170.180 116.586 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "10k"
-			(at 170.18 120.14 0)
-			(effects (font (size 1.27 1.27)))
+			(at 170.180 119.634 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 167.64 118.11 0)
@@ -2923,12 +3104,12 @@
 	(global_label "SDRAM_DQM0"
 		(shape input)
 		(at 167.64 127.00 270)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "1c31c3ac-ccfc-5ef1-b075-71d885caf244")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(symbol
@@ -2941,12 +3122,14 @@
 		(dnp no)
 		(uuid "2cafd09b-d100-5830-8be9-827659601de8")
 		(property "Reference" "R122"
-			(at 195.58 116.84 0)
-			(effects (font (size 1.27 1.27)))
+			(at 195.580 116.586 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "10k"
-			(at 195.58 120.14 0)
-			(effects (font (size 1.27 1.27)))
+			(at 195.580 119.634 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 193.04 118.11 0)
@@ -3009,24 +3192,24 @@
 	(global_label "SDRAM_DQM1"
 		(shape input)
 		(at 193.04 127.00 270)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "82c08d37-7fff-5537-b3ea-e399e594fdae")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 0 0 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(wire
 		(pts
-			(xy 193.04 106.68) (xy 269.24 106.68)
+			(xy 193.04 106.68) (xy 218.44 106.68)
 		)
 		(stroke (width 0) (type default))
 		(uuid "70d5af43-a819-50c6-9686-2968790b4483")
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 269.24 118.11 0)
+		(at 218.44 118.11 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3034,30 +3217,32 @@
 		(dnp no)
 		(uuid "fdbe566c-30d7-5df5-bd57-3c9faa114d00")
 		(property "Reference" "R125"
-			(at 271.78 116.84 0)
-			(effects (font (size 1.27 1.27)))
+			(at 220.980 116.586 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "10k"
-			(at 271.78 120.14 0)
-			(effects (font (size 1.27 1.27)))
+			(at 220.980 119.634 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 269.24 118.11 0)
+			(at 218.44 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" ""
-			(at 269.24 118.11 0)
+			(at 218.44 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Manufacturer_Name" "YAGEO"
-			(at 269.24 118.11 0)
+			(at 218.44 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL"
-			(at 269.24 118.11 0)
+			(at 218.44 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -3074,38 +3259,32 @@
 	)
 	(wire
 		(pts
-			(xy 269.24 106.68) (xy 269.24 114.30)
+			(xy 218.44 106.68) (xy 218.44 114.30)
 		)
 		(stroke (width 0) (type default))
 		(uuid "228cb416-9125-5952-8f8f-41d7cd2f8fe8")
 	)
-	(junction
-		(at 269.24 106.68)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "73e0a833-5516-537a-bc5c-cbee7e0fe6ae")
-	)
 	(wire
 		(pts
-			(xy 269.24 121.92) (xy 269.24 127.00)
+			(xy 218.44 121.92) (xy 218.44 127.00)
 		)
 		(stroke (width 0) (type default))
 		(uuid "7868cec7-4486-5366-afde-d65c7841173a")
 	)
 	(global_label "SDRAM_CS_N"
 		(shape input)
-		(at 269.24 127.00 270)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(at 218.44 127.00 270)
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "41957645-36d2-5b00-8f43-da86f20703e2")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at -50.80 0.00 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 294.64 118.11 0)
+		(at 243.84 118.11 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3113,30 +3292,32 @@
 		(dnp no)
 		(uuid "348307f0-3cdd-5dca-8e1c-19bf485482f0")
 		(property "Reference" "R126"
-			(at 297.18 116.84 0)
-			(effects (font (size 1.27 1.27)))
+			(at 246.380 116.586 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "10k"
-			(at 297.18 120.14 0)
-			(effects (font (size 1.27 1.27)))
+			(at 246.380 119.634 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 294.64 118.11 0)
+			(at 243.84 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" ""
-			(at 294.64 118.11 0)
+			(at 243.84 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Manufacturer_Name" "YAGEO"
-			(at 294.64 118.11 0)
+			(at 243.84 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL"
-			(at 294.64 118.11 0)
+			(at 243.84 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -3153,45 +3334,39 @@
 	)
 	(wire
 		(pts
-			(xy 294.64 106.68) (xy 294.64 114.30)
+			(xy 243.84 106.68) (xy 243.84 114.30)
 		)
 		(stroke (width 0) (type default))
 		(uuid "9ba6e1ed-6881-59cc-927c-6cbff3b140ff")
 	)
 	(wire
 		(pts
-			(xy 269.24 106.68) (xy 294.64 106.68)
+			(xy 218.44 106.68) (xy 243.84 106.68)
 		)
 		(stroke (width 0) (type default))
 		(uuid "79249c9f-97f1-5b20-97db-b76c19d1ef87")
 	)
-	(junction
-		(at 294.64 106.68)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "17cf992e-bc97-567d-8127-0ad0f1b7382f")
-	)
 	(wire
 		(pts
-			(xy 294.64 121.92) (xy 294.64 127.00)
+			(xy 243.84 121.92) (xy 243.84 127.00)
 		)
 		(stroke (width 0) (type default))
 		(uuid "ce2fbf92-4e79-5cd0-865c-33d3206feabd")
 	)
 	(global_label "SDRAM_RAS_N"
 		(shape input)
-		(at 294.64 127.00 270)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(at 243.84 127.00 270)
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "16d77f20-87a6-5572-8f78-e5d3da8e95d0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at -50.80 0.00 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 320.04 118.11 0)
+		(at 269.24 118.11 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3199,30 +3374,32 @@
 		(dnp no)
 		(uuid "e7f7ed2a-25d6-5eac-a7f9-6a844bd86025")
 		(property "Reference" "R127"
-			(at 322.58 116.84 0)
-			(effects (font (size 1.27 1.27)))
+			(at 271.780 116.586 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "10k"
-			(at 322.58 120.14 0)
-			(effects (font (size 1.27 1.27)))
+			(at 271.780 119.634 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 320.04 118.11 0)
+			(at 269.24 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" ""
-			(at 320.04 118.11 0)
+			(at 269.24 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Manufacturer_Name" "YAGEO"
-			(at 320.04 118.11 0)
+			(at 269.24 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL"
-			(at 320.04 118.11 0)
+			(at 269.24 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -3239,45 +3416,39 @@
 	)
 	(wire
 		(pts
-			(xy 320.04 106.68) (xy 320.04 114.30)
+			(xy 269.24 106.68) (xy 269.24 114.30)
 		)
 		(stroke (width 0) (type default))
 		(uuid "473e2832-7830-5e90-8249-e30da1bd4e82")
 	)
 	(wire
 		(pts
-			(xy 294.64 106.68) (xy 320.04 106.68)
+			(xy 243.84 106.68) (xy 269.24 106.68)
 		)
 		(stroke (width 0) (type default))
 		(uuid "8e855074-5868-5cd7-98e9-b81bf2f09ee1")
 	)
-	(junction
-		(at 320.04 106.68)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "380e896a-0ae2-568f-ae4f-66d54c9b381b")
-	)
 	(wire
 		(pts
-			(xy 320.04 121.92) (xy 320.04 127.00)
+			(xy 269.24 121.92) (xy 269.24 127.00)
 		)
 		(stroke (width 0) (type default))
 		(uuid "9896e555-1f58-5ac5-995c-06904c5825e3")
 	)
 	(global_label "SDRAM_CAS_N"
 		(shape input)
-		(at 320.04 127.00 270)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(at 269.24 127.00 270)
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "e02710ff-d8e4-50bc-a9b2-88edbb0068cd")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at -50.80 0.00 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 345.44 118.11 0)
+		(at 294.64 118.11 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -3285,30 +3456,32 @@
 		(dnp no)
 		(uuid "01ca79be-dac2-5c67-9632-37fff0278b7d")
 		(property "Reference" "R128"
-			(at 347.98 116.84 0)
-			(effects (font (size 1.27 1.27)))
+			(at 297.180 116.586 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "10k"
-			(at 347.98 120.14 0)
-			(effects (font (size 1.27 1.27)))
+			(at 297.180 119.634 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 345.44 118.11 0)
+			(at 294.64 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" ""
-			(at 345.44 118.11 0)
+			(at 294.64 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Manufacturer_Name" "YAGEO"
-			(at 345.44 118.11 0)
+			(at 294.64 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL"
-			(at 345.44 118.11 0)
+			(at 294.64 118.11 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -3325,34 +3498,34 @@
 	)
 	(wire
 		(pts
-			(xy 345.44 106.68) (xy 345.44 114.30)
+			(xy 294.64 106.68) (xy 294.64 114.30)
 		)
 		(stroke (width 0) (type default))
 		(uuid "6ed2ae6f-40e2-518b-88fa-9d80a6235c9d")
 	)
 	(wire
 		(pts
-			(xy 320.04 106.68) (xy 345.44 106.68)
+			(xy 269.24 106.68) (xy 294.64 106.68)
 		)
 		(stroke (width 0) (type default))
 		(uuid "50c4d057-3daf-5af2-83bc-d16ad37472bd")
 	)
 	(wire
 		(pts
-			(xy 345.44 121.92) (xy 345.44 127.00)
+			(xy 294.64 121.92) (xy 294.64 127.00)
 		)
 		(stroke (width 0) (type default))
 		(uuid "37184333-b86e-59b4-a34c-9b664af03500")
 	)
 	(global_label "SDRAM_WE_N"
 		(shape input)
-		(at 345.44 127.00 270)
-		(effects (font (size 1.27 1.27)) (justify right))
+		(at 294.64 127.00 270)
+		(effects (font (size 1.016 1.016)) (justify right))
 		(uuid "4d2c0072-01c6-5c0f-bd7a-708334a87c5b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 0 0 0)
+			(at -50.80 0.00 0)
 			(hide yes)
-			(effects (font (size 1.27 1.27)))
+			(effects (font (size 1.016 1.016)))
 		)
 	)
 	(symbol
@@ -3370,6 +3543,33 @@
 		(property "Datasheet" "https://www.issi.com/WW/pdf/42-45R-S-86400F-16320F.pdf" (at 71.12 167.64 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "ISSI" (at 71.12 167.64 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "IS42S16320F-6BLI" (at 71.12 167.64 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "512 Mbit (32M x 16) 3.3V 166MHz CL3 Synchronous DRAM, 54-TFBGA (8x13mm), Industrial -40..+85C"
+			(at 71.12 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Procurement_Status" "Approved - Active, In Stock on DigiKey (54-TFBGA, 32M x 16, 166 MHz)"
+			(at 71.12 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Selection_Basis" "IS42S16320F-6BLI (32M x 16 = 64 MiB, 54-TFBGA 8x13mm, 166 MHz CL3, 3.0-3.6V); matches RA8P1 16-bit SDRAM controller (DQ0..15, DQM0..1)."
+			(at 71.12 167.64 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "E2" (uuid "edc3865a-6f3a-5473-a374-55376d6497f5"))
 		(pin "A9" (uuid "f1f20bd6-dc96-5b98-b66b-cfa06841264f"))
 		(pin "E7" (uuid "fa2dbf1b-fe20-518b-9d18-725ad4ffe6ee"))
@@ -3385,7 +3585,7 @@
 		(pin "A3" (uuid "d1793b7e-73db-5c52-a7d7-029b54bb9f74"))
 		(pin "C3" (uuid "b438a9de-f1d1-592b-b6ff-0c281b97ef6f"))
 		(pin "D7" (uuid "1e1afe7d-b4b1-58ac-9e9a-b9acac52b84f"))
-		(instances (project "ereader_rev1" (path "/fcae8dc8-42a1-559c-b81b-fbb8abd6294a" (reference "U100") (unit 3))))
+		(instances (project "ereader_rev1" (path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/bdd9e120-c294-4af7-af9d-22e9276b8118" (reference "U100") (unit 3))))
 	)
 	(no_connect
 		(at 55.88 167.64)
@@ -3706,12 +3906,14 @@
 		(dnp no)
 		(uuid "836b5f2b-9ad3-5981-ab24-f847ff98c607")
 		(property "Reference" "C120"
-			(at 165.61 167.64 0)
-			(effects (font (size 1.27 1.27)))
+			(at 165.100 167.386 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "100n"
-			(at 165.61 170.94 0)
-			(effects (font (size 1.27 1.27)))
+			(at 165.100 170.434 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 162.56 168.91 0)
@@ -3764,12 +3966,6 @@
 		(color 0 0 0 0)
 		(uuid "04cdbc33-b4c0-529e-92f2-826d43f5b436")
 	)
-	(junction
-		(at 162.56 175.26)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "019e616f-c33d-5b0a-b1c4-f68e5883a72a")
-	)
 	(symbol
 		(lib_id "Device:C")
 		(at 187.96 168.91 0)
@@ -3780,12 +3976,14 @@
 		(dnp no)
 		(uuid "fcf8ce4d-d9a7-5b5f-ad16-0b1b18c84321")
 		(property "Reference" "C121"
-			(at 191.01 167.64 0)
-			(effects (font (size 1.27 1.27)))
+			(at 190.500 167.386 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "100n"
-			(at 191.01 170.94 0)
-			(effects (font (size 1.27 1.27)))
+			(at 190.500 170.434 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 187.96 168.91 0)
@@ -3868,12 +4066,14 @@
 		(dnp no)
 		(uuid "6e76347d-7983-5e46-b0d7-a6efa092546b")
 		(property "Reference" "C122"
-			(at 216.41 167.64 0)
-			(effects (font (size 1.27 1.27)))
+			(at 215.900 167.386 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "100n"
-			(at 216.41 170.94 0)
-			(effects (font (size 1.27 1.27)))
+			(at 215.900 170.434 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 213.36 168.91 0)
@@ -3956,12 +4156,14 @@
 		(dnp no)
 		(uuid "3960da48-cc93-570d-94a1-85f98a5b8efd")
 		(property "Reference" "C123"
-			(at 241.81 167.64 0)
-			(effects (font (size 1.27 1.27)))
+			(at 241.300 167.386 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "100n"
-			(at 241.81 170.94 0)
-			(effects (font (size 1.27 1.27)))
+			(at 241.300 170.434 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 238.76 168.91 0)
@@ -4044,12 +4246,14 @@
 		(dnp no)
 		(uuid "266cd2b3-8d7a-557a-b6c0-db99b90c1bed")
 		(property "Reference" "C132"
-			(at 267.21 167.64 0)
-			(effects (font (size 1.27 1.27)))
+			(at 266.700 167.386 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "10u"
-			(at 267.21 170.94 0)
-			(effects (font (size 1.27 1.27)))
+			(at 266.700 170.434 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
 			(at 264.16 168.91 0)
@@ -4210,12 +4414,14 @@
 		(dnp no)
 		(uuid "445cfa4b-96d7-59f2-abab-225f498e38f2")
 		(property "Reference" "C124"
-			(at 165.61 208.28 0)
-			(effects (font (size 1.27 1.27)))
+			(at 165.100 208.026 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "100n"
-			(at 165.61 211.58 0)
-			(effects (font (size 1.27 1.27)))
+			(at 165.100 211.074 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 162.56 209.55 0)
@@ -4268,12 +4474,6 @@
 		(color 0 0 0 0)
 		(uuid "bf008aad-2293-5120-812d-b214e70b83aa")
 	)
-	(junction
-		(at 162.56 215.90)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "965ae6c2-fcff-5395-96da-dd0e47679c9c")
-	)
 	(symbol
 		(lib_id "Device:C")
 		(at 187.96 209.55 0)
@@ -4284,12 +4484,14 @@
 		(dnp no)
 		(uuid "d7d2f822-0d4f-5f67-92c2-d3a1a9421244")
 		(property "Reference" "C125"
-			(at 191.01 208.28 0)
-			(effects (font (size 1.27 1.27)))
+			(at 190.500 208.026 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "100n"
-			(at 191.01 211.58 0)
-			(effects (font (size 1.27 1.27)))
+			(at 190.500 211.074 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 187.96 209.55 0)
@@ -4372,12 +4574,14 @@
 		(dnp no)
 		(uuid "e4072dc1-91a1-5bae-b63f-3a1ba7a985be")
 		(property "Reference" "C126"
-			(at 216.41 208.28 0)
-			(effects (font (size 1.27 1.27)))
+			(at 215.900 208.026 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "100n"
-			(at 216.41 211.58 0)
-			(effects (font (size 1.27 1.27)))
+			(at 215.900 211.074 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 213.36 209.55 0)
@@ -4460,12 +4664,14 @@
 		(dnp no)
 		(uuid "afa4a17c-8567-5090-bcb7-ebe7b07ff7d8")
 		(property "Reference" "C127"
-			(at 241.81 208.28 0)
-			(effects (font (size 1.27 1.27)))
+			(at 241.300 208.026 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "100n"
-			(at 241.81 211.58 0)
-			(effects (font (size 1.27 1.27)))
+			(at 241.300 211.074 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 238.76 209.55 0)
@@ -4548,12 +4754,14 @@
 		(dnp no)
 		(uuid "2e06e2d0-0798-524d-8ed1-530006454faa")
 		(property "Reference" "C128"
-			(at 267.21 208.28 0)
-			(effects (font (size 1.27 1.27)))
+			(at 266.700 208.026 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "100n"
-			(at 267.21 211.58 0)
-			(effects (font (size 1.27 1.27)))
+			(at 266.700 211.074 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 264.16 209.55 0)
@@ -4636,12 +4844,14 @@
 		(dnp no)
 		(uuid "fc3c937c-2430-5a15-bf3d-89f8a048ab92")
 		(property "Reference" "C129"
-			(at 292.61 208.28 0)
-			(effects (font (size 1.27 1.27)))
+			(at 292.100 208.026 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "100n"
-			(at 292.61 211.58 0)
-			(effects (font (size 1.27 1.27)))
+			(at 292.100 211.074 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 289.56 209.55 0)
@@ -4724,12 +4934,14 @@
 		(dnp no)
 		(uuid "b4480c73-f7dc-55e0-91d8-6f0b66f80ba6")
 		(property "Reference" "C130"
-			(at 318.01 208.28 0)
-			(effects (font (size 1.27 1.27)))
+			(at 317.500 208.026 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "100n"
-			(at 318.01 211.58 0)
-			(effects (font (size 1.27 1.27)))
+			(at 317.500 211.074 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 314.96 209.55 0)
@@ -4812,12 +5024,14 @@
 		(dnp no)
 		(uuid "345e6ac4-57ff-5827-b6de-237b7725d56a")
 		(property "Reference" "C131"
-			(at 343.41 208.28 0)
-			(effects (font (size 1.27 1.27)))
+			(at 342.900 208.026 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Value" "100n"
-			(at 343.41 211.58 0)
-			(effects (font (size 1.27 1.27)))
+			(at 342.900 211.074 0)
+			(effects (font (size 1.27 1.27))
+				(justify left))
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
 			(at 340.36 209.55 0)
@@ -4923,22 +5137,138 @@
 			)
 		)
 	)
-	(text "CMS-010 | SDRAM Power & Bypass\nVDD & VDDQ share +3V3_MCU (3.0..3.6 V, VCC/VCC2 >= 3.00 V).\nC120..C123: 4x 100nF (VDD_1..4), C124..C131: 8x 100nF (VDDQ_1..8).\nC132: 10uF local bulk; Cnom = 12*0.1 + 10 = 11.2 uF."
+	(text "CMS-010 | SDRAM Power & Bypass\nVDD & VDDQ share +3V3_MCU (3.0..3.6 V, VCC/VCC2 >= 3.00 V).\nC120..C123: 4x 100nF (VDD_1..3 + local), C124..C131: 8x 100nF (VDDQ_1..4, 2/pin).\nC132: 10uF local bulk; Cnom = 12*0.1 + 10 = 11.2 uF."
 		(exclude_from_sim no)
 		(at 142.24 238.76 0)
 		(effects (font (size 1.27 1.27)) (justify left top))
 		(uuid "ffc47fa8-7fe7-5e52-84bc-984af94dd56c")
 	)
-	(text "CMS-010 | Pull-Up / Pull-Down & Idle Power Math\nR121..R128: 8x 10k PUs to +3V3_MCU (DQM0..3, CS#, RAS#, CAS#, WE#);\nR120: 10k PD to GND on SDRAM_CKE (keeps CKE LOW in reset); R129 removed.\nI_leak = 5uA SDRAM + 1uA MCU + 1uA board = 7uA; R = 9801..10201 ohm @ +/-100C.\nV_HIGH_min = 3.0 - 7uA*10201 = 2.929 V (> 2.0 V VIH).\nAll 8 PUs LOW max = 8*(3.6/9801 + 6uA) = 2.986 mA (< 4 mA alloc); CKE=1 adds 0.367 mA."
+	(text "CMS-010 | Pull-Up / Pull-Down & Idle Power Math\nR121, R122, R125..R128: 6x 10k PUs to +3V3_MCU (DQM0..1, CS#, RAS#, CAS#, WE#);\nR120: 10k PD to GND on SDRAM_CKE (keeps CKE LOW in reset); R123/R124/R129 removed (x16).\nI_leak = 5uA SDRAM + 1uA MCU + 1uA board = 7uA; R = 9801..10201 ohm @ +/-100C.\nV_HIGH_min = 3.0 - 7uA*10201 = 2.929 V (> 2.0 V VIH).\nAll 6 PUs LOW max = 6*(3.6/9801 + 6uA) = 2.240 mA (< 4 mA alloc); CKE=1 adds 0.367 mA."
 		(exclude_from_sim no)
 		(at 259.08 238.76 0)
 		(effects (font (size 1.27 1.27)) (justify left top))
 		(uuid "41452d9e-75e2-59bf-9fec-a4c9579ee1de")
 	)
+	(junction
+		(at 218.44 106.68)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3afb5cac-3500-5942-b5dd-7dcccec043bf")
+	)
+	(junction
+		(at 243.84 106.68)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "09688e78-a974-5ba7-93ef-1df8d1797964")
+	)
+	(junction
+		(at 269.24 106.68)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6533b93d-6226-562e-b6a8-df0153e5db76")
+	)
 	(sheet_instances
 		(path "/"
 			(page "1")
 		)
+	)
+			(symbol
+		(lib_id "Connector:TestPoint")
+		(at 355.6 175.26 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "76d61283-52d8-592a-b512-1232cd9121ae")
+		(property "Reference" "TP104"
+			(at 357.632 170.942 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Value" "GND"
+			(at 357.632 173.482 0)
+			(effects (font (size 1.27 1.27)) (justify left))
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.5mm"
+			(at 355.6 175.26 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" "~"
+			(at 355.6 175.26 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Manufacturer_Name" "PCB Copper Pad"
+			(at 355.6 175.26 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Manufacturer_Part_Number" "TP_D1.5MM"
+			(at 355.6 175.26 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1"
+			(uuid "3e62ce30-1938-5c1e-bdb2-b00824cd786c")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/bdd9e120-c294-4af7-af9d-22e9276b8118"
+					(reference "TP104")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire (pts (xy 355.6 175.26) (xy 355.6 180.34)) (stroke (width 0) (type default)) (uuid "29293164-161d-5d8b-9bc3-7a995920d379"))
+	(symbol
+		(lib_id "power:GND")
+		(at 355.6 180.34 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "448feca7-ee8b-5da7-8123-67ec6e896e78")
+		(property "Reference" "#PWR1010"
+			(at 355.6 186.69 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "GND"
+			(at 355.6 184.15 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" ""
+			(at 355.6 180.34 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" ""
+			(at 355.6 180.34 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1"
+			(uuid "d706f024-0681-5965-a1a4-243075f378d5")
+		)
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/bdd9e120-c294-4af7-af9d-22e9276b8118"
+					(reference "#PWR1010")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "TP104 (GND): 0V local SDRAM\n133 MHz SDCLK probe return reference"
+		(exclude_from_sim no)
+		(at 350.52 161.29 0)
+		(effects (font (size 1.143 1.143)) (justify left top))
+		(uuid "3181e2b4-e399-5ff2-95bb-399de05419d6")
 	)
 	(embedded_fonts no)
 )

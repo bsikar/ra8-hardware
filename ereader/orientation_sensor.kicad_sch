@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "Sensors: LIS2DTW12, OPT4001 & DRV5032")
-		(date "2026-12-15")
-		(rev "1.0-P3")
+		(date "2026-12-18")
+		(rev "1.1")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
@@ -430,933 +430,933 @@
 			(embedded_fonts no)
 		)
 		(symbol "Peripherals:DRV5032FADBZR"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 15.24 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "DRV5032FADBZR"
-				(at 0 12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5032.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "TI omnipolar Hall switch, FA 20-Hz push-pull, SOT-23-3 DBZ, 1.65-5.5 V"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer_Name" "Texas Instruments"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer_Part_Number" "DRV5032FADBZR"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Package" "SOT-23-3 (DBZ)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Selection_Basis" "HALL-001: TI SLVSDC7H Table 5-1 FA DBZ pin map 1 VCC, 2 push-pull OUT, 3 GND; 20Hz omnipolar. Cover wake circuit qualification pending; see design/hall_cover.md."
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "DigiKey_Part_Number" "296-47765-1-ND"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/texas-instruments/DRV5032FADBZR/7400094"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Procurement_Status" "Active; TI production"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Sourcing_Snapshot" "2026-10-04 DigiKey: Active; 120185 listed, unreserved; CT MOQ1; USD0.33000 qty1, 0.22870 qty100; standard 20 weeks. Recheck before purchase."
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Leadtime" "2026-10-04: DigiKey standard 20 weeks"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "PriceSnapshot" "2026-10-04: USD 0.33000 qty1; 0.22870 qty100; excludes tax/shipping"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "Hall omnipolar cover switch push-pull 20Hz SOT-23 DBZ"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "DRV5032FADBZR_0_0"
-				(pin power_in line
-					(at 0 10.16 270)
-					(length 3.81)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "U"
+					(at 0 15.24 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
 						)
 					)
 				)
-				(pin output line
-					(at 10.16 0 180)
-					(length 3.81)
-					(name "OUT"
-						(effects
-							(font
-								(size 1.27 1.27)
+				(property "Value" "DRV5032FADBZR"
+					(at 0 12.7 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5032.pdf"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Description" "TI omnipolar Hall switch, FA 20-Hz push-pull, SOT-23-3 DBZ, 1.65-5.5 V"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Manufacturer_Name" "Texas Instruments"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Manufacturer_Part_Number" "DRV5032FADBZR"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Package" "SOT-23-3 (DBZ)"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Selection_Basis" "HALL-001: TI SLVSDC7H Table 5-1 FA DBZ pin map 1 VCC, 2 push-pull OUT, 3 GND; 20Hz omnipolar. Cover wake circuit qualification pending; see design/hall_cover.md."
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "DigiKey_Part_Number" "296-47765-1-ND"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/texas-instruments/DRV5032FADBZR/7400094"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Procurement_Status" "Active; TI production"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Sourcing_Snapshot" "2026-10-04 DigiKey: Active; 120185 listed, unreserved; CT MOQ1; USD0.33000 qty1, 0.22870 qty100; standard 20 weeks. Recheck before purchase."
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Leadtime" "2026-10-04: DigiKey standard 20 weeks"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "PriceSnapshot" "2026-10-04: USD 0.33000 qty1; 0.22870 qty100; excludes tax/shipping"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "ki_keywords" "Hall omnipolar cover switch push-pull 20Hz SOT-23 DBZ"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(symbol "DRV5032FADBZR_0_0"
+					(pin power_in line
+						(at 0 10.16 270)
+						(length 3.81)
+						(name "VCC"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
 							)
 						)
 					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
+					(pin output line
+						(at 10.16 0 180)
+						(length 3.81)
+						(name "OUT"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "2"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin power_in line
+						(at 0 -10.16 90)
+						(length 3.81)
+						(name "GND"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "3"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
 							)
 						)
 					)
 				)
-				(pin power_in line
-					(at 0 -10.16 90)
-					(length 3.81)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
+				(symbol "DRV5032FADBZR_1_1"
+					(rectangle
+						(start -6.35 6.35)
+						(end 6.35 -6.35)
+						(stroke
+							(width 0.254)
+							(type solid)
 						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
+						(fill
+							(type background)
 						)
 					)
 				)
+				(embedded_fonts no)
 			)
-			(symbol "DRV5032FADBZR_1_1"
-				(rectangle
-					(start -6.35 6.35)
-					(end 6.35 -6.35)
-					(stroke
-						(width 0.254)
-						(type solid)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Peripherals:ESD441DPYR"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "D" (at 0 6.35 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-			(property "Value" "ESD441DPYR" (at 0 3.81 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
-			(property "Footprint" "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm" (at 0 -5.08 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd441.pdf" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Description" "TI ESD441DPYR +/-30kV unidirectional ESD protection diode, DPY/SOD-882" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Manufacturer_Name" "Texas Instruments" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(property "Manufacturer_Part_Number" "ESD441DPYR" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
-			(symbol "ESD441DPYR_0_1"
-				(polyline (pts (xy -1.27 1.27) (xy 1.27 0) (xy -1.27 -1.27) (xy -1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
-				(polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
-			)
-			(symbol "ESD441DPYR_1_1"
-				(pin passive line
-					(at -5.08 0.00 0)
-					(length 3.81)
-					(name "IO"
-						(effects (font (size 1.27 1.27)))
+				(pin_names
+					(offset 1.016)
+					(hide yes)
+				)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "D" (at 0 6.35 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+				(property "Value" "ESD441DPYR" (at 0 3.81 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27))))
+				(property "Footprint" "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm" (at 0 -5.08 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd441.pdf" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Description" "TI ESD441DPYR +/-30kV unidirectional ESD protection diode, DPY/SOD-882" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Manufacturer_Name" "Texas Instruments" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(property "Manufacturer_Part_Number" "ESD441DPYR" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
+				(symbol "ESD441DPYR_0_1"
+					(polyline (pts (xy -1.27 1.27) (xy 1.27 0) (xy -1.27 -1.27) (xy -1.27 1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
+					(polyline (pts (xy 1.27 1.27) (xy 1.27 -1.27)) (stroke (width 0.254) (type default)) (fill (type none)))
+				)
+				(symbol "ESD441DPYR_1_1"
+					(pin passive line
+						(at -5.08 0.00 0)
+						(length 3.81)
+						(name "IO"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "1"
+							(effects (font (size 1.27 1.27)))
+						)
 					)
-					(number "1"
-						(effects (font (size 1.27 1.27)))
+					(pin passive line
+						(at 5.08 0.00 180)
+						(length 3.81)
+						(name "GND"
+							(effects (font (size 1.27 1.27)))
+						)
+						(number "2"
+							(effects (font (size 1.27 1.27)))
+						)
 					)
 				)
-				(pin passive line
-					(at 5.08 0.00 180)
-					(length 3.81)
-					(name "GND"
-						(effects (font (size 1.27 1.27)))
-					)
-					(number "2"
-						(effects (font (size 1.27 1.27)))
-					)
-				)
 			)
-		)
 		(symbol "Peripherals:LIS2DTW12TR"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "U"
+					(at 0 8.89 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
 					)
 				)
+				(property "Value" "LIS2DTW12TR"
+					(at 0 6.35 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Footprint" "Package_LGA:LGA-12_2x2mm_P0.5mm"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Datasheet" "https://www.st.com/resource/en/datasheet/dm00560052.pdf"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Description" "ST LIS2DTW12TR 3-axis +/-2/4/8/16g accelerometer with temperature sensor, I2C/SPI, LGA12; DS12825 Rev4 Table1 pin map. Footprint and circuit qualification pending."
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Height" ""
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Mouser Part Number" ""
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Mouser Price/Stock" ""
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Manufacturer_Name" "STMicroelectronics"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Manufacturer_Part_Number" "LIS2DTW12TR"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(symbol "LIS2DTW12TR_1_1"
+					(rectangle
+						(start -16.51 2.54)
+						(end 16.51 -17.78)
+						(stroke
+							(width 0.254)
+							(type default)
+						)
+						(fill
+							(type background)
+						)
+					)
+					(pin input line
+						(at -20.32 -5.08 0)
+						(length 3.81)
+						(name "SCL/SPC"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin input line
+						(at -20.32 -10.16 0)
+						(length 3.81)
+						(name "~{CS}"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "2"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin bidirectional line
+						(at 20.32 0 180)
+						(length 3.81)
+						(name "SDO/SA0"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "3"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(alternate "SA0" input line)
+						(alternate "SDO" output line)
+					)
+					(pin bidirectional line
+						(at -20.32 -7.62 0)
+						(length 3.81)
+						(name "SDA/SDI/SDO"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "4"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin no_connect line
+						(at 20.32 -7.62 180)
+						(length 3.81)
+						(name "NC"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "5"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin power_in line
+						(at -20.32 -12.7 0)
+						(length 3.81)
+						(name "GND_1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "6"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin passive line
+						(at 20.32 -10.16 180)
+						(length 3.81)
+						(name "RES"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "7"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin power_in line
+						(at -20.32 -15.24 0)
+						(length 3.81)
+						(name "GND_2"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "8"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin power_in line
+						(at -20.32 0 0)
+						(length 3.81)
+						(name "VDD"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "9"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin power_in line
+						(at -20.32 -2.54 0)
+						(length 3.81)
+						(name "VDDIO"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "10"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin bidirectional line
+						(at 20.32 -5.08 180)
+						(length 3.81)
+						(name "INT2"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "11"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin output line
+						(at 20.32 -2.54 180)
+						(length 3.81)
+						(name "INT1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "12"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+				)
+				(embedded_fonts no)
 			)
-			(property "Value" "LIS2DTW12TR"
-				(at 0 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Package_LGA:LGA-12_2x2mm_P0.5mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.st.com/resource/en/datasheet/dm00560052.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "ST LIS2DTW12TR 3-axis +/-2/4/8/16g accelerometer with temperature sensor, I2C/SPI, LGA12; DS12825 Rev4 Table1 pin map. Footprint and circuit qualification pending."
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Height" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Mouser Part Number" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Mouser Price/Stock" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer_Name" "STMicroelectronics"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer_Part_Number" "LIS2DTW12TR"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "LIS2DTW12TR_1_1"
-				(rectangle
-					(start -16.51 2.54)
-					(end 16.51 -17.78)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(pin input line
-					(at -20.32 -5.08 0)
-					(length 3.81)
-					(name "SCL/SPC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -20.32 -10.16 0)
-					(length 3.81)
-					(name "~{CS}"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 20.32 0 180)
-					(length 3.81)
-					(name "SDO/SA0"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(alternate "SA0" input line)
-					(alternate "SDO" output line)
-				)
-				(pin bidirectional line
-					(at -20.32 -7.62 0)
-					(length 3.81)
-					(name "SDA/SDI/SDO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 20.32 -7.62 180)
-					(length 3.81)
-					(name "NC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -20.32 -12.7 0)
-					(length 3.81)
-					(name "GND_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 20.32 -10.16 180)
-					(length 3.81)
-					(name "RES"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -20.32 -15.24 0)
-					(length 3.81)
-					(name "GND_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -20.32 0 0)
-					(length 3.81)
-					(name "VDD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "9"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -20.32 -2.54 0)
-					(length 3.81)
-					(name "VDDIO"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "10"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 20.32 -5.08 180)
-					(length 3.81)
-					(name "INT2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "11"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 20.32 -2.54 180)
-					(length 3.81)
-					(name "INT1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "12"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Peripherals:OPT4001DTSR"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 15.24 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
+				(exclude_from_sim no)
+				(in_bom yes)
+				(on_board yes)
+				(in_pos_files yes)
+				(duplicate_pin_numbers_are_jumpers no)
+				(property "Reference" "U"
+					(at 0 15.24 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
 					)
 				)
+				(property "Value" "OPT4001DTSR"
+					(at 0 12.7 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Footprint" "Peripherals:TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opt4001.pdf"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Description" "TI digital ambient-light sensor; 8-pin DTS; I2C; production circuit qualification pending"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Manufacturer_Name" "Texas Instruments"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Manufacturer_Part_Number" "OPT4001DTSR"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Selection_Basis" "TI SBOS993A Rev A Table 6-2; 8-pin DTS only; circuit qualification pending"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "Procurement_Status" "2026-10-04 DigiKey cut tape 346 available; unreserved; USD1.68 qty1"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "DigiKey_Part_Number" "296-OPT4001DTSRCT-ND"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/texas-instruments/OPT4001DTSR/17748298"
+					(at 0 0 0)
+					(show_name no)
+					(do_not_autoplace no)
+					(hide yes)
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(symbol "OPT4001DTSR_0_0"
+					(pin power_in line
+						(at 0 10.16 270)
+						(length 2.54)
+						(name "VDD"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "1"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin input line
+						(at -12.7 -2.54 0)
+						(length 3.81)
+						(name "ADDR"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "2"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin no_connect line
+						(at 12.7 -2.54 180)
+						(length 3.81)
+						(name "NC"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "3"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin power_in line
+						(at 0 -10.16 90)
+						(length 2.54)
+						(name "GND"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "4"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin input line
+						(at -12.7 5.08 0)
+						(length 3.81)
+						(name "SCL"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "5"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin no_connect line
+						(at 12.7 -5.08 180)
+						(length 3.81)
+						(name "NC"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "6"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin bidirectional line
+						(at 12.7 2.54 180)
+						(length 3.81)
+						(name "INT"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "7"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+					(pin bidirectional line
+						(at -12.7 2.54 0)
+						(length 3.81)
+						(name "SDA"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+						(number "8"
+							(effects
+								(font
+									(size 1.27 1.27)
+								)
+							)
+						)
+					)
+				)
+				(symbol "OPT4001DTSR_1_1"
+					(rectangle
+						(start -8.89 7.62)
+						(end 8.89 -7.62)
+						(stroke
+							(width 0.254)
+							(type solid)
+						)
+						(fill
+							(type background)
+						)
+					)
+				)
+				(embedded_fonts no)
 			)
-			(property "Value" "OPT4001DTSR"
-				(at 0 12.7 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Peripherals:TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opt4001.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "TI digital ambient-light sensor; 8-pin DTS; I2C; production circuit qualification pending"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer_Name" "Texas Instruments"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer_Part_Number" "OPT4001DTSR"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Selection_Basis" "TI SBOS993A Rev A Table 6-2; 8-pin DTS only; circuit qualification pending"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Procurement_Status" "2026-10-04 DigiKey cut tape 346 available; unreserved; USD1.68 qty1"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "DigiKey_Part_Number" "296-OPT4001DTSRCT-ND"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "DigiKey_URL" "https://www.digikey.com/en/products/detail/texas-instruments/OPT4001DTSR/17748298"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "OPT4001DTSR_0_0"
-				(pin power_in line
-					(at 0 10.16 270)
-					(length 3.81)
-					(name "VDD"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 -2.54 0)
-					(length 3.81)
-					(name "ADDR"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 12.7 -2.54 180)
-					(length 3.81)
-					(name "NC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 0 -10.16 90)
-					(length 3.81)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -12.7 5.08 0)
-					(length 3.81)
-					(name "SCL"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 12.7 -5.08 180)
-					(length 3.81)
-					(name "NC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at 12.7 2.54 180)
-					(length 3.81)
-					(name "INT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin bidirectional line
-					(at -12.7 2.54 0)
-					(length 3.81)
-					(name "SDA"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(symbol "OPT4001DTSR_1_1"
-				(rectangle
-					(start -8.89 6.35)
-					(end 8.89 -6.35)
-					(stroke
-						(width 0.254)
-						(type solid)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "power:+3V3"
 			(power global)
 			(pin_numbers
@@ -1727,13 +1727,13 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "RA8HW-89: ORIENTATION, AMBIENT LIGHT & HALL COVER SENSORS ON I2C_SENS (+3V3_MCU)"
+	(text "RA8HW-89B: ORIENTATION, AMBIENT LIGHT & HALL COVER SENSORS ON I2C_SENS (+3V3_MCU)"
 		(exclude_from_sim no)
 		(at 20.3200 20.3200 0)
 		(effects (font (size 2.0 2.0) (bold yes)) (justify left top))
 		(uuid "97558617-2b88-55fb-a090-2242c8adae95")
 	)
-	(text "Sensor Bus & Address Contract:\n- Shared I2C_SENS (IIC0_A) 3.3k pull-ups R360/R361 to +3V3_MCU.\n- U320 LIS2DTW12TR (3-axis accelerometer): SA0/SDO = GND via R363 0R -> 7-bit I2C 0x18 (per ra8p1_pinmux.json), INT1 -> SENS_INT1 (IRQ28-DS).\n- U321 OPT4001DTSR (ambient light sensor): ADDR = GND -> 7-bit I2C 0x44, INT -> ALS_INT_N (IRQ16, 10k PU R362).\n- U322 DRV5032FADBZR (omnipolar Hall cover sensor): OUT -> COVER_INT_N (IRQ20-DS) + D312 ESD441DPYR protection."
+	(text "Sensor Bus & Address Contract:\n- Shared I2C_SENS (IIC0_A) 4.7k pull-ups R360/R361 to +3V3_MCU (I_OL(0.36V)=1.85mA < 2.0mA for 1.8V TT21100 behind U304; tr=115-230ns < 300ns).\n- U320 LIS2DTW12TR (3-axis accelerometer): SA0/SDO = GND via R363 0R -> 7-bit I2C 0x18 (per ra8p1_pinmux.json), INT1 -> SENS_INT1 (IRQ28-DS).\n- U321 OPT4001DTSR (ambient light sensor): ADDR = GND -> 7-bit I2C 0x44, INT -> ALS_INT_N (IRQ16, 10k PU R362).\n- U322 DRV5032FADBZR (omnipolar Hall cover sensor): OUT -> COVER_INT_N (IRQ20-DS) + D312 ESD441DPYR protection."
 		(exclude_from_sim no)
 		(at 20.3200 30.4800 0)
 		(effects (font (size 1.15 1.15)) (justify left top))
@@ -1746,7 +1746,7 @@
 		(fill (type none))
 		(uuid "f27815ef-7852-5b82-91c8-20e880caaa5a")
 	)
-	(text "I2C_SENS BUS PULL-UPS (3.3k)"
+	(text "I2C_SENS BUS PULL-UPS (4.7k) & I2C TEST POINTS"
 		(exclude_from_sim no)
 		(at 25.4000 67.3100 0)
 		(effects (font (size 1.27 1.27) (bold yes)) (justify left top))
@@ -1762,11 +1762,19 @@
 		(dnp no)
 		(uuid "8329807b-164f-59de-85da-3f1015ab4712")
 		(property "Reference" "R360" (at 63.5000 86.3600 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "3.3k" (at 63.5000 88.9000 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "4.7k" (at 63.5000 88.9000 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 60.9600 87.6300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.yageo.com/" (at 60.9600 87.6300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 60.9600 87.6300 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "RC0603FR-073K3L" (at 60.9600 87.6300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-074K7L" (at 60.9600 87.6300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "R360")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -1781,6 +1789,14 @@
 		(property "Value" "+3V3_MCU" (at 60.9600 80.0100 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 60.9600 83.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 60.9600 83.8200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3500")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 60.9600 91.4400) (xy 40.6400 91.4400))
@@ -1803,11 +1819,19 @@
 		(dnp no)
 		(uuid "755da481-9dd0-5f9f-8e51-198ab689d50c")
 		(property "Reference" "R361" (at 99.0600 106.6800 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "3.3k" (at 99.0600 109.2200 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "4.7k" (at 99.0600 109.2200 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 96.5200 107.9500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.yageo.com/" (at 96.5200 107.9500 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 96.5200 107.9500 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "RC0603FR-073K3L" (at 96.5200 107.9500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-074K7L" (at 96.5200 107.9500 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "R361")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -1822,6 +1846,14 @@
 		(property "Value" "+3V3_MCU" (at 96.5200 100.3300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 96.5200 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 96.5200 104.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3501")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 96.5200 111.7600) (xy 40.6400 111.7600))
@@ -1856,12 +1888,20 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "3bb01647-38f0-5758-b4fd-126292aa8f0d")
-		(property "Reference" "U320" (at 223.5200 101.6000 0) (effects (font (size 1.27 1.27))))
-		(property "Value" "LIS2DTW12TR" (at 243.8400 101.6000 0) (effects (font (size 1.27 1.27))))
+		(property "Reference" "U320" (at 233.6800 99.0600 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "LIS2DTW12TR" (at 233.6800 101.6000 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Package_LGA:LGA-12_2x2mm_P0.5mm" (at 233.6800 111.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.st.com/resource/en/datasheet/lis2dtw12.pdf" (at 233.6800 111.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "STMicroelectronics" (at 233.6800 111.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "LIS2DTW12TR" (at 233.6800 111.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "U320")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 213.3600 111.7600) (xy 205.7400 111.7600))
@@ -1902,6 +1942,14 @@
 		(property "Value" "+3V3_MCU" (at 205.7400 102.8700 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 205.7400 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 205.7400 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3502")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -1918,6 +1966,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 187.9600 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 187.9600 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C2012X7R1C106K125AC" (at 187.9600 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "C358")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -1934,6 +1990,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 172.7200 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 172.7200 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1005X7R1C104K050BC" (at 172.7200 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "C359")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -1950,56 +2014,36 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 157.4800 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 157.4800 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1005X7R1C104K050BC" (at 157.4800 110.4900 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "C360")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 157.4800 114.3000 0)
+		(at 157.4800 116.8400 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(uuid "41edb8fe-dd4e-511c-bbf9-e5139e7900ed")
-		(property "Reference" "#PWR3503" (at 157.4800 114.3000 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "GND" (at 157.4800 118.1100 0) (effects (font (size 1.27 1.27))))
+		(property "Reference" "#PWR3503" (at 157.4800 116.8400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 157.4800 120.6500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 157.4800 114.3000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 157.4800 114.3000 0) (hide yes) (effects (font (size 1.27 1.27))))
-	)
-	(wire
-		(pts (xy 213.3600 116.8400) (xy 198.1200 116.8400))
-		(stroke (width 0) (type default))
-		(uuid "1e9a222b-0bde-5fc2-9853-768a0573eac7")
-	)
-	(global_label "I2C_SENS_SCL"
-		(shape input)
-		(at 198.1200 116.8400 180)
-		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "f155ff0d-68db-5cc9-a0a0-94337370e84f")
-	)
-	(wire
-		(pts (xy 213.3600 119.3800) (xy 198.1200 119.3800))
-		(stroke (width 0) (type default))
-		(uuid "434a8ef4-1bf6-5253-bfbe-7859f14bf985")
-	)
-	(global_label "I2C_SENS_SDA"
-		(shape bidirectional)
-		(at 198.1200 119.3800 180)
-		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "a0a7f85e-179a-574b-968a-d2f9a40fbfe2")
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 190.5000 139.7000 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "230c6a68-b0e8-5534-baf6-19555ae741e6")
-		(property "Reference" "#PWR3504" (at 198.1200 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Value" "+3V3_MCU" (at 190.5000 135.8900 0) (effects (font (size 1.27 1.27))))
-		(property "Footprint" "" (at 198.1200 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "" (at 198.1200 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3503")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 213.3600 124.4600) (xy 208.2800 124.4600))
@@ -2040,6 +2084,14 @@
 		(property "Value" "GND" (at 208.2800 133.3500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 208.2800 129.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 208.2800 129.5400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3505")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -2056,6 +2108,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 257.8100 111.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 257.8100 111.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-070RL" (at 257.8100 111.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "R363")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2070,17 +2130,14 @@
 		(property "Value" "GND" (at 269.2400 107.9500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 261.6200 111.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 261.6200 111.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
-	)
-	(wire
-		(pts (xy 254.0000 114.3000) (xy 269.2400 114.3000))
-		(stroke (width 0) (type default))
-		(uuid "54d47a55-96d8-55b9-835d-e40960d0997d")
-	)
-	(global_label "SENS_INT1"
-		(shape output)
-		(at 269.2400 114.3000 0)
-		(effects (font (size 1.27 1.27)) (justify left))
-		(uuid "07f27672-9fdc-5221-a8f0-c73e5759e367")
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3506")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(no_connect
 		(at 254.0000 116.8400)
@@ -2108,6 +2165,14 @@
 		(property "Value" "GND" (at 261.6200 125.7300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 261.6200 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 261.6200 121.9200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3507")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(rectangle
 		(start 20.3200 142.2400)
@@ -2131,12 +2196,20 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "6e83ccd6-5938-5495-b9f4-d9adafb37981")
-		(property "Reference" "U321" (at 62.2300 187.9600 0) (effects (font (size 1.27 1.27)) (justify right)))
-		(property "Value" "OPT4001DTSR" (at 77.4700 210.8200 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Reference" "U321" (at 64.7700 185.4200 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Value" "OPT4001DTSR" (at 64.7700 187.9600 0) (effects (font (size 1.27 1.27)) (justify right)))
 		(property "Footprint" "Peripherals:TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm" (at 73.6600 198.1200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opt4001.pdf" (at 73.6600 198.1200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 73.6600 198.1200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "OPT4001DTSR" (at 73.6600 198.1200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "U321")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2151,6 +2224,14 @@
 		(property "Value" "+3V3_MCU" (at 73.6600 171.4500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 73.6600 182.8800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 73.6600 182.8800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3508")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2167,6 +2248,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 83.8200 189.2300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 83.8200 189.2300 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1005X7R1C104K050BC" (at 83.8200 189.2300 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "C361")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2181,6 +2270,14 @@
 		(property "Value" "GND" (at 88.9000 189.2300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 83.8200 193.0400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 83.8200 193.0400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3509")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2195,17 +2292,14 @@
 		(property "Value" "GND" (at 73.6600 212.0900 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 73.6600 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 73.6600 208.2800 0) (hide yes) (effects (font (size 1.27 1.27))))
-	)
-	(wire
-		(pts (xy 60.9600 193.0400) (xy 50.8000 193.0400))
-		(stroke (width 0) (type default))
-		(uuid "cf427b32-c271-5fbd-aa25-a91e428abe49")
-	)
-	(global_label "I2C_SENS_SCL"
-		(shape input)
-		(at 50.8000 193.0400 180)
-		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "81aa9e37-5425-5f23-9659-b1baf4ca7c38")
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3510")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 60.9600 195.5800) (xy 50.8000 195.5800))
@@ -2236,6 +2330,14 @@
 		(property "Value" "GND" (at 55.8800 204.4700 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 55.8800 200.6600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 55.8800 200.6600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3511")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(global_label "ALS_INT_N"
 		(shape output)
@@ -2258,6 +2360,14 @@
 		(property "Datasheet" "https://www.yageo.com/" (at 104.1400 191.7700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 104.1400 191.7700 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL" (at 104.1400 191.7700 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "R362")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -2272,6 +2382,14 @@
 		(property "Value" "+3V3_MCU" (at 104.1400 184.1500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 104.1400 187.9600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 104.1400 187.9600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3512")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(no_connect
 		(at 86.3600 200.6600)
@@ -2283,7 +2401,7 @@
 	)
 	(rectangle
 		(start 137.1600 190.5000)
-		(end 314.9600 264.1600)
+		(end 297.1800 264.1600)
 		(stroke (width 0.254) (type dash))
 		(fill (type none))
 		(uuid "073b9c0f-a0e8-5beb-b0e2-b90a5b71bb1c")
@@ -2303,12 +2421,20 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "e10d66be-b36e-5ad3-b90b-432b784dfd07")
-		(property "Reference" "U322" (at 195.5800 220.9800 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "DRV5032FADBZR" (at 189.2300 236.2200 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Reference" "U322" (at 185.4200 232.4100 0) (effects (font (size 1.27 1.27)) (justify right)))
+		(property "Value" "DRV5032FADBZR" (at 185.4200 234.9500 0) (effects (font (size 1.27 1.27)) (justify right)))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 193.0400 228.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5032.pdf" (at 193.0400 228.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 193.0400 228.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "DRV5032FADBZR" (at 193.0400 228.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "U322")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 193.0400 213.3600) (xy 193.0400 215.9000))
@@ -2339,6 +2465,14 @@
 		(property "Value" "+3V3_MCU" (at 193.0400 209.5500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 193.0400 213.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 193.0400 213.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3513")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 193.0400 215.9000) (xy 180.3400 215.9000))
@@ -2360,6 +2494,14 @@
 		(property "Datasheet" "https://product.tdk.com/" (at 180.3400 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "TDK Corporation" (at 180.3400 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "C1608X7R1H224K080AB" (at 180.3400 219.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "C362")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2374,6 +2516,14 @@
 		(property "Value" "GND" (at 180.3400 227.3300 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 180.3400 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 180.3400 223.5200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3514")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -2388,6 +2538,14 @@
 		(property "Value" "GND" (at 193.0400 242.5700 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 193.0400 238.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 193.0400 238.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3515")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 203.2000 228.6000) (xy 208.2800 228.6000))
@@ -2437,6 +2595,14 @@
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/esd441.pdf" (at 215.9000 238.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 215.9000 238.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "ESD441DPYR" (at 215.9000 238.7600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "D312")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 215.9000 228.6000) (xy 215.9000 233.6800))
@@ -2456,13 +2622,21 @@
 		(property "Value" "GND" (at 215.9000 247.6500 0) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "" (at 215.9000 243.8400 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 215.9000 243.8400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3516")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 208.2800 218.4400 0)
 		(unit 1)
 		(exclude_from_sim no)
-		(in_bom yes)
+		(in_bom no)
 		(on_board yes)
 		(dnp no)
 		(uuid "d1f42b73-6d84-512c-b9f6-e298bd5c9f7a")
@@ -2470,26 +2644,21 @@
 		(property "Value" "COVER_INT_N" (at 210.8200 215.9000 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 208.2800 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "" (at 208.2800 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Name" "Keystone Electronics" (at 208.2800 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "5015" (at 208.2800 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "PCB Copper Pad" (at 208.2800 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "TP_D1.0MM" (at 208.2800 220.9800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "TP315")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(wire
 		(pts (xy 208.2800 228.6000) (xy 208.2800 218.4400))
 		(stroke (width 0) (type default))
 		(uuid "3d4e44fa-fe81-5c24-8d16-5f8a83f906e9")
-	)
-	(rectangle
-		(start 320.0400 190.5000)
-		(end 401.3200 243.8400)
-		(stroke (width 0.254) (type dash))
-		(fill (type none))
-		(uuid "39d376e1-e00c-55e5-b0f1-adaa02222250")
-	)
-	(text "STANDALONE POWER FLAGS"
-		(exclude_from_sim no)
-		(at 325.1200 194.3100 0)
-		(effects (font (size 1.27 1.27) (bold yes)) (justify left top))
-		(uuid "837450d7-f51d-53cd-99b0-e47dcb065c56")
 	)
 	(wire
 		(pts (xy 157.4800 106.6800) (xy 172.7200 106.6800))
@@ -2535,21 +2704,6 @@
 		(uuid "a98d4a91-e8bf-4578-b6a3-969f96385461")
 	)
 	(wire
-		(pts (xy 213.3600 121.9200) (xy 200.6600 121.9200))
-		(stroke (width 0) (type default))
-		(uuid "558b7fd2-3acf-4058-b336-d26ea98f7b9b")
-	)
-	(wire
-		(pts (xy 200.6600 121.9200) (xy 200.6600 139.7000))
-		(stroke (width 0) (type default))
-		(uuid "eb1bdc85-94dc-4e4b-b3f0-2f374615ed5f")
-	)
-	(wire
-		(pts (xy 200.6600 139.7000) (xy 190.5000 139.7000))
-		(stroke (width 0) (type default))
-		(uuid "d309d89f-6eb1-4dcb-8045-890545b7e501")
-	)
-	(wire
 		(pts (xy 254.0000 111.7600) (xy 259.0800 111.7600))
 		(stroke (width 0) (type default))
 		(uuid "a914efca-78ea-481f-96a7-f8832dc83dda")
@@ -2586,11 +2740,6 @@
 		(uuid "4f9344d4-d69a-4b45-8af5-3475305f0131")
 	)
 	(wire
-		(pts (xy 86.3600 195.5800) (xy 104.1400 195.5800))
-		(stroke (width 0) (type default))
-		(uuid "ba3460b1-914a-4d87-afc1-1781fecc6d89")
-	)
-	(wire
 		(pts (xy 104.1400 195.5800) (xy 111.7600 195.5800))
 		(stroke (width 0) (type default))
 		(uuid "8de60630-9b32-402d-97a0-c99420321786")
@@ -2600,6 +2749,363 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "43ce5daa-b514-47d0-ae64-3f26f416c387")
+	)
+	(wire
+		(pts (xy 213.3600 116.8400) (xy 195.5800 116.8400))
+		(stroke (width 0) (type default))
+		(uuid "d48b860d-aa9e-5dde-b028-a0c40b2ee24b")
+	)
+	(global_label "I2C_SENS_SCL"
+		(shape bidirectional)
+		(at 195.5800 116.8400 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "6c120e88-671a-53c4-bde0-f1ab67bbb450")
+	)
+	(wire
+		(pts (xy 213.3600 119.3800) (xy 200.6600 119.3800))
+		(stroke (width 0) (type default))
+		(uuid "a7ff437a-bebb-5878-ac31-6b7fc61e7ee4")
+	)
+	(wire
+		(pts (xy 200.6600 119.3800) (xy 200.6600 121.9200))
+		(stroke (width 0) (type default))
+		(uuid "4ec99862-a54e-56ab-be44-7a4974a386bd")
+	)
+	(wire
+		(pts (xy 200.6600 121.9200) (xy 195.5800 121.9200))
+		(stroke (width 0) (type default))
+		(uuid "9c30db23-f855-5e41-a2c4-d47166a432b5")
+	)
+	(global_label "I2C_SENS_SDA"
+		(shape bidirectional)
+		(at 195.5800 121.9200 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "a38a87f6-1ecc-5187-922b-80a438417cd3")
+	)
+	(wire
+		(pts (xy 213.3600 121.9200) (xy 203.2000 121.9200))
+		(stroke (width 0) (type default))
+		(uuid "55df2f14-6c44-51f5-b9a8-3eebd6ed8a87")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 195.5800 132.0800 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "0ea6976b-5cae-5dfb-91cb-240ef7d0ccc1")
+		(property "Reference" "#PWR3504" (at 195.5800 132.0800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "+3V3_MCU" (at 195.5800 128.2700 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 167.6400 127.0000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 167.6400 127.0000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3504")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 254.0000 114.3000) (xy 276.8600 114.3000))
+		(stroke (width 0) (type default))
+		(uuid "dcc346b7-9b9b-5c4a-b2b7-1dc5299399a0")
+	)
+	(wire
+		(pts (xy 276.8600 114.3000) (xy 284.4800 114.3000))
+		(stroke (width 0) (type default))
+		(uuid "c918f8a4-49f8-5bb0-bd5c-9c775e6d1e25")
+	)
+	(junction
+		(at 276.8600 114.3000)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5f136640-bc2f-5597-aee1-44b4ae6e98b8")
+	)
+	(global_label "SENS_INT1"
+		(shape output)
+		(at 284.4800 114.3000 0)
+		(effects (font (size 1.27 1.27)) (justify left))
+		(uuid "ae5b0436-f2d8-5ea9-8ed3-2fbac663bcd3")
+	)
+	(wire
+		(pts (xy 276.8600 114.3000) (xy 276.8600 109.2200))
+		(stroke (width 0) (type default))
+		(uuid "67a23739-66aa-53af-8829-bd8d3115b24d")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 276.8600 109.2200 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "c5a39af7-d4ea-5613-863e-39f2ffb2d2b4")
+		(property "Reference" "TP322" (at 279.4000 104.1400 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "SENS_INT1" (at 279.4000 106.6800 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 276.8600 109.2200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 276.8600 109.2200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "PCB Copper Pad" (at 276.8600 109.2200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "TP_D1.0MM" (at 276.8600 109.2200 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "TP322")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 60.9600 193.0400) (xy 55.8800 193.0400))
+		(stroke (width 0) (type default))
+		(uuid "69bc9d10-e1c1-5ce4-8184-fed36a3480a8")
+	)
+	(wire
+		(pts (xy 55.8800 193.0400) (xy 55.8800 190.5000))
+		(stroke (width 0) (type default))
+		(uuid "9b7cb89c-03fe-5fcf-9d6e-15d0513600a6")
+	)
+	(wire
+		(pts (xy 55.8800 190.5000) (xy 50.8000 190.5000))
+		(stroke (width 0) (type default))
+		(uuid "18f76d1e-cef4-5bf6-b898-7884cbda110a")
+	)
+	(global_label "I2C_SENS_SCL"
+		(shape bidirectional)
+		(at 50.8000 190.5000 180)
+		(effects (font (size 1.27 1.27)) (justify right))
+		(uuid "6af70ad6-b330-5590-9ec0-66804ea1bf9f")
+	)
+	(wire
+		(pts (xy 86.3600 195.5800) (xy 96.5200 195.5800))
+		(stroke (width 0) (type default))
+		(uuid "2d5bf7cf-d2e5-5477-9eb3-7f9a07b67830")
+	)
+	(wire
+		(pts (xy 96.5200 195.5800) (xy 104.1400 195.5800))
+		(stroke (width 0) (type default))
+		(uuid "5afdbc69-e556-5e3f-8a76-1453e536aedc")
+	)
+	(junction
+		(at 96.5200 195.5800)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6ac92b5e-dbac-5540-a0b8-1e6724974d48")
+	)
+	(wire
+		(pts (xy 96.5200 195.5800) (xy 96.5200 203.2000))
+		(stroke (width 0) (type default))
+		(uuid "259f95cf-72b5-5def-8227-fdce358aaa7d")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 96.5200 203.2000 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "825787b2-15ef-52ce-a488-b9012a7adc94")
+		(property "Reference" "TP323" (at 96.5200 209.5500 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "ALS_INT_N" (at 96.5200 212.0900 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 96.5200 203.2000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 96.5200 203.2000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "PCB Copper Pad" (at 96.5200 203.2000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "TP_D1.0MM" (at 96.5200 203.2000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "TP323")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 271.7800 228.6000 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "90e80970-dc2a-531f-84ae-de92e8f31ac1")
+		(property "Reference" "TP321" (at 274.3200 223.5200 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "GND" (at 274.3200 226.0600 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 271.7800 228.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 271.7800 228.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "PCB Copper Pad" (at 271.7800 228.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "TP_D1.0MM" (at 271.7800 228.6000 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "TP321")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts (xy 271.7800 228.6000) (xy 271.7800 231.1400))
+		(stroke (width 0) (type default))
+		(uuid "3af8b68a-c7e2-57ea-bf33-ce60f7b3db4d")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 271.7800 231.1400 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "b03aea91-1099-5075-9826-6fe7cae1ec20")
+		(property "Reference" "#PWR3517" (at 271.7800 231.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Value" "GND" (at 271.7800 234.9500 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 271.7800 231.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 271.7800 231.1400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "#PWR3517")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 157.4800 114.3000)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7fdd7696-c4fc-5213-a966-6793c6ceeaa3")
+	)
+	(wire
+		(pts (xy 157.4800 114.3000) (xy 157.4800 116.8400))
+		(stroke (width 0) (type default))
+		(uuid "b6eda2b2-2e99-5e99-9b31-722d4924ddb0")
+	)
+	(wire
+		(pts (xy 203.2000 121.9200) (xy 203.2000 134.6200))
+		(stroke (width 0) (type default))
+		(uuid "5d14db83-ad24-5509-9111-cc2889b69f31")
+	)
+	(wire
+		(pts (xy 203.2000 134.6200) (xy 195.5800 134.6200))
+		(stroke (width 0) (type default))
+		(uuid "91930ec4-da8e-58bc-9179-3b37e6e79ce3")
+	)
+	(wire
+		(pts (xy 195.5800 134.6200) (xy 195.5800 132.0800))
+		(stroke (width 0) (type default))
+		(uuid "8380f5a5-3f8e-58c9-8807-b052a5bd024f")
+	)
+	(junction
+		(at 60.9600 91.4400)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7db5cbfd-28d2-5cd5-b028-b18fda4a0fc2")
+	)
+	(wire
+		(pts (xy 60.9600 91.4400) (xy 78.7400 91.4400))
+		(stroke (width 0) (type default))
+		(uuid "baf45c9a-23bd-5e0e-8ede-e364333938f5")
+	)
+	(wire
+		(pts (xy 78.7400 91.4400) (xy 78.7400 86.3600))
+		(stroke (width 0) (type default))
+		(uuid "f2daaed4-6138-50d7-a14f-a9edd783c850")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 78.7400 86.3600 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "85eed8e4-37f3-59f8-bf94-9d57ff69bc54")
+		(property "Reference" "TP330" (at 78.7400 77.4700 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "I2C_SENS_SCL" (at 78.7400 80.0100 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 78.7400 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 78.7400 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "PCB Copper Pad" (at 78.7400 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "TP_D1.0MM" (at 78.7400 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "TP330")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction
+		(at 96.5200 111.7600)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3a1ceb3f-c18c-5eca-b5e9-8dac7913149c")
+	)
+	(wire
+		(pts (xy 96.5200 111.7600) (xy 111.7600 111.7600))
+		(stroke (width 0) (type default))
+		(uuid "30c2e30a-055f-58cc-accd-a78cc152ffa3")
+	)
+	(wire
+		(pts (xy 111.7600 111.7600) (xy 111.7600 116.8400))
+		(stroke (width 0) (type default))
+		(uuid "8c7c453f-9792-564c-a898-6430f9d346fe")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 111.7600 116.8400 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "f1f6387f-1da8-5609-9632-933901608202")
+		(property "Reference" "TP331" (at 111.7600 123.1900 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "I2C_SENS_SDA" (at 111.7600 125.7300 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 111.7600 116.8400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "" (at 111.7600 116.8400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Name" "PCB Copper Pad" (at 111.7600 116.8400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "TP_D1.0MM" (at 111.7600 116.8400 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(instances
+			(project "ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0"
+					(reference "TP331")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(text "TP330/TP331: 3.3V I2C_SENS (400kHz, 4.7k PU)."
+		(exclude_from_sim no)
+		(at 25.4000 123.1900 0)
+		(effects (font (size 1.0 1.0)) (justify left top))
+		(uuid "00568db9-11e8-50e0-bd23-b1c3b8577c58")
+	)
+	(text "TP322: 3.3V Accel INT1 (push-pull)."
+		(exclude_from_sim no)
+		(at 254.0000 142.2400 0)
+		(effects (font (size 1.0 1.0)) (justify left top))
+		(uuid "478cda80-c60f-5cc7-8510-3169fbdae686")
+	)
+	(text "TP323: 3.3V ALS INT_N (10k PU)."
+		(exclude_from_sim no)
+		(at 25.4000 238.7600 0)
+		(effects (font (size 1.0 1.0)) (justify left top))
+		(uuid "7dad07b6-ec48-51af-8a19-febf31863fd1")
+	)
+	(text "TP315: 3.3V Hall OUT (LOW w/ magnet) | TP321: 0V GND."
+		(exclude_from_sim no)
+		(at 220.9800 251.4600 0)
+		(effects (font (size 1.0 1.0)) (justify left top))
+		(uuid "a2ce14a4-9bf0-530d-a49c-1655e8fa7987")
 	)
 	(sheet_instances
 		(path "/"

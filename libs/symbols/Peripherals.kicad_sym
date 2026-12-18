@@ -567,6 +567,7 @@
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -577,6 +578,7 @@
 			(at 0 0 0)
 			(show_name no)
 			(do_not_autoplace no)
+			(hide yes)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3624,7 +3626,7 @@
 		(symbol "OPT4001DTSR_0_0"
 			(pin power_in line
 				(at 0 10.16 270)
-				(length 3.81)
+				(length 2.54)
 				(name "VDD"
 					(effects
 						(font
@@ -3678,7 +3680,7 @@
 			)
 			(pin power_in line
 				(at 0 -10.16 90)
-				(length 3.81)
+				(length 2.54)
 				(name "GND"
 					(effects
 						(font
@@ -3769,8 +3771,8 @@
 		)
 		(symbol "OPT4001DTSR_1_1"
 			(rectangle
-				(start -8.89 6.35)
-				(end 8.89 -6.35)
+				(start -8.89 7.62)
+				(end 8.89 -7.62)
 				(stroke
 					(width 0.254)
 					(type solid)
@@ -4406,7 +4408,7 @@
 		(property "Manufacturer_Name" "Hirose Electric Co Ltd" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "FH34SRJ-10S-0.5SH(50)" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "FH34SRJ-10S-0.5SH(50)_0_1"
-			(rectangle (start -7.62 15.24) (end 7.62 -12.70) (stroke (width 0.254) (type default)) (fill (type background)))
+			(rectangle (start -7.62 15.24) (end 12.70 -12.70) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
 		(symbol "FH34SRJ-10S-0.5SH(50)_1_1"
 			(pin passive line
@@ -4604,7 +4606,7 @@
 		(property "Manufacturer_Name" "TE Connectivity AMP Connectors" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "1-1734248-5" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "1-1734248-5_0_1"
-			(rectangle (start -7.62 20.32) (end 7.62 -20.32) (stroke (width 0.254) (type default)) (fill (type background)))
+			(rectangle (start -7.62 20.32) (end 10.16 -20.32) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
 		(symbol "1-1734248-5_1_1"
 			(pin passive line
@@ -5282,7 +5284,7 @@
 		(property "Manufacturer_Name" "Texas Instruments" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Part_Number" "TPS61052DRCT" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "TPS61052DRCT_0_1"
-			(rectangle (start -12.70 7.62) (end 12.70 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
+			(rectangle (start -12.70 7.62) (end 12.70 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))
 		)
 		(symbol "TPS61052DRCT_1_1"
 			(pin power_in line
@@ -6001,7 +6003,7 @@
 		(property "Manufacturer_Part_Number" "SN74AXC8T245PWR" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "SN74AXC8T245PWR_0_1"
 			(rectangle
-				(start -10.16 12.7)
+				(start -10.16 15.24)
 				(end 10.16 -15.24)
 				(stroke
 					(width 0.254)
@@ -6014,7 +6016,7 @@
 		)
 		(symbol "SN74AXC8T245PWR_1_1"
 			(pin power_in line
-				(at -2.54 15.24 270)
+				(at -2.54 17.78 270)
 				(length 2.54)
 				(name "VCCA"
 					(effects
@@ -6195,7 +6197,7 @@
 			)
 			(pin input line
 				(at -12.7 7.62 0)
-				(length 5.08)
+				(length 2.54)
 				(name "DIR2"
 					(effects
 						(font
@@ -6214,7 +6216,6 @@
 			(pin power_in line
 				(at 0 -17.78 90)
 				(length 2.54)
-				(hide yes)
 				(name "GND"
 					(effects
 						(font
@@ -6412,7 +6413,7 @@
 				)
 			)
 			(pin power_in line
-				(at 2.54 15.24 270)
+				(at 5.08 17.78 270)
 				(length 2.54)
 				(name "VCCB"
 					(effects
@@ -6430,7 +6431,7 @@
 				)
 			)
 			(pin power_in line
-				(at 0 15.24 270)
+				(at 2.54 17.78 270)
 				(length 2.54)
 				(name "VCCB"
 					(effects

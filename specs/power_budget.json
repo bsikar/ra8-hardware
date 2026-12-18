@@ -33,7 +33,9 @@
     "nominal_energy_wh": 25.9,
     "usable_energy_factor": 0.8,
     "usable_energy_wh": 20.72,
-    "max_continuous_discharge_a": 3.5,
+    "max_continuous_discharge_a": 3.0,
+    "connector_j201_rating_a": 3.0,
+    "max_continuous_discharge_notes": "Capped at <= 3.0 A continuous via FW to stay within J201 (JST B4B-XH-A) 3.0 A/contact rating (portable modes peak < 0.75 A; cap applies to battery-powered Desktop balanced mode; cells rated 3.5 A; Rev 2: upgrade J201 to >= 5 A header).",
     "protector_ocp_a": 5.0,
     "max_charge_current_a": 2.0,
     "charge_temp_window_c": [
@@ -297,8 +299,8 @@
       "iq_ua": 0.0,
       "consumers": [
         "RA8P1 (VCC/VCC2/VCC_DCDC/AVCC_MIPI/VCC_USB)",
-        "AS4C16M32SC-7TIN SDRAM",
-        "S28HL01GTFPBHI030 Octal NOR",
+        "IS42S16320F-6BLI SDRAM",
+        "IS25LX512M-JHLE Octal NOR",
         "LIS2DTW12TR",
         "OPT4001DTSR",
         "DRV5032FADBZR",

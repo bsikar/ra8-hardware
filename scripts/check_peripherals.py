@@ -39,7 +39,7 @@ REFDES_RANGES = {
     "J": (300, 319),
     "SW": (300, 319),
     "TH": (300, 309),
-    "TP": (300, 319),
+    "TP": (300, 339),
     "#PWR": (3000, 3999),
     "#FLG": (3000, 3999),
 }
@@ -378,15 +378,18 @@ def verify_netlist_contracts(
     ):
         if pnet(ref, pin) != "+3V3_EPD_LOGIC":
             errors.append(f"MAJ-1: {label} ({ref}:{pin}) on {pnet(ref, pin)!r}, expected '+3V3_EPD_LOGIC'")
-    # U301 TCA9517ADGKR buffered I2C translator: VCCA=+3V3_MCU, VCCB=+3V3_EPD_LOGIC, EN=PERIPH_5V_EN
-    if pnet("U301", "1") != "+3V3_MCU" or pnet("U301", "8") != "+3V3_EPD_LOGIC" or pnet("U301", "5") != "PERIPH_5V_EN":
-        errors.append(f"U301 TCA9517A mismatch: VCCA={pnet('U301','1')}, VCCB={pnet('U301','8')}, EN={pnet('U301','5')}")
-    if ("R378", "1") in pin_to_net or ("#FLG3000", "1") in pin_to_net:
-        errors.append("Legacy PCA9306 R378 / #FLG3000 still present in display_epd")
+    # U301 PCA9306DCUR passive 0V-offset I2C translator: GND=1, VREF1=+3V3_MCU, VREF2(7)==EN(8) via R378(200k) to +3V3_EPD_LOGIC
+    u301_en = pnet("U301", "8")
+    if pnet("U301", "1") != "GND" or pnet("U301", "2") != "+3V3_MCU" or pnet("U301", "7") != u301_en or u301_en == "<UNCONNECTED>":
+        errors.append(f"U301 PCA9306 mismatch: GND={pnet('U301','1')}, VREF1={pnet('U301','2')}, VREF2={pnet('U301','7')}, EN={u301_en}")
+    if pnet("U301", "3") != "I2C_PWR_SCL" or pnet("U301", "4") != "I2C_PWR_SDA" or pnet_leaf("U301", "5") != "EPD_I2C_SDA" or pnet_leaf("U301", "6") != "EPD_I2C_SCL":
+        errors.append(f"U301 PCA9306 I2C bus mismatch: 3={pnet('U301','3')}, 4={pnet('U301','4')}, 5={pnet('U301','5')}, 6={pnet('U301','6')}")
+    if {pnet("R378", "1"), pnet("R378", "2")} != {u301_en, "+3V3_EPD_LOGIC"}:
+        errors.append(f"U301 PCA9306 R378 must bridge {u301_en!r} <-> '+3V3_EPD_LOGIC', got {pnet('R378','1')}/{pnet('R378','2')}")
     # U325/U326 SN74AXC8T245PWR & U327 SN74AXC1T45DBVR (Ioff isolation) + R379..R387 33R damping + Q306 EPD_INT_N isolator
     for uref in ("U325", "U326"):
-        if pnet(uref, "1") != "+3V3_MCU" or pnet(uref, "2") != "+3V3_MCU" or pnet(uref, "11") != "+3V3_MCU":
-            errors.append(f"{uref} VCCA/DIR1/DIR2 must be +3V3_MCU")
+        if pnet(uref, "1") != "+3V3_MCU" or pnet(uref, "2") != "+3V3_MCU" or pnet(uref, "11") != "GND":
+            errors.append(f"{uref} VCCA/DIR1/DIR2 mismatch (expected +3V3_MCU/+3V3_MCU/GND)")
         if pnet(uref, "22") != "GND" or pnet(uref, "23") != "+3V3_EPD_LOGIC" or pnet(uref, "24") != "+3V3_EPD_LOGIC":
             errors.append(f"{uref} ~OE/VCCB mismatch")
     for k in range(8):
@@ -635,8 +638,8 @@ def main() -> int:
         if len(sheets) > 1:
             errors.append(f"Duplicate RefDes {ref} across sheets: {sorted(sheets)}")
     flg_refs = {ref for ref in all_refs if ref.startswith("#FLG")}
-    if flg_refs != {"#FLG3100"}:
-        errors.append(f"Integrated PWR_FLAG discipline violated: expected {{#FLG3100}}, got {sorted(flg_refs)}")
+    if flg_refs != {"#FLG3000", "#FLG3100", "#FLG3300"}:
+        errors.append(f"Integrated PWR_FLAG discipline violated: expected {{#FLG3000, #FLG3100, #FLG3300}}, got {sorted(flg_refs)}")
 
     # Forbidden legacy Rev 0 parts & invalid inductor MPN check
     for name, txt in sheet_texts.items():
@@ -648,7 +651,7 @@ def main() -> int:
     epd_txt = sheet_texts["display_epd.kicad_sch"]
     epd_syms = {s["ref"]: s for s in sheet_syms["display_epd.kicad_sch"]}
     epd_mpns = {s["mpn"] for s in epd_syms.values()}
-    for req in ("TPS651851RSLR", "TCA9517ADGKR", "SN74AXC8T245PWR", "SN74AXC1T45DBVR", "2N7002LT1G", "RC0603FR-0733RL", "FH34SRJ-34S-0.5SH(50)", "TPS22950CDDCR", "SRN4018-2R2M", "MBR140SFT1G"):
+    for req in ("TPS651851RSLR", "PCA9306DCUR", "SN74AXC8T245PWR", "SN74AXC1T45DBVR", "2N7002LT1G", "RC0603FR-0733RL", "FH34SRJ-34S-0.5SH(50)", "TPS22950CDDCR", "SRN4018-2R2M", "MBR140SFT1G"):
         if req not in epd_mpns:
             errors.append(f"display_epd.kicad_sch missing required MPN {req!r}")
     if epd_syms.get("L300", {}).get("mpn") != "SRN4018-2R2M":
@@ -673,8 +676,8 @@ def main() -> int:
         if dtf_syms.get(cref, {}).get("mpn") != "CL21B475KAFNNNE" or "25V" not in dtf_syms.get(cref, {}).get("val", ""):
             errors.append(f"display_touch_frontlight {cref} must be 4.7uF/25V 0805 X7R CL21B475KAFNNNE")
     for cref in ("C334", "C337"):
-        if dtf_syms.get(cref, {}).get("mpn") != "GRM31CR71H225KA88L" or dtf_syms.get(cref, {}).get("val") != "2.2uF/50V":
-            errors.append(f"display_touch_frontlight {cref} must be 2.2uF/50V 1206 X7R GRM31CR71H225KA88L")
+        if dtf_syms.get(cref, {}).get("mpn") != "GRM32ER72A225KA35L" or dtf_syms.get(cref, {}).get("val") != "2.2uF/100V":
+            errors.append(f"display_touch_frontlight {cref} must be 2.2uF/100V 1210 X7R GRM32ER72A225KA35L")
     if "0x24" not in dtf_txt or "TP_PWR_EN" not in dtf_txt:
         errors.append("display_touch_frontlight.kicad_sch missing PCA9306 TP_PWR_EN / 0x24 contract")
     if len([s for s in sheet_syms["display_touch_frontlight.kicad_sch"] if s["mpn"] == "TPS61165DBVR"]) != 2:
@@ -693,7 +696,7 @@ def main() -> int:
         "TMUX1511RSVR",
         "TXU0304PWR",
         "TS5A3166DBVR",
-        "GRPB051VWVN-RC",
+        "GRPB061VWVN-RC",
     ):
         if req not in rad_mpns:
             errors.append(f"radio_esp32.kicad_sch missing required MPN {req!r}")

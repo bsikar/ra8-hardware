@@ -2,7 +2,7 @@
 
 An open-hardware pocket **6" E-Ink E-Reader**, **studio-grade DAC & balanced headphone amplifier**, and **12 MP autofocus point-and-shoot camera** — housed inside a bead-blasted **satin silver aluminum frame** with a **crystal-clear rear window** showcasing the gold-plated 8-layer circuit board inside.
 
-> **Project Status (`purchasing_authorized: false`):** All **22 KiCad 10 schematic sheets** (`0` ERC errors/warnings), **13 Ngspice analog/power/safety simulations**, and the **CNC aluminum/PMMA enclosure** (`0.0000 mm³` interference) are verified in this repository. The **8-layer PCB** currently passes KiCad 10 DRC with **`0` DRC errors**, **`0` schematic parity issues**, and **`0` blind/buried vias** (`69` unconnected nets remain — board routing is still in progress). Do not purchase parts or submit fabrication orders until routing finishes (`0` unconnected) and signoff is complete.
+> **Project Status (`purchasing_authorized: false`):** All **23 KiCad 10 schematic sheets (Rev 1.1)** (`0` ERC errors/warnings, `1,330` netlist components / `1,147` canonical BOM rows / `173` test points), **14/14 Ngspice analog/power/safety simulations**, the **260-page Chip-by-Chip Hardware Verification Manual**, and the **CNC aluminum/PMMA enclosure** (`0.0000 mm³` interference, [`mechanical_bom.csv`](mechanical/mechanical_bom.csv)) are verified in this repository. The **8-layer PCB** *(pre-Rev 1.1 ECO / unchanged)* currently passes KiCad 10 DRC with **`0` DRC errors**, **`0` schematic parity issues**, and **`0` blind/buried vias** (`69` unconnected nets remain — board routing and Rev 1.1 ECO sync are still pending). Do not purchase parts or submit fabrication orders until PCB ECO sync + routing finishes (`0` unconnected) and signoff is complete.
 
 | Front 3/4 — Satin Silver Al-6061 & 6" E-Ink | Rear — Questyle-Style Clear PMMA Showcase & Camera |
 | :---: | :---: |
@@ -56,14 +56,14 @@ Unlike mass-produced consumer hardware, building **one** flagship custom mixed-s
 - **8-Layer PCB Fabrication, Double-Sided Assembly Setup & CNC Metal/Acrylic Case:** **`$264.50`** amortized (`$495.00` first-proto MOQ outlay for 5 bare boards / 2 assembled)
 - **Total:** **`$1,012.10`** amortized unit cost (**`$1,242.60`** first prototype cash outlay)
 
-Every engineering justification, component comparison, SPICE derivation, thermal analysis, test-point map (`TP1–TP406`), and staged bring-up guide lives in the [`ereader_rev1_design_doc.pdf`](docs/ereader_rev1_design_doc.pdf) Engineering Reference Manual and [`ereader_rev1_engineering_primer.pdf`](docs/ereader_rev1_engineering_primer.pdf) Engineering Primer.
+Every engineering justification, component comparison, SPICE derivation, thermal analysis, 173-pad test-point map (`TP1–TP461`), and staged bring-up guide lives in the Rev 1.1 [`ereader_rev1_chip_verification_manual.pdf`](docs/ereader_rev1_chip_verification_manual.pdf) Chip-by-Chip Hardware Verification Manual, the [`ereader_rev1_design_doc.pdf`](docs/ereader_rev1_design_doc.pdf) Engineering Reference Manual, and the [`ereader_rev1_engineering_primer.pdf`](docs/ereader_rev1_engineering_primer.pdf) Engineering Primer.
 
 ---
 
 ## For Engineers: Quick Architecture, Flashing & Repository Guide
 
 ### Core Specifications
-- **Schematic:** `22` pages in KiCad 10 (`ereader/ereader_rev1.kicad_sch`), `1,105` netlist components, `0` ERC errors / `0` warnings.
+- **Schematic:** `23` pages in KiCad 10 (`ereader/ereader_rev1.kicad_sch`, **Rev 1.1**), `1,330` netlist components (`1,147` canonical BOM rows, `173` test points, `6` documented DNP parts, `0` `?` refs), `0` ERC errors / `0` warnings.
 - **PCB:** `112.0 × 154.0 × 1.6 mm`, **8-layer JLCPCB `JLC08161H-3313` ENIG** with **100% standard through-hole POFV (Via-in-Pad)** — **zero blind or buried vias** (`0.15/0.25 mm` & `0.20/0.35–0.40 mm` vias; `0.09/0.10 mm` trace/space; `0.40 mm` `EPD_HV` creepage).
 - **Control Buses:** `5` I2C domains (`17` target devices across `I2C_PD_LOCAL`, `I2C_PDB_LOCAL`, `I2C_PWR`, `I2C_SENS`, `IIC1_CAM`); `ESP32-C6` bridges to `RA8P1` via isolated **4-bit SDIO (`ESP-Hosted-MCU`)** + **4-wire flow-controlled UART**.
 
@@ -74,12 +74,12 @@ Every engineering justification, component comparison, SPICE derivation, thermal
 - **XMOS `XU316` (`U400`/`U401`):** Initial QSPI flash via `U401` SOIC-8 Pomona clip (`TP400–TP403` `xTAG`), then USB-C `dfu-util`.
 
 ### Repository Map
-- `ereader/` — KiCad 10 project, `22`-sheet schematic, and 8-layer PCB (`ereader_rev1.kicad_pcb`, `ereader_rev1.kicad_dru`).
-- `docs/` — Engineering Reference Manual ([`ereader_rev1_design_doc.pdf`](docs/ereader_rev1_design_doc.pdf)), First-Principles Engineering Primer ([`ereader_rev1_engineering_primer.pdf`](docs/ereader_rev1_engineering_primer.pdf)), architecture & trade studies (`docs/architecture/`), bring-up plan ([`bringup_and_validation_plan.md`](docs/bringup_and_validation_plan.md)), and pinout authority (`docs/reference/`).
-- `mechanical/` — Build123d parametric CNC CAD (`build_enclosure.py`), STEP/STL parts (`mechanical/exports/`), and Cycles + OIDN studio scripts (`render_enclosure_studio.py`, `render_pcb_studio.py`).
+- `ereader/` — KiCad 10 project, `23`-sheet Rev 1.1 schematic, and 8-layer PCB (`ereader_rev1.kicad_pcb`, `ereader_rev1.kicad_dru`, pre-ECO/unchanged).
+- `docs/` — Chip-by-Chip Hardware Verification Manual ([`ereader_rev1_chip_verification_manual.pdf`](docs/ereader_rev1_chip_verification_manual.pdf), Rev 1.1), Engineering Reference Manual ([`ereader_rev1_design_doc.pdf`](docs/ereader_rev1_design_doc.pdf)), First-Principles Engineering Primer ([`ereader_rev1_engineering_primer.pdf`](docs/ereader_rev1_engineering_primer.pdf)), architecture & trade studies (`docs/architecture/`), bring-up plan ([`bringup_and_validation_plan.md`](docs/bringup_and_validation_plan.md)), and pinout authority (`docs/reference/`).
+- `mechanical/` — Build123d parametric CNC CAD (`build_enclosure.py`), mechanical BOM ([`mechanical_bom.csv`](mechanical/mechanical_bom.csv)), STEP/STL parts (`mechanical/exports/`), and Cycles + OIDN studio scripts (`render_enclosure_studio.py`, `render_pcb_studio.py`).
 - `exports/` — Schematic PDF (`ereader_rev1.pdf`), BOM CSV, XML netlist, DRC/ERC JSONs, and rendered PNGs (`exports/pages/`, `exports/renders/`).
 - `scripts/` — All verification scripts (`check_*.py`, `check_full_board.py`), C11/Win32 multithreaded PathFinder PCB router (`route_pcb.py`, `astar_pf_native.c`, `astar_pf_native.py`), BOM reconciler, and Typst figure generator (`gen_doc_figures.py`).
-- `sim/` — Complete **13-bench** `ngspice` analog, PD/wet-port, EPD, DAC LPF, noise/SNR, DC guard, OC latch, and mic bias regression suite (`python sim/run_all.py`).
+- `sim/` — Complete **14-bench** `ngspice` analog, PD/wet-port, EPD, DAC LPF, noise/SNR, DC guard, OC latch, and mic bias regression suite (`python sim/run_all.py`, `14/14` PASS).
 
 ### Reproducible Verification Suite
 ```sh

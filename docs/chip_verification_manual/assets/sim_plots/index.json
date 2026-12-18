@@ -1,0 +1,338 @@
+{
+  "generated_by": "sim/run_all.py",
+  "ngspice_bin": "C:\\Spice64\\bin\\ngspice_con.exe",
+  "dpi": 300,
+  "total_benches": 14,
+  "all_passed": true,
+  "plot_count": 11,
+  "plots": [
+    {
+      "id": "sim_power_sequencing_uvlo",
+      "filename": "sim_power_sequencing_uvlo.png",
+      "file": "assets/sim_plots/sim_power_sequencing_uvlo.png",
+      "bench": "power_button_and_2s_sequencing",
+      "subsystem": "Power & 2S Sequencing",
+      "components": [
+        "U220",
+        "U230",
+        "U231",
+        "U232",
+        "U233",
+        "U221",
+        "Q221",
+        "C281",
+        "R288",
+        "R289",
+        "R290"
+      ],
+      "title": "2S Sequencing, C281=100 uF LM66100 RCB Hold-Up & TPS3700 UVLO",
+      "caption": "Live Ngspice transient verifying R288=100R/C281=100uF hold-up, TPS3700 6.57V/6.47V UVLO hysteresis, open-drain MAIN_PWR_EN, and Q221/R276 active discharge.",
+      "status": "PASS",
+      "dpi": 300,
+      "key_metrics": {
+        "v_hold_nom_v": 3.275,
+        "uvlo_rise_v": 6.574,
+        "uvlo_fall_v": 6.47,
+        "uvlo_hyst_mv": 103.6,
+        "rcb_holdup_v": 3.196
+      }
+    },
+    {
+      "id": "sim_dual_usbc_bbm_wetport",
+      "filename": "sim_dual_usbc_bbm_wetport.png",
+      "file": "assets/sim_plots/sim_dual_usbc_bbm_wetport.png",
+      "bench": "dual_usbc_bbm_backfeed_reject",
+      "subsystem": "USB-C PD & Wet-Port Protection",
+      "components": [
+        "U201",
+        "U201B",
+        "Q200",
+        "Q201",
+        "Q200B",
+        "Q201B",
+        "Q209",
+        "Q215",
+        "Q216A",
+        "Q216B",
+        "D204",
+        "D205"
+      ],
+      "title": "Dual USB-C Back-to-Back SiS412DN Body-Diode BBM & Wet-Port Vgs Clamp",
+      "caption": "Verifies back-to-back SiS412DN body-diode backfeed blocking (<1 uA) across 20V/5V Port A->B handover and high-side wet-port Vgs clamping up to 28V.",
+      "status": "PASS",
+      "dpi": 300,
+      "key_metrics": {
+        "vbus_prot_ph1_v": 19.961,
+        "vgs_bbm_overlap_v": 0.37,
+        "i_backfeed_max_ua": 0.379,
+        "vgs_wet_28v_v": 0.226
+      }
+    },
+    {
+      "id": "sim_bq25798_s8252_2s_pack",
+      "filename": "sim_bq25798_s8252_2s_pack.png",
+      "file": "assets/sim_plots/sim_bq25798_s8252_2s_pack.png",
+      "bench": "bq25798_and_s8252_2s_protection",
+      "subsystem": "2S Battery Protection & Charger",
+      "components": [
+        "U210",
+        "U213",
+        "Q210",
+        "Q211",
+        "R253",
+        "R254",
+        "R261",
+        "L200"
+      ],
+      "title": "S-8252AAG 2S Protection & BQ25798 JEITA/NVDC Buck-Boost",
+      "caption": "Verifies back-to-back SiS406DN discharge OCD and cell-OV blocking plus BQ25798 0..45\u00b0C JEITA charge window and continuous 8.40V NVDC regulation.",
+      "status": "PASS",
+      "dpi": 300,
+      "key_metrics": {
+        "s8252_ocd_blocked_ma": 0.167,
+        "s8252_ov_blocked_ua": 12.46,
+        "bq25798_ts_0_25_45_pct": [
+          73.58,
+          53.67,
+          34.48
+        ],
+        "bq25798_vsys_v": 8.399
+      }
+    },
+    {
+      "id": "sim_dual_usbc_otg_ilim",
+      "filename": "sim_dual_usbc_otg_ilim.png",
+      "file": "assets/sim_plots/sim_dual_usbc_otg_ilim.png",
+      "bench": "dual_usbc_otg_reverse_block_and_ilim",
+      "subsystem": "USB-C OTG Protection",
+      "components": [
+        "U209A",
+        "U209B",
+        "D216A",
+        "D216B",
+        "R243A",
+        "R243B"
+      ],
+      "title": "TPS2553 OTG 1.28A ILIM & PMEG4050EP 20V Reverse-Blocking",
+      "caption": "Verifies 1.28A overload current limiting, ~FAULT assertion, and D216 40V Schottky blocking keeping TPS2553 OUT < 0.15V during 20V PD plug-in.",
+      "status": "PASS",
+      "dpi": 300,
+      "key_metrics": {
+        "vbus_otg_nom_v": 4.6,
+        "i_otg_fault_a": 1.282,
+        "v_u209_out_max_at_20v_v": 0.1097
+      }
+    },
+    {
+      "id": "sim_epd_hv_sequencing",
+      "filename": "sim_epd_hv_sequencing.png",
+      "file": "assets/sim_plots/sim_epd_hv_sequencing.png",
+      "bench": "epd_tps651851_hv_and_frontlight",
+      "subsystem": "EPD HV PMIC & Frontlight",
+      "components": [
+        "U300",
+        "D302",
+        "D303",
+        "U307",
+        "U308",
+        "C334",
+        "C337",
+        "L302",
+        "L303",
+        "R326",
+        "R327"
+      ],
+      "title": "TPS651851 HV Rail Sequencing & Dual TPS61165 Frontlight (2.2 uF)",
+      "caption": "Verifies BAV99 charge-pump +22V/-20V closed-loop regulation, strict turn-on sequencing, active discharge, and dual TPS61165 20mA regulation with 2.2uF output caps.",
+      "status": "PASS",
+      "dpi": 300,
+      "key_metrics": {
+        "vddh_v": 22.0684,
+        "vee_v": -20.1562,
+        "v_cool_v": 28.877,
+        "i_cool_ma": 19.409,
+        "c334_c337_uf": 2.2
+      }
+    },
+    {
+      "id": "sim_pca9306_epd_i2c_isolation",
+      "filename": "sim_pca9306_epd_i2c_isolation.png",
+      "file": "assets/sim_plots/sim_pca9306_epd_i2c_isolation.png",
+      "bench": "epd_tps651851_hv_and_frontlight",
+      "subsystem": "I2C Isolation & Peripheral Sequencing",
+      "components": [
+        "U301",
+        "U300",
+        "U304",
+        "U312",
+        "U324",
+        "U318",
+        "R378",
+        "C375",
+        "R334",
+        "C344",
+        "R374",
+        "C367"
+      ],
+      "title": "U301 PCA9306 0V-Offset EPD_I2C Isolation & Peripheral RC Delays",
+      "caption": "Proves U301 PCA9306 delivers 46 mV LOWs at TPS651851 (<< 400 mV V_IL max vs TCA9517A 520 mV violation), zero off-state backfeed, 127 ns Fast-Mode rise time, and C6/CAM RC delays.",
+      "status": "PASS",
+      "dpi": 300,
+      "key_metrics": {
+        "epd_off_scl_max_v": 0.0,
+        "epd_off_leak_ua": 0.0,
+        "epd_idle_scl_v": 3.2846,
+        "epd_scl_low_v": 0.0462,
+        "mcu_sda_ack_low_v": 0.0498,
+        "epd_tr_30_70_ns": 127.0
+      }
+    },
+    {
+      "id": "sim_audio_lt8582_dual_rails",
+      "filename": "sim_audio_lt8582_dual_rails.png",
+      "file": "assets/sim_plots/sim_audio_lt8582_dual_rails.png",
+      "bench": "dac_iv_lpf_and_hp_amp_dc_fault",
+      "subsystem": "Audio Power Rails",
+      "components": [
+        "U437",
+        "L407",
+        "L408",
+        "L409",
+        "C459",
+        "D400",
+        "D401",
+        "U440",
+        "U445",
+        "U419",
+        "L406",
+        "D404"
+      ],
+      "title": "LT8582 Fig. 7 Dual-Inductor Inverting & TPS63700 Negative Pre-Regulator",
+      "caption": "Closed-loop switched Ngspice proof of fixed LT8582 Fig. 7 Ch2 inverting topology (SWA2=SWB2, D401, L409) at +/-12V and +/-8.5V foldback, plus TPS63700 -5.49V pre-regulator.",
+      "status": "PASS",
+      "dpi": 300,
+      "key_metrics": {
+        "vpos_12v_avg_v": 12.019,
+        "vneg_12v_avg_v": -11.8881,
+        "vneg_12v_rip_v": 0.0425,
+        "vc459_12v_avg_v": 19.271,
+        "d401_vrev_pk_v": 31.2091,
+        "duty2_12v_avg": 0.4613,
+        "vpos_8v5_avg_v": 8.4873,
+        "vneg_8v5_avg_v": -8.4975,
+        "tps63700_vout_v": -5.4934
+      }
+    },
+    {
+      "id": "sim_audio_dac_iv_and_dc_guard",
+      "filename": "sim_audio_dac_iv_and_dc_guard.png",
+      "file": "assets/sim_plots/sim_audio_dac_iv_and_dc_guard.png",
+      "bench": "dac_iv_lpf_and_hp_amp_dc_fault",
+      "subsystem": "DAC I/V & Headphone DC Guard",
+      "components": [
+        "U415",
+        "U416",
+        "U417",
+        "U441",
+        "U442",
+        "U448",
+        "K400",
+        "K401"
+      ],
+      "title": "ES9039Q2M/OPA1612 I/V LPF & Biased LM339 DC-Offset Fault Guard",
+      "caption": "Shows 83.6 kHz ultrasonic LPF (-0.21 dB @ 20 kHz, -35 dB @ 1 MHz) and biased LM339 DC-offset guard tripping G6K relays in 18.3-18.7 ms while maintaining SENSE >= +1.77 V.",
+      "status": "PASS",
+      "dpi": 300,
+      "key_metrics": {
+        "f_3db_khz": 83.59,
+        "atten_1mhz_db": 34.97,
+        "trip_pos12v_ms": 18.28,
+        "trip_neg12v_ms": 18.73
+      }
+    },
+    {
+      "id": "sim_audio_oc_latch_and_xu316_rst",
+      "filename": "sim_audio_oc_latch_and_xu316_rst.png",
+      "file": "assets/sim_plots/sim_audio_oc_latch_and_xu316_rst.png",
+      "bench": "dac_iv_lpf_and_hp_amp_dc_fault",
+      "subsystem": "Audio Safety & Digital Isolation",
+      "components": [
+        "R530",
+        "U453",
+        "U454",
+        "Q403",
+        "D415",
+        "D416",
+        "U410",
+        "U400",
+        "R408",
+        "R555"
+      ],
+      "title": "Fixed U454B Over-Current Latch & U410 XU316 1.8V Reset Level Shift",
+      "caption": "Verifies real R530=20mR + INA180A2 sensing driving fixed-polarity U454B latch with closed-loop shutdown and reset, plus U410 SN74AXC1T45 1.8V translation & I_off isolation for XU316 RST_N.",
+      "status": "PASS",
+      "dpi": 300,
+      "key_metrics": {
+        "oc_fault_boot_v": 3.3,
+        "oc_fault_short_v": 0.215,
+        "oc_fault_reset_v": 3.3,
+        "xu316_rst_high_v": 1.7995,
+        "xu316_rst_ioff_v": 0.0
+      }
+    },
+    {
+      "id": "sim_microsd_power_cycle",
+      "filename": "sim_microsd_power_cycle.png",
+      "file": "assets/sim_plots/sim_microsd_power_cycle.png",
+      "bench": "microsd_power_cycle",
+      "subsystem": "Memory & Storage (microSD)",
+      "components": [
+        "U102",
+        "U103",
+        "U104",
+        "U105",
+        "U106",
+        "U107",
+        "R142",
+        "R143",
+        "C139",
+        "J100"
+      ],
+      "title": "microSD Power Cycle, Inrush Control, Brownout Isolation & Discharge",
+      "caption": "Verifies zero boot glitches on SD_PWR_ON/SD_IO_EN, 243 mA controlled inrush into 32.1 uF, 19.8 ms SD_READY delay, brownout isolation, and 23.4 ms R143=330R discharge.",
+      "status": "PASS",
+      "dpi": 300,
+      "key_metrics": {
+        "i_inrush_peak_ma": 243.0,
+        "ready_delay_ms": 19.79,
+        "discharge_ms": 23.44
+      }
+    },
+    {
+      "id": "sim_mcu_reset_lt3042_thermal",
+      "filename": "sim_mcu_reset_lt3042_thermal.png",
+      "file": "assets/sim_plots/sim_mcu_reset_lt3042_thermal.png",
+      "bench": "mcu_reset_and_lt3042_startup",
+      "subsystem": "MCU Core & System Thermals",
+      "components": [
+        "U2",
+        "U23",
+        "R67",
+        "R74",
+        "C95",
+        "R95",
+        "C110",
+        "U452"
+      ],
+      "title": "TPS389001 Reset Supervisor, LT3042 MIPI LDO & Enclosure Thermal Foldback",
+      "caption": "Verifies 11.0 ms MCU reset delay, 3.05 V brownout trip, 1.800 V LT3042 MIPI LDO load step, and thermal foldback keeping handheld case <= 55\u00b0C.",
+      "status": "PASS",
+      "dpi": 300,
+      "key_metrics": {
+        "tps389001_delay_ms": 10.984,
+        "lt3042_vout_v": 1.7994,
+        "t_foldback_peak_c": 51.61
+      }
+    }
+  ]
+}
