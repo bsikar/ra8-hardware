@@ -1,14 +1,14 @@
 # RA8 Open-Hardware E-Reader, Audiophile DAP & Desktop Amp (`ra8-hardware`)
 
-An open-hardware pocket **6" E-Ink E-Reader**, **studio-grade DAC & balanced headphone amplifier**, and **12 MP autofocus point-and-shoot camera** — housed inside a bead-blasted **satin silver aluminum frame** with a **crystal-clear rear window** showcasing the gold-plated 8-layer circuit board inside.
+An open-hardware pocket **6" E-Ink E-Reader**, **studio-grade DAC & balanced headphone amplifier**, and **12 MP autofocus point-and-shoot camera** — housed inside a bead-blasted **dark-graphite anodized 6061-T6 aluminum frame** with a **crystal-clear AR rear glass window** showcasing the gold-plated 16-layer circuit board inside.
 
-> **Project Status (`purchasing_authorized: false`):** All **23 KiCad 10 schematic sheets (Rev 1.1)** (`0` ERC errors/warnings, `1,330` netlist components / `1,147` canonical BOM rows / `173` test points), **14/14 Ngspice analog/power/safety simulations**, the **260-page Chip-by-Chip Hardware Verification Manual**, and the **CNC aluminum/PMMA enclosure** (`0.0000 mm³` interference, [`mechanical_bom.csv`](mechanical/mechanical_bom.csv)) are verified in this repository. The **8-layer PCB** *(pre-Rev 1.1 ECO / unchanged)* currently passes KiCad 10 DRC with **`0` DRC errors**, **`0` schematic parity issues**, and **`0` blind/buried vias** (`69` unconnected nets remain — board routing and Rev 1.1 ECO sync are still pending). Do not purchase parts or submit fabrication orders until PCB ECO sync + routing finishes (`0` unconnected) and signoff is complete.
+> **Project Status (`purchasing_authorized: false`):** All **23 KiCad 10 schematic sheets (Rev 1.1)** (`0` ERC errors/warnings, `1,330` netlist components / `1,147` canonical BOM rows / `173` test points), **14/14 Ngspice analog/power/safety simulations**, the **260-page Chip-by-Chip Hardware Verification Manual**, the **PCB Placement Guide** ([`ereader_rev1_pcb_placement_guide.pdf`](docs/ereader_rev1_pcb_placement_guide.pdf)), the **16-layer JLCPCB `JLC16161H-3313` ENIG POFV PCB** (`1.6028 mm`, `0` DRC errors, `0` unconnected nets, `0` schematic parity issues, `0` blind/buried vias, unanimous `5/5` initial audit sign-off), and the **native Autodesk Fusion `RA8-ENC-V4-TOPLEFT_RevC` CNC enclosure** (`128/128` watertight solids, `0` overlaps, `0` PCBA collisions, `0.00 mm³` RF metal overlap) are verified in this repository. A purely manual visual routing cleanup pass (without routing scripts) is planned next before fabrication, and production orders must specify **JLCPCB Impedance Control (`90 Ω` USB / `100 Ω` CSI `±10%`)**. Do not purchase parts or submit fabrication orders until final routing signoff is complete.
 
-| Front 3/4 — Satin Silver Al-6061 & 6" E-Ink | Rear — Questyle-Style Clear PMMA Showcase & Camera |
+| Front 3/4 — CNC Al-6061 & 6" E-Ink | Rear 3/4 — Clear AR Glass, High Top-Left Camera & Real 16L PCBA |
 | :---: | :---: |
-| ![Hero Front 3/4](exports/renders/hero_front_34.png) | ![Hero Rear Camera & Flash](exports/renders/hero_rear_camera_flash.png) |
-| **Internal Cutaway — 2S Battery, Aluminum Frame & 8-Layer PCB** | **Top Circuit Board (`F.Cu`)** |
-| ![Enclosure Cutaway](exports/renders/enclosure_cutaway.png) | ![PCB Top Render](exports/pages/pcb_top.png) |
+| ![Front 3/4 — CNC Al-6061 & 6" E-Ink](images/fusion_enclosure/topleft_revc_front_34.png) | ![Rear 3/4 — Clear AR Glass, High Top-Left Camera & Real 16L PCBA](images/fusion_enclosure/topleft_revc_rear_34.png) |
+| **Internal Cutaway — 2S LiPo, Copper Spreader, 6 Omron Relays & 16L PCBA** | **Top 16-Layer Circuit Board (`F.Cu`)** |
+| ![Internal Cutaway — 2S LiPo, Copper Spreader, 6 Omron Relays & 16L PCBA](images/fusion_enclosure/topleft_revc_internal_xray.png) | ![Top 16-Layer Circuit Board (F.Cu)](exports/pages/pcb_top.png) |
 
 ---
 
@@ -26,7 +26,7 @@ If you don't normally read datasheets or circuit specs, here is what every major
 | **Lossless Wireless** | **ESP32-C6** (Wi-Fi 6 + BLE) + **Qualcomm QCC5181** (`FSC-BT1058`: **LDAC, aptX Lossless, LE Audio**) | Fast Wi-Fi library sync without slow, bloated OS background apps, plus wireless CD/hi-res Bluetooth streaming. |
 | **Main Brain** | **Renesas RA8P1** (`1 GHz` Arm Cortex-M85 + M33) + `64 MiB` SDRAM + `64 MiB` Flash | Fast microcontroller instead of a power-hungry phone processor: turns on almost instantly and stretches battery life instead of draining overnight. |
 | **Point-and-Shoot Camera & Controls** | **12 MP autofocus camera** (`RPi Camera Module 3 / IMX708`) + **LED flash** + **side shutter button** + **side microSD door** | Embedded rear camera in a chamfered anodized pill on the top-left back, quick-access phone-style side microSD card tray, and crisp tactile page-turn & volume buttons. |
-| **Clear-Back CNC Case** | Bead-blasted **6061-T6 Aluminum** + **crystal-clear PMMA back window** + **bottom polycarbonate wireless crown** | Tough metal perimeter with exposed flush top screws, clear rear window showing the routed electronics inside, and a plastic bottom wireless window (where your hand holds the top-edge clean) so Wi-Fi and Bluetooth signals escape without getting blocked by metal. |
+| **Clear-Back CNC Case** | Bead-blasted dark-graphite anodized **6061-T6 Aluminum** + **crystal-clear AR rear glass window** + **color-matched dark-graphite satin PPS top wireless crown** | Tough metal perimeter with exposed flush Torx T6 screws, clear rear AR glass window showing the routed 16-layer electronics inside, and a dielectric top wireless crown so Wi-Fi and Bluetooth signals escape without getting blocked by metal. |
 
 ---
 
@@ -53,7 +53,7 @@ Unlike mass-produced consumer hardware, building **one** flagship custom mixed-s
 
 - **All On-Board Electronics (`263` unique parts / `1,074` populated parts):** **`$593.61`** (`specs/bom_cost_and_sourcing.json`)
 - **Off-Board Modules (6" E-Ink assembly `$104.99` + RPi Camera Module 3 `$25.00` + 2S LiPo `$24.00`):** **`$153.99`**
-- **8-Layer PCB Fabrication, Double-Sided Assembly Setup & CNC Metal/Acrylic Case:** **`$264.50`** amortized (`$495.00` first-proto MOQ outlay for 5 bare boards / 2 assembled)
+- **16-Layer PCB Fabrication, Double-Sided Assembly Setup & CNC Metal/Glass Case:** **`$264.50`** amortized (`$495.00` first-proto MOQ outlay — *prior 8-layer estimate; 16-layer fab quote refresh pending*)
 - **Total:** **`$1,012.10`** amortized unit cost (**`$1,242.60`** first prototype cash outlay)
 
 Every engineering justification, component comparison, SPICE derivation, thermal analysis, 173-pad test-point map (`TP1–TP461`), and staged bring-up guide lives in the Rev 1.1 [`ereader_rev1_chip_verification_manual.pdf`](docs/ereader_rev1_chip_verification_manual.pdf) Chip-by-Chip Hardware Verification Manual, the [`ereader_rev1_design_doc.pdf`](docs/ereader_rev1_design_doc.pdf) Engineering Reference Manual, and the [`ereader_rev1_engineering_primer.pdf`](docs/ereader_rev1_engineering_primer.pdf) Engineering Primer.
@@ -64,7 +64,7 @@ Every engineering justification, component comparison, SPICE derivation, thermal
 
 ### Core Specifications
 - **Schematic:** `23` pages in KiCad 10 (`ereader/ereader_rev1.kicad_sch`, **Rev 1.1**), `1,330` netlist components (`1,147` canonical BOM rows, `173` test points, `6` documented DNP parts, `0` `?` refs), `0` ERC errors / `0` warnings.
-- **PCB:** `112.0 × 154.0 × 1.6 mm`, **8-layer JLCPCB `JLC08161H-3313` ENIG** with **100% standard through-hole POFV (Via-in-Pad)** — **zero blind or buried vias** (`0.15/0.25 mm` & `0.20/0.35–0.40 mm` vias; `0.09/0.10 mm` trace/space; `0.40 mm` `EPD_HV` creepage).
+- **PCB:** `112.0 × 154.0 × 1.6028 mm`, **16-layer JLCPCB `JLC16161H-3313` ENIG** with **100% standard through-hole POFV (Via-in-Pad)** — **zero blind or buried vias**, `0` DRC errors, `0` unconnected, `0` schematic parity issues (`0.15/0.25 mm` & `0.20/0.35 mm` vias; `0.50 mm` edge clearance; `0.40 mm` `EPD_HV` creepage; order with JLCPCB Impedance Control `90 Ω` USB / `100 Ω` CSI `±10%`).
 - **Control Buses:** `5` I2C domains (`17` target devices across `I2C_PD_LOCAL`, `I2C_PDB_LOCAL`, `I2C_PWR`, `I2C_SENS`, `IIC1_CAM`); `ESP32-C6` bridges to `RA8P1` via isolated **4-bit SDIO (`ESP-Hosted-MCU`)** + **4-wire flow-controlled UART**.
 
 ### Flashing & Fuel Gauge (Bench Bring-Up)
@@ -74,11 +74,12 @@ Every engineering justification, component comparison, SPICE derivation, thermal
 - **XMOS `XU316` (`U400`/`U401`):** Initial QSPI flash via `U401` SOIC-8 Pomona clip (`TP400–TP403` `xTAG`), then USB-C `dfu-util`.
 
 ### Repository Map
-- `ereader/` — KiCad 10 project, `23`-sheet Rev 1.1 schematic, and 8-layer PCB (`ereader_rev1.kicad_pcb`, `ereader_rev1.kicad_dru`, pre-ECO/unchanged).
-- `docs/` — Chip-by-Chip Hardware Verification Manual ([`ereader_rev1_chip_verification_manual.pdf`](docs/ereader_rev1_chip_verification_manual.pdf), Rev 1.1), Engineering Reference Manual ([`ereader_rev1_design_doc.pdf`](docs/ereader_rev1_design_doc.pdf)), First-Principles Engineering Primer ([`ereader_rev1_engineering_primer.pdf`](docs/ereader_rev1_engineering_primer.pdf)), architecture & trade studies (`docs/architecture/`), bring-up plan ([`bringup_and_validation_plan.md`](docs/bringup_and_validation_plan.md)), and pinout authority (`docs/reference/`).
-- `mechanical/` — Build123d parametric CNC CAD (`build_enclosure.py`), mechanical BOM ([`mechanical_bom.csv`](mechanical/mechanical_bom.csv)), STEP/STL parts (`mechanical/exports/`), and Cycles + OIDN studio scripts (`render_enclosure_studio.py`, `render_pcb_studio.py`).
+- `ereader/` — KiCad 10 project, `23`-sheet Rev 1.1 schematic, and 16-layer PCB (`ereader_rev1.kicad_pcb`, `ereader_rev1.kicad_dru`, initial routed sign-off complete).
+- `docs/` — Chip-by-Chip Hardware Verification Manual ([`ereader_rev1_chip_verification_manual.pdf`](docs/ereader_rev1_chip_verification_manual.pdf), Rev 1.1), Engineering Reference Manual ([`ereader_rev1_design_doc.pdf`](docs/ereader_rev1_design_doc.pdf)), First-Principles Engineering Primer ([`ereader_rev1_engineering_primer.pdf`](docs/ereader_rev1_engineering_primer.pdf)), PCB Placement Guide ([`ereader_rev1_pcb_placement_guide.pdf`](docs/ereader_rev1_pcb_placement_guide.pdf) & `docs/pcb_placement_plan/`), architecture & trade studies (`docs/architecture/`), bring-up plan ([`bringup_and_validation_plan.md`](docs/bringup_and_validation_plan.md)), and pinout authority (`docs/reference/`).
+- `mechanical/` — Native Autodesk Fusion enclosure export ([`RA8-ENC-V4-TOPLEFT_RevC.step`](mechanical/fusion_exports/RA8-ENC-V4-TOPLEFT_RevC.step) & `mechanical/fusion_exports/release_manifest.json`), Build123d parametric CNC CAD (`build_enclosure.py`), mechanical BOM ([`mechanical_bom.csv`](mechanical/mechanical_bom.csv)), STEP/STL parts (`mechanical/exports/`), and Cycles + OIDN studio scripts (`render_enclosure_studio.py`, `render_rear_variants.py`, `render_pcb_studio.py`).
+- `images/fusion_enclosure/` — 7 photoreal Blender Cycles studio renders of `RA8-ENC-V4-TOPLEFT_RevC` with the real signed-off 16L PCBA.
 - `exports/` — Schematic PDF (`ereader_rev1.pdf`), BOM CSV, XML netlist, DRC/ERC JSONs, and rendered PNGs (`exports/pages/`, `exports/renders/`).
-- `scripts/` — All verification scripts (`check_*.py`, `check_full_board.py`), C11/Win32 multithreaded PathFinder PCB router (`route_pcb.py`, `astar_pf_native.c`, `astar_pf_native.py`), BOM reconciler, and Typst figure generator (`gen_doc_figures.py`).
+- `scripts/` — Verification scripts (`check_*.py`, `check_full_board.py`), 3D model generator/attacher (`gen_3d_*.py`, `attach_3d_models.py`), and Typst figure generator (`gen_doc_figures.py`). Legacy routing/placement scripts have been removed; **placement follows `docs/ereader_rev1_pcb_placement_guide.pdf`.**
 - `sim/` — Complete **14-bench** `ngspice` analog, PD/wet-port, EPD, DAC LPF, noise/SNR, DC guard, OC latch, and mic bias regression suite (`python sim/run_all.py`, `14/14` PASS).
 
 ### Reproducible Verification Suite

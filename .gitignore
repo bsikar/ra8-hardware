@@ -29,3 +29,6 @@ sim/models/
 Thumbs.db
 
 .swarm_work/
+
+# Derived full-copper PCBA STEP exports (>100 MB, exceeds GitHub limit; regenerate via kicad-cli)
+mechanical/fusion_exports/pcba_rev1_routed_*L.step

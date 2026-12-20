@@ -1,0 +1,100 @@
+{
+  "status": "ok",
+  "execution_mode": "autodesk_fusion_mcp",
+  "part_number": "RA8-ENC-V4-TOPLEFT",
+  "revision": "C",
+  "locked_option": "Option 2 — High Top-Left (+38.5, +56.5 / 26.5 mm from top edge)",
+  "plm_target": "neutral_step_release",
+  "step_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\mechanical\\fusion_exports\\RA8-ENC-V4-TOPLEFT_RevC.step",
+  "step_size_bytes": 3178913,
+  "sha256": "9bef7fb6fb8d520254dc673e4350b88770320398877698f484b6ac84151ec285",
+  "body_count": 128,
+  "stl_count": 128,
+  "timeline_errors": 0,
+  "brep_overlap_count": 0,
+  "real_pcba_collision_count": 0,
+  "real_pcba_source": {
+    "signed_off_pcb": "ereader/ereader_rev1.kicad_pcb (16L JLC16161H-3313, 1.6028 mm, unanimous 5/5 PASS)",
+    "routed_step_full": "mechanical/fusion_exports/pcba_rev1_routed_16L.step",
+    "top_texture": "mechanical/fusion_exports/pcba_rev1_top_tex.png",
+    "bottom_texture": "mechanical/fusion_exports/pcba_rev1_bottom_tex.png",
+    "verified_solids": 6180,
+    "enclosure_collisions": 0
+  },
+  "rf_metal_overlap_mm3": 0.0,
+  "feet_desk_clearance_mm": 0.57,
+  "visual_polish": {
+    "rf_crown_finish": "NCVM / Cerakote dark-graphite satin color-matched to Type II anodized Al6061 (zero two-tone)",
+    "real_pcba_showcase": "Item 2 complete: real 6,180-solid signed-off 16L PCBA meshes + exact 2317x3186 cropped F.Cu/B.Cu routed copper, ENIG pads & silkscreen textures rendered under clear AR glass",
+    "audio_jacks": "Deeply hollowed 3.5 mm (16.5 mm) & 4.4 mm (18.9 mm) bores w/ matte optical-black interior bore liners",
+    "perimeter_screws": "6x ISO 14580 M2.0 Ti Torx T6 heads w/ real ISO 10664 6-lobe star drive recesses (0.68 mm deep)",
+    "battery_harness": "Dark-charcoal JST XHP-4 plug + matte black-sleeved harness tucked cleanly against CNC clamp",
+    "exterior_markings": "Subtle anodized laser-etched USB-C PWR/DATA, USB-C UAC2 DAC, MIC, 3.5 SE, 4.4 BAL, microSD, & side button glyphs"
+  },
+  "transfer_mode": "local_in_place",
+  "parameters": {
+    "CASE_W": "123.0 mm",
+    "CASE_Y_MIN": "-79.2 mm",
+    "CASE_Y_MAX": "83.0 mm",
+    "CASE_R": "7.5 mm",
+    "CAV_Y_MIN": "-77.35 mm",
+    "Z_SPLIT": "19.2 mm",
+    "BEZEL_Z_TOP": "23.0 mm",
+    "Y_RF_SPLIT": "63.5 mm",
+    "REAR_GLASS_W": "111.0 mm",
+    "REAR_GLASS_Y_MIN": "-72.0 mm",
+    "REAR_GLASS_Y_MAX": "76.5 mm",
+    "REAR_GLASS_R": "5.2 mm",
+    "FRONT_MASK_R": "4.5 mm",
+    "CAM_LENS_X": "38.5 mm",
+    "CAM_LENS_Y": "56.5 mm",
+    "FLASH_X": "22.5 mm",
+    "FLASH_Y": "56.5 mm",
+    "BATT_L": "86.0 mm",
+    "BATT_W": "52.0 mm",
+    "BATT_CX": "2.0 mm",
+    "BATT_CY": "-4.0 mm",
+    "PCB_F_CU_Z": "16.0 mm",
+    "USBC_A_SHELL_CENTER_MM": [42.0, -77.6, 14.42],
+    "USBC_B_SHELL_CENTER_MM": [22.0, -77.6, 14.42],
+    "J401_35MM_AXIS_MM": [-20.0, -77.5, 13.45],
+    "J402_44MM_AXIS_MM": [-40.0, -76.9, 12.52],
+    "MK400_PINHOLE_MM": [-9.82, -79.2, 15.20]
+  },
+  "artifacts": [
+    {
+      "name": "RA8-ENC-V4-TOPLEFT_RevC.step",
+      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\mechanical\\fusion_exports\\RA8-ENC-V4-TOPLEFT_RevC.step",
+      "size_bytes": 3178913,
+      "sha256": "9bef7fb6fb8d520254dc673e4350b88770320398877698f484b6ac84151ec285"
+    },
+    {
+      "name": "topleft_revc_rear_34.png",
+      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_rear_34.png"
+    },
+    {
+      "name": "topleft_revc_rear_flat.png",
+      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_rear_flat.png"
+    },
+    {
+      "name": "topleft_revc_front_34.png",
+      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_front_34.png"
+    },
+    {
+      "name": "topleft_revc_bottom_ports.png",
+      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_bottom_ports.png"
+    },
+    {
+      "name": "topleft_revc_side_controls.png",
+      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_side_controls.png"
+    },
+    {
+      "name": "topleft_revc_camera_corner.png",
+      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_camera_corner.png"
+    },
+    {
+      "name": "topleft_revc_internal_xray.png",
+      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_internal_xray.png"
+    }
+  ]
+}

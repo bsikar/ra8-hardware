@@ -4,9 +4,9 @@ Verifies:
 1. 0-blank BOM (exports/ereader_rev1_bom.csv)
 2. All netlist footprints resolve on disk (libs/footprints/*.pretty or KiCad 10 sys libs)
 3. 0-error integrated ERC (exports/ereader_rev1_erc.json)
-4. 8-layer KiCad 10 PCB (ereader/ereader_rev1.kicad_pcb) with:
-   - all 823 netlist RefDes placed
-   - 8 copper layers (F.Cu, In1.Cu..In6.Cu, B.Cu)
+4. 16-layer KiCad 10 PCB (ereader/ereader_rev1.kicad_pcb) with:
+   - all 1,330 netlist RefDes placed
+   - 16 copper layers (F.Cu, In1.Cu..In14.Cu, B.Cu)
    - closed Edge.Cuts outline (112.0 x 154.0 mm)
    - filled copper zones & routed tracks/vias
 5. Non-empty fab package under exports/fab/ (gerbers/*.gbr, drill/*.drl, ereader_rev1_cpl.csv, ereader_rev1.step)
@@ -104,15 +104,15 @@ def check_netlist_and_footprints(net_path: pathlib.Path, repo_root: pathlib.Path
 def check_pcb(pcb_path: pathlib.Path, expected_refs: set[str]) -> dict:
     assert pcb_path.is_file(), f"Missing PCB file: {pcb_path}"
     txt = pcb_path.read_text(encoding="utf-8")
-    required_layers = ['"F.Cu"', '"In1.Cu"', '"In2.Cu"', '"In3.Cu"', '"In4.Cu"', '"In5.Cu"', '"In6.Cu"', '"B.Cu"']
+    required_layers = ['"F.Cu"', *[f'"In{i}.Cu"' for i in range(1, 15)], '"B.Cu"']
     for lyr in required_layers:
         assert lyr in txt, f"Missing copper layer {lyr} in {pcb_path}"
     assert '(layer "Edge.Cuts")' in txt or "(layer Edge.Cuts)" in txt, "Missing Edge.Cuts outline"
 
-    stats = {"layers": 8}
+    stats = {"layers": 16}
     if pcbnew is not None:
         board = pcbnew.LoadBoard(str(pcb_path))
-        assert board.GetCopperLayerCount() == 8, f"Expected 8 copper layers, got {board.GetCopperLayerCount()}"
+        assert board.GetCopperLayerCount() == 16, f"Expected 16 copper layers, got {board.GetCopperLayerCount()}"
         board_refs = {fp.GetReference() for fp in board.GetFootprints()}
         missing_refs = sorted(expected_refs - board_refs)
         assert not missing_refs, f"Netlist RefDes missing from PCB ({len(missing_refs)}): {missing_refs[:10]}"
@@ -197,6 +197,7 @@ def check_drc(drc_path: pathlib.Path) -> dict:
     assert errors == 0, f"DRC has {errors} error(s): {by_type}"
     assert shorts == 0, f"DRC has {shorts} shorting_items!"
     assert courtyards == 0, f"DRC has {courtyards} courtyards_overlap!"
+    assert len(unconnected) == 0, f"DRC has {len(unconnected)} unconnected item(s)!"
     return {
         "total_violations": len(violations),
         "errors": errors,

@@ -678,11 +678,11 @@
       },
       {
         "netclass": "EPD_HV",
-        "pattern": "*FL_COOL_P*"
+        "pattern": "/Capacitive Touch & Frontlight/FL_COOL_P"
       },
       {
         "netclass": "EPD_HV",
-        "pattern": "*FL_WARM_P*"
+        "pattern": "/Capacitive Touch & Frontlight/FL_WARM_P"
       },
       {
         "netclass": "PWR",

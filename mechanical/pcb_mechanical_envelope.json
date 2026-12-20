@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.7.0",
+  "schema_version": "2.8.0",
   "source_pcb": "ereader/ereader_rev1.kicad_pcb",
   "coordinate_system": {
     "kicad": "Origin (0,0) top-left, +X right, +Y down, mm",
@@ -33,12 +33,32 @@
     "nominal_capacity_mah": 3500.0,
     "dimensions_mm": [
       86.0,
-      62.0,
-      8.5
+      52.0,
+      6.8
     ],
     "cad_center_xy_mm": [
       2.0,
-      -1.0
+      -4.0
+    ],
+    "cad_x_range_mm": [
+      -41.0,
+      45.0
+    ],
+    "cad_y_range_mm": [
+      -30.0,
+      22.0
+    ],
+    "kicad_x_range_mm": [
+      11.0,
+      97.0
+    ],
+    "kicad_y_range_mm": [
+      55.0,
+      107.0
+    ],
+    "cell_z_range_mm": [
+      2.5,
+      9.3
     ]
   },
   "thermal_spec": {
@@ -203,10 +223,10 @@
       ],
       "rotation_deg": 90.0,
       "kicad_bbox_mm": {
-        "x_min": 70.72,
-        "x_max": 81.28,
-        "y_min": 133.23,
-        "y_max": 154.77,
+        "x_min": 70.725,
+        "x_max": 81.275,
+        "y_min": 133.225,
+        "y_max": 154.775,
         "w": 10.55,
         "h": 21.55
       }
@@ -280,10 +300,10 @@
       ],
       "rotation_deg": 90.0,
       "kicad_bbox_mm": {
-        "x_min": 64.22,
-        "x_max": 68.78,
-        "y_min": 149.9,
-        "y_max": 153.7,
+        "x_min": 64.225,
+        "x_max": 68.775,
+        "y_min": 150.025,
+        "y_max": 153.825,
         "w": 4.55,
         "h": 3.8
       }
@@ -516,8 +536,8 @@
       "kicad_bbox_mm": {
         "x_min": 14.975,
         "x_max": 37.025,
-        "y_min": 40.775,
-        "y_max": 47.225,
+        "y_min": 40.575,
+        "y_max": 47.025,
         "w": 22.05,
         "h": 6.45
       }
@@ -610,11 +630,11 @@
       ],
       "rotation_deg": 0.0,
       "kicad_bbox_mm": {
-        "x_min": 7.3,
+        "x_min": 7.205,
         "x_max": 27.275,
         "y_min": 1.475,
         "y_max": 27.525,
-        "w": 19.975,
+        "w": 20.07,
         "h": 26.05
       }
     },
@@ -658,11 +678,11 @@
       ],
       "rotation_deg": 90.0,
       "kicad_bbox_mm": {
-        "x_min": 73.41,
-        "x_max": 78.99,
+        "x_min": 73.34,
+        "x_max": 78.925,
         "y_min": 93.275,
         "y_max": 100.725,
-        "w": 5.58,
+        "w": 5.585,
         "h": 7.45
       }
     },
@@ -681,11 +701,11 @@
       ],
       "rotation_deg": 90.0,
       "kicad_bbox_mm": {
-        "x_min": 79.61,
-        "x_max": 85.19,
+        "x_min": 79.54,
+        "x_max": 85.125,
         "y_min": 93.275,
         "y_max": 100.725,
-        "w": 5.58,
+        "w": 5.585,
         "h": 7.45
       }
     },
@@ -704,11 +724,11 @@
       ],
       "rotation_deg": 90.0,
       "kicad_bbox_mm": {
-        "x_min": 85.81,
-        "x_max": 91.39,
+        "x_min": 85.74,
+        "x_max": 91.325,
         "y_min": 93.275,
         "y_max": 100.725,
-        "w": 5.58,
+        "w": 5.585,
         "h": 7.45
       }
     },
@@ -727,11 +747,11 @@
       ],
       "rotation_deg": 90.0,
       "kicad_bbox_mm": {
-        "x_min": 92.01,
-        "x_max": 97.59,
+        "x_min": 91.94,
+        "x_max": 97.525,
         "y_min": 93.275,
         "y_max": 100.725,
-        "w": 5.58,
+        "w": 5.585,
         "h": 7.45
       }
     },
@@ -750,11 +770,11 @@
       ],
       "rotation_deg": 90.0,
       "kicad_bbox_mm": {
-        "x_min": 73.41,
-        "x_max": 78.99,
+        "x_min": 73.34,
+        "x_max": 78.925,
         "y_min": 106.275,
         "y_max": 113.725,
-        "w": 5.58,
+        "w": 5.585,
         "h": 7.45
       }
     },
@@ -773,11 +793,11 @@
       ],
       "rotation_deg": 90.0,
       "kicad_bbox_mm": {
-        "x_min": 79.61,
-        "x_max": 85.19,
+        "x_min": 79.54,
+        "x_max": 85.125,
         "y_min": 106.275,
         "y_max": 113.725,
-        "w": 5.58,
+        "w": 5.585,
         "h": 7.45
       }
     },
@@ -796,11 +816,11 @@
       ],
       "rotation_deg": 90.0,
       "kicad_bbox_mm": {
-        "x_min": 85.81,
-        "x_max": 91.39,
+        "x_min": 85.74,
+        "x_max": 91.325,
         "y_min": 106.275,
         "y_max": 113.725,
-        "w": 5.58,
+        "w": 5.585,
         "h": 7.45
       }
     },
@@ -819,11 +839,11 @@
       ],
       "rotation_deg": 90.0,
       "kicad_bbox_mm": {
-        "x_min": 92.01,
-        "x_max": 97.59,
+        "x_min": 91.94,
+        "x_max": 97.525,
         "y_min": 106.275,
         "y_max": 113.725,
-        "w": 5.58,
+        "w": 5.585,
         "h": 7.45
       }
     },
@@ -842,11 +862,11 @@
       ],
       "rotation_deg": 0.0,
       "kicad_bbox_mm": {
-        "x_min": 99.25,
-        "x_max": 104.75,
+        "x_min": 99.02,
+        "x_max": 104.525,
         "y_min": 99.675,
         "y_max": 107.325,
-        "w": 5.5,
+        "w": 5.505,
         "h": 7.65
       }
     },
@@ -865,11 +885,11 @@
       ],
       "rotation_deg": 0.0,
       "kicad_bbox_mm": {
-        "x_min": 19.835,
-        "x_max": 25.165,
+        "x_min": 19.6484,
+        "x_max": 24.975,
         "y_min": 111.025,
         "y_max": 115.975,
-        "w": 5.33,
+        "w": 5.3266,
         "h": 4.95
       }
     }
@@ -913,12 +933,12 @@
       ],
       "rotation_deg": 0.0,
       "kicad_bbox_mm": {
-        "x_min": 64.85,
-        "x_max": 78.15,
-        "y_min": 61.015,
-        "y_max": 83.985,
-        "w": 13.3,
-        "h": 22.97
+        "x_min": 66.65,
+        "x_max": 75.825,
+        "y_min": 65.65,
+        "y_max": 79.325,
+        "w": 9.175,
+        "h": 13.675
       }
     },
     {
@@ -936,11 +956,11 @@
       ],
       "rotation_deg": 0.0,
       "kicad_bbox_mm": {
-        "x_min": 28.475,
-        "x_max": 38.525,
+        "x_min": 29.475,
+        "x_max": 37.525,
         "y_min": 64.975,
         "y_max": 75.025,
-        "w": 10.05,
+        "w": 8.05,
         "h": 10.05
       }
     },
@@ -982,12 +1002,12 @@
       ],
       "rotation_deg": 0.0,
       "kicad_bbox_mm": {
-        "x_min": 54.685,
-        "x_max": 63.315,
-        "y_min": 37.295,
-        "y_max": 44.705,
-        "w": 8.63,
-        "h": 7.41
+        "x_min": 54.625,
+        "x_max": 63.375,
+        "y_min": 35.725,
+        "y_max": 46.275,
+        "w": 8.75,
+        "h": 10.55
       }
     },
     {
@@ -1106,6 +1126,29 @@
       }
     },
     {
+      "ref": "K405",
+      "value": "G6K-2F-Y DC3",
+      "footprint": "Relay_DPDT_Omron_G6K-2F-Y",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        53.0,
+        120.5
+      ],
+      "cad_xy_mm": [
+        3.0,
+        -43.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 48.325,
+        "x_max": 57.675,
+        "y_min": 115.225,
+        "y_max": 125.775,
+        "w": 9.35,
+        "h": 10.55
+      }
+    },
+    {
       "ref": "C42",
       "value": "47u 6.3V",
       "footprint": "CP_Elec_4x5.4",
@@ -1149,6 +1192,29 @@
         "y_max": 65.075,
         "w": 6.35,
         "h": 5.75
+      }
+    },
+    {
+      "ref": "J303",
+      "value": "C6_UART_SERVICE",
+      "footprint": "PinHeader_1x06_P1.27mm_Vertical",
+      "layer": "F.Cu",
+      "kicad_xy_mm": [
+        31.5,
+        11.5
+      ],
+      "cad_xy_mm": [
+        24.5,
+        65.5
+      ],
+      "rotation_deg": 0.0,
+      "kicad_bbox_mm": {
+        "x_min": 29.925,
+        "x_max": 33.075,
+        "y_min": 10.335,
+        "y_max": 19.015,
+        "w": 3.15,
+        "h": 8.68
       }
     }
   ],
@@ -1256,12 +1322,12 @@
       "part_id": "18_battery_armor_plate",
       "dimensions_mm": [
         86.0,
-        62.0,
-        0.6
+        52.0,
+        0.8
       ],
       "z_range_mm": [
-        1.4,
-        2.0
+        1.7,
+        2.5
       ],
       "material": "dark_anodized_al6061"
     },
@@ -1269,12 +1335,12 @@
       "part_id": "16_battery_kapton_foam_pad",
       "dimensions_mm": [
         86.0,
-        62.0,
+        52.0,
         0.8
       ],
       "z_range_mm": [
-        10.5,
-        11.3
+        9.3,
+        10.1
       ],
       "kapton_dielectric_thickness_mm": 0.05,
       "poron_cushion_thickness_mm": 0.75,
@@ -1288,5 +1354,131 @@
       "material": "shore_40a_silicone",
       "button_slip_fit_clearance_mm": 0.08
     }
+  },
+  "pcba_rev1_placed_step_bounds_cad_mm": {
+    "source_step": "mechanical/fusion_exports/pcba_rev1_placed.step",
+    "board_substrate_x_mm": [
+      -56.0,
+      56.0
+    ],
+    "board_substrate_y_mm": [
+      -77.0,
+      77.0
+    ],
+    "board_substrate_z_mm": [
+      16.02,
+      17.6
+    ],
+    "assembly_overall_x_mm": [
+      -56.0,
+      56.0
+    ],
+    "assembly_overall_y_mm": [
+      -77.5,
+      77.0
+    ],
+    "assembly_overall_z_mm": [
+      8.234,
+      18.75
+    ],
+    "j401_35mm_barrel_centerline_z_step_mm": 13.38,
+    "j402_44mm_barrel_centerline_z_step_mm": 12.45,
+    "sw300_305_actuator_tip_x_cad_mm": 55.85,
+    "j304_min_z_cad_mm": 8.234,
+    "bcu_max_z_cad_mm": 18.75
+  },
+  "enclosure_v4_revc": {
+    "part_number": "RA8-ENC-V4-TOPLEFT",
+    "revision": "C",
+    "locked_option": "Option 2 \u2014 High Top-Left (+38.5, +56.5 / 26.5 mm from top edge)",
+    "outer_dimensions_mm": [
+      123.0,
+      162.2,
+      23.0
+    ],
+    "x_range_mm": [
+      -61.5,
+      61.5
+    ],
+    "y_range_mm": [
+      -79.2,
+      83.0
+    ],
+    "z_range_mm": [
+      0.0,
+      23.0
+    ],
+    "cavity_inner_x_range_mm": [
+      -58.5,
+      58.5
+    ],
+    "cavity_inner_y_range_mm": [
+      -77.35,
+      80.0
+    ],
+    "z_split_mm": 19.2,
+    "bezel_z_top_mm": 23.0,
+    "rf_crown_y_split_mm": 63.5,
+    "rear_glass_x_range_mm": [
+      -55.5,
+      55.5
+    ],
+    "rear_glass_y_range_mm": [
+      -72.0,
+      76.5
+    ],
+    "rear_glass_corner_r_mm": 5.2,
+    "camera_lens_cad_xy_mm": [
+      38.5,
+      56.5
+    ],
+    "camera_flash_cad_xy_mm": [
+      22.5,
+      56.5
+    ],
+    "port_center_z_mm": {
+      "J200_usbc": 14.42,
+      "J200B_usbc": 14.42,
+      "J401_35mm": 13.45,
+      "J402_44mm": 12.52,
+      "J100_microsd": 15.05,
+      "SW300_305_buttons": 15.1,
+      "MK400_mic_pinhole": 15.2
+    },
+    "perimeter_torx_t6_boss_xy_mm": [
+      [
+        -58.25,
+        42.0
+      ],
+      [
+        -58.25,
+        6.0
+      ],
+      [
+        -58.25,
+        -52.0
+      ],
+      [
+        58.25,
+        42.0
+      ],
+      [
+        58.25,
+        6.0
+      ],
+      [
+        58.25,
+        -52.0
+      ]
+    ],
+    "relay_count": 6,
+    "relay_refs": [
+      "K400",
+      "K401",
+      "K402",
+      "K403",
+      "K404",
+      "K405"
+    ]
   }
 }
