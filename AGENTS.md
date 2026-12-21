@@ -55,6 +55,7 @@ This document is the binding engineering and orchestration standard for completi
   - Zero unbundled diagonal slashes `> 12 mm`. Route buses as ordered parallel corridor ribbons with strictly 45°-mitered (135°) bends.
   - **`All-Net Right-Angle Elbows (85°–95°, min_leg >= 0.25 mm, incl. same-layer via corners) == 0`**
   - **`All-Net Acute Bends (< 85°, min_leg >= 0.15 mm, incl. same-layer via corners) == 0`**
+  - **`Macro-Path Visual 90° L-Elbows == 0` & `Macro-Path Visual Acute Bends == 0`**: NO sub-width micro-bevels (`< max(0.50 mm, 0.85 × trace_width)`), NO `degree >= 3` micro-stubs masking 90° corners, and NO outward dog-ears between macro legs (`L >= 0.80 mm`). Straight T-junctions onto continuing collinear trunks (`175°–185°`) are excluded. Chamfers MUST be exact 45° and clearly visible (`>= max(0.50 mm, 0.85 × trace_width)`), verified via `300 DPI` zoomed-crop PNG inspection on flagged corners before advancing.
   - **`All-Net Overlapping / Foldback Segments (< 10°) == 0`**
   - **`All-Net True Dangling Track Ends == 0`** (degree-1 endpoint not on same-net pad, same-net via, filled same-net copper zone, or T-junction midpoint)
   - **`Unnetted Tracks/Vias == 0`, `Footprints == 1330`, `Copper Zones == 24/24`, `Via H2H >= 0.20 mm == 0 fails`, `DRC Active Errors == 0`, `KiCad DRC Stage-Scope Unconnected == 0`.**
