@@ -69,7 +69,13 @@
           "thermal_relief_spoke_width": 0.5
         }
       },
-      "diff_pair_dimensions": [],
+      "diff_pair_dimensions": [
+        {
+          "gap": 0.0,
+          "via_gap": 0.0,
+          "width": 0.0
+        }
+      ],
       "drc_exclusions": [],
       "meta": {
         "version": 2
@@ -206,7 +212,12 @@
           "td_width_to_size_filter_ratio": 0.9
         }
       ],
-      "track_widths": [],
+      "track_widths": [
+        0.0,
+        0.2,
+        0.25,
+        0.5
+      ],
       "tuning_pattern_settings": {
         "diff_pair_defaults": {
           "corner_radius_percentage": 80,
@@ -233,7 +244,16 @@
           "spacing": 0.6
         }
       },
-      "via_dimensions": [],
+      "via_dimensions": [
+        {
+          "diameter": 0.0,
+          "drill": 0.0
+        },
+        {
+          "diameter": 0.25,
+          "drill": 0.15
+        }
+      ],
       "zones_allow_external_fillets": false
     },
     "ipc2581": {
@@ -526,7 +546,7 @@
         "microvia_drill": 0.15,
         "name": "AUDIO_SENSITIVE",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 5,
+        "priority": 8,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.2,
         "tuning_profile": "",
@@ -545,7 +565,7 @@
         "microvia_drill": 0.15,
         "name": "BGA_ESCAPE",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 4,
+        "priority": 7,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.1,
         "tuning_profile": "",
@@ -564,7 +584,7 @@
         "microvia_drill": 0.15,
         "name": "DIFF100_CSI2",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 3,
+        "priority": 6,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.116,
         "tuning_profile": "",
@@ -583,7 +603,7 @@
         "microvia_drill": 0.15,
         "name": "DIFF90_USB",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
+        "priority": 5,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.149,
         "tuning_profile": "",
@@ -621,9 +641,66 @@
         "microvia_drill": 0.15,
         "name": "PWR",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
+        "priority": 4,
         "schematic_color": "rgba(0, 0, 0, 0.000)",
         "track_width": 0.35,
+        "tuning_profile": "",
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.14,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.8,
+        "line_style": 0,
+        "microvia_diameter": 0.25,
+        "microvia_drill": 0.15,
+        "name": "PWR_HEAVY",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.8,
+        "tuning_profile": "",
+        "via_diameter": 0.4,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.14,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.4,
+        "line_style": 0,
+        "microvia_diameter": 0.25,
+        "microvia_drill": 0.15,
+        "name": "PWR_MED",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 3,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.4,
+        "tuning_profile": "",
+        "via_diameter": 0.35,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1,
+        "diff_pair_gap": 0.14,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.5,
+        "line_style": 0,
+        "microvia_diameter": 0.25,
+        "microvia_drill": 0.15,
+        "name": "SWITCH_NODE",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.5,
         "tuning_profile": "",
         "via_diameter": 0.4,
         "via_drill": 0.2,
@@ -863,10 +940,6 @@
       {
         "netclass": "BGA_ESCAPE",
         "pattern": "/RA8P1 clocks, reset and debug/RTC_XCOUT"
-      },
-      {
-        "netclass": "BGA_ESCAPE",
-        "pattern": "/RA8P1 internal core regulator/MCU_SW"
       },
       {
         "netclass": "BGA_ESCAPE",
@@ -1547,6 +1620,118 @@
       {
         "netclass": "BGA_ESCAPE",
         "pattern": "XU_RESET_N"
+      },
+      {
+        "netclass": "SWITCH_NODE",
+        "pattern": "*MCU_SW*"
+      },
+      {
+        "netclass": "SWITCH_NODE",
+        "pattern": "*VB_SW*"
+      },
+      {
+        "netclass": "SWITCH_NODE",
+        "pattern": "*VN_SW*"
+      },
+      {
+        "netclass": "PWR_HEAVY",
+        "pattern": "PACK_PLUS"
+      },
+      {
+        "netclass": "PWR_HEAVY",
+        "pattern": "*BATT_PLUS*"
+      },
+      {
+        "netclass": "PWR_HEAVY",
+        "pattern": "*PACK_MINUS*"
+      },
+      {
+        "netclass": "PWR_HEAVY",
+        "pattern": "*BATT_MINUS*"
+      },
+      {
+        "netclass": "PWR_HEAVY",
+        "pattern": "VBUS_IN"
+      },
+      {
+        "netclass": "PWR_HEAVY",
+        "pattern": "VBUS_B_IN"
+      },
+      {
+        "netclass": "PWR_HEAVY",
+        "pattern": "VBUS_PROT"
+      },
+      {
+        "netclass": "PWR_HEAVY",
+        "pattern": "VSYS"
+      },
+      {
+        "netclass": "PWR_HEAVY",
+        "pattern": "VSYS_RAW"
+      },
+      {
+        "netclass": "PWR_HEAVY",
+        "pattern": "VSYS_HP"
+      },
+      {
+        "netclass": "PWR_MED",
+        "pattern": "+3V3_*"
+      },
+      {
+        "netclass": "PWR_MED",
+        "pattern": "+5V0_*"
+      },
+      {
+        "netclass": "PWR_MED",
+        "pattern": "-5V0_*"
+      },
+      {
+        "netclass": "PWR_MED",
+        "pattern": "+5V5_*"
+      },
+      {
+        "netclass": "PWR_MED",
+        "pattern": "-5V5_*"
+      },
+      {
+        "netclass": "PWR_MED",
+        "pattern": "+12V0_*"
+      },
+      {
+        "netclass": "PWR_MED",
+        "pattern": "-12V0_*"
+      },
+      {
+        "netclass": "PWR_MED",
+        "pattern": "+1V8_*"
+      },
+      {
+        "netclass": "PWR_MED",
+        "pattern": "LDO_3V3*"
+      },
+      {
+        "netclass": "PWR_MED",
+        "pattern": "CAM_3V3"
+      },
+      {
+        "netclass": "PWR_MED",
+        "pattern": "VDD_TOUCH_1V8"
+      },
+      {
+        "netclass": "PWR_MED",
+        "pattern": "*VCORE*"
+      },
+      {
+        "netclass": "PWR_MED",
+        "pattern": "*BATT_MID*"
+      },
+      {
+        "netclass": "SWITCH_NODE",
+        "pattern": "Net-(U213-SW1)"
+      },
+      {
+        "netclass": "SWITCH_NODE",
+        "pattern": "Net-(U213-SW2)"
       }
     ]
   },
