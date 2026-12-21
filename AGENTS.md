@@ -51,8 +51,14 @@ This document is the binding engineering and orchestration standard for completi
 | `AUDIO_SENSITIVE` | `0.20 mm` | `0.35 / 0.20 mm` | L/R symmetric inside Audio Quiet Zone + `In9`/`In10`, GND Faraday via fence |
 | `BGA_ESCAPE` | `0.10 mm` | `0.25 / 0.15 mm` | High-speed buses (`SDRAM`, `OSPI NOR`, `SDIO`) & BGA escapes |
 
-- **Topology Rule:** Zero unbundled diagonal slashes `> 12 mm`. Route buses as ordered parallel corridor ribbons with strictly 45°-mitered (135°) bends — **ZERO** same-layer 90° L-corners (both legs `>= 0.25 mm`) and **ZERO** acute (`< 85°`) bends.
-- **Stub Hygiene:** `Unnetted == 0` at every stage gate (clean immediately — never defer).
+- **Whole-Board Zero-Defect Topology Rule (ALL Nets, ALL 16 Cu Layers — NO Stage-1-Only or Via-Corner Exemptions):**
+  - Zero unbundled diagonal slashes `> 12 mm`. Route buses as ordered parallel corridor ribbons with strictly 45°-mitered (135°) bends.
+  - **`All-Net Right-Angle Elbows (85°–95°, min_leg >= 0.25 mm, incl. same-layer via corners) == 0`**
+  - **`All-Net Acute Bends (< 85°, min_leg >= 0.15 mm, incl. same-layer via corners) == 0`**
+  - **`All-Net Overlapping / Foldback Segments (< 10°) == 0`**
+  - **`All-Net True Dangling Track Ends == 0`** (degree-1 endpoint not on same-net pad, same-net via, filled same-net copper zone, or T-junction midpoint)
+  - **`Unnetted Tracks/Vias == 0`, `Footprints == 1330`, `Copper Zones == 24/24`, `Via H2H >= 0.20 mm == 0 fails`, `DRC Active Errors == 0`, `KiCad DRC Stage-Scope Unconnected == 0`.**
+- **Stub Hygiene:** `Unnetted == 0` and `Dangling == 0` at every checkpoint (clean immediately — never defer).
 
 ---
 
@@ -67,10 +73,8 @@ Stages execute strictly in order:
 - **Stage 5:** `EPD` (`In6`/`In7`) and `RADIO_CAM` / `CTRL_MISC` (`In12`/`In13`) corridor highways + `100%` non-zone net completion.
 - **Stage 6:** Zone-backed POFV fanout, `Fill All Zones` (`B`), GND stitching, native teardrops, final cleanup, PDF/PNG exports, repo checks, and commit/push on `main`.
 
-**Fail-Closed Gate Rule:** Do NOT advance from Stage `N` to Stage `N+1` until:
-1. `scratch/gate_audit.py --stage N` exits `0` (all automated electrical, layer, skew, keepout, and DRC checks PASS), AND
-2. **3 independent parallel `research` auditor subagents** inspect the board audit report AND freshly exported layer/zoom PNGs via `read_file`:
-   - **SI / High-Speed Auditor** (diff pairs, skews, return vias, plane continuity, bus ordering)
-   - **PI / Power & HV Auditor** (current density, copper pours, switching loops, multi-via counts, `EPD_HV` creepage)
-   - **Visual & DFM Craftsmanship Auditor** (diagonal slashes, bus aesthetics, Audio Quiet Zone purity, RF keepout, silkscreen/DFM)
-3. Every blocking finding from any auditor is fixed in live KiCad 10 GUI and re-audited to unanimous sign-off.
+**Mandatory Multi-Checkpoint Fail-Closed Gate Rule:** Every routing/cleanup stage MUST split into layer/group sub-checkpoints (e.g. `B/In9/In10`, `In6/In7`, `In2/In3`, `F.Cu`). Do NOT advance to the next checkpoint or stage until:
+1. `scratch/gate_audit.py --stage N [--layers ...]` exits `0` (all whole-board safety invariants AND all geometry/electrical/DRC checks PASS with zero defects), AND
+2. Properly framed composite + per-layer PNGs (`exports/pages/pcb_*.png`, centered on clean A4 pages with zero clipped borders) are exported and visually inspected via `read_file` for **every modified layer + composite**, AND
+3. **3 independent parallel `research` auditor subagents** sign off at each full stage gate (SI / High-Speed, PI / Power & HV, Visual & DFM Craftsmanship).
+4. Every blocking finding from any automated check, visual inspection, or auditor is fixed in live KiCad 10 GUI and re-audited to unanimous zero-issue sign-off.
