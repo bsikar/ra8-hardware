@@ -51,7 +51,7 @@ This document is the binding engineering and orchestration standard for completi
 | `AUDIO_SENSITIVE` | `0.20 mm` | `0.35 / 0.20 mm` | L/R symmetric inside Audio Quiet Zone + `In9`/`In10`, GND Faraday via fence |
 | `BGA_ESCAPE` | `0.10 mm` | `0.25 / 0.15 mm` | High-speed buses (`SDRAM`, `OSPI NOR`, `SDIO`) & BGA escapes |
 
-- **Topology Rule:** Zero unbundled diagonal slashes `> 12 mm`. Route buses as ordered parallel corridor ribbons with clean 45°/90° bends.
+- **Topology Rule:** Zero unbundled diagonal slashes `> 12 mm`. Route buses as ordered parallel corridor ribbons with strictly 45°-mitered (135°) bends — **ZERO** same-layer 90° L-corners (both legs `>= 0.25 mm`) and **ZERO** acute (`< 85°`) bends.
 - **Stub Hygiene:** `Unnetted == 0` at every stage gate (clean immediately — never defer).
 
 ---
