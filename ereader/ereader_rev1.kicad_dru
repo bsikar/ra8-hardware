@@ -24,7 +24,13 @@
 (rule "EPD_HV Package-Pitch Pad/Pin-Exit Exemption"
   (severity error)
   (constraint clearance (min 0.15mm))
-  (condition "(A.hasNetclass('EPD_HV') || B.hasNetclass('EPD_HV')) && ((A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) || ((A.Type == 'Pad' || B.Type == 'Pad') && (A.MemberOfFootprint('U300') || B.MemberOfFootprint('U300') || A.MemberOfFootprint('J300') || B.MemberOfFootprint('J300'))))")
+  (condition "(A.hasNetclass('EPD_HV') || B.hasNetclass('EPD_HV')) && ((A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent) || ((A.Type == 'Pad' || B.Type == 'Pad') && (A.MemberOfFootprint('U300') || B.MemberOfFootprint('U300') || A.MemberOfFootprint('J300') || B.MemberOfFootprint('J300') || A.MemberOfFootprint('J302') || B.MemberOfFootprint('J302'))))")
+)
+(rule "EPD_HV F.Cu Pin-Exit Next to Package POFV"
+  (severity error)
+  (layer F.Cu)
+  (constraint clearance (min 0.15mm))
+  (condition "(A.hasNetclass('EPD_HV') || B.hasNetclass('EPD_HV')) && ((A.intersectsCourtyard('U300') && B.intersectsCourtyard('U300')) || (A.intersectsCourtyard('J300') && B.intersectsCourtyard('J300')) || (A.intersectsCourtyard('J302') && B.intersectsCourtyard('J302')))")
 )
 (rule "PWR_HEAVY Minimum Track Width 0.50mm"
   (severity error)
