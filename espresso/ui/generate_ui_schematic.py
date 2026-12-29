@@ -20,6 +20,7 @@ Generates a complete 6-sheet hierarchical KiCad 10 project under espresso/ui/:
 from __future__ import annotations
 
 import json
+import math
 import uuid
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -153,9 +154,8 @@ def make_ic_symbol(
     extra_graphics: list[str] | None = None,
 ) -> SymbolDef:
     n_rows = max(len(left_pins), len(right_pins), 2)
-    box_h = (n_rows + 1) * pitch
-    # Snap half-height to 2.54 mm grid
-    hh = round((box_h / 2.0) / 2.54) * 2.54
+    # Guarantee >= 2.54 mm padding above top pin AND below bottom pin even for even n_rows
+    hh = math.ceil((n_rows + 2) / 2.0) * 2.54
     box_h = hh * 2.0
     hw = round((box_w / 2.0) / 2.54) * 2.54
     box_w = hw * 2.0
@@ -669,7 +669,7 @@ def main() -> None:
         ("C5", "100nF 16V", "+3V3_MCU", "GND", 55.88, 129.54, "Murata", "GRM188R71C104KA01D", "490-1532-1-ND"),
         ("C6", "100nF 16V", "+3V3_MCU", "GND", 86.36, 129.54, "Murata", "GRM188R71C104KA01D", "490-1532-1-ND"),
         ("C7", "100nF 16V", "+3V3_MCU", "GND", 116.84, 129.54, "Murata", "GRM188R71C104KA01D", "490-1532-1-ND"),
-        ("C8", "100nF 16V", "VBATT", "GND", 147.32, 129.54, "Murata", "GRM188R71C104KA01D", "490-1532-1-ND"),
+        ("C8", "100nF 16V", "VBATT", "GND", 157.48, 129.54, "Murata", "GRM188R71C104KA01D", "490-1532-1-ND"),
     ]
     for ref, val, net_a, net_b, cx, cy, mfr, mpn, dpn in decoup_specs:
         fp = "Capacitor_SMD:C_0805_2012Metric" if "22uF" in val else "Capacitor_SMD:C_0603_1608Metric"
@@ -677,7 +677,7 @@ def main() -> None:
         s2.wire_pin_to_power(*cp["1"], net_a, "left")
         s2.wire_pin_to_power(*cp["2"], net_b, "right")
 
-    c9_p = s2.add_symbol(sym_c, "C9", "4.7uF 10V", 147.32, 114.3, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R61A475KE15D", "DigiKey", "490-5523-1-ND")
+    c9_p = s2.add_symbol(sym_c, "C9", "4.7uF 10V", 157.48, 114.3, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R61A475KE15D", "DigiKey", "490-5523-1-ND")
     s2.wire_pin_to_label(*c9_p["1"], "RA8_VCL", "left")
     s2.wire_pin_to_power(*c9_p["2"], "GND", "right")
 
@@ -1045,13 +1045,13 @@ def main() -> None:
     j1_p = s5.add_symbol(sym_fpc, "J1", "ER-TFT070-6 FPC50", 121.92, 114.3, "Connector_FFC-FPC:Amphenol_F32R-1A7x1-11050_1x50-1MP_P0.5mm_Horizontal", "Molex", "0541325062", "DigiKey", "WM19044CT-ND")
     s5.wire_pin_to_label(*j1_p["1"], "LCD_LED_K", "left")
     s5.wire_pin_to_label(*j1_p["2"], "LCD_LED_A", "left")
-    s5.wire_pin_to_power(*j1_p["3"], "GND", "left")
-    s5.wire_pin_to_power(*j1_p["4"], "+3V3_MCU", "left")
+    s5.wire_pin_to_power(*j1_p["3"], "GND", "left", stub=25.4, vdrop=0.0)
+    s5.wire_pin_to_power(*j1_p["4"], "+3V3_MCU", "left", stub=38.1, vdrop=0.0)
     for idx in range(8):
         s5.wire_pin_to_label(*j1_p[str(5 + idx)], f"LCD_R{idx}", "left")
         s5.wire_pin_to_label(*j1_p[str(13 + idx)], f"LCD_G{idx}", "left")
         s5.wire_pin_to_label(*j1_p[str(21 + idx)], f"LCD_B{idx}", "right")
-    s5.wire_pin_to_power(*j1_p["29"], "GND", "right")
+    s5.wire_pin_to_power(*j1_p["29"], "GND", "right", stub=27.94, vdrop=0.0)
     s5.wire_pin_to_label(*j1_p["30"], "LCD_CLK", "right")
     s5.wire_pin_to_label(*j1_p["31"], "LCD_TCON3", "right")
     s5.wire_pin_to_label(*j1_p["32"], "LCD_HSYNC", "right")
@@ -1059,9 +1059,9 @@ def main() -> None:
     s5.wire_pin_to_label(*j1_p["34"], "LCD_DE", "right")
     s5.wire_pin_to_label(*j1_p["35"], "LCD_RST_N", "right")
     s5.wire_pin_to_label(*j1_p["36"], "LCD_EXTCLK", "right")
-    s5.wire_pin_to_power(*j1_p["37"], "AVDD_9V6", "right", stub=7.62, vdrop=0.0)
-    s5.wire_pin_to_power(*j1_p["38"], "VGH_18V", "right", stub=17.78, vdrop=0.0)
-    s5.wire_pin_to_power(*j1_p["39"], "VGL_N6V", "right", stub=27.94, vdrop=0.0)
+    s5.wire_pin_to_power(*j1_p["37"], "AVDD_9V6", "right", stub=27.94, vdrop=0.0)
+    s5.wire_pin_to_power(*j1_p["38"], "VGH_18V", "right", stub=40.64, vdrop=0.0)
+    s5.wire_pin_to_power(*j1_p["39"], "VGL_N6V", "right", stub=53.34, vdrop=0.0)
     s5.wire_pin_to_power(*j1_p["40"], "GND", "right", stub=7.62, vdrop=5.08)
 
     # GT911 Capacitive Touch Header J2 + I2C pullups R30/R31
@@ -1080,9 +1080,9 @@ def main() -> None:
         right_pins=[],
         box_w=22.86,
     )
-    j2_p = s5.add_symbol(sym_ctp, "J2", "GT911 CTP 6P", 121.92, 213.36, "Connector_FFC-FPC:Hirose_FH12-6S-0.5SH_1x06-1MP_P0.50mm_Horizontal", "Hirose Electric", "FH12-6S-0.5SH(55)", "DigiKey", "HFK106CT-ND")
-    s5.wire_pin_to_power(*j2_p["1"], "+3V3_MCU", "left")
-    s5.wire_pin_to_power(*j2_p["2"], "GND", "left")
+    j2_p = s5.add_symbol(sym_ctp, "J2", "GT911 CTP 6P", 137.16, 213.36, "Connector_FFC-FPC:Hirose_FH12-6S-0.5SH_1x06-1MP_P0.50mm_Horizontal", "Hirose Electric", "FH12-6S-0.5SH(55)", "DigiKey", "HFK106CT-ND")
+    s5.wire_pin_to_power(*j2_p["1"], "+3V3_MCU", "left", stub=25.4, vdrop=0.0)
+    s5.wire_pin_to_power(*j2_p["2"], "GND", "left", stub=38.1, vdrop=0.0)
     s5.wire_pin_to_label(*j2_p["3"], "TP_I2C_SDA", "left")
     s5.wire_pin_to_label(*j2_p["4"], "TP_I2C_SCL", "left")
     s5.wire_pin_to_label(*j2_p["5"], "TP_INT_N", "left")
@@ -1153,15 +1153,15 @@ def main() -> None:
     s5.wire_pin_to_label(*u11_p["1"], "BL_SW", "right")
     s5.wire_pin_to_label(*u11_p["3"], "LCD_LED_K", "right")
 
-    l3_p = s5.add_symbol(sym_l, "L3", "10uH 2A", 335.28, 165.1, "Inductor_SMD:L_1812_4532Metric", "Bourns", "SRN4018-100M", "DigiKey", "SRN4018-100MCT-ND")
+    l3_p = s5.add_symbol(sym_l, "L3", "10uH 2A", 363.22, 165.1, "Inductor_SMD:L_1812_4532Metric", "Bourns", "SRN4018-100M", "DigiKey", "SRN4018-100MCT-ND")
     s5.wire_pin_to_power(*l3_p["1"], "+5V0_SELV", "left")
     s5.wire_pin_to_label(*l3_p["2"], "BL_SW", "right")
 
-    d5_p = s5.add_symbol(sym_d, "D5", "MBR140SFT1G", 335.28, 177.8, "Diode_SMD:D_SOD-123", "onsemi", "MBR140SFT1G", "DigiKey", "MBR140SFT1GOSCT-ND")
+    d5_p = s5.add_symbol(sym_d, "D5", "MBR140SFT1G", 363.22, 177.8, "Diode_SMD:D_SOD-123", "onsemi", "MBR140SFT1G", "DigiKey", "MBR140SFT1GOSCT-ND")
     s5.wire_pin_to_label(*d5_p["A"], "BL_SW", "left")
     s5.wire_pin_to_label(*d5_p["K"], "LCD_LED_A", "right")
 
-    r38_p = s5.add_symbol(sym_r, "R38", "1.13R 1%", 335.28, 190.5, "Resistor_SMD:R_0805_2012Metric", "YAGEO", "RC0805FR-071R13L", "DigiKey", "311-1.13CRCT-ND")
+    r38_p = s5.add_symbol(sym_r, "R38", "1.13R 1%", 363.22, 190.5, "Resistor_SMD:R_0805_2012Metric", "YAGEO", "RC0805FR-071R13L", "DigiKey", "311-1.13CRCT-ND")
     s5.wire_pin_to_label(*r38_p["1"], "LCD_LED_K", "left")
     s5.wire_pin_to_power(*r38_p["2"], "GND", "right")
 
@@ -1245,7 +1245,7 @@ def main() -> None:
     s6.add_junction(bx, by)
     s6.add_wire(bx, by, bx - 10.16, by)
     s6.add_power("PWR_FLAG", bx - 10.16, by)
-    s6.wire_pins_to_shared_power([j5_p["3"], j5_p["4"]], "GND", "left", stub=17.78, vext=0.0)
+    s6.wire_pins_to_shared_power([j5_p["3"], j5_p["4"]], "GND", "left", stub=43.18, vext=0.0)
     for num, sig, _ in j5_left[4:]:
         s6.wire_pin_to_label(*j5_p[num], sig, "left")
     for num, sig, _ in j5_right[:-1]:

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\agy-espresso-hw\\mech-cad\\espresso\\ui\\espresso_ui_rev1.kicad_sch")
-		(date "2026-12-29T13:50:35")
+		(date "2026-12-29T13:53:34")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
