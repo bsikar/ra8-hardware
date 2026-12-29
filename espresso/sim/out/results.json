@@ -1,0 +1,421 @@
+{
+  "ngspice_bin": "C:\\Spice64\\bin\\ngspice_con.exe",
+  "bench_count": 5,
+  "all_passed": true,
+  "results": [
+    {
+      "bench": "ac_zerocross",
+      "passed": true,
+      "checks": [
+        {
+          "name": "mains_rms_v",
+          "value": 120.0,
+          "min": 118.0,
+          "max": 122.0,
+          "unit": "Vrms",
+          "passed": true
+        },
+        {
+          "name": "r1_33k_power_w",
+          "value": 0.107543,
+          "min": 0.08,
+          "max": 0.25,
+          "unit": "W",
+          "passed": true
+        },
+        {
+          "name": "r2_33k_power_w",
+          "value": 0.107543,
+          "min": 0.08,
+          "max": 0.25,
+          "unit": "W",
+          "passed": true
+        },
+        {
+          "name": "h11aa1_led_peak_ma",
+          "value": 2.55555,
+          "min": 1.5,
+          "max": 4.0,
+          "unit": "mA",
+          "passed": true
+        },
+        {
+          "name": "zc_pulse_width_ms",
+          "value": 0.5971,
+          "min": 0.3,
+          "max": 2.2,
+          "unit": "ms",
+          "passed": true
+        },
+        {
+          "name": "zc_phase_delay_ms",
+          "value": 0.009983,
+          "min": 0.0,
+          "max": 0.35,
+          "unit": "ms",
+          "passed": true
+        },
+        {
+          "name": "zc_logic_high_v",
+          "value": 3.29295,
+          "min": 2.9,
+          "max": 3.35,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "zc_logic_low_v",
+          "value": 0.135796,
+          "min": 0.0,
+          "max": 0.4,
+          "unit": "V",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "bench": "triac_snubber",
+      "passed": true,
+      "checks": [
+        {
+          "name": "pump_triac_peak_v",
+          "value": 291.879,
+          "min": 150.0,
+          "max": 380.0,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "pump_commutation_dv_dt",
+          "value": 0.413652,
+          "min": 0.0,
+          "max": 100.0,
+          "unit": "V/us",
+          "passed": true
+        },
+        {
+          "name": "pump_snubber_resistor_w",
+          "value": 0.002466,
+          "min": 0.0,
+          "max": 0.35,
+          "unit": "W",
+          "passed": true
+        },
+        {
+          "name": "solenoid_triac_peak_v",
+          "value": 171.524,
+          "min": 150.0,
+          "max": 360.0,
+          "unit": "V",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "bench": "safety_interlock",
+      "passed": true,
+      "checks": [
+        {
+          "name": "hv_en_nominal_on_v",
+          "value": 4.99167,
+          "min": 4.7,
+          "max": 5.05,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "hang_cutoff_time_ms",
+          "value": 0.6063,
+          "min": 0.0,
+          "max": 200.0,
+          "unit": "ms",
+          "passed": true
+        },
+        {
+          "name": "hang_final_hv_en_v",
+          "value": 3.1e-05,
+          "min": -0.1,
+          "max": 0.2,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "hang_relay_off_ma",
+          "value": 0.000494,
+          "min": 0.0,
+          "max": 0.5,
+          "unit": "mA",
+          "passed": true
+        },
+        {
+          "name": "hang_bldc_en_off_v",
+          "value": 2.8e-05,
+          "min": -0.1,
+          "max": 0.2,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "flyback_undershoot_v",
+          "value": -0.704897,
+          "min": -1.5,
+          "max": 0.5,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "brownout_cutoff_time_ms",
+          "value": 1.3879,
+          "min": 0.0,
+          "max": 200.0,
+          "unit": "ms",
+          "passed": true
+        },
+        {
+          "name": "brownout_final_hv_en_v",
+          "value": 2.5e-05,
+          "min": -0.1,
+          "max": 0.2,
+          "unit": "V",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "bench": "sensors",
+      "passed": true,
+      "checks": [
+        {
+          "name": "pt1000_ratio_0c",
+          "value": 0.248756,
+          "min": 0.245,
+          "max": 0.252,
+          "unit": "ratio",
+          "passed": true
+        },
+        {
+          "name": "pt1000_ratio_93c",
+          "value": 0.337886,
+          "min": 0.334,
+          "max": 0.342,
+          "unit": "ratio",
+          "passed": true
+        },
+        {
+          "name": "pt1000_ratio_150c",
+          "value": 0.391368,
+          "min": 0.388,
+          "max": 0.395,
+          "unit": "ratio",
+          "passed": true
+        },
+        {
+          "name": "pt1000_self_heating_mw",
+          "value": 0.18783,
+          "min": 0.0,
+          "max": 0.25,
+          "unit": "mW",
+          "passed": true
+        },
+        {
+          "name": "pt1000_open_fault_frac",
+          "value": 0.999598,
+          "min": 0.9,
+          "max": 1.01,
+          "unit": "ratio",
+          "passed": true
+        },
+        {
+          "name": "pt1000_short_fault_frac",
+          "value": 0.000249,
+          "min": 0.0,
+          "max": 0.01,
+          "unit": "ratio",
+          "passed": true
+        },
+        {
+          "name": "pressure_adc_0bar_v",
+          "value": 0.333333,
+          "min": 0.32,
+          "max": 0.35,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "pressure_adc_9bar_v",
+          "value": 1.83333,
+          "min": 1.8,
+          "max": 1.87,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "pressure_adc_16bar_v",
+          "value": 3.0,
+          "min": 2.95,
+          "max": 3.05,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "pressure_12v_fault_clamp_v",
+          "value": 3.54055,
+          "min": 3.3,
+          "max": 3.7,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "pressure_lpf_10khz_atten_db",
+          "value": 32.4442,
+          "min": 28.0,
+          "max": 45.0,
+          "unit": "dB",
+          "passed": true
+        },
+        {
+          "name": "switch_bounce_reject_min_v",
+          "value": 0.71654,
+          "min": 0.7,
+          "max": 3.35,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "switch_closed_low_v",
+          "value": 0.032684,
+          "min": 0.0,
+          "max": 0.35,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "switch_esd_gpio_clamp_v",
+          "value": 3.65617,
+          "min": 3.2,
+          "max": 4.1,
+          "unit": "V",
+          "passed": true
+        }
+      ]
+    },
+    {
+      "bench": "display_bias",
+      "passed": true,
+      "checks": [
+        {
+          "name": "lcd_avdd_avg_v",
+          "value": 9.58602,
+          "min": 9.3,
+          "max": 9.9,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "lcd_avdd_ripple_mvpp",
+          "value": 28.5746,
+          "min": 0.0,
+          "max": 60.0,
+          "unit": "mVpp",
+          "passed": true
+        },
+        {
+          "name": "lcd_vgl_avg_v",
+          "value": -5.99251,
+          "min": -6.3,
+          "max": -5.7,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "lcd_vgl_ripple_mvpp",
+          "value": 46.4846,
+          "min": 0.0,
+          "max": 100.0,
+          "unit": "mVpp",
+          "passed": true
+        },
+        {
+          "name": "lcd_vgh_avg_v",
+          "value": 17.99,
+          "min": 17.1,
+          "max": 18.9,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "lcd_vgh_ripple_mvpp",
+          "value": 44.4423,
+          "min": 0.0,
+          "max": 100.0,
+          "unit": "mVpp",
+          "passed": true
+        },
+        {
+          "name": "lcd_vgh_minus_vgl_v",
+          "value": 23.98251,
+          "min": 22.5,
+          "max": 26.0,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "lcd_seq_avdd_before_vgl_ms",
+          "value": 2.17708,
+          "min": 0.5,
+          "max": 5.0,
+          "unit": "ms",
+          "passed": true
+        },
+        {
+          "name": "lcd_seq_vgl_before_vgh_ms",
+          "value": 3.27369,
+          "min": 0.5,
+          "max": 5.0,
+          "unit": "ms",
+          "passed": true
+        },
+        {
+          "name": "bl_string_voltage_v",
+          "value": 10.549,
+          "min": 8.5,
+          "max": 11.0,
+          "unit": "V",
+          "passed": true
+        },
+        {
+          "name": "bl_full_current_ma",
+          "value": 179.895,
+          "min": 165.0,
+          "max": 195.0,
+          "unit": "mA",
+          "passed": true
+        },
+        {
+          "name": "bl_pwm50_current_ma",
+          "value": 93.489,
+          "min": 78.0,
+          "max": 102.0,
+          "unit": "mA",
+          "passed": true
+        },
+        {
+          "name": "bl_pwm50_ripple_mapp",
+          "value": 15.435,
+          "min": 0.0,
+          "max": 25.0,
+          "unit": "mApp",
+          "passed": true
+        },
+        {
+          "name": "bl_standby_leakage_ma",
+          "value": 0.000342,
+          "min": 0.0,
+          "max": 0.5,
+          "unit": "mA",
+          "passed": true
+        }
+      ]
+    }
+  ]
+}
