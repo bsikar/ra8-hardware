@@ -33,7 +33,7 @@ The RA8 Revision 1.1 bottom-edge I/O bay exposes two electrically symmetric, bli
   [`U201`, `U201B`], [`TPS25751SRSMR`], [`P09/P23`], [USB-PD 3.1 DRP controllers (`0x20` `#1`, `0x21` `#2`, SafeMode, SBU LD)], [#verdict_badge("PASS")],
   [`Q200/1`, `Q200B/1B`], [`SiS412DN-T1-GE3`], [`P09/P23`], [`30 V` back-to-back common-drain VBUS FETs (`24 mΩ` max, `±20 V` `V_GS`)], [#verdict_badge("PASS")],
   [`U202`, `U202B`], [`CAT24C512WI-GT3`], [`P09/P23`], [`512 Kbit` (`64 KB`) private PD patch EEPROM (`0x50` on `I2C_PD(B)_LOCAL`)], [#verdict_badge("PASS")],
-  [`U203`, `Y200`], [`USB2512B-AEZG` + `24 MHz`], [`P09`], [2-port USB 2.0 HS hub (`RA8P1` + `XU316`); `C219/C220=100 nF`, `6 pF` XO], [#verdict_badge("PASS")],
+  [`U203`, `Y200`], [`USB2513B-AEZG` + `24 MHz`], [`P09`], [3-port USB 2.0 HS hub (`RA8P1` + `XU316` + Port-B passthrough); `C219/C220=1.0 µF`, `6 pF` XO], [#verdict_badge("PASS")],
   [`U204`, `U204B`], [`SN74LVC1G07DBVR`], [`P09/P23`], [Open-drain `I_off` buffers (`PD(_B)_PWR_GOOD_RAW -> +3V3_MCU`)], [#verdict_badge("PASS")],
   [`U205`], [`SN74LVC1G08DBVR`], [`P09`], [`+3V3_USB`-gated `VBUS_DET` AND gate (`R219/220` + `D203` `3.3 V` clamp)], [#verdict_badge("PASS")],
   [`U206`–`U208`], [`TS3USB221ARSER`], [`P09/P23`], [`1.1 GHz` 1:2 HS crossbar (`U208` port select; `U206/U207` hub/OTG bypass)], [#verdict_badge("PASS")],
@@ -459,13 +459,13 @@ Because `12401610E4#2A` is an open-shell, non-waterproof standard USB-C receptac
 )
 
 // ============================================================================
-// 3.7 USB2512B 2-PORT HIGH-SPEED HUB & 24 MHZ CRYSTAL (U203, Y200)
+// 3.7 USB2513B 3-PORT HIGH-SPEED HUB & 24 MHZ CRYSTAL (U203, Y200)
 // ============================================================================
 == 2-Port USB 2.0 High-Speed Composite Hub & 24 MHz Clock (`U203`, `Y200`)
 
 #chip_header(
   "U203, Y200",
-  "Microchip USB2512B-AEZG + Murata XRCGB24M000F3M19R0 (24 MHz)",
+  "Microchip USB2513B-AEZG + Murata XRCGB24M000F3M19R0 (24 MHz)",
   "2-Port USB 2.0 High-Speed (480 Mbps) Composite Hub Bridging External USB-C Host to RA8P1 MSC & XU316 UAC2",
   "usb_c_pd_wetport",
   "P09",
@@ -474,7 +474,7 @@ Because `12401610E4#2A` is an open-shell, non-waterproof standard USB-C receptac
   "PASS (WAVE 2B VERIFIED)",
 )
 
-*Plain-English Purpose & System Role.* When the RA8 is plugged into a laptop, tablet, or smartphone in USB Device mode (`USB_OTG_HOST_EN = 0`), a single USB Type-C cable simultaneously enumerates two independent High-Speed (`480 Mbps`) USB devices without requiring manual mode switching: *Downstream Port 1* connects through `U207` (`TS3USB221ARSER`) to the `RA8P1` `USBHS` controller (e-book Mass Storage Class / CDC debug), while *Downstream Port 2* connects directly to the `XMOS XU316-1024-QF60B` (`U400`, P19) for bit-perfect `PCM768 / DSD512` UAC2 audiophile DAC playback. `U203` (`Microchip USB2512B-AEZG`) performs this zero-firmware-overhead MultiTRAK hub multiplexing from a single `24.000 MHz` fundamental crystal (`Y200`).
+*Plain-English Purpose & System Role.* When the RA8 is plugged into a laptop, tablet, or smartphone in USB Device mode (`USB_OTG_HOST_EN = 0`), a single USB Type-C cable simultaneously enumerates two independent High-Speed (`480 Mbps`) USB devices without requiring manual mode switching: *Downstream Port 1* connects through `U207` (`TS3USB221ARSER`) to the `RA8P1` `USBHS` controller (e-book Mass Storage Class / CDC debug), while *Downstream Port 2* connects directly to the `XMOS XU316-1024-QF60B` (`U400`, P19) for bit-perfect `PCM768 / DSD512` UAC2 audiophile DAC playback. `U203` (`Microchip USB2513B-AEZG`) performs this zero-firmware-overhead MultiTRAK hub multiplexing from a single `24.000 MHz` fundamental crystal (`Y200`).
 
 *Wave 2B Critical & Minor Fixes Verified in Live Netlist:*
 1. *Unshorted `XTALOUT` (Pin 32):* Wave 2 QA discovered a schematic wire collision that had shorted `U203.32` (`XTALOUT`) onto `USB_HUB_RESET_N` (`U203.26`). Live XML netlist verification confirms complete separation: `Net-(U203-XTALOUT)` contains *only* `U203.32`, `Y200.3`, and `C222.1` (`8 pF 50 V NP0`), while `USB_HUB_RESET_N` contains *only* `U203.26`, `R221.1` (`10 kΩ` to `+3V3_USB`), `TP240`, and `U1.E15` (`PD07`).
@@ -482,7 +482,7 @@ Because `12401610E4#2A` is an open-shell, non-waterproof standard USB-C receptac
 3. *Verified Hardware Strapping (Table 5-1, p. 19 & Table 3-2, p. 14):* `CFG_SEL0` (`Pin 24`, `R226 = 100 kΩ` to `GND`) and `CFG_SEL1` (`Pin 25`, `R227 = 100 kΩ` to `GND`) set `CFG_SEL[1:0] = 00` (*internal default self-powered mode, strap options enabled*). `NON_REM1` (`Pin 22`, `R225 = 100 kΩ` to `+3V3_USB`) and `NON_REM0` (`Pin 28`, `R228 = 100 kΩ` to `GND`) set `NON_REM[1:0] = 10` (*Ports 1 and 2 both permanently attached / non-removable*).
 
 #chip_signal_flow(
-  caption: [Inter-chip signal provenance for `U203` (`USB2512B-AEZG`) and `Y200` (`24 MHz`, P09).],
+  caption: [Inter-chip signal provenance for `U203` (`USB2513B-AEZG`) and `Y200` (`24 MHz`, P09).],
   (
     ([`Pins 31, 30` (`USBDP/DM_UP`)], [`BI`], [`U206.1,2` (`TS3USB221ARSER`, P09)], [Upstream `90 Ω` HS diff pair from active Port A/B]),
     ([`Pins 2, 1` (`USBDP/DM_DN1`)], [`BI`], [`U207.1,2` (`TS3USB221ARSER`, P09) -> `U1.H16,H17` (`USBHS`)], [Downstream Port 1: `RA8P1` MSC / CDC]),
@@ -500,10 +500,10 @@ Because `12401610E4#2A` is an open-shell, non-waterproof standard USB-C receptac
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U203.png",
-  "Live schematic crop of U203 (USB2512B-AEZG, P09) showing C219/C220=100 nF, R222=12.0 kOhm, unshorted XTALOUT, and R225–R228 straps.",
+  "Live schematic crop of U203 (USB2513B-AEZG, P09) showing C219/C220=1.0 uF (GRM188R71C105KA12D), R222=12.0 kOhm, unshorted XTALOUT, and R225–R228 straps.",
   "assets/ds_mcu_pwr/ds_usb2512b_pinout.png",
-  "Official Microchip USB2512B datasheet Figure 3-1 (p. 7) 36-pin QFN pin configuration.",
-  caption: [Side-by-side schematic vs. Microchip datasheet verification of `U203` (`USB2512B-AEZG`, P09).],
+  "Official Microchip USB2513B datasheet Figure 3-1 (p. 7) 36-pin QFN pin configuration.",
+  caption: [Side-by-side schematic vs. Microchip datasheet verification of `U203` (`USB2513B-AEZG`, P09).],
 ) <fig-ch3-u203>
 
 #chip_figure_pair(
@@ -511,7 +511,7 @@ Because `12401610E4#2A` is an open-shell, non-waterproof standard USB-C receptac
   "Live schematic crop of Y200 (Murata XRCGB24M000F3M19R0 24 MHz crystal) with C221=C222=8 pF 50 V NP0 cleanly isolated from USB_HUB_RESET_N.",
   "assets/ds_mcu_pwr/ds_usb2512b_app.png",
   "Official Microchip USB251xB datasheet Figure 2-1 (p. 6) internal PLL, 24 MHz oscillator, and 2-port HS hub architecture.",
-  caption: [24 MHz crystal oscillator `Y200` (`C221`/`C222 = 8 pF NP0`, P09) and Microchip `USB2512B` hub block diagram.],
+  caption: [24 MHz crystal oscillator `Y200` (`C221`/`C222 = 8 pF NP0`, P09) and Microchip `USB2513B` hub block diagram.],
 ) <fig-ch3-y200>
 
 #math_proof_box("24 MHz Crystal Load Matching & USB 2.0 HS Frequency Margin", [
@@ -525,7 +525,7 @@ Because `12401610E4#2A` is an open-shell, non-waterproof standard USB-C receptac
     - `TP239` (`+3V3_USB = 3.39 V`), `TP240` (`USB_HUB_RESET_N = 3.3 V` released, `0 V` held in reset). Verify `24.000 MHz` oscillation non-invasively via `10×` low-capacitance (`<= 8 pF`) probe on `Y200.3` (`XTALOUT`) or `LSUSB` enumeration of VID `0x0424` / PID `0x2512`.
   ],
   [
-    - *Hub:* `QFN-36-1EP_6x6mm_P0.5mm_EP4.1x4.1mm` (`0.50 mm` pitch). Because `Pin 37` (exposed pad `4.1 × 4.1 mm`) is the *sole* `VSS` ground connection of `USB2512B`, it uses a `4×4` array of filled POFV thermal/ground vias to `In1` `GND`.
+    - *Hub:* `QFN-36-1EP_6x6mm_P0.5mm_EP4.1x4.1mm` (`0.50 mm` pitch). Because `Pin 37` (exposed pad `4.1 × 4.1 mm`) is the *sole* `VSS` ground connection of `USB2513B`, it uses a `4×4` array of filled POFV thermal/ground vias to `In1` `GND`.
     - *Crystal:* `Crystal_SMD_2016-4Pin_2.0x1.6mm` (`Y200`) with pins `2, 4` grounded; `C221`/`C222` in compact `0402` (`1005 Metric`) `< 2 mm` from pins `32–33`.
   ],
   [
@@ -551,7 +551,7 @@ Because `12401610E4#2A` is an open-shell, non-waterproof standard USB-C receptac
 
 *Plain-English Purpose & System Role.* Three single-gate `LVC` logic ICs prevent cross-domain back-powering between the always-powered-on-plug `LDO_3V3` / `VBUS_PROT` PD domain and the switchable `+3V3_MCU` / `+3V3_USB` system rails:
 - *`U204` (P09) & `U204B` (P23) — `SN74LVC1G07DBVR` Open-Drain Buffers:* Each translates `U201`/`U201B` `GPIO0` (`PD_PWR_GOOD_RAW` / `PD_B_PWR_GOOD_RAW`, `LDO_3V3` domain, `R216/B = 100 kΩ` pull-down) to `+3V3_MCU`-pulled-up `PD_PWR_GOOD` (`U1.M14` `P411`, `R233 = 10 kΩ`) and `PD_B_PWR_GOOD` (`U1.L5` `PC05`, `R233B = 10 kΩ`). When `+3V3_MCU = 0 V` during dead-battery charging, `SN74LVC1G07`'s `5.5 V`-tolerant input and `I_off` (`<= 10 µA`) circuitry guarantee zero current injection from `LDO_3V3` into the unpowered `RA8P1` MCU.
-- *`U205` (P09) — `SN74LVC1G08DBVR` 2-Input AND Gate:* Senses `VBUS_PROT` (`5–20 V`) through a `100 kΩ / 100 kΩ` divider (`R219`/`R220`) clamped at `3.3 V` by Zener `D203` (`onsemi MM3Z3V3T1G`), AND-gating that clamped sense (`Pin 1`) with `+3V3_USB` (`Pin 2 = VCC`). The output drives `VBUS_DET` to both `U203.27` (`USB2512B`) and `U1.M15` (`P408`, `USBHS_VBUS`), ensuring `VBUS_DET` stays cleanly at `0 V` (`R234 = 100 kΩ` pull-down) whenever `+3V3_USB` is powered down.
+- *`U205` (P09) — `SN74LVC1G08DBVR` 2-Input AND Gate:* Senses `VBUS_PROT` (`4.75–20 V`) through a `33 kΩ / 100 kΩ` divider (`R219`/`R220`) clamped at `5.1 V` by Zener `D203` (`onsemi MM3Z5V1T1G`, within `SN74LVC1G08` `5.5 V`-tolerant input rating while preserving `> 3.1 V >> 2.38 V` `V_IH(min)` at `4.75 V` USB 2.0 minimum VBUS), AND-gating that clamped sense (`Pin 1`) with `+3V3_USB` (`Pin 2 = VCC`). The output drives `VBUS_DET` to both `U203.27` (`USB2513B`) and `U1.M15` (`P408`, `USBHS_VBUS`), ensuring `VBUS_DET` stays cleanly at `0 V` (`R234 = 100 kΩ` pull-down) whenever `+3V3_USB` is powered down.
 
 #chip_signal_flow(
   caption: [Inter-chip signal provenance for `U204` (P09), `U204B` (P23), and `U205` (P09).],
@@ -560,9 +560,9 @@ Because `12401610E4#2A` is an open-shell, non-waterproof standard USB-C receptac
     ([`U204.4` / `PD_PWR_GOOD`], [`OUT`], [`U1.M14` (`P411`, P05) + `R233` (`10 kΩ` to `+3V3_MCU`)], [Open-drain `+3V3_MCU`; high when Port A PD active]),
     ([`U204B.2` / `PD_B_PWR_GOOD_RAW`], [`IN`], [`U201B.5`, `Q218B.G`, `R241A` -> `Q216A.G`, `R216B` (`100 kΩ` PD)], [`LDO_3V3_B` domain; `5.5 V` tolerant `I_off` input]),
     ([`U204B.4` / `PD_B_PWR_GOOD`], [`OUT`], [`U1.L5` (`PC05`, P05) + `R233B` (`10 kΩ` to `+3V3_MCU`)], [Open-drain `+3V3_MCU`; high when Port B PD active]),
-    ([`U205.1` / `VBUS_DET_CLAMP`], [`IN`], [`R219` (`100 kΩ` to `VBUS_PROT`), `R220` (`100 kΩ` to `GND`), `D203` (`MM3Z3V3`)], [`2.50 V` at `5 V` VBUS; clamped `~3.3 V` at `20 V`]),
+    ([`U205.1` / `VBUS_DET_CLAMP`], [`IN`], [`R219` (`33 kΩ` to `VBUS_PROT`), `R220` (`100 kΩ` to `GND`), `D203` (`MM3Z5V1`)], [`~3.1–3.5 V` at `4.75 V` VBUS (`> 2.38 V` `V_IH`); clamped `~5.1 V` (`< 5.5 V`) at `20 V`]),
     ([`U205.2,5` (`B`, `VCC`) / `+3V3_USB`], [`PWR`], [`+3V3_USB` + `C224` (`100 nF 16 V`)], [Gates output off when USB domain is unpowered]),
-    ([`U205.4` (`Y`) / `VBUS_DET`], [`OUT`], [`U203.27` (`USB2512B`, P09), `U1.M15` (`P408`, P05), `R234` (`100 kΩ` PD)], [Clean `3.39 V` CMOS logic attach flag]),
+    ([`U205.4` (`Y`) / `VBUS_DET`], [`OUT`], [`U203.27` (`USB2513B`, P09), `U1.M15` (`P408`, P05), `R234` (`100 kΩ` PD)], [Clean `3.39 V` CMOS logic attach flag]),
   ),
 ) <tab-ch3-u204-flow>
 
@@ -576,7 +576,7 @@ Because `12401610E4#2A` is an open-shell, non-waterproof standard USB-C receptac
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U205.png",
-  "Live schematic crop of U205 (SN74LVC1G08DBVR, P09) with R219/R220=100 kOhm divider and D203 (MM3Z3V3) clamp driving VBUS_DET.",
+  "Live schematic crop of U205 (SN74LVC1G08DBVR, P09) with R219=33 kOhm / R220=100 kOhm divider and D203 (MM3Z5V1) clamp driving VBUS_DET.",
   "assets/ds_mcu_pwr/ds_sn74lvc1g08_pinout.png",
   "Official TI SN74LVC1G08 datasheet Section 4 (p. 3) DBV 5-pin SOT-23 pin configuration.",
   caption: [Clamped `VBUS_DET` AND gate `U205` (`SN74LVC1G08DBVR`, P09) vs. TI `DBV0005A` pinout.],
@@ -617,7 +617,7 @@ Because `12401610E4#2A` is an open-shell, non-waterproof standard USB-C receptac
   "PASS",
 )
 
-*Plain-English Purpose & System Role.* Three `TI TS3USB221ARSER` (`1.1 GHz`, `6 Ω` typ `R_ON`, `6 pF` typ `C_ON`) dual 1:2 High-Speed USB 2.0 analog switches form a two-stage routing fabric that lets *either* Port A or Port B serve *either* as a composite USB Device (hub -> `RA8P1` + `XU316`) *or* as a direct `RA8P1` OTG Host (bypassing `USB2512B` completely, because `USB2512B` is a downstream-facing hub that cannot operate in reverse from a downstream port):
+*Plain-English Purpose & System Role.* Three `TI TS3USB221ARSER` (`1.1 GHz`, `6 Ω` typ `R_ON`, `6 pF` typ `C_ON`) dual 1:2 High-Speed USB 2.0 analog switches form a two-stage routing fabric that lets *either* Port A or Port B serve *either* as a composite USB Device (hub -> `RA8P1` + `XU316`) *or* as a direct `RA8P1` OTG Host (bypassing `USB2513B` completely, because `USB2513B` is a downstream-facing hub that cannot operate in reverse from a downstream port):
 - *Stage 1 (`U208`, P23 — Active Port Selector):* Controlled by `USB_PORT_SEL` (`U1.M5` `PC10`, `R240B = 100 kΩ` pull-down -> defaults to Port A at boot). Selects between OVP-protected Port A (`USB_A_DP/DM`, pins `1/2`) and Port B (`USB_B_DP/DM`, pins `3/4`), routing the chosen pair onto the inter-sheet `USB_SEL_DP/DM` highway.
 - *Stage 2 (`U206` & `U207`, P09 — Hub vs. OTG Bypass Pair):* Both switches share `USB_OTG_HOST_EN` (`Pin 9`), which is hardware diode-ORed (`D218A/B/C` `BAT54` + `R249 = 100 kΩ` pull-down) from `U201.13` (`GPIO11`), `USB_OTG_A_EN` (`U1.L4`), and `USB_OTG_B_EN` (`U1.M4`). When `USB_OTG_HOST_EN = 0` (Device Mode), `U206` routes `USB_SEL_DP/DM` into `U203` upstream (`USB_HUB_UP_DP/DM`) and `U207` connects `U203` Port 1 (`USB_HUB_P1_DP/DM`) to `RA8P1` (`USBHS_DP/DM`). When `USB_OTG_HOST_EN = 1` (OTG Host Mode), `U206` and `U207` simultaneously flip to their `2D±` ports (`USB_OTG_BYPASS_DP/DM`), directly linking `RA8P1` `USBHS` to the active external USB-C receptacle while completely isolating `U203`.
 
@@ -641,9 +641,9 @@ Because `12401610E4#2A` is an open-shell, non-waterproof standard USB-C receptac
     ([`U208.3,4` (`2D±`) / `USB_B_DP/DM`], [`BI`], [`U215.5,4` (`TMUXHS221F`, P23) & `U200B.20,19`], [Port B OVP-protected HS pair (`S = 1`)]),
     ([`U208.8,7` -> `U206.8,7` (`D±`) / `USB_SEL_DP/DM`], [`BI`], [Direct inter-sheet `90 Ω` diff link (`P23 <-> P09`)], [Selected active external USB-C data pair]),
     ([`U208.9` (`S`) / `USB_PORT_SEL`], [`IN`], [`U1.M5` (`PC10`, P05) + `R240B` (`100 kΩ` PD)], [MCU port select (`0` = Port A default, `1` = Port B)]),
-    ([`U206.1,2` (`1D±`) / `USB_HUB_UP_DP/DM`], [`BI`], [`U203.31,30` (`USB2512B` upstream, P09)], [Composite device hub path (`USB_OTG_HOST_EN = 0`)]),
+    ([`U206.1,2` (`1D±`) / `USB_HUB_UP_DP/DM`], [`BI`], [`U203.31,30` (`USB2513B` upstream, P09)], [Composite device hub path (`USB_OTG_HOST_EN = 0`)]),
     ([`U206.3,4` ↔ `U207.3,4` / `USB_OTG_BYPASS_DP/DM`], [`BI`], [Direct bypass jump between `U206` and `U207` (P09)], [Direct OTG host path (`USB_OTG_HOST_EN = 1`)]),
-    ([`U207.1,2` (`1D±`) / `USB_HUB_P1_DP/DM`], [`BI`], [`U203.2,1` (`USB2512B` Downstream Port 1, P09)], [`RA8P1` MSC/CDC hub branch (`USB_OTG_HOST_EN = 0`)]),
+    ([`U207.1,2` (`1D±`) / `USB_HUB_P1_DP/DM`], [`BI`], [`U203.2,1` (`USB2513B` Downstream Port 1, P09)], [`RA8P1` MSC/CDC hub branch (`USB_OTG_HOST_EN = 0`)]),
     ([`U207.8,7` (`D±`) / `USBHS_DP/DM`], [`BI`], [`U1.H16,H17` (`RA8P1` `USBHS` PHY, P05)], [Host MCU `480 Mbps` differential PHY pins]),
     ([`U206.9, U207.9` (`S`) / `USB_OTG_HOST_EN`], [`IN`], [`D218A/B/C` (`BAT54`) from `U201.13`, `USB_OTG_A/B_EN`; `R249=100 kΩ`], [Automatic diode-OR bypass select (`V_IH,min = 0.46 × VCC = 1.56 V`)]),
     ([`Pin 10` (`VCC`), `Pin 6` (`~OE`), `Pin 5` (`GND`)], [`PWR`], [`+3V3_USB` (`C225/C226/C227 = 100 nF`) / `GND`], [`~OE = GND`; powered-off `I_off` Hi-Z when `+3V3_USB=0 V`]),
@@ -670,7 +670,7 @@ Because `12401610E4#2A` is an open-shell, non-waterproof standard USB-C receptac
   *1. Worst-Case 4-Switch Cascade (OTG Host Bypass: `U214/U215` + `U208` + `U206` + `U207`):*
   Summing typical series resistances (`5.6 Ω` `TMUXHS221F` + `3 × 6.0 Ω` = `23.6 Ω`) and single-ended shunt capacitances (`1.3 pF` `TMUXHS221F` + `3 × 6.0 pF` + `0.8 pF` `TPD6S300A` = `20.1 pF`) inside a doubly-terminated `90 Ω` differential (`45 Ω` single-ended) USB 2.0 HS channel ($R_"eff" = (45 + 23.6) || 45 = 27.2 Omega$):
   $ f_(-3 "dB,OTG") approx frac(1, 2 pi R_"eff" C_"tot") = frac(1, 2 pi (27.2)(20.1 times 10^(-12))) = 291 "MHz" > 240 "MHz (Nyquist)", $
-  while the primary *Device Mode* path into `U203` (`U214/U215` + `U208` + `U206`, only 3 switches before hub retiming!) yields $C_"tot" = 14.1 "pF"$, $R_"eff" = 26.2 Omega$, and $f_(-3 "dB,Dev") = 431 "MHz"$, after which `USB2512B` completely regenerates the `480 Mbps` eye for both `RA8P1` and `XU316`.
+  while the primary *Device Mode* path into `U203` (`U214/U215` + `U208` + `U206`, only 3 switches before hub retiming!) yields $C_"tot" = 14.1 "pF"$, $R_"eff" = 26.2 Omega$, and $f_(-3 "dB,Dev") = 431 "MHz"$, after which `USB2513B` completely regenerates the `480 Mbps` eye for both `RA8P1` and `XU316`.
   *2. `D218A/B/C` (`BAT54`) Diode-OR Logic Margin on `USB_OTG_HOST_EN`:*
   With `3.30 V` GPIO drive (`U1.L4/M4` or `U201.13`) through `BAT54` ($V_F <= 0.32 "V"$ at `30 µA` into `R249 = 100 kΩ`), and TI `SCDS220M` p. 4 Sec. 5.3 $V_"IH,min" = 0.46 times V_"CC"$ (`1.56 V` @ `3.39 V`, `1.60 V` @ `3.48 V`):
   $ V_"S,HIGH" = 3.30 "V" - 0.32 "V" = 2.98 "V" >> V_"IH,min" ("TS3USB221") = 1.56 "V" quad (+1.42 "V nom /" +1.38 "V worst-case margin"). $
@@ -814,5 +814,5 @@ Every capacitor exposed to `20 V` USB-PD `VBUS`, `24 V` short-to-VBUS faults, or
   All active semiconductors, receptacles, protection networks, and 32 test points across Sheets P09 and P23 pass electrical, wet-port survival, Ngspice transient, and DFM verification with *zero open Critical or Major defects*:
   - Full-pin wet-port immunity confirmed (`TVS2200` `SLVSED5C` `27.6/28.0 V @ 40 A` VBUS clamp, `TPD6S300A` `24 V` CC/SBU OVP, Wave 2B `TMUXHS221FRSWR` `30 V` `D+/D-` OVP, `BC857B` high-side VBUS FET clamp, and IPX8 receptacle ECO matrix).
   - `TPS25751SRSMR` `0x20` (`#1`) / `0x21` (`#2`) `SafeMode` straps, mandatory open-drain `GPIO1`, and zero `ACDRV`-to-`GATE_VBUS` contention verified against TI `SLVSH93A`.
-  - `USB2512B-AEZG` unshorted `XTALOUT`, `C219/C220 = 100 nF`, `6.0 pF` crystal match, and `TPS2553DDBVR` Table 5-1 DBV Pin 1=`IN` / Pin 6=`OUT` + `R243A/B = 43.2 kΩ` (`604.6 mA` nom) verified against official Microchip and TI datasheets.
+  - `USB2513B-AEZG` unshorted `XTALOUT`, `C219/C220 = 1.0 µF` (`GRM188R71C105KA12D`), `6.0 pF` crystal match, and `TPS2553DDBVR` Table 5-1 DBV Pin 1=`IN` / Pin 6=`OUT` + `R243A/B = 43.2 kΩ` (`604.6 mA` nom) verified against official Microchip and TI datasheets.
 ]

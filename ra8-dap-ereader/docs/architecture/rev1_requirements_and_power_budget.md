@@ -19,7 +19,7 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
 - **Direct-Drive Display, Touch & Frontlight (`RA8HW-76`):** E Ink `VD1405-FOH (ED060KHE)` 6.0" Carta 1300 (`1072x1448`) driven directly over RA8P1 8-bit parallel interface + `TPS651851RSLR` HV PMIC; laminated Parade `TT21100-56LQI44` capacitive touch (`1.8 V` I2C `0x24`, level-translated); dual-channel Cool (7 LED) / Warm (6 LED) frontlight (`2x TPS61165DBVR` boost drivers, `<= 1.2 W` provisional budget).
 - **Wireless:** `ESP32-C6-WROOM-1-N8` Wi-Fi (`SDIO0` + UART) for home-server streaming and sync; `Feasycom FSC-BT1058` (`QCC5181`) Bluetooth 5.3 lossless audio sink (`3.3 V` LDO, clean 0-ohm DNP bypass fallback).
 - **Rear Camera & Illumination:** Single rear `Digilent Pcam 5C` (`410-358`, `OV5640`, 15-pin 1.0 mm FFC `TE 1-1734248-5`, 2-lane MIPI CSI-2 `VIN0`, I2C `0x3C`) + `TPS61052DRCT` (`10-VSON 3x3 mm`, `0x33`, POR default shutdown; replaces 0.4 mm DSBGA `LM3644YFFR`) rear flash/torch.
-- **USB-C Data Sharing:** `Microchip USB2512B-AEZG` 2-port USB 2.0 HS hub (`+3V3_USB`, `70 mA max`) letting `RA8P1 USBHS` and `XMOS XU316` operate simultaneously over one USB-C cable (replaces `TS3USB221` mux).
+- **USB-C Data Sharing:** `Microchip USB2513B-AEZG` 2-port USB 2.0 HS hub (`+3V3_USB`, `70 mA max`) letting `RA8P1 USBHS` and `XMOS XU316` operate simultaneously over one USB-C cable (replaces `TS3USB221` mux).
 - **Audiophile Chain:** `XMOS XU316-1024-QF60B-C24` UAC2 bridge (PCM768 / native DSD512), `ES9039Q2M` stereo DAC (`0x48`), `OPA1612` I/V & LPF on `±5 V` quiet rails, hybrid dual-stage headphone amplifier:
   - **Portable / IEM Mode (`±5.0 V`):** `2x OPA1622IDRCR` (`Iq = 10.4 mA` total, `< 1.0 uVrms` noise floor, `5 uA/ch` shutdown in desk mode) on `3.5 mm SE` + `4.4 mm balanced`.
   - **USB-PD Desktop Balanced Mode (`±8.5 V / ±12.0 V` adaptive):** `2x OPA1656IDR + 8x BUF634AIDR` (`2x` paralleled/leg w/ `0.22 ohm` ballast, `BW` floating, `Iq = 27.6 mA` total = `6.9 mA/leg`), delivering **`1.5 W/ch` peak music @ `32 ohm`** (`6.93 Vrms` diff, `±8.5 V`, thermal foldback to `±5 V` on sustained `0 dBFS` sine) and **`400–500 mW/ch` @ `300 ohm`** (`10.95–12.25 Vrms` diff, `±12.0 V`, continuous-sine safe) with `G6K-2F-Y` relay (`K1`) DC/rail/thermal disconnect.
@@ -45,7 +45,7 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
 | --- | --- | --- | --- |
 | USB-PD + Wet-Port Controller | `TPS25751SRSMR` | 32-VQFN, `0x20` (`I2Ct`), `PP_EXT` + SBU liquid detect | In Stock (DK ~4,526; Mouser ~4,717; `$2.66`) |
 | USB-PD Patch EEPROM (Mandatory) | `CAT24C512WI-GT3` | 512 Kbit I2C EEPROM, `0x50` on private `I2C_PD_LOCAL` | In Stock (DK; `~$0.86`) |
-| USB 2.0 HS 2-Port Hub | `USB2512B-AEZG` | 36-VQFN, `3.3 V / 70 mA max`, `RA8P1` + `XU316` | In Stock (DK ~9.4k; Mouser ~26.8k; `$1.76–$1.89`) |
+| USB 2.0 HS 2-Port Hub | `USB2513B-AEZG` | 36-VQFN, `3.3 V / 70 mA max`, `RA8P1` + `XU316` | In Stock (DK ~9.4k; Mouser ~26.8k; `$1.76–$1.89`) |
 | USB-C Port ESD/OVP | `TPD6S300ARUKR` | CC1/CC2/SBU1/SBU2/D+/D- OVP & ESD | In Stock (DK ~28,988) |
 | VBUS OVP / Wet-Inhibit FETs | `SiS412DN-T1-GE3` (x2) | 30 V N-FET, `24 mOhm @ 10V / 30 mOhm @ 4.5V` (`48–60 mOhm` back-to-back) | In Stock (DK ~49,000+) |
 | 2S Buck-Boost PD Charger | `BQ25798RQMR` | 3.6–24 V in, 1–4S (`2S` PROG), `0x6B` on `I2C_PD_LOCAL` | In Stock (DK ~14,400+; Mouser in stock) |
@@ -70,7 +70,7 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
 ## 3. 2S LiPo + USB-C PD Rail Tree Architecture
 
 ### 3.1 Input Protection, Wet-Port Inhibit & 2S Power Path
-1. **External USB-C Port (`VBUS_RAW`):** Supports USB 2.0 HS data via `USB2512B-AEZG` 2-port HS hub (simultaneous `RA8P1 USBHS` + `XU316`) and USB-PD 3.x SPR Sink (`5 V / 3 A`, `9 V / 3 A`, `15 V / 3 A`, `20 V / 3 A`, up to `60 W`).
+1. **External USB-C Port (`VBUS_RAW`):** Supports USB 2.0 HS data via `USB2513B-AEZG` 2-port HS hub (simultaneous `RA8P1 USBHS` + `XU316`) and USB-PD 3.x SPR Sink (`5 V / 3 A`, `9 V / 3 A`, `15 V / 3 A`, `20 V / 3 A`, up to `60 W`).
 2. **Wet-Port Moisture & OVP/Inhibit (`VBUS_RAW -> VBUS_PROT`):**
    - `TPD6S300ARUKR` protects `CC1/CC2/SBU1/SBU2/D+/D-` against 20 V shorts and ESD.
    - `TPS25751SRSMR` monitors `SBU1/SBU2` via `GPIO4/LD1` & `GPIO5/LD2` (TRM `SLVUCR8` reg `0x98`, liquid detection & corrosion mitigation **enabled** via external `100 kOhm / 1 MOhm` biasing network and FET switches).
@@ -87,7 +87,7 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
   - **`+3V3_AON`** (`TPS7A1633DGNR`, 3–60 V in, 100 mA, `5 uA` Iq) -> `LM66100DCKR` -> `AON_HOLD` -> `LTC2954ITS8-1`, `TPS3700DDCR` (`1.8–18 V` window supervisor monitoring `VSYS` via `154 kOhm / 10.0 kOhm` 0.1% divider: `I_div = 39.4 uA > 1500x` `±25 nA` bias, `V_fall_nom = 6.4698 V`, worst-case corner `[6.2670, 6.6236] V > 6.00 V` pack cutoff), `74LVC1G14GW,125`, and `TPS25751` `VIN_3V3`.
   - **`+3V3_SYS`** (`TPS62933DRLR`, 3.8–30 V in, `3.0 A` continuous, `91%` eff, `12 uA` Iq, enabled by `MAIN_PWR_EN`) -> replaces `5.5 V-max TPS63806`:
     - `+3V3_MCU` (`0.72 A` peak: `RA8P1`, `AS4C16M32SC-7TIN`, `S28HL01GTFPBHI030`, sensors/buttons)
-    - `+3V3_USB` (`70 mA` max -> `USB2512B-AEZG` 2-port USB 2.0 HS hub)
+    - `+3V3_USB` (`70 mA` max -> `USB2513B-AEZG` 2-port USB 2.0 HS hub)
     - `+3V3_SD` (`TPS22950CDDCR`, `0.25 A` peak -> microSD)
     - `+3V3_RADIO` (`TPS22964CYZPT`, `0.50 A` TX peak -> `ESP32-C6-WROOM-1-N8`)
     - `+3V3_EPD` (`TPS651851` `V3P3` switch, `25 mA` -> `ED060KHE` `VDD`)

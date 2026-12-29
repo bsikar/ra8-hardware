@@ -151,7 +151,7 @@ overlaps, zero cross-side THT/NPTH/via pad hits, and zero cross-side POFV therma
   [`Z1_TOP_RF_DISP`], [`216`], [`216`], [`0`], [`3.0 .. 78.5`], [`4.8 .. 50.0`], [`ESP32-C6` (`U309`), `TPS651851` (`U300`), `J300–J302` FPCs, `2× TPS61165`, `J304` CSI-2 & `TPS61052` flash],
   [`Z2_LEFT_IO`], [`95`], [`80`], [`15`], [`2.0 .. 77.0`], [`6.0 .. 138.5`], [`J100` microSD + `ESD441`, `SW300–SW305` buttons, `LIS2DTW12`, `OPT4001` (`U321`), `DRV5032` (`U322`)],
   [`Z3_MCU_MEM`], [`125`], [`65`], [`60`], [`28.5 .. 77.0`], [`40.0 .. 87.5`], [`RA8P1` 289-BGA (`U1`) + `B.Cu` `VCL` caps, `L1`/`C42`, `Y1`/`Y2`, `U100` SDRAM, `U101` NOR, `J1` SWD, `TP1`/`TP2`],
-  [`Z4_PWR_USBC`], [`414`], [`253`], [`161`], [`1.5 .. 74.0`], [`58.0 .. 152.0`], [`J200/B` USB-C PD 3.1 + `TMUXHS221F` + `TPS25751S` + `USB2512B`, `J201` + `BQ25798`/`L200` + `MAX17261`, main bucks & UVLO],
+  [`Z4_PWR_USBC`], [`414`], [`253`], [`161`], [`1.5 .. 74.0`], [`58.0 .. 152.0`], [`J200/B` USB-C PD 3.1 + `TMUXHS221F` + `TPS25751S` + `USB2513B`, `J201` + `BQ25798`/`L200` + `MAX17261`, main bucks & UVLO],
   [`Z5_AUDIO_DIG_DAC`], [`210`], [`170`], [`40`], [`60.0 .. 110.5`], [`11.0 .. 92.0`], [`FSC-BT1058` (`U405`), `XU316` (`U400`), `Y401/Y402`, `U418/U419` north-edge switchers, `ES9039Q2M`, `LT3045/3094`, `OPA1612`],
   [`Z6_HP_JACKS`], [`266`], [`207`], [`59`], [`34.0 .. 110.5`], [`52.5 .. 152.5`], [`2× OPA1622`, `2× OPA1656`, `8× BUF634AIDDAR`, `LT8582`/`L407–409`, `6× G6K-2F-Y`, guard comparators, `J401/J402`, `TLV320ADC5120`, `MK400`],
   [*Board Total*], [*`1,330`*], [*`995`*], [*`335`*], [`1.5 .. 110.5`], [`4.8 .. 152.5`], [*100% Netlist Parity · `173/173` TPs on `F.Cu` · `0` Overlaps · `0` THT/POFV Hits*],

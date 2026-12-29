@@ -103,7 +103,7 @@ G_UV_OD main_pwr_en 0 VALUE = { (V(uv_state) < 0.5) ? V(main_pwr_en)/20.0 : 0.0 
 V_PB pb_sw_n 0 PULSE(3.3 0 60m 50u 50u 4m 200m)
 R291 pb_sw_n pb_pin_n 1k
 R292 v33_aon_hold pb_pin_n 10k
-C287 pb_pin_n 0 10n IC=0
+C287 pb_pin_n 0 100n IC=0
 
 * U232 LTC2954ITS8-1 SR latch + true open-drain EN (pin 6, Ron ~ 20 Ohm when OFF)
 C_PB_LATCH pb_latch 0 100p IC=0
@@ -120,14 +120,15 @@ R428 main_pwr_en 0 470k
 * U233 74LVC1G14GW inverter: POWER_OFF_H = ~MAIN_PWR_EN
 B_INV power_off_h 0 V = V(v33_aon_hold) * 0.5*(1 - tanh((V(main_pwr_en)-1.65)*10))
 
-* U221 TPS62933DRLR (31.6k / 10.0k -> 3.328V, 1ms soft-start) -> +3V3_SYS -> FB200 -> +3V3_MCU
-B_BUCK_TARGET buck_tgt 0 V = 0.8 * (1 + 31.6/10.0) * 0.5*(1 + tanh((V(main_pwr_en)-1.25)*12)) * 0.5*(1 + tanh((V(vsys)-3.8)*8))
+* U221 TPS62933DRLR (32.4k / 10.0k -> 3.392V, 1ms soft-start) -> +3V3_SYS -> FB200 -> +3V3_MCU
+B_BUCK_TARGET buck_tgt 0 V = 0.8 * (1 + 32.4/10.0) * 0.5*(1 + tanh((V(main_pwr_en)-1.25)*12)) * 0.5*(1 + tanh((V(vsys)-3.8)*8))
 R_SS buck_tgt ss_filt 1k
 C_SS ss_filt 0 1u IC=0
 B_BUCK_REG buck_reg 0 V = V(ss_filt)
 R_BUCK_OUT buck_reg v33_sys 0.05
-C264 v33_sys 0 44u IC=0
-R274 v33_sys fb_node 31.6k
+C264 v33_sys 0 22u IC=0
+C265 v33_sys 0 22u IC=0
+R274 v33_sys fb_node 32.4k
 R275 fb_node 0 10k
 
 * Active discharge switch Q221 + R276 22R when POWER_OFF_H > 1.5V
@@ -240,14 +241,24 @@ R_MCU_ESD chg_ce_mcu_n chg_ce_node 10
 D211 chg_ce_node bq_chg_ce_n D_BAT54
 R251 bq_chg_ce_n 0 100k
 
-* USB2512B VBUS_DET clamp + U205 (SN74LVC1G08 Ioff AND gate with +3V3_USB):
-V_USB33 v33_usb 0 PULSE(0 3.3 10m 50u 50u 10m 30m)
-V_VBUSP vbus_prot 0 PWL(0 5.0 7m 5.0 8m 20.0 20m 20.0)
-R219 vbus_prot vbus_det_clamp 100k
+* USB2513B VBUS_DET clamp + U205 (SN74LVC1G08 Ioff AND gate with +3V3_USB, 5.5V-tolerant input):
+* Tests BOTH 4.75V USB 2.0 min VBUS (t=13.5m, +3V3_USB ON) and 20.0V PD max VBUS (t=9.5m OFF, t=19.5m ON)
+* with a realistic soft-knee MM3Z5V1T1G Zener model (pre-breakdown knee leakage + 5.1V clamp) and
+* SN74LVC1G08 worst-case V_IH(min) = 0.7 * VCC (~2.374V at 3.392V).
+.subckt Z_MM3Z5V1 a k
+D_FWD a k D_MM3Z_F
+D_BRK k brk_m D_MM3Z_Z
+R_Z   brk_m a 45
+B_KNEE k a I = (V(k,a) > 0) ? (1.0e-7 * (exp(min(V(k,a), 5.5) / 0.60) - 1.0)) : 0
+.model D_MM3Z_F D(IS=1e-12 N=1.05 RS=1.0)
+.model D_MM3Z_Z D(IS=1e-12 BV=4.88 IBV=5m N=1.0 RS=1.0)
+.ends
+V_USB33 v33_usb 0 PWL(0 0 10.0m 0 10.05m 3.392 20m 3.392)
+V_VBUSP vbus_prot 0 PWL(0 4.75 7.0m 4.75 7.5m 20.0 11.0m 20.0 11.5m 4.75 15.0m 4.75 15.5m 20.0 20.0m 20.0)
+R219 vbus_prot vbus_det_clamp 33k
 R220 vbus_det_clamp 0 100k
-D203 0 vbus_det_clamp D_Z3V3
-.model D_Z3V3 D(IS=1e-12 BV=3.30 IBV=5m RS=10)
-B_U205_AND vbus_det_drv 0 V = (V(v33_usb) > 1.65 && V(vbus_det_clamp) > 2.0) ? V(v33_usb) : 0.0
+X_D203 0 vbus_det_clamp Z_MM3Z5V1
+B_U205_AND vbus_det_drv 0 V = (V(v33_usb) > 1.65 && V(vbus_det_clamp) > 0.7 * V(v33_usb)) ? V(v33_usb) : 0.0
 R_U205_OUT vbus_det_drv vbus_det 50
 R234 vbus_det 0 100k
 
@@ -268,8 +279,11 @@ meas tran vgs_max_all MAX  V(vgs_q200) FROM=0 TO=20m
 meas tran v_ce_dry FIND V(bq_chg_ce_n) AT=5.5m
 meas tran v_ce_wet FIND V(bq_chg_ce_n) AT=7.5m
 meas tran i_backfeed_mcu FIND I(V_MCU_CE) AT=7.5m
-meas tran v_vbus_det_usb_off FIND V(vbus_det) AT=9.5m
-meas tran v_vbus_det_usb_on  FIND V(vbus_det) AT=19.5m
+meas tran v_vbus_det_usb_off   FIND V(vbus_det)       AT=9.5m
+meas tran v_vbus_clamp_4v75    FIND V(vbus_det_clamp) AT=13.5m
+meas tran v_vbus_det_4v75      FIND V(vbus_det)       AT=13.5m
+meas tran v_vbus_clamp_20v     FIND V(vbus_det_clamp) AT=19.5m
+meas tran v_vbus_det_usb_on    FIND V(vbus_det)       AT=19.5m
 set wr_singlescale
 set wr_vecnames
 wrdata out/bench_p2_wetport.dat v(vbus_in) v(vbus_sw_out) v(vgs_q200) v(sbu1_prot) v(bq_chg_ce_n)
@@ -304,7 +318,7 @@ quit
         ("v_hold_nom_3v3_c281_100u", 3.20 <= m_seq.get("v_hold_nom", -1) <= 3.40),
         ("v_en_pre_pb_off", m_seq.get("v_en_pre_pb", 99) < 0.1),
         ("v_en_on_above_3v", m_seq.get("v_en_on", -1) >= 3.00),
-        ("v_mcu_on_3v3", 3.20 <= m_seq.get("v_mcu_on", -1) <= 3.40),
+        ("v_mcu_on_3v3", 3.20 <= m_seq.get("v_mcu_on", -1) <= 3.42),
         ("tps3700_uvlo_rise_6p56v", 6.50 <= m_seq.get("v_vsys_uvlo_rise", -1) <= 6.65),
         ("tps3700_uvlo_fall_above_6v", 6.35 <= m_seq.get("v_vsys_at_trip", -1) <= 6.55),
         ("tps3700_uvlo_hyst_50mv_to_140mv", 0.05 <= uvlo_hyst_v <= 0.14),
@@ -322,6 +336,9 @@ quit
         ("chg_ce_wet_inhibited", m_wet.get("v_ce_wet", -1) > 2.9),
         ("zero_mcu_backfeed", abs(m_wet.get("i_backfeed_mcu", 99)) < 1e-6),
         ("vbus_det_usb_off_0v", m_wet.get("v_vbus_det_usb_off", 99) < 0.05),
+        ("vbus_det_clamp_4v75_above_vih", m_wet.get("v_vbus_clamp_4v75", -1) >= 2.60),
+        ("vbus_det_4v75_high", m_wet.get("v_vbus_det_4v75", -1) > 3.1),
+        ("vbus_det_clamp_20v_below_5v5", 2.60 <= m_wet.get("v_vbus_clamp_20v", -1) <= 5.40),
         ("vbus_det_usb_on_3v3", m_wet.get("v_vbus_det_usb_on", -1) > 3.1),
         ("revpol_d215_clamp_above_minus_1p4v", m_rev.get("v_pack_rev_min", -99) > -1.4),
         ("revpol_f200_blow_current_gt_25a", m_rev.get("i_fuse_rev_max", 0) > 25.0),

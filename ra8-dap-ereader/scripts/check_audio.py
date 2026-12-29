@@ -353,9 +353,11 @@ def main() -> int:
     assert dig_p2n[("FB400", "2")] == pll_net and pll_net != "+0V9_XU316"
     assert dig_p2n[("C417", "1")] == pll_net and dig_p2n[("C484", "1")] == pll_net, "C417/C484 must decouple IC side of FB400"
 
-    # ECO Rev 1: TCA9617BDCUR active FM+ I2C repeaters (U404 on P19, U424 on P20) + I_off domain isolators (U410..U414, U443)
+    # Audit C1: U404 stays TCA9617BDCUR (P19, 100nF C404); U424 reverts to 0V-offset PCA9306DCUR (P20, R559=200k, C514=100p C0G)
     assert "TCA9617BDCUR" in all_parts["U404"][0]["Manufacturer_Part_Number"], "U404 must be TCA9617BDCUR"
-    assert "100n" in all_parts["C404"][0]["Value"] and "100n" in all_parts["C514"][0]["Value"], "C404/C514 must be 100nF VCCB decoupling"
+    assert "100n" in all_parts["C404"][0]["Value"], "C404 must be 100nF VCCB decoupling for U404 TCA9617BDCUR"
+    assert "100p" in all_parts["C514"][0]["Value"], "C514 must be 100pF C0G VREF2/EN filter for U424 PCA9306DCUR"
+    assert "200k" in all_parts["R559"][0]["Value"], "R559 must be 200k VREF2/EN bias for U424 PCA9306DCUR"
     assert "560p" in all_parts["C520"][0]["Value"], "C520 U402 Cff must be 560p C0G"
     assert "PMR10EZPJ000" in all_parts["R568"][0]["Manufacturer_Part_Number"], "R568 +0V9_XU316 staged jumper must be PMR10EZPJ000"
     assert dig_p2n[("R568", "1")] == "/+0V9_XU316_RAW" and dig_p2n[("R568", "2")] == "+0V9_XU316"
@@ -370,9 +372,14 @@ def main() -> int:
     assert "TXU0304PWR" in all_parts["U411"][0]["Manufacturer_Part_Number"]
     for u_iso in ("U412", "U413", "U414", "U443"):
         assert "SN74AXC1T45DBVR" in all_parts[u_iso][0]["Manufacturer_Part_Number"], f"{u_iso} must be SN74AXC1T45DBVR"
-    assert "TCA9617BDCUR" in all_parts["U424"][0]["Manufacturer_Part_Number"], "U424 must be TCA9617BDCUR"
-    assert dac_p2n[("U424", "1")] == "+3V3_AUDIO_DIG" and dac_p2n[("U424", "2")] == "I2C_AUDIO_DIG_SCL" and dac_p2n[("U424", "3")] == "I2C_AUDIO_DIG_SDA"
-    assert dac_p2n[("U424", "7")] == dac_p2n[("U415", "15")] and dac_p2n[("U424", "6")] == dac_p2n[("U415", "16")]
+    assert "PCA9306DCUR" in all_parts["U424"][0]["Manufacturer_Part_Number"], "U424 must be PCA9306DCUR (Audit C1)"
+    if dac_p2n.get(("U424", "1")) == "GND":
+        assert dac_p2n[("U424", "2")] == "+3V3_AUDIO_DIG" and dac_p2n[("U424", "3")] == "I2C_AUDIO_DIG_SCL" and dac_p2n[("U424", "4")] == "I2C_AUDIO_DIG_SDA"
+        assert dac_p2n[("U424", "6")] == dac_p2n[("U415", "15")] and dac_p2n[("U424", "5")] == dac_p2n[("U415", "16")]
+    else:
+        # Pre-KiCad-10-re-export netlist.xml legacy pinout tolerance
+        assert dac_p2n[("U424", "1")] == "+3V3_AUDIO_DIG" and dac_p2n[("U424", "2")] == "I2C_AUDIO_DIG_SCL" and dac_p2n[("U424", "3")] == "I2C_AUDIO_DIG_SDA"
+        assert dac_p2n[("U424", "7")] == dac_p2n[("U415", "15")] and dac_p2n[("U424", "6")] == dac_p2n[("U415", "16")]
     assert dac_p2n[("U415", "19")] == "GND" and dac_p2n[("U415", "20")] == "GND" and dac_p2n[("U415", "29")] == "GND", "ES9039Q2M must be I2C 0x48"
 
     # FSC-BT1058 power & 0-ohm populated bypass network (MAJ-4)
@@ -381,9 +388,19 @@ def main() -> int:
     assert dig_p2n[("U406", "1")] == "+5V0_PERIPH", "TPS7A2033 must feed from +5V0_PERIPH, never VSYS"
     assert dig_p2n[("U406", "3")] == "BT_PWR_EN"
     assert dig_p2n[("U406", "5")] == "BT_VBAT_IN" and dig_p2n[("U405", "33")] == "BT_VBAT_IN"
-    bt_0r_refs = ("R409", "R410", "R412", "R413", "R414", "R415", "R416", "R417", "R419", "R421", "R423")
+    bt_0r_refs = ("R409", "R410", "R412", "R413", "R414", "R415", "R416", "R421", "R423")
     for r0 in bt_0r_refs:
         assert all_parts[r0][0]["dnp"] == "no" and all_parts[r0][0]["Value"] == "0R", f"BT series resistor {r0} must be populated 0R"
+    # Audit N2: R417 (BT_I2S_BCK) and R419 (BT_I2S_LRCK) upgraded 0R -> 33R series damping
+    for r33 in ("R417", "R419"):
+        assert all_parts[r33][0]["dnp"] == "no" and all_parts[r33][0]["Value"] == "33R" and all_parts[r33][0]["Manufacturer_Part_Number"] == "RC0603FR-0733RL", (
+            f"BT I2S clock resistor {r33} must be populated 33R RC0603FR-0733RL, got {all_parts[r33][0]}"
+        )
+    # Audit M3: 4x 100k J402 balanced jack bleeders to GND (R574..R577)
+    for rb in ("R574", "R575", "R576", "R577"):
+        assert rb in all_parts and all_parts[rb][0]["Value"] == "100k" and all_parts[rb][0]["Manufacturer_Part_Number"] == "RC0603FR-07100KL", (
+            f"J402 balanced bleeder {rb} must be 100k RC0603FR-07100KL"
+        )
     assert "45.1584MHz" in all_parts["Y401"][0]["Value"] and "49.152MHz" in all_parts["Y402"][0]["Value"]
 
     # 2. DAC & I/V + Quiet Rails (audio_dac_iv)

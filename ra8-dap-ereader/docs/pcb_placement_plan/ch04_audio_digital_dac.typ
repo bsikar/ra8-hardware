@@ -159,7 +159,7 @@ Zone 5 enforces a *unified `GND` net* across uninterrupted `In1.Cu`, `In3.Cu`, a
 
 === Live `PCA9306DCUR` I2C Isolators (`U404`, `U424`) & `SN74CB3Q3253PWR` Crossbar (`U408`, `U409`)
 
-Wave 2 replaced legacy `TCA9517A` (`~0.5 V` B-side `V_OL` offset) with zero-offset pass-FET `PCA9306DCUR` (`VSSOP-8` `DCU0008A`, `2.3 × 2.0 mm`, `0.50 mm` pitch) at both `U404` `(96.50, 51.00)` (`+3V3_MCU <-> +3V3_AUDIO_DIG`) and `U424` `(84.50, 74.50)` (`+3V3_AUDIO_DIG <-> +3V3_DAC_AVCC`, straddling the analog boundary directly west of `U415` pins 15–16). Per `PCA9306.pdf` (`SCPS113O` p. 22 Fig. 11-1), all bias and filter passives are pulled tightly local in V2:
+Audit C1 uses active FM+ repeater `TCA9617BDCUR` at `U404` `(96.50, 51.00)` (`+3V3_MCU <-> +3V3_AUDIO_DIG`, `R556=0 Ω`, `C404=100 nF`) cascading into zero-offset pass-FET `PCA9306DCUR` (`VSSOP-8` `DCU0008A`, `2.3 × 2.0 mm`, `0.50 mm` pitch) at `U424` `(84.50, 74.50)` (`+3V3_AUDIO_DIG <-> +3V3_DAC_AVCC`, `R559=200 kΩ`, `C514=100 pF` C0G, straddling the analog boundary directly west of `U415` pins 15–16). Per `PCA9306.pdf` (`SCPS113O` p. 22 Fig. 11-1), all bias and filter passives are pulled tightly local in V2:
 - At `U404` `(96.50, 51.00)`: `200 kΩ` bias `R556` sits directly north at `(96.50, 48.20)` (`2.80 mm` c-to-c) and `100 pF` C0G filter `C404` at `(99.00, 48.00)` (`3.91 mm`), shielding the high-Z `VREF2/EN` node (`tau = 20 µs`).
 - At `U424` `(84.50, 74.50)`: `200 kΩ` bias `R559` sits at `(84.50, 71.80)` (`2.70 mm` north), `100 pF` filter `C514` at `(84.50, 77.20)` (`2.70 mm` south), and `100 nF` `VREF1` bypass `C524` at `(81.20, 74.50)` (`3.30 mm` west). Fan out `SDA`/`SCL` away from each other with zero `90°` corners and place vias directly next to power/GND pads.
 

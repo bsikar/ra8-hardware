@@ -14,7 +14,7 @@
 | **1. Display (`X-N365-NTX-EPD-0` / `ED060KHE`)** | Assumed `ED060KHE` `34/10/6`-pin FPCs & `.wbf` acquisition | Public iFixit Clara BW guides confirm **3 separate FPCs** (display, digitizer, backlight) + Carta 1300 300 PPI, **but** do not publish pin counts, `VCOM`, or LED `Vf`. E Ink `.wbf` files are NDA-gated. | Keep **`X-N365-NTX-EPD-0`** (`$104.99`, in stock) with explicit `open_for_sample_receipt` pre-PCB gate + **3-tier `.wbf` strategy** (`epdiy` open LUT bring-up → empirical tuning → E Ink/Netronix `.wbf`). |
 | **2. Rear Camera (`Pcam 5C` `OV5640`)** | Fixed-focus `Pcam 5C` + claim that RPi 15-pin pinout differs | **Two corrections:** (a) RA8P1 `VIN0` (`r_vin`) has **NO hardware Bayer ISP** (rules out bare `IMX219`/`IMX708`), making `OV5640` onboard-ISP mandatory; (b) `Pcam 5C` 15-pin FFC **IS pin-for-pin aligned** with standard RPi 15-pin CSI-2! `Pcam 5C` M12 lens has 50 cm M.O.D. (manual refocusable). | Keep **`Digilent Pcam 5C` (`410-358`, DK `1286-1191-ND`, `~$55`)** as locked DK/Mouser primary (`3.3 V`, `200 mA max`, `12 MHz` osc, `0x3C`); correct RPi pinout note; **reserve `0x0C` VCM on `IIC1_CAM`** + document `J3` pin 12 optional `DNP` `XCLK` pad for future 15-pin AF `OV5640`. |
 | **3. Bluetooth Lossless (`FSC-BT1058`)** | `FSC-BT1058` (`QCC5181`, `$13.90`) | Audited `FSC-BT1038A` (`QCC3083`, `$10.90`, advertises `LDAC` + `aptX Lossless`) and `FSC-BT1038B` (`QCC3084`, `$10.90`, no `LDAC`). Both share `13×26.9 mm` 52-pin stamp; `aptX Lossless` remains Qualcomm license-key dependent. | Keep **`FSC-BT1058` (`QCC5181`)** primary (flagship S5 Gen 2, native `LDAC` + `aptX-AD`, wider `VBAT`/`VDD_IO` margin, Class 1 `+15 dBm`); record **`FSC-BT1038A`** as pin-compat eval alt + keep `0 Ω` DNP bypass. |
-| **4A. USB-C Data Sharing (`TS3USB221` Mux)** | `TS3USB221` 1:2 HS Mux (exclusive single device) | Mux forces disconnect/re-enumeration whenever switching between `RA8P1` and `XMOS XU316`. | **UPGRADE to `Microchip USB2512B-AEZG` 2-Port USB 2.0 HS Hub** (`36-VQFN`, `$1.76–$1.89` qty-1, ~9.4k DK / ~26.8k Mouser). **Both `RA8P1` + `XU316` run simultaneously over 1 USB-C cable** (`+3V3_SYS`, `70 mA max`, `PD07` → `USB_HUB_RESET_N`). |
+| **4A. USB-C Data Sharing (`TS3USB221` Mux)** | `TS3USB221` 1:2 HS Mux (exclusive single device) | Mux forces disconnect/re-enumeration whenever switching between `RA8P1` and `XMOS XU316`. | **UPGRADE to `Microchip USB2513B-AEZG` 2-Port USB 2.0 HS Hub** (`36-VQFN`, `$1.76–$1.89` qty-1, ~9.4k DK / ~26.8k Mouser). **Both `RA8P1` + `XU316` run simultaneously over 1 USB-C cable** (`+3V3_SYS`, `70 mA max`, `PD07` → `USB_HUB_RESET_N`). |
 | **4B. Headphone Amp Stage** | `OPA1622IDRCR` cited for IEM + `±8.5/±12 V` `2.0 W/ch @ 32 Ω` desktop | **THREE BUGS CAUGHT:** (1) `OPA1622` (`+145/-130 mA` peak) caps `32 Ω` BTL at **`0.27 W/ch`**; (2) `BUF634AIDDAR` (`HSOIC-8`) & `BUF634AIDRBR` (`VSON-8`) have **`0` stock at DigiKey**; (3) `2.0 W/ch @ 32 Ω` continuous sine overheats realistic `R_theta_ca = 4.5–5.0 K/W` handheld. | **LOCK Hybrid Dual-Stage (100% DK+Mouser in stock):** **`2× OPA1622IDRCR`** (`±5 V` IEM, `10.4 mA` `Iq`, `< 1.0 µVrms`) + **`2× OPA1656IDR` + `8× BUF634AIDR` (`2×/leg` `8-SOIC`, `BW` floating)** (`±8.5/±12 V` desktop, `27.6 mA` `Iq`, `500 mA/leg`, **`1.5 W/ch @ 32 Ω`** peak/music & `400–500 mW/ch @ 300 Ω`). |
 
 ---
@@ -84,17 +84,17 @@ Because E Ink `.wbf` waveform files are NDA-controlled and not publicly distribu
 
 ## 4. USB-C Data Sharing (`USB Hub` vs. `Mux`) & Headphone Amp Stage Audit
 
-### 4.1 USB-C Data Sharing: 2-Port HS Hub (`USB2512B-AEZG`) vs. `TUSB4020BI` vs. `TS3USB221` Mux
+### 4.1 USB-C Data Sharing: 2-Port HS Hub (`USB2513B-AEZG`) vs. `TUSB4020BI` vs. `TS3USB221` Mux
 
 | Candidate | Architecture | DigiKey / Mouser Qty-1 Stock & Price | Supplies & Clock | System Verdict |
 |---|---|---|---|---|
-| **Microchip `USB2512B-AEZG`** | 2-Port USB 2.0 HS Hub (`36-VQFN`) | **DK: `$1.76–$1.89` (~9.4k stock); Mouser: `$1.76` (~26.8k stock)** | **Single `3.3 V` (`70 mA max` active, `<1 mA` suspend)**, internal `1.2 V` reg, `24 MHz` XTAL, `CFG_SEL[1:0]=00` (zero EEPROM/I2C) | **LOCKED UPGRADE:** Lets **`RA8P1 USBHS` AND `XU316` run simultaneously over 1 USB-C cable**! |
+| **Microchip `USB2513B-AEZG`** | 2-Port USB 2.0 HS Hub (`36-VQFN`) | **DK: `$1.76–$1.89` (~9.4k stock); Mouser: `$1.76` (~26.8k stock)** | **Single `3.3 V` (`70 mA max` active, `<1 mA` suspend)**, internal `1.2 V` reg, `24 MHz` XTAL, `CFG_SEL[1:0]=00` (zero EEPROM/I2C) | **LOCKED UPGRADE:** Lets **`RA8P1 USBHS` AND `XU316` run simultaneously over 1 USB-C cable**! |
 | **TI `TUSB4020BIPHPR`** | 2-Port USB 2.0 HS Hub (`48-HTQFP`) | DK: `$5.40–$6.24` (~1.3k); Mouser: `$5.09–$6.83` (~978) | Dual **`3.3 V` + `1.1 V`** rails, `24 MHz` XTAL + `1 MΩ` feedback R | Rejected — higher cost, extra `1.1 V` regulator, larger package |
 | **TI `TS3USB221ARSER`** | 1:2 USB 2.0 HS Mux (`10-UQFN`) | DK: `$0.91` (~29.2k); Mouser: ~3.3k | `3.3 V`, `<1 mA` | **RETIRED** — forces disconnect/re-enumeration when switching between DAC and MCU |
 
 - **Integration Contract (`@audit-power`, `@audit-pinmux`):**
   - Power from `+3V3_SYS` (`3.3 V`, `70 mA` max active allocation). `VBUS_DET` connected via `100 kΩ / 100 kΩ` divider from `VBUS_PROT` (`2.5–10 V` safe clamp / `3.3 V` Zener or `TPS25751` `VBUS_VALID` logic) so upstream `D+` pull-up asserts only when a USB host is attached.
-  - `USB_MUX_SEL` (`PD07/E15`) retired → reassigned to **`USB_HUB_RESET_N`** (`GPIO_OUT`, active-low reset to `USB2512B RESET_N`).
+  - `USB_MUX_SEL` (`PD07/E15`) retired → reassigned to **`USB_HUB_RESET_N`** (`GPIO_OUT`, active-low reset to `USB2513B RESET_N`).
 
 ### 4.2 Headphone Amplifier Stage Trade Study (DigiKey/Mouser Qty-1 Verified)
 

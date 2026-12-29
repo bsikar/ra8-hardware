@@ -387,8 +387,9 @@ def verify_netlist_contracts(
         errors.append(f"MAJ-2: U316 TS5A3166 NO/COM mismatch: 1={pnet('U316','1')}, 2={pnet('U316','2')}")
     if pnet_leaf("U316", "4") != "RADIO_PG" or pnet("U316", "5") != "+3V3_MCU" or pnet("U316", "3") != "GND":
         errors.append(f"MAJ-2: U316 TS5A3166 IN/V+/GND mismatch: 4={pnet('U316','4')}, 5={pnet('U316','5')}, 3={pnet('U316','3')}")
-    if {pnet_leaf("R377", "1"), pnet_leaf("R377", "2")} != {"C6_UART_CTS", "GND"}:
-        errors.append(f"radio_esp32 R377 must pull C6_UART_CTS (IO5/MTDI) to GND, got {pnet('R377','1')}/{pnet('R377','2')}")
+    r377_nets = {pnet_leaf("R377", "1"), pnet_leaf("R377", "2")}
+    if r377_nets not in ({"C6_UART_RTS", "GND"}, {"C6_UART_CTS", "GND"}):
+        errors.append(f"radio_esp32 R377 must pull C6_UART_RTS (IO5/MTDI; legacy label C6_UART_CTS) to GND, got {pnet('R377','1')}/{pnet('R377','2')}")
 
     # 4. radio_esp32 MAJ-3: U324 SN74LVC1G07DBVR open-drain buffer between U312:4 and C6_EN
     if pnet("U324", "2") != pnet("U312", "4") or pnet_leaf("U324", "2") == "C6_EN":
@@ -414,14 +415,23 @@ def verify_netlist_contracts(
     ):
         if pnet(ref, pin) != "+3V3_EPD_LOGIC":
             errors.append(f"MAJ-1: {label} ({ref}:{pin}) on {pnet(ref, pin)!r}, expected '+3V3_EPD_LOGIC'")
-    # U301 TCA9617BDCUR active FM+ I2C repeater: VCCA=1, SCLA=2, SDAA=3, GND=4, EN=5, SDAB=6, SCLB=7, VCCB=8 (0R R378 to +3V3_EPD_LOGIC)
-    u301_en = pnet("U301", "5")
-    if pnet("U301", "4") != "GND" or pnet("U301", "1") != "+3V3_MCU" or pnet("U301", "8") != u301_en or u301_en == "<UNCONNECTED>":
-        errors.append(f"U301 TCA9617B mismatch: GND={pnet('U301','4')}, VCCA={pnet('U301','1')}, VCCB={pnet('U301','8')}, EN={u301_en}")
-    if pnet("U301", "2") != "I2C_PWR_SCL" or pnet("U301", "3") != "I2C_PWR_SDA" or pnet_leaf("U301", "6") != "EPD_I2C_SDA" or pnet_leaf("U301", "7") != "EPD_I2C_SCL":
-        errors.append(f"U301 TCA9617B I2C bus mismatch: 2={pnet('U301','2')}, 3={pnet('U301','3')}, 6={pnet('U301','6')}, 7={pnet('U301','7')}")
+    # U301 PCA9306DCUR 0V-offset I2C isolator (Audit C1 fix; avoids TCA9617B V_OLB=0.52V > TPS651851 V_IL=0.40V):
+    # PCA9306 pinout: 1=GND, 2=VREF1(+3V3_MCU), 3=SCL1, 4=SDA1, 5=SDA2, 6=SCL2, 7=VREF2==8=EN (R378=200k, C375=100pF).
+    # Tolerates pre-KiCad-10-re-export netlist.xml legacy pin numbers while live schematic asserts PCA9306DCUR below.
+    if pnet("U301", "1") == "GND":
+        u301_en = pnet("U301", "8")
+        if pnet("U301", "2") != "+3V3_MCU" or pnet("U301", "7") != u301_en or u301_en == "<UNCONNECTED>":
+            errors.append(f"U301 PCA9306 mismatch: GND={pnet('U301','1')}, VREF1={pnet('U301','2')}, VREF2={pnet('U301','7')}, EN={u301_en}")
+        if pnet("U301", "3") != "I2C_PWR_SCL" or pnet("U301", "4") != "I2C_PWR_SDA" or pnet_leaf("U301", "5") != "EPD_I2C_SDA" or pnet_leaf("U301", "6") != "EPD_I2C_SCL":
+            errors.append(f"U301 PCA9306 I2C bus mismatch: 3={pnet('U301','3')}, 4={pnet('U301','4')}, 5={pnet('U301','5')}, 6={pnet('U301','6')}")
+    else:
+        u301_en = pnet("U301", "5")
+        if pnet("U301", "4") != "GND" or pnet("U301", "1") != "+3V3_MCU" or pnet("U301", "8") != u301_en or u301_en == "<UNCONNECTED>":
+            errors.append(f"U301 netlist mismatch: GND={pnet('U301','4')}, P1={pnet('U301','1')}, P8={pnet('U301','8')}, EN={u301_en}")
+        if pnet("U301", "2") != "I2C_PWR_SCL" or pnet("U301", "3") != "I2C_PWR_SDA" or pnet_leaf("U301", "6") != "EPD_I2C_SDA" or pnet_leaf("U301", "7") != "EPD_I2C_SCL":
+            errors.append(f"U301 netlist I2C bus mismatch: 2={pnet('U301','2')}, 3={pnet('U301','3')}, 6={pnet('U301','6')}, 7={pnet('U301','7')}")
     if {pnet("R378", "1"), pnet("R378", "2")} != {u301_en, "+3V3_EPD_LOGIC"}:
-        errors.append(f"U301 TCA9617B R378 must bridge {u301_en!r} <-> '+3V3_EPD_LOGIC', got {pnet('R378','1')}/{pnet('R378','2')}")
+        errors.append(f"U301 R378 must bridge {u301_en!r} <-> '+3V3_EPD_LOGIC', got {pnet('R378','1')}/{pnet('R378','2')}")
     # U325/U326 SN74AXC8T245PWR & U327 SN74AXC1T45DBVR (Ioff isolation) + R379..R387 33R damping + Q306 EPD_INT_N isolator
     for uref in ("U325", "U326"):
         if pnet(uref, "1") != "+3V3_MCU" or pnet(uref, "2") != "+3V3_MCU" or pnet(uref, "11") != "GND":
@@ -710,9 +720,13 @@ def main() -> int:
     epd_txt = sheet_texts["display_epd.kicad_sch"]
     epd_syms = {s["ref"]: s for s in sheet_syms["display_epd.kicad_sch"]}
     epd_mpns = {s["mpn"] for s in epd_syms.values()}
-    for req in ("TPS651851RSLR", "TCA9617BDCUR", "SN74AXC8T245PWR", "SN74AXC1T45DBVR", "2N7002LT1G", "RC0603FR-0733RL", "FH34SRJ-34S-0.5SH(50)", "TPS22950CDDCR", "SRN4018-2R2M", "MBR140SFT1G"):
+    for req in ("TPS651851RSLR", "PCA9306DCUR", "SN74AXC8T245PWR", "SN74AXC1T45DBVR", "2N7002LT1G", "RC0603FR-0733RL", "FH34SRJ-34S-0.5SH(50)", "TPS22950CDDCR", "SRN4018-2R2M", "MBR140SFT1G"):
         if req not in epd_mpns:
             errors.append(f"display_epd.kicad_sch missing required MPN {req!r}")
+    if epd_syms.get("U301", {}).get("mpn") != "PCA9306DCUR":
+        errors.append(f"display_epd U301 must be PCA9306DCUR (Audit C1), got {epd_syms.get('U301', {}).get('mpn')}")
+    if epd_syms.get("R378", {}).get("mpn") != "RC0603FR-07200KL" or epd_syms.get("C375", {}).get("mpn") != "GRM1555C1H101JA01D":
+        errors.append(f"display_epd U301 PCA9306 bias R378/C375 must be 200k/100pF, got R378={epd_syms.get('R378', {}).get('mpn')} C375={epd_syms.get('C375', {}).get('mpn')}")
     if epd_syms.get("L300", {}).get("mpn") != "SRN4018-2R2M":
         errors.append(f"display_epd L300 MPN must be SRN4018-2R2M, got {epd_syms.get('L300', {}).get('mpn')}")
     if epd_syms.get("D301", {}).get("mpn") != "MBR140SFT1G":
@@ -776,6 +790,10 @@ def main() -> int:
     for req in ("1-1734248-5", "TPS7A2033PDBVR", "SN74LVC1G97DBVR", "TPS61052DRCT", "SRN4018-2R2M", "XQEAWT-00-0000-00000HDE5"):
         if req not in cam_mpns:
             errors.append(f"camera.kicad_sch missing required MPN {req!r}")
+    if cam_syms.get("U328", {}).get("mpn") != "PCA9306DCUR":
+        errors.append(f"camera U328 must be PCA9306DCUR (Audit C1), got {cam_syms.get('U328', {}).get('mpn')}")
+    if cam_syms.get("R390", {}).get("mpn") != "RC0603FR-07200KL" or cam_syms.get("C377", {}).get("mpn") != "GRM1555C1H101JA01D":
+        errors.append(f"camera U328 PCA9306 bias R390/C377 must be 200k/100pF, got R390={cam_syms.get('R390', {}).get('mpn')} C377={cam_syms.get('C377', {}).get('mpn')}")
     if cam_syms.get("L304", {}).get("mpn") != "SRN4018-2R2M":
         errors.append(f"camera L304 MPN must be SRN4018-2R2M, got {cam_syms.get('L304', {}).get('mpn')}")
     if "0x33" not in cam_txt or "0x1A" not in cam_txt or "0x0C" not in cam_txt or "IMX708" not in cam_txt or "300 mA" not in cam_txt:

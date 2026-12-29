@@ -12,14 +12,18 @@ with index.json.
 Usage:
     python sim/run_all.py              # Run all 14 registered benches + export 300-DPI plots
     python sim/run_all.py --no-plots   # Run benches only (skip PNG rendering)
-    python sim/run_all.py --list       # List registered test names
+    python sim/run_all.py --list           # List registered test names
+    python sim/run_all.py --check-parity   # Verify SPICE R/C/L values match KiCad netlist/schematics (no ngspice needed)
     python sim/run_all.py lc_filter    # Run specific test(s)
 """
 
 from __future__ import annotations
 
 import argparse
+import ast
 import json
+import math
+import xml.etree.ElementTree as ET
 import os
 import re
 import shutil
@@ -1248,17 +1252,278 @@ def export_ieee_plots(results: dict[str, object]) -> dict[str, object]:
     return index_payload
 
 
+
+# =============================================================================
+# Netlist-to-SPICE Passive Value Parity Gate (pure Python; runs without ngspice)
+# =============================================================================
+_SPICE_MULTIPLIERS: dict[str, float] = {
+    "f": 1e-15,
+    "p": 1e-12,
+    "n": 1e-9,
+    "u": 1e-6,
+    "m": 1e-3,
+    "k": 1e3,
+    "meg": 1e6,
+    "g": 1e9,
+}
+
+_SYNTHETIC_SMOKE_FUNCS = {
+    "test_lc_power_filter_smoke",
+    "test_rc_inrush_smoke",
+}
+
+_SPICE_PASSIVE_RE = re.compile(
+    r"^\s*([RCL]\d+[A-Z]?)(?:_[A-Z])?\s+\S+\s+\S+\s+([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?\d+)?[a-zA-Z]*)\b"
+)
+
+
+def parse_eng_value(raw: str, *, spice: bool = False) -> float | None:
+    """Parse an R/C/L engineering value from SPICE or KiCad netlist/schematic text."""
+    s = raw.strip()
+    if not s:
+        return None
+    # Take first token before whitespace or voltage/rating slash (e.g. "4.7uF/50V", "32.4k 1%")
+    tok = re.split(r"[\s/]+", s)[0]
+    tok = tok.replace("µ", "u").replace("Ω", "").replace("ohm", "").replace("OHM", "")
+    # Strip trailing electrical unit letters (F, H, R) when preceded by digit or SI prefix
+    m = re.fullmatch(r"([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?\d+)?)(meg|Meg|MEG|[fpnuUmMkKgG])?(?:[FfHhRr])?", tok)
+    if not m:
+        return None
+    num = float(m.group(1))
+    prefix = m.group(2) or ""
+    if not prefix:
+        return num
+    if spice:
+        mult = _SPICE_MULTIPLIERS.get(prefix.lower())
+    else:
+        # In KiCad values, uppercase "M" is mega (1e6), lowercase "m" is milli (1e-3)
+        if prefix == "M":
+            mult = 1e6
+        elif prefix == "m":
+            mult = 1e-3
+        else:
+            mult = _SPICE_MULTIPLIERS.get(prefix.lower())
+    return num * mult if mult is not None else None
+
+
+def load_netlist_values(netlist_path: Path | None = None) -> dict[str, str]:
+    """Load RefDes -> Value mapping from exported KiCad XML netlist."""
+    path = netlist_path or (REPO_ROOT / "exports" / "ra8-dap-ereader_rev1_netlist.xml")
+    tree = ET.parse(path)
+    out: dict[str, str] = {}
+    for comp in tree.getroot().findall(".//components/comp"):
+        ref = comp.attrib.get("ref", "").strip()
+        val = (comp.findtext("value") or "").strip()
+        if ref:
+            out[ref] = val
+    return out
+
+
+def load_schematic_values(repo_root: Path | None = None) -> dict[str, str]:
+    """Load RefDes -> Value mapping directly from live *.kicad_sch files."""
+    root = repo_root or REPO_ROOT
+    out: dict[str, str] = {}
+    for sch in sorted(root.glob("*.kicad_sch")):
+        sch_txt = sch.read_text(encoding="utf-8")
+        # Strip embedded lib_symbols block
+        lib_start = sch_txt.find("\t(lib_symbols")
+        if lib_start >= 0:
+            depth = 0
+            lib_end = lib_start
+            for i in range(lib_start, len(sch_txt)):
+                if sch_txt[i] == "(":
+                    depth += 1
+                elif sch_txt[i] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        lib_end = i + 1
+                        break
+            body = sch_txt[:lib_start] + sch_txt[lib_end:]
+        else:
+            body = sch_txt
+        idx = 0
+        for m_sym in re.finditer(r'(?:^|\n)\t\(symbol(?=\s)', body):
+            pos = m_sym.start() + (1 if body[m_sym.start()] == "\n" else 0)
+            if pos < idx:
+                continue
+            depth = 0
+            end = pos
+            for i in range(pos, len(body)):
+                if body[i] == "(":
+                    depth += 1
+                elif body[i] == ")":
+                    depth -= 1
+                    if depth == 0:
+                        end = i + 1
+                        break
+            blk = body[pos:end]
+            idx = end
+            ref_m = re.search(r'\(property "Reference" "([^"]+)"', blk)
+            val_m = re.search(r'\(property "Value" "([^"]*)"', blk)
+            if ref_m and val_m:
+                ref = ref_m.group(1).strip()
+                if not ref.startswith(("#PWR", "#FLG")):
+                    out[ref] = val_m.group(1).strip()
+    return out
+
+
+def extract_spice_passives(sim_dir: Path | None = None) -> list[dict[str, str]]:
+    """Extract board-level R/C/L instances from SPICE netlist strings across sim/*.py."""
+    sdir = sim_dir or SIM
+    found: list[dict[str, str]] = []
+    for py_path in sorted(sdir.glob("*.py")):
+        tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.FunctionDef):
+                continue
+            if node.name in _SYNTHETIC_SMOKE_FUNCS:
+                continue
+            for sub in ast.walk(node):
+                if not (isinstance(sub, ast.Constant) and isinstance(sub.value, str)):
+                    continue
+                sval = sub.value
+                if ".control" not in sval and ".end" not in sval:
+                    continue
+                in_subckt = False
+                for raw_line in sval.splitlines():
+                    line = raw_line.strip()
+                    low = line.lower()
+                    if not line or line.startswith("*"):
+                        continue
+                    if low.startswith(".subckt"):
+                        in_subckt = True
+                        continue
+                    if low.startswith(".ends"):
+                        in_subckt = False
+                        continue
+                    if in_subckt or line.startswith("."):
+                        continue
+                    m = _SPICE_PASSIVE_RE.match(line)
+                    if not m:
+                        continue
+                    ref, raw_val = m.group(1), m.group(2)
+                    found.append(
+                        {
+                            "file": py_path.name,
+                            "function": node.name,
+                            "ref": ref,
+                            "spice_raw": raw_val,
+                        }
+                    )
+    return found
+
+
+def check_netlist_spice_parity(
+    source: str = "netlist",
+    rel_tol: float = 1e-3,
+) -> dict[str, object]:
+    """Compare every board passive R/C/L in sim/*.py against KiCad netlist.xml and/or *.kicad_sch.
+
+    Raises no exception; returns a structured report with ``pass``, ``checked``,
+    ``mismatches``, and ``missing_refs``.
+    """
+    if source == "netlist":
+        board_vals = load_netlist_values()
+    elif source == "schematic":
+        board_vals = load_schematic_values()
+    elif source == "both":
+        board_vals = load_netlist_values()
+        board_vals.update(load_schematic_values())
+    else:
+        raise ValueError(f"Unsupported parity source: {source!r}")
+
+    entries = extract_spice_passives()
+    mismatches: list[dict[str, object]] = []
+    missing_refs: list[dict[str, str]] = []
+    checked = 0
+    seen: set[tuple[str, str, str, str]] = set()
+
+    for ent in entries:
+        key = (ent["file"], ent["function"], ent["ref"], ent["spice_raw"])
+        if key in seen:
+            continue
+        seen.add(key)
+        ref = ent["ref"]
+        spice_raw = ent["spice_raw"]
+        if ref not in board_vals:
+            missing_refs.append(ent)
+            continue
+        board_raw = board_vals[ref]
+        sv = parse_eng_value(spice_raw, spice=True)
+        bv = parse_eng_value(board_raw, spice=False)
+        checked += 1
+        if sv is None or bv is None:
+            mismatches.append(
+                {
+                    **ent,
+                    "board_raw": board_raw,
+                    "reason": f"unparseable value (spice={sv}, board={bv})",
+                }
+            )
+            continue
+        if not math.isclose(sv, bv, rel_tol=rel_tol, abs_tol=1e-18):
+            mismatches.append(
+                {
+                    **ent,
+                    "spice_val": sv,
+                    "board_raw": board_raw,
+                    "board_val": bv,
+                }
+            )
+
+    return {
+        "pass": (len(mismatches) == 0 and len(missing_refs) == 0),
+        "source": source,
+        "checked": checked,
+        "mismatch_count": len(mismatches),
+        "missing_count": len(missing_refs),
+        "mismatches": mismatches,
+        "missing_refs": missing_refs,
+    }
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tests", nargs="*", help="Optional subset of test names to run")
     parser.add_argument("--list", action="store_true", help="List registered tests and exit")
     parser.add_argument("--no-plots", action="store_true", help="Skip 300-DPI PNG plot export")
+    parser.add_argument(
+        "--check-parity",
+        action="store_true",
+        help="Run pure-Python netlist-to-SPICE passive value parity check and exit (no ngspice required)",
+    )
+    parser.add_argument(
+        "--parity-source",
+        choices=("netlist", "schematic", "both"),
+        default="netlist",
+        help="Board value source for netlist-to-SPICE parity check (default: netlist)",
+    )
+    parser.add_argument(
+        "--skip-parity",
+        action="store_true",
+        help="Skip netlist-to-SPICE value parity preflight check before running SPICE tests",
+    )
     args = parser.parse_args(argv)
 
     if args.list:
         for name in TESTS:
             print(name)
         return 0
+
+    if args.check_parity or not args.skip_parity:
+        parity = check_netlist_spice_parity(source=args.parity_source)
+        if args.check_parity:
+            print(json.dumps(parity, indent=2))
+            return 0 if parity["pass"] else 1
+        if not parity["pass"]:
+            print(
+                f"ERROR: Netlist-to-SPICE value parity failed ({parity['mismatch_count']} mismatches, "
+                f"{parity['missing_count']} missing refs):",
+                file=sys.stderr,
+            )
+            print(json.dumps(parity, indent=2), file=sys.stderr)
+            return 1
+        print(f"PARITY PASS: {parity['checked']} SPICE passive values match {args.parity_source}")
 
     selected = args.tests or list(TESTS.keys())
     unknown = [t for t in selected if t not in TESTS]
