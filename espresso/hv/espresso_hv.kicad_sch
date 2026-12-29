@@ -1,0 +1,121 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "290cc75e-bc3c-5c39-9665-179c7fa5f8b1")
+	(paper "A3")
+	(title_block
+		(title "RA8 Espresso HV Mains Board - Index")
+		(date "2026-12-29")
+		(rev "0.1")
+		(company "ra8-hardware (RA8FW-2089)")
+	)
+	(lib_symbols
+	)
+	(text "RA8 ESPRESSO HV MAINS & SENSOR BOARD — REV 0.1 (RA8FW-2089)" (exclude_from_sim no) (at 25.4 22.86 0) (effects (font (size 2.8 2.8) (bold yes)) (justify left)) (uuid "10649d4f-12b5-506c-a356-f07d88b30b09"))
+	(text "Target: Gaggia Classic E24 (SIN035R) 120VAC / 60Hz / 1350W | RefDes 200-299 | 2-Layer 2oz Cu | IEC 60335-2-15 PD3 (>=8.0mm creepage, >=6.0mm clearance, >=2.0mm milled slot) | purchasing_authorized: false" (exclude_from_sim no) (at 25.4 30.48 0) (effects (font (size 1.4 1.4)) (justify left)) (uuid "86b377ae-e5f7-5d67-8738-d2256c5c449b"))
+	(sheet
+		(at 25.4 50.8)
+		(size 106.68 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.254) (type solid))
+		(fill (color 245 248 252 1.0))
+		(uuid "3361833b-6cae-5e57-af7b-f0f6a2f23c10")
+		(property "Sheetname" "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU" (at 25.4 49.3 0) (effects (font (size 1.3 1.3) (bold yes)) (justify left)))
+		(property "Sheetfile" "hv_01_mains_psu.kicad_sch" (at 25.4 88.3 0) (effects (font (size 1.2 1.2)) (justify left)))
+		(instances
+			(project "espresso_hv"
+				(path "/290cc75e-bc3c-5c39-9665-179c7fa5f8b1"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 147.32 50.8)
+		(size 106.68 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.254) (type solid))
+		(fill (color 245 248 252 1.0))
+		(uuid "7f37cbf2-cd03-5486-9d8a-9928208522b9")
+		(property "Sheetname" "02. H11AA1M 120V/60Hz Zero-Cross Detector" (at 147.32 49.3 0) (effects (font (size 1.3 1.3) (bold yes)) (justify left)))
+		(property "Sheetfile" "hv_02_zerocross.kicad_sch" (at 147.32 88.3 0) (effects (font (size 1.2 1.2)) (justify left)))
+		(instances
+			(project "espresso_hv"
+				(path "/290cc75e-bc3c-5c39-9665-179c7fa5f8b1"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 269.24 50.8)
+		(size 106.68 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.254) (type solid))
+		(fill (color 245 248 252 1.0))
+		(uuid "abb6f050-d51a-5ee0-b1ea-6ddc7a966af0")
+		(property "Sheetname" "03. Safety Relay, Omron SSR & Load Triacs" (at 269.24 49.3 0) (effects (font (size 1.3 1.3) (bold yes)) (justify left)))
+		(property "Sheetfile" "hv_03_ac_switching.kicad_sch" (at 269.24 88.3 0) (effects (font (size 1.2 1.2)) (justify left)))
+		(instances
+			(project "espresso_hv"
+				(path "/290cc75e-bc3c-5c39-9665-179c7fa5f8b1"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 25.4 101.6)
+		(size 106.68 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.254) (type solid))
+		(fill (color 245 248 252 1.0))
+		(uuid "ba71652e-ae16-5817-80fc-683ce8a0ffe6")
+		(property "Sheetname" "04. TPS3823 Watchdog, HV_EN & BLDC Header" (at 25.4 100.1 0) (effects (font (size 1.3 1.3) (bold yes)) (justify left)))
+		(property "Sheetfile" "hv_04_safety_interlock.kicad_sch" (at 25.4 139.1 0) (effects (font (size 1.2 1.2)) (justify left)))
+		(instances
+			(project "espresso_hv"
+				(path "/290cc75e-bc3c-5c39-9665-179c7fa5f8b1"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 147.32 101.6)
+		(size 106.68 35.56)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(stroke (width 0.254) (type solid))
+		(fill (color 245 248 252 1.0))
+		(uuid "cea3d52b-c166-5105-a8e9-f8a933859039")
+		(property "Sheetname" "05. SELV Sensors, Switches & HV-UI Harness" (at 147.32 100.1 0) (effects (font (size 1.3 1.3) (bold yes)) (justify left)))
+		(property "Sheetfile" "hv_05_selv_sensors_harness.kicad_sch" (at 147.32 139.1 0) (effects (font (size 1.2 1.2)) (justify left)))
+		(instances
+			(project "espresso_hv"
+				(path "/290cc75e-bc3c-5c39-9665-179c7fa5f8b1"
+					(page "6")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/" (page "1"))
+	)
+	(embedded_fonts no)
+)
