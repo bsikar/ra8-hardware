@@ -2,14 +2,14 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\agy-espresso-hw\\hw-specs-sim\\espresso\\hv\\espresso_hv.kicad_sch")
-		(date "2026-12-29T11:50:49")
+		(date "2026-12-29T13:51:45")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
 			(name "/")
 			(tstamps "/")
 			(title_block
-				(title "RA8 Espresso HV Mains & Sensor Board - Schematic Index")
+				(title "RA8 Espresso HV Mains Board - Index")
 				(company "ra8-hardware (RA8FW-2089)")
 				(rev "0.1")
 				(date "2026-12-29")
@@ -54,10 +54,10 @@
 		)
 		(sheet
 			(number "2")
-			(name "/01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU/")
+			(name "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
 			(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
 			(title_block
-				(title "01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU")
+				(title "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
 				(company "ra8-hardware (RA8FW-2089)")
 				(rev "0.1")
 				(date "2026-12-29")
@@ -102,10 +102,10 @@
 		)
 		(sheet
 			(number "3")
-			(name "/02. H11AA1M 120V/60Hz AC Zero-Cross Detector (2x 33k 1W)/")
+			(name "/02. H11AA1M 120V/60Hz Zero-Cross Detector/")
 			(tstamps "/7f37cbf2-cd03-5486-9d8a-9928208522b9/")
 			(title_block
-				(title "02. H11AA1M 120V/60Hz AC Zero-Cross Detector (2x 33k 1W)")
+				(title "02. H11AA1M 120V/60Hz Zero-Cross Detector")
 				(company "ra8-hardware (RA8FW-2089)")
 				(rev "0.1")
 				(date "2026-12-29")
@@ -150,10 +150,10 @@
 		)
 		(sheet
 			(number "4")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/")
 			(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			(title_block
-				(title "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(title "03. Safety Relay, Omron SSR & Load Triacs")
 				(company "ra8-hardware (RA8FW-2089)")
 				(rev "0.1")
 				(date "2026-12-29")
@@ -198,10 +198,10 @@
 		)
 		(sheet
 			(number "5")
-			(name "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+			(name "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 			(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			(title_block
-				(title "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(title "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 				(company "ra8-hardware (RA8FW-2089)")
 				(rev "0.1")
 				(date "2026-12-29")
@@ -246,10 +246,10 @@
 		)
 		(sheet
 			(number "6")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/")
 			(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			(title_block
-				(title "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(title "05. SELV Sensors, Switches & HV-UI Harness")
 				(company "ra8-hardware (RA8FW-2089)")
 				(rev "0.1")
 				(date "2026-12-29")
@@ -296,7 +296,7 @@
 	(components
 		(comp
 			(ref "C200")
-			(value "100uF 16V Low-ESR")
+			(value "100uF 16V")
 			(footprint "Capacitor_SMD:CP_Elec_6.3x5.4")
 			(fields
 				(field
@@ -327,17 +327,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_01_mains_psu.kicad_sch")
 			)
 			(sheetpath
-				(names "/01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU/")
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
 				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
 			)
-			(tstamps "86e880e4-75f0-5d3c-a328-f038f3719952")
+			(tstamps "2c6f3d1f-1751-5272-8716-26f4cde3842c")
 			(units
 				(unit
 					(name "A")
@@ -354,7 +354,7 @@
 		)
 		(comp
 			(ref "C201")
-			(value "100nF 25V X7R")
+			(value "100nF 25V")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
@@ -385,17 +385,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_01_mains_psu.kicad_sch")
 			)
 			(sheetpath
-				(names "/01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU/")
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
 				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
 			)
-			(tstamps "5c9a337e-9f72-53d0-adbe-616765d37043")
+			(tstamps "2f87dd99-9dfb-5ff3-b3b8-5f15d1580b8e")
 			(units
 				(unit
 					(name "A")
@@ -443,17 +443,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_01_mains_psu.kicad_sch")
 			)
 			(sheetpath
-				(names "/01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU/")
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
 				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
 			)
-			(tstamps "fd52a9f8-35c7-5ef1-acc7-fd75708d85e6")
+			(tstamps "21649d7b-9aea-54ec-898e-de7445f67aec")
 			(units
 				(unit
 					(name "A")
@@ -470,7 +470,7 @@
 		)
 		(comp
 			(ref "J200")
-			(value "AC_INLET_120V_15A")
+			(value "AC_INLET_120V")
 			(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal")
 			(fields
 				(field
@@ -501,17 +501,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_01_mains_psu.kicad_sch")
 			)
 			(sheetpath
-				(names "/01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU/")
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
 				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
 			)
-			(tstamps "3bf62ed5-727c-5aee-900d-b871a4d9668c")
+			(tstamps "29167546-6d3c-51b7-82f8-91d1e30ed8ed")
 			(units
 				(unit
 					(name "A")
@@ -562,17 +562,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_01_mains_psu.kicad_sch")
 			)
 			(sheetpath
-				(names "/01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU/")
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
 				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
 			)
-			(tstamps "b5489a58-fcdb-5b33-8d32-4c1b89bc6287")
+			(tstamps "8ba6d57c-2d1f-5377-af32-fceb6e342539")
 			(units
 				(unit
 					(name "A")
@@ -589,7 +589,7 @@
 		)
 		(comp
 			(ref "PS200")
-			(value "LD15-23B05R2 5V 3A SELV")
+			(value "LD15-23B05R2 5V 3A")
 			(footprint "Espresso_HV:Mornsun_LD15-23B05R2")
 			(fields
 				(field
@@ -620,17 +620,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_01_mains_psu.kicad_sch")
 			)
 			(sheetpath
-				(names "/01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU/")
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
 				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
 			)
-			(tstamps "2319e3dd-5092-5e6c-a4a2-1456cb75c4ec")
+			(tstamps "95a5b730-46ff-5caf-8065-f73b03fcbc6b")
 			(units
 				(unit
 					(name "A")
@@ -653,7 +653,7 @@
 		)
 		(comp
 			(ref "RV200")
-			(value "V150LA20AP 150Vrms")
+			(value "V150LA20AP")
 			(footprint "Varistor:RV_Disc_D12mm_W4.5mm_P7.5mm")
 			(fields
 				(field
@@ -684,17 +684,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_01_mains_psu.kicad_sch")
 			)
 			(sheetpath
-				(names "/01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU/")
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
 				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
 			)
-			(tstamps "c48fe0e0-e387-5d7d-b4ba-9117e9f08c7c")
+			(tstamps "3f68bcb3-a5da-5c18-ae3a-06f54ea43993")
 			(units
 				(unit
 					(name "A")
@@ -742,17 +742,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "02. H11AA1M 120V/60Hz AC Zero-Cross Detector (2x 33k 1W)")
+				(value "02. H11AA1M 120V/60Hz Zero-Cross Detector")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_02_zerocross.kicad_sch")
 			)
 			(sheetpath
-				(names "/02. H11AA1M 120V/60Hz AC Zero-Cross Detector (2x 33k 1W)/")
+				(names "/02. H11AA1M 120V/60Hz Zero-Cross Detector/")
 				(tstamps "/7f37cbf2-cd03-5486-9d8a-9928208522b9/")
 			)
-			(tstamps "aa9f8819-8d5f-5f77-a161-58e1ed3ce009")
+			(tstamps "df97ed6d-1a54-5af9-81ae-a1d4dac2fd8b")
 			(units
 				(unit
 					(name "A")
@@ -800,17 +800,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "02. H11AA1M 120V/60Hz AC Zero-Cross Detector (2x 33k 1W)")
+				(value "02. H11AA1M 120V/60Hz Zero-Cross Detector")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_02_zerocross.kicad_sch")
 			)
 			(sheetpath
-				(names "/02. H11AA1M 120V/60Hz AC Zero-Cross Detector (2x 33k 1W)/")
+				(names "/02. H11AA1M 120V/60Hz Zero-Cross Detector/")
 				(tstamps "/7f37cbf2-cd03-5486-9d8a-9928208522b9/")
 			)
-			(tstamps "a8877894-0309-5508-9fcd-9d24c34ee8cc")
+			(tstamps "d26f2daa-fa0c-530e-bc96-147e1131300f")
 			(units
 				(unit
 					(name "A")
@@ -858,17 +858,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "02. H11AA1M 120V/60Hz AC Zero-Cross Detector (2x 33k 1W)")
+				(value "02. H11AA1M 120V/60Hz Zero-Cross Detector")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_02_zerocross.kicad_sch")
 			)
 			(sheetpath
-				(names "/02. H11AA1M 120V/60Hz AC Zero-Cross Detector (2x 33k 1W)/")
+				(names "/02. H11AA1M 120V/60Hz Zero-Cross Detector/")
 				(tstamps "/7f37cbf2-cd03-5486-9d8a-9928208522b9/")
 			)
-			(tstamps "f706114b-66e3-5f80-883e-3751ea0ed23c")
+			(tstamps "3e20bf05-59dc-562f-935f-ee79b017c780")
 			(units
 				(unit
 					(name "A")
@@ -916,17 +916,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "02. H11AA1M 120V/60Hz AC Zero-Cross Detector (2x 33k 1W)")
+				(value "02. H11AA1M 120V/60Hz Zero-Cross Detector")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_02_zerocross.kicad_sch")
 			)
 			(sheetpath
-				(names "/02. H11AA1M 120V/60Hz AC Zero-Cross Detector (2x 33k 1W)/")
+				(names "/02. H11AA1M 120V/60Hz Zero-Cross Detector/")
 				(tstamps "/7f37cbf2-cd03-5486-9d8a-9928208522b9/")
 			)
-			(tstamps "6496e1e8-7f1d-5570-9f84-5f3d492bc93c")
+			(tstamps "2904a9fd-8c02-545e-abd2-53173e2ab87d")
 			(units
 				(unit
 					(name "A")
@@ -974,17 +974,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "02. H11AA1M 120V/60Hz AC Zero-Cross Detector (2x 33k 1W)")
+				(value "02. H11AA1M 120V/60Hz Zero-Cross Detector")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_02_zerocross.kicad_sch")
 			)
 			(sheetpath
-				(names "/02. H11AA1M 120V/60Hz AC Zero-Cross Detector (2x 33k 1W)/")
+				(names "/02. H11AA1M 120V/60Hz Zero-Cross Detector/")
 				(tstamps "/7f37cbf2-cd03-5486-9d8a-9928208522b9/")
 			)
-			(tstamps "92e0913e-3782-5cab-bdda-3b96bc1aceef")
+			(tstamps "9a20a647-9444-58e0-9921-1dd631722bde")
 			(units
 				(unit
 					(name "A")
@@ -1007,7 +1007,7 @@
 		)
 		(comp
 			(ref "C203")
-			(value "100nF 305VAC X2")
+			(value "100nF X2")
 			(footprint "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3")
 			(fields
 				(field
@@ -1038,17 +1038,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "371c3dac-863c-56e5-8de1-c6f56b22341d")
+			(tstamps "734a09f3-f37b-5503-a4e5-ab5d0eccc0d8")
 			(units
 				(unit
 					(name "A")
@@ -1065,7 +1065,7 @@
 		)
 		(comp
 			(ref "C204")
-			(value "100nF 305VAC X2")
+			(value "100nF X2")
 			(footprint "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3")
 			(fields
 				(field
@@ -1096,14 +1096,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
 			(tstamps "0750e4ca-ac49-5ead-9bd2-915c8f32ddcc")
@@ -1123,7 +1123,7 @@
 		)
 		(comp
 			(ref "D200")
-			(value "1N4148W Flyback")
+			(value "1N4148W")
 			(footprint "Diode_SMD:D_SOD-123")
 			(fields
 				(field
@@ -1154,17 +1154,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "ee63accb-22c4-5980-a95d-8738b8e5c968")
+			(tstamps "9370c74c-66bd-5051-a73d-45029d4e0216")
 			(units
 				(unit
 					(name "A")
@@ -1212,17 +1212,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "2f645d5f-5d83-572e-bb92-177a694efded")
+			(tstamps "28e714ff-3dc2-5ff0-988b-aacf24438cbf")
 			(units
 				(unit
 					(name "A")
@@ -1270,17 +1270,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "2ef69410-cff1-5242-88bc-fecf6220e3be")
+			(tstamps "0ddfbbd1-59d0-51dd-86cd-25dd8661de61")
 			(units
 				(unit
 					(name "A")
@@ -1328,14 +1328,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
 			(tstamps "7953e2b8-4409-58ce-a5d6-bd3c40972cd0")
@@ -1386,17 +1386,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "e0b5ad8b-f6e8-5a5b-bae9-e3336bd991fb")
+			(tstamps "d12f0d64-409e-5254-97e9-6137d5863e47")
 			(units
 				(unit
 					(name "A")
@@ -1413,7 +1413,7 @@
 		)
 		(comp
 			(ref "K200")
-			(value "G2RL-1A-E DC5 16A")
+			(value "G2RL-1A-E DC5")
 			(footprint "Relay_THT:Relay_SPST_Omron_G2RL-1A-E")
 			(fields
 				(field
@@ -1444,17 +1444,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "0d27a27b-6965-597e-9560-fdac1f84328b")
+			(tstamps "9de1fec3-dc0e-5976-8dfe-465e43b702bf")
 			(units
 				(unit
 					(name "A")
@@ -1508,17 +1508,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "1642d616-a530-5648-9fd0-de0e07e5174f")
+			(tstamps "5d74a5ff-246f-54d6-8429-f623309daca7")
 			(units
 				(unit
 					(name "A")
@@ -1569,14 +1569,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
 			(tstamps "19bdb0c7-8020-562f-8d01-97137caa7055")
@@ -1630,17 +1630,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "90554d88-98f4-5360-b762-73754b950664")
+			(tstamps "675fcb6f-73ec-5e50-a931-a2b500a0dbd7")
 			(units
 				(unit
 					(name "A")
@@ -1691,17 +1691,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "08e1f752-a311-59d5-940a-e33b35bf60bb")
+			(tstamps "1fab52d8-8a12-5560-b71a-11cc05524d6e")
 			(units
 				(unit
 					(name "A")
@@ -1752,17 +1752,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "6aaf124c-9ddb-54a3-8aab-46d3d129c94b")
+			(tstamps "43844d71-bb5b-5c45-9e53-c05b74286060")
 			(units
 				(unit
 					(name "A")
@@ -1813,14 +1813,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
 			(tstamps "1bc45fec-2c32-5680-9179-a56ccf0cb248")
@@ -1874,17 +1874,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "2f316934-293f-5290-a609-52bdccf7a2ca")
+			(tstamps "825be7ad-1ec0-52a9-aa9a-9f38d38e2c85")
 			(units
 				(unit
 					(name "A")
@@ -1932,17 +1932,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "3be8cabc-9cb8-52ae-8afc-a121e9b41b29")
+			(tstamps "72ce1aee-5fd8-53d6-b88f-aa748840f52a")
 			(units
 				(unit
 					(name "A")
@@ -1990,17 +1990,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "af3d217e-7d88-5bd2-8b3d-46ff19f13554")
+			(tstamps "0f5663cf-c529-50c0-bb3e-f4a88ff8f695")
 			(units
 				(unit
 					(name "A")
@@ -2048,14 +2048,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
 			(tstamps "91848659-c08f-54bd-a467-32950c9032f5")
@@ -2106,14 +2106,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
 			(tstamps "70e284e1-7fd8-5687-90a2-4969a1e4eb34")
@@ -2164,14 +2164,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
 			(tstamps "1ad25870-c629-5e7d-89be-b9d46bf43b00")
@@ -2222,17 +2222,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "9de1fec3-dc0e-5976-8dfe-465e43b702bf")
+			(tstamps "1e91b659-db8f-556b-9146-d0027ef559ad")
 			(units
 				(unit
 					(name "A")
@@ -2280,17 +2280,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "c67b5de6-1bc7-5af5-9034-7527dca9721f")
+			(tstamps "e9785e4f-bc0b-5bad-a6e4-8151a8fda81c")
 			(units
 				(unit
 					(name "A")
@@ -2338,17 +2338,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "1fab52d8-8a12-5560-b71a-11cc05524d6e")
+			(tstamps "2f645d5f-5d83-572e-bb92-177a694efded")
 			(units
 				(unit
 					(name "A")
@@ -2396,17 +2396,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "8b470eb7-8857-5017-8dfe-e897f3ff40b6")
+			(tstamps "b4e2ec22-3785-5ad7-8b6a-bc3befeabcd1")
 			(units
 				(unit
 					(name "A")
@@ -2454,14 +2454,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
 			(tstamps "673f94db-0ac8-5577-ae74-8e991b7397a5")
@@ -2512,17 +2512,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "1bf5c97b-e649-56f9-95f8-df24850f55ff")
+			(tstamps "6481ebf0-124d-5032-a7fe-3873741b37c4")
 			(units
 				(unit
 					(name "A")
@@ -2539,7 +2539,7 @@
 		)
 		(comp
 			(ref "SSR200")
-			(value "G3NA-220B-UTU DC5-24")
+			(value "G3NA-220B-UTU")
 			(footprint "Espresso_HV:Omron_G3NA_Chassis_Mount")
 			(fields
 				(field
@@ -2570,17 +2570,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "5b12913d-519b-51b9-88e0-b477f9386d65")
+			(tstamps "e0b5ad8b-f6e8-5a5b-bae9-e3336bd991fb")
 			(units
 				(unit
 					(name "A")
@@ -2634,17 +2634,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
-			(tstamps "0f5663cf-c529-50c0-bb3e-f4a88ff8f695")
+			(tstamps "330355fa-4229-56a6-8b47-b4b75f6e67d7")
 			(units
 				(unit
 					(name "A")
@@ -2698,14 +2698,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_03_ac_switching.kicad_sch")
 			)
 			(sheetpath
-				(names "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/")
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
 				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
 			)
 			(tstamps "52f80278-c039-58db-b5e9-edd859c9d28b")
@@ -2762,17 +2762,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
-			(tstamps "5f01839e-7abe-5141-9c40-cc70219dce43")
+			(tstamps "4ad7031e-8d7f-58b7-9177-856fab4c9acd")
 			(units
 				(unit
 					(name "A")
@@ -2789,7 +2789,7 @@
 		)
 		(comp
 			(ref "C206")
-			(value "10uF 16V X5R")
+			(value "10uF 16V")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
@@ -2820,14 +2820,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
 			(tstamps "9c26877d-3186-5c33-8ca4-1ce98784331b")
@@ -2878,17 +2878,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
-			(tstamps "5d992d91-0848-5086-a9b0-63d9e0e62201")
+			(tstamps "0e92316e-a9f0-50d0-a2e3-4d93513b35bb")
 			(units
 				(unit
 					(name "A")
@@ -2911,7 +2911,7 @@
 		)
 		(comp
 			(ref "Q206")
-			(value "SI2305CDS-T1-GE3")
+			(value "SI2305CDS")
 			(footprint "Package_TO_SOT_SMD:SOT-23")
 			(fields
 				(field
@@ -2942,14 +2942,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
 			(tstamps "b65e5710-63bc-5789-aeec-2576ab8d5943")
@@ -3003,14 +3003,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
 			(tstamps "817c84c4-5436-5bb2-8182-567e0d8b0752")
@@ -3064,17 +3064,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
-			(tstamps "5df2514d-8a28-509d-8eae-28fea1d48577")
+			(tstamps "3860697c-3fd8-57c5-8196-447248246dce")
 			(units
 				(unit
 					(name "A")
@@ -3125,14 +3125,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
 			(tstamps "505a80fb-f4f4-5da8-b8e1-227a691a2cf0")
@@ -3183,14 +3183,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
 			(tstamps "9db50dea-17e9-5b79-8f98-8abace8dcdbe")
@@ -3241,17 +3241,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
-			(tstamps "16f74299-f4d1-5bcd-b310-7e151fddddbb")
+			(tstamps "25ccd30d-259f-5b5c-a308-f0f9ab624fd8")
 			(units
 				(unit
 					(name "A")
@@ -3299,14 +3299,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
 			(tstamps "a2c9b27c-7e16-5e88-a6f0-967f02de0b81")
@@ -3357,14 +3357,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
 			(tstamps "6ee99485-2a19-5f49-90f4-9cd1e52f0a0b")
@@ -3415,17 +3415,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
-			(tstamps "e4a5f9d5-8275-5374-bbd4-c19faf7175a3")
+			(tstamps "d572bd75-b4ef-5ede-9f5c-759ff8a52674")
 			(units
 				(unit
 					(name "A")
@@ -3473,17 +3473,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
-			(tstamps "2fba2499-ed3c-5dea-94e3-970ec3ceb482")
+			(tstamps "49d1808a-d06c-5178-bb81-84a4dc3e1ff9")
 			(units
 				(unit
 					(name "A")
@@ -3531,17 +3531,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_04_safety_interlock.kicad_sch")
 			)
 			(sheetpath
-				(names "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/")
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
 				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
 			)
-			(tstamps "25ccd30d-259f-5b5c-a308-f0f9ab624fd8")
+			(tstamps "16f74299-f4d1-5bcd-b310-7e151fddddbb")
 			(units
 				(unit
 					(name "A")
@@ -3567,7 +3567,7 @@
 		)
 		(comp
 			(ref "C207")
-			(value "100nF 25V")
+			(value "100nF")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
@@ -3598,17 +3598,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "16bf50e6-47b1-55d2-87ff-6be4b3ef1114")
+			(tstamps "95895392-a765-5f2a-b274-c9f1231b5860")
 			(units
 				(unit
 					(name "A")
@@ -3625,7 +3625,7 @@
 		)
 		(comp
 			(ref "C208")
-			(value "100nF LPF")
+			(value "100nF")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
@@ -3656,14 +3656,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
 			(tstamps "f3df8fca-d8fa-58e4-ae09-0ce1cc477526")
@@ -3714,17 +3714,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "57828210-efe3-52da-988e-3e3836ce029e")
+			(tstamps "9ff42b7a-5aba-566c-9e9d-202a5c5a8cf5")
 			(units
 				(unit
 					(name "A")
@@ -3772,17 +3772,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "efac5322-5b0f-5fac-9571-9cfc6e2ea607")
+			(tstamps "cd46b847-b1c0-5355-a699-65be42379287")
 			(units
 				(unit
 					(name "A")
@@ -3830,17 +3830,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "f3eb9ec1-7f38-5d94-8bc3-3b95d820f28b")
+			(tstamps "b049c372-6f98-53d8-8117-111f45697b90")
 			(units
 				(unit
 					(name "A")
@@ -3888,14 +3888,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
 			(tstamps "47f06222-3040-5ec3-aad3-d4ab0b0357f8")
@@ -3949,17 +3949,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "9ff42b7a-5aba-566c-9e9d-202a5c5a8cf5")
+			(tstamps "51de751e-f685-5397-a067-ab26d437e2ab")
 			(units
 				(unit
 					(name "A")
@@ -4007,17 +4007,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "bbce74b4-6582-5a70-b044-73c4b8d733b2")
+			(tstamps "25399eeb-491c-585d-9de5-094233c74e44")
 			(units
 				(unit
 					(name "A")
@@ -4065,17 +4065,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "df3afe6b-fe5e-5f3b-a270-c16720200467")
+			(tstamps "d4161ada-7821-52e2-8c97-c563d7368c6c")
 			(units
 				(unit
 					(name "A")
@@ -4123,14 +4123,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
 			(tstamps "d5d79612-3e82-539e-8558-0b17881c9ded")
@@ -4181,14 +4181,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
 			(tstamps "e3c12c23-6af7-5762-95c3-aba4e75ea2ab")
@@ -4242,17 +4242,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "355ffba3-0bd8-522f-8586-04a928d5e7ee")
+			(tstamps "539dcbeb-1eae-573d-ba2e-0c07c48d3b89")
 			(units
 				(unit
 					(name "A")
@@ -4306,7 +4306,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
@@ -4316,10 +4316,10 @@
 				(name "dnp")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "84fd0174-46d3-5209-8a6e-de86c6205981")
+			(tstamps "da0e50ef-dd99-5d1d-9cb5-95b2ac390b45")
 			(units
 				(unit
 					(name "A")
@@ -4376,17 +4376,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "9729e785-9925-5e16-808c-90a787ba8066")
+			(tstamps "ad77e915-4f76-5a1c-b3ca-c1e6c7a046d2")
 			(units
 				(unit
 					(name "A")
@@ -4500,17 +4500,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "e2be5874-326d-57c3-9e0a-67b512806ba4")
+			(tstamps "0f32dc43-ab58-5abd-9979-e29a0010f0d8")
 			(units
 				(unit
 					(name "A")
@@ -4533,7 +4533,7 @@
 		)
 		(comp
 			(ref "R221")
-			(value "4.02k 0.1% 25ppm")
+			(value "4.02k 0.1%")
 			(footprint "Resistor_SMD:R_0805_2012Metric")
 			(fields
 				(field
@@ -4564,17 +4564,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "95895392-a765-5f2a-b274-c9f1231b5860")
+			(tstamps "16bf50e6-47b1-55d2-87ff-6be4b3ef1114")
 			(units
 				(unit
 					(name "A")
@@ -4622,14 +4622,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
 			(tstamps "45f7212c-1f40-5438-a37a-8ecb5b670247")
@@ -4680,14 +4680,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
 			(tstamps "15289ab1-ee7d-557b-8508-456a5c1a4250")
@@ -4738,14 +4738,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
 			(tstamps "02bf5ac8-b78e-52ad-b32f-16349a421022")
@@ -4796,14 +4796,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
 			(tstamps "540cbe3e-64e4-5750-bd79-0038e9800f9b")
@@ -4854,17 +4854,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "6fea8d12-0979-5d53-90cf-af56a917d444")
+			(tstamps "54a881f4-2d6e-5d53-b908-82e6328ea9fc")
 			(units
 				(unit
 					(name "A")
@@ -4912,17 +4912,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "a69d7d78-ad1d-5678-9269-a0e6e111e6a3")
+			(tstamps "59298d2f-f5a4-5715-8ca7-9b89c1ad6e98")
 			(units
 				(unit
 					(name "A")
@@ -4970,17 +4970,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "9b6599de-d6ce-5e21-b8f3-bde6d1f4426d")
+			(tstamps "05818c9f-6473-5c29-b20d-a4399753509c")
 			(units
 				(unit
 					(name "A")
@@ -5028,17 +5028,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "b20686b4-38d5-57e3-bba1-6d4a488208e0")
+			(tstamps "6fea8d12-0979-5d53-90cf-af56a917d444")
 			(units
 				(unit
 					(name "A")
@@ -5086,17 +5086,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "cd6dfba2-73f7-57fd-b255-33f4fac1c19c")
+			(tstamps "5268baad-4ea5-55b5-a4d4-fb8e2847ba33")
 			(units
 				(unit
 					(name "A")
@@ -5144,17 +5144,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
-			(tstamps "516c69ba-739c-5ae1-94e5-b304be12fd1a")
+			(tstamps "61bdeaf5-6423-5aba-b131-83cd3a32cd50")
 			(units
 				(unit
 					(name "A")
@@ -5202,14 +5202,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "hv_05_selv_sensors_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/")
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
 				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
 			)
 			(tstamps "5be864a3-b101-5daf-b6fc-cb90e34ec980")
@@ -6762,7 +6762,7 @@
 		)
 		(net
 			(code "4")
-			(name "/01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU/AC_LINE_RAW")
+			(name "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/AC_LINE_RAW")
 			(class "Default")
 			(node
 				(ref "F200")
@@ -6779,7 +6779,7 @@
 		)
 		(net
 			(code "5")
-			(name "/01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU/PE_EARTH")
+			(name "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/PE_EARTH")
 			(class "Default")
 			(node
 				(ref "J200")
@@ -6802,7 +6802,7 @@
 		)
 		(net
 			(code "6")
-			(name "/02. H11AA1M 120V{slash}60Hz AC Zero-Cross Detector (2x 33k 1W)/ZC_LED_A")
+			(name "/02. H11AA1M 120V{slash}60Hz Zero-Cross Detector/ZC_LED_A")
 			(class "Default")
 			(node
 				(ref "R200")
@@ -6819,7 +6819,7 @@
 		)
 		(net
 			(code "7")
-			(name "/02. H11AA1M 120V{slash}60Hz AC Zero-Cross Detector (2x 33k 1W)/ZC_LED_B")
+			(name "/02. H11AA1M 120V{slash}60Hz Zero-Cross Detector/ZC_LED_B")
 			(class "Default")
 			(node
 				(ref "R201")
@@ -6836,7 +6836,7 @@
 		)
 		(net
 			(code "8")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/AC_HEATER_OUT")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/AC_HEATER_OUT")
 			(class "Default")
 			(node
 				(ref "J211")
@@ -6853,7 +6853,7 @@
 		)
 		(net
 			(code "9")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/AC_HEATER_SAFE")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/AC_HEATER_SAFE")
 			(class "Default")
 			(node
 				(ref "K200")
@@ -6870,7 +6870,7 @@
 		)
 		(net
 			(code "10")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/AC_PUMP_SW")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/AC_PUMP_SW")
 			(class "Default")
 			(node
 				(ref "C203")
@@ -6899,7 +6899,7 @@
 		)
 		(net
 			(code "11")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/AC_SOL_SW")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/AC_SOL_SW")
 			(class "Default")
 			(node
 				(ref "C204")
@@ -6922,7 +6922,7 @@
 		)
 		(net
 			(code "12")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/PUMP_GATE")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/PUMP_GATE")
 			(class "Default")
 			(node
 				(ref "Q200")
@@ -6939,7 +6939,7 @@
 		)
 		(net
 			(code "13")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/PUMP_GATE_PRE")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/PUMP_GATE_PRE")
 			(class "Default")
 			(node
 				(ref "R203")
@@ -6956,7 +6956,7 @@
 		)
 		(net
 			(code "14")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/PUMP_OPTO_A")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/PUMP_OPTO_A")
 			(class "Default")
 			(node
 				(ref "R205")
@@ -6973,7 +6973,7 @@
 		)
 		(net
 			(code "15")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/PUMP_OPTO_K")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/PUMP_OPTO_K")
 			(class "Default")
 			(node
 				(ref "Q204")
@@ -6990,7 +6990,7 @@
 		)
 		(net
 			(code "16")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/PUMP_SNUB_MID")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/PUMP_SNUB")
 			(class "Default")
 			(node
 				(ref "C203")
@@ -7007,7 +7007,7 @@
 		)
 		(net
 			(code "17")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/RLY_COIL_LO")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/RLY_COIL_LO")
 			(class "Default")
 			(node
 				(ref "D200")
@@ -7030,7 +7030,7 @@
 		)
 		(net
 			(code "18")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/SOL_GATE")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SOL_GATE")
 			(class "Default")
 			(node
 				(ref "Q201")
@@ -7047,7 +7047,7 @@
 		)
 		(net
 			(code "19")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/SOL_GATE_PRE")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SOL_GATE_PRE")
 			(class "Default")
 			(node
 				(ref "R206")
@@ -7064,7 +7064,7 @@
 		)
 		(net
 			(code "20")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/SOL_OPTO_A")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SOL_OPTO_A")
 			(class "Default")
 			(node
 				(ref "R208")
@@ -7081,7 +7081,7 @@
 		)
 		(net
 			(code "21")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/SOL_OPTO_K")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SOL_OPTO_K")
 			(class "Default")
 			(node
 				(ref "Q205")
@@ -7098,7 +7098,7 @@
 		)
 		(net
 			(code "22")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/SOL_SNUB_MID")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SOL_SNUB")
 			(class "Default")
 			(node
 				(ref "C204")
@@ -7115,7 +7115,7 @@
 		)
 		(net
 			(code "23")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/SSR_CTRL_HI")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SSR_CTRL_HI")
 			(class "Default")
 			(node
 				(ref "J201")
@@ -7138,7 +7138,7 @@
 		)
 		(net
 			(code "24")
-			(name "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/SSR_CTRL_LO")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SSR_CTRL_LO")
 			(class "Default")
 			(node
 				(ref "J201")
@@ -7161,7 +7161,7 @@
 		)
 		(net
 			(code "25")
-			(name "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/BLDC_PWM_GATED")
+			(name "/04. TPS3823 Watchdog, HV_EN & BLDC Header/BLDC_PWM_GATED")
 			(class "Default")
 			(node
 				(ref "J204")
@@ -7190,7 +7190,7 @@
 		)
 		(net
 			(code "26")
-			(name "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/PMOS_GATE_N")
+			(name "/04. TPS3823 Watchdog, HV_EN & BLDC Header/PMOS_GATE_N")
 			(class "Default")
 			(node
 				(ref "Q206")
@@ -7213,7 +7213,7 @@
 		)
 		(net
 			(code "27")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/PRESSURE_ADC_IN")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/PRESSURE_ADC_IN")
 			(class "Default")
 			(node
 				(ref "C208")
@@ -7248,7 +7248,7 @@
 		)
 		(net
 			(code "28")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/PRES_RAW")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/PRES_RAW")
 			(class "Default")
 			(node
 				(ref "J206")
@@ -7265,7 +7265,7 @@
 		)
 		(net
 			(code "29")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/RTD_DRDY_N")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_DRDY_N")
 			(class "Default")
 			(node
 				(ref "J209")
@@ -7282,7 +7282,7 @@
 		)
 		(net
 			(code "30")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/RTD_N")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_N")
 			(class "Default")
 			(node
 				(ref "J205")
@@ -7305,7 +7305,7 @@
 		)
 		(net
 			(code "31")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/RTD_P")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_P")
 			(class "Default")
 			(node
 				(ref "J205")
@@ -7328,7 +7328,7 @@
 		)
 		(net
 			(code "32")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/RTD_REFIN_N")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_REFIN_N")
 			(class "Default")
 			(node
 				(ref "R221")
@@ -7345,7 +7345,7 @@
 		)
 		(net
 			(code "33")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/RTD_REFIN_P")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_REFIN_P")
 			(class "Default")
 			(node
 				(ref "R221")
@@ -7362,7 +7362,7 @@
 		)
 		(net
 			(code "34")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/RTD_SPI_CS_N")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_SPI_CS_N")
 			(class "Default")
 			(node
 				(ref "J209")
@@ -7379,7 +7379,7 @@
 		)
 		(net
 			(code "35")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/RTD_SPI_MISO")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_SPI_MISO")
 			(class "Default")
 			(node
 				(ref "J209")
@@ -7396,7 +7396,7 @@
 		)
 		(net
 			(code "36")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/RTD_SPI_MOSI")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_SPI_MOSI")
 			(class "Default")
 			(node
 				(ref "J209")
@@ -7413,7 +7413,7 @@
 		)
 		(net
 			(code "37")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/RTD_SPI_SCK")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_SPI_SCK")
 			(class "Default")
 			(node
 				(ref "J209")
@@ -7430,7 +7430,7 @@
 		)
 		(net
 			(code "38")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/SCALE_DRDY")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SCALE_DRDY")
 			(class "Default")
 			(node
 				(ref "J208")
@@ -7447,7 +7447,7 @@
 		)
 		(net
 			(code "39")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/SCALE_I2C_SCL")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SCALE_I2C_SCL")
 			(class "Default")
 			(node
 				(ref "J208")
@@ -7464,7 +7464,7 @@
 		)
 		(net
 			(code "40")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/SCALE_I2C_SDA")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SCALE_I2C_SDA")
 			(class "Default")
 			(node
 				(ref "J208")
@@ -7481,7 +7481,7 @@
 		)
 		(net
 			(code "41")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/SW_BREW_N")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SW_BREW_N")
 			(class "Default")
 			(node
 				(ref "C209")
@@ -7504,7 +7504,7 @@
 		)
 		(net
 			(code "42")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/SW_BREW_RAW")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SW_BREW_RAW")
 			(class "Default")
 			(node
 				(ref "D202")
@@ -7533,7 +7533,7 @@
 		)
 		(net
 			(code "43")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/SW_POWER_N")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SW_POWER_N")
 			(class "Default")
 			(node
 				(ref "C211")
@@ -7556,7 +7556,7 @@
 		)
 		(net
 			(code "44")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/SW_PWR_RAW")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SW_PWR_RAW")
 			(class "Default")
 			(node
 				(ref "D204")
@@ -7585,7 +7585,7 @@
 		)
 		(net
 			(code "45")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/SW_STEAM_N")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SW_STEAM_N")
 			(class "Default")
 			(node
 				(ref "C210")
@@ -7608,7 +7608,7 @@
 		)
 		(net
 			(code "46")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/SW_STEAM_RAW")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SW_STEAM_RAW")
 			(class "Default")
 			(node
 				(ref "D203")
@@ -7637,7 +7637,7 @@
 		)
 		(net
 			(code "47")
-			(name "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/VREF_5V_DIV_ADC")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/VREF_5V_DIV_ADC")
 			(class "Default")
 			(node
 				(ref "J209")
