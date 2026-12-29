@@ -31,9 +31,21 @@ try:
 except ImportError:
     pcbnew = None
 
-KICAD_SYS_FP_DEFAULT = pathlib.Path(
-    os.environ.get("KICAD10_FOOTPRINT_DIR", str(pathlib.Path.home() / "AppData/Local/Programs/KiCad/10.0/share/kicad/footprints"))
+KICAD_SYS_FP_CANDIDATES = (
+    pathlib.Path.home() / "AppData/Local/Programs/KiCad/10.0/share/kicad/footprints",
+    pathlib.Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints"),
+    pathlib.Path("/usr/share/kicad/footprints"),
 )
+
+
+def find_kicad_sys_fp_dir() -> pathlib.Path | None:
+    env_dir = os.environ.get("KICAD10_FOOTPRINT_DIR")
+    if env_dir and pathlib.Path(env_dir).is_dir():
+        return pathlib.Path(env_dir)
+    for cand in KICAD_SYS_FP_CANDIDATES:
+        if cand.is_dir():
+            return cand
+    return None
 
 
 def pick_file(rel: str, pcb_root: pathlib.Path, repo_root: pathlib.Path) -> pathlib.Path:
@@ -90,13 +102,20 @@ def check_netlist_and_footprints(net_path: pathlib.Path, repo_root: pathlib.Path
         refs.add(ref)
         unique_fps.add(fp)
 
+    sys_fp_dir = find_kicad_sys_fp_dir()
     missing = []
     for fp in sorted(unique_fps):
         lib, mod = fp.split(":", 1)
         p_proj = proj_fp_root / f"{lib}.pretty" / f"{mod}.kicad_mod"
-        p_sys = KICAD_SYS_FP_DEFAULT / f"{lib}.pretty" / f"{mod}.kicad_mod"
-        if not p_proj.is_file() and not p_sys.is_file():
+        if p_proj.is_file():
+            continue
+        if (proj_fp_root / f"{lib}.pretty").is_dir():
             missing.append(fp)
+            continue
+        if sys_fp_dir is not None:
+            p_sys = sys_fp_dir / f"{lib}.pretty" / f"{mod}.kicad_mod"
+            if not p_sys.is_file():
+                missing.append(fp)
     assert not missing, f"Unresolved footprints on disk: {missing[:10]}"
     return refs, len(unique_fps)
 

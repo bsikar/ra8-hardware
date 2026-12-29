@@ -1,0 +1,91 @@
+name: Hardware Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    name: Pure-Python Hardware Checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout verification artifacts (sparse)
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /specs/
+            /ereader/*.kicad_sch
+            /ereader/*.kicad_pro
+            /ereader/fp-lib-table
+            /ereader/sym-lib-table
+            /libs/footprints/
+            /libs/symbols/
+            /exports/ereader_rev1_bom.csv
+            /exports/ereader_rev1_erc.json
+            /exports/ereader_rev1_drc.json
+            /exports/ereader_rev1_netlist.xml
+            /docs/reference/
+            /docs/bringup_and_validation_plan.md
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Power & thermal budget verification
+        run: python3 scripts/check_power_budget.py
+
+      - name: RA8P1 pinmux & I2C bus verification
+        run: python3 scripts/check_pinmux.py
+
+      - name: MCU core schematic, ERC, BOM & BGA289 netlist verification
+        run: python3 scripts/check_mcu_core.py
+
+      - name: Memory & storage (SDRAM, Octal NOR, microSD) verification
+        run: python3 scripts/check_memory.py
+
+      - name: Power & dual USB-C PD schematic verification
+        run: python3 scripts/check_power.py
+
+      - name: Peripherals (EPD, touch, frontlight, radio, camera, controls) verification
+        run: python3 scripts/check_peripherals.py
+
+      - name: Audiophile audio (XU316, BT, ES9039Q2M, amp, guard, ADC) verification
+        run: python3 scripts/check_audio.py
+
+      - name: DRC zero-error / zero-parity-issue & procurement-hold check
+        run: |
+          python3 - << 'PY'
+          import json
+          from pathlib import Path
+
+          drc = json.loads(Path("exports/ereader_rev1_drc.json").read_text(encoding="utf-8"))
+          errors = [v for v in drc.get("violations", []) if v.get("severity") == "error"]
+          shorts = [v for v in drc.get("violations", []) if v.get("type") == "shorting_items"]
+          courtyards = [v for v in drc.get("violations", []) if v.get("type") in ("courtyards_overlap", "courtyard_overlap")]
+          parity = drc.get("schematic_parity", [])
+
+          assert not errors, f"DRC errors present: {errors[:5]}"
+          assert not shorts, f"DRC shorting_items present: {shorts[:5]}"
+          assert not courtyards, f"DRC courtyard overlaps present: {courtyards[:5]}"
+          assert not parity, f"DRC schematic_parity issues present: {parity[:5]}"
+
+          bringup = Path("docs/bringup_and_validation_plan.md").read_text(encoding="utf-8")
+          assert "purchasing_authorized: false" in bringup, "Missing purchasing_authorized: false gate"
+
+          print(
+              f"DRC PASS: 0 errors, 0 shorts, 0 courtyard overlaps, 0 parity issues "
+              f"(unconnected_items={len(drc.get('unconnected_items', []))} during active Stage 5A manual routing)"
+          )
+          PY

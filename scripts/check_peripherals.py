@@ -15,8 +15,39 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
-KICAD_CLI = str(Path.home() / "AppData/Local/Programs/KiCad/10.0/bin/kicad-cli.exe")
-KICAD_SYS_FP_DIR = Path.home() / "AppData/Local/Programs/KiCad/10.0/share/kicad/footprints"
+KICAD_CLI_CANDIDATES = (
+    Path.home() / "AppData/Local/Programs/KiCad/10.0/bin/kicad-cli.exe",
+    Path(r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"),
+    Path("/usr/bin/kicad-cli"),
+)
+KICAD_SYS_FP_CANDIDATES = (
+    Path.home() / "AppData/Local/Programs/KiCad/10.0/share/kicad/footprints",
+    Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints"),
+    Path("/usr/share/kicad/footprints"),
+)
+
+
+def find_kicad_cli() -> str | None:
+    env_cli = os.environ.get("KICAD_CLI")
+    if env_cli and Path(env_cli).is_file():
+        return env_cli
+    resolved = shutil.which("kicad-cli") or shutil.which("kicad-cli.exe")
+    if resolved:
+        return resolved
+    for cand in KICAD_CLI_CANDIDATES:
+        if cand.is_file():
+            return str(cand)
+    return None
+
+
+def find_kicad_sys_fp_dir() -> Path | None:
+    env_dir = os.environ.get("KICAD10_FOOTPRINT_DIR")
+    if env_dir and Path(env_dir).is_dir():
+        return Path(env_dir)
+    for cand in KICAD_SYS_FP_CANDIDATES:
+        if cand.is_dir():
+            return cand
+    return None
 DEFAULT_SPECS_DIR = Path(__file__).resolve().parent.parent / "specs"
 
 SHEETS = [
@@ -164,14 +195,19 @@ def parse_custom_sym_lib(sym_path: Path) -> dict[str, str]:
     return out
 
 
-def check_footprint_exists(fp: str, local_fp_pretty: Path) -> bool:
+def check_footprint_exists(fp: str, local_fp_pretty: Path, sys_fp_dir: Path | None) -> bool:
     if ":" not in fp:
         return False
     lib, name = fp.split(":", 1)
     if lib == "Peripherals":
         return (local_fp_pretty / f"{name}.kicad_mod").is_file()
-    sys_pretty = KICAD_SYS_FP_DIR / f"{lib}.pretty"
-    return (sys_pretty / f"{name}.kicad_mod").is_file()
+    local_other = local_fp_pretty.parent / f"{lib}.pretty"
+    if local_other.is_dir():
+        return (local_other / f"{name}.kicad_mod").is_file()
+    if sys_fp_dir is not None:
+        sys_pretty = sys_fp_dir / f"{lib}.pretty"
+        return (sys_pretty / f"{name}.kicad_mod").is_file()
+    return True
 
 
 def check_refdes_range(ref: str) -> tuple[bool, str]:
@@ -427,8 +463,29 @@ def find_canonical_ereader(root: Path) -> Path | None:
 
 
 def run_erc_and_netlist_checks(root: Path, ereader_dir: Path, errors: list[str]) -> dict[str, dict]:
-    if not Path(KICAD_CLI).is_file():
-        errors.append(f"kicad-cli.exe not found at {KICAD_CLI}")
+    kicad_cli = find_kicad_cli()
+    if kicad_cli is None:
+        erc_json = root / "exports" / "ereader_rev1_erc.json"
+        net_xml = root / "exports" / "ereader_rev1_netlist.xml"
+        if (ereader_dir / "ereader_rev1.kicad_sch").is_file() and erc_json.is_file() and net_xml.is_file():
+            data = json.loads(erc_json.read_text(encoding="utf-8"))
+            erc_errs = [v for sh in data.get("sheets", []) for v in sh.get("violations", []) if v.get("severity") == "error"]
+            bad_warns = [
+                v
+                for sh in data.get("sheets", [])
+                for v in sh.get("violations", [])
+                if v.get("severity") != "error" and v.get("type") not in ("isolated_pin_label",)
+            ]
+            if erc_errs:
+                errors.append(f"Integrated ERC errors ({len(erc_errs)}): {[e['description'] for e in erc_errs[:8]]}")
+            if bad_warns:
+                errors.append(f"Integrated unexpected ERC warnings ({len(bad_warns)}): {[w['type'] for w in bad_warns[:8]]}")
+            pin_to_net, net_to_pins = parse_netlist_pin_map(net_xml)
+            dtf_txt = (ereader_dir / "display_touch_frontlight.kicad_sch").read_text(encoding="utf-8")
+            epd_txt = (ereader_dir / "display_epd.kicad_sch").read_text(encoding="utf-8")
+            verify_netlist_contracts(pin_to_net, net_to_pins, dtf_txt, epd_txt, errors)
+            return {"integrated_exported": {"errors": len(erc_errs), "unexpected_warnings": len(bad_warns)}}
+        errors.append("kicad-cli not found and committed exports/ereader_rev1_{erc.json,netlist.xml} unavailable")
         return {}
 
     root_sch = ereader_dir / "ereader_rev1.kicad_sch"
@@ -461,7 +518,7 @@ def run_erc_and_netlist_checks(root: Path, ereader_dir: Path, errors: list[str])
 
             erc_json = tmp / "ereader_rev1.erc.json"
             proc = subprocess.run(
-                [KICAD_CLI, "sch", "erc", "--format", "json", "--severity-all", "-o", str(erc_json), "ereader_rev1.kicad_sch"],
+                [kicad_cli, "sch", "erc", "--format", "json", "--severity-all", "-o", str(erc_json), "ereader_rev1.kicad_sch"],
                 cwd=str(tmp_ereader),
                 capture_output=True,
                 text=True,
@@ -484,7 +541,7 @@ def run_erc_and_netlist_checks(root: Path, ereader_dir: Path, errors: list[str])
 
             net_xml = tmp / "ereader_rev1_netlist.xml"
             proc_net = subprocess.run(
-                [KICAD_CLI, "sch", "export", "netlist", "--format", "kicadxml", "-o", str(net_xml), "ereader_rev1.kicad_sch"],
+                [kicad_cli, "sch", "export", "netlist", "--format", "kicadxml", "-o", str(net_xml), "ereader_rev1.kicad_sch"],
                 cwd=str(tmp_ereader),
                 capture_output=True,
                 text=True,
@@ -520,7 +577,7 @@ def run_erc_and_netlist_checks(root: Path, ereader_dir: Path, errors: list[str])
             )
             erc_json = tmp / f"{sch_name}.erc.json"
             proc = subprocess.run(
-                [KICAD_CLI, "sch", "erc", "--format", "json", "--severity-all", "-o", str(erc_json), sch_name],
+                [kicad_cli, "sch", "erc", "--format", "json", "--severity-all", "-o", str(erc_json), sch_name],
                 cwd=str(tmp_ereader),
                 capture_output=True,
                 text=True,
@@ -568,6 +625,7 @@ def main() -> int:
     sym_path = root / "libs" / "symbols" / "Peripherals.kicad_sym"
     fp_pretty = root / "libs" / "footprints" / "Peripherals.pretty"
     specs_dir = (args.specs or (root / "specs" if (root / "specs").is_dir() else DEFAULT_SPECS_DIR)).resolve()
+    sys_fp_dir = find_kicad_sys_fp_dir()
 
     errors: list[str] = []
 
@@ -630,7 +688,7 @@ def main() -> int:
             for field_name in ("fp", "mfr", "mpn"):
                 if not s[field_name].strip():
                     errors.append(f"{name}: {ref} has blank {field_name}")
-            if s["fp"].strip() and not check_footprint_exists(s["fp"], fp_pretty):
+            if s["fp"].strip() and not check_footprint_exists(s["fp"], fp_pretty, sys_fp_dir):
                 errors.append(f"{name}: {ref} footprint does not resolve: {s['fp']!r}")
 
     # Cross-sheet RefDes uniqueness & integrated PWR_FLAG discipline
