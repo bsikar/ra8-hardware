@@ -18,8 +18,25 @@ jobs:
     name: Pure-Python Hardware Checks
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout verification artifacts (sparse)
         uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /scripts/
+            /specs/
+            /ereader/*.kicad_sch
+            /ereader/*.kicad_pro
+            /ereader/fp-lib-table
+            /ereader/sym-lib-table
+            /libs/footprints/
+            /libs/symbols/
+            /exports/ereader_rev1_bom.csv
+            /exports/ereader_rev1_erc.json
+            /exports/ereader_rev1_drc.json
+            /exports/ereader_rev1_netlist.xml
+            /docs/reference/
+            /docs/bringup_and_validation_plan.md
 
       - name: Set up Python
         uses: actions/setup-python@v5
