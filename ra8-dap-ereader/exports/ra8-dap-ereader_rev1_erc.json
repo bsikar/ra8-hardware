@@ -1,0 +1,143 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-29T09:25:35",
+    "ignored_checks": [
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166",
+            "violations": []
+        },
+        {
+            "path": "/RA8P1 internal core regulator/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/54d783e1-4b99-4022-8488-16692793f6ae",
+            "violations": []
+        },
+        {
+            "path": "/RA8P1 I/O and analog supplies/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b",
+            "violations": []
+        },
+        {
+            "path": "/RA8P1 clocks, reset and debug/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/6dce6b5a-c81c-4dc3-ac97-61fe42b6daf0",
+            "violations": []
+        },
+        {
+            "path": "/RA8P1 IO allocation/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/d7bc3faf-d3e9-4239-859b-3950f24bf571",
+            "violations": []
+        },
+        {
+            "path": "/External 64 MiB 16-bit SDRAM/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/bdd9e120-c294-4af7-af9d-22e9276b8118",
+            "violations": []
+        },
+        {
+            "path": "/External 64 MiB Octal NOR Flash/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/a609cdd1-f97d-4f5e-9a0e-7ded243f5c99",
+            "violations": []
+        },
+        {
+            "path": "/Removable microSD Storage/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/d692980d-88f9-4247-a793-922025c8647f",
+            "violations": []
+        },
+        {
+            "path": "/USB-C PD 3.1, Wet-Port & USB Hub/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/d210a06e-943e-451c-b275-d537489a4069",
+            "violations": []
+        },
+        {
+            "path": "/2S LiPo Pack, Gauge & Charger/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/89ce909c-24d1-4f81-aba1-363984ed465b",
+            "violations": []
+        },
+        {
+            "path": "/2S Main 3.3V / 1.8V / 5.0V Supplies/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5fc3c792-8629-44ea-83c9-fa4b1867195b",
+            "violations": []
+        },
+        {
+            "path": "/Power Button & TPS3700 UVLO/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/f963c3e1-4bf0-4772-8611-f72fa334a059",
+            "violations": []
+        },
+        {
+            "path": "/Direct-Drive EPD & TPS651851/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/c1eb9dc0-61da-4ac8-ac77-0164861b11c4",
+            "violations": []
+        },
+        {
+            "path": "/Capacitive Touch & Frontlight/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/5b62e3e7-7e8c-4c30-bf92-751b77e82f7e",
+            "violations": []
+        },
+        {
+            "path": "/ESP32-C6 Wi-Fi 6 / BLE Radio/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/baa62e99-01c2-4f28-a82b-7a2ba31134c7",
+            "violations": []
+        },
+        {
+            "path": "/Rear Camera (RPi IMX708) & Flash/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/ae3a48cf-d759-412f-a6bb-486d2e0826e9",
+            "violations": []
+        },
+        {
+            "path": "/Physical Controls & Switches/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/dbe0da87-bd51-4317-8829-d03d5996934f",
+            "violations": []
+        },
+        {
+            "path": "/Motion, ALS & Hall Cover Sensors/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e1607c56-5716-4c63-a6ff-c35ec0c377a0",
+            "violations": []
+        },
+        {
+            "path": "/Digital Audio Front-End (XU316 & BT)/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/a9f8fb6d-b4db-4be5-808f-a1c4989d9d4d",
+            "violations": []
+        },
+        {
+            "path": "/ES9039Q2M DAC, I/V LPF & Quiet Rails/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/07e99d46-c365-4455-a42c-2c604e3d7a39",
+            "violations": []
+        },
+        {
+            "path": "/Headphone Power & Amplifiers/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/affa1310-46cd-41d7-a639-9b0fef6816cf",
+            "violations": []
+        },
+        {
+            "path": "/Headphone Guard, Jacks & Audio ADC/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e8a7f6c2-5b4d-4e91-8c3a-7f1d9b2e6a22",
+            "violations": []
+        },
+        {
+            "path": "/USB-C Port B, Dual OTG & Crossbar/",
+            "uuid_path": "/0586cc51-9c57-495b-a0c9-c29ba0d48166/e8fe1831-5bcc-5b92-8581-76660a4f1144",
+            "violations": []
+        }
+    ],
+    "source": "ra8-dap-ereader_rev1.kicad_sch"
+}

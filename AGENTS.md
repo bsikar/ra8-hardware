@@ -1,13 +1,18 @@
 # RA8 Hardware — PCB Routing & Orchestration Contract
 
-This document is the binding engineering and orchestration standard for completing `ereader/ereader_rev1.kicad_pcb`. All agents and sessions working in this repository MUST obey these rules without exception.
+This document is the binding engineering and orchestration standard for completing `ra8-dap-ereader/ra8-dap-ereader_rev1.kicad_pcb` (companion firmware: `https://github.com/bsikar/ra8-dap-ereader`). All agents and sessions working in this repository MUST obey these rules without exception.
+
+### Multi-Device Repository Convention
+- Shared KiCad 10 symbols, footprints, and 3D STEP models live at repo-root `libs/`.
+- Each hardware device lives in its own top-level directory (`ra8-dap-ereader/`, and future devices such as an espresso maker controller side-by-side) with its own `docs/`, `exports/`, `images/`, `mechanical/`, `scripts/`, `sim/`, and `specs/`.
+- Every device's `fp-lib-table`, `sym-lib-table`, and `.kicad_pcb` 3D model paths reference `${KIPRJMOD}/../libs/...` so devices stay 100% isolated while sharing `libs/`.
 
 ---
 
 ## 1. Non-Negotiable Constraints
 
 1. **100% Live KiCad 10 GUI for Copper Edits:**
-   - **ZERO** Python/`pcbnew` scripts may modify or save `ereader/ereader_rev1.kicad_pcb`.
+   - **ZERO** Python/`pcbnew` scripts may modify or save `ra8-dap-ereader/ra8-dap-ereader_rev1.kicad_pcb`.
    - Every track, via, copper zone/pour, deletion, teardown, cleanup, length-tune, and zone fill MUST be performed strictly inside the live **KiCad 10 PCB Editor GUI** via `computer-use` (`cu.mjs`).
    - Read-only `pcbnew`/`kicad-cli` inspection and generating pure-GUI `cu.mjs` step plans are permitted.
    - All multi-step GUI runs MUST execute through `scratch/safe_plan.py` (8-step batches with live `image.scale`/`height` guard and clean-boundary saves).
