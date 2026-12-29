@@ -1,0 +1,62 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-29T13:50:33",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/5a23e044-5c23-5d4b-93bc-e9e80c9ae2f0",
+            "violations": []
+        },
+        {
+            "path": "/02_RA8D2_Power_Clocks_Debug/",
+            "uuid_path": "/5a23e044-5c23-5d4b-93bc-e9e80c9ae2f0/b085edd3-96ce-5547-a7cd-2aaf93527235",
+            "violations": []
+        },
+        {
+            "path": "/05_ER_TFT070_6_Display_Bias/",
+            "uuid_path": "/5a23e044-5c23-5d4b-93bc-e9e80c9ae2f0/8bde5995-95d2-5f83-80ed-c223c6442e70",
+            "violations": []
+        },
+        {
+            "path": "/03_RA8D2_IO_Pinmux_ZeroSDRAM/",
+            "uuid_path": "/5a23e044-5c23-5d4b-93bc-e9e80c9ae2f0/f6fc0430-ced5-5585-98b1-f323f67e78bc",
+            "violations": []
+        },
+        {
+            "path": "/06_EC11_Rotary_HV_Harness/",
+            "uuid_path": "/5a23e044-5c23-5d4b-93bc-e9e80c9ae2f0/2940e316-0d6f-5d3b-93bd-a6e7ab214a59",
+            "violations": []
+        },
+        {
+            "path": "/04_ESP32C6_WiFi6_BLE_Radio/",
+            "uuid_path": "/5a23e044-5c23-5d4b-93bc-e9e80c9ae2f0/521a3143-2ba6-5036-85bc-a9ed03e5120a",
+            "violations": []
+        }
+    ],
+    "source": "espresso_ui_rev1.kicad_sch"
+}
