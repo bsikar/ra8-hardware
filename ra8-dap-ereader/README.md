@@ -4,7 +4,7 @@ Companion hardware repository for **[bsikar/ra8-dap-ereader](https://github.com/
 
 An open-hardware pocket **6" E-Ink E-Reader**, **studio-grade DAC & balanced headphone amplifier**, and **12 MP autofocus point-and-shoot camera** — housed inside a bead-blasted **dark-graphite anodized 6061-T6 aluminum frame** with a **crystal-clear AR rear glass window** showcasing the gold-plated 16-layer circuit board inside.
 
-> **Project Status (`purchasing_authorized: false`):** All **23 KiCad 10 schematic sheets (Rev 1.1)** (`0` ERC errors/warnings, `1,330` netlist components / `1,147` canonical BOM rows / `173` test points), **14/14 Ngspice analog/power/safety simulations**, the **260-page Chip-by-Chip Hardware Verification Manual**, the **PCB Placement Guide** ([`ra8-dap-ereader_rev1_pcb_placement_guide.pdf`](docs/ra8-dap-ereader_rev1_pcb_placement_guide.pdf)), the **16-layer JLCPCB `JLC16161H-3313` ENIG POFV PCB** (`1.6028 mm`, `0` DRC errors, `0` schematic parity issues, `0` blind/buried vias, manual live KiCad 10 GUI Stage 6 routing in progress), and the **native Autodesk Fusion `RA8-ENC-V4-TOPLEFT_RevC` CNC enclosure** (`128/128` watertight solids, `0` overlaps, `0` PCBA collisions, `0.00 mm³` RF metal overlap) live in this directory. Do not purchase parts or submit fabrication orders until final routing and 4-domain audit sign-off are complete.
+> **Project Status (`purchasing_authorized: false`):** All **23 KiCad 10 schematic sheets (Rev 1.1)** (`0` ERC errors/warnings, `1,330` netlist components / `1,147` canonical BOM rows / `173` test points), **14/14 Ngspice analog/power/safety simulations**, the **260-page Chip-by-Chip Hardware Verification Manual**, the **PCB Placement Guide** ([`ra8-dap-ereader_rev1_pcb_placement_guide.pdf`](docs/ra8-dap-ereader_rev1_pcb_placement_guide.pdf)), and the **native Autodesk Fusion `RA8-ENC-V4-TOPLEFT_RevC` CNC enclosure** (`128/128` watertight solids, `0` overlaps, `0` PCBA collisions, `0.00 mm³` RF metal overlap) live in this directory. The **16-layer JLCPCB `JLC16161H-3313` ENIG POFV PCB** (`1.6028 mm`, `0` DRC errors, `0` isolated copper, `0` real schematic parity issues, `0` blind/buried vias, `24/24` filled zones) is actively undergoing its live KiCad 10 GUI manual routing pass on `main` (**Stage 6A-1 complete**: `760/762` non-zone nets, `99.74%`; `763/776` all multi-pad nets, `98.32%`). The initial `0`-unconnected 16L routing checkpoint is preserved untouched on historical branch [`v1`](https://github.com/bsikar/ra8-hardware/tree/v1) (`f6a2906`). Production orders must specify **JLCPCB Impedance Control (`90 Ω` USB / `100 Ω` CSI `±10%`)**. Do not purchase parts or submit fabrication orders until final routing and 5-auditor sign-off are complete.
 
 | Front 3/4 — CNC Al-6061 & 6" E-Ink | Rear 3/4 — Clear AR Glass, High Top-Left Camera & Real 16L PCBA |
 | :---: | :---: |
@@ -53,10 +53,10 @@ Software bugs should never blow up a \$1,000 pair of headphones or a lithium bat
 
 Unlike mass-produced consumer hardware, building **one** flagship custom mixed-signal prototype at home carries real prototype tooling costs (all components are **100% off-the-shelf DigiKey / Mouser / standard modules — zero scalped devices**):
 
-- **All On-Board Electronics (`263` unique parts / `1,074` populated parts):** **`$593.61`** (`specs/bom_cost_and_sourcing.json`)
+- **All On-Board Electronics (`252` unique PCB MPNs / `1,074` populated placements in the Rev 1.0 cost snapshot; `1,147` canonical BOM rows in Rev 1.1 `exports/ra8-dap-ereader_rev1_bom.csv`):** **`$593.54`** (`specs/bom_cost_and_sourcing.json`)
 - **Off-Board Modules (6" E-Ink assembly `$104.99` + RPi Camera Module 3 `$25.00` + 2S LiPo `$24.00`):** **`$153.99`**
 - **16-Layer PCB Fabrication, Double-Sided Assembly Setup & CNC Metal/Glass Case:** **`$264.50`** amortized (`$495.00` first-proto MOQ outlay — *prior 8-layer estimate; 16-layer fab quote refresh pending*)
-- **Total:** **`$1,012.10`** amortized unit cost (**`$1,242.60`** first prototype cash outlay)
+- **Total:** **`$1,012.03`** amortized unit cost (**`$1,242.53`** first prototype cash outlay)
 
 Every engineering justification, component comparison, SPICE derivation, thermal analysis, 173-pad test-point map (`TP1–TP461`), and staged bring-up guide lives in the Rev 1.1 [`ra8-dap-ereader_rev1_chip_verification_manual.pdf`](docs/ra8-dap-ereader_rev1_chip_verification_manual.pdf), the [`ra8-dap-ereader_rev1_design_doc.pdf`](docs/ra8-dap-ereader_rev1_design_doc.pdf) Engineering Reference Manual, and the [`ra8-dap-ereader_rev1_engineering_primer.pdf`](docs/ra8-dap-ereader_rev1_engineering_primer.pdf) Engineering Primer.
 
@@ -87,15 +87,20 @@ Every engineering justification, component comparison, SPICE derivation, thermal
 - `../libs/` — Shared KiCad 10 symbol, footprint, and 3D STEP libraries reused across devices in `bsikar/ra8-hardware`.
 
 ### Reproducible Verification Suite
-Run from inside `ra8-dap-ereader/`:
+
+**Headless Pure-Python Checks (run automatically in GitHub Actions CI on `ubuntu-latest`, zero CAD desktop dependencies):**
 ```sh
-python scripts/check_power_budget.py
-python scripts/check_pinmux.py
-python scripts/check_mcu_core.py
-python scripts/check_memory.py
-python scripts/check_power.py
-python scripts/check_peripherals.py
-python scripts/check_audio.py
-python scripts/check_full_board.py
-python sim/run_all.py
+python3 ra8-dap-ereader/scripts/check_power_budget.py
+python3 ra8-dap-ereader/scripts/check_pinmux.py
+python3 ra8-dap-ereader/scripts/check_mcu_core.py
+python3 ra8-dap-ereader/scripts/check_memory.py
+python3 ra8-dap-ereader/scripts/check_power.py
+python3 ra8-dap-ereader/scripts/check_peripherals.py
+python3 ra8-dap-ereader/scripts/check_audio.py
+```
+
+**Local Workstation / Hardware-Tool Checks (require local KiCad 10 footprints/`pcbnew` or `ngspice` + `numpy`/`matplotlib`):**
+```sh
+python3 ra8-dap-ereader/scripts/check_full_board.py
+python3 ra8-dap-ereader/sim/run_all.py
 ```

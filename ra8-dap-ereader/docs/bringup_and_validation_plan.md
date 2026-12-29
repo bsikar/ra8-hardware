@@ -9,7 +9,7 @@
 ## 1. Pre-Power Visual, X-Ray & Impedance Inspection (Assembled PCBA)
 
 1. **Purchasing & DFM Hold Release:** Confirm `purchasing_authorized` is explicitly set to `true` by the project owner before releasing Gerbers, drill files, CPL, or BOM to fab/PCBA.
-2. **8-Layer Stackup & Impedance Coupons:** Verify fab TDR coupon measurements against the 8-layer controlled-impedance stackup (`F.Cu`–`In1.Cu`–`In2.Cu`–`In3.Cu`–`In4.Cu`–`In5.Cu`–`In6.Cu`–`B.Cu`, `1.6 mm` nominal, ENIG):
+2. **16-Layer Stackup & Impedance Coupons:** Verify fab TDR coupon measurements against the 16-layer controlled-impedance stackup (`JLC16161H-3313`: `F.Cu`–`In1.Cu`..`In14.Cu`–`B.Cu`, `1.6028 mm` nominal, ENIG POFV):
    - Single-ended `50 Ω ± 10%` (SDRAM, Octal NOR, SDIO, EPD parallel bus)
    - Differential `90 Ω ± 10%` (USB 2.0 HS `USB_DP`/`USB_DM`, `USBHS_DP`/`USBHS_DM`, `USB_HUB_P2_DP`/`DM`)
    - Differential `100 Ω ± 10%` (MIPI CSI-2 `LANE0/1`, `MIPI_CLK`)

@@ -13,6 +13,7 @@ import os
 from pathlib import Path
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -47,23 +48,33 @@ REFDES_RANGES: dict[str, tuple[int, int]] = {
 }
 
 
-def find_kicad_cli() -> str:
+def find_kicad_cli() -> str | None:
     env = os.environ.get("KICAD_CLI")
-    if env and pathlib.Path(env).exists():
+    if env and pathlib.Path(env).is_file():
         return env
-    if pathlib.Path(KICAD_CLI_DEFAULT).exists():
-        return KICAD_CLI_DEFAULT
-    raise FileNotFoundError("kicad-cli.exe not found; set KICAD_CLI env var")
+    resolved = shutil.which("kicad-cli") or shutil.which("kicad-cli.exe")
+    if resolved:
+        return resolved
+    for cand in (
+        KICAD_CLI_DEFAULT,
+        r"C:\Program Files\KiCad\10.0\bin\kicad-cli.exe",
+        "/usr/bin/kicad-cli",
+    ):
+        if pathlib.Path(cand).is_file():
+            return cand
+    return None
 
 
-def find_sys_footprints() -> pathlib.Path:
+def find_sys_footprints() -> pathlib.Path | None:
     for cand in [
         os.environ.get("KICAD10_FOOTPRINT_DIR", ""),
         KICAD_SYS_FP_DEFAULT,
+        r"C:\Program Files\KiCad\10.0\share\kicad\footprints",
+        "/usr/share/kicad/footprints",
     ]:
-        if cand and pathlib.Path(cand).exists():
+        if cand and pathlib.Path(cand).is_dir():
             return pathlib.Path(cand)
-    raise FileNotFoundError("KiCad 10 footprints directory not found")
+    return None
 
 
 def extract_top_symbols(sch_text: str) -> list[str]:
@@ -128,20 +139,26 @@ def check_refdes(ref: str) -> None:
     assert lo <= num <= hi, f"RefDes {ref!r} out of Audio range [{lo}..{hi}]"
 
 
-def resolve_footprint(fp: str, local_pretty: pathlib.Path, sys_fp_dir: pathlib.Path) -> pathlib.Path:
+def resolve_footprint(fp: str, local_pretty: pathlib.Path, sys_fp_dir: pathlib.Path | None) -> pathlib.Path | None:
     assert ":" in fp and fp.strip() == fp, f"Malformed footprint {fp!r}"
     lib, name = fp.split(":", 1)
     if lib == "Audio":
         p = local_pretty / f"{name}.kicad_mod"
-    elif lib == "Inductors":
-        p = local_pretty.parent / "Inductors.pretty" / f"{name}.kicad_mod"
-    else:
+        assert p.exists(), f"Unresolved footprint {fp!r} (expected {p})"
+        return p
+    local_other = local_pretty.parent / f"{lib}.pretty"
+    if local_other.is_dir():
+        p = local_other / f"{name}.kicad_mod"
+        assert p.exists(), f"Unresolved footprint {fp!r} (expected {p})"
+        return p
+    if sys_fp_dir is not None:
         p = sys_fp_dir / f"{lib}.pretty" / f"{name}.kicad_mod"
-    assert p.exists(), f"Unresolved footprint {fp!r} (expected {p})"
-    return p
+        assert p.exists(), f"Unresolved footprint {fp!r} (expected {p})"
+        return p
+    return None
 
 
-def export_and_check_erc(kcli: str, sch_path: pathlib.Path, tmpdir: pathlib.Path) -> ET.Element:
+def export_and_check_erc(kcli: str | None, sch_path: pathlib.Path, tmpdir: pathlib.Path) -> ET.Element:
     net_xml = tmpdir / f"net_{sch_path.stem}.xml"
     # When standalone (subsheet without ereader_rev1.kicad_sch), global upstream/cross-sheet
     # #PWR symbols are driven by MCU/power/peripheral or sibling Audio sheets when integrated.
@@ -161,6 +178,7 @@ def export_and_check_erc(kcli: str, sch_path: pathlib.Path, tmpdir: pathlib.Path
         errors = [(v.get("type"), v.get("description")) for s in erc_data.get("sheets", []) for v in s.get("violations", []) if v.get("severity") == "error"]
         assert not errors, f"Integrated ERC errors: {errors[:5]}"
     else:
+        assert kcli is not None, "kicad-cli not found; set KICAD_CLI env var for standalone subsheet ERC"
         erc_json = tmpdir / f"erc_{sch_path.stem}.json"
         subprocess.run(
             [kcli, "sch", "erc", "--format", "json", "--severity-all", "-o", str(erc_json), str(sch_path)],
@@ -189,6 +207,19 @@ def export_and_check_erc(kcli: str, sch_path: pathlib.Path, tmpdir: pathlib.Path
         assert not errors, f"ERC errors in {sch_path.name}: {errors}"
         assert not forbidden_warnings, f"ERC structural warnings in {sch_path.name}: {forbidden_warnings}"
 
+    if kcli is None:
+        exports_dir = sch_path.parent / "exports"
+        integ_net = exports_dir / "ra8-dap-ereader_rev1_netlist.xml"
+        integ_bom = exports_dir / "ra8-dap-ereader_rev1_bom.csv"
+        assert integ_net.is_file() and integ_bom.is_file(), (
+            f"kicad-cli not found and committed integrated exports missing: {integ_net}, {integ_bom}"
+        )
+        with integ_bom.open(encoding="utf-8") as fh:
+            for row in csv.DictReader(fh):
+                for col in ("Reference", "Value", "Footprint", "Manufacturer_Name", "Manufacturer_Part_Number"):
+                    assert row.get(col, "").strip() != "", f"Blank BOM column {col!r} in {integ_bom.name}: {row}"
+        return ET.parse(integ_net).getroot()
+
     subprocess.run(
         [kcli, "sch", "export", "netlist", "--format", "kicadxml", "-o", str(net_xml), str(sch_path)],
         check=True,
@@ -216,18 +247,25 @@ def export_and_check_erc(kcli: str, sch_path: pathlib.Path, tmpdir: pathlib.Path
     return ET.parse(net_xml).getroot()
 
 
+def _norm_net_name(nname: str) -> str:
+    # Normalize hierarchical integrated net names like "/Audio DAC/V_CM_1V65" -> "/V_CM_1V65"
+    if nname.startswith("/") and nname.count("/") >= 2:
+        return "/" + nname.rsplit("/", 1)[-1]
+    return nname
+
+
 def build_net_maps(net_root: ET.Element) -> tuple[dict[str, set[str]], dict[tuple[str, str], str]]:
     net_to_pins: dict[str, set[str]] = {}
     pin_to_net: dict[tuple[str, str], str] = {}
     for net in net_root.findall(".//net"):
-        nname = net.attrib.get("name", "")
+        nname = _norm_net_name(net.attrib.get("name", ""))
         pins = set()
         for nd in net.findall("node"):
             ref = nd.attrib.get("ref", "")
             pin = nd.attrib.get("pin", "")
             pins.add(f"{ref}.{pin}")
             pin_to_net[(ref, pin)] = nname
-        net_to_pins[nname] = pins
+        net_to_pins.setdefault(nname, set()).update(pins)
     return net_to_pins, pin_to_net
 
 

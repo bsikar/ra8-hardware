@@ -311,7 +311,7 @@ def check_refdes_and_bom(root: Path, libs_fp_dir: Path) -> dict[str, object]:
     if (specs_dir / "ra8p1_pinmux.json").is_file():
         pm = json.loads((specs_dir / "ra8p1_pinmux.json").read_text(encoding="utf-8"))
         exp_sdram = {e["signal"] for e in pm["pinmux"] if e["subsystem"] == "sdram"}
-        exp_nor = {e["signal"] for e in pm["pinmux"] if e["subsystem"] == "nor"} | {"MCU_RESET_N"}
+        exp_nor = {e["signal"] for e in pm["pinmux"] if e["subsystem"] in ("nor", "internal_sd_nand")} | {"MCU_RESET_N"}
         exp_sd = {e["signal"] for e in pm["pinmux"] if e["subsystem"] == "microsd"} | {"MCU_RESET_N"}
         assert sheet_glabels["sdram.kicad_sch"] == exp_sdram, (
             f"SDRAM global label mismatch: diff={sheet_glabels['sdram.kicad_sch'] ^ exp_sdram}"
