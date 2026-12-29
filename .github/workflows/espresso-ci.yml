@@ -1,0 +1,58 @@
+name: Espresso Hardware Verification CI
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "espresso/**"
+      - ".github/workflows/espresso-ci.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "espresso/**"
+      - ".github/workflows/espresso-ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify-espresso:
+    name: Espresso Pure-Python Specs, Safety & Sim Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout espresso artifacts
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /espresso/
+            /.github/workflows/espresso-ci.yml
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Pinmux self-test & spec verification
+        run: |
+          python3 espresso/scripts/check_espresso_pinmux.py --selftest
+          python3 espresso/scripts/check_espresso_pinmux.py
+
+      - name: Power budget self-test & spec verification
+        run: |
+          python3 espresso/scripts/check_espresso_power_budget.py --selftest
+          python3 espresso/scripts/check_espresso_power_budget.py
+
+      - name: Mains safety, BOM, isolation & procurement-hold self-test & verification
+        run: |
+          python3 espresso/scripts/check_espresso_safety.py --selftest
+          python3 espresso/scripts/check_espresso_safety.py
+
+      - name: Full-board composite gate (specs + 5/5 ngspice results + optional HV/UI exports)
+        run: |
+          python3 espresso/scripts/check_espresso_full_board.py --selftest
+          python3 espresso/scripts/check_espresso_full_board.py

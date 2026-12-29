@@ -1,0 +1,10 @@
+(footprint "Omron_G3NA_Chassis_Mount"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(pad "1" thru_hole circle (at -10 5) (size 2.5 2.5) (drill 1.2) (layers "*.Cu" "*.Mask"))
+	(pad "2" thru_hole circle (at -10 -5) (size 2.5 2.5) (drill 1.2) (layers "*.Cu" "*.Mask"))
+	(pad "3" thru_hole circle (at 10 5) (size 2.5 2.5) (drill 1.2) (layers "*.Cu" "*.Mask"))
+	(pad "4" thru_hole circle (at 10 -5) (size 2.5 2.5) (drill 1.2) (layers "*.Cu" "*.Mask"))
+)

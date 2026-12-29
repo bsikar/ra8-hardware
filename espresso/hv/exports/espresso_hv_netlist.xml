@@ -1,0 +1,8255 @@
+(export
+	(version "E")
+	(design
+		(source "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\agy-espresso-hw\\hw-specs-sim\\espresso\\hv\\espresso_hv.kicad_sch")
+		(date "2026-12-29T13:53:27")
+		(tool "Eeschema 10.0.8")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "RA8 Espresso HV Mains Board - Index")
+				(company "ra8-hardware (RA8FW-2089)")
+				(rev "0.1")
+				(date "2026-12-29")
+				(source "espresso_hv.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "2")
+			(name "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
+			(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
+			(title_block
+				(title "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
+				(company "ra8-hardware (RA8FW-2089)")
+				(rev "0.1")
+				(date "2026-12-29")
+				(source "hv_01_mains_psu.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "3")
+			(name "/02. H11AA1M 120V/60Hz Zero-Cross Detector/")
+			(tstamps "/7f37cbf2-cd03-5486-9d8a-9928208522b9/")
+			(title_block
+				(title "02. H11AA1M 120V/60Hz Zero-Cross Detector")
+				(company "ra8-hardware (RA8FW-2089)")
+				(rev "0.1")
+				(date "2026-12-29")
+				(source "hv_02_zerocross.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "4")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/")
+			(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			(title_block
+				(title "03. Safety Relay, Omron SSR & Load Triacs")
+				(company "ra8-hardware (RA8FW-2089)")
+				(rev "0.1")
+				(date "2026-12-29")
+				(source "hv_03_ac_switching.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "5")
+			(name "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+			(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			(title_block
+				(title "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+				(company "ra8-hardware (RA8FW-2089)")
+				(rev "0.1")
+				(date "2026-12-29")
+				(source "hv_04_safety_interlock.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+		(sheet
+			(number "6")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/")
+			(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			(title_block
+				(title "05. SELV Sensors, Switches & HV-UI Harness")
+				(company "ra8-hardware (RA8FW-2089)")
+				(rev "0.1")
+				(date "2026-12-29")
+				(source "hv_05_selv_sensors_harness.kicad_sch")
+				(comment
+					(number "1")
+					(value "")
+				)
+				(comment
+					(number "2")
+					(value "")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C200")
+			(value "100uF 16V")
+			(footprint "Capacitor_SMD:CP_Elec_6.3x5.4")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Nichicon")
+				(field
+					(name "Manufacturer_Part_Number") "UWT1C101MCL1GB")
+				(field
+					(name "Footprint") "Capacitor_SMD:CP_Elec_6.3x5.4")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "C_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Nichicon")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "UWT1C101MCL1GB")
+			)
+			(property
+				(name "Sheetname")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_01_mains_psu.kicad_sch")
+			)
+			(sheetpath
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
+				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
+			)
+			(tstamps "2c6f3d1f-1751-5272-8716-26f4cde3842c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C201")
+			(value "100nF 25V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Murata Electronics")
+				(field
+					(name "Manufacturer_Part_Number") "GCM188R71E104KA57D")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "C_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Murata Electronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "GCM188R71E104KA57D")
+			)
+			(property
+				(name "Sheetname")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_01_mains_psu.kicad_sch")
+			)
+			(sheetpath
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
+				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
+			)
+			(tstamps "2f87dd99-9dfb-5ff3-b3b8-5f15d1580b8e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F200")
+			(value "15A 250VAC HRC")
+			(footprint "Fuse:Fuseholder_Clip-5x20mm_Eaton_1A5601-01_Inline_P20.80x6.76mm_D1.70mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Littelfuse")
+				(field
+					(name "Manufacturer_Part_Number") "0216015.MXP")
+				(field
+					(name "Footprint") "Fuse:Fuseholder_Clip-5x20mm_Eaton_1A5601-01_Inline_P20.80x6.76mm_D1.70mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Fuse")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Littelfuse")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "0216015.MXP")
+			)
+			(property
+				(name "Sheetname")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_01_mains_psu.kicad_sch")
+			)
+			(sheetpath
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
+				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
+			)
+			(tstamps "21649d7b-9aea-54ec-898e-de7445f67aec")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J200")
+			(value "AC_INLET_120V")
+			(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Phoenix Contact")
+				(field
+					(name "Manufacturer_Part_Number") "1711030")
+				(field
+					(name "Footprint") "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Term_01x03")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Phoenix Contact")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "1711030")
+			)
+			(property
+				(name "Sheetname")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_01_mains_psu.kicad_sch")
+			)
+			(sheetpath
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
+				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
+			)
+			(tstamps "29167546-6d3c-51b7-82f8-91d1e30ed8ed")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J210")
+			(value "PE_CHASSIS_LUG")
+			(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Keystone Electronics")
+				(field
+					(name "Manufacturer_Part_Number") "1287")
+				(field
+					(name "Footprint") "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Term_01x02_L")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Keystone Electronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "1287")
+			)
+			(property
+				(name "Sheetname")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_01_mains_psu.kicad_sch")
+			)
+			(sheetpath
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
+				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
+			)
+			(tstamps "8ba6d57c-2d1f-5377-af32-fceb6e342539")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "PS200")
+			(value "LD15-23B05R2 5V 3A")
+			(footprint "Espresso_HV:Mornsun_LD15-23B05R2")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Mornsun")
+				(field
+					(name "Manufacturer_Part_Number") "LD15-23B05R2")
+				(field
+					(name "Footprint") "Espresso_HV:Mornsun_LD15-23B05R2")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "PSU_ACDC")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Mornsun")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "LD15-23B05R2")
+			)
+			(property
+				(name "Sheetname")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_01_mains_psu.kicad_sch")
+			)
+			(sheetpath
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
+				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
+			)
+			(tstamps "95a5b730-46ff-5caf-8065-f73b03fcbc6b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RV200")
+			(value "V150LA20AP")
+			(footprint "Varistor:RV_Disc_D12mm_W4.5mm_P7.5mm")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Littelfuse")
+				(field
+					(name "Manufacturer_Part_Number") "V150LA20AP")
+				(field
+					(name "Footprint") "Varistor:RV_Disc_D12mm_W4.5mm_P7.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Varistor")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Littelfuse")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "V150LA20AP")
+			)
+			(property
+				(name "Sheetname")
+				(value "01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_01_mains_psu.kicad_sch")
+			)
+			(sheetpath
+				(names "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/")
+				(tstamps "/3361833b-6cae-5e57-af7b-f0f6a2f23c10/")
+			)
+			(tstamps "3f68bcb3-a5da-5c18-ae3a-06f54ea43993")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C202")
+			(value "1nF 50V C0G")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Murata Electronics")
+				(field
+					(name "Manufacturer_Part_Number") "GRM1885C1H102JA01D")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "C_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Murata Electronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "GRM1885C1H102JA01D")
+			)
+			(property
+				(name "Sheetname")
+				(value "02. H11AA1M 120V/60Hz Zero-Cross Detector")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_02_zerocross.kicad_sch")
+			)
+			(sheetpath
+				(names "/02. H11AA1M 120V/60Hz Zero-Cross Detector/")
+				(tstamps "/7f37cbf2-cd03-5486-9d8a-9928208522b9/")
+			)
+			(tstamps "df97ed6d-1a54-5af9-81ae-a1d4dac2fd8b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R200")
+			(value "33k 1W Flameproof")
+			(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Vishay Beyschlag")
+				(field
+					(name "Manufacturer_Part_Number") "PR01000103302JR500")
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Vishay Beyschlag")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "PR01000103302JR500")
+			)
+			(property
+				(name "Sheetname")
+				(value "02. H11AA1M 120V/60Hz Zero-Cross Detector")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_02_zerocross.kicad_sch")
+			)
+			(sheetpath
+				(names "/02. H11AA1M 120V/60Hz Zero-Cross Detector/")
+				(tstamps "/7f37cbf2-cd03-5486-9d8a-9928208522b9/")
+			)
+			(tstamps "d26f2daa-fa0c-530e-bc96-147e1131300f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R201")
+			(value "33k 1W Flameproof")
+			(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Vishay Beyschlag")
+				(field
+					(name "Manufacturer_Part_Number") "PR01000103302JR500")
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Vishay Beyschlag")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "PR01000103302JR500")
+			)
+			(property
+				(name "Sheetname")
+				(value "02. H11AA1M 120V/60Hz Zero-Cross Detector")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_02_zerocross.kicad_sch")
+			)
+			(sheetpath
+				(names "/02. H11AA1M 120V/60Hz Zero-Cross Detector/")
+				(tstamps "/7f37cbf2-cd03-5486-9d8a-9928208522b9/")
+			)
+			(tstamps "3e20bf05-59dc-562f-935f-ee79b017c780")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R202")
+			(value "10k 1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "02. H11AA1M 120V/60Hz Zero-Cross Detector")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_02_zerocross.kicad_sch")
+			)
+			(sheetpath
+				(names "/02. H11AA1M 120V/60Hz Zero-Cross Detector/")
+				(tstamps "/7f37cbf2-cd03-5486-9d8a-9928208522b9/")
+			)
+			(tstamps "2904a9fd-8c02-545e-abd2-53173e2ab87d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U200")
+			(value "H11AA1M")
+			(footprint "Package_DIP:DIP-6_W7.62mm")
+			(fields
+				(field
+					(name "Manufacturer_Name") "onsemi")
+				(field
+					(name "Manufacturer_Part_Number") "H11AA1M")
+				(field
+					(name "Footprint") "Package_DIP:DIP-6_W7.62mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "H11AA1M")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "onsemi")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "H11AA1M")
+			)
+			(property
+				(name "Sheetname")
+				(value "02. H11AA1M 120V/60Hz Zero-Cross Detector")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_02_zerocross.kicad_sch")
+			)
+			(sheetpath
+				(names "/02. H11AA1M 120V/60Hz Zero-Cross Detector/")
+				(tstamps "/7f37cbf2-cd03-5486-9d8a-9928208522b9/")
+			)
+			(tstamps "9a20a647-9444-58e0-9921-1dd631722bde")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C203")
+			(value "100nF X2")
+			(footprint "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3")
+			(fields
+				(field
+					(name "Manufacturer_Name") "TDK Electronics")
+				(field
+					(name "Manufacturer_Part_Number") "B32922C3104M000")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "C_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "TDK Electronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "B32922C3104M000")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "734a09f3-f37b-5503-a4e5-ab5d0eccc0d8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C204")
+			(value "100nF X2")
+			(footprint "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3")
+			(fields
+				(field
+					(name "Manufacturer_Name") "TDK Electronics")
+				(field
+					(name "Manufacturer_Part_Number") "B32922C3104M000")
+				(field
+					(name "Footprint") "Capacitor_THT:C_Rect_L18.0mm_W5.0mm_P15.00mm_FKS3_FKP3")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "C_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "TDK Electronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "B32922C3104M000")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "0750e4ca-ac49-5ead-9bd2-915c8f32ddcc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D200")
+			(value "1N4148W")
+			(footprint "Diode_SMD:D_SOD-123")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Diodes Incorporated")
+				(field
+					(name "Manufacturer_Part_Number") "1N4148W-7-F")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-123")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "D_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Diodes Incorporated")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "1N4148W-7-F")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "9370c74c-66bd-5051-a73d-45029d4e0216")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J201")
+			(value "SSR_CTRL_TERM")
+			(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-5.0-H_1x02_P5.00mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Phoenix Contact")
+				(field
+					(name "Manufacturer_Part_Number") "1935161")
+				(field
+					(name "Footprint") "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-5.0-H_1x02_P5.00mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Term_01x02_L")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Phoenix Contact")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "1935161")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "28e714ff-3dc2-5ff0-988b-aacf24438cbf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J202")
+			(value "ULKA_PUMP_OUT")
+			(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Phoenix Contact")
+				(field
+					(name "Manufacturer_Part_Number") "1711027")
+				(field
+					(name "Footprint") "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Term_01x02_L")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Phoenix Contact")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "1711027")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "0ddfbbd1-59d0-51dd-86cd-25dd8661de61")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J203")
+			(value "SOLENOID_OUT")
+			(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Phoenix Contact")
+				(field
+					(name "Manufacturer_Part_Number") "1711027")
+				(field
+					(name "Footprint") "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Term_01x02_L")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Phoenix Contact")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "1711027")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "7953e2b8-4409-58ce-a5d6-bd3c40972cd0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J211")
+			(value "BOILER_HTR_OUT")
+			(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Phoenix Contact")
+				(field
+					(name "Manufacturer_Part_Number") "1711027")
+				(field
+					(name "Footprint") "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Term_01x02_L")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Phoenix Contact")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "1711027")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "d12f0d64-409e-5254-97e9-6137d5863e47")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "K200")
+			(value "G2RL-1A-E DC5")
+			(footprint "Relay_THT:Relay_SPST_Omron_G2RL-1A-E")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Omron Electronics")
+				(field
+					(name "Manufacturer_Part_Number") "G2RL-1A-E DC5")
+				(field
+					(name "Footprint") "Relay_THT:Relay_SPST_Omron_G2RL-1A-E")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "G2RL_1A_E")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Omron Electronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "G2RL-1A-E DC5")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "9de1fec3-dc0e-5976-8dfe-465e43b702bf")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q200")
+			(value "BTA16-600BWRG")
+			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
+			(fields
+				(field
+					(name "Manufacturer_Name") "STMicroelectronics")
+				(field
+					(name "Manufacturer_Part_Number") "BTA16-600BWRG")
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "TRIAC")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "STMicroelectronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "BTA16-600BWRG")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "5d74a5ff-246f-54d6-8429-f623309daca7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q201")
+			(value "BTA08-600BWRG")
+			(footprint "Package_TO_SOT_THT:TO-220-3_Vertical")
+			(fields
+				(field
+					(name "Manufacturer_Name") "STMicroelectronics")
+				(field
+					(name "Manufacturer_Part_Number") "BTA08-600BWRG")
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "TRIAC")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "STMicroelectronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "BTA08-600BWRG")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "19bdb0c7-8020-562f-8d01-97137caa7055")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q202")
+			(value "2N7002")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "Manufacturer_Name") "onsemi")
+				(field
+					(name "Manufacturer_Part_Number") "2N7002LT1G")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Q_NMOS")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "onsemi")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "2N7002LT1G")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "675fcb6f-73ec-5e50-a931-a2b500a0dbd7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q203")
+			(value "2N7002")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "Manufacturer_Name") "onsemi")
+				(field
+					(name "Manufacturer_Part_Number") "2N7002LT1G")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Q_NMOS")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "onsemi")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "2N7002LT1G")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "1fab52d8-8a12-5560-b71a-11cc05524d6e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q204")
+			(value "2N7002")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "Manufacturer_Name") "onsemi")
+				(field
+					(name "Manufacturer_Part_Number") "2N7002LT1G")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Q_NMOS")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "onsemi")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "2N7002LT1G")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "43844d71-bb5b-5c45-9e53-c05b74286060")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q205")
+			(value "2N7002")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "Manufacturer_Name") "onsemi")
+				(field
+					(name "Manufacturer_Part_Number") "2N7002LT1G")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Q_NMOS")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "onsemi")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "2N7002LT1G")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "1bc45fec-2c32-5680-9179-a56ccf0cb248")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R203")
+			(value "360R 0.5W")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC1206FR-07360RL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC1206FR-07360RL")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "825be7ad-1ec0-52a9-aa9a-9f38d38e2c85")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R204")
+			(value "47R 1W")
+			(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Vishay Beyschlag")
+				(field
+					(name "Manufacturer_Part_Number") "PR01000104709JR500")
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Vishay Beyschlag")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "PR01000104709JR500")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "72ce1aee-5fd8-53d6-b88f-aa748840f52a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R205")
+			(value "330R")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-07330RL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-07330RL")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "0f5663cf-c529-50c0-bb3e-f4a88ff8f695")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R206")
+			(value "360R 0.5W")
+			(footprint "Resistor_SMD:R_1206_3216Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC1206FR-07360RL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_1206_3216Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC1206FR-07360RL")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "91848659-c08f-54bd-a467-32950c9032f5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R207")
+			(value "47R 1W")
+			(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Vishay Beyschlag")
+				(field
+					(name "Manufacturer_Part_Number") "PR01000104709JR500")
+				(field
+					(name "Footprint") "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Vishay Beyschlag")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "PR01000104709JR500")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "70e284e1-7fd8-5687-90a2-4969a1e4eb34")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R208")
+			(value "330R")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-07330RL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-07330RL")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "1ad25870-c629-5e7d-89be-b9d46bf43b00")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R212")
+			(value "10k PD")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "1e91b659-db8f-556b-9146-d0027ef559ad")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R213")
+			(value "10k PD")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "e9785e4f-bc0b-5bad-a6e4-8151a8fda81c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R214")
+			(value "100R")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-07100RL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-07100RL")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "2f645d5f-5d83-572e-bb92-177a694efded")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R215")
+			(value "10k PD")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "b4e2ec22-3785-5ad7-8b6a-bc3befeabcd1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R216")
+			(value "10k PD")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "673f94db-0ac8-5577-ae74-8e991b7397a5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "RV201")
+			(value "V150LA20AP")
+			(footprint "Varistor:RV_Disc_D12mm_W4.5mm_P7.5mm")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Littelfuse")
+				(field
+					(name "Manufacturer_Part_Number") "V150LA20AP")
+				(field
+					(name "Footprint") "Varistor:RV_Disc_D12mm_W4.5mm_P7.5mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Varistor")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Littelfuse")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "V150LA20AP")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "6481ebf0-124d-5032-a7fe-3873741b37c4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SSR200")
+			(value "G3NA-220B-UTU")
+			(footprint "Espresso_HV:Omron_G3NA_Chassis_Mount")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Omron Automation and Safety")
+				(field
+					(name "Manufacturer_Part_Number") "G3NA-220B-UTU DC5-24")
+				(field
+					(name "Footprint") "Espresso_HV:Omron_G3NA_Chassis_Mount")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "OMRON_G3NA")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Omron Automation and Safety")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "G3NA-220B-UTU DC5-24")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "e0b5ad8b-f6e8-5a5b-bae9-e3336bd991fb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U201")
+			(value "MOC3052M 600V")
+			(footprint "Package_DIP:DIP-6_W7.62mm")
+			(fields
+				(field
+					(name "Manufacturer_Name") "onsemi")
+				(field
+					(name "Manufacturer_Part_Number") "MOC3052M")
+				(field
+					(name "Footprint") "Package_DIP:DIP-6_W7.62mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "MOC3052M")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "onsemi")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "MOC3052M")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "330355fa-4229-56a6-8b47-b4b75f6e67d7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U202")
+			(value "MOC3063M 600V")
+			(footprint "Package_DIP:DIP-6_W7.62mm")
+			(fields
+				(field
+					(name "Manufacturer_Name") "onsemi")
+				(field
+					(name "Manufacturer_Part_Number") "MOC3063M")
+				(field
+					(name "Footprint") "Package_DIP:DIP-6_W7.62mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "MOC3063M")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "onsemi")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "MOC3063M")
+			)
+			(property
+				(name "Sheetname")
+				(value "03. Safety Relay, Omron SSR & Load Triacs")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_03_ac_switching.kicad_sch")
+			)
+			(sheetpath
+				(names "/03. Safety Relay, Omron SSR & Load Triacs/")
+				(tstamps "/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0/")
+			)
+			(tstamps "52f80278-c039-58db-b5e9-edd859c9d28b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C205")
+			(value "100nF 25V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Murata Electronics")
+				(field
+					(name "Manufacturer_Part_Number") "GCM188R71E104KA57D")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "C_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Murata Electronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "GCM188R71E104KA57D")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "4ad7031e-8d7f-58b7-9177-856fab4c9acd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C206")
+			(value "10uF 16V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Murata Electronics")
+				(field
+					(name "Manufacturer_Part_Number") "GRM21BR61C106KE15L")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "C_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Murata Electronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "GRM21BR61C106KE15L")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "9c26877d-3186-5c33-8ca4-1ce98784331b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J204")
+			(value "BLDC_24V_HDR")
+			(footprint "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical")
+			(fields
+				(field
+					(name "Manufacturer_Name") "JST Sales America")
+				(field
+					(name "Manufacturer_Part_Number") "B4B-XH-A")
+				(field
+					(name "Footprint") "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Conn_01x04")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "JST Sales America")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "B4B-XH-A")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "0e92316e-a9f0-50d0-a2e3-4d93513b35bb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q206")
+			(value "SI2305CDS")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Vishay Siliconix")
+				(field
+					(name "Manufacturer_Part_Number") "SI2305CDS-T1-GE3")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Q_PMOS")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Vishay Siliconix")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "SI2305CDS-T1-GE3")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "b65e5710-63bc-5789-aeec-2576ab8d5943")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q207")
+			(value "2N7002")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "Manufacturer_Name") "onsemi")
+				(field
+					(name "Manufacturer_Part_Number") "2N7002LT1G")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Q_NMOS")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "onsemi")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "2N7002LT1G")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "817c84c4-5436-5bb2-8182-567e0d8b0752")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q208")
+			(value "2N7002")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "Manufacturer_Name") "onsemi")
+				(field
+					(name "Manufacturer_Part_Number") "2N7002LT1G")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Q_NMOS")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "onsemi")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "2N7002LT1G")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "3860697c-3fd8-57c5-8196-447248246dce")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R209")
+			(value "10k Gate PU")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "505a80fb-f4f4-5da8-b8e1-227a691a2cf0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R210")
+			(value "10k HV_EN PD")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "9db50dea-17e9-5b79-8f98-8abace8dcdbe")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R211")
+			(value "10k WDI PD")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "25ccd30d-259f-5b5c-a308-f0f9ab624fd8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R217")
+			(value "10k 1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "a2c9b27c-7e16-5e88-a6f0-967f02de0b81")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R218")
+			(value "10k 1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "6ee99485-2a19-5f49-90f4-9cd1e52f0a0b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R219")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-071KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "d572bd75-b4ef-5ede-9f5c-759ff8a52674")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R220")
+			(value "10k PD")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "49d1808a-d06c-5178-bb81-84a4dc3e1ff9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U203")
+			(value "TPS3823-33DBVR")
+			(footprint "Package_TO_SOT_SMD:SOT-23-5")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Texas Instruments")
+				(field
+					(name "Manufacturer_Part_Number") "TPS3823-33DBVR")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-5")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "TPS3823")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Texas Instruments")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "TPS3823-33DBVR")
+			)
+			(property
+				(name "Sheetname")
+				(value "04. TPS3823 Watchdog, HV_EN & BLDC Header")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_04_safety_interlock.kicad_sch")
+			)
+			(sheetpath
+				(names "/04. TPS3823 Watchdog, HV_EN & BLDC Header/")
+				(tstamps "/ba71652e-ae16-5817-80fc-683ce8a0ffe6/")
+			)
+			(tstamps "16f74299-f4d1-5bcd-b310-7e151fddddbb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C207")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Murata Electronics")
+				(field
+					(name "Manufacturer_Part_Number") "GCM188R71E104KA57D")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "C_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Murata Electronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "GCM188R71E104KA57D")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "95895392-a765-5f2a-b274-c9f1231b5860")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C208")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Murata Electronics")
+				(field
+					(name "Manufacturer_Part_Number") "GCM188R71E104KA57D")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "C_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Murata Electronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "GCM188R71E104KA57D")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "f3df8fca-d8fa-58e4-ae09-0ce1cc477526")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C209")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Murata Electronics")
+				(field
+					(name "Manufacturer_Part_Number") "GCM188R71E104KA57D")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "C_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Murata Electronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "GCM188R71E104KA57D")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "9ff42b7a-5aba-566c-9e9d-202a5c5a8cf5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C210")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Murata Electronics")
+				(field
+					(name "Manufacturer_Part_Number") "GCM188R71E104KA57D")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "C_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Murata Electronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "GCM188R71E104KA57D")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "cd46b847-b1c0-5355-a699-65be42379287")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C211")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Murata Electronics")
+				(field
+					(name "Manufacturer_Part_Number") "GCM188R71E104KA57D")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "C_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Murata Electronics")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "GCM188R71E104KA57D")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "b049c372-6f98-53d8-8117-111f45697b90")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D201")
+			(value "BAT54S")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Nexperia")
+				(field
+					(name "Manufacturer_Part_Number") "BAT54S,215")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "BAT54S")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Nexperia")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "BAT54S,215")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "47f06222-3040-5ec3-aad3-d4ab0b0357f8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D202")
+			(value "PESD5V0S1BA")
+			(footprint "Diode_SMD:D_SOD-323")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Nexperia")
+				(field
+					(name "Manufacturer_Part_Number") "PESD5V0S1BA,115")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-323")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "D_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Nexperia")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "PESD5V0S1BA,115")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "51de751e-f685-5397-a067-ab26d437e2ab")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D203")
+			(value "PESD5V0S1BA")
+			(footprint "Diode_SMD:D_SOD-323")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Nexperia")
+				(field
+					(name "Manufacturer_Part_Number") "PESD5V0S1BA,115")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-323")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "D_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Nexperia")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "PESD5V0S1BA,115")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "25399eeb-491c-585d-9de5-094233c74e44")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D204")
+			(value "PESD5V0S1BA")
+			(footprint "Diode_SMD:D_SOD-323")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Nexperia")
+				(field
+					(name "Manufacturer_Part_Number") "PESD5V0S1BA,115")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-323")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "D_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Nexperia")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "PESD5V0S1BA,115")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "d4161ada-7821-52e2-8c97-c563d7368c6c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J205")
+			(value "PT1000_M4_RTD")
+			(footprint "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-5.0-H_1x02_P5.00mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Phoenix Contact")
+				(field
+					(name "Manufacturer_Part_Number") "1935161")
+				(field
+					(name "Footprint") "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-5.0-H_1x02_P5.00mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Term_01x02")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Phoenix Contact")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "1935161")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "d5d79612-3e82-539e-8558-0b17881c9ded")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J206")
+			(value "PRESSURE_0_16BAR")
+			(footprint "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical")
+			(fields
+				(field
+					(name "Manufacturer_Name") "JST Sales America")
+				(field
+					(name "Manufacturer_Part_Number") "B3B-XH-A")
+				(field
+					(name "Footprint") "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Conn_01x03")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "JST Sales America")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "B3B-XH-A")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "e3c12c23-6af7-5762-95c3-aba4e75ea2ab")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J207")
+			(value "ROCKER_SWITCHES")
+			(footprint "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical")
+			(fields
+				(field
+					(name "Manufacturer_Name") "JST Sales America")
+				(field
+					(name "Manufacturer_Part_Number") "B4B-XH-A")
+				(field
+					(name "Footprint") "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Conn_01x04")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "JST Sales America")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "B4B-XH-A")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "539dcbeb-1eae-573d-ba2e-0c07c48d3b89")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J208")
+			(value "NAU7802_I2C_DNP")
+			(footprint "Connector_JST:JST_SH_SM05B-SRSS-TB_1x05-1MP_P1.00mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "JST Sales America")
+				(field
+					(name "Manufacturer_Part_Number") "SM05B-SRSS-TB")
+				(field
+					(name "Footprint") "Connector_JST:JST_SH_SM05B-SRSS-TB_1x05-1MP_P1.00mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Conn_01x05")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "JST Sales America")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "SM05B-SRSS-TB")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(property
+				(name "dnp")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "da0e50ef-dd99-5d1d-9cb5-95b2ac390b45")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J209")
+			(value "HV_UI_HARNESS_24P")
+			(footprint "Connector_Molex:Molex_Micro-Fit_3.0_43045-2400_2x12_P3.00mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Molex")
+				(field
+					(name "Manufacturer_Part_Number") "0430452400")
+				(field
+					(name "Footprint") "Connector_Molex:Molex_Micro-Fit_3.0_43045-2400_2x12_P3.00mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Harness_24")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Molex")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "0430452400")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "ad77e915-4f76-5a1c-b3ca-c1e6c7a046d2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "24")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J212")
+			(value "HV_UI_AUX_4P")
+			(footprint "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Molex")
+				(field
+					(name "Manufacturer_Part_Number") "0430450400")
+				(field
+					(name "Footprint") "Connector_Molex:Molex_Micro-Fit_3.0_43045-0400_2x02_P3.00mm_Horizontal")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "Harness_Aux4")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Molex")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "0430450400")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "0f32dc43-ab58-5abd-9979-e29a0010f0d8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R221")
+			(value "4.02k 0.1%")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Susumu")
+				(field
+					(name "Manufacturer_Part_Number") "RG2012P-4021-B-T5")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Susumu")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RG2012P-4021-B-T5")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "16bf50e6-47b1-55d2-87ff-6be4b3ef1114")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R222")
+			(value "10.0k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RT0603BRD0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RT0603BRD0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "45f7212c-1f40-5438-a37a-8ecb5b670247")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R223")
+			(value "20.0k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RT0603BRD0720KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RT0603BRD0720KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "15289ab1-ee7d-557b-8508-456a5c1a4250")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R224")
+			(value "10.0k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RT0603BRD0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RT0603BRD0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "02bf5ac8-b78e-52ad-b32f-16349a421022")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R225")
+			(value "20.0k 0.1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RT0603BRD0720KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RT0603BRD0720KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "540cbe3e-64e4-5750-bd79-0038e9800f9b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R226")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "54a881f4-2d6e-5d53-b908-82e6328ea9fc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R227")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "59298d2f-f5a4-5715-8ca7-9b89c1ad6e98")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R228")
+			(value "10k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R_V")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "05818c9f-6473-5c29-b20d-a4399753509c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R229")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-071KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "6fea8d12-0979-5d53-90cf-af56a917d444")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R230")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-071KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "5268baad-4ea5-55b5-a4d4-fb8e2847ba33")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R231")
+			(value "1k")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-071KL")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "61bdeaf5-6423-5aba-b131-83cd3a32cd50")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U204")
+			(value "MAX31865ATP+")
+			(footprint "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Analog Devices")
+				(field
+					(name "Manufacturer_Part_Number") "MAX31865ATP+")
+				(field
+					(name "Footprint") "Package_DFN_QFN:TQFN-20-1EP_5x5mm_P0.65mm_EP3.1x3.1mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Espresso_HV")
+				(part "MAX31865")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Analog Devices")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "MAX31865ATP+")
+			)
+			(property
+				(name "Sheetname")
+				(value "05. SELV Sensors, Switches & HV-UI Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "hv_05_selv_sensors_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/05. SELV Sensors, Switches & HV-UI Harness/")
+				(tstamps "/cea3d52b-c166-5105-a8e9-f8a933859039/")
+			)
+			(tstamps "5be864a3-b101-5daf-b6fc-cb90e34ec980")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Espresso_HV")
+			(part "BAT54S")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "BAT54S")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A_LO")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "K_HI")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "COM")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "C_V")
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C_V")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "~")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "~")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "Conn_01x03")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x03")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+5V")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "OUT")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "Conn_01x04")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x04")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "P3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "P4")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "Conn_01x05")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x05")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+3V3")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "SDA")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "SCL")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "DRDY")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "D_V")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_V")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "Fuse")
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "Fuse")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "~")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "~")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "G2RL_1A_E")
+			(fields
+				(field
+					(name "Reference") "K")
+				(field
+					(name "Value") "G2RL_1A_E")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "COIL+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "COIL-")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "COM_HV")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "NO_HV")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "H11AA1M")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "H11AA1M")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "AC_A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "AC_B")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "EMIT")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "COL")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "Harness_24")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Harness_24")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+5V0_SELV")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "+5V0_SELV_2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "+3V3_MCU")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND_1")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "GND_2")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "AC_ZC_IRQ")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "SSR_CTRL")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "PUMP_CTRL")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "SOL_CTRL")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "RLY_EN")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "WDT_HB")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "HV_SENSE")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "POEG_FLT_N")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "BLDC_PWM")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "BLDC_TACH")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "RTD_SCK")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "RTD_MISO")
+					(type "passive")
+				)
+				(pin
+					(num "18")
+					(name "RTD_MOSI")
+					(type "passive")
+				)
+				(pin
+					(num "19")
+					(name "RTD_CS_N")
+					(type "passive")
+				)
+				(pin
+					(num "20")
+					(name "RTD_DRDY")
+					(type "passive")
+				)
+				(pin
+					(num "21")
+					(name "PRES_ADC")
+					(type "passive")
+				)
+				(pin
+					(num "22")
+					(name "VREF_ADC")
+					(type "passive")
+				)
+				(pin
+					(num "23")
+					(name "SW_BREW_N")
+					(type "passive")
+				)
+				(pin
+					(num "24")
+					(name "SW_STEAM_N")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "Harness_Aux4")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Harness_Aux4")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "SW_PWR_N")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "SCALE_SDA")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "SCALE_SCL")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "SCALE_DRDY")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "MAX31865")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MAX31865")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VDD")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "DVDD")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "RTDIN+")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "RTDIN-")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "FORCE+")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "FORCE-")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "REFIN+")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "REFIN-")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "SCK")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "SDO_MISO")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "SDI_MOSI")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "CS_N")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "DRDY_N")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "GND")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "MOC3052M")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MOC3052M")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "LED_A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "LED_K")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "MT1")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "MT2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "MOC3063M")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MOC3063M")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "LED_A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "LED_K")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "MT1")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "MT2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "OMRON_G3NA")
+			(fields
+				(field
+					(name "Reference") "SSR")
+				(field
+					(name "Value") "OMRON_G3NA")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "LOAD_L1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "LOAD_T1")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "CTRL+")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "CTRL-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "PSU_ACDC")
+			(fields
+				(field
+					(name "Reference") "PS")
+				(field
+					(name "Value") "PSU_ACDC")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "AC_L")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "AC_N")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "+5V_OUT")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND_OUT")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "Q_NMOS")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "Q_NMOS")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "Q_PMOS")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "Q_PMOS")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "R")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "~")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "~")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "R_V")
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R_V")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "~")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "~")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "TPS3823")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "TPS3823")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "RESET_N")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "MR_N")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "WDI")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "VDD")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "TRIAC")
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "TRIAC")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "MT1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "MT2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "G")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "Term_01x02")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Term_01x02")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "Term_01x02_L")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Term_01x02_L")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "Term_01x03")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Term_01x03")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "L")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "N")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "PE")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Espresso_HV")
+			(part "Varistor")
+			(fields
+				(field
+					(name "Reference") "RV")
+				(field
+					(name "Value") "Varistor")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+				(field
+					(name "Manufacturer_Name")
+				)
+				(field
+					(name "Manufacturer_Part_Number")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "~")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "~")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Espresso_HV")
+			(uri "${KIPRJMOD}/local_lib/Espresso_HV.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "+3V3_MCU")
+			(class "Default")
+			(node
+				(ref "C205")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C207")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D201")
+				(pin "2")
+				(pinfunction "K_HI_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J208")
+				(pin "1")
+				(pinfunction "+3V3_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J209")
+				(pin "3")
+				(pinfunction "+3V3_MCU_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R202")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R226")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R227")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R228")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U203")
+				(pin "3")
+				(pinfunction "MR_N_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U203")
+				(pin "5")
+				(pinfunction "VDD_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "1")
+				(pinfunction "VDD_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "2")
+				(pinfunction "DVDD_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "2")
+			(name "+5V0_HV_EN")
+			(class "SELV_5V,Default")
+			(node
+				(ref "C206")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D200")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J204")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "K200")
+				(pin "1")
+				(pinfunction "COIL+_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q206")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R205")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R208")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R210")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R214")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R217")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R219")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "3")
+			(name "+5V0_SELV")
+			(class "SELV_5V,Default")
+			(node
+				(ref "C200")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C201")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J206")
+				(pin "1")
+				(pinfunction "+5V_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J209")
+				(pin "1")
+				(pinfunction "+5V0_SELV_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J209")
+				(pin "2")
+				(pinfunction "+5V0_SELV_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "PS200")
+				(pin "3")
+				(pinfunction "+5V_OUT_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q206")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R209")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R224")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/AC_LINE_RAW")
+			(class "Default")
+			(node
+				(ref "F200")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J200")
+				(pin "1")
+				(pinfunction "L_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/01. Mains Inlet, 15A Fuse, MOV & 5V SELV PSU/PE_EARTH")
+			(class "Default")
+			(node
+				(ref "J200")
+				(pin "3")
+				(pinfunction "PE_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J210")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J210")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/02. H11AA1M 120V{slash}60Hz Zero-Cross Detector/ZC_LED_A")
+			(class "Default")
+			(node
+				(ref "R200")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U200")
+				(pin "1")
+				(pinfunction "AC_A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/02. H11AA1M 120V{slash}60Hz Zero-Cross Detector/ZC_LED_B")
+			(class "Default")
+			(node
+				(ref "R201")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U200")
+				(pin "2")
+				(pinfunction "AC_B_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/AC_HEATER_OUT")
+			(class "Default")
+			(node
+				(ref "J211")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SSR200")
+				(pin "2")
+				(pinfunction "LOAD_T1_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "9")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/AC_HEATER_SAFE")
+			(class "Default")
+			(node
+				(ref "K200")
+				(pin "4")
+				(pinfunction "NO_HV_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "SSR200")
+				(pin "1")
+				(pinfunction "LOAD_L1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "10")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/AC_PUMP_SW")
+			(class "Default")
+			(node
+				(ref "C203")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J202")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q200")
+				(pin "1")
+				(pinfunction "MT1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV201")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "11")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/AC_SOL_SW")
+			(class "Default")
+			(node
+				(ref "C204")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J203")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q201")
+				(pin "1")
+				(pinfunction "MT1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/PUMP_GATE")
+			(class "Default")
+			(node
+				(ref "Q200")
+				(pin "3")
+				(pinfunction "G_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R203")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/PUMP_GATE_PRE")
+			(class "Default")
+			(node
+				(ref "R203")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U201")
+				(pin "4")
+				(pinfunction "MT1_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/PUMP_OPTO_A")
+			(class "Default")
+			(node
+				(ref "R205")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U201")
+				(pin "1")
+				(pinfunction "LED_A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/PUMP_OPTO_K")
+			(class "Default")
+			(node
+				(ref "Q204")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U201")
+				(pin "2")
+				(pinfunction "LED_K_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "16")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/PUMP_SNUB")
+			(class "Default")
+			(node
+				(ref "C203")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R204")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/RLY_COIL_LO")
+			(class "Default")
+			(node
+				(ref "D200")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "K200")
+				(pin "2")
+				(pinfunction "COIL-_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q202")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SOL_GATE")
+			(class "Default")
+			(node
+				(ref "Q201")
+				(pin "3")
+				(pinfunction "G_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R206")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SOL_GATE_PRE")
+			(class "Default")
+			(node
+				(ref "R206")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U202")
+				(pin "4")
+				(pinfunction "MT1_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SOL_OPTO_A")
+			(class "Default")
+			(node
+				(ref "R208")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U202")
+				(pin "1")
+				(pinfunction "LED_A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SOL_OPTO_K")
+			(class "Default")
+			(node
+				(ref "Q205")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U202")
+				(pin "2")
+				(pinfunction "LED_K_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SOL_SNUB")
+			(class "Default")
+			(node
+				(ref "C204")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R207")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SSR_CTRL_HI")
+			(class "Default")
+			(node
+				(ref "J201")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R214")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SSR200")
+				(pin "3")
+				(pinfunction "CTRL+_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "/03. Safety Relay, Omron SSR & Load Triacs/SSR_CTRL_LO")
+			(class "Default")
+			(node
+				(ref "J201")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q203")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "SSR200")
+				(pin "4")
+				(pinfunction "CTRL-_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "/04. TPS3823 Watchdog, HV_EN & BLDC Header/BLDC_PWM_GATED")
+			(class "Default")
+			(node
+				(ref "J204")
+				(pin "3")
+				(pinfunction "P3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q208")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R219")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R220")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "/04. TPS3823 Watchdog, HV_EN & BLDC Header/PMOS_GATE_N")
+			(class "Default")
+			(node
+				(ref "Q206")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q207")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R209")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/PRESSURE_ADC_IN")
+			(class "Default")
+			(node
+				(ref "C208")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D201")
+				(pin "3")
+				(pinfunction "COM_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J209")
+				(pin "21")
+				(pinfunction "PRES_ADC_21")
+				(pintype "passive")
+			)
+			(node
+				(ref "R222")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R223")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "28")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/PRES_RAW")
+			(class "Default")
+			(node
+				(ref "J206")
+				(pin "2")
+				(pinfunction "OUT_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R222")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_DRDY_N")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "20")
+				(pinfunction "RTD_DRDY_20")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "13")
+				(pinfunction "DRDY_N_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_N")
+			(class "Default")
+			(node
+				(ref "J205")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "4")
+				(pinfunction "RTDIN-_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "6")
+				(pinfunction "FORCE-_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_P")
+			(class "Default")
+			(node
+				(ref "J205")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "3")
+				(pinfunction "RTDIN+_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "5")
+				(pinfunction "FORCE+_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_REFIN_N")
+			(class "Default")
+			(node
+				(ref "R221")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "8")
+				(pinfunction "REFIN-_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_REFIN_P")
+			(class "Default")
+			(node
+				(ref "R221")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "7")
+				(pinfunction "REFIN+_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_SPI_CS_N")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "19")
+				(pinfunction "RTD_CS_N_19")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "12")
+				(pinfunction "CS_N_12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "35")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_SPI_MISO")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "17")
+				(pinfunction "RTD_MISO_17")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "10")
+				(pinfunction "SDO_MISO_10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "36")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_SPI_MOSI")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "18")
+				(pinfunction "RTD_MOSI_18")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "11")
+				(pinfunction "SDI_MOSI_11")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "37")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/RTD_SPI_SCK")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "16")
+				(pinfunction "RTD_SCK_16")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "9")
+				(pinfunction "SCK_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "38")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SCALE_DRDY")
+			(class "Default")
+			(node
+				(ref "J208")
+				(pin "5")
+				(pinfunction "DRDY_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "J212")
+				(pin "4")
+				(pinfunction "SCALE_DRDY_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "39")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SCALE_I2C_SCL")
+			(class "Default")
+			(node
+				(ref "J208")
+				(pin "4")
+				(pinfunction "SCL_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J212")
+				(pin "3")
+				(pinfunction "SCALE_SCL_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "40")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SCALE_I2C_SDA")
+			(class "Default")
+			(node
+				(ref "J208")
+				(pin "3")
+				(pinfunction "SDA_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J212")
+				(pin "2")
+				(pinfunction "SCALE_SDA_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "41")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SW_BREW_N")
+			(class "Default")
+			(node
+				(ref "C209")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J209")
+				(pin "23")
+				(pinfunction "SW_BREW_N_23")
+				(pintype "passive")
+			)
+			(node
+				(ref "R229")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SW_BREW_RAW")
+			(class "Default")
+			(node
+				(ref "D202")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J207")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R226")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R229")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SW_POWER_N")
+			(class "Default")
+			(node
+				(ref "C211")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J212")
+				(pin "1")
+				(pinfunction "SW_PWR_N_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R231")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "44")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SW_PWR_RAW")
+			(class "Default")
+			(node
+				(ref "D204")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J207")
+				(pin "3")
+				(pinfunction "P3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R228")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R231")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SW_STEAM_N")
+			(class "Default")
+			(node
+				(ref "C210")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J209")
+				(pin "24")
+				(pinfunction "SW_STEAM_N_24")
+				(pintype "passive")
+			)
+			(node
+				(ref "R230")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "46")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/SW_STEAM_RAW")
+			(class "Default")
+			(node
+				(ref "D203")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J207")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R227")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R230")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "47")
+			(name "/05. SELV Sensors, Switches & HV-UI Harness/VREF_5V_DIV_ADC")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "22")
+				(pinfunction "VREF_ADC_22")
+				(pintype "passive")
+			)
+			(node
+				(ref "R224")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R225")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "48")
+			(name "AC_LINE_FUSED")
+			(class "HV_MAINS_AC,Default")
+			(node
+				(ref "F200")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "K200")
+				(pin "3")
+				(pinfunction "COM_HV_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "PS200")
+				(pin "1")
+				(pinfunction "AC_L_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q200")
+				(pin "2")
+				(pinfunction "MT2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q201")
+				(pin "2")
+				(pinfunction "MT2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R200")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R204")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R207")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV200")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV201")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U201")
+				(pin "6")
+				(pinfunction "MT2_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U202")
+				(pin "6")
+				(pinfunction "MT2_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
+			(name "AC_NEUTRAL")
+			(class "HV_MAINS_AC,Default")
+			(node
+				(ref "J200")
+				(pin "2")
+				(pinfunction "N_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J202")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J203")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J211")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "PS200")
+				(pin "2")
+				(pinfunction "AC_N_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R201")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "RV200")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "50")
+			(name "AC_ZEROCROSS_IRQ")
+			(class "HV_MAINS_AC,Default")
+			(node
+				(ref "C202")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J209")
+				(pin "6")
+				(pinfunction "AC_ZC_IRQ_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "R202")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U200")
+				(pin "5")
+				(pinfunction "COL_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "BLDC_PWM_OUT")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "14")
+				(pinfunction "BLDC_PWM_14")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q208")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "BLDC_TACH_IN")
+			(class "Default")
+			(node
+				(ref "J204")
+				(pin "4")
+				(pinfunction "P4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J209")
+				(pin "15")
+				(pinfunction "BLDC_TACH_15")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
+			(name "BOILER_SSR_CTRL")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "7")
+				(pinfunction "SSR_CTRL_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q203")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R213")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "54")
+			(name "GND")
+			(class "Default")
+			(node
+				(ref "C200")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C201")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C202")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C205")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C206")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C207")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C208")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C209")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C210")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C211")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D201")
+				(pin "1")
+				(pinfunction "A_LO_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D202")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D203")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D204")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J204")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J206")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "J207")
+				(pin "4")
+				(pinfunction "P4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J208")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J209")
+				(pin "4")
+				(pinfunction "GND_1_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "J209")
+				(pin "5")
+				(pinfunction "GND_2_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "PS200")
+				(pin "4")
+				(pinfunction "GND_OUT_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q202")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q203")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q204")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q205")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q207")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q208")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R210")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R211")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R212")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R213")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R215")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R216")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R218")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R220")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R223")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R225")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U200")
+				(pin "4")
+				(pinfunction "EMIT_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U203")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U204")
+				(pin "14")
+				(pinfunction "GND_14")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "55")
+			(name "HV_EN_SENSE_IN")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "12")
+				(pinfunction "HV_SENSE_12")
+				(pintype "passive")
+			)
+			(node
+				(ref "R217")
+				(pin "2")
+				(pinfunction "~_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R218")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "56")
+			(name "POEG_HV_FAULT_N")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "13")
+				(pinfunction "POEG_FLT_N_13")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q207")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U203")
+				(pin "1")
+				(pinfunction "RESET_N_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "57")
+			(name "PUMP_TRIAC_CTRL")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "8")
+				(pinfunction "PUMP_CTRL_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q204")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R215")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "58")
+			(name "SAFETY_RELAY_EN")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "10")
+				(pinfunction "RLY_EN_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q202")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R212")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "59")
+			(name "SOLENOID_TRIAC_CTRL")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "9")
+				(pinfunction "SOL_CTRL_9")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q205")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R216")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "60")
+			(name "WDT_HEARTBEAT_OUT")
+			(class "Default")
+			(node
+				(ref "J209")
+				(pin "11")
+				(pinfunction "WDT_HB_11")
+				(pintype "passive")
+			)
+			(node
+				(ref "R211")
+				(pin "1")
+				(pinfunction "~_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U203")
+				(pin "4")
+				(pinfunction "WDI_4")
+				(pintype "passive")
+			)
+		)
+	)
+)
