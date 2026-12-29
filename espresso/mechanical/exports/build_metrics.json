@@ -1,0 +1,154 @@
+{
+  "e24_deck_height_mm": 380.0,
+  "us_cabinet_clearance_mm": 457.2,
+  "display_tilt_deg": 45.0,
+  "peak_above_deck_mm": 63.64,
+  "total_installed_height_mm": 443.64,
+  "cabinet_margin_mm": 13.56,
+  "parts": {
+    "display_housing": {
+      "volume_mm3": 122171.11,
+      "bbox_mm": {
+        "x": [
+          -88.3,
+          88.3
+        ],
+        "y": [
+          -58.64,
+          39.29
+        ],
+        "z": [
+          -34.29,
+          63.64
+        ]
+      },
+      "size_mm": [
+        176.6,
+        97.93,
+        97.93
+      ],
+      "step_bytes": 415980,
+      "stl_bytes": 894584
+    },
+    "rear_rf_cap": {
+      "volume_mm3": 3704.09,
+      "bbox_mm": {
+        "x": [
+          -6.0,
+          50.0
+        ],
+        "y": [
+          5.28,
+          26.85
+        ],
+        "z": [
+          10.68,
+          32.25
+        ]
+      },
+      "size_mm": [
+        56.0,
+        21.57,
+        21.57
+      ],
+      "step_bytes": 88994,
+      "stl_bytes": 104184
+    },
+    "funnel_mount": {
+      "volume_mm3": 85632.37,
+      "bbox_mm": {
+        "x": [
+          -98.0,
+          98.0
+        ],
+        "y": [
+          -8.0,
+          72.0
+        ],
+        "z": [
+          -9.0,
+          25.4
+        ]
+      },
+      "size_mm": [
+        196.0,
+        80.0,
+        34.4
+      ],
+      "step_bytes": 266646,
+      "stl_bytes": 242084
+    },
+    "assembly2_hv_bracket": {
+      "volume_mm3": 70588.94,
+      "bbox_mm": {
+        "x": [
+          -84.0,
+          84.0
+        ],
+        "y": [
+          -48.0,
+          48.0
+        ],
+        "z": [
+          0.0,
+          27.5
+        ]
+      },
+      "size_mm": [
+        168.0,
+        96.0,
+        27.5
+      ],
+      "step_bytes": 236044,
+      "stl_bytes": 425284
+    },
+    "assembly3_ssr_spreader": {
+      "volume_mm3": 38624.81,
+      "bbox_mm": {
+        "x": [
+          -46.0,
+          46.0
+        ],
+        "y": [
+          -35.0,
+          35.0
+        ],
+        "z": [
+          -0.0,
+          6.5
+        ]
+      },
+      "size_mm": [
+        92.0,
+        70.0,
+        6.5
+      ],
+      "step_bytes": 179108,
+      "stl_bytes": 258684
+    },
+    "assembly1_display_head": {
+      "volume_mm3": 211507.57,
+      "bbox_mm": {
+        "x": [
+          -98.0,
+          98.0
+        ],
+        "y": [
+          -58.64,
+          72.0
+        ],
+        "z": [
+          -34.29,
+          63.64
+        ]
+      },
+      "size_mm": [
+        196.0,
+        130.64,
+        97.93
+      ],
+      "step_bytes": 787021,
+      "stl_bytes": 1240684
+    }
+  }
+}

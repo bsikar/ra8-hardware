@@ -1,0 +1,1793 @@
+{
+  "assembly1_display_head.step": {
+    "status": "ok",
+    "ok": true,
+    "passed": false,
+    "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\agy-espresso-hw\\mech-cad\\espresso\\mechanical\\exports\\assembly1_display_head.step",
+    "file_size_bytes": 787021,
+    "cache_hit": false,
+    "checks_run": [
+      "non_empty_geometry",
+      "valid_solids",
+      "overlaps",
+      "floating_parts",
+      "dfm",
+      "dfm:wall_thickness",
+      "dfm:overhangs",
+      "dfm:sharp_slivers"
+    ],
+    "findings": [
+      {
+        "severity": "error",
+        "check": "dfm_overhangs",
+        "part": "=>[0:1:1:4]",
+        "message": "=>[0:1:1:4]: Unsupported downward-facing overhang (> 45 deg) covers 31.8% of surface area (limit <= 5.0% for fdm) near [0.0, 31.64, -1.372] mm.",
+        "failure_class": "blatant_defect",
+        "evidence": {
+          "measured": 0.3175,
+          "threshold": 0.05,
+          "direction": "max",
+          "unit": "ratio",
+          "margin_ratio": 6.35,
+          "assumption_key": "max_overhang_fraction",
+          "assumption_source": "default_heuristic"
+        },
+        "interpretation_hint": "Bed-print overhang depends strongly on part orientation (`print_up`) and whether supports are planned; try re-orienting `print_up`, adding chamfers, or overriding `max_overhang_deg` / `max_overhang_fraction`."
+      }
+    ],
+    "solid_count": 3,
+    "shell_count": 3,
+    "open_shell_count": 0,
+    "valid_solid_count": 3,
+    "invalid_solid_count": 0,
+    "invalid_solid_indices": [],
+    "validity_checked_count": 3,
+    "validity_partial": false,
+    "total_volume_mm3": 211507.5652,
+    "bbox_mm": [
+      -98.0,
+      -58.6434,
+      -34.2909,
+      98.0,
+      72.0,
+      63.6434
+    ],
+    "dimensions_mm": [
+      196.0,
+      130.6434,
+      97.9343
+    ],
+    "interference_free": true,
+    "colliding_pair_count": 0,
+    "max_interference_volume_mm3": 0.0,
+    "mechanically_connected": true,
+    "connected_component_count": 1,
+    "partial_audit": false,
+    "interference": {
+      "solid_count": 3,
+      "colliding_pair_count": 0,
+      "nominal_contact_pair_count": 0,
+      "contact_tolerance_mm3": 0.0,
+      "max_interference_volume_mm3": 0.0,
+      "interference_free": true,
+      "contact_tolerance_mm": 0.002,
+      "near_miss_max_mm": 0.1,
+      "contact_pair_count": 2,
+      "mechanically_connected": true,
+      "connected_component_count": 1,
+      "near_miss_gap_count": 0,
+      "checked_pairs": 2,
+      "pairs_checked": 3,
+      "total_pairs": 3,
+      "partial_audit": false,
+      "budget_exceeded": false,
+      "sampling_timed_out": false,
+      "audit_budget_s": 20.925,
+      "audit_elapsed_s": 1.047,
+      "distance_checked_pairs": 3,
+      "mesh_prefilter": true,
+      "enclosure_containment_checked": false,
+      "protruding_solid_count": 0,
+      "enclosure_contained": true,
+      "spatial_audit_passed": true
+    },
+    "solids": [
+      {
+        "index": 0,
+        "name": "=>[0:1:1:2]",
+        "volume_mm3": 122171.1075,
+        "valid": true,
+        "bbox_mm": [
+          -88.3,
+          -58.6434,
+          -34.2909,
+          88.3,
+          39.2909,
+          63.6434
+        ]
+      },
+      {
+        "index": 1,
+        "name": "=>[0:1:1:3]",
+        "volume_mm3": 3704.0912,
+        "valid": true,
+        "bbox_mm": [
+          -6.0,
+          5.2791,
+          10.6811,
+          50.0,
+          26.8458,
+          32.2478
+        ]
+      },
+      {
+        "index": 2,
+        "name": "=>[0:1:1:4]",
+        "volume_mm3": 85632.3665,
+        "valid": true,
+        "bbox_mm": [
+          -98.0,
+          -8.0,
+          -9.0,
+          98.0,
+          72.0,
+          25.402
+        ]
+      }
+    ],
+    "elapsed_s": 2.561,
+    "timeout_s": 25.0,
+    "dfm": {
+      "passed": false,
+      "process": "fdm",
+      "material": "ASA",
+      "limit_source": "process_profile_heuristic",
+      "min_wall_limit_mm": 1.2,
+      "max_wall_limit_mm": null,
+      "checks": [
+        "wall_thickness",
+        "overhangs",
+        "sharp_slivers"
+      ],
+      "parts_audited": 3,
+      "partial": false,
+      "parts": [
+        {
+          "passed": true,
+          "partial": false,
+          "part": "=>[0:1:1:2]",
+          "process": "fdm",
+          "material": "ASA",
+          "limit_source": "process_profile_heuristic",
+          "min_wall_limit_mm": 1.2,
+          "max_wall_limit_mm": null,
+          "checks_executed": [
+            "wall_thickness",
+            "overhangs",
+            "sharp_slivers"
+          ],
+          "findings": [],
+          "wall_thickness": {
+            "passed": true,
+            "min_wall_limit_mm": 1.2,
+            "max_wall_limit_mm": null,
+            "sample_count": 400,
+            "hit_count": 400,
+            "ray_coverage": 1.0,
+            "min_mm": 1.5,
+            "p01_mm": 1.5,
+            "p10_mm": 2.6,
+            "p50_mm": 3.0,
+            "p90_mm": 10.4,
+            "worst_location_mm": [
+              2.571,
+              5.237,
+              14.882
+            ],
+            "partial": false
+          },
+          "overhangs": {
+            "passed": true,
+            "print_up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "max_overhang_deg": 45.0,
+            "unsupported_area_mm2": 187.1228,
+            "total_area_mm2": 77421.8995,
+            "unsupported_fraction": 0.00242,
+            "max_overhang_fraction": 0.05,
+            "overhang_centroid_mm": [
+              3.978,
+              7.16,
+              25.139
+            ]
+          },
+          "sharp_slivers": {
+            "passed": true,
+            "threshold_deg": 35.0,
+            "min_edge_len_mm": 1.0,
+            "knife_edge_count": 0,
+            "knife_edge_length_mm": 0.0,
+            "min_wedge_angle_deg": 62.3,
+            "worst_witness_xyz": null
+          }
+        },
+        {
+          "passed": true,
+          "partial": false,
+          "part": "=>[0:1:1:3]",
+          "process": "fdm",
+          "material": "ASA",
+          "limit_source": "process_profile_heuristic",
+          "min_wall_limit_mm": 1.2,
+          "max_wall_limit_mm": null,
+          "checks_executed": [
+            "wall_thickness",
+            "overhangs",
+            "sharp_slivers"
+          ],
+          "findings": [],
+          "wall_thickness": {
+            "passed": true,
+            "min_wall_limit_mm": 1.2,
+            "max_wall_limit_mm": null,
+            "sample_count": 400,
+            "hit_count": 400,
+            "ray_coverage": 1.0,
+            "min_mm": 1.5,
+            "p01_mm": 1.5,
+            "p10_mm": 3.0,
+            "p50_mm": 3.0,
+            "p90_mm": 27.5,
+            "worst_location_mm": [
+              43.755,
+              20.296,
+              23.577
+            ],
+            "partial": false
+          },
+          "overhangs": {
+            "passed": true,
+            "print_up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "max_overhang_deg": 45.0,
+            "unsupported_area_mm2": 0.3196,
+            "total_area_mm2": 3026.6224,
+            "unsupported_fraction": 0.00011,
+            "max_overhang_fraction": 0.05,
+            "overhang_centroid_mm": [
+              21.77,
+              17.437,
+              22.132
+            ]
+          },
+          "sharp_slivers": {
+            "passed": true,
+            "threshold_deg": 35.0,
+            "min_edge_len_mm": 1.0,
+            "knife_edge_count": 0,
+            "knife_edge_length_mm": 0.0,
+            "min_wedge_angle_deg": 90.0,
+            "worst_witness_xyz": null
+          }
+        },
+        {
+          "passed": false,
+          "partial": false,
+          "part": "=>[0:1:1:4]",
+          "process": "fdm",
+          "material": "ASA",
+          "limit_source": "process_profile_heuristic",
+          "min_wall_limit_mm": 1.2,
+          "max_wall_limit_mm": null,
+          "checks_executed": [
+            "wall_thickness",
+            "overhangs",
+            "sharp_slivers"
+          ],
+          "failure_context": {
+            "has_blatant_defects": true,
+            "has_only_nuanced_or_contextual": false,
+            "counts_by_class": {
+              "blatant_defect": 1,
+              "heuristic_violation": 0,
+              "borderline_nuanced": 0,
+              "contextual_tradeoff": 0
+            },
+            "triage_guidance": "1 blatant physical/topological defect(s) detected\u2014fix the underlying geometry, setup, or solver error before relaxing any heuristic thresholds."
+          },
+          "findings": [
+            {
+              "severity": "error",
+              "check": "dfm_overhangs",
+              "part": "=>[0:1:1:4]",
+              "message": "=>[0:1:1:4]: Unsupported downward-facing overhang (> 45 deg) covers 31.8% of surface area (limit <= 5.0% for fdm) near [0.0, 31.64, -1.372] mm.",
+              "failure_class": "blatant_defect",
+              "evidence": {
+                "measured": 0.3175,
+                "threshold": 0.05,
+                "direction": "max",
+                "unit": "ratio",
+                "margin_ratio": 6.35,
+                "assumption_key": "max_overhang_fraction",
+                "assumption_source": "default_heuristic"
+              },
+              "interpretation_hint": "Bed-print overhang depends strongly on part orientation (`print_up`) and whether supports are planned; try re-orienting `print_up`, adding chamfers, or overriding `max_overhang_deg` / `max_overhang_fraction`."
+            }
+          ],
+          "assumptions_note": "Baseline heuristic limits for process='fdm'; override with `min_wall_mm`/`max_wall_mm`/`max_overhang_deg` when supplier or drawing requirements differ.",
+          "wall_thickness": {
+            "passed": true,
+            "min_wall_limit_mm": 1.2,
+            "max_wall_limit_mm": null,
+            "sample_count": 400,
+            "hit_count": 400,
+            "ray_coverage": 1.0,
+            "min_mm": 0.5,
+            "p01_mm": 1.267,
+            "p10_mm": 4.0,
+            "p50_mm": 4.5,
+            "p90_mm": 14.923,
+            "worst_location_mm": [
+              4.907,
+              71.5,
+              2.511
+            ],
+            "partial": false
+          },
+          "overhangs": {
+            "passed": false,
+            "print_up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "max_overhang_deg": 45.0,
+            "unsupported_area_mm2": 12408.9817,
+            "total_area_mm2": 39083.3779,
+            "unsupported_fraction": 0.3175,
+            "max_overhang_fraction": 0.05,
+            "overhang_centroid_mm": [
+              0.0,
+              31.64,
+              -1.372
+            ]
+          },
+          "sharp_slivers": {
+            "passed": true,
+            "threshold_deg": 35.0,
+            "min_edge_len_mm": 1.0,
+            "knife_edge_count": 0,
+            "knife_edge_length_mm": 0.0,
+            "min_wedge_angle_deg": 45.0,
+            "worst_witness_xyz": null
+          }
+        }
+      ]
+    },
+    "checks_not_run": [
+      "fasteners (fasteners_json)",
+      "insertion_path (insertion_checks_json)",
+      "enclosure (enclosure_solid_indices)",
+      "expected_parts",
+      "visual_diff (baseline_step_path)"
+    ],
+    "limitations": [
+      "non_step_keepouts: verify virtual keep-outs in CAD/Python",
+      "pairwise_clearance_margins: overlaps only; measure tight gaps"
+    ],
+    "overridden_assumptions": [],
+    "passed_with_default_assumptions": false,
+    "assumptions": {
+      "step_brep": {
+        "contact_tolerance_mm3": {
+          "value": 0.0,
+          "default": 0.0,
+          "source": "default_heuristic",
+          "unit": "mm3"
+        },
+        "mechanically_connected": {
+          "value": true,
+          "default": true,
+          "source": "default_heuristic",
+          "unit": "bool"
+        },
+        "timeout_s": {
+          "value": 25.0,
+          "default": 25.0,
+          "source": "default_heuristic",
+          "unit": "s"
+        }
+      },
+      "dfm": {
+        "process": {
+          "value": "fdm",
+          "default": "general",
+          "source": "explicit_override"
+        },
+        "min_wall_mm": {
+          "value": 1.2,
+          "default": null,
+          "source": "process_profile_heuristic",
+          "unit": "mm"
+        },
+        "max_wall_mm": {
+          "value": null,
+          "default": null,
+          "source": "unset_measurement_only",
+          "unit": "mm"
+        },
+        "wall_samples": {
+          "value": 400,
+          "default": 400,
+          "source": "default_heuristic",
+          "unit": "count"
+        },
+        "min_wall_ray_coverage": {
+          "value": 0.75,
+          "default": 0.75,
+          "source": "default_heuristic",
+          "unit": "ratio"
+        },
+        "max_overhang_deg": {
+          "value": 45.0,
+          "default": 45.0,
+          "source": "process_profile_heuristic",
+          "unit": "deg"
+        },
+        "max_overhang_fraction": {
+          "name": "max_overhang_fraction",
+          "value": 0.05,
+          "default": 0.05,
+          "unit": "ratio",
+          "source": "default_heuristic",
+          "intended_use": "Max fraction of total surface area allowed to overhang unsupported.",
+          "how_to_override": "assumptions_json['max_overhang_fraction']",
+          "when_to_change": "Raise to 0.15-0.30 when sacrificial/soluble supports are planned."
+        },
+        "min_wedge_angle_deg": {
+          "value": 35.0,
+          "default": 35.0,
+          "source": "default_heuristic",
+          "unit": "deg"
+        }
+      }
+    },
+    "failure_context": {
+      "has_blatant_defects": true,
+      "has_only_nuanced_or_contextual": false,
+      "counts_by_class": {
+        "blatant_defect": 1,
+        "heuristic_violation": 0,
+        "borderline_nuanced": 0,
+        "contextual_tradeoff": 0
+      },
+      "triage_guidance": "1 blatant physical/topological defect(s) detected\u2014fix the underlying geometry, setup, or solver error before relaxing any heuristic thresholds."
+    }
+  },
+  "display_housing.step": {
+    "status": "ok",
+    "ok": true,
+    "passed": true,
+    "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\agy-espresso-hw\\mech-cad\\espresso\\mechanical\\exports\\display_housing.step",
+    "file_size_bytes": 415980,
+    "cache_hit": false,
+    "checks_run": [
+      "non_empty_geometry",
+      "valid_solids",
+      "overlaps",
+      "floating_parts",
+      "dfm",
+      "dfm:wall_thickness",
+      "dfm:overhangs",
+      "dfm:sharp_slivers"
+    ],
+    "findings": [],
+    "solid_count": 1,
+    "shell_count": 1,
+    "open_shell_count": 0,
+    "valid_solid_count": 1,
+    "invalid_solid_count": 0,
+    "invalid_solid_indices": [],
+    "validity_checked_count": 1,
+    "validity_partial": false,
+    "total_volume_mm3": 122171.1075,
+    "bbox_mm": [
+      -88.3,
+      -58.6434,
+      -34.2909,
+      88.3,
+      39.2909,
+      63.6434
+    ],
+    "dimensions_mm": [
+      176.6,
+      97.9343,
+      97.9343
+    ],
+    "interference_free": true,
+    "colliding_pair_count": 0,
+    "max_interference_volume_mm3": 0.0,
+    "mechanically_connected": true,
+    "connected_component_count": 1,
+    "partial_audit": false,
+    "interference": {
+      "solid_count": 1,
+      "colliding_pair_count": 0,
+      "nominal_contact_pair_count": 0,
+      "contact_tolerance_mm3": 0.0,
+      "max_interference_volume_mm3": 0.0,
+      "interference_free": true,
+      "contact_tolerance_mm": 0.002,
+      "near_miss_max_mm": 0.1,
+      "contact_pair_count": 0,
+      "mechanically_connected": true,
+      "connected_component_count": 1,
+      "near_miss_gap_count": 0,
+      "checked_pairs": 0,
+      "pairs_checked": 0,
+      "total_pairs": 0,
+      "partial_audit": false,
+      "budget_exceeded": false,
+      "sampling_timed_out": false,
+      "audit_budget_s": 20.925,
+      "audit_elapsed_s": 0.0,
+      "distance_checked_pairs": 0,
+      "mesh_prefilter": false,
+      "enclosure_containment_checked": false,
+      "protruding_solid_count": 0,
+      "enclosure_contained": true,
+      "spatial_audit_passed": true
+    },
+    "solids": [
+      {
+        "index": 0,
+        "name": "=>[0:1:1:2]",
+        "volume_mm3": 122171.1075,
+        "valid": true,
+        "bbox_mm": [
+          -88.3,
+          -58.6434,
+          -34.2909,
+          88.3,
+          39.2909,
+          63.6434
+        ]
+      }
+    ],
+    "elapsed_s": 1.026,
+    "timeout_s": 25.0,
+    "dfm": {
+      "passed": true,
+      "process": "fdm",
+      "material": "ASA",
+      "limit_source": "process_profile_heuristic",
+      "min_wall_limit_mm": 1.2,
+      "max_wall_limit_mm": null,
+      "checks": [
+        "wall_thickness",
+        "overhangs",
+        "sharp_slivers"
+      ],
+      "parts_audited": 1,
+      "partial": false,
+      "parts": [
+        {
+          "passed": true,
+          "partial": false,
+          "part": "=>[0:1:1:2]",
+          "process": "fdm",
+          "material": "ASA",
+          "limit_source": "process_profile_heuristic",
+          "min_wall_limit_mm": 1.2,
+          "max_wall_limit_mm": null,
+          "checks_executed": [
+            "wall_thickness",
+            "overhangs",
+            "sharp_slivers"
+          ],
+          "findings": [],
+          "wall_thickness": {
+            "passed": true,
+            "min_wall_limit_mm": 1.2,
+            "max_wall_limit_mm": null,
+            "sample_count": 400,
+            "hit_count": 400,
+            "ray_coverage": 1.0,
+            "min_mm": 1.5,
+            "p01_mm": 1.5,
+            "p10_mm": 2.6,
+            "p50_mm": 3.0,
+            "p90_mm": 10.161,
+            "worst_location_mm": [
+              41.665,
+              11.4,
+              21.045
+            ],
+            "partial": false
+          },
+          "overhangs": {
+            "passed": true,
+            "print_up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "max_overhang_deg": 45.0,
+            "unsupported_area_mm2": 110.4955,
+            "total_area_mm2": 77419.0472,
+            "unsupported_fraction": 0.00143,
+            "max_overhang_fraction": 0.05,
+            "overhang_centroid_mm": [
+              4.191,
+              5.419,
+              30.422
+            ]
+          },
+          "sharp_slivers": {
+            "passed": true,
+            "threshold_deg": 35.0,
+            "min_edge_len_mm": 1.0,
+            "knife_edge_count": 0,
+            "knife_edge_length_mm": 0.0,
+            "min_wedge_angle_deg": 62.92,
+            "worst_witness_xyz": null
+          }
+        }
+      ]
+    },
+    "checks_not_run": [
+      "expected_parts",
+      "visual_diff (baseline_step_path)"
+    ],
+    "limitations": [
+      "non_step_keepouts: verify virtual keep-outs in CAD/Python"
+    ],
+    "overridden_assumptions": [],
+    "passed_with_default_assumptions": true,
+    "assumptions": {
+      "step_brep": {
+        "contact_tolerance_mm3": {
+          "value": 0.0,
+          "default": 0.0,
+          "source": "default_heuristic",
+          "unit": "mm3"
+        },
+        "mechanically_connected": {
+          "value": true,
+          "default": true,
+          "source": "default_heuristic",
+          "unit": "bool"
+        },
+        "timeout_s": {
+          "value": 25.0,
+          "default": 25.0,
+          "source": "default_heuristic",
+          "unit": "s"
+        }
+      },
+      "dfm": {
+        "process": {
+          "value": "fdm",
+          "default": "general",
+          "source": "explicit_override"
+        },
+        "min_wall_mm": {
+          "value": 1.2,
+          "default": null,
+          "source": "process_profile_heuristic",
+          "unit": "mm"
+        },
+        "max_wall_mm": {
+          "value": null,
+          "default": null,
+          "source": "unset_measurement_only",
+          "unit": "mm"
+        },
+        "wall_samples": {
+          "value": 400,
+          "default": 400,
+          "source": "default_heuristic",
+          "unit": "count"
+        },
+        "min_wall_ray_coverage": {
+          "value": 0.75,
+          "default": 0.75,
+          "source": "default_heuristic",
+          "unit": "ratio"
+        },
+        "max_overhang_deg": {
+          "value": 45.0,
+          "default": 45.0,
+          "source": "process_profile_heuristic",
+          "unit": "deg"
+        },
+        "max_overhang_fraction": {
+          "value": 0.05,
+          "default": 0.05,
+          "source": "default_heuristic",
+          "unit": "ratio"
+        },
+        "min_wedge_angle_deg": {
+          "value": 35.0,
+          "default": 35.0,
+          "source": "default_heuristic",
+          "unit": "deg"
+        }
+      }
+    },
+    "failure_context": {
+      "has_blatant_defects": false,
+      "has_only_nuanced_or_contextual": false,
+      "counts_by_class": {
+        "blatant_defect": 0,
+        "heuristic_violation": 0,
+        "borderline_nuanced": 0,
+        "contextual_tradeoff": 0
+      },
+      "triage_guidance": "All executed checks passed with no findings."
+    }
+  },
+  "rear_rf_cap.step": {
+    "status": "ok",
+    "ok": true,
+    "passed": true,
+    "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\agy-espresso-hw\\mech-cad\\espresso\\mechanical\\exports\\rear_rf_cap.step",
+    "file_size_bytes": 88994,
+    "cache_hit": false,
+    "checks_run": [
+      "non_empty_geometry",
+      "valid_solids",
+      "overlaps",
+      "floating_parts",
+      "dfm",
+      "dfm:wall_thickness",
+      "dfm:overhangs",
+      "dfm:sharp_slivers"
+    ],
+    "findings": [],
+    "solid_count": 1,
+    "shell_count": 1,
+    "open_shell_count": 0,
+    "valid_solid_count": 1,
+    "invalid_solid_count": 0,
+    "invalid_solid_indices": [],
+    "validity_checked_count": 1,
+    "validity_partial": false,
+    "total_volume_mm3": 3704.0912,
+    "bbox_mm": [
+      -6.0,
+      5.2791,
+      10.6811,
+      50.0,
+      26.8458,
+      32.2478
+    ],
+    "dimensions_mm": [
+      56.0,
+      21.5668,
+      21.5668
+    ],
+    "interference_free": true,
+    "colliding_pair_count": 0,
+    "max_interference_volume_mm3": 0.0,
+    "mechanically_connected": true,
+    "connected_component_count": 1,
+    "partial_audit": false,
+    "interference": {
+      "solid_count": 1,
+      "colliding_pair_count": 0,
+      "nominal_contact_pair_count": 0,
+      "contact_tolerance_mm3": 0.0,
+      "max_interference_volume_mm3": 0.0,
+      "interference_free": true,
+      "contact_tolerance_mm": 0.002,
+      "near_miss_max_mm": 0.1,
+      "contact_pair_count": 0,
+      "mechanically_connected": true,
+      "connected_component_count": 1,
+      "near_miss_gap_count": 0,
+      "checked_pairs": 0,
+      "pairs_checked": 0,
+      "total_pairs": 0,
+      "partial_audit": false,
+      "budget_exceeded": false,
+      "sampling_timed_out": false,
+      "audit_budget_s": 20.925,
+      "audit_elapsed_s": 0.0,
+      "distance_checked_pairs": 0,
+      "mesh_prefilter": false,
+      "enclosure_containment_checked": false,
+      "protruding_solid_count": 0,
+      "enclosure_contained": true,
+      "spatial_audit_passed": true
+    },
+    "solids": [
+      {
+        "index": 0,
+        "name": "=>[0:1:1:2]",
+        "volume_mm3": 3704.0912,
+        "valid": true,
+        "bbox_mm": [
+          -6.0,
+          5.2791,
+          10.6811,
+          50.0,
+          26.8458,
+          32.2478
+        ]
+      }
+    ],
+    "elapsed_s": 0.848,
+    "timeout_s": 25.0,
+    "dfm": {
+      "passed": true,
+      "process": "fdm",
+      "material": "ASA",
+      "limit_source": "process_profile_heuristic",
+      "min_wall_limit_mm": 1.2,
+      "max_wall_limit_mm": null,
+      "checks": [
+        "wall_thickness",
+        "overhangs",
+        "sharp_slivers"
+      ],
+      "parts_audited": 1,
+      "partial": false,
+      "parts": [
+        {
+          "passed": true,
+          "partial": false,
+          "part": "=>[0:1:1:2]",
+          "process": "fdm",
+          "material": "ASA",
+          "limit_source": "process_profile_heuristic",
+          "min_wall_limit_mm": 1.2,
+          "max_wall_limit_mm": null,
+          "checks_executed": [
+            "wall_thickness",
+            "overhangs",
+            "sharp_slivers"
+          ],
+          "findings": [],
+          "wall_thickness": {
+            "passed": true,
+            "min_wall_limit_mm": 1.2,
+            "max_wall_limit_mm": null,
+            "sample_count": 400,
+            "hit_count": 400,
+            "ray_coverage": 1.0,
+            "min_mm": 1.5,
+            "p01_mm": 1.5,
+            "p10_mm": 3.0,
+            "p50_mm": 3.0,
+            "p90_mm": 27.5,
+            "worst_location_mm": [
+              -0.411,
+              20.175,
+              23.456
+            ],
+            "partial": false
+          },
+          "overhangs": {
+            "passed": true,
+            "print_up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "max_overhang_deg": 45.0,
+            "unsupported_area_mm2": 0.9304,
+            "total_area_mm2": 3025.558,
+            "unsupported_fraction": 0.00031,
+            "max_overhang_fraction": 0.05,
+            "overhang_centroid_mm": [
+              22.0,
+              18.438,
+              21.719
+            ]
+          },
+          "sharp_slivers": {
+            "passed": true,
+            "threshold_deg": 35.0,
+            "min_edge_len_mm": 1.0,
+            "knife_edge_count": 0,
+            "knife_edge_length_mm": 0.0,
+            "min_wedge_angle_deg": 90.0,
+            "worst_witness_xyz": null
+          }
+        }
+      ]
+    },
+    "checks_not_run": [
+      "expected_parts",
+      "visual_diff (baseline_step_path)"
+    ],
+    "limitations": [
+      "non_step_keepouts: verify virtual keep-outs in CAD/Python"
+    ],
+    "overridden_assumptions": [],
+    "passed_with_default_assumptions": true,
+    "assumptions": {
+      "step_brep": {
+        "contact_tolerance_mm3": {
+          "value": 0.0,
+          "default": 0.0,
+          "source": "default_heuristic",
+          "unit": "mm3"
+        },
+        "mechanically_connected": {
+          "value": true,
+          "default": true,
+          "source": "default_heuristic",
+          "unit": "bool"
+        },
+        "timeout_s": {
+          "value": 25.0,
+          "default": 25.0,
+          "source": "default_heuristic",
+          "unit": "s"
+        }
+      },
+      "dfm": {
+        "process": {
+          "value": "fdm",
+          "default": "general",
+          "source": "explicit_override"
+        },
+        "min_wall_mm": {
+          "value": 1.2,
+          "default": null,
+          "source": "process_profile_heuristic",
+          "unit": "mm"
+        },
+        "max_wall_mm": {
+          "value": null,
+          "default": null,
+          "source": "unset_measurement_only",
+          "unit": "mm"
+        },
+        "wall_samples": {
+          "value": 400,
+          "default": 400,
+          "source": "default_heuristic",
+          "unit": "count"
+        },
+        "min_wall_ray_coverage": {
+          "value": 0.75,
+          "default": 0.75,
+          "source": "default_heuristic",
+          "unit": "ratio"
+        },
+        "max_overhang_deg": {
+          "value": 45.0,
+          "default": 45.0,
+          "source": "process_profile_heuristic",
+          "unit": "deg"
+        },
+        "max_overhang_fraction": {
+          "value": 0.05,
+          "default": 0.05,
+          "source": "default_heuristic",
+          "unit": "ratio"
+        },
+        "min_wedge_angle_deg": {
+          "value": 35.0,
+          "default": 35.0,
+          "source": "default_heuristic",
+          "unit": "deg"
+        }
+      }
+    },
+    "failure_context": {
+      "has_blatant_defects": false,
+      "has_only_nuanced_or_contextual": false,
+      "counts_by_class": {
+        "blatant_defect": 0,
+        "heuristic_violation": 0,
+        "borderline_nuanced": 0,
+        "contextual_tradeoff": 0
+      },
+      "triage_guidance": "All executed checks passed with no findings."
+    }
+  },
+  "funnel_mount.step": {
+    "status": "ok",
+    "ok": true,
+    "passed": false,
+    "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\agy-espresso-hw\\mech-cad\\espresso\\mechanical\\exports\\funnel_mount.step",
+    "file_size_bytes": 266646,
+    "cache_hit": false,
+    "checks_run": [
+      "non_empty_geometry",
+      "valid_solids",
+      "overlaps",
+      "floating_parts",
+      "dfm",
+      "dfm:wall_thickness",
+      "dfm:overhangs",
+      "dfm:sharp_slivers"
+    ],
+    "findings": [
+      {
+        "severity": "error",
+        "check": "dfm_overhangs",
+        "part": "Solid_0",
+        "message": "Solid_0: Unsupported downward-facing overhang (> 45 deg) covers 11.7% of surface area (limit <= 5.0% for fdm) near [-0.014, 33.681, -0.896] mm.",
+        "failure_class": "heuristic_violation",
+        "evidence": {
+          "measured": 0.1167,
+          "threshold": 0.05,
+          "direction": "max",
+          "unit": "ratio",
+          "margin_ratio": 2.3346,
+          "assumption_key": "max_overhang_fraction",
+          "assumption_source": "default_heuristic"
+        },
+        "interpretation_hint": "Bed-print overhang depends strongly on part orientation (`print_up`) and whether supports are planned; try re-orienting `print_up`, adding chamfers, or overriding `max_overhang_deg` / `max_overhang_fraction`."
+      }
+    ],
+    "solid_count": 1,
+    "shell_count": 1,
+    "open_shell_count": 0,
+    "valid_solid_count": 1,
+    "invalid_solid_count": 0,
+    "invalid_solid_indices": [],
+    "validity_checked_count": 1,
+    "validity_partial": false,
+    "total_volume_mm3": 85632.3665,
+    "bbox_mm": [
+      -98.0,
+      -8.0,
+      -9.0,
+      98.0,
+      72.0,
+      25.402
+    ],
+    "dimensions_mm": [
+      196.0,
+      80.0,
+      34.402
+    ],
+    "interference_free": true,
+    "colliding_pair_count": 0,
+    "max_interference_volume_mm3": 0.0,
+    "mechanically_connected": true,
+    "connected_component_count": 1,
+    "partial_audit": false,
+    "interference": {
+      "solid_count": 1,
+      "colliding_pair_count": 0,
+      "nominal_contact_pair_count": 0,
+      "contact_tolerance_mm3": 0.0,
+      "max_interference_volume_mm3": 0.0,
+      "interference_free": true,
+      "contact_tolerance_mm": 0.002,
+      "near_miss_max_mm": 0.1,
+      "contact_pair_count": 0,
+      "mechanically_connected": true,
+      "connected_component_count": 1,
+      "near_miss_gap_count": 0,
+      "checked_pairs": 0,
+      "pairs_checked": 0,
+      "total_pairs": 0,
+      "partial_audit": false,
+      "budget_exceeded": false,
+      "sampling_timed_out": false,
+      "audit_budget_s": 20.925,
+      "audit_elapsed_s": 0.0,
+      "distance_checked_pairs": 0,
+      "mesh_prefilter": false,
+      "enclosure_containment_checked": false,
+      "protruding_solid_count": 0,
+      "enclosure_contained": true,
+      "spatial_audit_passed": true
+    },
+    "solids": [
+      {
+        "index": 0,
+        "name": "Solid_0",
+        "volume_mm3": 85632.3665,
+        "valid": true,
+        "bbox_mm": [
+          -98.0,
+          -8.0,
+          -9.0,
+          98.0,
+          72.0,
+          25.402
+        ]
+      }
+    ],
+    "elapsed_s": 0.916,
+    "timeout_s": 25.0,
+    "dfm": {
+      "passed": false,
+      "process": "fdm",
+      "material": "ASA",
+      "limit_source": "process_profile_heuristic",
+      "min_wall_limit_mm": 1.2,
+      "max_wall_limit_mm": null,
+      "checks": [
+        "wall_thickness",
+        "overhangs",
+        "sharp_slivers"
+      ],
+      "parts_audited": 1,
+      "partial": false,
+      "parts": [
+        {
+          "passed": false,
+          "partial": false,
+          "part": "Solid_0",
+          "process": "fdm",
+          "material": "ASA",
+          "limit_source": "process_profile_heuristic",
+          "min_wall_limit_mm": 1.2,
+          "max_wall_limit_mm": null,
+          "checks_executed": [
+            "wall_thickness",
+            "overhangs",
+            "sharp_slivers"
+          ],
+          "failure_context": {
+            "has_blatant_defects": false,
+            "has_only_nuanced_or_contextual": false,
+            "counts_by_class": {
+              "blatant_defect": 0,
+              "heuristic_violation": 1,
+              "borderline_nuanced": 0,
+              "contextual_tradeoff": 0
+            },
+            "triage_guidance": "1 heuristic/process rule violation(s) detected without blatant physical failure. Fix the geometry for standard manufacturing, or override the relevant assumption if using specialized tooling/processes."
+          },
+          "findings": [
+            {
+              "severity": "error",
+              "check": "dfm_overhangs",
+              "part": "Solid_0",
+              "message": "Solid_0: Unsupported downward-facing overhang (> 45 deg) covers 11.7% of surface area (limit <= 5.0% for fdm) near [-0.014, 33.681, -0.896] mm.",
+              "failure_class": "heuristic_violation",
+              "evidence": {
+                "measured": 0.1167,
+                "threshold": 0.05,
+                "direction": "max",
+                "unit": "ratio",
+                "margin_ratio": 2.3346,
+                "assumption_key": "max_overhang_fraction",
+                "assumption_source": "default_heuristic"
+              },
+              "interpretation_hint": "Bed-print overhang depends strongly on part orientation (`print_up`) and whether supports are planned; try re-orienting `print_up`, adding chamfers, or overriding `max_overhang_deg` / `max_overhang_fraction`."
+            }
+          ],
+          "assumptions_note": "Baseline heuristic limits for process='fdm'; override with `min_wall_mm`/`max_wall_mm`/`max_overhang_deg` when supplier or drawing requirements differ.",
+          "wall_thickness": {
+            "passed": true,
+            "min_wall_limit_mm": 1.2,
+            "max_wall_limit_mm": null,
+            "sample_count": 400,
+            "hit_count": 400,
+            "ray_coverage": 1.0,
+            "min_mm": 0.5,
+            "p01_mm": 1.267,
+            "p10_mm": 4.0,
+            "p50_mm": 4.5,
+            "p90_mm": 15.0,
+            "worst_location_mm": [
+              4.907,
+              71.5,
+              2.511
+            ],
+            "partial": false
+          },
+          "overhangs": {
+            "passed": false,
+            "print_up": [
+              0.0,
+              -1.0,
+              0.0
+            ],
+            "max_overhang_deg": 45.0,
+            "unsupported_area_mm2": 4562.3169,
+            "total_area_mm2": 39083.7035,
+            "unsupported_fraction": 0.11673,
+            "max_overhang_fraction": 0.05,
+            "overhang_centroid_mm": [
+              -0.014,
+              33.681,
+              -0.896
+            ]
+          },
+          "sharp_slivers": {
+            "passed": true,
+            "threshold_deg": 35.0,
+            "min_edge_len_mm": 1.0,
+            "knife_edge_count": 0,
+            "knife_edge_length_mm": 0.0,
+            "min_wedge_angle_deg": 45.0,
+            "worst_witness_xyz": null
+          }
+        }
+      ]
+    },
+    "checks_not_run": [
+      "expected_parts",
+      "visual_diff (baseline_step_path)"
+    ],
+    "limitations": [
+      "non_step_keepouts: verify virtual keep-outs in CAD/Python"
+    ],
+    "overridden_assumptions": [],
+    "passed_with_default_assumptions": false,
+    "assumptions": {
+      "step_brep": {
+        "contact_tolerance_mm3": {
+          "value": 0.0,
+          "default": 0.0,
+          "source": "default_heuristic",
+          "unit": "mm3"
+        },
+        "mechanically_connected": {
+          "value": true,
+          "default": true,
+          "source": "default_heuristic",
+          "unit": "bool"
+        },
+        "timeout_s": {
+          "value": 25.0,
+          "default": 25.0,
+          "source": "default_heuristic",
+          "unit": "s"
+        }
+      },
+      "dfm": {
+        "process": {
+          "value": "fdm",
+          "default": "general",
+          "source": "explicit_override"
+        },
+        "min_wall_mm": {
+          "value": 1.2,
+          "default": null,
+          "source": "process_profile_heuristic",
+          "unit": "mm"
+        },
+        "max_wall_mm": {
+          "value": null,
+          "default": null,
+          "source": "unset_measurement_only",
+          "unit": "mm"
+        },
+        "wall_samples": {
+          "value": 400,
+          "default": 400,
+          "source": "default_heuristic",
+          "unit": "count"
+        },
+        "min_wall_ray_coverage": {
+          "value": 0.75,
+          "default": 0.75,
+          "source": "default_heuristic",
+          "unit": "ratio"
+        },
+        "max_overhang_deg": {
+          "value": 45.0,
+          "default": 45.0,
+          "source": "process_profile_heuristic",
+          "unit": "deg"
+        },
+        "max_overhang_fraction": {
+          "name": "max_overhang_fraction",
+          "value": 0.05,
+          "default": 0.05,
+          "unit": "ratio",
+          "source": "default_heuristic",
+          "intended_use": "Max fraction of total surface area allowed to overhang unsupported.",
+          "how_to_override": "assumptions_json['max_overhang_fraction']",
+          "when_to_change": "Raise to 0.15-0.30 when sacrificial/soluble supports are planned."
+        },
+        "min_wedge_angle_deg": {
+          "value": 35.0,
+          "default": 35.0,
+          "source": "default_heuristic",
+          "unit": "deg"
+        }
+      }
+    },
+    "failure_context": {
+      "has_blatant_defects": false,
+      "has_only_nuanced_or_contextual": false,
+      "counts_by_class": {
+        "blatant_defect": 0,
+        "heuristic_violation": 1,
+        "borderline_nuanced": 0,
+        "contextual_tradeoff": 0
+      },
+      "triage_guidance": "1 heuristic/process rule violation(s) detected without blatant physical failure. Fix the geometry for standard manufacturing, or override the relevant assumption if using specialized tooling/processes."
+    }
+  },
+  "assembly2_hv_bracket.step": {
+    "status": "ok",
+    "ok": true,
+    "passed": true,
+    "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\agy-espresso-hw\\mech-cad\\espresso\\mechanical\\exports\\assembly2_hv_bracket.step",
+    "file_size_bytes": 236044,
+    "cache_hit": false,
+    "checks_run": [
+      "non_empty_geometry",
+      "valid_solids",
+      "overlaps",
+      "floating_parts",
+      "dfm",
+      "dfm:wall_thickness",
+      "dfm:overhangs",
+      "dfm:sharp_slivers"
+    ],
+    "findings": [],
+    "solid_count": 1,
+    "shell_count": 1,
+    "open_shell_count": 0,
+    "valid_solid_count": 1,
+    "invalid_solid_count": 0,
+    "invalid_solid_indices": [],
+    "validity_checked_count": 1,
+    "validity_partial": false,
+    "total_volume_mm3": 70588.943,
+    "bbox_mm": [
+      -84.0,
+      -48.0,
+      0.0,
+      84.0,
+      48.0,
+      27.5
+    ],
+    "dimensions_mm": [
+      168.0,
+      96.0,
+      27.5
+    ],
+    "interference_free": true,
+    "colliding_pair_count": 0,
+    "max_interference_volume_mm3": 0.0,
+    "mechanically_connected": true,
+    "connected_component_count": 1,
+    "partial_audit": false,
+    "interference": {
+      "solid_count": 1,
+      "colliding_pair_count": 0,
+      "nominal_contact_pair_count": 0,
+      "contact_tolerance_mm3": 0.0,
+      "max_interference_volume_mm3": 0.0,
+      "interference_free": true,
+      "contact_tolerance_mm": 0.002,
+      "near_miss_max_mm": 0.1,
+      "contact_pair_count": 0,
+      "mechanically_connected": true,
+      "connected_component_count": 1,
+      "near_miss_gap_count": 0,
+      "checked_pairs": 0,
+      "pairs_checked": 0,
+      "total_pairs": 0,
+      "partial_audit": false,
+      "budget_exceeded": false,
+      "sampling_timed_out": false,
+      "audit_budget_s": 20.925,
+      "audit_elapsed_s": 0.0,
+      "distance_checked_pairs": 0,
+      "mesh_prefilter": false,
+      "enclosure_containment_checked": false,
+      "protruding_solid_count": 0,
+      "enclosure_contained": true,
+      "spatial_audit_passed": true
+    },
+    "solids": [
+      {
+        "index": 0,
+        "name": "Solid_0",
+        "volume_mm3": 70588.943,
+        "valid": true,
+        "bbox_mm": [
+          -84.0,
+          -48.0,
+          0.0,
+          84.0,
+          48.0,
+          27.5
+        ]
+      }
+    ],
+    "elapsed_s": 0.906,
+    "timeout_s": 25.0,
+    "dfm": {
+      "passed": true,
+      "process": "fdm",
+      "material": "ASA",
+      "limit_source": "process_profile_heuristic",
+      "min_wall_limit_mm": 1.2,
+      "max_wall_limit_mm": null,
+      "checks": [
+        "wall_thickness",
+        "overhangs",
+        "sharp_slivers"
+      ],
+      "parts_audited": 1,
+      "partial": false,
+      "parts": [
+        {
+          "passed": true,
+          "partial": false,
+          "part": "Solid_0",
+          "process": "fdm",
+          "material": "ASA",
+          "limit_source": "process_profile_heuristic",
+          "min_wall_limit_mm": 1.2,
+          "max_wall_limit_mm": null,
+          "checks_executed": [
+            "wall_thickness",
+            "overhangs",
+            "sharp_slivers"
+          ],
+          "findings": [],
+          "wall_thickness": {
+            "passed": true,
+            "min_wall_limit_mm": 1.2,
+            "max_wall_limit_mm": null,
+            "sample_count": 400,
+            "hit_count": 400,
+            "ray_coverage": 1.0,
+            "min_mm": 1.893,
+            "p01_mm": 1.896,
+            "p10_mm": 3.5,
+            "p50_mm": 3.5,
+            "p90_mm": 27.5,
+            "worst_location_mm": [
+              -52.177,
+              -34.272,
+              11.204
+            ],
+            "partial": false
+          },
+          "overhangs": {
+            "passed": true,
+            "print_up": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "max_overhang_deg": 45.0,
+            "unsupported_area_mm2": 89.0206,
+            "total_area_mm2": 43428.8371,
+            "unsupported_fraction": 0.00205,
+            "max_overhang_fraction": 0.05,
+            "overhang_centroid_mm": [
+              0.0,
+              46.326,
+              20.472
+            ]
+          },
+          "sharp_slivers": {
+            "passed": true,
+            "threshold_deg": 35.0,
+            "min_edge_len_mm": 1.0,
+            "knife_edge_count": 0,
+            "knife_edge_length_mm": 0.0,
+            "min_wedge_angle_deg": null,
+            "worst_witness_xyz": null
+          }
+        }
+      ]
+    },
+    "checks_not_run": [
+      "expected_parts",
+      "visual_diff (baseline_step_path)"
+    ],
+    "limitations": [
+      "non_step_keepouts: verify virtual keep-outs in CAD/Python"
+    ],
+    "overridden_assumptions": [],
+    "passed_with_default_assumptions": true,
+    "assumptions": {
+      "step_brep": {
+        "contact_tolerance_mm3": {
+          "value": 0.0,
+          "default": 0.0,
+          "source": "default_heuristic",
+          "unit": "mm3"
+        },
+        "mechanically_connected": {
+          "value": true,
+          "default": true,
+          "source": "default_heuristic",
+          "unit": "bool"
+        },
+        "timeout_s": {
+          "value": 25.0,
+          "default": 25.0,
+          "source": "default_heuristic",
+          "unit": "s"
+        }
+      },
+      "dfm": {
+        "process": {
+          "value": "fdm",
+          "default": "general",
+          "source": "explicit_override"
+        },
+        "min_wall_mm": {
+          "value": 1.2,
+          "default": null,
+          "source": "process_profile_heuristic",
+          "unit": "mm"
+        },
+        "max_wall_mm": {
+          "value": null,
+          "default": null,
+          "source": "unset_measurement_only",
+          "unit": "mm"
+        },
+        "wall_samples": {
+          "value": 400,
+          "default": 400,
+          "source": "default_heuristic",
+          "unit": "count"
+        },
+        "min_wall_ray_coverage": {
+          "value": 0.75,
+          "default": 0.75,
+          "source": "default_heuristic",
+          "unit": "ratio"
+        },
+        "max_overhang_deg": {
+          "value": 45.0,
+          "default": 45.0,
+          "source": "process_profile_heuristic",
+          "unit": "deg"
+        },
+        "max_overhang_fraction": {
+          "value": 0.05,
+          "default": 0.05,
+          "source": "default_heuristic",
+          "unit": "ratio"
+        },
+        "min_wedge_angle_deg": {
+          "value": 35.0,
+          "default": 35.0,
+          "source": "default_heuristic",
+          "unit": "deg"
+        }
+      }
+    },
+    "failure_context": {
+      "has_blatant_defects": false,
+      "has_only_nuanced_or_contextual": false,
+      "counts_by_class": {
+        "blatant_defect": 0,
+        "heuristic_violation": 0,
+        "borderline_nuanced": 0,
+        "contextual_tradeoff": 0
+      },
+      "triage_guidance": "All executed checks passed with no findings."
+    }
+  },
+  "assembly3_ssr_spreader.step": {
+    "status": "ok",
+    "ok": true,
+    "passed": true,
+    "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\agy-espresso-hw\\mech-cad\\espresso\\mechanical\\exports\\assembly3_ssr_spreader.step",
+    "file_size_bytes": 179108,
+    "cache_hit": false,
+    "checks_run": [
+      "non_empty_geometry",
+      "valid_solids",
+      "overlaps",
+      "floating_parts",
+      "dfm",
+      "dfm:wall_thickness",
+      "dfm:overhangs",
+      "dfm:sharp_slivers"
+    ],
+    "findings": [],
+    "solid_count": 1,
+    "shell_count": 1,
+    "open_shell_count": 0,
+    "valid_solid_count": 1,
+    "invalid_solid_count": 0,
+    "invalid_solid_indices": [],
+    "validity_checked_count": 1,
+    "validity_partial": false,
+    "total_volume_mm3": 38624.8057,
+    "bbox_mm": [
+      -46.0,
+      -35.0,
+      -0.0,
+      46.0,
+      35.0,
+      6.5
+    ],
+    "dimensions_mm": [
+      92.0,
+      70.0,
+      6.5
+    ],
+    "interference_free": true,
+    "colliding_pair_count": 0,
+    "max_interference_volume_mm3": 0.0,
+    "mechanically_connected": true,
+    "connected_component_count": 1,
+    "partial_audit": false,
+    "interference": {
+      "solid_count": 1,
+      "colliding_pair_count": 0,
+      "nominal_contact_pair_count": 0,
+      "contact_tolerance_mm3": 0.0,
+      "max_interference_volume_mm3": 0.0,
+      "interference_free": true,
+      "contact_tolerance_mm": 0.002,
+      "near_miss_max_mm": 0.1,
+      "contact_pair_count": 0,
+      "mechanically_connected": true,
+      "connected_component_count": 1,
+      "near_miss_gap_count": 0,
+      "checked_pairs": 0,
+      "pairs_checked": 0,
+      "total_pairs": 0,
+      "partial_audit": false,
+      "budget_exceeded": false,
+      "sampling_timed_out": false,
+      "audit_budget_s": 20.925,
+      "audit_elapsed_s": 0.0,
+      "distance_checked_pairs": 0,
+      "mesh_prefilter": false,
+      "enclosure_containment_checked": false,
+      "protruding_solid_count": 0,
+      "enclosure_contained": true,
+      "spatial_audit_passed": true
+    },
+    "solids": [
+      {
+        "index": 0,
+        "name": "Solid_0",
+        "volume_mm3": 38624.8057,
+        "valid": true,
+        "bbox_mm": [
+          -46.0,
+          -35.0,
+          -0.0,
+          46.0,
+          35.0,
+          6.5
+        ]
+      }
+    ],
+    "elapsed_s": 0.843,
+    "timeout_s": 25.0,
+    "dfm": {
+      "passed": true,
+      "process": "cnc",
+      "material": "6061-T6 Aluminum",
+      "limit_source": "process_profile_heuristic",
+      "min_wall_limit_mm": 0.8,
+      "max_wall_limit_mm": null,
+      "checks": [
+        "wall_thickness",
+        "overhangs",
+        "sharp_slivers"
+      ],
+      "parts_audited": 1,
+      "partial": false,
+      "parts": [
+        {
+          "passed": true,
+          "partial": false,
+          "part": "Solid_0",
+          "process": "cnc",
+          "material": "6061-T6 Aluminum",
+          "limit_source": "process_profile_heuristic",
+          "min_wall_limit_mm": 0.8,
+          "max_wall_limit_mm": null,
+          "checks_executed": [
+            "wall_thickness"
+          ],
+          "findings": [],
+          "wall_thickness": {
+            "passed": true,
+            "min_wall_limit_mm": 0.8,
+            "max_wall_limit_mm": null,
+            "sample_count": 400,
+            "hit_count": 400,
+            "ray_coverage": 1.0,
+            "min_mm": 3.081,
+            "p01_mm": 5.324,
+            "p10_mm": 6.0,
+            "p50_mm": 6.5,
+            "p90_mm": 55.602,
+            "worst_location_mm": [
+              -46.0,
+              23.625,
+              2.622
+            ],
+            "partial": false
+          }
+        }
+      ]
+    },
+    "checks_not_run": [
+      "expected_parts",
+      "visual_diff (baseline_step_path)"
+    ],
+    "limitations": [
+      "non_step_keepouts: verify virtual keep-outs in CAD/Python"
+    ],
+    "overridden_assumptions": [],
+    "passed_with_default_assumptions": true,
+    "assumptions": {
+      "step_brep": {
+        "contact_tolerance_mm3": {
+          "value": 0.0,
+          "default": 0.0,
+          "source": "default_heuristic",
+          "unit": "mm3"
+        },
+        "mechanically_connected": {
+          "value": true,
+          "default": true,
+          "source": "default_heuristic",
+          "unit": "bool"
+        },
+        "timeout_s": {
+          "value": 25.0,
+          "default": 25.0,
+          "source": "default_heuristic",
+          "unit": "s"
+        }
+      },
+      "dfm": {
+        "process": {
+          "value": "cnc",
+          "default": "general",
+          "source": "explicit_override"
+        },
+        "min_wall_mm": {
+          "value": 0.8,
+          "default": null,
+          "source": "process_profile_heuristic",
+          "unit": "mm"
+        },
+        "max_wall_mm": {
+          "value": null,
+          "default": null,
+          "source": "unset_measurement_only",
+          "unit": "mm"
+        },
+        "wall_samples": {
+          "value": 400,
+          "default": 400,
+          "source": "default_heuristic",
+          "unit": "count"
+        },
+        "min_wall_ray_coverage": {
+          "value": 0.75,
+          "default": 0.75,
+          "source": "default_heuristic",
+          "unit": "ratio"
+        }
+      }
+    },
+    "failure_context": {
+      "has_blatant_defects": false,
+      "has_only_nuanced_or_contextual": false,
+      "counts_by_class": {
+        "blatant_defect": 0,
+        "heuristic_violation": 0,
+        "borderline_nuanced": 0,
+        "contextual_tradeoff": 0
+      },
+      "triage_guidance": "All executed checks passed with no findings."
+    }
+  }
+}
