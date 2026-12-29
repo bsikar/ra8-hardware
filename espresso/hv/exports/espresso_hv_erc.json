@@ -1,0 +1,62 @@
+{
+    "$schema": "https://schemas.kicad.org/erc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-29T11:50:47",
+    "ignored_checks": [
+        {
+            "description": "Global label only appears once in the schematic",
+            "key": "single_global_label"
+        },
+        {
+            "description": "Four connection points are joined together",
+            "key": "four_way_junction"
+        },
+        {
+            "description": "SPICE model issue",
+            "key": "simulation_model_issue"
+        },
+        {
+            "description": "Assigned footprint doesn't match footprint filters",
+            "key": "footprint_filter"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "sheets": [
+        {
+            "path": "/",
+            "uuid_path": "/290cc75e-bc3c-5c39-9665-179c7fa5f8b1",
+            "violations": []
+        },
+        {
+            "path": "/01. Mains Inlet, 15A HRC Fuse, MOV & IEC 60335-1 5V 3A SELV PSU/",
+            "uuid_path": "/290cc75e-bc3c-5c39-9665-179c7fa5f8b1/3361833b-6cae-5e57-af7b-f0f6a2f23c10",
+            "violations": []
+        },
+        {
+            "path": "/02. H11AA1M 120V/60Hz AC Zero-Cross Detector (2x 33k 1W)/",
+            "uuid_path": "/290cc75e-bc3c-5c39-9665-179c7fa5f8b1/7f37cbf2-cd03-5486-9d8a-9928208522b9",
+            "violations": []
+        },
+        {
+            "path": "/03. 16A Safety Relay, Omron SSR Drive, ULKA Pump & Solenoid Triacs/",
+            "uuid_path": "/290cc75e-bc3c-5c39-9665-179c7fa5f8b1/abb6f050-d51a-5ee0-b1ea-6ddc7a966af0",
+            "violations": []
+        },
+        {
+            "path": "/04. TPS3823 External Watchdog, HV_EN Load Switch & BLDC Header/",
+            "uuid_path": "/290cc75e-bc3c-5c39-9665-179c7fa5f8b1/ba71652e-ae16-5817-80fc-683ce8a0ffe6",
+            "violations": []
+        },
+        {
+            "path": "/05. MAX31865 PT1000, Pressure ADC, Switches, DNP NAU7802 & Harness/",
+            "uuid_path": "/290cc75e-bc3c-5c39-9665-179c7fa5f8b1/cea3d52b-c166-5105-a8e9-f8a933859039",
+            "violations": []
+        }
+    ],
+    "source": "espresso_hv.kicad_sch"
+}
