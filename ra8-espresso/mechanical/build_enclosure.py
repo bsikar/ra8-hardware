@@ -25,7 +25,7 @@ Assemblies generated:
        with M5 slotted chassis mounting ears.
 
 Run with GemCAD venv Python:
-  C:\\Users\\sikar\\.gemini\\antigravity\\plugin_data\\cad\\venv\\Scripts\\python.exe espresso/mechanical/build_enclosure.py
+  C:\\Users\\sikar\\.gemini\\antigravity\\plugin_data\\cad\\venv\\Scripts\\python.exe ra8-espresso/mechanical/build_enclosure.py
 """
 
 from __future__ import annotations
