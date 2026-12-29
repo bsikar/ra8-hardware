@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Brighton Sikarskie
-"""Validate espresso/specs/pinmux.json against RA8D2 289-BGA invariants (RA8FW-2088).
+"""Validate ra8-espresso/specs/pinmux.json against RA8D2 289-BGA invariants (RA8FW-2088).
 
 Enforces:
 - Exact 289-ball accounting (199 port balls + 90 power/dedicated balls)
