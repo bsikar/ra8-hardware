@@ -106,7 +106,7 @@
   [`0`], [System Architecture, Power Tree & Methodology], [`P01`], [Dual-domain architecture, 5-rail power tree, signal highways, 5-bus I2C, 6-pillar rubric],
   [`1`], [Host MCU Core, Clocks, Reset & Debug], [`P02–P05`], [`RA8P1` (`U1`), `LT3042` (`U23`), `TPS389001` (`U2`), `Y1/Y2`, `J1` SWD],
   [`2`], [External Memory & Removable Storage], [`P06–P08`], [`IS42S16320F-6BLI` SDRAM, `IS25LX512M-JHLE` Octal NOR, `DM3AT` microSD + `TPS22950`/`TMUX1511`],
-  [`3`], [Dual USB-C PD 3.1, Wet-Port, OTG & Crossbar], [`P09, P23`], [`J200/J200B`, `2× TPS25751S`, `2× TMUXHS221FRSWR`, `CAT24C512`, `TPD6S300A`, `USB2512B`, `TS3USB221`, `2× TPS2553`],
+  [`3`], [Dual USB-C PD 3.1, Wet-Port, OTG & Crossbar], [`P09, P23`], [`J200/J200B`, `2× TPS25751S`, `2× TMUXHS221FRSWR`, `CAT24C512`, `TPD6S300A`, `USB2513B`, `TS3USB221`, `2× TPS2553`],
   [`4`], [2S LiPo Protection, Charger, Main Rails & UVLO], [`P10–P12`], [`S-8252AAG`, `BQ29209`, `MAX17261`, `BQ25798`, `TPS7A1633`, `TPS62933`, `TPS629210`, `LM66100`, `LTC2954-1`, `TPS3700`],
   [`5`], [Direct-Drive E-Ink EPD, Touch & Frontlight], [`P13–P14`], [`TPS651851`, `PCA9306`, `SN74AXC8T245/1T45`, `3× TPS22950` (`U323`, `U302/303`), `2× TPS61165`, `J300–J302`],
   [`6`], [Wi-Fi 6 Radio, CSI-2 Camera, Controls & Sensors], [`P15–P18`], [`ESP32-C6-WROOM-1`, `TPS22964C`, `TMUX1511`, `TXU0304`, `IMX708`/`J304`, `TPS7A2033`, `TPS61052`, `LIS2DTW12`, `OPT4001`, `DRV5032`, `EVQP7A01P`],

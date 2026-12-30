@@ -73,7 +73,7 @@ def check_specialty_module_alignment(pb: dict, sm: dict) -> None:
     assert rails["CAM_3V3"]["max_current_a"] * 1000.0 >= cam_rails["CAM_3V3"]["max_current_ma"]
     assert rails["+1V8_MIPI_HOST"]["max_current_a"] * 1000.0 >= cam_rails["VCC18_MIPI_HOST"]["max_current_ma"]
 
-    # USB 2.0 HS Hub (USB2512B-AEZG)
+    # USB 2.0 HS Hub (USB2513B-AEZG)
     hub_rails = {r["name"]: r for r in mods["usb_c_hs_hub"]["rails"]}
     assert rails["+3V3_USB"]["max_current_a"] * 1000.0 >= hub_rails["USB_HUB_3V3"]["max_current_ma"]
     assert abs(rails["+3V3_USB"]["nominal_v"] - hub_rails["USB_HUB_3V3"]["voltage_v"]) < 1e-6

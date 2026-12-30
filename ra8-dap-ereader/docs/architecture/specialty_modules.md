@@ -16,7 +16,7 @@
 | **Frontlight (Laminated)** | Dual-channel Warm + Cool LED guide (factory-laminated on `ED060KHE`) | Included in `X-N365-NTX-EPD-0` | `6`-pin 0.5 mm FPC (Cool: 7 LEDs; Warm: 6 LEDs) | Analog / Boost LED driver (`2× TPS61165` PWM) | Topology & exact `Vf`/`If` **`open_for_sample_receipt`** (provisional **≤1.2 W** boost budget, up to 25–30 V string compliance) | N/A |
 | **Lossless BT Sink** | **Feasycom `FSC-BT1058`** (`QCC5181`, BT 5.3 + LE Audio) *(alt: `FSC-BT1038A`)* | [Feasystore `FSC-BT1058`](https://www.feasystore.com/product/fsc-bt1058/) (**$13.90**, in stock) | `52`-pin stamp (`I2S/PCM` 4+1 pins, `UART` 4-wire + `RESET#` + `SYS_CTRL`) | **3.3 V** (`VDD_IO` = 3.3 V) | `VBAT_IN`: **3.3 V** (`2.8–4.3 V`, **NEVER 2S VSYS**); `<5 mA` avg datasheet, **150 mA** LDO design peak alloc | None (UART AT control) |
 | **Rear Camera** | **Digilent `Pcam 5C` (`410-358`)** (`OV5640`, 5 MP onboard ISP, 12 MHz osc) | [DigiKey `1286-1191-ND`](https://www.digikey.com/en/products/detail/digilent-inc/410-358/8111762) (**~$55.00**, in stock) | `15`-pin 1.0 mm FFC (`J3`: TE `1-1734248-5`, RPi 15-pin aligned), 2-lane MIPI CSI-2 (`VIN0`) + SCCB + `PWUP` | **3.3 V** (`GTL2002` + `LP5907` onboard) | `CAM_3V3`: **3.3 V** (**200 mA max**); Host `VCC18_MIPI`: **1.8 V** (~30 mA); Host `AVCC_MIPI`: **3.3 V** | **`0x3C`** (`0x0C` reserved VCM) |
-| **USB-C 2-Port HS Hub** | **Microchip `USB2512B-AEZG`** (`36-VQFN`, 2-port USB 2.0 HS Hub) | DigiKey `USB2512B-AEZG-ND` (**$1.76–$1.89**, ~9.4k DK / ~26.8k Mouser) | Upstream USB-C ↔ Port 1 `RA8P1 USBHS` + Port 2 `XU316` simultaneously; `24 MHz` XTAL; `RESET_N` (`PD07`) | **3.3 V** (`CFG_SEL[1:0]=00` internal defaults) | `+3V3_SYS`: **3.3 V** (**70 mA max** active, `<1 mA` suspend; internal 1.2 V reg) | None (internal ROM defaults) |
+| **USB-C 2-Port HS Hub** | **Microchip `USB2513B-AEZG`** (`36-VQFN`, 2-port USB 2.0 HS Hub) | DigiKey `USB2513B-AEZG-ND` (**$1.76–$1.89**, ~9.4k DK / ~26.8k Mouser) | Upstream USB-C ↔ Port 1 `RA8P1 USBHS` + Port 2 `XU316` simultaneously; `24 MHz` XTAL; `RESET_N` (`PD07`) | **3.3 V** (`CFG_SEL[1:0]=00` internal defaults) | `+3V3_SYS`: **3.3 V** (**70 mA max** active, `<1 mA` suspend; internal 1.2 V reg) | None (internal ROM defaults) |
 | **Headphone Amp Stage** | **Portable:** `2× OPA1622IDRCR`; **Desktop:** `2× OPA1656IDR + 8× BUF634AIDR` | DigiKey & Mouser qty-1 in stock (`OPA1622` `$7.43`, `OPA1656` `$2.99`, `BUF634AIDR` `$4.63`) | 4-leg BTL + `3.5 mm SE` / `4.4 mm BAL` + `G6K-2F-Y` mute relay | **3.3 V** control GPIOs | **IEM (`±5.0 V`):** `10.4 mA` `Iq` (`<1.0 µVrms`); **Desktop (`±8.5/±12 V`):** `27.6 mA` `Iq` (`1.5 W/ch @ 32 Ω`, `400–500 mW/ch @ 300 Ω`) | None (GPIO gain/rail/mute) |
 
 ---
@@ -83,11 +83,11 @@ Per `ED060KHE` Simplified Spec Section 5.1 (p. 4):
 
 ---
 
-## 4. USB-C 2-Port HS Hub (`USB2512B-AEZG`) & Headphone Amplifier Stage
+## 4. USB-C 2-Port HS Hub (`USB2513B-AEZG`) & Headphone Amplifier Stage
 
-### 4.1 2-Port USB 2.0 HS Hub (`Microchip USB2512B-AEZG`)
+### 4.1 2-Port USB 2.0 HS Hub (`Microchip USB2513B-AEZG`)
 - **Replaces `TS3USB221` 1:2 HS Mux:** Enables **simultaneous** `RA8P1 USBHS` (Port 1: MSC/CDC/debug) and `XMOS XU316` (Port 2: UAC2 PCM768/DSD512) over a single USB-C cable.
-- **Qty-1 Sourcing:** DigiKey `USB2512B-AEZG-ND` / `-TR-ND` (**$1.76–$1.89**, ~9,400+ in stock) / Mouser `$1.76` (~26,843 in stock).
+- **Qty-1 Sourcing:** DigiKey `USB2513B-AEZG-ND` / `-TR-ND` (**$1.76–$1.89**, ~9,400+ in stock) / Mouser `$1.76` (~26,843 in stock).
 - **Electrical & Pinmux Spec:** `36-VQFN`, single **`+3V3_SYS` (`3.3 V`, `70 mA max` active, `<1 mA` suspend, internal `1.2 V` reg)**, `24.000 MHz` crystal, `CFG_SEL[1:0] = 00` (internal self-powered defaults, no EEPROM/I2C), `VBUS_DET` via `100 kΩ / 100 kΩ` divider from `VBUS_PROT`, and `RESET_N` driven by RA8P1 `USB_HUB_RESET_N` (`PD07/E15`).
 
 ### 4.2 Hybrid Dual-Stage Headphone Amplifier

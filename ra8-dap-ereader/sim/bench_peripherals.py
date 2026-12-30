@@ -79,6 +79,34 @@ def _run_spice(ngspice_bin: str, name: str, netlist: str, timeout: int = 120) ->
     return vals
 
 
+def _read_u301_schematic_part() -> str:
+    """Inspect display_epd.kicad_sch for the actual placed U301 I2C isolator part."""
+    sch = Path(__file__).resolve().parents[1] / "display_epd.kicad_sch"
+    if not sch.is_file():
+        return "PCA9306DCUR"
+    sch_txt = sch.read_text(encoding="utf-8")
+    # Match placed symbol block containing Reference "U301"
+    for m in re.finditer(r'\n\t\(symbol\s+\(lib_id "[^"]+"\)', sch_txt):
+        start = m.start()
+        depth = 0
+        end = start
+        for i in range(start, len(sch_txt)):
+            ch = sch_txt[i]
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    end = i + 1
+                    break
+        blk = sch_txt[start:end]
+        if '(property "Reference" "U301"' in blk:
+            mpn_m = re.search(r'\(property "Manufacturer_Part_Number" "([^"]*)"', blk)
+            val_m = re.search(r'\(property "Value" "([^"]*)"', blk)
+            return (mpn_m.group(1) if mpn_m and mpn_m.group(1) else (val_m.group(1) if val_m else "UNKNOWN"))
+    return "UNKNOWN"
+
+
 def test_epd_tps651851_hv_and_frontlight(ngspice_bin: str) -> dict[str, object]:
     """Verify TPS651851 +/-15V & BAV99 CP1 (+22V)/CP2 (-20V) closed-loop feedback + active discharge,
     dual TPS61165 frontlight with C334=C337=2.2uF (GRM31CR71H225KA88L), U301 PCA9306 0V-offset EPD_I2C
@@ -293,15 +321,61 @@ quit
     assert 10.0 <= v_warm <= 30.0, f"Warm boost string voltage out of range: {v_warm:.2f} V"
     assert p_total_mw <= 1200.0, f"Provisional frontlight power exceeded 1200 mW budget: {p_total_mw:.1f} mW"
 
-    # Part 3A: U301 PCA9306DCUR 0V-offset EPD_I2C Isolation (3.3V <-> 3.3V, TI Fig 8-5)
-    # Replaces TCA9517A (whose 0.52-0.60V V_OLB violated TPS651851 V_IL(max)=0.40V!)
-    # Verifies:
+    # Part 3A: U301 EPD_I2C Isolator — schematic-driven model!
+    # Inspects live display_epd.kicad_sch so if U301 is a static-offset repeater (TCA9617B/TCA9517A,
+    # V_OLB = 0.52V typ > TPS651851 V_IL(max) = 0.40V), the bench simulates its real 0.52V B-side offset
+    # and FAILS the <0.40V assertion instead of masking schematic drift with a hardcoded PCA9306 model.
+    # When U301 is PCA9306DCUR (TI Fig 8-5, R378=200k, C375=100pF), verifies:
     #   1) Off-state isolation (0..10ms, +3V3_EPD_LOGIC=0V): zero back-powering into TPS651851 (<50mV, <1uA)
     #   2) Active bidirectional 0V-offset LOWs (15..45ms, +3V3_EPD_LOGIC=3.3V):
     #      - MCU pulls I2C_PWR_SCL LOW -> EPD_I2C_SCL at TPS651851 < 0.20V (strictly < 0.40V V_IL(max)!)
     #      - TPS651851 pulls EPD_I2C_SDA LOW (ACK) -> I2C_PWR_SDA at RA8P1 < 0.20V (strictly < 0.40V!)
     #   3) Clean 400 kHz Fast-Mode rise time (<300 ns) with 2.2k MCU / 4.7k EPD pull-ups + 40 pF load
-    epd_i2c_netlist = """* U301 PCA9306DCUR 0V-Offset EPD_I2C Isolation (TI Fig 8-5) vs TPS651851 V_IL(max)=0.40V
+    u301_part = _read_u301_schematic_part()
+    if "TCA9617" in u301_part.upper() or "TCA9517" in u301_part.upper():
+        # Behavioral model of TCA9617B/TCA9517A static-offset Side B (V_OLB = 0.52V typ per TI SCLS716)
+        epd_i2c_netlist = """* U301 TCA9617B/TCA9517A Static-Offset Side B (V_OLB = 0.52V) vs TPS651851 V_IL(max)=0.40V
+.model sw_od_i2c sw(vt=1.5 vh=0.1 ron=20 roff=1e9)
+.options gmin=1e-10
+V3V3_MCU v3v3_mcu 0 dc 3.30
+V3V3_EPD v3v3_epd 0 pwl(0 0 10.0m 0 10.5m 3.30 45m 3.30)
+R214 v3v3_mcu i2c_pwr_scl 2.2k
+R307 v3v3_epd epd_i2c_scl 4.7k
+C_BUS_M1 i2c_pwr_scl 0 60p ic=3.3
+C_BUS_E1 epd_i2c_scl 0 40p ic=0
+* Side B active repeater pulls down to V_OLB = 0.52V (never below 0.40V!) when Side A is LOW and EN/VCCB > 1.5V
+B_TCA_SCL epd_i2c_scl 0 I = (V(v3v3_epd) > 1.5 && V(i2c_pwr_scl) < 0.8 && V(epd_i2c_scl) > 0.52) ? (V(epd_i2c_scl) - 0.52)/25.0 : 0
+V_LEAK_SENS epd_i2c_scl epd_pin_scl dc 0
+R_U300_IN epd_pin_scl 0 1Meg
+R213 v3v3_mcu i2c_pwr_sda 2.2k
+R308 v3v3_epd epd_i2c_sda 4.7k
+C_BUS_M2 i2c_pwr_sda 0 60p ic=3.3
+C_BUS_E2 epd_i2c_sda 0 40p ic=0
+B_TCA_SDA i2c_pwr_sda 0 I = (V(v3v3_epd) > 1.5 && V(epd_i2c_sda) < 0.45 && V(i2c_pwr_sda) > 0.10) ? (V(i2c_pwr_sda) - 0.10)/25.0 : 0
+V_MCU_SCL drv_mcu_scl 0 pwl(0 0 3.0m 0 3.01m 3.3 6.0m 3.3 6.01m 0 18.0m 0 18.01m 3.3 22.0m 3.3 22.01m 0 45m 0)
+S_MCU_SCL i2c_pwr_scl 0 drv_mcu_scl 0 sw_od_i2c
+V_EPD_SDA drv_epd_sda 0 pwl(0 0 30.0m 0 30.01m 3.3 34.0m 3.3 34.01m 0 45m 0)
+S_EPD_SDA epd_i2c_sda 0 drv_epd_sda 0 sw_od_i2c
+.control
+tran 20u 45m 0 20u uic
+let i_epd_leak = abs(i(V_LEAK_SENS))
+meas tran epd_off_scl_max  max v(epd_i2c_scl) from=0.5m to=9.5m
+meas tran epd_off_leak_max max i_epd_leak from=0.5m to=9.5m
+meas tran epd_idle_scl_v   find v(epd_i2c_scl) at=16m
+meas tran mcu_idle_scl_v   find v(i2c_pwr_scl) at=16m
+meas tran epd_scl_low_v    find v(epd_i2c_scl) at=20m
+meas tran mcu_scl_low_v    find v(i2c_pwr_scl) at=20m
+meas tran mcu_sda_ack_low_v find v(i2c_pwr_sda) at=32m
+meas tran epd_sda_ack_low_v find v(epd_i2c_sda) at=32m
+set wr_singlescale
+set wr_vecnames
+wrdata out/pca9306_epd_i2c.dat v(v3v3_epd) v(i2c_pwr_scl) v(epd_i2c_scl) v(i2c_pwr_sda) v(epd_i2c_sda)
+quit
+.endc
+.end
+"""
+    else:
+        epd_i2c_netlist = """* U301 PCA9306DCUR 0V-Offset EPD_I2C Isolation (TI Fig 8-5) vs TPS651851 V_IL(max)=0.40V
 * Side 1 (MCU I2C_PWR): +3V3_MCU, R214/R213 = 2.2k PU; VREF1 = +3V3_MCU
 * Side 2 (EPD_I2C -> U300 TPS651851): +3V3_EPD_LOGIC, R307/R308 = 4.7k PU; VREF2=EN via R378=200k + C375=100pF
 .model n_pca_epd nmos(level=1 vto=0.70 kp=6e-2 rd=2 rs=2)
@@ -401,7 +475,7 @@ quit
         f"EPD_I2C_SCL idle HIGH too low: {epd_i2c_vals['epd_idle_scl_v']:.3f}V"
     )
     assert epd_i2c_vals["epd_scl_low_v"] < 0.40, (
-        f"EPD_I2C_SCL LOW violated TPS651851 V_IL(max)=0.40V: {epd_i2c_vals['epd_scl_low_v']:.4f}V"
+        f"U301 ({u301_part}) EPD_I2C_SCL LOW violated TPS651851 V_IL(max)=0.40V: {epd_i2c_vals['epd_scl_low_v']:.4f}V"
     )
     assert epd_i2c_vals["mcu_sda_ack_low_v"] < 0.40, (
         f"I2C_PWR_SDA ACK LOW violated 0.40V: {epd_i2c_vals['mcu_sda_ack_low_v']:.4f}V"
@@ -411,7 +485,7 @@ quit
     # Part 3B: U304 PCA9306DCUR VREF2==EN 1.8V Touch I2C clamp & bidirectional pass-through (R360/R361=4.7k)
     pca_netlist = """* U304 PCA9306DCUR VREF2==EN 1.8V I2C Clamp Verification
 * Side 1: 1.8V (R319/R320=4.7k to VDD_TOUCH_1V8); Side 2: 3.3V (R360/R361=4.7k to +3V3_MCU)
-* EN shorted to VREF2 on R317 (200k to TP_PWR_EN) + C328 (100nF to GND)
+* EN shorted to VREF2 on R317 (200k to TP_PWR_EN) + C328 (100pF C0G to GND)
 .model n_pca nmos(level=1 vto=0.70 kp=5e-2 rd=1 rs=1)
 .model sw_i2c sw(vt=1.5 vh=0.1 ron=5 roff=1e9)
 .options gmin=1e-10
@@ -421,7 +495,7 @@ V3V3 v3v3_mcu 0 dc 3.30
 VPWR_EN tp_pwr_en 0 pwl(0 0 1m 0 1.2m 3.3 120m 3.3)
 
 R317 tp_pwr_en vref2_en 200k
-C328 vref2_en 0 100n ic=0
+C328 vref2_en 0 100p ic=0
 M_REF vref2_en vref2_en vdd_1v8 vdd_1v8 n_pca w=10u l=1u
 
 R320 vdd_1v8 tp_scl_1v8 4.7k

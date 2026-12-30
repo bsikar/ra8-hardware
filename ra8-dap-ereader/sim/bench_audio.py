@@ -161,12 +161,12 @@ R457 vpos_hp fbx1 130k
 R461 vpos_hp opto1_n 267k
 S_U440 opto1_n fbx1 fold_en 0 SW_OPTO
 I_FBX1 fbx1 0 DC 83.3u
-* Current-mode error amp (VC1 commands peak L407 current + slope ramp; anti-windup VC clamp 0..1.8V)
+* Current-mode error amp (LT8582 gm=250uS; VC1 Type-II compensation matches schematic R517=20k, C457=2.2n, C485=47p)
 V_VC_HI vc_hi 0 DC 1.8
-B_ERR1 0 vc1 I = 450u * (1.204 - V(fbx1))
-R517 vc1 vc1_c 2.2k
-C485 vc1_c 0 10n IC=0.60
-C_VC1HF vc1 0 150p IC=0.60
+B_ERR1 0 vc1 I = 250u * (1.204 - V(fbx1))
+R517 vc1 vc1_c 20k
+C457 vc1_c 0 2.2n IC=0.60
+C485 vc1 0 47p IC=0.60
 D_VC1_LO 0 vc1 D_VC_CL
 D_VC1_HI vc1 vc_hi D_VC_CL
 B_PWM1 drv1_raw 0 V = ((V(vc1) > (V(saw) + 0.45 * I(V_IL407))) && (V(saw) < 0.85)) ? 1.0 : 0.0
@@ -198,11 +198,11 @@ R458 vneg_hp fbx2 143k
 R462 vneg_hp opto2_n 357k
 S_U445 opto2_n fbx2 fold_en 0 SW_OPTO
 I_FBX2 0 fbx2 DC 83.3u
-* Current-mode error amp (VC2 commands peak L408 current + slope ramp; anti-windup VC clamp 0..1.8V)
-B_ERR2 0 vc2 I = 450u * (V(fbx2) - 0.007)
-R518 vc2 vc2_c 2.2k
-C486 vc2_c 0 10n IC=0.80
-C_VC2HF vc2 0 150p IC=0.80
+* Current-mode error amp (LT8582 gm=250uS; VC2 Type-II compensation matches schematic R518=20k, C458=2.2n, C486=47p)
+B_ERR2 0 vc2 I = 250u * (V(fbx2) - 0.007)
+R518 vc2 vc2_c 20k
+C458 vc2_c 0 2.2n IC=0.80
+C486 vc2 0 47p IC=0.80
 D_VC2_LO 0 vc2 D_VC_CL
 D_VC2_HI vc2 vc_hi D_VC_CL
 B_PWM2 drv2_raw 0 V = ((V(vc2) > (V(saw) + 0.35 * I(V_IL408))) && (V(saw) < 0.85)) ? 1.0 : 0.0
@@ -365,9 +365,9 @@ R_PD s1 0 82.5k
 * Dual Schottky clamp BAT54S + 2-pole LPF (1uF -> 100k -> 1uF)
 D_CL_LO 0 s1 D_BAT54
 D_CL_HI s1 p5v0 D_BAT54
-C1 s1 0 1u IC=2.3085
-R2 s1 sense_lp 100k
-C2 sense_lp 0 1u IC=2.3085
+C_DC1 s1 0 1u IC=2.3085
+R_DC2 s1 sense_lp 100k
+C_DC2 sense_lp 0 1u IC=2.3085
 
 * LM339 open-collector window comparators
 R_FPU p3v3 fault_n 10k
@@ -639,15 +639,18 @@ R495 v3v3 fault_n 10k
 D415 fault_n outb DBAT
 R551 v3v3 outb 100k
 
-* Safety #5: K404 / K405 software selector switching between J401 (3.5mm) and J402 (4.4mm) + 100k bleed (R537/R538)
+* Safety #5: K404 / K405 software selector switching between J401 (3.5mm) and J402 (4.4mm):
+*   J401_L_P / J401_R_P have R537=10k / R538=10k bleed + TIP_SW detect divider to GND;
+*   J402_L_P/L_N/R_P/R_N have dedicated 4x 100k bleeders R574..R577 to GND (Audit M3).
 V_DESK jack_lp 0 DC 11.9
 V_3V3  v33     0 DC 3.3
 V_SEL  sel_44  0 PWL(0 0 4.9m 0 5.0m 3.3 20m 3.3)
 .model SW_NC SW(Ron=0.05 Roff=1e9 Vt=1.65 Vh=0.05)
 S_44_NO  jack_lp j402_lp sel_44 0 SW_NC
 S_35_NC  jack_lp j401_lp v33 sel_44 SW_NC
-R537 j401_lp 0 100k
-R538 j402_lp 0 100k
+R537 j401_lp 0 10k
+R538 j401_rp 0 10k
+R574 j402_lp 0 100k
 C_TRRS j401_lp 0 1n IC=0
 C_PENT j402_lp 0 1n IC=0
 

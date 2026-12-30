@@ -505,11 +505,11 @@ def check_pinmux() -> int:
     if ded_fns.get("VCC18_MIPI") != "+1V8_MIPI_HOST":
         errors.append(f"VCC18_MIPI must be +1V8_MIPI_HOST, got {ded_fns.get('VCC18_MIPI')}")
 
-    # 6f. USB2512B-AEZG 2-port HS Hub & Headphone Amp stage
+    # 6f. USB2513B-AEZG 2-port HS Hub & Headphone Amp stage
     if "usb_c_hs_hub" in mods:
         for hub_sig in mods["usb_c_hs_hub"].get("control_signals", {}):
             if hub_sig not in signal_map:
-                errors.append(f"USB2512B hub signal '{hub_sig}' missing from pinmux")
+                errors.append(f"USB2513B hub signal '{hub_sig}' missing from pinmux")
     if "headphone_amplifier_stage" in mods:
         for amp_sig in ("AUDIO_DESK_EN", "AUDIO_HP_RAIL_SEL", "AUDIO_GAIN_SEL", "AUDIO_MUTE_RELAY_N", "AUDIO_FAULT_N"):
             if amp_sig not in signal_map:

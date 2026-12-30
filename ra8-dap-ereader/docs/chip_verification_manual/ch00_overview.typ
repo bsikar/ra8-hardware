@@ -64,7 +64,7 @@ The RA8 Revision 1.1 hardware platform integrates two orthogonal embedded engine
         ]),
         _arch-box("DOMAIN 2 · DUAL USB-C PD, 2S BATTERY & POWER (P09–P12, P23 · Ch. 3–4)", rgb("#1D4ED8"), [
           - *Dual Blind-Plug USB-C (`J200`/`J200B`):* `2× TPS25751S` (`0x20`/`0x21`) + `2× TMUXHS221FRSWR` (`30 V` `D+/D-` OVP) + `CAT24C512` + `TPD6S300A` wet-port + `4× SiS412DN` BBM + `2× TPS2553` OTG
-          - *HS USB Fabric:* `TS3USB221` crossbar (`U206–208`) -> `USB2512B` 2-port hub (`RA8P1` MSC + `XU316` UAC2)
+          - *HS USB Fabric:* `TS3USB221` crossbar (`U206–208`) -> `USB2513B` 2-port hub (`RA8P1` MSC + `XU316` UAC2)
           - *2S Pack (`J201`):* `BQ25798` NVDC (`VSYS 6.0–8.8 V`), `MAX17261`, `S-8252AAG`, `BQ29209`
           - *5 Primary Trunks + UVLO:* `TPS7A1633`, `TPS62933`, `2× TPS629210`, `LTC2954-1`, `TPS3700`
         ]),
@@ -115,7 +115,7 @@ Following the Rev 1.1 schematic overhaul—which splits the dense headphone ampl
   [`P06`], [`sdram`], [`U100` (`IS42S16320F-6BLI`, `64 MiB` `×16`)], [`SDRAM_A0..12`, `BA0..1`, `DQ0..15`, `DQM0..1`], [`Ch. 2`],
   [`P07`], [`nor_flash`], [`U101` (`IS25LX512M-JHLE`, `64 MiB` OSPI)], [`NOR_CK`, `NOR_DS`, `NOR_CS_N`, `NOR_DQ0..7`], [`Ch. 2`],
   [`P08`], [`microsd`], [`J100`, `U102` (`TPS22950`), `U103` (`TPS3808G30`), `2× 1G97`, `2× TMUX1511`], [`+3V3_SD`, `SD_CLK/CMD/DAT0..3`, `SD_READY`], [`Ch. 2`],
-  [`P09`], [`usb_c_pd_wetport`], [`J200`, `U200–205` (`TPS25751S`, `CAT24C512`, `TPD6S300A`, `USB2512B`), `U214` (`TMUXHS221FRSWR`)], [`VBUS_PROT`, `I2C_PD_LOCAL`, `USBHS`, `CHASSIS_GND`], [`Ch. 3`],
+  [`P09`], [`usb_c_pd_wetport`], [`J200`, `U200–205` (`TPS25751S`, `CAT24C512`, `TPD6S300A`, `USB2513B`), `U214` (`TMUXHS221FRSWR`)], [`VBUS_PROT`, `I2C_PD_LOCAL`, `USBHS`, `CHASSIS_GND`], [`Ch. 3`],
   [`P10`], [`battery_charger_2s`], [`J201`, `U210–213` (`S-8252AAG`, `BQ29209`, `MAX17261`, `BQ25798`)], [`VBAT_PROT`, `VSYS`, `I2C_PD_LOCAL`, `I2C_PWR`], [`Ch. 4`],
   [`P11`], [`main_3v3_supply`], [`U220–223` (`TPS7A1633`, `TPS62933`, `2× TPS629210`)], [`+3V3_AON`, `+3V3_SYS`, `+1V8_SYS`, `+5V0_PERIPH`], [`Ch. 4`],
   [`P12`], [`power_button`], [`U230–233` (`LM66100`, `LTC2954-1`, `TPS3700`, `74LVC1G14`)], [`MAIN_PWR_EN`, `POWER_BUTTON_N`, `POWER_KILL_N`], [`Ch. 4`],
@@ -187,7 +187,7 @@ A strict *voltage-rating invariant* is enforced across the entire tree: `VSYS` (
       grid(
         columns: (1.15fr, 1.0fr, 1.05fr),
         column-gutter: 6pt,
-        _rail-pill("FROM +3V3_SYS (Switched & Core)", "• +3V3_MCU (FB200) -> RA8P1 Internal DCDC (0.95 V MCU_VCORE) & LT3042 (+1V8_MIPI_HOST)\n• +3V3_USB (FB201, USB2512B); U319 TPS61052 AVIN direct on +3V3_SYS\n• Load Sw: +3V3_EPD (U323 TPS22950 -> U300.VIN3P3), +3V3_SD, +3V3_RADIO (TPS22964C), +3V3_TP, +3V3_AUDIO_DIG (TPS22950)\n• +0V9_XU316 (TPS62825 2 A Buck, XU_CORE_EN)", white, col-rule),
+        _rail-pill("FROM +3V3_SYS (Switched & Core)", "• +3V3_MCU (FB200) -> RA8P1 Internal DCDC (0.95 V MCU_VCORE) & LT3042 (+1V8_MIPI_HOST)\n• +3V3_USB (FB201, USB2513B); U319 TPS61052 AVIN direct on +3V3_SYS\n• Load Sw: +3V3_EPD (U323 TPS22950 -> U300.VIN3P3), +3V3_SD, +3V3_RADIO (TPS22964C), +3V3_TP, +3V3_AUDIO_DIG (TPS22950)\n• +0V9_XU316 (TPS62825 2 A Buck, XU_CORE_EN)", white, col-rule),
         _rail-pill("FROM +5V0_PERIPH (Analog/HV)", "• EPD_HV (U300 TPS651851): +15 V / -15 V / +22 V / -20 V / VCOM\n• CAM_3V3 (U317 TPS7A2033, CAM_PWR_EN)\n• BT_VBAT_IN (U406 TPS7A2033, BT_PWR_EN)\n• OTG PP5V (U209A/B TPS2553)", white, col-rule),
         _rail-pill("DIRECT FROM VSYS (HV & Audio)", "• FL_LED_STRINGS (2× TPS61165, 12–30 V)\n• ±5V5_PRE (TPS629210 + TPS63700) -> LT3045/LT3094/LT3042 -> ±5V0_AUDIO & +3V3_DAC_AVCC (R532/R533)\n• VSYS_HP (R530 20 mΩ) -> U437 LT8582 -> ±8.5/±12V0_HP (R534/R535)", col-warn-bg, col-warn-bd),
       )
@@ -209,7 +209,7 @@ A strict *voltage-rating invariant* is enforced across the entire tree: `VSYS` (
   [`+3V3_SYS`], [`3.392 V`], [`VSYS`], [`TPS62933DRLR` (`30 V` Buck)], [`2.22 A`], [`MAIN_PWR_EN`], [Primary digital trunk (`R274=32.4 kΩ`; `R284` `0 Ω` `3 A` bring-up jumper; feeds `U319` & `U323 -> +3V3_EPD`)],
   [`+3V3_MCU`], [`3.392 V`], [`+3V3_SYS`], [`FB200` (`BLM18SG121TN1D`, `3 A`) / `FB1` USBHS], [`0.72 A`], [`MAIN_PWR_EN`], [`RA8P1`, `IS42S16320F` SDRAM, `IS25LX512M` NOR, sensors, buttons],
   [`MCU_VCORE`], [`0.95 V`], [`+3V3_MCU`], [`RA8P1` Internal DCDC + `L1`], [`1.02 A`], [Internal POR], [`RA8P1` `VCL0..11` (`1 GHz` M85, `250 MHz` M33, Ethos-U55)],
-  [`+3V3_USB`], [`3.392 V`], [`+3V3_SYS`], [`FB201` ferrite-filtered trunk], [`0.07 A`], [`MAIN_PWR_EN`], [`USB2512B-AEZG` 2-port HS hub & `24 MHz` XTAL],
+  [`+3V3_USB`], [`3.392 V`], [`+3V3_SYS`], [`FB201` ferrite-filtered trunk], [`0.07 A`], [`MAIN_PWR_EN`], [`USB2513B-AEZG` 2-port HS hub & `24 MHz` XTAL],
   [`+3V3_SD`], [`3.30 V`], [`+3V3_SYS`], [`TPS22950CDDCR` Load Sw], [`0.25 A`], [`SD_PWR_EN`], [`DM3AT` microSD (`500 mA` `I_LIM`, `330 Ω` bleed, `TMUX1511` `I_off`)],
   [`+3V3_RADIO`], [`3.30 V`], [`+3V3_SYS`], [`TPS22964CYZPT` Load Sw], [`0.50 A`], [`WIFI_PWR_EN`], [`ESP32-C6-WROOM-1-N8` (`TMUX1511`/`TXU0304` `I_off` isolated)],
   [`+3V3_TP`], [`3.30 V`], [`+3V3_SYS`], [`TPS22950CDDCR` Load Sw], [`0.02 A`], [`TP_PWR_EN`], [`TT21100` analog capacitive touch `VDDA_TP`],
@@ -235,7 +235,7 @@ Every inter-chip net crossing sheet boundaries belongs to one of four engineered
   caption: [Master inter-sheet signal highway topology across Sheets P01–P23.],
   [*Highway*], [*End-to-End Chip Path & Sheets*], [*Bus Width, Speed & Impedance*], [*Isolation & Integrity Rules*],
   [*H1 · Compute & Memory*], [`RA8P1` (P05) `<->` `IS42S16320F-6BLI` (P06), `IS25LX512M-JHLE` (P07), `DM3AT` microSD (P08)], [`16-bit` SDRAM (`133 MHz`), `8-bit` OSPI DDR (`133 MHz` `IS25LX512M` cap / `266 MB/s`), `4-bit` `SDHI1` (`50 MHz`), `50 Ω` SE], [`33 Ω` / `22 Ω` / `30 Ω` series damping + `10 kΩ` `OM_0_DQS` PD; `2× TMUX1511` `I_off` + `TPS3808G30` reset gating on `+3V3_SD`],
-  [*H2 · Dual USB-C & OTG*], [`J200` (P09) & `J200B` (P23) `<->` `2× TMUXHS221FRSWR` / `TPD6S300A` / `TPS25751S` `<->` `TS3USB221` (P23) `<->` `USB2512B` (P09) `<->` `RA8P1 USBHS` (P05) & `XU316` (P19)], [`480 Mbps` USB 2.0 HS (`90 Ω` diff), PD BMC on `CC1/CC2`, `5 V` OTG via `2× TPS2553`], [Back-to-back `SiS412DN` BBM FETs prevent dual-port backfeed; `30 V` `D+/D-` OVP + wet-port SBU detect inhibits `VBUS_PROT`],
+  [*H2 · Dual USB-C & OTG*], [`J200` (P09) & `J200B` (P23) `<->` `2× TMUXHS221FRSWR` / `TPD6S300A` / `TPS25751S` `<->` `TS3USB221` (P23) `<->` `USB2513B` (P09) `<->` `RA8P1 USBHS` (P05) & `XU316` (P19)], [`480 Mbps` USB 2.0 HS (`90 Ω` diff), PD BMC on `CC1/CC2`, `5 V` OTG via `2× TPS2553`], [Back-to-back `SiS412DN` BBM FETs prevent dual-port backfeed; `30 V` `D+/D-` OVP + wet-port SBU detect inhibits `VBUS_PROT`],
   [*H3 · Display, RF & Imaging*], [`RA8P1` (P05) `->` `SN74AXC8T245/1T45` `->` `ED060KHE` (P13); `TT21100` (P14); `ESP32-C6` (P15); `IMX708` (P16); Controls/Sensors (P17–P18)], [`8-bit` parallel `GLCDC`, `4-bit` `SDIO0`, `2-lane` MIPI CSI-2 (`100 Ω` diff, `672 Mbps/lane`)], [`I_off` isolation on EPD (`AXC`), Touch (`PCA9306`), Radio (`TMUX1511`/`TXU0304`), and Camera (`PCA9306`); `>= 0.40 mm` `EPD_HV` creepage],
   [*H4 · Audiophile Signal Chain*], [`XU316` / `RA8P1 SSI1_B` / `FSC-BT1058` (P19) `->` `SN74CB3Q3253` `->` `ES9039Q2M` `->` `OPA1612` (P20) `->` `OPA1622` / `OPA1656+BUF634AIDDAR` (P21) `->` `K400–K405` Relays `->` `J401/J402` & `TLV320ADC5120` (P22)], [`PCM768` / `DSD512` I2S/DSD, `45.1584 / 49.152 MHz` XOs, balanced analog (`1.51 Vpk` DAC -> `9.76 Vpk` BTL)], [`PCA9306` `0 V`-offset I2C; `1.8 V`-safe `XU_RESET_N`; `LT8582` Fig. 7 inverting; `LM339BPWR` DC / `INA180A2` OC / `TMP1075` thermal / `U459` wet-jack + passive `JACK35/44_MOIST_ADC` (`U1.R12/T12`) / `K404–405` jack mutex],
 ) <tab-ch0-highways>

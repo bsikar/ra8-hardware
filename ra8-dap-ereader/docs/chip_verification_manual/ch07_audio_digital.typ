@@ -5,13 +5,13 @@
   "Digital Audio Front-End, Clocks, Core Supply & Bluetooth 5.3 Sink",
   sheets: "P19 (audio_digital.kicad_sch · Rev 1.1)",
   summary: [
-    Complete chip-by-chip electrical, timing, isolation, and PCB-DFM verification of the Digital Audio Front-End (`P19`, `108` total schematic components including `18` active ICs/oscillators, `21` bench test points, and `1` staged bring-up jumper). This sheet bridges three independent digital audio sources—the `XMOS XU316-1024-QF60B-C24` USB-HS UAC2/DSD512 processor (`U400`), the `Feasycom FSC-BT1058` Bluetooth 5.3 lossless sink (`U405`), and the host `RA8P1` `SSI1_B` bus—through a hardware-default-muted `500 MHz` FET crossbar (`U408`/`U409`) clocked by dual `43 fs`-jitter NDK master oscillators (`Y401`/`Y402`). Every cross-domain control, reset, I2C, and UART wire is protected by true `I_off` translators (`U410–U414`) or zero-offset pass-FET isolation (`U404`), eliminating back-powering across `+3V3_MCU`, `+1V8_SYS`, `+3V3_AUDIO_DIG`, `+0V9_XU316`, and `BT_VBAT_IN`.
+    Complete chip-by-chip electrical, timing, isolation, and PCB-DFM verification of the Digital Audio Front-End (`P19`, `108` total schematic components including `18` active ICs/oscillators, `21` bench test points, and `1` staged bring-up jumper). This sheet bridges three independent digital audio sources—the `XMOS XU316-1024-QF60B-C24` USB-HS UAC2/DSD512 processor (`U400`), the `Feasycom FSC-BT1058` Bluetooth 5.3 lossless sink (`U405`), and the host `RA8P1` `SSI1_B` bus—through a hardware-default-muted `500 MHz` FET crossbar (`U408`/`U409`) clocked by dual `43 fs`-jitter NDK master oscillators (`Y401`/`Y402`). Every cross-domain control, reset, I2C, and UART wire is protected by true `I_off` translators (`U410–U414`) or active FM+ I2C repeater isolation (`U404`, `TCA9617BDCUR`), eliminating back-powering across `+3V3_MCU`, `+1V8_SYS`, `+3V3_AUDIO_DIG`, `+0V9_XU316`, and `BT_VBAT_IN`.
   ],
 ) <ch07-audio-digital>
 
 == Subsystem Architecture, Power Islands & P19 Silicon Inventory
 
-Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the audiophile Digital Audio Player (DAP) subsystem. To allow the E-Reader domain (`+3V3_MCU`, `+1V8_SYS`) to operate for weeks with the entire audiophile chain powered down—while supporting instant switching between local microSD playback (`RA8P1 SSI1_B`), desktop USB-C DAC/Amp operation (`XU316` via `USB2512B` Port 2), and lossless wireless reception (`FSC-BT1058` LDAC/aptX Lossless)—`P19` partitions its circuitry into three independently switchable power islands:
+Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the audiophile Digital Audio Player (DAP) subsystem. To allow the E-Reader domain (`+3V3_MCU`, `+1V8_SYS`) to operate for weeks with the entire audiophile chain powered down—while supporting instant switching between local microSD playback (`RA8P1 SSI1_B`), desktop USB-C DAC/Amp operation (`XU316` via `USB2513B` Port 2), and lossless wireless reception (`FSC-BT1058` LDAC/aptX Lossless)—`P19` partitions its circuitry into three independently switchable power islands:
 
 1. *Digital Audio Logic Island (`+3V3_AUDIO_DIG`):* Switched from `+3V3_SYS` by load switch `U403` (`TPS22950CDDCR`, `1.18 A` limit, true reverse-current blocking) under `AUDIO_DIG_EN` (`U1.N13`). Powers `U400` 3.3 V I/O and USB PHY, boot flash `U401`, master oscillators `Y401`/`Y402`, clock inverter `U407`, I2S/MCLK crossbar `U408`/`U409`, `U404` high-side bias, `U414` B-side, and downstream `P22` audio ADC/LDO (`U450`/`U451`).
 2. *XMOS Core Buck Island (`+0V9_XU316`):* Generated from `+3V3_SYS` by `U402` (`TPS62825DMQR`, `0.900 V`, `2.0 A`) under `XU_CORE_EN` (`U1.E16`), routed through staged bring-up jumper `R568` (`PMR10EZPJ000`) and filtered into `PLL_AVDD` via `FB400`.
@@ -28,7 +28,7 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the audio
   [`U401`], [`W25Q64JVSSIQ`], [64 Mbit Quad-SPI boot flash for `U400`], [`+3V3_AUDIO_DIG`], [`SOIC-8` (208-mil)], [#verdict_badge("PASS")],
   [`U402`], [`TPS62825DMQR`], [`0.900 V / 2 A` DCS-Control core buck (`C520` `C_ff`)], [`+3V3_SYS` → `+0V9_XU316`], [`Audio:TI_DMQ0006A` (`VQFN-HR-6`)], [#verdict_badge("PASS")],
   [`U403`], [`TPS22950CDDCR`], [`1.18 A` load switch w/ true RCB], [`+3V3_SYS` → `+3V3_AUDIO_DIG`], [`TSOT-23-6`], [#verdict_badge("PASS")],
-  [`U404`], [`PCA9306DCUR`], [`0 V`-offset I2C domain isolator (`C404=100 pF`)], [`+3V3_MCU` ↔ `+3V3_AUDIO_DIG`], [`VSSOP-8` (`2.3×2.0 mm`)], [#verdict_badge("PASS")],
+  [`U404`], [`TCA9617BDCUR`], [Active FM+ I2C domain isolator (`R556=0 Ω`, `C404=100 nF`)], [`+3V3_MCU` ↔ `+3V3_AUDIO_DIG`], [`VSSOP-8` (`2.3×2.0 mm`)], [#verdict_badge("PASS")],
   [`U405`], [`FSC-BT1058`], [Qualcomm `QCC5181` BT 5.3 lossless sink], [`BT_VBAT_IN` (`3.30 V`)], [`Audio:FSC-BT1058` (`52-pin`)], [#verdict_badge("PASS")],
   [`U406`], [`TPS7A2033PDBVR`], [`3.30 V / 300 mA` `7 µVrms` BT LDO], [`+5V0_PERIPH` → `BT_VBAT_IN`], [`SOT-23-5`], [#verdict_badge("PASS")],
   [`U407`], [`SN74LVC1G04DBVR`], [Complementary MCLK oscillator selector], [`+3V3_AUDIO_DIG`], [`SOT-23-5`], [#verdict_badge("PASS")],
@@ -145,51 +145,49 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the audio
 
 #chip_header(
   "U404",
-  "PCA9306DCUR",
-  "TI Dual Bidirectional 0 V-Offset I2C Bus Switch & Domain Isolator (I2C_SENS <-> I2C_AUDIO_DIG)",
+  "TCA9617BDCUR",
+  "TI Active FM+ I2C Bus Repeater & Domain Isolator (I2C_SENS <-> I2C_AUDIO_DIG)",
   "audio_digital.kicad_sch",
   19,
-  "+3V3_MCU (VREF1) <-> +3V3_AUDIO_DIG (VREF2/EN)",
+  "+3V3_MCU (VCCA) <-> +3V3_AUDIO_DIG (VCCB/EN)",
   "Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
   "PASS",
 )
 
-*Plain-English Purpose & System Role.* `U404` isolates the powered-down digital audio I2C branch (`I2C_AUDIO_DIG_SCL/SDA`, serving `U400` at `0x42`, `U450` `TLV320ADC5120` at `0x4E`, and cascaded `U424` -> `U415` `ES9039Q2M` at `0x48`) from the always-active `I2C_SENS` bus (`U1`, `LIS2DTW12`, `OPT4001`, `U304`). Replacing static-offset buffers (`TCA9517A`, `V_OLB = 0.52 V`) with a passive `0 V`-offset `PCA9306` allows safe daisy-chaining into P20's `U424` (`PCA9306`) while guaranteeing zero back-powering when `+3V3_AUDIO_DIG = 0 V`. Wave 2 corrected `C404` from `100 nF` to *`100 pF` C0G* (`GRM1885C1H101JA01D`) per TI `SCPS113O` §9.2.1.
+*Plain-English Purpose & System Role.* `U404` (`TCA9617BDCUR`) actively buffers and isolates the powered-down digital audio I2C branch (`I2C_AUDIO_DIG_SCL/SDA`, serving `U400` `XU316` at `0x42`, `U450` `TLV320ADC5120` at `0x4E`, and downstream `U424` `PCA9306DCUR` -> `U415` `ES9039Q2M` at `0x48`) from the always-active `I2C_SENS` bus (`U1`, `LIS2DTW12`, `OPT4001`, `U304`). Because `U404` isolates bus capacitance between `I2C_SENS` (Side A, `0 V` offset) and `I2C_AUDIO_DIG` (Side B, `V_OLB = 0.52 V` typ), every downstream slave on `I2C_AUDIO_DIG` (`U400` `V_IL = 0.80 V`, `U450` `V_IL = 0.99 V`, and `U415` `V_IL = 0.80 V` through `0 V`-offset `U424` `PCA9306DCUR` — Audit C1 fix avoiding cascading a second static offset into `U415`) maintains comfortable LOW-level noise margin while guaranteeing zero back-powering when `+3V3_AUDIO_DIG = 0 V`. `R556` (`0 Ω` jumper) feeds `VCCB`/`EN` from `+3V3_AUDIO_DIG` with `C404 = 100 nF` local decoupling.
 
 #chip_signal_flow((
-  ([`Pin 1 / GND` · `GND`], [PWR], [Digital Audio `GND`], [Pass-FET substrate reference]),
-  ([`Pin 2 / VREF1` · `+3V3_MCU`], [PWR], [`U221`/`FB200` (P11); local `C403` (`100 nF`)], [Low-side / host reference `3.30 V`]),
-  ([`Pin 3 / SCL1` · `I2C_SENS_SCL`], [BI], [`U1.K13` (P02/P05), `U304.6` (P14), `U320.1`/`U321.5` (P18); `R360` (`4.7 kΩ`)], [`+3V3_MCU` `400 kHz` host I2C]),
-  ([`Pin 4 / SDA1` · `I2C_SENS_SDA`], [BI], [`U1.R16` (P02/P05), `U304.5` (P14), `U320.4`/`U321.8` (P18); `R361` (`4.7 kΩ`)], [`+3V3_MCU` `400 kHz` host I2C]),
-  ([`Pin 5 / SDA2` · `I2C_AUDIO_DIG_SDA`], [BI], [`U400.6` (P19), `U424.4` (P20), `U450.12` (P22); `R405` (`4.7 kΩ`); `TP425`], [`+3V3_AUDIO_DIG` isolated segment]),
-  ([`Pin 6 / SCL2` · `I2C_AUDIO_DIG_SCL`], [BI], [`U400.7` (P19), `U424.3` (P20), `U450.13` (P22); `R404` (`4.7 kΩ`); `TP424`], [`+3V3_AUDIO_DIG` isolated segment]),
-  ([`Pins 7–8 / VREF2, EN` · `Net-(U404-EN)`], [BIAS], [`R556` (`200 kΩ`) to `+3V3_AUDIO_DIG`; `C404` (`100 pF` C0G `50 V`) to `GND`], [`τ = 20 µs`; auto-disconnects when audio off]),
+  ([`Pin 1 / VCCA` · `+3V3_MCU`], [PWR], [`U221`/`FB200` (P11); local `C403` (`100 nF`)], [Host A-side `3.30 V` supply]),
+  ([`Pin 2 / SCLA` · `I2C_SENS_SCL`], [BI], [`U1.K13` (P02/P05), `U304.6` (P14), `U320.1`/`U321.5` (P18); `R360` (`4.7 kΩ`)], [`+3V3_MCU` `400 kHz` host I2C]),
+  ([`Pin 3 / SDAA` · `I2C_SENS_SDA`], [BI], [`U1.R16` (P02/P05), `U304.5` (P14), `U320.4`/`U321.8` (P18); `R361` (`4.7 kΩ`)], [`+3V3_MCU` `400 kHz` host I2C]),
+  ([`Pin 4 / GND` · `GND`], [PWR], [Digital Audio `GND`], [Repeater ground reference]),
+  ([`Pins 5, 8 / EN, VCCB` · `Net-(U404-EN)`], [PWR/EN], [`R556` (`0 Ω`) to `+3V3_AUDIO_DIG`; `C404` (`100 nF` X7R) to `GND`], [Active-HIGH enable & B-side rail; Hi-Z when audio off]),
+  ([`Pin 6 / SDAB` · `I2C_AUDIO_DIG_SDA`], [BI], [`U400.6` (P19), `U424.4` (P20), `U450.12` (P22); `R405` (`4.7 kΩ`); `TP425`], [`+3V3_AUDIO_DIG` isolated segment]),
+  ([`Pin 7 / SCLB` · `I2C_AUDIO_DIG_SCL`], [BI], [`U400.7` (P19), `U424.3` (P20), `U450.13` (P22); `R404` (`4.7 kΩ`); `TP424`], [`+3V3_AUDIO_DIG` isolated segment]),
 ))
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U404.png",
-  [Live P19 schematic crop of `U404` showing `R556` (`200 kΩ`), Wave 2 `C404` (`100 pF` C0G), `R404/R405` (`4.7 kΩ`), and `TP424/TP425`.],
+  [Live P19 schematic crop of `U404` (`TCA9617BDCUR`) showing `R556` (`0 Ω`), `C404` (`100 nF` VCCB decap), `R404/R405` (`4.7 kΩ`), and `TP424/TP425`.],
   "assets/ds_audio/ds_pca9306_app.png",
-  [Official TI `PCA9306` (`SCPS113O`, p. 18) typical application diagram confirming the `200 kΩ` `VREF2/EN` bias network.],
-  caption: [`U404` (`PCA9306DCUR`) live schematic implementation versus TI `SCPS113O` reference circuit.],
+  [Reference TI `VSSOP-8` (`DCU0008A`) I2C domain isolation topology (`U404` uses active `TCA9617BDCUR` on `I2C_AUDIO_DIG`, cascading into passive `U424` `PCA9306DCUR` on P20).],
+  caption: [`U404` (`TCA9617BDCUR`) live schematic implementation on Sheet P19.],
 )
 
-#math_proof_box("PCA9306 Bias Enable Time Constant, Parallel I_OL Sink Current & 400 kHz Rise-Time Proof", [
-  *1. Enable Bias Time Constant (`C404 = 100 pF` C0G):* Per TI `SCPS113O` §9.2.1, pairing `R556 = 200 kΩ` with `C404 = 100 pF` C0G (`GRM1885C1H101JA01D`) yields fast, clean switch turn-on (eliminating the `20 ms` lag caused by a `100 nF` filter cap):
-  $ tau_"EN" = R_556 C_404 = 200 "k"Omega times 100 "pF" = 20.0 mu"s" quad (5 tau = 100 mu"s" << 5 "ms boot window") $
+#math_proof_box("TCA9617BDCUR B-Side V_OLB Margin, Capacitive Decoupling & 400 kHz Rise-Time Proof", [
+  *1. Active Capacitance Buffering & Legal Cascade into `U424` (`PCA9306DCUR`):* `TCA9617B` decouples the `I2C_SENS` bus capacitance from `I2C_AUDIO_DIG` (`U400`, `U450`, and `U424`/`U415`). Side B drives a static offset $V_"OLB" approx 0.52 " V"$ typ (`0.60 V` max per TI `SCLS716`), which remains strictly below every downstream target's $V_"IL(max)"$: `XU316` (`0.80 V`, `+200 mV` margin), `TLV320ADC5120` (`0.3 × 3.3 V = 0.99 V`, `+390 mV` margin), and `ES9039Q2M` (`0.80 V` through passive `0 V`-offset `U424` `PCA9306DCUR` — Audit C1 eliminated cascading a second `TCA9617B` static offset into `U415`).
 
-  *2. Worst-Case Combined Bus Sink Current `I_OL` (All Segments Simultaneously Powered):* Because `PCA9306` is a passive FET switch, pulling `SDA` or `SCL` LOW sinks current from *all* connected pull-ups across `I2C_SENS` (`R360/361 = 4.7 kΩ` to `3.3 V`), `TP_I2C_1V8` via `U304` (`R319/320 = 4.7 kΩ` to `1.8 V`), `I2C_AUDIO_DIG` (`R404/405 = 4.7 kΩ` to `3.3 V`), and `DAC_I2C` via `U424` (`R557/558 = 10 kΩ` to `3.3 V`). Evaluating at `V_OL = 0.36 V` (`TT21100` `0.2 × 1.8 V` tightest spec, matching Ch. 6) and standard `V_OL = 0.40 V`:
-  $ I_"OL"(0.36 "V") = (3.30 - 0.36) / (4.7 "k"Omega) + (1.80 - 0.36) / (4.7 "k"Omega) + (3.30 - 0.36) / (4.7 "k"Omega) + (3.30 - 0.36) / (10.0 "k"Omega) = 1.85 "mA" < 2.00 "mA" $
-  At `V_OL = 0.40 V`, `I_OL = 1.82 mA` (`<= 3.0 mA` I2C Fast-Mode spec, `39%` margin, and `35×` below `U404`'s `64 mA` continuous pass-FET rating). Across `R_ON ≈ 8 Ω` typ (`U404` + `U424`), worst-case series drop adds only `Delta V_OL <= 15 mV`, keeping `V_OL` far below `0.40 V` at every slave.
+  *2. Segment Pull-Up Sink Current `I_OL`:* Because `U404` isolates Side A (`I2C_SENS`) from Side B (`I2C_AUDIO_DIG`), Side B sinks only `R404/405` (`4.7 kΩ` to `3.3 V`) in parallel with `R557/558` (`10 kΩ` to `3.3 V` via `U424` when DAC is powered):
+  $ I_("OL,B")(0.52 "V") = (3.30 - 0.52) / (4.7 "k"Omega) + (3.30 - 0.52) / (10.0 "k"Omega) = 0.87 "mA" << 3.0 "mA" quad ("71% margin") $
 
-  *3. Fast-Mode (`400 kHz`) Rise Time:* Effective pull-up resistance when all 3.3 V branches are active is $R_("eff") = 4.7 "k"Omega parallel 4.7 "k"Omega parallel 10 "k"Omega = 1.90 "k"Omega$. Even at conservative total bus capacitance `C_bus = 120 pF`:
-  $ t_r (30% arrow.r 70%) = 0.8473 times R_"eff" times C_"bus" = 0.8473 times 1.90 "k"Omega times 120 "pF" = 193 "ns" < 300 "ns" " (I2C Fast-Mode max)" $
+  *3. Fast-Mode (`400 kHz`) Rise Time:* Effective Side-B pull-up resistance is $R_("eff") = 4.7 "k"Omega parallel 10 "k"Omega = 3.20 "k"Omega$. Even at conservative Side-B bus capacitance `C_bus = 50 pF`:
+  $ t_r (30% arrow.r 70%) = 0.8473 times R_"eff" times C_"bus" = 0.8473 times 3.20 "k"Omega times 50 "pF" = 136 "ns" < 300 "ns" " (I2C Fast-Mode max)" $
 ])
 
 #testability_footprint_box(
-  [`TP424` (`I2C_AUDIO_DIG_SCL`, `1.0 mm`), `TP425` (`I2C_AUDIO_DIG_SDA`, `1.0 mm`); compare against `TP330`/`TP331` (`I2C_SENS` on P18) to confirm `0.00 V` isolation when `AUDIO_DIG_EN = 0` and clean `400 kHz` waveforms when enabled.],
-  [Standard `Package_SO:VSSOP-8_2.3x2mm_P0.5mm` (`TI DCU`, `0.50 mm` pitch); matches `ds_pca9306_land.png`.],
-  [Place `C404` (`100 pF` C0G) and `R556` (`200 kΩ`) within `<= 3 mm` of pins `7–8` (`VREF2/EN`) to minimize parasitic pickup on the high-impedance bias node.],
+  [`TP424` (`I2C_AUDIO_DIG_SCL`, `1.0 mm`), `TP425` (`I2C_AUDIO_DIG_SDA`, `1.0 mm`); compare against `TP330`/`TP331` (`I2C_SENS` on P18) to confirm `0.00 V` isolation when `AUDIO_DIG_EN = 0` and clean `~0.52 V` `TCA9617B` B-side LOWs (`< 0.80 V` `V_IL`) at `400 kHz` when enabled.],
+  [Standard `Package_SO:VSSOP-8_2.3x2mm_P0.5mm` (`TI DCU`, `0.50 mm` pitch).],
+  [Place `C404` (`100 nF`) and `R556` (`0 Ω`) within `<= 3 mm` of pins `5, 8` (`EN`/`VCCB`) and `C403` (`100 nF`) immediately beside pin `1` (`VCCA`).],
 )
 
 == XMOS USB-HS Audio Bridge & QSPI Boot Flash (`U400`, `U401`)
@@ -205,18 +203,18 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the audio
   "PASS",
 )
 
-*Plain-English Purpose & System Role.* `U400` is a deterministic 16-logical-core xcore.ai processor serving as the hardware USB Audio Class 2.0 (`UAC2`) asynchronous bridge and multi-format digital audio DSP. Connected to downstream Port 2 of the `USB2512B` hub (`U203`, P09), it streams bit-perfect PCM up to `768 kHz / 32-bit` and native `DSD512` into the I2S crossbar (`U408`/`U409`), captures `AUDIO_ADC_DATA` from the `TLV320ADC5120` microphone ADC (`U450`, P22), and exchanges volume/format telemetry with `RA8P1` over I2C (`0x42`) plus active-low host interrupt `XU_INT_N` (`U414`). Crucially, its `VDDIOB18` bank (pins `17, 26`) operates strictly at `1.80 V` (`+1V8_SYS`), making `RST_N` (pin 21) and all four `xTAG` JTAG pins (`18, 20, 23, 24`) *non-3.3 V-tolerant*.
+*Plain-English Purpose & System Role.* `U400` is a deterministic 16-logical-core xcore.ai processor serving as the hardware USB Audio Class 2.0 (`UAC2`) asynchronous bridge and multi-format digital audio DSP. Connected to downstream Port 2 of the `USB2513B` hub (`U203`, P09), it streams bit-perfect PCM up to `768 kHz / 32-bit` and native `DSD512` into the I2S crossbar (`U408`/`U409`), captures `AUDIO_ADC_DATA` from the `TLV320ADC5120` microphone ADC (`U450`, P22), and exchanges volume/format telemetry with `RA8P1` over I2C (`0x42`) plus active-low host interrupt `XU_INT_N` (`U414`). Crucially, its `VDDIOB18` bank (pins `17, 26`) operates strictly at `1.80 V` (`+1V8_SYS`), making `RST_N` (pin 21) and all four `xTAG` JTAG pins (`18, 20, 23, 24`) *non-3.3 V-tolerant*.
 
 #chip_signal_flow((
   ([`Pins 4,12,19,27,34,42,49,57,61–64` · `+0V9_XU316`], [PWR], [`U402` via `R568`; `C411`/`C412` (`100 nF`), `C413` (`10 µF`); `TP420`], [`0.900 V ± 5%` core & inner ring `61–64`]),
   ([`Pin 22 / PLL_AVDD` · `Net-(U400-PLL_AVDD)`], [PWR], [`FB400` (`BLM18PG121SN1D`, `120 Ω`) from `+0V9_XU316`; `C417` (`1 µF`), `C484` (`100 nF`)], [Isolated `0.90 V` analog PLL filter]),
   ([`Pins 8,30,38,52` · `+3V3_AUDIO_DIG`], [PWR], [`U403.5`; local `C414`, `C415`, `C418` (`3×100 nF`, plus `C405–C408` at `Y401/Y402/U408/U409`); `TP421`], [`VDDIOL/R/T` & `USB_VDD33`]),
   ([`Pins 17,26,31` · `+1V8_SYS`], [PWR], [`U222` (P11) via `R285`; `C416` (`100 nF`); `TP407`], [`VDDIOB18` & `USB_VDD18` (`1.80 V`)]),
-  ([`Pins 28,29` · `USB_HUB_P2_DM/DP`], [BI], [`U203.3/4` (`USB2512B-AEZG`, P09)], [`90 Ω ± 10%` diff USB 2.0 HS (`480 Mbps`)]),
+  ([`Pins 28,29` · `USB_HUB_P2_DM/DP`], [BI], [`U203.3/4` (`USB2513B-AEZG`, P09)], [`90 Ω ± 10%` diff USB 2.0 HS (`480 Mbps`)]),
   ([`Pins 1–3,5,59,60` · `XU_QSPI_*`], [BI], [`U401` (`W25Q64JVSSIQ`, P19); `R501` (`10 kΩ`) on `CSN`], [`+3V3_AUDIO_DIG` Quad-SPI boot]),
   ([`Pins 13,14,39,32` · `XU_I2S_*` / `AUDIO_MCLK`], [BI], [`U408.6/10`, `U409.6/10/12`, `Y401/Y402` (P19); `U450.7/8` (P22); `TP426–428`], [`3.3 V` master I2S + dual-family MCLK]),
   ([`Pin 9 / X1D00` · `AUDIO_ADC_DATA`], [IN], [`U450.6` (`TLV320ADC5120`, P22); `TP406` (P22)], [`+3V3_AUDIO_DIG` mic record stream]),
-  ([`Pins 6,7` · `I2C_AUDIO_DIG_SDA/SCL`], [BI], [`U404.5/6` (P19), `U424.3/4` (P20), `U450.12/13` (P22); `TP424/425`], [`0x42` slave control bus]),
+  ([`Pins 6,7` · `I2C_AUDIO_DIG_SDA/SCL`], [BI], [`U404.6/7` (P19, `TCA9617B`), `U424.3/4` (P20, `PCA9306`), `U450.12/13` (P22); `TP424/425`], [`0x42` slave control bus]),
   ([`Pin 58 / X0D33` · `XU_INT_N_DIG`], [OUT], [`U414.4` (`SN74AXC1T45`, P19) -> `XU_INT_N` -> `U1.P9`; `R562` (`10 kΩ`, Wave 5 fix)], [Isolated active-low host IRQ]),
   ([`Pin 21 / RST_N` · `XU_RESET_N_1V8`], [IN], [`U410.4` (`SN74AXC1T45`, P19) ← `U1.M13`; `R555` (`100 kΩ`); `TP409`], [`1.80 V` CMOS (`V_max = 2.30 V`!)]),
   ([`Pins 18,20,23,24` · `XU_TDI/TDO/TMS/TCK`], [BI], [`TP400–TP403` (`1.5 mm` bench pads, P19)], [`1.80 V` `xTAG` JTAG — no 3.3 V probe!]),
@@ -330,7 +328,7 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the audio
 ])
 
 #testability_footprint_box(
-  [Do *not* probe `XU_XIN`/`XU_XOUT` directly with a standard `10 pF` oscilloscope probe (adds `> 5 pF` loading and stalls oscillation); confirm `24.000 MHz` lock indirectly via `USB2512B` Port 2 High-Speed enumeration or a `<= 1 pF` active FET probe on `XU_XOUT`.],
+  [Do *not* probe `XU_XIN`/`XU_XOUT` directly with a standard `10 pF` oscilloscope probe (adds `> 5 pF` loading and stalls oscillation); confirm `24.000 MHz` lock indirectly via `USB2513B` Port 2 High-Speed enumeration or a `<= 1 pF` active FET probe on `XU_XOUT`.],
   [Standard `Crystal:Crystal_SMD_2016-4Pin_2.0x1.6mm` (`4`-pad, `GND` on pins `2, 4`).],
   [Place `Y400` and `C409/C410` within `<= 5.0 mm` of `U400` pins `15–16`; surround with a `GND` guard ring on Layer 1 and keep high-speed switching traces (`U402` `SW`, `QSPI`) `>= 3.0 mm` away.],
 )
@@ -492,7 +490,7 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the audio
   ([`U408/U409.2, 14` · `AUDIO_SRC_SEL1/0`], [IN], [`U1.C10/D10` (`RA8P1`, P02/P05); `R426` pins `5–6` pulled to `+3V3_AUDIO_DIG`], [Default `11 = MUTE` (`GND`) on power-up]),
   ([`U408/U409.1, 15, 3, 13, 8` · `GND`], [PWR], [Digital Audio `GND` (`1~OE`, `2~OE`, `1B4`, `2B4`, `GND`)], [Always enabled; `B4 = GND` mute port]),
   ([`U408.6, 10` · `XU_I2S_BCK/LRCK`], [IN], [`U400.13/14` (P19), `U450.7/8` (P22); `TP427/428`], [Port `00` (`XU316` clocks)]),
-  ([`U408.5, 11` · `BT_I2S_BCK/LRCK`], [IN], [`U405.4/7` via `R417/R419` (`0 Ω`), `R418/R420` (`47 kΩ` PD)], [Port `01` (`FSC-BT1058` clocks)]),
+  ([`U408.5, 11` · `BT_I2S_BCK/LRCK`], [IN], [`U405.4/7` via `R417/R419` (`33 Ω` damping, Audit N2), `R418/R420` (`47 kΩ` PD)], [Port `01` (`FSC-BT1058` clocks)]),
   ([`U408.4, 12` · `AUDIO_SSI_BCLK/LRCLK`], [IN], [`U1.F13/F15` (`RA8P1`, P02/P05); `TP429/430`], [Port `10` (`RA8P1` local DAP clocks)]),
   ([`U408.7, 9` · `DAC_I2S_BCK/LRCK`], [OUT], [`U415.12/13` (`ES9039Q2M`, P20)], [Selected bit/word clocks to DAC]),
   ([`U409.6, 5, 4` · `*_DATA`], [IN], [`U400.39` (`XU`), `U405.6` (`BT` w/ `R422` PD), `U1.F12` (`SSI`, `TP431`)], [Ports `00/01/10` serial audio data]),
@@ -544,7 +542,7 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the audio
   "PASS",
 )
 
-*Plain-English Purpose & System Role.* `U405` turns the RA8 platform into a standalone lossless wireless audiophile DAC/Amp supporting Bluetooth 5.3 Classic + LE Audio, `LDAC` (`990 kbps`), and Qualcomm `aptX Lossless` (`QCC5181` silicon). It receives compressed wireless audio over its integrated `2.4 GHz` PCB trace antenna and outputs master-mode `I2S` + `BT_MCLK` into Port `01` of `U408`/`U409`, while `RA8P1` manages pairing, codec telemetry, and power-on sequencing over hardware-flow-controlled HCI UART (`115.2–921.6 kbps`), `BT_RESET_N`, and `BT_SYS_CTRL`. Every active bus pin incorporates a series `0 Ω` debug strap (`R409–R410`, `R412–R417`, `R419`, `R421`, `R423`) and full `BT_VBAT_IN`-referenced `I_off` isolation.
+*Plain-English Purpose & System Role.* `U405` turns the RA8 platform into a standalone lossless wireless audiophile DAC/Amp supporting Bluetooth 5.3 Classic + LE Audio, `LDAC` (`990 kbps`), and Qualcomm `aptX Lossless` (`QCC5181` silicon). It receives compressed wireless audio over its integrated `2.4 GHz` PCB trace antenna and outputs master-mode `I2S` + `BT_MCLK` into Port `01` of `U408`/`U409`, while `RA8P1` manages pairing, codec telemetry, and power-on sequencing over hardware-flow-controlled HCI UART (`115.2–921.6 kbps`), `BT_RESET_N`, and `BT_SYS_CTRL`. Every active bus pin incorporates a series debug/damping resistor (`9×` `0 Ω` straps `R409–R410`, `R412–R416`, `R421`, `R423` plus `33 Ω` clock-damping resistors `R417`/`R419` on `BT_I2S_BCK`/`LRCK`) and full `BT_VBAT_IN`-referenced `I_off` isolation.
 
 #chip_signal_flow((
   ([`Pin 33 / VBAT_IN` · `BT_VBAT_IN`], [PWR], [`U406.5` (`TPS7A2033`, P19); `C420` (`10 µF`), `C421` (`100 nF`); `TP422`], [`2.8–4.3 V` rated; `3.30 V` ultra-low-noise]),
@@ -552,7 +550,7 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the audio
   ([`Pin 34 / SYS_CTRL` · `Net-(U405-SYS_CTRL)`], [IN], [`R410` (`0 Ω`) ← `U412.4` (`BT_SYS_CTRL_ISO`); `R411` (`100 kΩ` PD)], [Power-on trigger (`> 20 ms` HIGH pulse)]),
   ([`Pin 8 / RESET_N` · `Net-(U405-RESET_N)`], [IN], [`R412` (`0 Ω`) ← `U411.11` (`BT_RESET_N_ISO`)], [Hold LOW `>= 100 ms` after `VBAT_IN` up]),
   ([`Pins 13–16` · `BT_TX/RX/CTS/RTS`], [BI], [`R413–R416` (`0 Ω`) ↔ `U411.10/13/12`, `U413.4`; `R565` (`10 kΩ` PU to `BT_VBAT_IN`, Wave 5 fix)], [4-wire HCI UART; 100% `I_off` isolated]),
-  ([`Pins 4,6,7,9` · `PCM_CLK/OUT/SYNC/MCLK`], [OUT], [`R417/419/421/423` (`0 Ω`) -> `U408.5/11`, `U409.5/11`; `R418/420/422/424` (`47 kΩ` PD)], [I2S/MCLK to Port `01`; held `0 V` when OFF]),
+  ([`Pins 4,6,7,9` · `PCM_CLK/OUT/SYNC/MCLK`], [OUT], [`R417/419` (`33 Ω`), `R421/423` (`0 Ω`) -> `U408.5/11`, `U409.5/11`; `R418/420/422/424` (`47 kΩ` PD)], [I2S/MCLK to Port `01`; held `0 V` when OFF]),
   ([`Pins 1,22,32,50,52` · `GND`], [PWR], [Digital Audio `GND` plane (outside RF keepout)], [`5` perimeter ground castellations]),
 ))
 
@@ -581,7 +579,7 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the audio
 ])
 
 #testability_footprint_box(
-  [`TP422` (`BT_VBAT_IN`, `1.5 mm`, `0 V` idle / `3.30 V` active); `11×` `0603` `0 Ω` straps (`R409–R410`, `R412–R417`, `R419`, `R421`, `R423`) allow bench current measurement on `VDD_IO` and individual UART/I2S bus isolation.],
+  [`TP422` (`BT_VBAT_IN`, `1.5 mm`, `0 V` idle / `3.30 V` active); `9×` `0603` `0 Ω` straps (`R409–R410`, `R412–R416`, `R421`, `R423`) plus `2×` `33 Ω` I2S clock resistors (`R417`/`R419`) allow bench current measurement on `VDD_IO` and individual UART/I2S bus isolation.],
   [Custom `Audio:FSC-BT1058` (`13.0 × 26.9 mm`, `52` roundrect castellated pads `1.60 × 0.60 mm` at `1.00 mm` pitch, `F.Fab` chamfered outline, `F.SilkS` Pin-1 marker and dashed keepout box per Feasycom Fig. 8-1).],
   [*Mandatory All-Layer RF Keep-Out:* Footprint embeds a `"*.Cu"` keep-out zone prohibiting tracks, vias, pads, and copper pours across *`23.0 × 10.1 mm`* (`x ∈ [-11.5, +11.5] mm`, `y ∈ [-18.55, -8.45] mm`), delivering `5.0 mm` lateral clearance past both sides of the `13.0 mm` module nose, `5.1 mm` forward clearance, and `5.0 mm` clear under the PCB antenna. Place at the PCB `+Y` RF crown edge aligned with the CNC chassis PPS/LCP RF window; mask antenna nose during IPC-CC-830 conformal coating.],
 )

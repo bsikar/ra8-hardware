@@ -11,10 +11,10 @@ KiCad ERC cleanliness (0 errors, 0 lib_symbol_mismatch), and analytical math for
     high-side PNP+Schottky+15V Zener Vgs clamp across Q200/Q201, TPD_FLT_N -> GPIO3)
   - Off-state +3V3_MCU backfeed isolation (SN74LVC1G07 PD_PWR_GOOD, BAT54 wired-OR BQ_CHG_CE_N, SN74LVC1G08 VBUS_DET)
   - I2C_PD_LOCAL (CAT24C512 @ 0x50, BQ25798 @ 0x6B) isolation from I2C_PWR (MAX17261 @ 0x36)
-  - USB2512B-AEZG 2-port HS hub (+3V3_USB, NON_REM=10, 1.0uF CRFILT/PLLFILT, 8pF NP0 XTAL caps, OCS_N1 PU)
+  - USB2513B-AEZG 3-port HS hub (+3V3_USB, NON_REM=10, 1.0uF CRFILT/PLLFILT, 8pF NP0 XTAL caps, OCS_N1 PU)
   - 2S battery protection (S-8252AAG + dual SiS406DN + BQ29209), 104JT-025 0..45 C HW TS inhibit,
     MAX17261 exact 800k (787k+13k)/200k divider, BQ25798 1.5 MHz + 1.0 uH L200
-  - Supply tree (TPS7A1633, TPS62933 31.6k/10.0k -> 3.328V, 2x TPS629210 w/ 2x 22uF 16V 1210 on +5V0_PERIPH)
+  - Supply tree (TPS7A1633, TPS62933 32.4k/10.0k -> 3.392V, 2x TPS629210 w/ 2x 22uF 16V 1210 on +5V0_PERIPH)
 """
 from __future__ import annotations
 
@@ -369,8 +369,8 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
         ("U215", "TMUXHS221FRSWR"),
         ("C295", "GRM188R71C104KA01D"),
         ("C296", "GRM188R71C104KA01D"),
-        ("C219", "GRM188R71C104KA01D"),
-        ("C220", "GRM188R71C104KA01D"),
+        ("C219", "GRM188R71C105KA12D"),
+        ("C220", "GRM188R71C105KA12D"),
         ("C202", "GRM31CR71H475KA12L"),
         ("C202B", "GRM31CR71H475KA12L"),
         ("C205", "GRM32ER71H106KA12L"),
@@ -395,6 +395,12 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
         got = bom_by_ref.get(r, {}).get("Manufacturer_Part_Number")
         if got != exp_mpn:
             failures.append(f"BOM check: {r} MPN={got!r} != expected {exp_mpn!r}")
+    # USB2513B datasheet DS00001692C mandates >= 1.0 uF (EIA 105) on CRFILT (C219) and PLLFILT (C220)
+    for cref in ("C219", "C220"):
+        c_mpn = bom_by_ref.get(cref, {}).get("Manufacturer_Part_Number", "")
+        c_val = bom_by_ref.get(cref, {}).get("Value", "")
+        if "104" in c_mpn or "100n" in c_val.lower() or ("1u" not in c_val.lower() and "1.0u" not in c_val.lower()):
+            failures.append(f"USB2513B {cref} must be >= 1.0 uF (105), got Value={c_val!r} MPN={c_mpn!r}")
     if bom_by_ref.get("R240", {}).get("Value") != "261R 1%":
         failures.append(f"R240 Value={bom_by_ref.get('R240', {}).get('Value')!r} != '261R 1%'")
 
