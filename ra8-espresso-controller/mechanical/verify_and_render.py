@@ -3,7 +3,7 @@
 Runs real OpenCASCADE B-Rep geometry, interference, connectivity, and DFM checks via
 GemCAD's step_checker.check_step_file (process="fdm" for ASA/PETG parts, process="cnc"
 for the 6061-T6 Al SSR heat spreader plate) and generates multi-view + quarter-section
-cutaway PNG renders inside espresso-controller/mechanical/renders/.
+cutaway PNG renders inside ra8-espresso-controller/mechanical/renders/.
 """
 
 from __future__ import annotations

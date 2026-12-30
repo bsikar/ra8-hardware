@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Brighton Sikarskie
-"""Validate espresso-controller/specs/power_budget.json for E24 mains & SELV limits (RA8FW-2088).
+"""Validate ra8-espresso-controller/specs/power_budget.json for E24 mains & SELV limits (RA8FW-2088).
 
 Enforces:
 - Worst-case 120 V mains current <= 12.0 A continuous (80% NEC 15 A branch limit)

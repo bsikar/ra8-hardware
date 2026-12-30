@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Brighton Sikarskie
-"""Composite full-board verification gate for espresso-controller/ (RA8FW-2088).
+"""Composite full-board verification gate for ra8-espresso-controller/ (RA8FW-2088).
 
 Verifies:
 1. All Phase 0 specs, BOM, isolation rules, purchasing_authorized: false, and optional
-   espresso-controller/hv/exports/ + espresso-controller/ui/exports/ via check_espresso_safety
-2. Committed real ngspice simulation report espresso-controller/sim/out/results.json passes 5/5 benches
+   ra8-espresso-controller/hv/exports/ + ra8-espresso-controller/ui/exports/ via check_espresso_safety
+2. Committed real ngspice simulation report ra8-espresso-controller/sim/out/results.json passes 5/5 benches
    (ac_zerocross, triac_snubber, safety_interlock, sensors, display_bias) with 0 failed checks
-3. Zero MATLAB files anywhere under espresso-controller/
+3. Zero MATLAB files anywhere under ra8-espresso-controller/
 """
 
 from __future__ import annotations
@@ -70,7 +70,7 @@ def check_sim_results(results_path: Path) -> list[str]:
 
 
 def check_no_matlab(root: Path) -> list[str]:
-    """Enforce zero MATLAB files anywhere under espresso-controller/."""
+    """Enforce zero MATLAB files anywhere under ra8-espresso-controller/."""
     errors: list[str] = []
     if not root.is_dir():
         return errors

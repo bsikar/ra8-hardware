@@ -11,7 +11,7 @@ Open-hardware Renesas RA8 boards, schematics, `ngspice` simulations, and enclosu
 | Directory | Device | Firmware | Status |
 | :--- | :--- | :--- | :--- |
 | [`ra8-dap-ereader/`](ra8-dap-ereader/README.md) | **RA8P1 DAP & E-Reader** -- 6" E-Ink Carta 1300, ES9039Q2M + XU316 balanced DAC/amp, 12 MP AF camera, 16-layer PCB, CNC Al-6061 enclosure | [`bsikar/ra8-dap-ereader`](https://github.com/bsikar/ra8-dap-ereader) | Rev 1.1 schematic complete (0 ERC), 16L PCB routing in progress (`0` DRC errors, `purchasing_authorized: false`) |
-| [`espresso-controller/`](espresso-controller/README.md) | **RA8D2 Espresso Controller** -- Dual-board HV/UI controller for the Gaggia Classic E24 (`120 V~ / 60 Hz`), 5 `ngspice` benches, Build123d enclosure | [`bsikar/espresso-controller`](https://github.com/bsikar/espresso-controller) | HV + UI schematics, specs, and enclosure CAD verified (`purchasing_authorized: false`) |
+| [`ra8-espresso-controller/`](ra8-espresso-controller/README.md) | **RA8D2 Espresso Controller** -- Dual-board HV/UI controller for the Gaggia Classic E24 (`120 V~ / 60 Hz`), 5 `ngspice` benches, Build123d enclosure | [`bsikar/ra8-espresso-controller`](https://github.com/bsikar/ra8-espresso-controller) | HV + UI schematics, specs, and enclosure CAD verified (`purchasing_authorized: false`) |
 
 | [`ra8-dap-ereader` Front 3/4](ra8-dap-ereader/images/fusion_enclosure/topleft_revc_front_34.png) | [`ra8-dap-ereader` Rear 3/4](ra8-dap-ereader/images/fusion_enclosure/topleft_revc_rear_34.png) |
 | :---: | :---: |

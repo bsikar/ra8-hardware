@@ -15,7 +15,7 @@ Enforces prior to PCB fabrication:
    TPS3823, MAX31865, NAU7802 (DNP), RA8D2, ESP32-C6-WROOM-1-N8, ABS07-32.768KHZ-1-T
 5. Procurement hold locked (`purchasing_authorized: false`) in specs AND bringup plan
 6. Zero ERC errors AND zero ERC warnings + zero DRC errors + clean BOM CSVs automatically
-   checked in `espresso-controller/hv/exports/` and `espresso-controller/ui/exports/` whenever present
+   checked in `ra8-espresso-controller/hv/exports/` and `ra8-espresso-controller/ui/exports/` whenever present
 7. Cross-checks specs/pinmux.json and specs/power_budget.json
 """
 
