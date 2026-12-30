@@ -117,7 +117,7 @@
 			)
 		)
 	)
-	(text "SHEET 3: RA8D2 289-BGA I/O PINMUX — 100% LOCKED TO ra8-espresso/specs/pinmux.json (ZERO EXTERNAL SDRAM)\nLeft Bank (U301): GLCDC 24-bit Parallel RGB (32 pins) + GT911 Touch (3 pins) + Debug SWD (3 pins)\nRight Bank (U302): ESP32-C6 (8) + M33 HV Safety (10) + M33 Sensors (8) + Switches (3) + Scale (3) + EC11 Rotary (3)" (at 25.4 17.78 0) (effects (font (size 1.778 1.778)) (justify left)) (uuid "e6d73c88-5fa1-5cb6-9efb-91873f82894d"))
+	(text "SHEET 3: RA8D2 289-BGA I/O PINMUX — 100% LOCKED TO ra8-espresso-controller/specs/pinmux.json (ZERO EXTERNAL SDRAM)\nLeft Bank (U301): GLCDC 24-bit Parallel RGB (32 pins) + GT911 Touch (3 pins) + Debug SWD (3 pins)\nRight Bank (U302): ESP32-C6 (8) + M33 HV Safety (10) + M33 Sensors (8) + Switches (3) + Scale (3) + EC11 Rotary (3)" (at 25.4 17.78 0) (effects (font (size 1.778 1.778)) (justify left)) (uuid "e6d73c88-5fa1-5cb6-9efb-91873f82894d"))
 	(symbol (lib_id "EspressoUI:RA8D2_IO_DISP") (at 132.08 139.7 0) (unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)

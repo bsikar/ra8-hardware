@@ -52,8 +52,8 @@ safety_standard: IEC 60335-2-15 PD3 / FR-4 Material Group IIIa
 ## 2. Automated Verification Gates
 
 All gates run in pure Python via `.github/workflows/espresso-ci.yml`:
-- `ra8-espresso/scripts/check_espresso_safety.py` (and `--selftest`)
-- `ra8-espresso/scripts/check_espresso_pinmux.py` (and `--selftest`)
-- `ra8-espresso/scripts/check_espresso_power_budget.py` (and `--selftest`)
-- `ra8-espresso/scripts/check_espresso_full_board.py` (and `--selftest`)
-- `ra8-espresso/sim/run_all.py` (`5/5` real `ngspice` benches committed in `ra8-espresso/sim/out/results.json`)
+- `ra8-espresso-controller/scripts/check_espresso_safety.py` (and `--selftest`)
+- `ra8-espresso-controller/scripts/check_espresso_pinmux.py` (and `--selftest`)
+- `ra8-espresso-controller/scripts/check_espresso_power_budget.py` (and `--selftest`)
+- `ra8-espresso-controller/scripts/check_espresso_full_board.py` (and `--selftest`)
+- `ra8-espresso-controller/sim/run_all.py` (`5/5` real `ngspice` benches committed in `ra8-espresso-controller/sim/out/results.json`)

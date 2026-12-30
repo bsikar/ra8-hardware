@@ -204,7 +204,7 @@
 			)
 		)
 	)
-	(text "SHEET 6: OPTIONAL SIDE EC11 ROTARY PUSH-ENCODER + 26-PIN KEYED SHIELDED HARNESS TO ra8-espresso/hv/\nHarness length: 10-15 cm shielded braid routed under Gaggia Classic E24 top funnel plate (RA8FW-2091)" (at 25.4 17.78 0) (effects (font (size 1.778 1.778)) (justify left)) (uuid "9d53b9c9-46b9-5cc7-9ff0-1d53895ab454"))
+	(text "SHEET 6: OPTIONAL SIDE EC11 ROTARY PUSH-ENCODER + 26-PIN KEYED SHIELDED HARNESS TO ra8-espresso-controller/hv/\nHarness length: 10-15 cm shielded braid routed under Gaggia Classic E24 top funnel plate (RA8FW-2091)" (at 25.4 17.78 0) (effects (font (size 1.778 1.778)) (justify left)) (uuid "9d53b9c9-46b9-5cc7-9ff0-1d53895ab454"))
 	(symbol (lib_id "EspressoUI:EC11_ENCODER") (at 81.28 96.52 0) (unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)

@@ -50,8 +50,8 @@ All geometry is generated parametrically by [`build_enclosure.py`](build_enclosu
 
 ```powershell
 $py = "C:\Users\sikar\.gemini\antigravity\plugin_data\cad\venv\Scripts\python.exe"
-& $py ra8-espresso/mechanical/build_enclosure.py
-& $py ra8-espresso/mechanical/verify_and_render.py
+& $py ra8-espresso-controller/mechanical/build_enclosure.py
+& $py ra8-espresso-controller/mechanical/verify_and_render.py
 ```
 
 - Exported `.STEP` & `.STL` files + `build_metrics.json` + `step_audit_report.json`: [`exports/`](exports/)
