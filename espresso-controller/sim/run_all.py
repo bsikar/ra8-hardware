@@ -11,9 +11,9 @@ Runs all five Phase 0 analog/mains/display SPICE verification benches:
   5. display_bias     - ER-TFT070-6 AVDD 9.6V / VGH 18V / VGL -6V sequencing & CC LED backlight
 
 Usage:
-    python3 ra8-espresso/sim/run_all.py
-    python3 ra8-espresso/sim/run_all.py --list
-    python3 ra8-espresso/sim/run_all.py ac_zerocross display_bias
+    python3 espresso-controller/sim/run_all.py
+    python3 espresso-controller/sim/run_all.py --list
+    python3 espresso-controller/sim/run_all.py ac_zerocross display_bias
 """
 
 from __future__ import annotations

@@ -3,7 +3,7 @@
 # Copyright (c) 2026 Brighton Sikarskie
 """Headless KiCad 10 schematic generator for the RA8D2 Espresso UI Carrier (RA8FW-2090).
 
-Generates a complete 6-sheet hierarchical KiCad 10 project under ra8-espresso/ui/:
+Generates a complete 6-sheet hierarchical KiCad 10 project under espresso-controller/ui/:
   - espresso_ui_rev1.kicad_pro
   - sym-lib-table & fp-lib-table (reusing ${KIPRJMOD}/../../libs/... + local_lib/)
   - local_lib/espresso_ui_local.kicad_sym (RA8D2 289-BGA, ESP32-C6, TPS563201, TPS65150,
@@ -11,7 +11,7 @@ Generates a complete 6-sheet hierarchical KiCad 10 project under ra8-espresso/ui
   - 6 clean KiCad 10 S-expression schematics (RefDes 1-199 / 300-399; zero SDRAM):
       1. espresso_ui_rev1.kicad_sch          (Root block diagram + zero-SDRAM & RF callouts)
       2. sheet_02_ra8d2_power_clk_debug.kicad_sch
-      3. sheet_03_ra8d2_io_pinmux.kicad_sch  (Ball-for-ball from ra8-espresso/specs/pinmux.json)
+      3. sheet_03_ra8d2_io_pinmux.kicad_sch  (Ball-for-ball from espresso-controller/specs/pinmux.json)
       4. sheet_04_esp32c6_radio.kicad_sch
       5. sheet_05_display_tft_bias.kicad_sch
       6. sheet_06_rotary_harness.kicad_sch
@@ -815,7 +815,7 @@ def main() -> None:
     # =========================================================================
     s3 = SheetBuilder("sheet_03_ra8d2_io_pinmux.kicad_sch", "RA8D2 289-BGA IO Pinmux (Zero SDRAM)", s3_uuid, "A2", pwr_base=300)
     s3.add_text(
-        "SHEET 3: RA8D2 289-BGA I/O PINMUX — 100% LOCKED TO ra8-espresso/specs/pinmux.json (ZERO EXTERNAL SDRAM)\n"
+        "SHEET 3: RA8D2 289-BGA I/O PINMUX — 100% LOCKED TO espresso-controller/specs/pinmux.json (ZERO EXTERNAL SDRAM)\n"
         "Left Bank (U301): GLCDC 24-bit Parallel RGB (32 pins) + GT911 Touch (3 pins) + Debug SWD (3 pins)\n"
         "Right Bank (U302): ESP32-C6 (8) + M33 HV Safety (10) + M33 Sensors (8) + Switches (3) + Scale (3) + EC11 Rotary (3)",
         25.4,
@@ -1170,7 +1170,7 @@ def main() -> None:
     # =========================================================================
     s6 = SheetBuilder("sheet_06_rotary_harness.kicad_sch", "EC11 Rotary Encoder & 26P HV Harness", s6_uuid, "A2", pwr_base=600)
     s6.add_text(
-        "SHEET 6: OPTIONAL SIDE EC11 ROTARY PUSH-ENCODER + 26-PIN KEYED SHIELDED HARNESS TO ra8-espresso/hv/\n"
+        "SHEET 6: OPTIONAL SIDE EC11 ROTARY PUSH-ENCODER + 26-PIN KEYED SHIELDED HARNESS TO espresso-controller/hv/\n"
         "Harness length: 10-15 cm shielded braid routed under Gaggia Classic E24 top funnel plate (RA8FW-2091)",
         25.4,
         17.78,
@@ -1208,7 +1208,7 @@ def main() -> None:
         s6.wire_pin_to_label(*cp["1"], sig, "left")
         s6.wire_pin_to_power(*cp["2"], "GND", "right")
 
-    # 26-pin Keyed Shielded Inter-Board Harness Connector J5 (mates to ra8-espresso/hv/)
+    # 26-pin Keyed Shielded Inter-Board Harness Connector J5 (mates to espresso-controller/hv/)
     j5_left = [
         ("1", "+5V0_SELV_1", "power_in"),
         ("2", "+5V0_SELV_2", "power_in"),

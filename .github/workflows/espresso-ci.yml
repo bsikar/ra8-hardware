@@ -4,12 +4,12 @@ on:
   push:
     branches: [main]
     paths:
-      - "ra8-espresso/**"
+      - "espresso-controller/**"
       - ".github/workflows/espresso-ci.yml"
   pull_request:
     branches: [main]
     paths:
-      - "ra8-espresso/**"
+      - "espresso-controller/**"
       - ".github/workflows/espresso-ci.yml"
 
 permissions:
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   verify-espresso:
-    name: Espresso Pure-Python Specs, Safety & Sim Gate
+    name: Espresso Python Specs, Safety & Sim Gate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout espresso artifacts
@@ -29,7 +29,7 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /ra8-espresso/
+            /espresso-controller/
             /.github/workflows/espresso-ci.yml
 
       - name: Set up Python
@@ -39,20 +39,20 @@ jobs:
 
       - name: Pinmux self-test & spec verification
         run: |
-          python3 ra8-espresso/scripts/check_espresso_pinmux.py --selftest
-          python3 ra8-espresso/scripts/check_espresso_pinmux.py
+          python3 espresso-controller/scripts/check_espresso_pinmux.py --selftest
+          python3 espresso-controller/scripts/check_espresso_pinmux.py
 
       - name: Power budget self-test & spec verification
         run: |
-          python3 ra8-espresso/scripts/check_espresso_power_budget.py --selftest
-          python3 ra8-espresso/scripts/check_espresso_power_budget.py
+          python3 espresso-controller/scripts/check_espresso_power_budget.py --selftest
+          python3 espresso-controller/scripts/check_espresso_power_budget.py
 
       - name: Mains safety, BOM, isolation & procurement-hold self-test & verification
         run: |
-          python3 ra8-espresso/scripts/check_espresso_safety.py --selftest
-          python3 ra8-espresso/scripts/check_espresso_safety.py
+          python3 espresso-controller/scripts/check_espresso_safety.py --selftest
+          python3 espresso-controller/scripts/check_espresso_safety.py
 
       - name: Full-board composite gate (specs + 5/5 ngspice results + optional HV/UI exports)
         run: |
-          python3 ra8-espresso/scripts/check_espresso_full_board.py --selftest
-          python3 ra8-espresso/scripts/check_espresso_full_board.py
+          python3 espresso-controller/scripts/check_espresso_full_board.py --selftest
+          python3 espresso-controller/scripts/check_espresso_full_board.py
