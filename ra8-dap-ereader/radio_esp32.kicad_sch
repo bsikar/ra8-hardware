@@ -5872,7 +5872,7 @@
 		(stroke (width 0) (type default))
 		(uuid "2d86cb32-cb75-59ac-9aab-f62111601d99")
 	)
-	(label "C6_UART_CTS"
+	(label "C6_UART_RTS"
 		(at 259.0800 213.3600 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "469b08aa-905f-54f3-9ab1-7728bf10a3c3")
@@ -6140,7 +6140,7 @@
 		(stroke (width 0) (type default))
 		(uuid "27e8ff42-80a8-5cff-b804-0bb7250f3c84")
 	)
-	(label "C6_UART_RTS"
+	(label "C6_UART_CTS"
 		(at 86.3600 256.5400 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "63b07790-96c6-5335-9b57-75e266fc2447")
@@ -6573,7 +6573,7 @@
 		(stroke (width 0) (type default))
 		(uuid "d664bd1d-775e-583f-ad02-d06688430629")
 	)
-	(label "C6_UART_RTS"
+	(label "C6_UART_CTS"
 		(at 325.1200 111.7600 180)
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "eb659fa0-68de-5f15-b135-758890f29b0a")
@@ -6583,7 +6583,7 @@
 		(stroke (width 0) (type default))
 		(uuid "5c966a28-4c1c-5e6c-a06d-d87d9fd6a20d")
 	)
-	(label "C6_UART_CTS"
+	(label "C6_UART_RTS"
 		(at 325.1200 114.3000 180)
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "0eaf2dea-dd94-556a-abef-aad03374088e")

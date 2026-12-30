@@ -8012,7 +8012,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Peripherals:TCA9617BDCUR")
+		(lib_id "Interface:PCA9306DC")
 		(at 71.1200 106.6800 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -8021,11 +8021,11 @@
 		(dnp no)
 		(uuid "202c0786-2a0f-5900-8d5a-c873b6cad9cf")
 		(property "Reference" "U301" (at 78.7400 116.8400 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "TCA9617BDCUR" (at 78.7400 119.3800 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "PCA9306DCUR" (at 78.7400 119.3800 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Package_SO:VSSOP-8_2.3x2mm_P0.5mm" (at 71.1200 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tca9617b.pdf" (at 71.1200 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/pca9306.pdf" (at 71.1200 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Texas Instruments" (at 71.1200 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "TCA9617BDCUR" (at 71.1200 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "PCA9306DCUR" (at 71.1200 106.6800 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(instances
 			(project "ra8-dap-ereader_rev1"
 				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/24c9e320-1695-47cc-84fd-b1f81c742473"
@@ -8278,11 +8278,11 @@
 		(dnp no)
 		(uuid "2e917316-edfc-584e-8520-6640d1205049")
 		(property "Reference" "C375" (at 91.4400 91.4400 0) (effects (font (size 1.27 1.27)) (justify left)))
-		(property "Value" "100nF" (at 91.4400 93.9800 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "100pF" (at 91.4400 93.9800 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 88.9000 92.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.murata.com/" (at 88.9000 92.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "Murata Electronics" (at 88.9000 92.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "GRM155R71C104KA88D" (at 88.9000 92.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "GRM1555C1H101JA01D" (at 88.9000 92.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "DigiKey_Part_Number" "490-5922-1-ND" (at 88.9000 92.7100 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(instances
 			(project "ra8-dap-ereader_rev1"
@@ -8325,11 +8325,11 @@
 		(dnp no)
 		(uuid "665acd86-e7db-5cb8-b173-923d24c4974c")
 		(property "Reference" "R378" (at 92.7100 83.8200 90) (effects (font (size 1.27 1.27))))
-		(property "Value" "0R" (at 92.7100 88.9000 90) (effects (font (size 1.27 1.27))))
+		(property "Value" "200k" (at 92.7100 88.9000 90) (effects (font (size 1.27 1.27))))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 92.7100 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "https://www.yageo.com/" (at 92.7100 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Manufacturer_Name" "YAGEO" (at 92.7100 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Manufacturer_Part_Number" "RC0603JR-070RL" (at 92.7100 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Manufacturer_Part_Number" "RC0603FR-07200KL" (at 92.7100 86.3600 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(instances
 			(project "ra8-dap-ereader_rev1"
 				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/24c9e320-1695-47cc-84fd-b1f81c742473"
