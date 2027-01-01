@@ -570235,6 +570235,14 @@
 		(uuid "5786ff88-d7ac-4ac5-84b0-d102db744325")
 	)
 	(segment
+		(start 49.325 80.325)
+		(end 49.35 80.35)
+		(width 0.09)
+		(layer "In3.Cu")
+		(net "SDRAM_A10")
+		(uuid "70a9d1e2-6f93-4523-ba0f-12fcad24cbe1")
+	)
+	(segment
 		(start 74.35 81.15)
 		(end 74.35 75.15)
 		(width 0.1)
@@ -570257,6 +570265,14 @@
 		(layer "In3.Cu")
 		(net "SDRAM_A10")
 		(uuid "884f5764-c3cd-4e74-826b-5c3838fa69a7")
+	)
+	(segment
+		(start 49.325 73.175)
+		(end 49.35 73.2)
+		(width 0.1)
+		(layer "In3.Cu")
+		(net "SDRAM_A10")
+		(uuid "885a66a9-068d-411c-a32b-98db78ed9200")
 	)
 	(segment
 		(start 53.75 80.9)
@@ -570291,8 +570307,16 @@
 		(uuid "978d9a63-639b-4b2d-8b12-73c827aa515d")
 	)
 	(segment
+		(start 49.325 73.175)
+		(end 49.325 80.325)
+		(width 0.09)
+		(layer "In3.Cu")
+		(net "SDRAM_A10")
+		(uuid "a147223a-5e96-4144-b773-4304eed296ba")
+	)
+	(segment
 		(start 49.2 73.05)
-		(end 49.35 73.2)
+		(end 49.325 73.175)
 		(width 0.1)
 		(layer "In3.Cu")
 		(net "SDRAM_A10")
