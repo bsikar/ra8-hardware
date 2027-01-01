@@ -1,4 +1,4 @@
-"""Shared Blender 4.5.9 LTS Cycles + OpenImageDenoise studio scene & PBR helpers (V3.6 Monolithic Flagship)."""
+"""Shared Blender 4.5.9 LTS Cycles + OpenImageDenoise studio scene & PBR helpers (V3.6 Monolithic)."""
 
 from __future__ import annotations
 
@@ -630,7 +630,7 @@ def make_pbr_material(name: str, preset: str) -> bpy.types.Material:
 
 
 def apply_battery_armor_nameplate(obj: bpy.types.Object, nameplate_png: Path) -> bool:
-    """Project subtle laser-etched audiophile nameplate texture onto rear (-Z) face of 18_battery_armor_plate."""
+    """Project subtle laser-etched nameplate texture onto rear (-Z) face of 18_battery_armor_plate."""
     if not nameplate_png.exists():
         return False
     mesh = obj.data

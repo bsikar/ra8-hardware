@@ -1,11 +1,11 @@
-"""Parametric B-Rep mechanical enclosure assembly (V3.6 Monolithic Flagship: iPhone 17e x EPZ TP35 Pro x Questyle M15i).
+"""Parametric B-Rep mechanical enclosure assembly (V3.6 Monolithic: iPhone 17e x EPZ TP35 Pro x Questyle M15i).
 
 Builds the complete V3.6 multi-body IP54/IPX4+-sealed DFA-optimized enclosure in Build123d, derived
 1:1 from KiCad PCB datums in ``pcb_mechanical_envelope.json`` under rigid 3D transform
 Ry(180 deg) (F.Cu facing -Z rear at Z=16.00 mm, B.Cu facing +Z front at Z=17.60 mm):
 
   * V3.6 Monolithic Rear Glass Backplate: Single flush tempered-glass backplate (01_rear_pmma_window,
-    Y=[-70.24, +81.50]) spans seamlessly across BOTH the lower crystal-clear audio showcase window AND
+    Y=[-70.24, +81.50]) spans continuously across BOTH the lower crystal-clear audio showcase window AND
     the upper camera + RF antenna zone with underside matte obsidian-graphite ceramic frit (01b_rear_upper_frit)
     and NCVM Cerakote dark-graphite color-matched top RF perimeter rim (20a/20b) — ZERO two-tone plastic band!
   * NOTE (Monolithic Cover Glass): Parts 03_display_glass + 19_front_optical_mask (front) and 01_rear_pmma_window
@@ -54,7 +54,7 @@ CASE_CY = 0.5 * (CASE_Y_MIN + CASE_Y_MAX)         # +5.60 mm
 CASE_R = 7.5
 CAVITY_R = 5.5
 REAR_PALM_FILLET = 3.5                            # Flat rear rim tangent at X = ±59.50
-DIAMOND_CHAMFER = 0.35                            # Subtle 0.35 mm diamond-cut flagship bevel!
+DIAMOND_CHAMFER = 0.35                            # Subtle 0.35 mm diamond-cut chamfer bevel
 
 # Flush Color-Matched RF Antenna Window split (ZERO ugly hood, ZERO wide V-groove!)
 Y_RF_SPLIT = 63.50                                # 100% dielectric PPS/LCP for Y >= +63.50 (clears U309/U405!)
@@ -317,7 +317,7 @@ def build_chassis_rear() -> Solid:
         # 2b. Monolithic Rear Tempered-Glass Backplate Aperture & Upper Sub-Floor Recess!
         #     Lower zone (Y <= +31.80): full through-cut + 1.50 mm CNC rebate step (crystal-clear audio showcase!).
         #     Upper zone (Y = +31.80 .. +63.50): 0.75 mm deep precision outer recess (Z = 0.00..0.75) seating the
-        #     monolithic frit-backed tempered glass seamlessly over the intact Z=0.75..1.90 structural sub-floor!
+        #     monolithic frit-backed tempered glass flush over the intact Z=0.75..1.90 structural sub-floor!
         ext_w = REAR_WIN_W - 2.0 * GLASS_RABBET_W         # 106.00 mm exterior glass opening
         ext_y_min = REAR_WIN_Y_MIN + GLASS_RABBET_W       # -70.30 mm
         ext_y_max = Y_SHOWCASE_TOP                        # +31.80 mm
@@ -699,7 +699,7 @@ def build_chassis_rear() -> Solid:
 def build_rear_showcase_glass() -> tuple[Solid, Solid]:
     """Parts 01 & 01b: Monolithic full-height flush rear tempered-glass backplate (Y=[-70.24, +81.50]) + underside obsidian frit!
 
-    Spans seamlessly across BOTH the crystal-clear lower audio showcase (Y<=+31.80) AND the upper camera + RF zone
+    Spans continuously across BOTH the crystal-clear lower audio showcase (Y<=+31.80) AND the upper camera + RF zone
     (Y=+31.80..+81.50) with underside matte obsidian-graphite ceramic frit (01b_rear_upper_frit, 100% RF-transparent!)
     and crisp 0.06 mm hairline circular cutouts for 09_camera_barrel & 11_flash_diffuser — ZERO two-tone plastic band!
     """
@@ -1282,14 +1282,14 @@ def build_display_glass() -> Solid:
 
 
 def build_front_optical_mask() -> Solid:
-    """Part 19: Edge-to-edge flush matte-black underside ceramic frit border (0.02 mm seamless join — ZERO dust trench!)."""
+    """Part 19: Edge-to-edge flush matte-black underside ceramic frit border (0.02 mm flush join — ZERO dust trench!)."""
     with BuildPart() as bp:
         with BuildSketch(Plane.XY.offset(MASK_Z_BOT)):
             with Locations((0.0, CASE_CY)):
                 RectangleRounded(MASK_W, MASK_H, MASK_R)
         extrude(amount=MASK_T)
 
-        # Seamless 0.02 mm optical join to flush active cover glass (NO ugly dust-catching groove!)
+        # Flush 0.02 mm optical join to flush active cover glass (NO ugly dust-catching groove!)
         with BuildSketch(Plane.XY.offset(MASK_Z_BOT - 0.1)):
             with Locations((DISP_CX, DISP_CY)):
                 RectangleRounded(DISP_ACT_W + 0.04, DISP_ACT_H + 0.04, 1.17)
@@ -2310,6 +2310,6 @@ if __name__ == "__main__":
     assy = build_assembly(run_check=not skip_check)
     bb = assy.bounding_box()
     print(
-        f"V3.6 monolithic flagship enclosure built: {len(assy.solids())} solids, "
+        f"V3.6 monolithic enclosure built: {len(assy.solids())} solids, "
         f"outer={CASE_W:.1f}x{CASE_H:.1f}x{BEZEL_Z_TOP:.2f} mm, bbox={bb}"
     )

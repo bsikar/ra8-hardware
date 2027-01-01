@@ -35,7 +35,7 @@
 - [ ] **Package & Pin-1 Orientation:** Verify `52-pin` `13.0 × 26.9 mm` stamp module flatness and shield integrity.
 - [ ] **Firmware & License Verification (on breakout/initial power):**
   - [ ] Query `AT+VER` and `AT+A2DPCFG` via UART to verify firmware build and preloaded Qualcomm aptX Adaptive / aptX Lossless keys.
-  - [ ] Verify `AT+I2SCFG` clock master/slave behavior and MCLK/BCLK/LRCLK phase alignment with `U400` (`XU316`) and `U408`/`U409` (`SN74CB3Q3253PWR`) I2S mux.
+  - [ ] Verify `AT+I2SCFG` clock controller/peripheral behavior and MCLK/BCLK/LRCLK phase alignment with `U400` (`XU316`) and `U408`/`U409` (`SN74CB3Q3253PWR`) I2S mux.
   - [ ] Confirm `BT_SYS_CTRL` (`100 kΩ` PD) and `0 Ω` DNP bypass footprint option if `FSC-BT1058` is omitted during initial audio bring-up.
 
 ### 2.3 Rear CSI-2 Camera (`Raspberry Pi Camera Module 3`, `SC1223`, `Sony IMX708`, `J304`)
@@ -83,7 +83,7 @@ For first-article bring-up, keep the downstream `0 Ω` / shunt isolation bridges
 
 ### Stage 4 — `RA8P1` Core Regulator (`MCU_VCORE`), Reset, SWD Attach & USB-C DFU
 1. Verify `U1` (`RA8P1`) internal buck (`L1`, `TP3` `MCU_VCORE` / `TP4` `GND`) settles cleanly (`~1.0–1.1 V`), `U2` (`TPS389001DSET`) releases `MCU_RESET_N` (`TP8` / `TP9` `GND`) HIGH, and `Y1` (`24 MHz`) / `Y2` (`32.768 kHz`) oscillate cleanly.
-2. Attach J-Link / SWD probe to `J1` (`20021221-00010C4LF`, 10-pin 1.27 mm Cortex debug); verify:
+2. Attach an SWD probe (`ra8_probe --target ra8p1` via CMSIS-DAP / J-Link OB, or SEGGER J-Link) to `J1` (`20021221-00010C4LF`, 10-pin 1.27 mm Cortex debug); verify:
    - `RA8P1` SWD IDCODE readback.
    - **`IS42S16320F-6BLI` (`U100`, `16-bit` SDRAM, `DQ0..15`, `DQM0..1`, `64 MiB`)** full address/data walking-bit memory test.
    - **`IS25LX512M-JHLE` (`U101`, `64 MiB` Octal NOR)** JEDEC ID readback (**ISSI Manufacturer ID `0x9D`**; verified 24-ball 5×5 BGA pinout: `B2=CLK (C)`, `C2=CS# (S#)`, `C3=DQS`, `A4=RESET#`, `A5=ERR#` open-drain ECC interrupt).

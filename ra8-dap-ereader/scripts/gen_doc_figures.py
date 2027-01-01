@@ -1578,7 +1578,7 @@ def gen_3d_plates() -> dict:
         "caption": "Chapter 3 3D package showcase: ESP32-C6-WROOM-1-N8 with antenna keepout (U309), EPD/Touch/Frontlight FPCs (J300–J302), TPS651851 HV PMIC (U300), MIPI CSI-2 camera header (J304), Cree XQ-E High-CRI flash LED (D306), dual TPS61165 boost inductors (L302/L303), B.Cu OPT4001 ALS (U321), and side EVQP7A tactile switches.",
     }
 
-    # --- Plate 4: Ch4 Audiophile DAC & Balanced Amplifier Subsystem ---
+    # --- Plate 4: Ch4 Audio DAC & Balanced Amplifier Subsystem ---
     fig = plt.figure(figsize=(7.6, 4.6), constrained_layout=True)
     gs = gridspec.GridSpec(2, 2, figure=fig, width_ratios=[1.12, 1.05], wspace=0.10)
     ax_main = fig.add_subplot(gs[:, 0])
@@ -1596,7 +1596,7 @@ def gen_3d_plates() -> dict:
         ("K400–K403: 4× Omron\nG6K-2F-Y Relays", 80.0, 125.5, 80.0, 137.0, C_PURPLE),
         ("J401 3.5 mm &\nJ402 4.4 mm Gold", 86.0, 151.0, 72.0, 146.0, C_NAVY),
     ])
-    ax_main.set_title("(a) Quiet SE Audiophile Bay & DAC Spine", fontsize=8.2)
+    ax_main.set_title("(a) Quiet SE Audio Bay & DAC Spine", fontsize=8.2)
     ax_main.axis("off")
 
     ax_r1.imshow(im_iso_s[520:1030, 850:1470])
@@ -1697,7 +1697,7 @@ def gen_pcb_dimensioned_drawing() -> dict:
     ax_geo.add_patch(FancyBboxPatch((0, 0), 112.0, 154.0, boxstyle="round,pad=0,rounding_size=2.0",
                                     fc="#F8FAFC", ec=C_NAVY, lw=1.4, zorder=1))
 
-    # Quiet SE Audiophile Bay (X>=60, Y>=70)
+    # Quiet SE Audio Bay (X>=60, Y>=70)
     ax_geo.add_patch(Rectangle((60.0, 70.0), 52.0, 84.0, fc="#CCFBF1", ec=C_TEAL,
                                lw=0.95, ls="--", alpha=0.45, hatch="///", zorder=2))
     ax_geo.text(86.0, 108.0, "QUIET SE\nANALOG BAY\nX ≥ 60, Y ≥ 70", ha="center", va="center",
@@ -2441,7 +2441,7 @@ def gen_pcb_critical_domains_detail() -> dict:
               bbox=dict(boxstyle="round,pad=0.14", fc="white", ec=C_CRIMSON, lw=0.5))
     ax_b.set_title("(b) U309 ESP32-C6 & U405 FSC-BT1058 2.4 GHz Antenna Keepouts", fontsize=8.0)
 
-    # ---- Panel (c): Quiet SE Audiophile Bay Signal Flow & Switcher GND Fence ----
+    # ---- Panel (c): Quiet SE Audio Bay Signal Flow & Switcher GND Fence ----
     ax_c.set_xlim(54, 118)
     ax_c.set_ylim(158, 66)  # KiCad +Y downward
     ax_c.set_aspect("equal")
@@ -2479,7 +2479,7 @@ def gen_pcb_critical_domains_detail() -> dict:
     ax_c.text(81.5, 81.5, "U418/\nU419\nSw.", ha="center", va="center", fontsize=4.8, color=C_CRIMSON, fontweight="bold", zorder=5)
     ax_c.text(105.9, 106.5, "U437\nLT8582\n±12V", ha="center", va="center", fontsize=4.7, color=C_CRIMSON, fontweight="bold", zorder=5)
     ax_c.legend(loc="lower left", fontsize=5.5, framealpha=0.95)
-    ax_c.set_title("(c) Quiet SE Audiophile Bay Signal Flow & GND Fence", fontsize=8.0)
+    ax_c.set_title("(c) Quiet SE Audio Bay Signal Flow & GND Fence", fontsize=8.0)
 
     # ---- Panel (d): 90 Ω USB & 100 Ω MIPI CSI-2 Coupled Microstrip Cross-Sections ----
     ax_d.set_xlim(0, 100)
@@ -2525,7 +2525,7 @@ def gen_pcb_critical_domains_detail() -> dict:
     plt.close(fig)
     return {
         "file": str(out_path.relative_to(REPO_ROOT)).replace("\\", "/"),
-        "caption": "Magnified PCB critical-domain layout blueprints: (a) U1 289-BGA 0.65 mm POFV via-in-pad with B.Cu C1-C15 decoupling ring and L1/C9 core loop, (b) U309 ESP32-C6 and U405 FSC-BT1058 2.4 GHz all-layer RF keepouts, (c) Quiet SE Audiophile Bay signal flow and GND via fence isolating switchers, and (d) 90 ohm USB and 100 ohm MIPI CSI-2 coupled microstrip geometries over In1.Cu solid GND.",
+        "caption": "Magnified PCB critical-domain layout blueprints: (a) U1 289-BGA 0.65 mm POFV via-in-pad with B.Cu C1-C15 decoupling ring and L1/C9 core loop, (b) U309 ESP32-C6 and U405 FSC-BT1058 2.4 GHz all-layer RF keepouts, (c) Quiet SE Audio Bay signal flow and GND via fence isolating switchers, and (d) 90 ohm USB and 100 ohm MIPI CSI-2 coupled microstrip geometries over In1.Cu solid GND.",
     }
 
 

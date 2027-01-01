@@ -61,7 +61,7 @@ jobs:
       - name: Peripherals (EPD, touch, frontlight, radio, camera, controls) verification
         run: python3 ra8-dap-ereader/scripts/check_peripherals.py
 
-      - name: Audiophile audio (XU316, BT, ES9039Q2M, amp, guard, ADC) verification
+      - name: Audio (XU316, BT, ES9039Q2M, amp, guard, ADC) verification
         run: python3 ra8-dap-ereader/scripts/check_audio.py
 
       - name: DRC zero-error / zero-isolated-copper / zero-real-parity-issue & procurement-hold check
