@@ -948,7 +948,7 @@
 		(descr "Texas RUK0020B WQFN, 20 Pin (https://www.ti.com/lit/ds/symlink/mspm0c1104.pdf)")
 		(tags "Texas WQFN NoLead")
 		(property "Reference" "U200B"
-			(at 0 0 0)
+			(at 2.5 -0.05 90)
 			(layer "F.SilkS")
 			(uuid "f4bf1a66-78bc-42b7-b32b-4fc134f6289e")
 			(effects
@@ -6894,7 +6894,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U308"
-			(at 0 0 0)
+			(at 3 3.65 0)
 			(layer "F.SilkS")
 			(uuid "4744afeb-3485-413a-b80a-8192db4611f6")
 			(effects
@@ -13009,7 +13009,7 @@
 		(descr "TSOT, 6 Pin (https://www.jedec.org/sites/default/files/docs/MO-193D.pdf variant AA)")
 		(tags "TSOT TO_SOT_SMD")
 		(property "Reference" "U231"
-			(at 0 0 0)
+			(at 0.9 -3.15 90)
 			(layer "F.SilkS")
 			(uuid "f29445a9-90db-4734-b146-11b1efaf9997")
 			(effects
@@ -17031,7 +17031,7 @@
 		(descr "TSOT, 8 Pin (https://www.jedec.org/sites/default/files/docs/MO-193D.pdf variant BA)")
 		(tags "TSOT TO_SOT_SMD")
 		(property "Reference" "U232"
-			(at 0 0 0)
+			(at 1.45 -2.4 0)
 			(layer "F.SilkS")
 			(uuid "4f560165-1f4e-49f3-85fe-48eb2061e9fb")
 			(effects
@@ -17941,7 +17941,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U105"
-			(at 0 0 0)
+			(at 0.85 2.3 0)
 			(layer "F.SilkS")
 			(uuid "0bb3e79f-95fb-4aa5-a608-0194bbc7b7f5")
 			(effects
@@ -19190,7 +19190,7 @@
 		(descr "https://www.ti.com/lit/ds/symlink/tps62933.pdf")
 		(tags "SOT-583-8")
 		(property "Reference" "U418"
-			(at 0 0 0)
+			(at 0.6 1.9 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "8ea69c6d-2a4c-48bd-a1e1-25c1eda000fb")
@@ -19701,7 +19701,7 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012 variation BA (thermally enhanced), using tolerances and Exposed Pad from Texas Instruments DDA0008B, https://www.ti.com/lit/ml/pptd058j/pptd058j.pdf, https://www.ti.com/lit/ds/symlink/lm5017.pdf#page=35, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012)")
 		(tags "SOIC SO Texas_PowerPAD")
 		(property "Reference" "U430"
-			(at 0 0 0)
+			(at -6.45 0.85 0)
 			(layer "F.SilkS")
 			(uuid "59623d2f-00fe-4fce-90c3-6d83ef08efa0")
 			(effects
@@ -23315,7 +23315,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U455"
-			(at 0 0 0)
+			(at -2.75 -0.15 90)
 			(layer "F.SilkS")
 			(uuid "3be3a205-b911-427a-96e2-f04258bda8c4")
 			(effects
@@ -24963,7 +24963,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U209B"
-			(at 0 0 0)
+			(at 2.75 0 90)
 			(layer "F.SilkS")
 			(uuid "e73a52bf-ee95-49b7-a6f6-63b738d3218d")
 			(effects
@@ -25643,7 +25643,7 @@
 		(descr "MSOP, 12 Pin (https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/ltc-legacy-msop/05081666_g_mse12.pdf)")
 		(tags "MSOP SO")
 		(property "Reference" "U421"
-			(at 0 0 0)
+			(at -4.45 -0.95 0)
 			(layer "F.SilkS")
 			(uuid "c414da0d-7779-4d4b-b0e5-efa239728390")
 			(effects
@@ -31264,7 +31264,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U305"
-			(at 0 0 0)
+			(at -3.4 -8.85 90)
 			(layer "F.SilkS")
 			(uuid "2007fadf-9ac7-4a58-99f9-ab7d6bfd73a9")
 			(effects
@@ -32422,7 +32422,7 @@
 		(descr "https://www.ti.com/lit/ds/symlink/tps62933.pdf")
 		(tags "SOT-583-8")
 		(property "Reference" "U223"
-			(at 0 0 0)
+			(at 0.05 1.9 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "9631fbbf-bcf4-480a-9650-068dc5922f74")
@@ -32749,7 +32749,7 @@
 		(descr "VSSOP, 8 Pin (https://www.jedec.org/standards-documents/docs/mo-187-f)")
 		(tags "VSSOP SO JEDEC-MO-187-CA Texas_DCU0008A")
 		(property "Reference" "U424"
-			(at 0 0 0)
+			(at -2.8 2.1 0)
 			(layer "F.SilkS")
 			(uuid "6e9e46b3-a824-4551-9f42-ece07a727e48")
 			(effects
@@ -39606,7 +39606,7 @@
 		(descr "UQFN, 16 Pin (https://www.ti.com/lit/ml/qfnd836/qfnd836.pdf)")
 		(tags "UQFN NoLead Texas_RSV0016A")
 		(property "Reference" "U314"
-			(at 0 0 0)
+			(at 0.05 4.25 0)
 			(layer "F.SilkS")
 			(uuid "34bef34d-247e-45dc-b71d-d6728b1419f5")
 			(effects
@@ -40838,7 +40838,7 @@
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U451"
-			(at 0 0 0)
+			(at 3 1.2 90)
 			(layer "F.SilkS")
 			(uuid "ff242108-3f84-4299-94f0-4d4d32cec97a")
 			(effects
@@ -43298,7 +43298,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U307"
-			(at 0 0 0)
+			(at 5 0.5 90)
 			(layer "F.SilkS")
 			(uuid "32f0fdc2-fd18-4afd-8747-0f319b4664c0")
 			(effects
@@ -46403,7 +46403,7 @@
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U453"
-			(at 0 0 0)
+			(at 0.8 2.3 0)
 			(layer "F.SilkS")
 			(uuid "34db524c-e83f-47ee-a2a2-c2bf474976f2")
 			(effects
@@ -46854,7 +46854,7 @@
 		(descr "JST XH series connector, B4B-XH-A (http://www.jst-mfg.com/product/pdf/eng/eXH.pdf)")
 		(tags "connector JST XH vertical")
 		(property "Reference" "J201"
-			(at 0 0 0)
+			(at 3.75 4.9 90)
 			(layer "F.SilkS")
 			(uuid "68ad0578-43f1-40b0-8497-68c103ea2e9c")
 			(effects
@@ -50010,7 +50010,7 @@
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U316"
-			(at 0 0 0)
+			(at 3.5 -0.5 0)
 			(layer "F.SilkS")
 			(uuid "615e7e17-ab1d-4f7f-a562-dfebdad26e04")
 			(effects
@@ -51474,7 +51474,7 @@
 		(descr "DFN-8, 3x3x1mm, http://www.ti.com/lit/ds/symlink/ucc24610.pdf")
 		(tags "DRB0008A")
 		(property "Reference" "U211"
-			(at 0 0 0)
+			(at 0.3 2.4 0)
 			(layer "F.SilkS")
 			(uuid "0671f19d-24a2-4ba4-aa40-51e1ed7c0389")
 			(effects
@@ -52488,7 +52488,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U327"
-			(at 0 0 0)
+			(at -1.45 2.35 0)
 			(layer "F.SilkS")
 			(uuid "bf6c024c-ca98-4275-bcdb-7343b102d7a0")
 			(effects
@@ -58534,7 +58534,7 @@
 		(descr "TI RTE0020A WQFN-20 3.0x3.0mm 0.5mm pitch Exposed Thermal Pad 1.4x1.4mm with exact L-shaped corner pads 5/10/15/20 (0.175mm legs, R0.05)")
 		(tags "WQFN-20 RTE0020A QFN 3x3 TLV320ADC5120")
 		(property "Reference" "U450"
-			(at 0 0 0)
+			(at 2.5 0.05 90)
 			(layer "F.SilkS")
 			(uuid "3888746c-63df-4f4f-9a12-4e4949808d4d")
 			(effects
@@ -65780,7 +65780,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U457"
-			(at 0 0 0)
+			(at 2.15 7.4 0)
 			(layer "F.SilkS")
 			(uuid "af4a9184-994c-4324-b256-b8004022d794")
 			(effects
@@ -69505,7 +69505,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U210"
-			(at 0 0 0)
+			(at 0.85 2.25 0)
 			(layer "F.SilkS")
 			(uuid "6957cc55-0b7b-4f18-81ad-043f1aeba6c3")
 			(effects
@@ -71069,7 +71069,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U209A"
-			(at 0 0 0)
+			(at 2.75 0 90)
 			(layer "F.SilkS")
 			(uuid "a1cd6d85-0cf2-4c89-a373-88d2516e88e0")
 			(effects
@@ -74741,7 +74741,7 @@
 		(descr "TSOT, 6 Pin (https://www.jedec.org/sites/default/files/docs/MO-193D.pdf variant AA)")
 		(tags "TSOT TO_SOT_SMD")
 		(property "Reference" "U102"
-			(at 0 0 0)
+			(at 0.85 2.4 0)
 			(layer "F.SilkS")
 			(uuid "9fc2d452-44a8-49ad-b71a-463672e5dccc")
 			(effects
@@ -76371,7 +76371,7 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012 variation BA (thermally enhanced), using tolerances and Exposed Pad from Texas Instruments DDA0008B, https://www.ti.com/lit/ml/pptd058j/pptd058j.pdf, https://www.ti.com/lit/ds/symlink/lm5017.pdf#page=35, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012)")
 		(tags "SOIC SO Texas_PowerPAD")
 		(property "Reference" "U435"
-			(at 0 0 0)
+			(at -4.25 0.65 0)
 			(layer "F.SilkS")
 			(uuid "4b0c693a-621d-4154-bc70-c7c72934f44d")
 			(effects
@@ -80064,7 +80064,7 @@
 		(descr "VSSOP, 8 Pin (https://www.jedec.org/standards-documents/docs/mo-187-f)")
 		(tags "VSSOP SO JEDEC-MO-187-CA Texas_DCU0008A")
 		(property "Reference" "U301"
-			(at 0 0 0)
+			(at -3 0.3 90)
 			(layer "F.SilkS")
 			(uuid "1537d8fb-2683-471d-8e84-68d8bb4aacbd")
 			(effects
@@ -80970,7 +80970,7 @@
 		(descr "3x3mm Body, 0.5mm Pitch, S-PVSON-N10, DRC, http://www.ti.com/lit/ds/symlink/tps61201.pdf")
 		(tags "0.5 S-PVSON-N10 DRC")
 		(property "Reference" "U426"
-			(at 0 0 0)
+			(at 2.75 -0.05 90)
 			(layer "F.SilkS")
 			(uuid "03729fdf-947e-4c2f-aa3e-5fc9864a3d65")
 			(effects
@@ -81964,7 +81964,7 @@
 		(descr "Espressif ESP32-C6-WROOM-1-N8 Wi-Fi 6 / BLE 5.3 / Zigbee module, 18.0x25.5mm, 18.0x6.73mm all-layer antenna keepout per Datasheet Fig 11-1")
 		(tags "ESP32-C6-WROOM-1-N8 WiFi6 BLE RF_Module Espressif")
 		(property "Reference" "U309"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "F.SilkS")
 			(uuid "5bdbda2e-c2a7-4911-a6ef-539ef1e0ff84")
 			(effects
@@ -84425,7 +84425,7 @@
 		(descr "VSSOP, 8 Pin (https://www.jedec.org/standards-documents/docs/mo-187-f)")
 		(tags "VSSOP SO JEDEC-MO-187-CA Texas_DCU0008A")
 		(property "Reference" "U304"
-			(at 0 0 0)
+			(at 0.4 -1.9 0)
 			(layer "F.SilkS")
 			(uuid "ce847860-32b4-4378-90ca-3eeca71e5818")
 			(effects
@@ -86554,7 +86554,7 @@
 		(descr "VSSOP, 8 Pin (https://www.jedec.org/standards-documents/docs/mo-187-f)")
 		(tags "VSSOP SO JEDEC-MO-187-CA Texas_DCU0008A")
 		(property "Reference" "U328"
-			(at 0 0 0)
+			(at 7 -4.3 90)
 			(layer "F.SilkS")
 			(uuid "c2792124-c9a4-49dc-a5bd-ef45ebfc06de")
 			(effects
@@ -86921,7 +86921,7 @@
 		(descr "MSOP, 10 Pin (https://www.analog.com/media/en/technical-documentation/data-sheets/3805fg.pdf#page=18)")
 		(tags "MSOP SO")
 		(property "Reference" "U422"
-			(at 0 0 0)
+			(at 1.85 -4.95 90)
 			(layer "F.SilkS")
 			(uuid "3fcdfe96-30cf-4681-95b3-f11a851cc2ee")
 			(effects
@@ -87571,7 +87571,7 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012 variation BA (thermally enhanced), using tolerances and Exposed Pad from Texas Instruments DDA0008B, https://www.ti.com/lit/ml/pptd058j/pptd058j.pdf, https://www.ti.com/lit/ds/symlink/lm5017.pdf#page=35, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012)")
 		(tags "SOIC SO Texas_PowerPAD")
 		(property "Reference" "U432"
-			(at 0 0 0)
+			(at 7.2 2.15 90)
 			(layer "F.SilkS")
 			(uuid "bab56f5c-3201-4028-9b42-c791551ef92b")
 			(effects
@@ -89689,7 +89689,7 @@
 		(descr "Texas Instruments, DSBGA, 0.9x1.4mm, 6 bump 2x3 (perimeter) array, NSMD pad definition (http://www.ti.com/lit/ds/symlink/ts5a3159a.pdf)")
 		(tags "Texas Instruments DSBGA BGA YZP R-XBGA-N6")
 		(property "Reference" "U310"
-			(at 0 0 0)
+			(at 0.25 1.7 0)
 			(layer "F.SilkS")
 			(uuid "15bbbc0f-4f7d-4e8a-8dc6-b5a31034c278")
 			(effects
@@ -90778,7 +90778,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U312"
-			(at 0 0 0)
+			(at -1.1 -4.45 0)
 			(layer "F.SilkS")
 			(uuid "3d19f484-21fc-45f8-baee-751fe42231e2")
 			(effects
@@ -91163,7 +91163,7 @@
 		(at 93.5 48 90)
 		(descr "SMD2016/4, Crystal, 2.0x1.6mm package, SMD, http://www.q-crystal.com/upload/5/2015552223166229.pdf")
 		(property "Reference" "Y400"
-			(at 0 0 0)
+			(at 1.15 2.8 0)
 			(layer "F.SilkS")
 			(uuid "8f24435a-9a70-4cf1-8863-675fbdeccf82")
 			(effects
@@ -93758,7 +93758,7 @@
 		(descr "BGA-24, 6x8mm, 24 Ball, 5x5 Layout, 1.0mm Pitch, https://www.issi.com/WW/pdf/66-67WVO32M8DALL-BLL.pdf#page=32")
 		(tags "BGA 24 1.0")
 		(property "Reference" "U101"
-			(at 0 0 0)
+			(at 0.8 2.85 0)
 			(layer "F.SilkS")
 			(uuid "15b08daf-5bce-487c-b948-7029b090f4b6")
 			(effects
@@ -96828,7 +96828,7 @@
 		(descr "UQFN, 16 Pin (https://www.ti.com/lit/ml/qfnd836/qfnd836.pdf)")
 		(tags "UQFN NoLead Texas_RSV0016A")
 		(property "Reference" "U106"
-			(at 0 0 0)
+			(at -0.05 2.55 0)
 			(layer "F.SilkS")
 			(uuid "410bed1b-fe54-44b4-b6c8-3eca8a199fa0")
 			(effects
@@ -97408,7 +97408,7 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012 variation BA (thermally enhanced), using tolerances and Exposed Pad from Texas Instruments DDA0008B, https://www.ti.com/lit/ml/pptd058j/pptd058j.pdf, https://www.ti.com/lit/ds/symlink/lm5017.pdf#page=35, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012)")
 		(tags "SOIC SO Texas_PowerPAD")
 		(property "Reference" "U431"
-			(at 0 0 0)
+			(at -6.45 0.6 0)
 			(layer "F.SilkS")
 			(uuid "a1444a7a-ba43-490a-9d10-d2f2b219e04e")
 			(effects
@@ -102662,7 +102662,7 @@
 		(descr "LGA12")
 		(tags "lga land grid array")
 		(property "Reference" "U320"
-			(at 0 0 0)
+			(at 2.65 2.95 90)
 			(layer "F.SilkS")
 			(uuid "462079a1-ddc1-4c99-b7eb-b138d4d30bed")
 			(effects
@@ -103823,7 +103823,7 @@
 		(descr "TI RSL0048A 48-VQFN 6x6mm P0.4mm EP 4.1x4.1mm (TPS651851RSLR)")
 		(tags "VQFN QFN 48 RSL0048A 0.4mm")
 		(property "Reference" "U300"
-			(at 0 0 0)
+			(at 3.45 6.65 90)
 			(layer "F.SilkS")
 			(uuid "2aa73470-bf1b-4708-b91e-b97d92e9d6c5")
 			(effects
@@ -107028,7 +107028,7 @@
 		(descr "WSON6, http://www.ti.com/lit/ds/symlink/tlv702.pdf")
 		(tags "WSON6_1.5x1.5mm_P0.5mm")
 		(property "Reference" "U2"
-			(at 0 0 0)
+			(at -1.7 0.25 90)
 			(layer "F.SilkS")
 			(uuid "ba8094eb-6f99-488d-b5eb-5c42115db2f8")
 			(effects
@@ -108753,7 +108753,7 @@
 		(at 46 138.8)
 		(descr "SMD2016/4, Crystal, 2.0x1.6mm package, SMD, http://www.q-crystal.com/upload/5/2015552223166229.pdf")
 		(property "Reference" "Y200"
-			(at 0 0 0)
+			(at 3.2 -0.8 90)
 			(layer "F.SilkS")
 			(uuid "2580036b-7e0f-4539-a221-10d7f0e8227e")
 			(effects
@@ -108959,7 +108959,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U414"
-			(at 0 0 0)
+			(at -2.2 -2.8 0)
 			(layer "F.SilkS")
 			(uuid "d8ec05f4-0c49-4409-ba5f-34979a9502f4")
 			(effects
@@ -109750,7 +109750,7 @@
 		(descr "UQFN, 16 Pin (https://www.ti.com/lit/ml/qfnd836/qfnd836.pdf)")
 		(tags "UQFN NoLead Texas_RSV0016A")
 		(property "Reference" "U313"
-			(at 0 0 0)
+			(at 0.55 2.45 0)
 			(layer "F.SilkS")
 			(uuid "974ad805-f460-4e66-b779-8ebf4c213e08")
 			(effects
@@ -112506,7 +112506,7 @@
 		(descr "DKD Package; 24-Lead Plastic DFN (7mm x 4mm) (see Linear Technology DFN_24_05-08-1864.pdf)")
 		(tags "DFN 0.5")
 		(property "Reference" "U437"
-			(at 0 0 0)
+			(at 0.35 -5.3 90)
 			(layer "F.SilkS")
 			(uuid "6fddd7c6-a94e-45b9-b100-a4fbc38c663e")
 			(effects
@@ -114595,7 +114595,7 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012 variation BA (thermally enhanced), using tolerances and Exposed Pad from Texas Instruments DDA0008B, https://www.ti.com/lit/ml/pptd058j/pptd058j.pdf, https://www.ti.com/lit/ds/symlink/lm5017.pdf#page=35, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012)")
 		(tags "SOIC SO Texas_PowerPAD")
 		(property "Reference" "U434"
-			(at 0 0 0)
+			(at -4.25 0.65 0)
 			(layer "F.SilkS")
 			(uuid "b9b380ba-7f17-4ecf-ab34-bae9e4dbd3a7")
 			(effects
@@ -115365,7 +115365,7 @@
 		(descr "HVQFN, 32 Pin (https://www.nxp.com/docs/en/package-information/SOT617-1.pdf)")
 		(tags "HVQFN NoLead")
 		(property "Reference" "U415"
-			(at 0 0 0)
+			(at -3.7 0.9 90)
 			(layer "F.SilkS")
 			(uuid "962babb9-61b1-4527-8d7a-8c6320365faf")
 			(effects
@@ -116372,7 +116372,7 @@
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U444"
-			(at 0 0 0)
+			(at 0.85 2.4 0)
 			(layer "F.SilkS")
 			(uuid "d0a11c39-f201-445e-a908-643e2274dfb3")
 			(effects
@@ -117634,7 +117634,7 @@
 		(descr "WSON6, http://www.ti.com/lit/ds/symlink/tlv702.pdf")
 		(tags "WSON6_1.5x1.5mm_P0.5mm")
 		(property "Reference" "U311"
-			(at 0 0 0)
+			(at -1.05 -4.45 0)
 			(layer "F.SilkS")
 			(uuid "0d9eca64-4acd-4a37-8bd3-393979b07603")
 			(effects
@@ -118114,7 +118114,7 @@
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U317"
-			(at 0 0 0)
+			(at 2.75 0 90)
 			(layer "F.SilkS")
 			(uuid "d6cd3962-f411-4e21-a03f-32a76427c1d7")
 			(effects
@@ -121637,7 +121637,7 @@
 		(descr "PLBG0289JA-A_2025")
 		(tags "Integrated Circuit")
 		(property "Reference" "U1"
-			(at 0 0 0)
+			(at 6.9 -0.9 0)
 			(layer "F.SilkS")
 			(uuid "104b581a-1f87-4338-a54d-14265be976ee")
 			(effects
@@ -126258,7 +126258,7 @@
 		(descr "XMOS XU316-1024-QF60B-C24 60-pin 7.0x7.0mm 0.40mm pitch QFN with 0.21x0.70mm IPC-7351B toe-fillet pads (0.19mm gap), +0V9 ring pads 61-64, and GND center pad 65")
 		(tags "XU316-1024-QF60B-C24 QFN-60 7x7 P0.4 XMOS")
 		(property "Reference" "U400"
-			(at 0 0 0)
+			(at 2.65 -5.4 90)
 			(layer "F.SilkS")
 			(uuid "46159c2e-6c00-457a-99c8-57ec6f143139")
 			(effects
@@ -131942,7 +131942,7 @@
 		(descr "https://www.ti.com/lit/ds/symlink/tps62933.pdf")
 		(tags "SOT-583-8")
 		(property "Reference" "U221"
-			(at 0 0 0)
+			(at -0.4 -2.3 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "60f974f6-5875-472c-b63e-ea6935c1b1c4")
@@ -133661,7 +133661,7 @@
 		(descr "UQFN, 16 Pin (https://www.ti.com/lit/ml/qfnd836/qfnd836.pdf)")
 		(tags "UQFN NoLead Texas_RSV0016A")
 		(property "Reference" "U107"
-			(at 0 0 0)
+			(at 0.6 2.4 0)
 			(layer "F.SilkS")
 			(uuid "e56aa8f3-194a-4f24-98c8-bd361c798110")
 			(effects
@@ -138210,7 +138210,7 @@
 		(descr "Texas RSW0010A UQFN, 10 Pin (https://www.ti.com/lit/ds/symlink/ts3a5223.pdf#page=19)")
 		(tags "Texas UQFN NoLead")
 		(property "Reference" "U214"
-			(at 0 0 0)
+			(at 0 1.95 0)
 			(layer "F.SilkS")
 			(uuid "6845c024-557a-4fb3-aafd-332c68367984")
 			(effects
@@ -142214,7 +142214,7 @@
 		(descr "TDFN, 14 Pin (https://pdfserv.maximintegrated.com/package_dwgs/21-0137.PDF (T1433-2C))")
 		(tags "TDFN NoLead")
 		(property "Reference" "U212"
-			(at 0 0 0)
+			(at -0.9 -2.4 0)
 			(layer "F.SilkS")
 			(uuid "0c4f8cc4-e750-4245-89e2-803f480b7b9c")
 			(effects
@@ -153958,7 +153958,7 @@
 		(descr "SOT, 5 Pin (https://home.jeita.or.jp/tsc/std-pdf/ED-7500A.pdf#page=171, JEDEC MO-203, variant AA, https://www.jedec.org/document_search?search_api_views_fulltext=MO-203)")
 		(tags "SOT TO_SOT_SMD SC-88A SOT-353 SC-70-5")
 		(property "Reference" "U233"
-			(at 0 0 0)
+			(at 0.6 -2.65 90)
 			(layer "F.SilkS")
 			(uuid "f7c26efd-0ed5-4b17-bf65-a5ac18763e59")
 			(effects
@@ -154751,7 +154751,7 @@
 		(descr "SOIC, 8 Pin (JEDEC MS-012 variation BA (thermally enhanced), using tolerances and Exposed Pad from Texas Instruments DDA0008B, https://www.ti.com/lit/ml/pptd058j/pptd058j.pdf, https://www.ti.com/lit/ds/symlink/lm5017.pdf#page=35, https://www.jedec.org/document_search?search_api_views_fulltext=MS-012)")
 		(tags "SOIC SO Texas_PowerPAD")
 		(property "Reference" "U436"
-			(at 0 0 0)
+			(at -4.25 0.65 0)
 			(layer "F.SilkS")
 			(uuid "5517eb28-bbbc-49c4-9d56-73c86c73de12")
 			(effects
@@ -156019,7 +156019,7 @@
 		(descr "TSOT, 6 Pin (https://www.jedec.org/sites/default/files/docs/MO-193D.pdf variant AA)")
 		(tags "TSOT TO_SOT_SMD")
 		(property "Reference" "U323"
-			(at 0 0 0)
+			(at -2.65 0.75 90)
 			(layer "F.SilkS")
 			(uuid "bbe0f557-e656-4d8a-af5c-034034e86c04")
 			(effects
@@ -157684,7 +157684,7 @@
 		(descr "https://www.ti.com/lit/ds/symlink/tps62933.pdf")
 		(tags "SOT-583-8")
 		(property "Reference" "U222"
-			(at 0 0 0)
+			(at 0.05 1.95 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "c6bc4bfd-4998-4986-936a-ff894d7ee122")
@@ -167716,7 +167716,7 @@
 		(descr "Texas DRC0010J, VSON10 3x3mm Body, 0.5mm Pitch,  http://www.ti.com/lit/ds/symlink/tps63000.pdf")
 		(tags "Texas VSON10 3x3mm")
 		(property "Reference" "U319"
-			(at 0 0 0)
+			(at -0.05 -2.55 0)
 			(layer "F.SilkS")
 			(uuid "67179525-ec42-4708-8a92-68fb6e128708")
 			(effects
@@ -170447,7 +170447,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U413"
-			(at 0 0 0)
+			(at 2.7 -0.6 90)
 			(layer "F.SilkS")
 			(uuid "0fc28666-c4ae-4680-a98d-f41bbe6312cb")
 			(effects
@@ -176559,7 +176559,7 @@
 		(descr "Miniature Crystal Clock Oscillator ECS 2520MV series, https://www.ecsxtal.com/store/pdf/ECS-2520MV.pdf")
 		(tags "Miniature Crystal Clock Oscillator ECS 2520MV series SMD SMT HCMOS")
 		(property "Reference" "Y401"
-			(at 0 0 0)
+			(at -1.25 -3.05 90)
 			(layer "F.SilkS")
 			(uuid "07752e10-da5b-4a7e-b2d2-a3a0a7c27f1f")
 			(effects
@@ -181623,7 +181623,7 @@
 		(descr "VSON 10 Thermal on 11 3x3mm Pitch 0.5mm http://chip.tomsk.ru/chip/chipdoc.nsf/Package/D8A64DD165C2AAD9472579400024FC41!OpenDocument")
 		(tags "VSON 10 Thermal on 11 3x3mm Pitch 0.5mm")
 		(property "Reference" "U419"
-			(at 0 0 0)
+			(at 2.75 0 90)
 			(layer "F.SilkS")
 			(uuid "e343e58a-9923-4fed-86d0-202327adb930")
 			(effects
@@ -182974,7 +182974,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U306"
-			(at 0 0 0)
+			(at 1.5 -3.1 90)
 			(layer "F.SilkS")
 			(uuid "8e18dbf5-354d-439c-9ed6-594eabe7f076")
 			(effects
@@ -195367,7 +195367,7 @@
 		(descr "Miniature Crystal Clock Oscillator ECS 2520MV series, https://www.ecsxtal.com/store/pdf/ECS-2520MV.pdf")
 		(tags "Miniature Crystal Clock Oscillator ECS 2520MV series SMD SMT HCMOS")
 		(property "Reference" "Y402"
-			(at 0 0 0)
+			(at 2 0 90)
 			(layer "F.SilkS")
 			(uuid "705e0e25-b7e9-4072-8cdb-fd890c80129e")
 			(effects
@@ -199254,7 +199254,7 @@
 		(descr "VSSOP, 8 Pin (https://www.jedec.org/standards-documents/docs/mo-187-f)")
 		(tags "VSSOP SO JEDEC-MO-187-CA Texas_DCU0008A")
 		(property "Reference" "U404"
-			(at 0 0 0)
+			(at 2.95 0 90)
 			(layer "F.SilkS")
 			(uuid "6b8ca070-1d1e-4226-a78d-8886b9cc58aa")
 			(effects
@@ -200755,7 +200755,7 @@
 		(descr "MSOP, 10 Pin (https://www.analog.com/media/en/technical-documentation/data-sheets/3805fg.pdf#page=18)")
 		(tags "MSOP SO")
 		(property "Reference" "U23"
-			(at 0 0 0)
+			(at -0.6 2.4 90)
 			(layer "F.SilkS")
 			(uuid "c481b0da-21ed-40cc-9369-18028257c334")
 			(effects
@@ -203067,7 +203067,7 @@
 		(at 49.5 84.5)
 		(descr "SMD2016/4, Crystal, 2.0x1.6mm package, SMD, http://www.q-crystal.com/upload/5/2015552223166229.pdf")
 		(property "Reference" "Y1"
-			(at 0 0 0)
+			(at 2 -0.05 0)
 			(layer "F.SilkS")
 			(uuid "7cdabb2d-2a2d-462f-8e6f-2ebe9cbf4117")
 			(effects
@@ -204029,7 +204029,7 @@
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U324"
-			(at 0 0 0)
+			(at 0.85 2.4 0)
 			(layer "F.SilkS")
 			(uuid "c97abac7-0c2c-47a2-abab-71cca1b75f44")
 			(effects
@@ -207119,7 +207119,7 @@
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U204"
-			(at 0 0 0)
+			(at 0.95 2.4 0)
 			(layer "F.SilkS")
 			(uuid "9eafa265-8769-4379-99b9-f9e96d670bf6")
 			(effects
@@ -208231,7 +208231,7 @@
 		(descr "Texas RSW0010A UQFN, 10 Pin (https://www.ti.com/lit/ds/symlink/ts3a5223.pdf#page=19)")
 		(tags "Texas UQFN NoLead")
 		(property "Reference" "U215"
-			(at 0 0 0)
+			(at 0.05 1.95 0)
 			(layer "F.SilkS")
 			(uuid "7fa6660f-240b-4644-a011-5976322ef66f")
 			(effects
@@ -210379,7 +210379,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U103"
-			(at 0 0 0)
+			(at 0.85 2.4 0)
 			(layer "F.SilkS")
 			(uuid "94b73c34-542d-41e5-b218-1f989102fb56")
 			(effects
@@ -217814,7 +217814,7 @@
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U447"
-			(at 0 0 0)
+			(at 3.5 -0.35 0)
 			(layer "F.SilkS")
 			(uuid "5754023f-3d67-480e-9fe2-78ec128bd68c")
 			(effects
@@ -219668,7 +219668,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U318"
-			(at 0 0 0)
+			(at -2.3 5.5 0)
 			(layer "F.SilkS")
 			(uuid "7a98be21-c346-463d-8b4e-63261f4695d4")
 			(effects
@@ -229337,7 +229337,7 @@
 		(descr "SOT, 5 Pin (JEDEC MO-178 Var AA https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U204B"
-			(at 0 0 0)
+			(at 2.75 0 90)
 			(layer "F.SilkS")
 			(uuid "1923f3be-8707-442b-be4e-7a88c675e765")
 			(effects
@@ -231615,7 +231615,7 @@
 		(descr "TI DMQ0006A VSON-HR-6 / VQFN-HR-6 HotRod, 1.5x1.5mm, 0.5mm pitch, asymmetric pins 4-6 (SLVSEF9I 4222645/E, SMD preferred)")
 		(tags "TI DMQ0006A VSON-HR-6 VQFN-HR-6 HotRod TPS62825DMQR 1.5x1.5 P0.5")
 		(property "Reference" "U402"
-			(at 0 0 0)
+			(at 0.3 1.7 0)
 			(layer "F.SilkS")
 			(uuid "2b37b7d0-55bd-4c79-900b-dd309ac8747b")
 			(effects
@@ -231976,7 +231976,7 @@
 		(descr "Through hole straight pin header, 1x06, 1.27mm pitch, single row")
 		(tags "Through hole pin header THT 1x06 1.27mm single row")
 		(property "Reference" "J303"
-			(at 0 0 0)
+			(at -2.85 -2.5 0)
 			(layer "F.SilkS")
 			(uuid "b0bfd58d-c304-4e93-b5b8-708a576e50c9")
 			(effects
@@ -232318,7 +232318,7 @@
 		(descr "TSOT, 6 Pin (https://www.jedec.org/sites/default/files/docs/MO-193D.pdf variant AA)")
 		(tags "TSOT TO_SOT_SMD")
 		(property "Reference" "U302"
-			(at 0 0 0)
+			(at -3.5 -1.85 0)
 			(layer "F.SilkS")
 			(uuid "89e1ed7f-a749-4c19-8f57-1549e4e8c2a3")
 			(effects
@@ -233624,7 +233624,7 @@
 		(descr "MSOP, 12 Pin (https://www.analog.com/media/en/package-pcb-resources/package/pkg_pdf/ltc-legacy-msop/05081666_g_mse12.pdf)")
 		(tags "MSOP SO")
 		(property "Reference" "U420"
-			(at 0 0 0)
+			(at 4.5 0 90)
 			(layer "F.SilkS")
 			(uuid "f1303b3d-1076-43b1-b7fe-2bd686676e83")
 			(effects
@@ -234614,7 +234614,7 @@
 		(descr "SOT, 6 Pin (JEDEC MO-178 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=MO-178)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U104"
-			(at 0 0 0)
+			(at 0.85 2.35 0)
 			(layer "F.SilkS")
 			(uuid "56ea48bc-0ef0-48ea-bbfd-bcba2fe0eb6f")
 			(effects
@@ -241005,7 +241005,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R164"
-			(at 0 1.43 0)
+			(at -2.25 1.4 90)
 			(layer "B.SilkS")
 			(uuid "aa45e1f3-9c34-4312-8996-63f56af820ea")
 			(effects
@@ -255616,7 +255616,7 @@
 		(descr "UQFN, 16 Pin (https://www.ti.com/lit/ml/qfnd836/qfnd836.pdf)")
 		(tags "UQFN NoLead Texas_RSV0016A")
 		(property "Reference" "U460"
-			(at 0 2.6 0)
+			(at 2.3 1 90)
 			(layer "B.SilkS")
 			(uuid "f102feb1-185d-47c4-b96f-c5b4d28db619")
 			(effects
@@ -258840,7 +258840,7 @@
 		(descr "Texas RSE0010A UQFN, 10 Pin (https://www.ti.com/lit/ml/mpqf186d/mpqf186d.pdf)")
 		(tags "Texas RSE0010 UQFN NoLead")
 		(property "Reference" "U216"
-			(at 0 2.15 0)
+			(at 0.3 2.6 0)
 			(layer "B.SilkS")
 			(uuid "85549299-ed88-4f56-bc09-cc56b9377d73")
 			(effects
@@ -277714,7 +277714,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C146"
-			(at 0 1.43 0)
+			(at 1.25 1.7 0)
 			(layer "B.SilkS")
 			(uuid "5f2c110c-a3fb-4af3-a123-200517941625")
 			(effects
@@ -286648,7 +286648,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R165"
-			(at 0 1.43 0)
+			(at 1.1 3.05 0)
 			(layer "B.SilkS")
 			(uuid "5b736340-a650-41c6-ab7f-b1b4ecbf6fac")
 			(effects
@@ -287416,7 +287416,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R166"
-			(at 0 1.43 0)
+			(at 0.4 1.6 0)
 			(layer "B.SilkS")
 			(uuid "9ba22c9e-7190-4098-9e52-371096e766d6")
 			(effects
@@ -295207,7 +295207,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C147"
-			(at 0 1.43 0)
+			(at 0.2 1.85 0)
 			(layer "B.SilkS")
 			(uuid "0c4e1ebf-eac7-42a8-ac5d-3807a55446b6")
 			(effects
@@ -298813,7 +298813,7 @@
 		(descr "LGA, 8 Pin (https://datasheet.lcsc.com/lcsc/2303241700_Zetta-ZDSD64GLGEAG-R_C5277948.pdf#page=17)")
 		(tags "LGA NoLead")
 		(property "Reference" "U108"
-			(at 0 4.05 0)
+			(at -0.65 2.1 0)
 			(layer "B.SilkS")
 			(uuid "08d4f76e-9320-456f-b9d7-96dd1475db8d")
 			(effects
@@ -301765,7 +301765,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor")
 		(property "Reference" "R169"
-			(at 0 1.43 0)
+			(at -0.45 -1.55 0)
 			(layer "B.SilkS")
 			(uuid "6258777f-7239-4609-8e07-756348ac3b10")
 			(effects
@@ -310598,7 +310598,7 @@
 		(descr "SOT, 3 Pin (JEDEC TO-236 Var AB https://www.jedec.org/document_search?search_api_views_fulltext=TO-236)")
 		(tags "SOT TO_SOT_SMD")
 		(property "Reference" "U322"
-			(at 0 0 0)
+			(at 0.85 2.3 0)
 			(layer "B.SilkS")
 			(uuid "f0b3b23d-abd9-42c9-82de-8e34352e0f86")
 			(effects
