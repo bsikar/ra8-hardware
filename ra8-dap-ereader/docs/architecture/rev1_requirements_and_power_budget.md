@@ -12,7 +12,7 @@
 
 ## 1. Rev 1 System Scope & Explicit Drops
 
-Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-reader and portable/desktop audiophile DAP powered by a **2S LiPo/Li-Ion pack (`6.0–8.4 V`, `7.4 V` nominal)** and **USB-C PD (`5/9/15/20 V` SPR)**.
+Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-reader and portable/desktop digital audio player (DAP) powered by a **2S LiPo/Li-Ion pack (`6.0–8.4 V`, `7.4 V` nominal)** and **USB-C PD (`5/9/15/20 V` SPR)**.
 
 ### 1.1 Retained & Upgraded Core Subsystems
 - **Host & Memory:** `R7KA8P1KFLCAC#UC0` (`289-BGA`), `64 MiB` 32-bit SDRAM (`AS4C16M32SC-7TIN`), `128 MiB` Octal NOR (`S28HL01GTFPBHI030`), `4-bit` microSD (`SDHI1_B`, `DM3AT-SF-PEJM5`).
@@ -20,7 +20,7 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
 - **Wireless:** `ESP32-C6-WROOM-1-N8` Wi-Fi (`SDIO0` + UART) for home-server streaming and sync; `Feasycom FSC-BT1058` (`QCC5181`) Bluetooth 5.3 lossless audio sink (`3.3 V` LDO, clean 0-ohm DNP bypass fallback).
 - **Rear Camera & Illumination:** Single rear `Digilent Pcam 5C` (`410-358`, `OV5640`, 15-pin 1.0 mm FFC `TE 1-1734248-5`, 2-lane MIPI CSI-2 `VIN0`, I2C `0x3C`) + `TPS61052DRCT` (`10-VSON 3x3 mm`, `0x33`, POR default shutdown; replaces 0.4 mm DSBGA `LM3644YFFR`) rear flash/torch.
 - **USB-C Data Sharing:** `Microchip USB2512B-AEZG` 2-port USB 2.0 HS hub (`+3V3_USB`, `70 mA max`) letting `RA8P1 USBHS` and `XMOS XU316` operate simultaneously over one USB-C cable (replaces `TS3USB221` mux).
-- **Audiophile Chain:** `XMOS XU316-1024-QF60B-C24` UAC2 bridge (PCM768 / native DSD512), `ES9039Q2M` stereo DAC (`0x48`), `OPA1612` I/V & LPF on `±5 V` quiet rails, hybrid dual-stage headphone amplifier:
+- **Audio Signal Chain:** `XMOS XU316-1024-QF60B-C24` UAC2 bridge (PCM768 / native DSD512), `ES9039Q2M` stereo DAC (`0x48`), `OPA1612` I/V & LPF on `±5 V` quiet rails, hybrid dual-stage headphone amplifier:
   - **Portable / IEM Mode (`±5.0 V`):** `2x OPA1622IDRCR` (`Iq = 10.4 mA` total, `< 1.0 uVrms` noise floor, `5 uA/ch` shutdown in desk mode) on `3.5 mm SE` + `4.4 mm balanced`.
   - **USB-PD Desktop Balanced Mode (`±8.5 V / ±12.0 V` adaptive):** `2x OPA1656IDR + 8x BUF634AIDR` (`2x` paralleled/leg w/ `0.22 ohm` ballast, `BW` floating, `Iq = 27.6 mA` total = `6.9 mA/leg`), delivering **`1.5 W/ch` peak music @ `32 ohm`** (`6.93 Vrms` diff, `±8.5 V`, thermal foldback to `±5 V` on sustained `0 dBFS` sine) and **`400–500 mW/ch` @ `300 ohm`** (`10.95–12.25 Vrms` diff, `±12.0 V`, continuous-sine safe) with `G6K-2F-Y` relay (`K1`) DC/rail/thermal disconnect.
 - **Controls & Sensors:** 6 physical tactile switches (`Power`, `Page Prev`, `Page Next`, `Vol Down`, `Vol Up`, `Photo Shutter`), `LIS2DTW12TR` (`0x18`), `OPT4001DTSR` (`0x44`), `DRV5032FADBZR` Hall cover sensor.
@@ -74,7 +74,7 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
 2. **Wet-Port Moisture & OVP/Inhibit (`VBUS_RAW -> VBUS_PROT`):**
    - `TPD6S300ARUKR` protects `CC1/CC2/SBU1/SBU2/D+/D-` against 20 V shorts and ESD.
    - `TPS25751SRSMR` monitors `SBU1/SBU2` via `GPIO4/LD1` & `GPIO5/LD2` (TRM `SLVUCR8` reg `0x98`, liquid detection & corrosion mitigation **enabled** via external `100 kOhm / 1 MOhm` biasing network and FET switches).
-   - Mandatory **`CAT24C512WI-GT3` (`0x50`)** patch EEPROM on private **`I2C_PD_LOCAL`** (`TPS25751 I2Cc`, pulled up to `LDO_3V3`) enables autonomous dead-battery/MCU-off boot, wet-port inhibit, and `BQ25798` control (`0x6B`) without multi-master collision.
+   - Mandatory **`CAT24C512WI-GT3` (`0x50`)** patch EEPROM on private **`I2C_PD_LOCAL`** (`TPS25751 I2Cc`, pulled up to `LDO_3V3`) enables autonomous dead-battery/MCU-off boot, wet-port inhibit, and `BQ25798` control (`0x6B`) without multi-controller collision.
    - Back-to-back `SiS412DN-T1-GE3` N-FETs driven by `TPS25751S` `PP_EXT` (`GATE_VBUS`/`GATE_VSYS`) and hardware wet-fault latch **physically block VBUS** into `BQ25798` whenever moisture or OVP (`> 22.5 V`) is present, **even when `RA8P1` is completely unpowered**.
 3. **2S Charger & NVDC System Bus (`BQ25798RQMR`):**
    - `PROG` resistor strapped for **2S** (`1.5 MHz`). `VBUS_PROT` (`3.6–24 V`) -> `VSYS` (`6.0–8.8 V`) + `VBAT_PROT` (`6.0–8.4 V`). Controlled autonomously by `TPS25751 I2Cc` over private `I2C_PD_LOCAL`; `RA8P1` queries/overrides via `TPS25751 I2Ct` (`0x20`) `I2Cr`/`I2Cw` 4CC proxy commands.

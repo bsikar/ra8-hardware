@@ -1,4 +1,4 @@
-"""Render 4 distinct flagship rear industrial design variants (8 Cycles PNGs: hero + straight-on flat).
+"""Render 4 distinct rear industrial design variants (8 Cycles PNGs: hero + straight-on flat).
 
 Reuses V3.6b STEP/STL meshes without modifying mechanical/build_enclosure.py or mechanical/exports/.
 All 4 variants feature:
@@ -419,7 +419,7 @@ def render_variant(
         extra_objs.append(_import_variant_stl(vdir / "var_c_pill_glass.stl", "VarC_Pill_Glass", mat_ar_clear, root, center_offset))
 
     elif variant_id == "var_d_natural_titanium":
-        # Variant D: Natural Bead-Blasted Titanium / Silver-Al Flagship + Jewel-Box Lower Window!
+        # Variant D: Natural Bead-Blasted Titanium / Silver-Al + Lower Window
         mat_nat_ti = _make_neutral_metal("Mat_VarD_NaturalTi", (0.58, 0.568, 0.546), metallic=0.96, roughness=0.24, coat=0.05)
         mat_ti_glass = _make_neutral_metal(
             "Mat_VarD_FrostedTiGlass", (0.48, 0.468, 0.448), metallic=0.76, roughness=0.29, coat=0.16, coat_rough=0.20, bump_strength=0.009

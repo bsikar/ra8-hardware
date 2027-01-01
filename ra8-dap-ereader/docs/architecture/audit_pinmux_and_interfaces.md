@@ -13,7 +13,7 @@
 | Audit Area | Original v1 State | Adversarial Finding | Resolution Implemented | Status |
 | --- | --- | --- | --- | --- |
 | **GLCDC EPD Timing (`EPD_CKV`)** | `EPD_CKV` (`P807/N11`) assigned `LCD_TCON2_B` | RA8P1 GLCDC TCON only has **2 horizontal** generators (`STHA`, `STHB`, + `DE = STVB & STHB`) and **2 vertical** (`STVA`, `STVB`), plus **0 ELC outputs** (`Table 19.3`). `SPH` (`STHA`) + `LEH` (`STHB`) consume both H-TCONs, so `LCD_TCON2_B` cannot generate per-line `CKV` (1,072 pulses/frame). | Reassigned `EPD_CKV` (`P807/N11`) to **`GTIOC13A`** (`GPT13A`) paired with `EPD_OEH` (`P514`, `GTIOC13B`); `EPD_D0..D7` verified on `PORT9` for atomic `PORT9.PCNTR3` DMA-to-port fallback (`P515/GTIOC13A`). | **FIXED** |
-| **I2C Multi-Master (`I2C_PWR`)** | `TPS25751 I2Cm` & `RA8P1 IIC2_A` shared `BQ25798` (`0x6B`) on `I2C_PWR` | `TPS25751` `I2Cc` (`I2Cm`) datasheet forbids multi-controller sharing and requires external patch EEPROM (`0x50`) for dead-battery / SBU liquid detection. | Isolated `CAT24C512WI-GT3` (`0x50`) + `BQ25798RQMR` (`0x6B`) onto private **`I2C_PD_LOCAL`** (`TPS25751 I2Cc`, `LDO_3V3` PU); `RA8P1 I2C_PWR` is strictly single-master using `I2Ct (0x20)` + `I2Cr`/`I2Cw` 4CC proxy. | **FIXED** |
+| **I2C Multi-Controller (`I2C_PWR`)** | `TPS25751 I2Cm` & `RA8P1 IIC2_A` shared `BQ25798` (`0x6B`) on `I2C_PWR` | `TPS25751` `I2Cc` (`I2Cm`) datasheet forbids multi-controller sharing and requires external patch EEPROM (`0x50`) for dead-battery / SBU liquid detection. | Isolated `CAT24C512WI-GT3` (`0x50`) + `BQ25798RQMR` (`0x6B`) onto private **`I2C_PD_LOCAL`** (`TPS25751 I2Cc`, `LDO_3V3` PU); `RA8P1 I2C_PWR` is strictly single-controller using `I2Ct (0x20)` + `I2Cr`/`I2Cw` 4CC proxy. | **FIXED** |
 | **Unpowered I2C Clamping (`I2C_SENS` & `I2C_PWR`)** | `XU316` (`0x42`), `ES9039Q2M` (`0x48`), `TT21100` (`0x24`), and `TPS651851` (`0x68`) lacked enforced `Ioff` isolators | Unpowered `+3V3_AUDIO_DIG`, `VDD_TOUCH_1V8`, or `+5V0_PERIPH` (`TPS651851` abs max `3.6 V`, no unpowered fail-safe spec) clamps `SDA/SCL` to ~0.3–0.7 V via ESD diodes and hangs `LIS2DTW12`/`OPT4001`/`MAX17261`. | Enforced **`TI PCA9306DCUR`** (`EN=TP_PWR_EN`) + **`2x SN74AXC1T45DBVR`** (`Ioff`) for `TT21100`; **`TI TCA9517ADGKR`** (`EN=AUDIO_DIG_EN`, ~9.7k DK vs `0` stock on non-A) for audio; **`TI TCA9517ADGKR`** (`EN=PERIPH_5V_EN`) for `TPS651851`. | **FIXED** |
 | **Cross-Team Reconciliation (`@audit-power`, `@audit-modules`)** | `BQ28Z610` (`0x55`), `LM3644YFFR` (`0x63`, DSBGA), `USB_MUX_SEL` (`TS3USB221`), `>=15 V` `PD_PWR_GOOD` | Needed reconciliation with `MAX17261` (`0x36`), QFN/VSON `TPS61052` (`0x33`), `USB2512B-AEZG` hub, `0x0C` VCM reservation, and `>= 9 V/15 V` `PD_PWR_GOOD`. | Updated `MAX17261` (`0x36`), `TPS61052DRCT` (`0x33`, `FLASH_STROBE` only; `P908` `SPARE`; `P909` `CAM_SHUTTER_N` -> 14 spares), `USB_HUB_RESET_N` (`PD07/E15`), `0x0C` VCM on `IIC1_CAM`, and `check_pinmux.py` bidirectional parity. | **FIXED** |
 
@@ -46,11 +46,11 @@ Every one of the 17 EPD pins (`P914, P915, P903, P902, P910..P913, P515, P806, P
 
 ---
 
-## 3. I2C Multi-Master & Powered-Off Backfeed Audit
+## 3. I2C Multi-Controller & Powered-Off Backfeed Audit
 
 ### 3.1 Private `I2C_PD_LOCAL` Separation (`TPS25751 I2Cc`)
 - **Defect:** Sharing `BQ25798` (`0x6B`) between `TPS25751 I2Cc` (`I2Cm`) and `RA8P1 IIC2_A` (`I2C_PWR`) violates TI's `TPS25751` single-controller `I2Cc` architecture and creates bus contention during dead-battery / boot transitions.
-- **Fix:** Moved `CAT24C512WI-GT3` (`0x50`, mandatory boot/wet-port patch EEPROM) and `BQ25798RQMR` (`0x6B`) onto dedicated private **`I2C_PD_LOCAL`** (`TPS25751 I2Cc`, `2.2k` pull-ups to `TPS25751 LDO_3V3`). `RA8P1 I2C_PWR` (`IIC2_A`) is now strictly single-master (`multi_master: false`) and reads/writes `BQ25798` cleanly via `TPS25751 I2Ct` (`0x20`) `I2Cr`/`I2Cw` 4CC proxy commands.
+- **Fix:** Moved `CAT24C512WI-GT3` (`0x50`, mandatory boot/wet-port patch EEPROM) and `BQ25798RQMR` (`0x6B`) onto dedicated private **`I2C_PD_LOCAL`** (`TPS25751 I2Cc`, `2.2k` pull-ups to `TPS25751 LDO_3V3`). `RA8P1 I2C_PWR` (`IIC2_A`) is now strictly single-controller (`multi_master: false`) and reads/writes `BQ25798` cleanly via `TPS25751 I2Ct` (`0x20`) `I2Cr`/`I2Cw` 4CC proxy commands.
 
 ### 3.2 Power-Gated Target Isolation (Eliminating Unpowered ~0.3 V Bus Clamping)
 Every switched-domain I2C device now has an explicit hardware isolator checked by `scripts/check_pinmux.py`:

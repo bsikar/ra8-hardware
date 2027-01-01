@@ -1,4 +1,4 @@
-"""Blender 4.5.9 LTS Cycles + OpenImageDenoise studio renderer for the RA8P1 V3.6 Monolithic Flagship enclosure."""
+"""Blender 4.5.9 LTS Cycles + OpenImageDenoise studio renderer for the RA8P1 V3.6 Monolithic enclosure."""
 
 from __future__ import annotations
 

@@ -24,7 +24,7 @@ safety_standard: IEC 60335-2-15 PD3 / FR-4 Material Group IIIa
 2. **External Watchdog & Fail-Safe Interlock:**
    - Power SELV logic only via bench 5.0 V current-limited supply (500 mA limit, mains disconnected).
    - Verify `TPS3823-33DBVR` holds `HV_EN` LOW until MCU toggles `WDT_HEARTBEAT_OUT`.
-   - Halt MCU via SWD debugger and verify `HV_EN` drops `< 0.3 V` within `< 200 ms`, opening
+   - Halt MCU via SWD debugger (`ra8_probe --target ra8d2` via CMSIS-DAP / J-Link OB, or SEGGER J-Link on `J4`) and verify `HV_EN` drops `< 0.3 V` within `< 200 ms`, opening
      the 16 A safety relay `K1` and de-energizing all optotriac LEDs and BLDC enable.
 3. **Zero-Cross & Sensor Conditioning (SELV Only):**
    - Verify `MAX31865` SPI readback with precision `1000 Ohm` and `1358 Ohm` test resistors
@@ -35,7 +35,7 @@ safety_standard: IEC 60335-2-15 PD3 / FR-4 Material Group IIIa
      power-on `OFF -> ON` edge-arming (latched Brew switch on boot MUST be rejected).
 4. **Display Head (`RA8D2` + `ER-TFT070-6` + `ESP32-C6`):**
    - Verify `RA8D2` 2 MB internal SRAM boot (ZERO SDRAM), `ABS07-32.768KHZ-1-T` `VBATT` RTC
-     retention across power cycles, and `USB-C` DFU + 10-pin SWD connectivity.
+     retention across power cycles, and `USB-C` DFU + 10-pin SWD (`J4`, `ra8_probe --target ra8d2`) connectivity.
    - Verify `TPS65150` bias sequencing (`AVDD = 9.6 V` -> `VGL = -6.0 V` -> `VGH = +18.0 V`,
      `VGH - VGL = 24.0 V < 30 V`) and `TPS61169` CC LED backlight PWM dimming (`180 mA` max,
      `0 mA` in Standby).
