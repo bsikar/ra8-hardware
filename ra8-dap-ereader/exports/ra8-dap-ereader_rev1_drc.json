@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2027-01-01T12:15:41",
+    "date": "2027-01-01T13:17:57",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -37,66 +37,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Track [GND] on F.Cu, length 0.1811 mm",
+                    "description": "Track [SDRAM_A10] on In2.Cu, length 3.8500 mm",
                     "pos": {
-                        "x": 43.36538,
-                        "y": 66.925
+                        "x": 49.35,
+                        "y": 80.35
                     },
-                    "uuid": "16753076-3115-44e4-9f2f-5524bbc47362"
+                    "uuid": "42cbe18a-0fbe-4b9c-8d66-30d1fea8ccb3"
                 },
                 {
-                    "description": "Pad 2 [GND] of C32 on B.Cu",
+                    "description": "Track [SDRAM_A10] on In3.Cu, length 0.2121 mm",
                     "pos": {
-                        "x": 43.775,
-                        "y": 68.0
+                        "x": 47.85,
+                        "y": 74.3
                     },
-                    "uuid": "f20c9aa2-d536-43b7-b0b7-ddff2668edce"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Via [GND] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 45.3,
-                        "y": 78.2
-                    },
-                    "uuid": "e6a5dde5-5b2a-40c7-aa6d-6868c1b22972"
-                },
-                {
-                    "description": "Pad U4 [GND] of U1 on F.Cu",
-                    "pos": {
-                        "x": 45.75,
-                        "y": 79.2
-                    },
-                    "uuid": "90dfd910-cece-41e8-9329-d566ea210fe4"
-                }
-            ],
-            "severity": "error",
-            "type": "unconnected_items"
-        },
-        {
-            "description": "Missing connection between items",
-            "items": [
-                {
-                    "description": "Track [GND] on F.Cu, length 0.4950 mm",
-                    "pos": {
-                        "x": 49.3,
-                        "y": 78.25
-                    },
-                    "uuid": "04fd46a8-f2a4-4ddc-bfc0-85d5479df72e"
-                },
-                {
-                    "description": "Track [GND] on B.Cu, length 1.1286 mm",
-                    "pos": {
-                        "x": 49.75,
-                        "y": 75.096446
-                    },
-                    "uuid": "2c23f8ba-28fe-4779-89fc-3c9f9cb7f1ec"
+                    "uuid": "912091b5-edc2-4245-b75d-caea439ec93e"
                 }
             ],
             "severity": "error",
@@ -5193,12 +5147,27 @@
             "description": "Track has unconnected end",
             "items": [
                 {
-                    "description": "Track [WET_PORT_B_FAULT_N] on B.Cu, length 0.0250 mm",
+                    "description": "Track [BT_RESET_N] on In3.Cu, length 0.2121 mm",
                     "pos": {
-                        "x": 46.7,
-                        "y": 73.4
+                        "x": 49.55,
+                        "y": 80.05
                     },
-                    "uuid": "41ac5022-c5f0-4cea-9224-8554c69d09e6"
+                    "uuid": "3719108f-879c-4338-b257-f0343b85d4f9"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [BT_RESET_N] on In3.Cu, length 0.1980 mm",
+                    "pos": {
+                        "x": 49.95,
+                        "y": 77.300001
+                    },
+                    "uuid": "f227a531-8bb3-4779-b7cf-435dd23470b4"
                 }
             ],
             "severity": "warning",
@@ -5248,21 +5217,6 @@
             ],
             "severity": "warning",
             "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [VOL_UP_N] on In7.Cu, length 0.6364 mm",
-                    "pos": {
-                        "x": 23.625,
-                        "y": 63.025
-                    },
-                    "uuid": "c303b986-0a12-4b12-b97d-b6f10836b051"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
         },
         {
             "description": "Via is not connected or connected on only one layer",
@@ -6003,6 +5957,21 @@
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
+                    "description": "Via [SDRAM_A10] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 49.35,
+                        "y": 80.35
+                    },
+                    "uuid": "61db0b36-c85c-4f95-849f-0bf5cbb4ac0c"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
                     "description": "Via [USB_OTG_A_EN] on F.Cu - B.Cu",
                     "pos": {
                         "x": 21.5,
@@ -6054,21 +6023,6 @@
                         "y": 77.9
                     },
                     "uuid": "6ed0f85c-e4af-4847-98a4-e5dde23d3a8e"
-                }
-            ],
-            "severity": "warning",
-            "type": "via_dangling"
-        },
-        {
-            "description": "Via is not connected or connected on only one layer",
-            "items": [
-                {
-                    "description": "Via [USB_PORTB_HUB_EN] on F.Cu - B.Cu",
-                    "pos": {
-                        "x": 31.05,
-                        "y": 92.4
-                    },
-                    "uuid": "93fc8a36-4769-438a-a9e7-cf5018be6f66"
                 }
             ],
             "severity": "warning",
