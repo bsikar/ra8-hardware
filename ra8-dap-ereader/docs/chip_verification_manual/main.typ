@@ -1,5 +1,5 @@
 // ============================================================================
-// RA8 Dual-Domain E-Reader & Audiophile DAP (Rev 1.1)
+// RA8 Dual-Domain E-Reader & Digital Audio Player (Rev 1.1)
 // Chip-by-Chip Hardware Verification Manual — Master Build Driver
 // Compile: typst compile --root . docs/chip_verification_manual/main.typ \
 //            docs/ereader_rev1_chip_verification_manual.pdf
@@ -11,7 +11,7 @@
 )
 
 #show: project-doc.with(
-  title: "RA8 Dual-Domain E-Reader & Audiophile DAP",
+  title: "RA8 Dual-Domain E-Reader & Digital Audio Player",
   subtitle: "Chip-by-Chip Hardware Verification Manual",
   rev: "Rev 1.1",
   author: "bsikar <bsikar@tuta.io>",
@@ -32,7 +32,7 @@
 
   #text(size: 23.5pt, weight: "bold", fill: col-navy)[
     RA8 Dual-Domain E-Reader &\
-    Audiophile Digital Audio Player
+    Digital Audio Player
   ]
   #v(8pt)
 
@@ -55,7 +55,7 @@
       [
         *Abstract.* This verification manual provides a complete, chip-by-chip electrical and
         physical design audit of the RA8 Revision 1.1 Dual-Domain E-Reader and Balanced
-        Audiophile Digital Audio Player (`ereader_rev1`). Spanning all 23 hierarchical KiCad 10
+        Digital Audio Player (`ereader_rev1`). Spanning all 23 hierarchical KiCad 10
         schematic sheets (`P01` through `P23`), every active IC, wireless/camera module,
         mechanical relay, precision oscillator, and board-edge interface connector is verified
         against its live XML netlist, official vendor datasheet specifications, first-principles

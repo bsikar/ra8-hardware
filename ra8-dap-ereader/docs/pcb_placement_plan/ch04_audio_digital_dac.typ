@@ -1,5 +1,5 @@
 // ============================================================================
-// RA8 Dual-Domain E-Reader & Audiophile DAP (Rev 1.1)
+// RA8 Dual-Domain E-Reader & Digital Audio Player (Rev 1.1)
 // Datasheet-Backed PCB Placement & Floorplan Guide
 // Chapter 4: Digital Audio Front-End, Dual Clocks & Quiet DAC Bay (Zone 5)
 // ============================================================================

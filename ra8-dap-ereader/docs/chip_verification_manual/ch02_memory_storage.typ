@@ -202,7 +202,7 @@ The RA8 Revision 1.1 compute core (`U1`, `R7KA8P1KFLCAC#UC0`) requires three dis
   ],
   [
     - *Package & Footprint:* `Package_BGA:BGA-24_6x8mm_Layout5x5_P1.0mm` matching ISSI `Rev.0C` p.92 (`6.00 × 8.00 mm ± 0.10 mm` body, `1.20 mm` max height, `1.00 mm` ball pitch, `Ø0.40 mm` nominal ball, `4.00 × 4.00 mm` array span; corner `A1` intentionally depopulated for orientation keying).
-    - *DFM Check:* Coarse `1.00 mm` pitch allows effortless dogbone or POFV escape on 8-layer `JLC08161H-3313` with wide solder-mask webs (`~0.55 mm`).
+    - *DFM Check:* Coarse `1.00 mm` pitch allows straightforward dogbone or POFV escape on 8-layer `JLC08161H-3313` with wide solder-mask webs (`~0.55 mm`).
   ],
   [
     - *Length Matching & Impedance:* Route `NOR_DQ0..7`, `NOR_CK`, and `NOR_DS` as `50 Ω ±10%` single-ended traces over solid `In1` (`GND`), length-matched within `±2.0 mm` (`±12 ps`) relative to `NOR_DS` and `NOR_CK`, keeping total stub-free trace length `< 25 mm` from `U1` OSPI0 balls.

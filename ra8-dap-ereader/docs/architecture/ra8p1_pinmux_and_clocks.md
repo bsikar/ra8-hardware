@@ -99,7 +99,7 @@ Zero SDRAM conflicts — supports **both** `GLCDC + GPT` hybrid drive (`LCD_DATA
 ### 3.6 Audio (`XU316`, `FSC-BT1058`, `ES9039Q2M`, `SSI1_B`, Headphone Amp)
 - **XMOS `XU316-1024-QF60B-C24` & `USB2513B-AEZG` Hub:** `USBHS` (`H16/H17/J15`) -> `USB2513B-AEZG` Port 1 (Port 2 -> `XU316`) + `USB_HUB_RESET_N` `PD07/E15` (replaces `USB_MUX_SEL`) + `USBHS_OVRCURA` `PD06/C17`; `I2C_SENS` (`0x42` fw-defined, behind `TCA9617BDCUR`); `XU_CORE_EN` `PB00/E16`, `XU_RESET_N` `P710/M13`, `XU_CLK_SEL` `P711/N15`, `XU_INT_N` `P012/P9 (IRQ15)`.
 - **Feasycom `FSC-BT1058` (`QCC5181`, w/ 0-ohm DNP bypass option):** `SCI5_C` UART `BT_UART_TX` `PB03/D16`, `BT_UART_RX` `PB02/E13`, `BT_UART_RTS` `PB06/E14`, `BT_UART_CTS` `PB05/D15`; `BT_PWR_EN` `PB07/D14`, `BT_RESET_N` `PB04/D13`, `BT_SYS_CTRL` `PB01/D17` (100k PD). I2S lines route to digital audio mux.
-- **RA8P1 Local `SSI1_B`:** `AUDIO_SSI_DATA` `P700/F12 (SSIDATA1_B)`, `AUDIO_SSI_LRCLK` `P701/F15 (SSILRCK1_B)`, `AUDIO_SSI_BCLK` `P702/F13 (SSIBCK1_B)` (slave mode <=192 kHz).
+- **RA8P1 Local `SSI1_B`:** `AUDIO_SSI_DATA` `P700/F12 (SSIDATA1_B)`, `AUDIO_SSI_LRCLK` `P701/F15 (SSILRCK1_B)`, `AUDIO_SSI_BCLK` `P702/F13 (SSIBCK1_B)` (peripheral mode <=192 kHz).
 - **Audio Rails, Mux, Protection & Jacks:** `AUDIO_DIG_EN` `P712/N13` (also enables `TCA9617BDCUR` I2C isolator), `AUDIO_AUX_EN` `P107/N5`, `AUDIO_AUX_PG` `P904/A16`, `AUDIO_DESK_EN` `P809/T5` (HW ANDed w/ `PD_PWR_GOOD` & `MAIN_PWR_EN`), `AUDIO_HP_RAIL_SEL` `P812/P8` (Low=±8.5 V, High=±12 V), `AUDIO_GAIN_SEL` `P606/N3`, `AUDIO_MUTE_RELAY_N` `P600/P3`, `AUDIO_SRC_SEL0` `P304/D10`, `AUDIO_SRC_SEL1` `P305/C10`, `HP_JACK_DET_35_N` `P009/P11 (IRQ13-DS)`, `HP_JACK_DET_44_N` `P010/P10 (IRQ14)`, `AUDIO_FAULT_N` `P008/U11 (IRQ12-DS)`. `ES9039Q2M` controlled on `I2C_SENS` (`0x48`, behind `TCA9617BDCUR`).
 
 ### 3.7 2S Power, USB-PD, Wet-Port & 6 Tactile Buttons + Sensors
@@ -129,16 +129,16 @@ Zero SDRAM conflicts — supports **both** `GLCDC + GPT` hybrid drive (`LCD_DATA
 
 ---
 
-## 4. Complete I2C Bus Map (Zero Multi-Master, Zero Collisions, Full Power-Off Isolation)
+## 4. Complete I2C Bus Map (Zero Multi-Controller, Zero Collisions, Full Power-Off Isolation)
 
-All 22 active interrupt inputs use strictly unique `IRQn` channels (`0, 6..16, 20, 21, 23..29, 31`), and all 4 I2C buses (`I2C_PD_LOCAL` + 3 single-master MCU `IIC` buses) have zero 7-bit address collisions and explicit isolation on every power-gated target:
+All 22 active interrupt inputs use strictly unique `IRQn` channels (`0, 6..16, 20, 21, 23..29, 31`), and all 4 I2C buses (`I2C_PD_LOCAL` + 3 single-controller MCU `IIC` buses) have zero 7-bit address collisions and explicit isolation on every power-gated target:
 
 | Bus | Controller / Peripheral | Pins (SCL / SDA) | Speed | Pull-Up Rail / R | Devices (7-bit Address) & Isolation |
 | --- | --- | --- | --- | --- | --- |
 | `I2C_PD_LOCAL` | `TPS25751SRSMR` (`I2Cc` only, private) | Local to PD + Chg + EEPROM | 400 kHz | `TPS25751 LDO_3V3` / 2.2k | `0x50` `CAT24C512WI-GT3` (patch EEPROM), `0x6B` `BQ25798RQMR` (RA8P1 uses `I2Cr`/`I2Cw` proxy via `0x20`) |
-| `I2C_PWR` | `RA8P1 IIC2_A` (single-master) | `P709/P16` (`SCL2_A*1`) / `P708/N12` (`SDA2_A*1`) | 400 kHz | `+3V3_MCU` / 2.2k | `0x20` `TPS25751SRSMR I2Ct`, `0x33` `TPS61052DRCT`, `0x36` `MAX17261METD+T` (alt `0x55` `BQ28Z610`), `0x68` `TPS651851RSLR` (isolated via `TCA9617BDCUR`, `EN=PERIPH_5V_EN`) |
-| `I2C_SENS` | `RA8P1 IIC0_A` (single-master) | `P410/K13` (`SCL0_A*1`) / `P409/R16` (`SDA0_A*1`) | 400 kHz | `+3V3_MCU` / 3.3k | `0x18` `LIS2DTW12TR`, `0x44` `OPT4001DTSR` (`+3V3_MCU` trunk); `0x24` `TT21100` (1.8 V behind `PCA9306DCUR`, `EN=TP_PWR_EN`); `0x42` `XU316` & `0x48` `ES9039Q2M` (`+3V3_AUDIO_DIG` behind `TCA9617BDCUR`, `EN=AUDIO_DIG_EN`) |
-| `IIC1_CAM` | `RA8P1 IIC1_A` (single-master) | `P512/P13` (`SCL1_A*1`) / `P511/U15` (`SDA1_A*1`) | 400 kHz (`ICFER.FMPE=1`) | `+3V3_MCU` / 1.5k (Pcam 5C) | `0x3C` `OV5640 / Pcam 5C` (onboard `GTL2002` isolation gated by `CAM_3V3`; optional `0x0C` VCM AF reserved) |
+| `I2C_PWR` | `RA8P1 IIC2_A` (single-controller) | `P709/P16` (`SCL2_A*1`) / `P708/N12` (`SDA2_A*1`) | 400 kHz | `+3V3_MCU` / 2.2k | `0x20` `TPS25751SRSMR I2Ct`, `0x33` `TPS61052DRCT`, `0x36` `MAX17261METD+T` (alt `0x55` `BQ28Z610`), `0x68` `TPS651851RSLR` (isolated via `TCA9617BDCUR`, `EN=PERIPH_5V_EN`) |
+| `I2C_SENS` | `RA8P1 IIC0_A` (single-controller) | `P410/K13` (`SCL0_A*1`) / `P409/R16` (`SDA0_A*1`) | 400 kHz | `+3V3_MCU` / 3.3k | `0x18` `LIS2DTW12TR`, `0x44` `OPT4001DTSR` (`+3V3_MCU` trunk); `0x24` `TT21100` (1.8 V behind `PCA9306DCUR`, `EN=TP_PWR_EN`); `0x42` `XU316` & `0x48` `ES9039Q2M` (`+3V3_AUDIO_DIG` behind `TCA9617BDCUR`, `EN=AUDIO_DIG_EN`) |
+| `IIC1_CAM` | `RA8P1 IIC1_A` (single-controller) | `P512/P13` (`SCL1_A*1`) / `P511/U15` (`SDA1_A*1`) | 400 kHz (`ICFER.FMPE=1`) | `+3V3_MCU` / 1.5k (Pcam 5C) | `0x3C` `OV5640 / Pcam 5C` (onboard `GTL2002` isolation gated by `CAM_3V3`; optional `0x0C` VCM AF reserved) |
 
 ---
 
@@ -150,9 +150,9 @@ All 22 active interrupt inputs use strictly unique `IRQn` channels (`0, 6..16, 2
    - Separate dedicated `24.000 MHz` crystal feeds `USB2513B-AEZG` (`+3V3_USB`).
 2. **32.768 kHz Sub-Oscillator (`Y2`, Abracon `ABS07-LR-32.768KHZ-6-1-T`):**
    - Pins: `P215/L17` (`XCIN`), `P214/L16` (`XCOUT`), `VBATT` (`M16`, `+3V3_AON`); `CL = 6 pF`, `C37 = C38 = 4 pF` NP0 (`TDK C1005NP01H040C050BA`), assumed `C_stray = 4 pF`, `SOMCR.SODRV = 10b` (low-power mode 2).
-3. **45.1584 MHz / 49.152 MHz Audio Master Clock Bank (`+3V3_AUDIO_DIG`):**
+3. **45.1584 MHz / 49.152 MHz Audio Reference Clock (MCLK) Bank (`+3V3_AUDIO_DIG`):**
    - Dual ultra-low-phase-noise oscillators selected by `XU_CLK_SEL` (`P711/N15`): `45.1584 MHz` (44.1 kHz family) and `49.152 MHz` (48 kHz family), driving `XU316` and `ES9039Q2M` `XI/MCLK`.
-   - `RA8P1 SSI1_B` (`P700/P701/P702`) operates in **I2S slave mode** clocked by `XU316` for <=192 kHz local playback (within the documented 12.5 MHz SSI limit); PCM384/768 & DSD512 stream over `USBHS` -> `XU316`.
+   - `RA8P1 SSI1_B` (`P700/P701/P702`) operates in **I2S peripheral mode** clocked by `XU316` for <=192 kHz local playback (within the documented 12.5 MHz SSI limit); PCM384/768 & DSD512 stream over `USBHS` -> `XU316`.
 4. **Camera Clock (12.000 MHz Onboard `Pcam 5C` `XVCLK`):**
    - `Digilent Pcam 5C (410-358)` includes an onboard `12.000 MHz` oscillator (`host_mclk_required = false`), feeding `OV5640` PLL -> ~672 Mbps/lane 2-lane MIPI CSI-2 into RA8P1 `VIN0` (`MIPI_CL_P/N`, `MIPI_DL0/1_P/N`).
 
@@ -166,7 +166,7 @@ Run from the repository root:
 python scripts/check_pinmux.py
 ```
 
-Expected: exit code `0`, confirming 289/289 balls, Table 1.17 exact token compliance, 22 unique IRQs (7 `-DS` deep-standby wake), 7 unique `GTIOC*` channels, 4 I2C buses (0 multi-master collisions, 5 power-gated targets explicitly isolated), 0 dead Rev 1 drops, and 100% bidirectional parity with `specs/specialty_modules.json` and `specs/power_budget.json`.
+Expected: exit code `0`, confirming 289/289 balls, Table 1.17 exact token compliance, 22 unique IRQs (7 `-DS` deep-standby wake), 7 unique `GTIOC*` channels, 4 I2C buses (0 multi-controller collisions, 5 power-gated targets explicitly isolated), 0 dead Rev 1 drops, and 100% bidirectional parity with `specs/specialty_modules.json` and `specs/power_budget.json`.
 
 ---
 

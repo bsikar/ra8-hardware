@@ -1,4 +1,4 @@
-# `ra8-dap-ereader` — RA8 Open-Hardware E-Reader, Audiophile DAP & Desktop Amp
+# `ra8-dap-ereader` — RA8 Open-Hardware E-Reader, Digital Audio Player & Desktop Amp
 
 Companion hardware repository for **[bsikar/ra8-dap-ereader](https://github.com/bsikar/ra8-dap-ereader)**.
 
@@ -21,7 +21,7 @@ If you don't normally read datasheets or circuit specs, here is what every major
 | Feature | What's Inside | What It Means For You |
 | :--- | :--- | :--- |
 | **Paper-Like Screen** | **6" E-Ink Carta 1300** display + **warm/cool LED frontlight** + capacitive touch | Reads just like real printed ink in bright sunlight with zero glare, uses almost zero power while holding a page, and smoothly fades from crisp daylight white to warm amber at night. Built with zero-leakage hardware isolation (`I_off`) so a future Rev 2 drop-in OLED upgrade is documented too. |
-| **Hi-Fi Music Engine** | **ESS ES9039Q2M** flagship DAC + **XMOS XU316** USB audio processor + dual ultra-low-noise **OPA1656** I/V stages + **8× BUF634A** output buffers | **DAC** stands for Digital-to-Analog Converter — it turns digital music files (up to studio-master `768 kHz / DSD512`) into clean electrical waves your headphones play. Pairing it with a quiet, high-current headphone amplifier gives pitch-black silence for sensitive earbuds **and** plenty of muscle for hard-to-drive planar magnetic headphones. |
+| **Hi-Fi Music Engine** | **ESS ES9039Q2M** stereo DAC + **XMOS XU316** USB audio processor + dual low-noise **OPA1656** I/V stages + **8× BUF634A** output buffers | **DAC** stands for Digital-to-Analog Converter — it turns digital music files (up to `768 kHz` PCM / `DSD512`) into clean electrical waves your headphones play. Pairing it with a `< 1.0 µVrms` noise-floor, high-current headphone amplifier works cleanly for both sensitive IEMs **and** demanding planar magnetic headphones. |
 | **Two Headphone Jacks (Smart Relay Switch)** | **`3.5 mm`** single-ended jack + **`4.4 mm` balanced** jack switched by physical **Omron (`K404`/`K405`) relays** | You can plug into either jack and switch between them in software. Physical miniature mechanical relays isolate the unused jack completely so high voltage can never reach standard earbuds and two headphones never drag down each other's sound quality. Both built-in **MEMS mic** and inline headset mics are supported (`TLV320ADC5120`). |
 | **Full Power Anywhere (Battery, Charger, or Laptop)** | **±8.5 V** (low-impedance / IEM) & **±12.0 V** (high-swing planar) bipolar rails + **`2S1P 3500 mAh` battery** | Drives big over-ear planar headphones directly off the internal battery, off a regular `5 V / 2 A` charger, *or* off a `20 V` USB-C fast charger — never locked behind needing a wall brick. |
 | **Two "Plug-Anywhere" USB-C Ports** | **Dual symmetric USB-C** (`J200` & `J200B`) with smart power & data muxing (`TPS25751S`, `TS3USB221`, `USB2512B` hub) | Plug a laptop, phone, power bank, or flash drive into **either port** — no memorizing which hole does what. You can even plug a phone into one port for music while plugging a charger into the other port, drag-and-drop books/FLACs over USB without removing the SD card, or charge from two power sources safely. Includes **wet-port sensing** that blocks charging if liquid shorts a connector. |
@@ -51,7 +51,7 @@ Software bugs should never blow up a \$1,000 pair of headphones or a lithium bat
 
 ## What It Costs to Build (Honest Prototype Reality Check)
 
-Unlike mass-produced consumer hardware, building **one** flagship custom mixed-signal prototype at home carries real prototype tooling costs (all components are **100% off-the-shelf DigiKey / Mouser / standard modules — zero scalped devices**):
+Unlike mass-produced consumer hardware, building **one** custom mixed-signal prototype at home carries real prototype tooling costs (all components are **100% off-the-shelf DigiKey / Mouser / standard modules — zero scalped devices**):
 
 - **All On-Board Electronics (`252` unique PCB MPNs / `1,074` populated placements in the Rev 1.0 cost snapshot; `1,147` canonical BOM rows in Rev 1.1 `exports/ra8-dap-ereader_rev1_bom.csv`):** **`$593.54`** (`specs/bom_cost_and_sourcing.json`)
 - **Off-Board Modules (6" E-Ink assembly `$104.99` + RPi Camera Module 3 `$25.00` + 2S LiPo `$24.00`):** **`$153.99`**
@@ -71,7 +71,7 @@ Every engineering justification, component comparison, SPICE derivation, thermal
 - **Control Buses:** `5` I2C domains (`17` target devices across `I2C_PD_LOCAL`, `I2C_PDB_LOCAL`, `I2C_PWR`, `I2C_SENS`, `IIC1_CAM`); `ESP32-C6` bridges to `RA8P1` via isolated **4-bit SDIO (`ESP-Hosted-MCU`)** + **4-wire flow-controlled UART**.
 
 ### Flashing & Fuel Gauge (Bench Bring-Up)
-- **Renesas `RA8P1` (`U1`):** Standard 10-pin ARM Cortex SWD header **`J1`** (plugs straight into **SEGGER J-Link**, or **Renesas E2 Lite** with a `14→10` SWD adapter — no proprietary 14-pin RX72N header needed), plus **`TP1`** (`RESET`) & **`TP2`** (`BOOT_MD`) for USB-DFU recovery (`rfp-cli`) over either USB-C port.
+- **Renesas `RA8P1` (`U1`):** Standard 10-pin ARM Cortex SWD header **`J1`** (supported by **`ra8_probe`** from [`bsikar/ra8-probe`](https://github.com/bsikar/ra8-probe) over CMSIS-DAP or J-Link OB, **SEGGER J-Link**, or **Renesas E2 Lite** with a `14→10` SWD adapter — no proprietary 14-pin RX72N header needed), plus **`TP1`** (`RESET`) & **`TP2`** (`BOOT_MD`) for USB-DFU recovery (`ra8_probe` or `rfp-cli`) over either USB-C port.
 - **Espressif `ESP32-C6` (`U309`):** **`J303`** `1×5` `1.27 mm` UART/Boot header (`TX/RX/IO9/3V3/GND`) + **`TP310–TP312`** (`+3V3_RADIO`, `RADIO_PG`, `C6_EN`), or in-system recovery directly from `RA8P1`.
 - **Fuel Gauge (`U212` `MAX17261METD+T`):** Uses **ModelGauge m5 EZ** (`+3V3_AON`, `I2C_PWR @ 0x36`). **No flashing required** — `RA8P1` initializes 4 volatile I2C configuration registers on cold pack insertion.
 - **XMOS `XU316` (`U400`/`U401`):** Initial QSPI flash via `U401` SOIC-8 Pomona clip (`TP400–TP403` `xTAG`), then USB-C `dfu-util`.

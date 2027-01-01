@@ -1,5 +1,5 @@
 // ============================================================================
-// RA8 Dual-Domain E-Reader & Audiophile DAP (Rev 1.1)
+// RA8 Dual-Domain E-Reader & Digital Audio Player (Rev 1.1)
 // Datasheet-Backed PCB Placement & Floorplan Guide — Master Build Driver
 // Compile: typst compile --root . docs/pcb_placement_plan/main.typ \
 //            docs/ereader_rev1_pcb_placement_guide.pdf
@@ -11,7 +11,7 @@
 )
 
 #show: project-doc.with(
-  title: "RA8 Dual-Domain E-Reader & Audiophile DAP",
+  title: "RA8 Dual-Domain E-Reader & Digital Audio Player",
   subtitle: "Datasheet-Backed PCB Placement & Floorplan Guide",
   rev: "Rev 1.1",
   author: "bsikar <bsikar@tuta.io>",
@@ -55,7 +55,7 @@
       [
         *Abstract.* This engineering monograph establishes the authoritative physical floorplan and
         component placement specification for the RA8 Revision 1.1 Dual-Domain E-Reader and Balanced
-        Audiophile Digital Audio Player (`ereader_rev1`). Anchored to the verified 23-sheet KiCad 10
+        Digital Audio Player (`ereader_rev1`). Anchored to the verified 23-sheet KiCad 10
         netlist (`1,330` components, `996` nets, `98` unique footprints, `0` ERC violations) and
         locked Enclosure V2.5 mechanical constraints (`47` datum-locked items), every subsystem
         across Zones `0`–`6` is placed from official semiconductor datasheet layout rules, rendered

@@ -24,7 +24,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--pcb-tex-dir", default="", help="Optional directory containing baked pcb_{top,bottom}_{albedo,metal,rough,bump}.png")
     parser.add_argument("--out-hero", required=True, help="Output PNG for top-3/4 hero render")
     parser.add_argument("--out-bottom", required=True, help="Output PNG for bottom-3/4 render")
-    parser.add_argument("--out-macro-audio", default="", help="Optional output PNG for Quiet SE Audiophile Bay macro")
+    parser.add_argument("--out-macro-audio", default="", help="Optional output PNG for Quiet SE Audio Bay macro")
     parser.add_argument("--out-macro-rf-mcu", default="", help="Optional output PNG for MCU/SDRAM/RF/Camera/microSD macro")
     parser.add_argument("--out-blend", default="", help="Optional output .blend file path")
     parser.add_argument("--res-x", type=int, default=1600)
@@ -97,7 +97,7 @@ def main() -> None:
     scene.render.filepath = str(out_hero)
     bpy.ops.render.render(write_still=True)
 
-    # Optional Macro 1: Quiet SE Audiophile Bay (J402 4.4mm, J401 3.5mm, K400..K403, BUF634A, ES9039Q2M, XU316, U405)
+    # Optional Macro 1: Quiet SE Audio Bay (J402 4.4mm, J401 3.5mm, K400..K403, BUF634A, ES9039Q2M, XU316, U405)
     if args.out_macro_audio:
         aim_audio = mathutils.Vector((0.028, -0.036, board_elev + 0.002))
         cam_audio = sc.create_camera_looking_at(
