@@ -374456,14 +374456,6 @@
 		(uuid "2ed83b1a-0216-43f0-a318-6b70cfdf0f1b")
 	)
 	(segment
-		(start 59.517767 153.25)
-		(end 60.25 152.517767)
-		(width 0.8)
-		(layer "F.Cu")
-		(net "VBUS_B_IN")
-		(uuid "311bbcb3-a6b2-486f-86c4-196925bc44c1")
-	)
-	(segment
 		(start 51.448844 149.098844)
 		(end 51.9 149.55)
 		(width 0.8)
@@ -374566,6 +374558,14 @@
 		(layer "F.Cu")
 		(net "VBUS_B_IN")
 		(uuid "9257ecbe-5903-42da-9140-0e90d948a8ae")
+	)
+	(segment
+		(start 59.517767 153.25)
+		(end 60.25 152.517767)
+		(width 0.5)
+		(layer "F.Cu")
+		(net "VBUS_B_IN")
+		(uuid "951417c2-d5c5-41bb-b77c-4bdfb6674136")
 	)
 	(segment
 		(start 41 138.775)
