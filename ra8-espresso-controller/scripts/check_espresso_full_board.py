@@ -14,9 +14,12 @@ Verifies:
 from __future__ import annotations
 
 import argparse
+import csv
 import json
+import re
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 SCRIPTS_DIR = Path(__file__).resolve().parent
@@ -83,6 +86,199 @@ def check_no_matlab(root: Path) -> list[str]:
     return errors
 
 
+def _norm_net(net: str) -> str:
+    n = net.strip().split("/")[-1]
+    if n.startswith("unconnected-"):
+        return "NC"
+    return n
+
+
+def _parse_ui_connector_nets(net_path: Path, ref: str) -> dict[str, str]:
+    txt = net_path.read_text(encoding="utf-8")
+    mapping: dict[str, str] = {}
+    for m in re.finditer(r'\(net\s+\(code\s+"[^"]+"\)\s+\(name\s+"([^"]+)"\)(.*?)\n\s*\)\s*(?=\(net|\))', txt, re.S):
+        net_name = _norm_net(m.group(1))
+        for nm in re.finditer(rf'\(node\s+\(ref\s+"{re.escape(ref)}"\)\s+\(pin\s+"([^"]+)"\)', m.group(2)):
+            mapping[nm.group(1)] = net_name
+    return mapping
+
+
+def _parse_hv_connector_nets(xml_path: Path, ref: str) -> dict[str, str]:
+    root = ET.parse(xml_path).getroot()
+    mapping: dict[str, str] = {}
+    for net in root.findall("./nets/net"):
+        net_name = _norm_net(net.attrib.get("name", ""))
+        for node in net.findall("node"):
+            if node.attrib.get("ref") == ref:
+                mapping[node.attrib.get("pin", "")] = net_name
+    return mapping
+
+
+def check_cross_board_harness(espresso_root: Path = ESPRESSO_ROOT) -> list[str]:
+    """Verify 34/34 pin-for-pin net parity between UI J5 and HV J209."""
+    ui_net = espresso_root / "ui" / "exports" / "espresso_ui_netlist.net"
+    hv_xml = espresso_root / "hv" / "exports" / "espresso_hv_netlist.xml"
+    if not ui_net.is_file() or not hv_xml.is_file():
+        return [f"Missing netlist(s) for cross-board harness parity: {ui_net.name}, {hv_xml.name}"]
+    ui_pins = _parse_ui_connector_nets(ui_net, "J5")
+    hv_pins = _parse_hv_connector_nets(hv_xml, "J209")
+    errors: list[str] = []
+    if len(ui_pins) != 34 or len(hv_pins) != 34:
+        errors.append(f"Expected 34 pins on J5 ({len(ui_pins)}) and J209 ({len(hv_pins)})")
+    for p in range(1, 35):
+        ps = str(p)
+        un, hn = ui_pins.get(ps, "MISSING"), hv_pins.get(ps, "MISSING")
+        if p == 34:  # SHIELD_DRAIN: open on UI, tied to GND at HV end only
+            if un != "NC" or hn != "GND":
+                errors.append(f"Harness pin 34 SHIELD_DRAIN expected UI=NC/HV=GND, got UI={un}/HV={hn}")
+            continue
+        if un != hn:
+            errors.append(f"Harness pin {ps} mismatch: UI J5={un!r} vs HV J209={hn!r}")
+    return errors
+
+
+def check_ic_pin_counts_and_footprints(espresso_root: Path = ESPRESSO_ROOT) -> list[str]:
+    """Verify real IC pin counts, single-package U1, and critical footprints."""
+    errors: list[str] = []
+    ui_net = espresso_root / "ui" / "exports" / "espresso_ui_netlist.net"
+    hv_xml = espresso_root / "hv" / "exports" / "espresso_hv_netlist.xml"
+    if ui_net.is_file():
+        ui_txt = ui_net.read_text(encoding="utf-8")
+        # Single U1 check (no U301/U302!)
+        for bad_ref in ('"U301"', '"U302"'):
+            if f'(comp (ref {bad_ref})' in ui_txt:
+                errors.append(f"Duplicate MCU package {bad_ref} found in UI netlist")
+        if "BGA289C65P17X17_1200X1200X138" not in ui_txt:
+            errors.append("UI U1 missing 12x12mm 0.65mm BGA289C65P17X17_1200X1200X138 footprint")
+        for ref, exp_pins, fp_sub in (
+            ("U2", 29, "XCVR_ESP32-C6-WROOM-1-N8"),
+            ("U10", 25, "VQFN-24-1EP_4x4mm"),
+            ("J1", 51, "Molex_54132-5033"),
+            ("J5", 34, "Molex_8783234xx_2x17"),
+        ):
+            pins = _parse_ui_connector_nets(ui_net, ref)
+            if len(pins) != exp_pins:
+                errors.append(f"UI {ref} pin count {len(pins)} != expected {exp_pins}")
+            if fp_sub not in ui_txt:
+                errors.append(f"UI {ref} missing footprint {fp_sub!r}")
+    if hv_xml.is_file():
+        root = ET.parse(hv_xml).getroot()
+        fp_by_ref = {c.attrib.get("ref", ""): (c.findtext("footprint") or "") for c in root.findall("./components/comp")}
+        for ref, exp_pins, fp_sub in (
+            ("U204", 21, "TQFN-20-1EP_5x5mm"),
+            ("U200", 4, "DIP-6_W10.16mm"),
+            ("U201", 4, "DIP-6_W10.16mm"),
+            ("U202", 4, "DIP-6_W10.16mm"),
+            ("PS200", 4, "RECOM_RAC15-05SK"),
+            ("J209", 34, "Molex_8783234xx_2x17"),
+        ):
+            pins = _parse_hv_connector_nets(hv_xml, ref)
+            if len(pins) != exp_pins:
+                errors.append(f"HV {ref} pin count {len(pins)} != expected {exp_pins}")
+            if fp_sub not in fp_by_ref.get(ref, ""):
+                errors.append(f"HV {ref} footprint {fp_by_ref.get(ref)!r} missing {fp_sub!r}")
+    return errors
+
+
+def check_mechanical_gate(espresso_root: Path = ESPRESSO_ROOT) -> list[str]:
+    """Verify mechanical CAD STEP audit PASS, cabinet height < 457.2 mm, and UL 94 V-0 1591DBK."""
+    errors: list[str] = []
+    mech = espresso_root / "mechanical"
+    audit_path = mech / "exports" / "step_audit_report.json"
+    metrics_path = mech / "exports" / "build_metrics.json"
+    bom_path = mech / "mechanical_bom.csv"
+    if not audit_path.is_file() or not metrics_path.is_file():
+        return ["Missing mechanical step_audit_report.json or build_metrics.json"]
+    audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    if audit.get("all_passed") is not True:
+        errors.append("mechanical step_audit_report.json all_passed != true")
+    metrics = json.loads(metrics_path.read_text(encoding="utf-8"))
+    h_mm = float(metrics.get("total_installed_height_mm", 999.0))
+    if h_mm >= 457.2:
+        errors.append(f"Mechanical total installed height {h_mm} mm >= 457.2 mm US cabinet limit")
+    if bom_path.is_file():
+        bom_txt = bom_path.read_text(encoding="utf-8")
+        if "1591DBK" not in bom_txt:
+            errors.append("mechanical_bom.csv missing UL 94 V-0 Hammond 1591DBK")
+        if "1591XXCSBK" in bom_txt:
+            errors.append("mechanical_bom.csv still references banned UL 94 HB 1591XXCSBK")
+    return errors
+
+
+def _find_footprint_mod(fp_str: str, espresso_root: Path) -> Path | None:
+    if ":" not in fp_str:
+        return None
+    lib, name = fp_str.split(":", 1)
+    bases = (
+        Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints"),
+        Path(r"C:\Users\sikar\AppData\Local\Programs\KiCad\10.0\share\kicad\footprints"),
+        Path("/usr/share/kicad/footprints"),
+        espresso_root.parent / "libs" / "footprints",
+        espresso_root / "hv" / "local_lib",
+        espresso_root / "ui" / "local_lib",
+    )
+    for base in bases:
+        candidate = base / f"{lib}.pretty" / f"{name}.kicad_mod"
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def check_symbol_to_footprint_pads(espresso_root: Path = ESPRESSO_ROOT) -> list[str]:
+    """Verify every on-board symbol pin matches a real pad in its assigned .kicad_mod footprint."""
+    errors: list[str] = []
+    boards: list[tuple[str, bool, Path]] = [
+        ("UI", False, espresso_root / "ui" / "exports" / "espresso_ui_netlist.net"),
+        ("HV", True, espresso_root / "hv" / "exports" / "espresso_hv_netlist.xml"),
+    ]
+    kicad_fps_available = any(
+        p.is_dir()
+        for p in (
+            Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints"),
+            Path(r"C:\Users\sikar\AppData\Local\Programs\KiCad\10.0\share\kicad\footprints"),
+            Path("/usr/share/kicad/footprints"),
+        )
+    )
+    for label, is_xml, net_path in boards:
+        if not net_path.is_file():
+            continue
+        fps: dict[str, str] = {}
+        pins: dict[str, set[str]] = {}
+        if not is_xml:
+            txt = net_path.read_text(encoding="utf-8")
+            for m in re.finditer(r'\(comp\s+\(ref\s+"([^"]+)"\).*?\(footprint\s+"([^"]+)"\)', txt, re.S):
+                fps[m.group(1)] = m.group(2)
+            for m in re.finditer(r'\(node\s+\(ref\s+"([^"]+)"\)\s+\(pin\s+"([^"]+)"\)', txt):
+                pins.setdefault(m.group(1), set()).add(m.group(2))
+        else:
+            root = ET.parse(net_path).getroot()
+            for comp in root.findall("./components/comp"):
+                fp_el = comp.find("footprint")
+                if fp_el is not None and fp_el.text:
+                    fps[comp.attrib.get("ref", "")] = fp_el.text
+            for node in root.findall("./nets/net/node"):
+                pins.setdefault(node.attrib.get("ref", ""), set()).add(node.attrib.get("pin", ""))
+
+        for ref, fp in sorted(fps.items()):
+            if "OffBoard" in fp:
+                continue
+            mod = _find_footprint_mod(fp, espresso_root)
+            if mod is None:
+                if kicad_fps_available or fp.startswith(("Processors:", "Peripherals:", "Espresso_HV:")):
+                    errors.append(f"{label} {ref} missing footprint file for {fp!r}")
+                continue
+            mod_txt = mod.read_text(encoding="utf-8", errors="ignore")
+            pads = set(re.findall(r'\(pad\s+"?([^\s"]+)"?', mod_txt))
+            if not pads:
+                continue  # Mechanical / off-board marker footprint with 0 copper pads
+            missing = sorted(pins.get(ref, set()) - pads)
+            if missing:
+                errors.append(
+                    f"{label} {ref} ({fp}) symbol pins missing from footprint pads: {missing}"
+                )
+    return errors
+
+
 def run_full_board(
     specs_dir: Path = DEFAULT_SPECS,
     sim_results: Path = DEFAULT_SIM_RESULTS,
@@ -93,6 +289,10 @@ def run_full_board(
     errors.extend(run_safety_gate(specs_dir))
     errors.extend(check_sim_results(sim_results))
     errors.extend(check_no_matlab(espresso_root))
+    errors.extend(check_cross_board_harness(espresso_root))
+    errors.extend(check_ic_pin_counts_and_footprints(espresso_root))
+    errors.extend(check_symbol_to_footprint_pads(espresso_root))
+    errors.extend(check_mechanical_gate(espresso_root))
     return errors
 
 

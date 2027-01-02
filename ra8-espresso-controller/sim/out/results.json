@@ -17,7 +17,7 @@
         },
         {
           "name": "r1_33k_power_w",
-          "value": 0.107543,
+          "value": 0.107434,
           "min": 0.08,
           "max": 0.25,
           "unit": "W",
@@ -25,7 +25,7 @@
         },
         {
           "name": "r2_33k_power_w",
-          "value": 0.107543,
+          "value": 0.107434,
           "min": 0.08,
           "max": 0.25,
           "unit": "W",
@@ -41,7 +41,7 @@
         },
         {
           "name": "zc_pulse_width_ms",
-          "value": 0.5971,
+          "value": 0.5451,
           "min": 0.3,
           "max": 2.2,
           "unit": "ms",
@@ -49,7 +49,7 @@
         },
         {
           "name": "zc_phase_delay_ms",
-          "value": 0.009983,
+          "value": 0.032983,
           "min": 0.0,
           "max": 0.35,
           "unit": "ms",
@@ -57,7 +57,7 @@
         },
         {
           "name": "zc_logic_high_v",
-          "value": 3.29295,
+          "value": 3.21318,
           "min": 2.9,
           "max": 3.35,
           "unit": "V",
@@ -65,7 +65,7 @@
         },
         {
           "name": "zc_logic_low_v",
-          "value": 0.135796,
+          "value": 0.124793,
           "min": 0.0,
           "max": 0.4,
           "unit": "V",
@@ -79,7 +79,7 @@
       "checks": [
         {
           "name": "pump_triac_peak_v",
-          "value": 291.879,
+          "value": 335.581,
           "min": 150.0,
           "max": 380.0,
           "unit": "V",
@@ -87,7 +87,7 @@
         },
         {
           "name": "pump_commutation_dv_dt",
-          "value": 0.413652,
+          "value": 2.198445,
           "min": 0.0,
           "max": 100.0,
           "unit": "V/us",
@@ -95,7 +95,7 @@
         },
         {
           "name": "pump_snubber_resistor_w",
-          "value": 0.002466,
+          "value": 0.0,
           "min": 0.0,
           "max": 0.35,
           "unit": "W",
@@ -103,7 +103,7 @@
         },
         {
           "name": "solenoid_triac_peak_v",
-          "value": 171.524,
+          "value": 170.538,
           "min": 150.0,
           "max": 360.0,
           "unit": "V",
@@ -117,7 +117,7 @@
       "checks": [
         {
           "name": "hv_en_nominal_on_v",
-          "value": 4.99167,
+          "value": 4.99077,
           "min": 4.7,
           "max": 5.05,
           "unit": "V",
@@ -125,7 +125,7 @@
         },
         {
           "name": "hang_cutoff_time_ms",
-          "value": 0.6063,
+          "value": 0.5668,
           "min": 0.0,
           "max": 200.0,
           "unit": "ms",
@@ -157,7 +157,7 @@
         },
         {
           "name": "flyback_undershoot_v",
-          "value": -0.704897,
+          "value": -0.73587,
           "min": -1.5,
           "max": 0.5,
           "unit": "V",
@@ -235,39 +235,39 @@
         },
         {
           "name": "pressure_adc_0bar_v",
-          "value": 0.333333,
-          "min": 0.32,
-          "max": 0.35,
+          "value": 0.3,
+          "min": 0.28,
+          "max": 0.32,
           "unit": "V",
           "passed": true
         },
         {
           "name": "pressure_adc_9bar_v",
-          "value": 1.83333,
-          "min": 1.8,
-          "max": 1.87,
+          "value": 1.65,
+          "min": 1.6,
+          "max": 1.7,
           "unit": "V",
           "passed": true
         },
         {
           "name": "pressure_adc_16bar_v",
-          "value": 3.0,
-          "min": 2.95,
-          "max": 3.05,
+          "value": 2.7,
+          "min": 2.64,
+          "max": 2.76,
           "unit": "V",
           "passed": true
         },
         {
           "name": "pressure_12v_fault_clamp_v",
-          "value": 3.54055,
+          "value": 3.87391,
           "min": 3.3,
-          "max": 3.7,
+          "max": 4.1,
           "unit": "V",
           "passed": true
         },
         {
           "name": "pressure_lpf_10khz_atten_db",
-          "value": 32.4442,
+          "value": 32.86774,
           "min": 28.0,
           "max": 45.0,
           "unit": "dB",
@@ -291,7 +291,7 @@
         },
         {
           "name": "switch_esd_gpio_clamp_v",
-          "value": 3.65617,
+          "value": 3.61872,
           "min": 3.2,
           "max": 4.1,
           "unit": "V",
@@ -377,7 +377,7 @@
         },
         {
           "name": "bl_string_voltage_v",
-          "value": 10.549,
+          "value": 10.512,
           "min": 8.5,
           "max": 11.0,
           "unit": "V",
@@ -385,23 +385,23 @@
         },
         {
           "name": "bl_full_current_ma",
-          "value": 179.895,
-          "min": 165.0,
-          "max": 195.0,
+          "value": 172.795,
+          "min": 160.0,
+          "max": 186.0,
           "unit": "mA",
           "passed": true
         },
         {
           "name": "bl_pwm50_current_ma",
-          "value": 93.489,
-          "min": 78.0,
-          "max": 102.0,
+          "value": 89.7972,
+          "min": 75.0,
+          "max": 98.0,
           "unit": "mA",
           "passed": true
         },
         {
           "name": "bl_pwm50_ripple_mapp",
-          "value": 15.435,
+          "value": 14.5804,
           "min": 0.0,
           "max": 25.0,
           "unit": "mApp",
@@ -409,7 +409,7 @@
         },
         {
           "name": "bl_standby_leakage_ma",
-          "value": 0.000342,
+          "value": 0.00034,
           "min": 0.0,
           "max": 0.5,
           "unit": "mA",

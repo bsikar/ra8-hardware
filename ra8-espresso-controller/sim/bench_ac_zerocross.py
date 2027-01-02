@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Brighton Sikarskie
-"""ngspice bench 1: H11AA1 120 V / 60 Hz zero-cross detector (RA8FW-2088).
+"""ngspice bench 1: H11AA1TVM 120 V / 60 Hz zero-cross detector (20% min CTR + 33k PU, Rev 2.0).
 
 Verifies:
 - 2x 33 kOhm 1 W flameproof dropper resistor RMS power dissipation (< 0.25 W each)
@@ -31,9 +31,10 @@ D_LED2 led_b led_a D_H11_LED
 .model D_H11_LED D(IS=1e-12 N=1.8 RS=12)
 
 V_3V3 v33 0 DC 3.3
-R_PU v33 zc_out 10k
+R_PU v33 zc_out 33k
 C_FILT zc_out 0 1n IC=3.3
-B_PHOTO zc_out 0 I = min(0.60 * abs(V(ac_l, led_a) / 33000.0),
+* Worst-case H11AA1TVM minimum CTR = 20%
+B_PHOTO zc_out 0 I = min(0.20 * abs(V(ac_l, led_a) / 33000.0),
 + max(0.0, V(zc_out) - 0.12) / 50.0)
 
 B_PR1 pr1 0 V = (V(ac_l, led_a) * V(ac_l, led_a)) / 33000.0

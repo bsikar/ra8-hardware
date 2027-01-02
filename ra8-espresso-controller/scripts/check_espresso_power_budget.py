@@ -59,7 +59,7 @@ def _check_rails_and_modes(data: dict[str, object], derated_w: float, errors: li
     gated_text = " ".join(hv_en.get("gated_loads", [])).lower()
     errors.extend(
         f"HV_EN must gate {must_gate!r}"
-        for must_gate in ("relay", "moc3052m", "moc3063m", "bldc")
+        for must_gate in ("relay", "moc3052tvm", "moc3063tvm", "bldc")
         if must_gate not in gated_text
     )
 

@@ -7,6 +7,16 @@
       }
     }
   },
+  "erc": {
+    "erc_exclusions": [],
+    "meta": {
+      "version": 0
+    },
+    "rule_severities": {
+      "single_global_label": "error",
+      "four_way_junction": "warning"
+    }
+  },
   "meta": {
     "filename": "espresso_hv.kicad_pro",
     "version": 3
@@ -41,11 +51,43 @@
     "netclass_patterns": [
       {
         "netclass": "HV_MAINS_AC",
-        "pattern": "AC_*"
+        "pattern": "*AC_LINE*"
+      },
+      {
+        "netclass": "HV_MAINS_AC",
+        "pattern": "*AC_NEUTRAL*"
+      },
+      {
+        "netclass": "HV_MAINS_AC",
+        "pattern": "*AC_HEATER*"
+      },
+      {
+        "netclass": "HV_MAINS_AC",
+        "pattern": "*AC_PUMP*"
+      },
+      {
+        "netclass": "HV_MAINS_AC",
+        "pattern": "*AC_SOL*"
+      },
+      {
+        "netclass": "HV_MAINS_AC",
+        "pattern": "*ZC_LED*"
+      },
+      {
+        "netclass": "HV_MAINS_AC",
+        "pattern": "*TRIAC_PUMP_*"
+      },
+      {
+        "netclass": "HV_MAINS_AC",
+        "pattern": "*TRIAC_SOL_*"
+      },
+      {
+        "netclass": "HV_MAINS_AC",
+        "pattern": "*SNUB_*"
       },
       {
         "netclass": "SELV_5V",
-        "pattern": "+5V0_*"
+        "pattern": "*+5V0_*"
       }
     ]
   },

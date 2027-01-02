@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "issue": "RA8FW-2088",
   "stage": "phase0_locked_spec",
-  "updated_date": "2026-12-29",
+  "updated_date": "2027-01-01",
   "purchasing_authorized": false,
   "target_machine": {
     "model": "Gaggia Classic E24 (SIN035R)",
@@ -27,20 +27,19 @@
       "current_rms_a": 0.34,
       "inductive_power_factor": 0.65,
       "internal_diode": "1N4007 half-wave",
-      "switching_device": "BTA16-600BW + MOC3052M (600V) + 47R/100nF X2 snubber + V150LA20AP MOV",
+      "switching_device": "BTA16-600BW + MOC3052TVM (600V, >=10mm creepage) + 47R/100nF X2 snubber + load-side V150LA20AP MOV",
       "modulation": "full_cycle_bresenham_psm"
     },
     "three_way_solenoid": {
       "power_w": 13.5,
       "current_rms_a": 0.11,
       "inductive_power_factor": 0.6,
-      "switching_device": "BTA08-600BW + MOC3063M (600V) + 47R/100nF X2 snubber",
+      "switching_device": "BTA08-600SW (10mA I_GT) + MOC3063TVM (600V, >=10mm creepage) + 47R/100nF X2 snubber + load-side V150LA20AP MOV",
       "modulation": "on_off_brew_valve"
     }
   },
   "selv_psu": {
     "primary_part": "RECOM RAC15-05SK",
-    "alternate_part": "Mornsun LD15-23B05R2",
     "safety_standard": "IEC 60335-1 / EN 62368-1",
     "isolation_kvac": 4.0,
     "nominal_v": 5.0,
@@ -50,7 +49,8 @@
     "derated_continuous_power_w": 7.5,
     "no_load_standby_loss_w": 0.1,
     "efficiency_typical": 0.83,
-    "efficiency_light_load": 0.62
+    "efficiency_light_load": 0.62,
+    "notes": "Mornsun LD15-23B05R2 is NOT pin-compatible with RAC15-05SK (pin 3 skipped); PCB footprint locked to RAC15-05SK."
   },
   "rails": {
     "+5V0_SELV": {
@@ -63,7 +63,7 @@
     },
     "+5V0_HV_EN": {
       "source": "+5V0_SELV",
-      "regulator": "TPS3823-33DBVR + Si2305CDS P-MOSFET load switch + 10k pull-downs",
+      "regulator": "TPS3823-33DBVR + SN74LVC1G74DCUR hardware fault latch + Si2305CDS P-MOSFET load switch + 10k pull-downs",
       "nominal_v": 5.0,
       "min_v": 4.7,
       "max_v": 5.25,
@@ -72,8 +72,8 @@
       "gated_loads": [
         "16A safety relay coil (Omron G2RL-1A-E DC5, ~80 mA)",
         "BOILER_SSR_CTRL input (~15 mA)",
-        "MOC3052M pump optotriac LED (~12 mA)",
-        "MOC3063M solenoid optotriac LED (~12 mA)",
+        "MOC3052TVM pump optotriac LED (~12 mA)",
+        "MOC3063TVM solenoid optotriac LED (~12 mA)",
         "Optional 24V BLDC PWM enable opto-isolator (~10 mA)"
       ]
     },
@@ -105,10 +105,10 @@
       "vgh_minus_vgl_v": 24.0,
       "vgh_minus_vgl_abs_max_v": 35.0,
       "backlight_v": 9.6,
-      "backlight_max_ma": 180.0,
-      "backlight_max_w": 1.73,
+      "backlight_max_ma": 173.0,
+      "backlight_max_w": 1.66,
       "efficiency": 0.85,
-      "notes": "7.0-inch 1024x600 ER-TFT070-6 EK-RA8D2 parallel TFT bias (AVDD 9.6V, VGH 18V, VGL -6V) + CC LED backlight; disabled in Standby"
+      "notes": "7.0-inch 1024x600 ER-TFT070-6 parallel TFT bias (AVDD 9.6V, VGH 18V, VGL -6V) + CC LED backlight (R38=1.18R -> 172.9 mA nom); disabled in Standby"
     }
   },
   "operating_modes": {

@@ -13,7 +13,10 @@
     "meta": {
       "version": 0
     },
-    "rule_severities": {}
+    "rule_severities": {
+      "single_global_label": "error",
+      "four_way_junction": "warning"
+    }
   },
   "libraries": {
     "pinned_footprint_libs": [],
@@ -26,7 +29,46 @@
   "net_settings": {
     "classes": [
       {
-        "name": "Default"
+        "name": "Default",
+        "clearance": 0.15,
+        "track_width": 0.15,
+        "via_diameter": 0.45,
+        "via_drill": 0.2
+      },
+      {
+        "name": "SELV_5V",
+        "clearance": 0.2,
+        "track_width": 0.5,
+        "via_diameter": 0.6,
+        "via_drill": 0.3
+      },
+      {
+        "name": "LCD_BIAS_HV",
+        "clearance": 0.25,
+        "track_width": 0.3,
+        "via_diameter": 0.5,
+        "via_drill": 0.25
+      }
+    ],
+    "meta": {
+      "version": 4
+    },
+    "netclass_patterns": [
+      {
+        "netclass": "SELV_5V",
+        "pattern": "*+5V0_*"
+      },
+      {
+        "netclass": "LCD_BIAS_HV",
+        "pattern": "*VGH_*"
+      },
+      {
+        "netclass": "LCD_BIAS_HV",
+        "pattern": "*VGL_*"
+      },
+      {
+        "netclass": "LCD_BIAS_HV",
+        "pattern": "*LED_A*"
       }
     ]
   },

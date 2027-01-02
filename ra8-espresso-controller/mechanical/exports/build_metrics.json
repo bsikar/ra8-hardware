@@ -2,112 +2,192 @@
   "e24_deck_height_mm": 380.0,
   "us_cabinet_clearance_mm": 457.2,
   "display_tilt_deg": 45.0,
+  "housing_depth_mm": 38.0,
+  "hv_enclosure": "Hammond 1591DBK (UL 94 V-0, 150.0 x 80.0 x 50.0 mm ext)",
+  "hv_pcb_mm": [
+    130.0,
+    68.0
+  ],
+  "ssr_hole_pitch_mm": 47.6,
+  "ssr_pilot_bore_mm": 3.3,
   "peak_above_deck_mm": 63.64,
   "total_installed_height_mm": 443.64,
   "cabinet_margin_mm": 13.56,
   "parts": {
-    "display_housing": {
-      "volume_mm3": 122171.11,
+    "display_front_bezel": {
+      "volume_mm3": 65436.18,
       "bbox_mm": {
         "x": [
-          -88.3,
-          88.3
+          -94.0,
+          94.0
         ],
         "y": [
-          -58.64,
-          39.29
+          -72.64,
+          15.39
         ],
         "z": [
-          -34.29,
+          -24.39,
           63.64
         ]
       },
       "size_mm": [
-        176.6,
-        97.93,
-        97.93
+        188.0,
+        88.03,
+        88.03
       ],
-      "step_bytes": 415980,
-      "stl_bytes": 894584
+      "step_bytes": 199963,
+      "stl_bytes": 258884
     },
-    "rear_rf_cap": {
-      "volume_mm3": 3704.09,
+    "display_rear_cover": {
+      "volume_mm3": 109401.07,
       "bbox_mm": {
         "x": [
-          -6.0,
-          50.0
+          -94.0,
+          94.0
         ],
         "y": [
-          5.28,
-          26.85
+          -63.84,
+          31.65
         ],
         "z": [
-          10.68,
-          32.25
+          -40.65,
+          54.84
         ]
       },
       "size_mm": [
-        56.0,
+        188.0,
+        95.49,
+        95.49
+      ],
+      "step_bytes": 609550,
+      "stl_bytes": 1321084
+    },
+    "rear_rf_cap": {
+      "volume_mm3": 3737.69,
+      "bbox_mm": {
+        "x": [
+          -3.0,
+          55.0
+        ],
+        "y": [
+          0.83,
+          22.39
+        ],
+        "z": [
+          6.08,
+          27.65
+        ]
+      },
+      "size_mm": [
+        58.0,
         21.57,
         21.57
       ],
-      "step_bytes": 88994,
-      "stl_bytes": 104184
+      "step_bytes": 71421,
+      "stl_bytes": 103484
     },
     "funnel_mount": {
-      "volume_mm3": 85632.37,
+      "volume_mm3": 73700.11,
       "bbox_mm": {
         "x": [
-          -98.0,
-          98.0
+          -102.0,
+          102.0
         ],
         "y": [
-          -8.0,
-          72.0
+          0.5,
+          76.0
+        ],
+        "z": [
+          -0.0,
+          30.76
+        ]
+      },
+      "size_mm": [
+        204.0,
+        75.5,
+        30.76
+      ],
+      "step_bytes": 233194,
+      "stl_bytes": 423384
+    },
+    "funnel_collar": {
+      "volume_mm3": 36953.38,
+      "bbox_mm": {
+        "x": [
+          -90.0,
+          90.0
+        ],
+        "y": [
+          -3.8,
+          66.0
         ],
         "z": [
           -9.0,
-          25.4
+          0.0
         ]
       },
       "size_mm": [
-        196.0,
-        80.0,
-        34.4
+        180.0,
+        69.8,
+        9.0
       ],
-      "step_bytes": 266646,
-      "stl_bytes": 242084
+      "step_bytes": 186954,
+      "stl_bytes": 246284
     },
-    "assembly2_hv_bracket": {
-      "volume_mm3": 70588.94,
+    "trough_lid": {
+      "volume_mm3": 3921.21,
       "bbox_mm": {
         "x": [
-          -84.0,
-          84.0
+          -97.0,
+          -75.0
         ],
         "y": [
-          -48.0,
-          48.0
+          14.5,
+          74.0
+        ],
+        "z": [
+          16.5,
+          19.5
+        ]
+      },
+      "size_mm": [
+        22.0,
+        59.5,
+        3.0
+      ],
+      "step_bytes": 34224,
+      "stl_bytes": 26284
+    },
+    "assembly2_hv_bracket": {
+      "volume_mm3": 80066.2,
+      "bbox_mm": {
+        "x": [
+          -103.9,
+          100.9
+        ],
+        "y": [
+          -43.9,
+          43.9
         ],
         "z": [
           0.0,
-          27.5
+          25.5
         ]
       },
       "size_mm": [
-        168.0,
-        96.0,
-        27.5
+        204.8,
+        87.8,
+        25.5
       ],
-      "step_bytes": 236044,
-      "stl_bytes": 425284
+      "step_bytes": 365478,
+      "stl_bytes": 291484
     },
     "assembly3_ssr_spreader": {
-      "volume_mm3": 38624.81,
+      "volume_mm3": 41438.7,
       "bbox_mm": {
         "x": [
-          -46.0,
-          46.0
+          -49.0,
+          49.0
         ],
         "y": [
           -35.0,
@@ -119,36 +199,36 @@
         ]
       },
       "size_mm": [
-        92.0,
+        98.0,
         70.0,
         6.5
       ],
-      "step_bytes": 179108,
+      "step_bytes": 179033,
       "stl_bytes": 258684
     },
     "assembly1_display_head": {
-      "volume_mm3": 211507.57,
+      "volume_mm3": 293149.63,
       "bbox_mm": {
         "x": [
-          -98.0,
-          98.0
+          -102.0,
+          102.0
         ],
         "y": [
-          -58.64,
-          72.0
+          -72.64,
+          76.0
         ],
         "z": [
-          -34.29,
+          -40.65,
           63.64
         ]
       },
       "size_mm": [
-        196.0,
-        130.64,
-        97.93
+        204.0,
+        148.64,
+        104.3
       ],
-      "step_bytes": 787021,
-      "stl_bytes": 1240684
+      "step_bytes": 1375463,
+      "stl_bytes": 2378984
     }
   }
 }

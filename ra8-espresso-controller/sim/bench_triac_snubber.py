@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 Brighton Sikarskie
-"""ngspice bench 2: BTA16-600BW + MOC3052M + RC snubber + MOV on inductive loads (RA8FW-2088).
+"""ngspice bench 2: BTA16-600BW + MOC3052TVM + RC snubber + MOV on inductive loads (RA8FW-2088).
 
 Verifies:
-- Inductive commutation transient on ULKA EX5 41 W pump (BTA16-600BW + 600 V MOC3052M)
-- Inductive commutation transient on 3-way solenoid (BTA08-600BW + 600 V MOC3063M)
-- RC snubber (47 Ohm 1 W + 100 nF X2) + V150LA20AP MOV (V_1mA=240 V, V_c<=395 V) clamp
+- Inductive commutation transient on ULKA EX5 41 W pump (BTA16-600BW + 600 V MOC3052TVM)
+- Inductive commutation transient on 3-way solenoid (BTA08-600SW + 600 V MOC3063TVM)
+- RC snubber (47 Ohm 1 W + 100 nF X2) + load-side V150LA20AP MOV (V_1mA=240 V, V_c<=395 V) clamp
   peak off-state voltage safely below 600 V V_DRM and commutation dV/dt well below 500 V/us
 - Snubber resistor dissipation stays safely under 1 W rating
 """
@@ -20,56 +20,60 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from spice_harness import OUT_DIR, find_ngspice, require_range, run_ngspice
 
-_PUMP_NETLIST = """* Bench 2A: BTA16-600BW + MOC3052M + 47R/100nF X2 + V150LA20AP on ULKA EX5
+_PUMP_NETLIST = """* Bench 2A: BTA16-600BW + MOC3052TVM + 47R/100nF X2 + Load-Side V150LA20AP on ULKA EX5 (w/ 1N4007)
 .option reltol=1e-3 abstol=1e-9 vntol=1e-4
 
 V_AC ac_l 0 SIN(0 169.7056 60)
-R_PUMP ac_l p_mid 180
-L_PUMP p_mid triac_mt2 0.85
+D_ULKA ac_l p_d 1N4007_M
+.model 1N4007_M D(IS=7e-9 N=1.9 RS=0.05)
+R_PUMP p_d p_mid 180
+L_PUMP p_mid triac_mt2 0.35
 
-* Commutate off near inductive current zero (phase lag ~60 deg -> t ~ 11.1 ms)
-V_GATE gate_ctrl 0 PWL(0 5 11.1m 5 11.105m 0 35m 0)
+* Commutate off near positive half-cycle inductive current decay (t ~ 9.2 ms)
+V_GATE gate_ctrl 0 PWL(0 5 9.2m 5 9.205m 0 35m 0)
 S_TRIAC triac_mt2 0 gate_ctrl 0 SW_BTA16
 .model SW_BTA16 SW(Vt=2.5 Vh=0.2 Ron=0.4 Roff=10Meg)
 
 R_SNUB triac_mt2 snub_mid 47
 C_SNUB snub_mid 0 100n IC=0
-* Littelfuse V150LA20AP ZnO MOV (V_1mA = 240 V, steep clamping alpha = 18)
-B_MOV triac_mt2 0 I = 1e-3 * sgn(V(triac_mt2)) * pwr(min(abs(V(triac_mt2)) / 240.0, 2.0), 18)
+* Load-side Littelfuse V150LA20AP MOV (RV201 across pump output <-> Neutral, NOT across triac!)
+B_MOV p_d 0 I = 1e-3 * sgn(V(p_d)) * pwr(min(abs(V(p_d)) / 240.0, 2.0), 18)
 B_PSNUB psnub 0 V = (V(triac_mt2, snub_mid) * V(triac_mt2, snub_mid)) / 47.0
 
 .control
 tran 2u 33.333m 0 2u uic
-meas tran v_triac_max max v(triac_mt2) from=11.0m to=33.333m
-meas tran v_triac_min min v(triac_mt2) from=11.0m to=33.333m
+meas tran v_triac_max max v(triac_mt2) from=9.0m to=33.333m
+meas tran v_triac_min min v(triac_mt2) from=9.0m to=33.333m
 meas tran p_snub_avg avg v(psnub) from=16.6667m to=33.333m
-meas tran v_t1 find v(triac_mt2) at=11.105m
-meas tran v_t2 find v(triac_mt2) at=11.125m
+meas tran v_t1 find v(triac_mt2) at=9.205m
+meas tran v_t2 find v(triac_mt2) at=9.225m
 quit
 .endc
 .end
 """
 
-_SOLENOID_NETLIST = """* Bench 2B: BTA08-600BW + MOC3063M + 47R/100nF X2 + MOV on 3-Way Solenoid
+_SOLENOID_NETLIST = """* Bench 2B: BTA08-600SW (10mA I_GT) + MOC3063TVM + 47R/100nF X2 + Load-Side MOV on 3-Way Solenoid
 .option reltol=1e-3 abstol=1e-9 vntol=1e-4
 
 V_AC ac_l 0 SIN(0 169.7056 60)
-R_SOL ac_l s_mid 950
-L_SOL s_mid triac_mt2 0.60
-
-* Commutate off near inductive current zero (phase lag ~13 deg -> t ~ 8.95 ms)
+* Triac between ac_l (MT2) and sol_out (MT1), matching PCB Q201; load & RV202 from sol_out -> Neutral (0)
 V_GATE gate_ctrl 0 PWL(0 5 8.95m 5 8.955m 0 35m 0)
-S_TRIAC triac_mt2 0 gate_ctrl 0 SW_BTA08
+S_TRIAC ac_l sol_out gate_ctrl 0 SW_BTA08
 .model SW_BTA08 SW(Vt=2.5 Vh=0.2 Ron=0.6 Roff=10Meg)
 
-R_SNUB triac_mt2 snub_mid 47
-C_SNUB snub_mid 0 100n IC=0
-B_MOV triac_mt2 0 I = 1e-3 * sgn(V(triac_mt2)) * pwr(min(abs(V(triac_mt2)) / 240.0, 2.0), 18)
+R_SOL sol_out s_mid 950
+L_SOL s_mid 0 0.40
+
+R_SNUB ac_l snub_mid 47
+C_SNUB snub_mid sol_out 100n IC=0
+* Load-side Littelfuse V150LA20AP MOV (RV202 across AC_SOL_OUT <-> AC_NEUTRAL!)
+B_MOV sol_out 0 I = 1e-3 * sgn(V(sol_out)) * pwr(min(abs(V(sol_out)) / 240.0, 2.0), 18)
+B_VTRIAC v_sol_triac 0 V = V(ac_l, sol_out)
 
 .control
 tran 2u 33.333m 0 2u uic
-meas tran v_sol_max max v(triac_mt2) from=8.9m to=33.333m
-meas tran v_sol_min min v(triac_mt2) from=8.9m to=33.333m
+meas tran v_sol_max max v(v_sol_triac) from=8.9m to=33.333m
+meas tran v_sol_min min v(v_sol_triac) from=8.9m to=33.333m
 quit
 .endc
 .end

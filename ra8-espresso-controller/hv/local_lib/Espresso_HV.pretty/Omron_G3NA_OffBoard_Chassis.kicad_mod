@@ -1,0 +1,11 @@
+(footprint "Omron_G3NA_OffBoard_Chassis"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Reference marker for off-board chassis-mounted Omron G3NA-220B-UTU DC5-24 on 6061-T6 Al spreader plate")
+	(tags "Omron G3NA-220B off-board chassis")
+	(attr exclude_from_pos_files)
+	(fp_text reference "SSR**" (at 0 -2 0) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+	(fp_text value "G3NA-220B-UTU" (at 0 2 0) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))
+)

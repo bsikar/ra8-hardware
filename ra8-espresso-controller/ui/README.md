@@ -7,11 +7,11 @@ Headless **KiCad 10** 6-sheet hierarchical schematic for the **Gaggia Classic E2
 | # | Sheet File | Contents |
 | --- | --- | --- |
 | 1 | `espresso_ui_rev1.kicad_sch` | Root block diagram, zero-SDRAM (`2 MB` on-chip SRAM + `1 MB` MRAM A/B OTA) & RF keepout callouts |
-| 2 | `sheet_02_ra8d2_power_clk_debug.kicad_sch` | `RA8D2` (`R7KA8D2KFLCAC` 289-BGA) power/decoupling, `TPS563201DDCR` 5V->3.3V 3A SELV buck, `ABS07-32.768KHZ-1-T` + `CR2032` `VBATT` RTC, 24 MHz crystal, 10-pin ARM SWD (`J4`), USB-C DFU (`J3`), test points (`TP1..TP6`) |
-| 3 | `sheet_03_ra8d2_io_pinmux.kicad_sch` | All 73 active `RA8D2` 289-BGA I/O signals locked ball-for-ball to `ra8-espresso-controller/specs/pinmux.json` (zero SDRAM pins) |
-| 4 | `sheet_04_esp32c6_radio.kicad_sch` | `ESP32-C6-WROOM-1-N8` with mandatory PCB RF antenna keepout callout (aligns with removable ASA/PETG rear RF cap from `RA8FW-2091`), SPI/SDIO + `HANDSHAKE`/`DATA_READY`, UART recovery header (`J6`), `EN`/`IO9` in-system recovery |
-| 5 | `sheet_05_display_tft_bias.kicad_sch` | `ER-TFT070-6` 50-pin Parallel RGB FPC (`J1`), GT911 Capacitive Touch I2C header (`J2`), `TPS65150RGER` triple LCD bias PMIC (`AVDD 9.6V`, `VGH 18V`, `VGL -6V`), `TPS61169DCKR` PWM CC LED backlight driver |
-| 6 | `sheet_06_rotary_harness.kicad_sch` | Optional side EC11 rotary push-encoder (`SW1`) with RC debounce, 26-pin keyed shielded `10–15 cm` inter-board harness (`J5`) mating to `ra8-espresso-controller/hv/`, optional DNP `NAU7802` scale I2C header (`J7`) |
+| 2 | `sheet_02_ra8d2_power_clk_debug.kicad_sch` | Single multi-unit `U1` (`R7KA8D2KFLCAC`, `BGA289C65P17X17_1200X1200X138`, 90 dedicated balls + clocks/boot/USB), `TPS563201DDCR` 5V->3.3V 3A buck, `AP2112K-1.8` MIPI LDO, `ABS07-32.768KHZ-1-T` + `CR2032` `VBATT` RTC (`BAT54C` OR), 24 MHz 4-pin crystal, 10-pin ARM SWD (`J4`), USB-C DFU (`J3` + 10k/15k VBUS divider), test points (`TP1..TP7`) |
+| 3 | `sheet_03_ra8d2_io_pinmux.kicad_sch` | `U1` Units 2 & 3 — all active `RA8D2` 289-BGA I/O signals locked ball-for-ball to `ra8-espresso-controller/specs/pinmux.json` (zero SDRAM pins, single package `Qty=1`) |
+| 4 | `sheet_04_esp32c6_radio.kicad_sch` | `ESP32-C6-WROOM-1-N8` (exact 29 pins) with mandatory PCB RF antenna keepout callout (aligns with removable ASA/PETG rear RF cap from `RA8FW-2091`), SPI + `HANDSHAKE`/`DATA_READY`, UART recovery header (`J6` w/ 1k isolation), `EN`/`IO9` in-system recovery |
+| 5 | `sheet_05_display_tft_bias.kicad_sch` | `ER-TFT070-6` 50-pin+MP Parallel RGB FPC (`J1`), GT911 Capacitive Touch I2C header (`J2` w/ ESD), `TPS65150RGER` (25P, TI `SLVS576B`: `AVDD 9.57V`, `VGH 18.21V`, `VGL -6.05V`, `VCOM 3.83V`), `TPS61169DCKR` PWM CC LED backlight driver (`172.9 mA`) |
+| 6 | `sheet_06_rotary_harness.kicad_sch` | Optional side EC11 rotary push-encoder (`SW1` w/ MP shield + 1k debounce), unified 34-pin keyed shielded Molex Milli-Grid harness (`J5`, `87832-3420`) mating pin-for-pin to `ra8-espresso-controller/hv/` `J209`, optional DNP `NAU7802` scale I2C header (`J7`) |
 
 ## Headless Exports & Verification (`exports/`)
 

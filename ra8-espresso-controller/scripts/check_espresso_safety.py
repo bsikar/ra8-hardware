@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import fnmatch
 import json
 import sys
 import tempfile
@@ -65,18 +66,22 @@ MANDATORY_SAFETY_MPNS = (
     "ESP32-C6-WROOM-1-N8",
     "ABS07-32.768KHZ-1-T",
     "RAC15-05SK",
-    "0216015.MXP",
+    "0326015.MXP",
+    "02183.15MXP",
     "V150LA20AP",
     "G2RL-1A-E DC5",
     "G3NA-220B",
     "BTA16-600BW",
-    "MOC3052M",
-    "BTA08-600BW",
-    "MOC3063M",
-    "H11AA1M",
+    "MOC3052TVM",
+    "BTA08-600SW",
+    "MOC3063TVM",
+    "H11AA1TVM",
     "TPS3823",
+    "SN74LVC1G74",
     "MAX31865",
     "NAU7802",
+    "87832-3420",
+    "NCP18XH103F03RB",
 )
 
 MIN_CREEPAGE_MM = 8.0
@@ -186,10 +191,46 @@ def check_drc_json(drc_path: Path) -> list[str]:
 
 
 def check_bom_csv(csv_path: Path) -> list[str]:
-    """Validate an exported KiCad CSV BOM with zero blank fields and zero banned parts."""
+    """Validate an exported KiCad CSV BOM with zero blank fields, positive Qty, and zero banned parts."""
     with csv_path.open("r", encoding="utf-8", newline="") as handle:
         rows: list[dict[str, object]] = list(csv.DictReader(handle))
-    return check_bom_rows(rows, require_mandatory=False)
+    errors = check_bom_rows(rows, require_mandatory=False)
+    for idx, row in enumerate(rows, start=1):
+        ref = str(row.get("Reference", f"row-{idx}")).strip()
+        qty_raw = str(row.get("Qty", "")).strip()
+        if not qty_raw.isdigit() or int(qty_raw) < 1:
+            errors.append(f"Invalid/blank Qty {qty_raw!r} on {csv_path.name} component {ref}")
+    return errors
+
+
+def check_kicad_pro_erc_and_netclasses(espresso_root: Path = ESPRESSO_ROOT) -> list[str]:
+    """Enforce no disabled ERC rules and hierarchical-safe HV mains netclass patterns."""
+    errors: list[str] = []
+    for rel in ("ui/espresso_ui_rev1.kicad_pro", "hv/espresso_hv.kicad_pro"):
+        pro_path = espresso_root / rel
+        if not pro_path.is_file():
+            continue
+        data = json.loads(pro_path.read_text(encoding="utf-8"))
+        sevs = (data.get("erc") or {}).get("rule_severities") or {}
+        for rule, sev in sevs.items():
+            if str(sev).lower() == "ignore":
+                errors.append(f"{rel} disables ERC rule {rule!r}")
+        if rel.startswith("hv/"):
+            patterns = (data.get("net_settings") or {}).get("netclass_patterns") or []
+            hv_pats = [str(p.get("pattern", "")) for p in patterns if p.get("netclass") == "HV_MAINS_AC"]
+            if "AC_*" in hv_pats:
+                errors.append("hv/espresso_hv.kicad_pro uses unsafe bare 'AC_*' pattern (matches AC_ZEROCROSS_IRQ)")
+            for req in ("*AC_LINE*", "*AC_NEUTRAL*", "*AC_HEATER*", "*AC_PUMP*", "*AC_SOL*"):
+                if req not in hv_pats:
+                    errors.append(f"hv/espresso_hv.kicad_pro missing HV_MAINS_AC pattern {req!r}")
+            for selv_net in ("PUMP_TRIAC_CTRL", "SOLENOID_TRIAC_CTRL", "AC_ZEROCROSS_IRQ"):
+                bad_matches = [pat for pat in hv_pats if fnmatch.fnmatch(selv_net, pat)]
+                if bad_matches:
+                    errors.append(
+                        f"hv/espresso_hv.kicad_pro HV_MAINS_AC pattern(s) {bad_matches} "
+                        f"incorrectly match SELV net {selv_net!r}"
+                    )
+    return errors
 
 
 def _check_export_dir(exports_dir: Path) -> list[str]:
@@ -220,6 +261,7 @@ def run_gate(
     errors.extend(check_bom_rows(bom_data.get("components", []), require_mandatory=True))
     errors.extend(check_pinmux(specs_dir / "pinmux.json"))
     errors.extend(check_power_budget(specs_dir / "power_budget.json"))
+    errors.extend(check_kicad_pro_erc_and_netclasses(ESPRESSO_ROOT))
 
     checked_dirs: list[Path] = []
     for auto_dir in AUTO_EXPORT_DIRS:

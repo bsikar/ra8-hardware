@@ -65,16 +65,16 @@ quit
 _BACKLIGHT_NETLIST = """* Bench 5B: TPS61169 CC LED Backlight Driver (9.6V string, 180mA nominal, 50% PWM & OFF)
 .option reltol=1e-3 abstol=1e-9 vntol=1e-5
 
-* Constant-current LED string: 3 series white LEDs (~9.6V @ 180mA) with LC filter
-* Stage 1 (0..4ms): 100% duty (180mA target)
-* Stage 2 (4..8ms): 50% duty @ 20 kHz PWM -> averaged current ~90mA
+* Constant-current LED string: 3 series white LEDs (~9.6V @ 172.9mA, R38=1.18R) with LC filter
+* Stage 1 (0..4ms): 100% duty (172.9mA target)
+* Stage 2 (4..8ms): 50% duty @ 20 kHz PWM -> averaged current ~86.5mA
 * Stage 3 (8..12ms): Standby OFF (0mA)
 V_PWM pwm_50 0 PULSE(0 1 4m 1u 1u 25u 50u)
 V_GATE_FULL g_full 0 PWL(0 1 3.99m 1 4.0m 0 12m 0)
 V_GATE_HALF g_half 0 PWL(0 0 3.99m 0 4.0m 1 7.99m 1 8.0m 0 12m 0)
 V_BL_EN bl_en 0 PWL(0 1 7.99m 1 8.0m 0 12m 0)
 
-B_CC 0 led_src I = 0.180 * V(g_full) + 0.180 * V(g_half) * V(pwm_50)
+B_CC 0 led_src I = 0.1729 * V(g_full) + 0.1729 * V(g_half) * V(pwm_50)
 R_SRC_SHUNT led_src 0 100k
 L_FILT led_src led_a 1m
 C_FILT led_a 0 22u IC=9.6
@@ -125,8 +125,8 @@ def run_bench(ngspice_bin: str | None = None, out_dir: Path = OUT_DIR) -> dict[s
     require_range(checks, "lcd_seq_avdd_before_vgl_ms", avdd_to_vgl_ms, (0.5, 5.0), "ms")
     require_range(checks, "lcd_seq_vgl_before_vgh_ms", vgl_to_vgh_ms, (0.5, 5.0), "ms")
     require_range(checks, "bl_string_voltage_v", bl["v_led_full"], (8.5, 11.0), "V")
-    require_range(checks, "bl_full_current_ma", i_full_ma, (165.0, 195.0), "mA")
-    require_range(checks, "bl_pwm50_current_ma", i_half_ma, (78.0, 102.0), "mA")
+    require_range(checks, "bl_full_current_ma", i_full_ma, (160.0, 186.0), "mA")
+    require_range(checks, "bl_pwm50_current_ma", i_half_ma, (75.0, 98.0), "mA")
     require_range(checks, "bl_pwm50_ripple_mapp", i_half_pp_ma, (0.0, 25.0), "mApp")
     require_range(checks, "bl_standby_leakage_ma", i_off_ma, (0.0, 0.50), "mA")
 

@@ -5,17 +5,17 @@
 	(uuid "5a23e044-5c23-5d4b-93bc-e9e80c9ae2f0")
 	(paper "A3")
 	(title_block
-		(title "RA8D2 Espresso UI Carrier — Root Index")
-		(date "2026-12-29")
-		(rev "1.0")
+		(title "RA8D2 Espresso UI Carrier — Root Index (Rev 2.0)")
+		(date "2027-01-01")
+		(rev "2.0")
 		(company "ra8-hardware — RA8FW-2090")
-		(comment 1 "Gaggia Classic E24 (SIN035R) — RA8D2 Zero-SDRAM + ESP32-C6 + ER-TFT070-6")
-		(comment 2 "RefDes Partition: UI Carrier 1-199 / 300-399 (HV Board 200-299)")
+		(comment 1 "Gaggia Classic E24 (SIN035R) — RA8D2 12x12mm 0.65mm BGA-289 + ESP32-C6 + ER-TFT070-6")
+		(comment 2 "Unified 34P Molex Milli-Grid J5 (87832-3420) | purchasing_authorized: false")
 	)
 	(lib_symbols
 
 	)
-	(text "RA8D2 ESPRESSO CONTROLLER — UI & DISPLAY CARRIER (REV 1.0, RA8FW-2090)\nTarget Machine: Gaggia Classic E24 (SIN035R) | Envelope: 105 x 70 mm (4-layer SELV)\nZERO EXTERNAL SDRAM: Uses RA8D2 2 MB on-chip SRAM + 1 MB MRAM A/B OTA slots\nRefDes Partition: UI Carrier = 1-199 & 300-399 | HV Mains Board = 200-299\nRF Keepout Rule: ESP32-C6-WROOM-1-N8 antenna aligns with removable ASA/PETG rear RF cap" (at 25.4 25.4 0) (effects (font (size 2.032 2.032)) (justify left)) (uuid "a57add40-ecd3-5263-bec8-3a1249147749"))
+	(text "RA8D2 ESPRESSO CONTROLLER — UI & DISPLAY CARRIER (REV 2.0, RA8FW-2090)\nTarget Machine: Gaggia Classic E24 (SIN035R) | Envelope: 105 x 70 mm (4-layer SELV)\nMCU: Single multi-unit R7KA8D2KFLCAC (12x12 mm, 0.65 mm pitch LFBGA-289, ZERO SDRAM)\nHarness: Unified 34P Molex Milli-Grid J5 (87832-3420) matching HV J209 pin-for-pin\nRF Rule: ESP32-C6-WROOM-1-N8 antenna aligns with removable ASA/PETG rear RF cap" (at 25.4 25.4 0) (effects (font (size 2.032 2.032)) (justify left)) (uuid "a57add40-ecd3-5263-bec8-3a1249147749"))
 	(sheet (at 35.56 71.12) (size 81.28 38.1) (fields_autoplaced yes) (stroke (width 0.254) (type solid)) (fill (color 245 248 255 1.0000)) (uuid "b085edd3-96ce-5547-a7cd-2aaf93527235")		(property "Sheetname" "02_RA8D2_Power_Clocks_Debug" (at 35.56 69.62 0) (effects (font (size 1.778 1.778)) (justify left bottom)))		(property "Sheetfile" "sheet_02_ra8d2_power_clk_debug.kicad_sch" (at 35.56 110.72 0) (effects (font (size 1.27 1.27)) (justify left top)))	)
 	(sheet (at 142.24 71.12) (size 81.28 38.1) (fields_autoplaced yes) (stroke (width 0.254) (type solid)) (fill (color 245 248 255 1.0000)) (uuid "f6fc0430-ced5-5585-98b1-f323f67e78bc")		(property "Sheetname" "03_RA8D2_IO_Pinmux_ZeroSDRAM" (at 142.24 69.62 0) (effects (font (size 1.778 1.778)) (justify left bottom)))		(property "Sheetfile" "sheet_03_ra8d2_io_pinmux.kicad_sch" (at 142.24 110.72 0) (effects (font (size 1.27 1.27)) (justify left top)))	)
 	(sheet (at 248.92 71.12) (size 81.28 38.1) (fields_autoplaced yes) (stroke (width 0.254) (type solid)) (fill (color 245 248 255 1.0000)) (uuid "521a3143-2ba6-5036-85bc-a9ed03e5120a")		(property "Sheetname" "04_ESP32C6_WiFi6_BLE_Radio" (at 248.92 69.62 0) (effects (font (size 1.778 1.778)) (justify left bottom)))		(property "Sheetfile" "sheet_04_esp32c6_radio.kicad_sch" (at 248.92 110.72 0) (effects (font (size 1.27 1.27)) (justify left top)))	)

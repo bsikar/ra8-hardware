@@ -1,14 +1,16 @@
 """Verification (GemCAD step_checker geometry + DFM) and PyVista multi-view/cutaway renderer.
 
 Runs real OpenCASCADE B-Rep geometry, interference, connectivity, and DFM checks via
-GemCAD's step_checker.check_step_file (process="fdm" for ASA/PETG parts, process="cnc"
-for the 6061-T6 Al SSR heat spreader plate) and generates multi-view + quarter-section
-cutaway PNG renders inside ra8-espresso-controller/mechanical/renders/.
+GemCAD's step_checker.check_step_file (process="fdm" for ASA/PETG parts using each part's
+true bed-print orientation `print_up`, process="cnc" for the 6061-T6 Al SSR heat spreader
+plate) and generates multi-view + quarter-section cutaway PNG renders inside
+ra8-espresso-controller/mechanical/renders/.
 """
 
 from __future__ import annotations
 
 import json
+import math
 import os
 import shutil
 import sys
@@ -17,19 +19,20 @@ from pathlib import Path
 
 os.environ.setdefault("PYVISTA_OFF_SCREEN", "true")
 
-# Add GemCAD runtime for real step_checker (B-Rep + DFM)
 _GEMCAD_RUNTIME = Path(r"C:\Users\sikar\.gemini\config\plugins\cad\runtime")
 _GEMCAD_PYLIB = _GEMCAD_RUNTIME / "gemcad_runtime.pylib"
 for p in (str(_GEMCAD_RUNTIME), str(_GEMCAD_PYLIB)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-import numpy as np
 import pyvista as pv
 import step_checker
-from build123d import Align, Box, Compound, Pos, export_stl, import_step
+from build123d import Align, Box, Pos, export_stl, import_step
 
 pv.OFF_SCREEN = True
+
+_S45 = round(math.sin(math.radians(45.0)), 6)
+_C45 = round(math.cos(math.radians(45.0)), 6)
 
 
 def _shape_to_pv_mesh(shape, tmp_dir: Path, name: str) -> pv.PolyData:
@@ -56,7 +59,7 @@ def render_multiview(
     out_png: Path,
     title: str,
 ) -> None:
-    """Render a 2x2 quad-view PNG (Isometric, Front, Right Side, Rear/Top)."""
+    """Render a 2x2 quad-view PNG (Isometric, Front -Y, Right Side +X, True Rear +Y)."""
     pl = pv.Plotter(shape=(2, 2), off_screen=True, window_size=(1600, 1200))
     _configure_lights(pl)
 
@@ -64,7 +67,7 @@ def render_multiview(
         (0, 0, "Isometric View", "iso"),
         (0, 1, "Front View (-Y)", "front"),
         (1, 0, "Side View (+X)", "side"),
-        (1, 1, "Rear / Top-Rear View", "rear"),
+        (1, 1, "True Rear View (+Y -> -Y)", "rear"),
     ]
     for r, c, label, mode in views:
         pl.subplot(r, c)
@@ -93,9 +96,9 @@ def render_multiview(
             pl.camera.azimuth = 0
             pl.camera.elevation = 5
         elif mode == "rear":
-            pl.camera_position = "iso"
-            pl.camera.azimuth = 145
-            pl.camera.elevation = 28
+            pl.view_xz()
+            pl.camera.azimuth = 180
+            pl.camera.elevation = 16
         pl.reset_camera()
         pl.camera.zoom(1.12)
 
@@ -105,40 +108,48 @@ def render_multiview(
 
 
 def render_quarter_section(
-    housing_shape,
+    front_shape,
+    rear_shape,
     rf_cap_shape,
     funnel_shape,
+    collar_shape,
+    lid_shape,
     out_png: Path,
     tmp_dir: Path,
 ) -> None:
-    """Perform a true B-Rep quarter-section cutaway (X > 0 and Y < 10) on Assembly 1."""
-    # Cut away front-right quarter (X > 0, Y < 18) to expose bezel pocket, M2.5 standoffs,
-    # rear bulkhead wall thickness, RF cap rabbet, harness channel, and funnel mount arm!
-    cutter = Box(250.0, 250.0, 250.0, align=(Align.MIN, Align.MAX, Align.CENTER)).moved(
-        Pos(0.0, 18.0, 0.0)
+    """True B-Rep quarter-section cutaway exposing clamshell pocket, RF rabbet, arms & trough."""
+    cutter = Box(260.0, 260.0, 260.0, align=(Align.MIN, Align.MAX, Align.CENTER)).moved(
+        Pos(0.0, 22.0, 0.0)
     )
-    housing_cut = housing_shape - cutter
-    rf_cap_cut = rf_cap_shape - cutter
-    funnel_cut = funnel_shape - cutter
+    parts = [
+        ("sec_front", front_shape - cutter, "#1e293b"),
+        ("sec_rear", rear_shape - cutter, "#475569"),
+        ("sec_rf", rf_cap_shape - cutter, "#2563eb"),
+        ("sec_funnel", funnel_shape - cutter, "#64748b"),
+        ("sec_collar", collar_shape - cutter, "#0f766e"),
+        ("sec_lid", lid_shape - cutter, "#d97706"),
+    ]
+    loaded = []
+    for tag, shp, col in parts:
+        try:
+            if shp.volume > 1e-3:
+                loaded.append((_shape_to_pv_mesh(shp, tmp_dir, tag), col))
+        except Exception:
+            pass
 
     pl = pv.Plotter(shape=(1, 2), off_screen=True, window_size=(1600, 820))
     _configure_lights(pl)
 
-    m_housing = _shape_to_pv_mesh(housing_cut, tmp_dir, "sec_housing")
-    m_rf = _shape_to_pv_mesh(rf_cap_cut, tmp_dir, "sec_rf")
-    m_funnel = _shape_to_pv_mesh(funnel_cut, tmp_dir, "sec_funnel")
-
     for idx, (label, az, el) in enumerate(
         [
-            ("Quarter-Section Cutaway — Front-Right Iso", -32, 24),
-            ("Quarter-Section Cutaway — Internal Wall & Standoff Detail", -12, 10),
+            ("Quarter-Section Cutaway — Clamshell Pocket & Funnel Mount", -32, 24),
+            ("Quarter-Section Cutaway — LCD Retention & Bulkhead Detail", -10, 12),
         ]
     ):
         pl.subplot(0, idx)
         pl.set_background("#f4f6f9", top="#ffffff")
-        pl.add_mesh(m_housing, color="#374151", smooth_shading=True, specular=0.3)
-        pl.add_mesh(m_rf, color="#2563eb", smooth_shading=True, specular=0.35)
-        pl.add_mesh(m_funnel, color="#6b7280", smooth_shading=True, specular=0.3)
+        for mesh, color in loaded:
+            pl.add_mesh(mesh, color=color, smooth_shading=True, specular=0.3)
         pl.add_text(label, position="upper_left", font_size=11, color="#111827")
         pl.add_axes(line_width=2)
         pl.camera_position = "iso"
@@ -153,9 +164,12 @@ def render_quarter_section(
 
 
 def render_hero_kit(
-    housing_mesh: pv.PolyData,
+    front_mesh: pv.PolyData,
+    rear_mesh: pv.PolyData,
     rf_cap_mesh: pv.PolyData,
     funnel_mesh: pv.PolyData,
+    collar_mesh: pv.PolyData,
+    lid_mesh: pv.PolyData,
     hv_mesh: pv.PolyData,
     ssr_mesh: pv.PolyData,
     out_png: Path,
@@ -164,20 +178,22 @@ def render_hero_kit(
     pl = pv.Plotter(off_screen=True, window_size=(1600, 1000))
     _configure_lights(pl)
 
-    # Arrange HV bracket and SSR plate cleanly behind/beside Assembly 1
-    hv_disp = hv_mesh.copy().translate((-88.0, 155.0, 0.0))
-    ssr_disp = ssr_mesh.copy().translate((82.0, 155.0, 0.0))
+    hv_disp = hv_mesh.copy().translate((-95.0, 165.0, 0.0))
+    ssr_disp = ssr_mesh.copy().translate((90.0, 165.0, 0.0))
 
-    pl.add_mesh(housing_mesh, color="#475569", smooth_shading=True, specular=0.35)
+    pl.add_mesh(front_mesh, color="#1e293b", smooth_shading=True, specular=0.35)
+    pl.add_mesh(rear_mesh, color="#475569", smooth_shading=True, specular=0.35)
     pl.add_mesh(rf_cap_mesh, color="#2563eb", smooth_shading=True, specular=0.4)
     pl.add_mesh(funnel_mesh, color="#64748b", smooth_shading=True, specular=0.3)
+    pl.add_mesh(collar_mesh, color="#0f766e", smooth_shading=True, specular=0.3)
+    pl.add_mesh(lid_mesh, color="#d97706", smooth_shading=True, specular=0.35)
     pl.add_mesh(hv_disp, color="#334155", smooth_shading=True, specular=0.3)
     pl.add_mesh(ssr_disp, color="#d1d5db", smooth_shading=True, specular=0.75, specular_power=45.0)
 
     pl.add_text(
-        "RA8D2 Espresso Controller (Gaggia Classic E24) — Build123d Mechanical Kit\n"
-        "Front: Tilted ER-TFT070-6 ASA Housing + Removable RF Cap (Blue) + Zero-Drill Funnel Mount\n"
-        "Rear-Left: UL 94 V-0 HV Box Lower-Rear Bracket | Rear-Right: 6061-T6 Al Omron G3NA-220B Spreader Plate",
+        "RA8D2 Espresso Controller (Gaggia Classic E24) — Build123d Mechanical Kit (Rev 2)\n"
+        "Front: 2-Piece Clamshell ER-TFT070-6 Housing + RF Cap (Blue) + Flat-Print Funnel Mount + Collar (Teal) + Trough Lid (Amber)\n"
+        "Rear-Left: Hammond 1591DBK (UL 94 V-0) External Cradle | Rear-Right: 6061-T6 Al Omron G3NA-220B Spreader Plate",
         position="upper_left",
         font_size=10,
         color="#111827",
@@ -200,22 +216,30 @@ def main() -> None:
     renders_dir = mech_dir / "renders"
     renders_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Run GemCAD step_checker (geometry + DFM) on all exported STEP files
-    # Print orientations match real slicer bed placement (e.g. funnel_mount rear-edge down)
+    # Display local +Z points along (0, -sin45, +cos45), local -Z points along (0, +sin45, -cos45)
+    disp_front_down_up = [0.0, _S45, -_C45]   # prints front bezel face flat on bed!
+    disp_rear_down_up = [0.0, -_S45, _C45]    # prints rear bulkhead face flat on bed!
+
+    # Each standalone part uses its ACTUAL bed print orientation (`print_up`).
+    # Assembly 1 compound is audited for geometry (validity, interference=0, connected=1).
     audit_targets = [
-        ("assembly1_display_head.step", "fdm", "ASA", None),
-        ("display_housing.step", "fdm", "ASA", None),
-        ("rear_rf_cap.step", "fdm", "ASA", None),
-        ("funnel_mount.step", "fdm", "ASA", [0.0, -1.0, 0.0]),
-        ("assembly2_hv_bracket.step", "fdm", "ASA", [0.0, 0.0, 1.0]),
-        ("assembly3_ssr_spreader.step", "cnc", "6061-T6 Aluminum", None),
+        ("assembly1_display_head.step", "fdm", "ASA", None, ["geometry"]),
+        ("display_front_bezel.step", "fdm", "ASA", disp_front_down_up, ["geometry", "dfm"]),
+        ("display_rear_cover.step", "fdm", "ASA", disp_rear_down_up, ["geometry", "dfm"]),
+        ("rear_rf_cap.step", "fdm", "ASA", disp_rear_down_up, ["geometry", "dfm"]),
+        ("funnel_mount.step", "fdm", "ASA", [0.0, 0.0, 1.0], ["geometry", "dfm"]),
+        ("funnel_collar.step", "fdm", "ASA", [0.0, 0.0, -1.0], ["geometry", "dfm"]),
+        ("trough_lid.step", "fdm", "ASA", [0.0, 0.0, 1.0], ["geometry", "dfm"]),
+        ("assembly2_hv_bracket.step", "fdm", "ASA", [0.0, 0.0, 1.0], ["geometry", "dfm"]),
+        ("assembly3_ssr_spreader.step", "cnc", "6061-T6 Aluminum", None, ["geometry", "dfm"]),
     ]
     audit_results: dict[str, dict] = {}
+    all_passed = True
     print("=== Running GemCAD step_checker (geometry + DFM) ===")
-    for fname, proc, mat, p_up in audit_targets:
+    for fname, proc, mat, p_up, checks in audit_targets:
         fpath = str(exports_dir / fname)
         kwargs = dict(
-            checks=["geometry", "dfm"],
+            checks=checks,
             process=proc,
             material=mat,
             sync_wait_s=60.0,
@@ -224,15 +248,18 @@ def main() -> None:
             kwargs["print_up"] = p_up
         res = step_checker.check_step_file(fpath, **kwargs)
         audit_results[fname] = res
+        passed = bool(res.get("passed"))
+        if not passed:
+            all_passed = False
         status = res.get("status", "unknown")
         geom = res.get("geometry", {}) or res.get("interference", {})
         dfm = res.get("dfm", {})
         print(
-            f"  [{proc.upper()}] {fname}: status={status} "
-            f"passed={res.get('passed')} "
+            f"  [{proc.upper()}] {fname}: status={status} passed={passed} "
             f"interference_free={res.get('interference_free', geom.get('interference_free'))} "
             f"connected={res.get('mechanically_connected', geom.get('mechanically_connected'))} "
-            f"dfm_passed={dfm.get('passed') if isinstance(dfm, dict) else dfm}"
+            f"invalid={res.get('invalid_solid_count')} "
+            f"dfm_passed={dfm.get('passed') if isinstance(dfm, dict) else 'n/a'}"
         )
         for f in (res.get("findings") or [])[:5]:
             print(f"      Finding: {f.get('severity')} {f.get('check')}: {f.get('message')}")
@@ -240,52 +267,66 @@ def main() -> None:
     (exports_dir / "step_audit_report.json").write_text(
         json.dumps(audit_results, indent=2, default=str), encoding="utf-8"
     )
-    print("Audit report saved to exports/step_audit_report.json")
+    print(f"Audit report saved to exports/step_audit_report.json (all_passed={all_passed})")
 
-    # 2. Generate PyVista multi-view + quarter-section cutaway renders
     print("=== Generating Multi-View & Quarter-Section Renders ===")
     tmp_dir = Path(tempfile.mkdtemp(prefix="mech_render_"))
     try:
-        housing = import_step(str(exports_dir / "display_housing.step"))
+        front = import_step(str(exports_dir / "display_front_bezel.step"))
+        rear = import_step(str(exports_dir / "display_rear_cover.step"))
         rf_cap = import_step(str(exports_dir / "rear_rf_cap.step"))
         funnel = import_step(str(exports_dir / "funnel_mount.step"))
+        collar = import_step(str(exports_dir / "funnel_collar.step"))
+        lid = import_step(str(exports_dir / "trough_lid.step"))
         hv = import_step(str(exports_dir / "assembly2_hv_bracket.step"))
         ssr = import_step(str(exports_dir / "assembly3_ssr_spreader.step"))
 
-        m_housing = _shape_to_pv_mesh(housing, tmp_dir, "housing")
+        m_front = _shape_to_pv_mesh(front, tmp_dir, "front")
+        m_rear = _shape_to_pv_mesh(rear, tmp_dir, "rear")
         m_rf = _shape_to_pv_mesh(rf_cap, tmp_dir, "rf_cap")
         m_funnel = _shape_to_pv_mesh(funnel, tmp_dir, "funnel")
+        m_collar = _shape_to_pv_mesh(collar, tmp_dir, "collar")
+        m_lid = _shape_to_pv_mesh(lid, tmp_dir, "lid")
         m_hv = _shape_to_pv_mesh(hv, tmp_dir, "hv")
         m_ssr = _shape_to_pv_mesh(ssr, tmp_dir, "ssr")
 
         render_hero_kit(
-            m_housing,
+            m_front,
+            m_rear,
             m_rf,
             m_funnel,
+            m_collar,
+            m_lid,
             m_hv,
             m_ssr,
             renders_dir / "hero_full_mechanical_kit.png",
         )
         render_multiview(
             [
-                (m_housing, "#2d3748", 0.1, 0.5),
+                (m_front, "#1e293b", 0.1, 0.5),
+                (m_rear, "#475569", 0.1, 0.5),
                 (m_rf, "#2563eb", 0.1, 0.5),
-                (m_funnel, "#4a5568", 0.1, 0.5),
+                (m_funnel, "#64748b", 0.1, 0.5),
+                (m_collar, "#0f766e", 0.1, 0.5),
+                (m_lid, "#d97706", 0.1, 0.5),
             ],
             renders_dir / "assembly1_multiview.png",
-            "Assembly 1: ER-TFT070-6 Display Head & E24 Funnel Mount",
+            "Assembly 1: 2-Piece Clamshell Display Head & Flat-Print E24 Funnel Mount",
         )
         render_quarter_section(
-            housing,
+            front,
+            rear,
             rf_cap,
             funnel,
+            collar,
+            lid,
             renders_dir / "assembly1_quarter_section.png",
             tmp_dir,
         )
         render_multiview(
             [(m_hv, "#1f2937", 0.1, 0.55)],
             renders_dir / "assembly2_hv_bracket_multiview.png",
-            "Assembly 2: UL 94 V-0 HV Box Lower-Rear Bracket",
+            "Assembly 2: Hammond 1591DBK (UL 94 V-0) External Cradle",
         )
         render_multiview(
             [(m_ssr, "#cbd5e1", 0.8, 0.25)],

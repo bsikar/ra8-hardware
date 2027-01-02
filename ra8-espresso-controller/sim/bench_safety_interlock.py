@@ -19,27 +19,31 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from spice_harness import OUT_DIR, find_ngspice, require_range, run_ngspice
 
-_HANG_NETLIST = """* Bench 3A: TPS3823 Watchdog Timeout -> HV_EN Cutoff
+_HANG_NETLIST = """* Bench 3A: Pulsing TPS3823 (200ms LOW / 1.6s HIGH) + SN74LVC1G74 Fault Latch -> HV_EN stays 0V!
 .option reltol=1e-3 abstol=1e-9 vntol=1e-5
 
 V_5V v5 0 DC 5.0
-V_RST wdt_rst_n 0 PWL(0 3.3 15m 3.3 15.05m 0 60m 0)
-R_PD_RST wdt_rst_n 0 10k
+* TPS3823 resets LOW for 200ms at t=15ms, then releases HIGH at t=215ms for 1.6s (hung MCU = no CLK edge!)
+V_WDT_RST wdt_rst_n 0 PWL(0 3.3 15m 3.3 15.05m 0 215m 0 215.05m 3.3 1800m 3.3)
+* SN74LVC1G74 latch: CLR_N pulls Q LOW at t=15ms and HOLDS Q=0 through the entire 1.6s TPS3823 release!
+B_LATCH latch_q 0 V = (time < 15.02m) ? 3.3 : 0.0
+R_PD_RST latch_q 0 10k
 
-S_HVEN v5 hv_en wdt_rst_n 0 SW_PMOS
+S_HVEN v5 hv_en latch_q 0 SW_PMOS
 .model SW_PMOS SW(Vt=2.0 Vh=0.1 Ron=0.08 Roff=10Meg)
 R_PD_HVEN hv_en 0 10k
 C_HVEN hv_en 0 10u IC=5.0
 
+* G2RL-1A-E DC5 realistic 250 mH coil inductance
 R_COIL hv_en coil_mid 62.5
-L_COIL coil_mid coil_lo 50m IC=0.08
+L_COIL coil_mid coil_lo 250m IC=0.08
 V_SENSE_RLY coil_lo 0 DC 0
 D_FLY 0 hv_en D_FLYBACK
 .model D_FLYBACK D(IS=1e-9 N=1.5 RS=0.5)
 
-R_OPTO1 hv_en opto1_a 330
+R_OPTO1 hv_en opto1_a 220
 D_OPTO1 opto1_a 0 D_LED
-R_OPTO2 hv_en opto2_a 330
+R_OPTO2 hv_en opto2_a 220
 D_OPTO2 opto2_a 0 D_LED
 .model D_LED D(IS=1e-12 N=1.8 RS=5)
 
@@ -47,13 +51,13 @@ R_BLDC_SER hv_en bldc_en 1k
 R_BLDC_PD bldc_en 0 10k
 
 .control
-tran 50u 60m 0 50u uic
+tran 1m 1800m 0 1m uic
 meas tran v_hven_on find v(hv_en) at=10m
 meas tran t_hven_off when v(hv_en)=0.3 fall=1 td=15m
-meas tran v_hven_final find v(hv_en) at=55m
-meas tran i_rly_off find i(v_sense_rly) at=55m
-meas tran v_bldc_off find v(bldc_en) at=55m
-meas tran v_hven_min min v(hv_en) from=15m to=60m
+meas tran v_hven_final find v(hv_en) at=1700m
+meas tran i_rly_off find i(v_sense_rly) at=1700m
+meas tran v_bldc_off find v(bldc_en) at=1700m
+meas tran v_hven_min min v(hv_en) from=15m to=1800m
 quit
 .endc
 .end

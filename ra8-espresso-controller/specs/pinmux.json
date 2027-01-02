@@ -2,12 +2,12 @@
   "schema_version": "1.0.0",
   "issue": "RA8FW-2088",
   "stage": "phase0_locked_spec",
-  "updated_date": "2026-12-29",
+  "updated_date": "2027-01-01",
   "purchasing_authorized": false,
   "mcu": {
     "part_number": "R7KA8D2KFLCAC",
     "family": "Renesas RA8D2 (CM85 @ 1 GHz + CM33 @ 250 MHz)",
-    "package": "289-LFBGA (14x14 mm, 0.8 mm pitch)",
+    "package": "289-LFBGA (12x12 mm, 0.65 mm pitch, PLBG0289JA-A)",
     "total_balls": 289,
     "port_balls": 199,
     "dedicated_balls": 90,
@@ -52,8 +52,8 @@
       ]
     },
     "IIC0_SCALE": {
-      "scl_port": "P408",
-      "sda_port": "P407",
+      "scl_port": "P410",
+      "sda_port": "P409",
       "speed_khz": 400,
       "devices": [
         {
@@ -70,7 +70,8 @@
     "m85_core_hz": 1000000000,
     "m33_core_hz": 250000000,
     "sub_clock_crystal": "ABS07-32.768KHZ-1-T (32.768 kHz, 12.5 pF, +-20 ppm, XCIN/XCOUT)",
-    "sdram_enabled": false
+    "sdram_enabled": false,
+    "main_oscillator_crystal": "ABM8G-24.000MHZ-4Y-T3 (24.000 MHz, 10 pF C_L, 12 pF C0G caps)"
   },
   "pinmux": [
     {
@@ -88,7 +89,7 @@
         "AN000",
         "IVCMP2"
       ],
-      "notes": "0.5-4.5V transducer via 10k/20k divider (0.333-3.000V) + 100nF + BAT54S"
+      "notes": "0.5-4.5V transducer via 10k/15k 0.1% divider + BAV99 + 1k post-clamp + 100nF"
     },
     {
       "ball": "T13",
@@ -105,7 +106,7 @@
         "AN001",
         "IVCMP3"
       ],
-      "notes": "Ratiometric +5V0_SELV reference divider sense for pressure calibration"
+      "notes": "Ratiometric +5V0_SELV reference via 10k/10k 0.1% divider (2.50V) + 100nF"
     },
     {
       "ball": "U14",
@@ -727,18 +728,18 @@
     {
       "ball": "E6",
       "port": "P201",
-      "signal": "NC_P201",
-      "subsystem": "unassigned",
-      "function": "NC",
-      "direction": "unconnected",
+      "signal": "MCU_MD_BOOT",
+      "subsystem": "boot_mode",
+      "function": "MD",
+      "direction": "input",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "none",
+      "external_domain": "3.3V",
       "table_1_17_tokens": [
         "MD",
         "IRQ4"
       ],
-      "notes": "Reserved / spare GPIO on 289-BGA"
+      "notes": "Boot mode strap (10k PU to +3V3_MCU + SW3 boot button to GND)"
     },
     {
       "ball": "B15",
@@ -878,13 +879,13 @@
     {
       "ball": "K17",
       "port": "P212",
-      "signal": "NC_P212",
-      "subsystem": "unassigned",
-      "function": "NC",
-      "direction": "unconnected",
+      "signal": "MAIN_EXTAL",
+      "subsystem": "clocks",
+      "function": "EXTAL",
+      "direction": "analog",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "none",
+      "external_domain": "analog",
       "table_1_17_tokens": [
         "EXTAL",
         "IRQ3",
@@ -895,18 +896,18 @@
         "GTIOC0B",
         "AGTEE1"
       ],
-      "notes": "Reserved / spare GPIO on 289-BGA"
+      "notes": "24.000 MHz ABM8G-24.000MHZ-4Y-T3 (C_L=10 pF, 12 pF C0G load cap)"
     },
     {
       "ball": "K16",
       "port": "P213",
-      "signal": "NC_P213",
-      "subsystem": "unassigned",
-      "function": "NC",
-      "direction": "unconnected",
+      "signal": "MAIN_XTAL",
+      "subsystem": "clocks",
+      "function": "XTAL",
+      "direction": "analog",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "none",
+      "external_domain": "analog",
       "table_1_17_tokens": [
         "XTAL",
         "IRQ2",
@@ -918,40 +919,40 @@
         "ULPTEE0",
         "ADTRG1"
       ],
-      "notes": "Reserved / spare GPIO on 289-BGA"
+      "notes": "24.000 MHz ABM8G-24.000MHZ-4Y-T3 (C_L=10 pF, 12 pF C0G load cap)"
     },
     {
       "ball": "L16",
       "port": "P214",
-      "signal": "NC_P214",
-      "subsystem": "unassigned",
-      "function": "NC",
-      "direction": "unconnected",
+      "signal": "RTC_XCOUT",
+      "subsystem": "clocks",
+      "function": "XCOUT",
+      "direction": "analog",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "none",
+      "external_domain": "analog",
       "table_1_17_tokens": [
         "XCOUT",
         "IRQ21"
       ],
-      "notes": "Reserved / spare GPIO on 289-BGA"
+      "notes": "32.768 kHz ABS07-32.768KHZ-1-T (C_L=12.5 pF, 18 pF C0G load cap)"
     },
     {
       "ball": "L17",
       "port": "P215",
-      "signal": "NC_P215",
-      "subsystem": "unassigned",
-      "function": "NC",
-      "direction": "unconnected",
+      "signal": "RTC_XCIN",
+      "subsystem": "clocks",
+      "function": "XCIN",
+      "direction": "analog",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "none",
+      "external_domain": "analog",
       "table_1_17_tokens": [
         "XCIN",
         "EXCIN",
         "IRQ20"
       ],
-      "notes": "Reserved / spare GPIO on 289-BGA"
+      "notes": "32.768 kHz ABS07-32.768KHZ-1-T (C_L=12.5 pF, 18 pF C0G load cap)"
     },
     {
       "ball": "B5",
@@ -1438,10 +1439,10 @@
     {
       "ball": "R17",
       "port": "P407",
-      "signal": "SCALE_I2C_SDA",
-      "subsystem": "scale_nau7802",
-      "function": "SDA0_B*1",
-      "direction": "bidir",
+      "signal": "USB_VBUS",
+      "subsystem": "usb_dfu",
+      "function": "USB_VBUS",
+      "direction": "input",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -1459,18 +1460,18 @@
         "RTCOUT",
         "ADTRG0"
       ],
-      "notes": "NAU7802 24-bit I2C scale ADC SDA (0x2A, unpopulated header)"
+      "notes": "USB-C VBUS sense via 10k/15k divider (3.0V max) + 100nF"
     },
     {
       "ball": "M15",
       "port": "P408",
-      "signal": "SCALE_I2C_SCL",
-      "subsystem": "scale_nau7802",
-      "function": "SCL0_B*1",
-      "direction": "output",
+      "signal": "NC_P408",
+      "subsystem": "unassigned",
+      "function": "NC",
+      "direction": "unconnected",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "none",
       "table_1_17_tokens": [
         "A17",
         "IRQ7",
@@ -1486,15 +1487,15 @@
         "ULPTOB0",
         "ADSYNC"
       ],
-      "notes": "NAU7802 24-bit I2C scale ADC SCL"
+      "notes": "Reserved / spare GPIO on 289-BGA (moved DNP IIC0_SCALE to P409/P410)"
     },
     {
       "ball": "R16",
       "port": "P409",
-      "signal": "SCALE_DRDY",
-      "subsystem": "scale_nau7802",
-      "function": "GPIO",
-      "direction": "input",
+      "signal": "SCALE_I2C_SDA",
+      "subsystem": "scale_expansion",
+      "function": "SDA0_A*1",
+      "direction": "bidirectional",
       "irq": null,
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
@@ -1512,18 +1513,18 @@
         "ULPTOA0",
         "ADST1"
       ],
-      "notes": "NAU7802 data-ready input"
+      "notes": "DNP Nuvoton NAU7802 24-bit scale ADC I2C SDA (4.7k DNP PU)"
     },
     {
       "ball": "K13",
       "port": "P410",
-      "signal": "NC_P410",
-      "subsystem": "unassigned",
-      "function": "NC",
-      "direction": "unconnected",
+      "signal": "SCALE_I2C_SCL",
+      "subsystem": "scale_expansion",
+      "function": "SCL0_A*1",
+      "direction": "bidirectional",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "none",
+      "external_domain": "3.3V",
       "table_1_17_tokens": [
         "A19",
         "IRQ5",
@@ -1538,18 +1539,18 @@
         "AGTOB1",
         "ADST0"
       ],
-      "notes": "Reserved / spare GPIO on 289-BGA"
+      "notes": "DNP Nuvoton NAU7802 24-bit scale ADC I2C SCL (4.7k DNP PU)"
     },
     {
       "ball": "M14",
       "port": "P411",
-      "signal": "NC_P411",
-      "subsystem": "unassigned",
-      "function": "NC",
-      "direction": "unconnected",
+      "signal": "SCALE_DRDY",
+      "subsystem": "scale_expansion",
+      "function": "GPIO",
+      "direction": "input",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "none",
+      "external_domain": "3.3V",
       "table_1_17_tokens": [
         "CACREF",
         "A20",
@@ -1565,7 +1566,7 @@
         "AGTOA1",
         "DSI_TE"
       ],
-      "notes": "Reserved / spare GPIO on 289-BGA"
+      "notes": "DNP Nuvoton NAU7802 data-ready input"
     },
     {
       "ball": "M12",
@@ -1968,7 +1969,7 @@
       "port": "P514",
       "signal": "LCD_BLEN",
       "subsystem": "display_glcdc",
-      "function": "GPIO",
+      "function": "GTIOC13B",
       "direction": "output",
       "irq": null,
       "io_domain": "+3V3_MCU",
@@ -1982,7 +1983,7 @@
         "GTIOC13B",
         "LCD_EXTCLK_B"
       ],
-      "notes": "Backlight enable / PWM (EK-RA8D2 J1-1)"
+      "notes": "TPS61169 backlight PWM dim (hardware GPT13B GTIOC13B) + 100k PD"
     },
     {
       "ball": "P15",
@@ -3044,38 +3045,38 @@
     {
       "ball": "U16",
       "port": "P814",
-      "signal": "NC_P814",
-      "subsystem": "unassigned",
-      "function": "NC",
-      "direction": "unconnected",
+      "signal": "USB_DP",
+      "subsystem": "usb_dfu",
+      "function": "USB_DP",
+      "direction": "bidirectional",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "none",
+      "external_domain": "USB_FS",
       "table_1_17_tokens": [
         "IRQ16",
         "CRX0",
         "USB_DP",
         "GTIOC8B"
       ],
-      "notes": "Reserved / spare GPIO on 289-BGA"
+      "notes": "USB-C DFU/debug D+ via USBLC6-2SC6 ESD"
     },
     {
       "ball": "T16",
       "port": "P815",
-      "signal": "NC_P815",
-      "subsystem": "unassigned",
-      "function": "NC",
-      "direction": "unconnected",
+      "signal": "USB_DM",
+      "subsystem": "usb_dfu",
+      "function": "USB_DM",
+      "direction": "bidirectional",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "none",
+      "external_domain": "USB_FS",
       "table_1_17_tokens": [
         "IRQ15",
         "CTX0",
         "USB_DM",
         "GTIOC8A"
       ],
-      "notes": "Reserved / spare GPIO on 289-BGA"
+      "notes": "USB-C DFU/debug D- via USBLC6-2SC6 ESD"
     },
     {
       "ball": "E9",
