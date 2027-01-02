@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - "ra8-espresso-controller/**"
+      - "libs/footprints/**"
       - ".github/workflows/espresso-ci.yml"
   pull_request:
     branches: [main]
     paths:
       - "ra8-espresso-controller/**"
+      - "libs/footprints/**"
       - ".github/workflows/espresso-ci.yml"
 
 permissions:
@@ -30,6 +32,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /ra8-espresso-controller/
+            /libs/footprints/
             /.github/workflows/espresso-ci.yml
 
       - name: Set up Python

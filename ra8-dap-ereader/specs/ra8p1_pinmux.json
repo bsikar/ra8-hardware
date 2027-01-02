@@ -205,7 +205,7 @@
       "pullup_domain_v": 3.3,
       "pullup_rail": "+3V3_MCU",
       "pullup_ohm": 2200,
-      "arbitration_note": "Single-master RA8P1 IIC2_A bus; BQ25798 (0x6B) moved to private I2C_PD_LOCAL (TPS25751 I2Cc), eliminating multi-master collision. TPS651851 (0x68) isolated via U301 TCA9617BDCUR (VREF1=+3V3_MCU, VREF2=EN via 200k R378 to +3V3_EPD_LOGIC gated by PERIPH_5V_EN; 0V-offset LOWs < 0.4V V_IL & zero back-power when +5V0_PERIPH off).",
+      "arbitration_note": "Single-master RA8P1 IIC2_A bus; BQ25798 (0x6B) moved to private I2C_PD_LOCAL (TPS25751 I2Cc), eliminating multi-master collision. TPS651851 (0x68) isolated via U301 TCA9617BDCUR (VCCA=+3V3_MCU, VCCB=EN via 0R R378 to +3V3_EPD_LOGIC gated by PERIPH_5V_EN; A-side I2C_PWR 0V-offset / B-side EPD_I2C ~0.52V static offset & Ioff Hi-Z when +5V0_PERIPH off).",
       "devices": [
         {
           "device": "TPS25751SRSMR (USB-PD + Wet Port I2Ct)",
@@ -239,7 +239,7 @@
           "power_domain": "+5V0_PERIPH / +3V3_SYS",
           "power_gated": true,
           "enable_signal": "PERIPH_5V_EN",
-          "isolator": "TI PCA9306DCUR (U301; VREF1=+3V3_MCU, VREF2=EN via 200k R378 to +3V3_EPD_LOGIC gated by PERIPH_5V_EN; 0V-offset LOWs < 0.4V V_IL & Ioff Hi-Z when +5V0_PERIPH off)",
+          "isolator": "TI TCA9617BDCUR (U301; VCCA=+3V3_MCU, VCCB=EN via 0R R378 to +3V3_EPD_LOGIC gated by PERIPH_5V_EN; A-side I2C_PWR / B-side EPD_I2C & Ioff Hi-Z when +5V0_PERIPH off)",
           "notes": "Default 0x68 (alt 0x48 not used); isolated when PERIPH_5V_EN=0 to prevent SDA/SCL ESD clamping before +5V0_PERIPH rises"
         },
         {
@@ -282,10 +282,10 @@
       "pullup_domain_v": 3.3,
       "pullup_rail": "+3V3_MCU",
       "pullup_ohm": 4700,
-      "level_translation": "TT21100 (0x24) sits behind TI PCA9306DCUR (U304; VREF1=VDD_TOUCH_1V8, VREF2=+3V3_MCU, EN=TP_PWR_EN; 4.7k PU to VDD_TOUCH_1V8). XU316 (0x42) & TLV320ADC5120 (0x4E) sit behind TI PCA9306DCUR (U404; VREF1=+3V3_MCU, VREF2=EN via 200k R556 to +3V3_AUDIO_DIG; 0V-offset LOWs & Ioff when AUDIO_DIG_EN=0), and ES9039Q2M (0x48) sits behind U404 + U424 TCA9617BDCUR (VREF2=EN via 200k R559 to +3V3_DAC_AVCC; zero back-power when AUDIO_AUX_EN=0 & <0.4V V_IL). Prevents unpowered-device ~0.3V clamping of LIS2DTW12/OPT4001.",
+      "level_translation": "TT21100 (0x24) sits behind TI PCA9306DCUR (U304; VREF1=VDD_TOUCH_1V8, VREF2=+3V3_MCU, EN=TP_PWR_EN via 200k R317; 4.7k PU to VDD_TOUCH_1V8). XU316 (0x42) & TLV320ADC5120 (0x4E) sit behind TI TCA9617BDCUR (U404; VCCA=+3V3_MCU, VCCB=EN via 0R R556 to +3V3_AUDIO_DIG; A-side I2C_SENS / B-side I2C_AUDIO_DIG & Ioff Hi-Z when AUDIO_DIG_EN=0), and ES9039Q2M (0x48) sits behind B-to-A chained U404 + U424 TCA9617BDCUR (U424 VCCA=+3V3_AUDIO_DIG A-side on I2C_AUDIO_DIG, VCCB=EN via 0R R559 to +3V3_DAC_AVCC B-side on DAC_I2C; Ioff Hi-Z when AUDIO_AUX_EN=0). Prevents unpowered-device ~0.3V clamping of LIS2DTW12/OPT4001.",
       "isolators": {
-        "touch_1v8": "TI PCA9306DCUR (U304; EN=TP_PWR_EN)",
-        "audio_3v3_dig": "TI PCA9306DCUR (U404 on +3V3_AUDIO_DIG; plus U424 TCA9617BDCUR on +3V3_DAC_AVCC for ES9039Q2M 0x48)"
+        "touch_1v8": "TI PCA9306DCUR (U304; EN=TP_PWR_EN via 200k R317)",
+        "audio_3v3_dig": "TI TCA9617BDCUR (U404 on +3V3_AUDIO_DIG; plus B-to-A chained U424 TI TCA9617BDCUR on +3V3_DAC_AVCC for ES9039Q2M 0x48)"
       },
       "devices": [
         {
@@ -315,8 +315,8 @@
           "power_domain": "+3V3_AUDIO_DIG",
           "power_gated": true,
           "enable_signal": "AUDIO_DIG_EN",
-          "isolator": "TI PCA9306DCUR (U404; VREF1=+3V3_MCU, VREF2=EN via 200k R556 to +3V3_AUDIO_DIG, gated by AUDIO_DIG_EN)",
-          "notes": "Firmware-assigned I2C target address; isolated via U404 TCA9617BDCUR (0V-offset LOWs & Ioff Hi-Z) when +3V3_AUDIO_DIG off"
+          "isolator": "TI TCA9617BDCUR (U404; VCCA=+3V3_MCU, VCCB=EN via 0R R556 to +3V3_AUDIO_DIG, gated by AUDIO_DIG_EN)",
+          "notes": "Firmware-assigned I2C target address; isolated via U404 TCA9617BDCUR (A-side I2C_SENS / B-side I2C_AUDIO_DIG & Ioff Hi-Z) when +3V3_AUDIO_DIG off"
         },
         {
           "device": "OPT4001DTSR (Ambient Light Sensor)",
@@ -335,7 +335,7 @@
           "power_domain": "+3V3_AUDIO_DIG / +3V3_DAC_AVCC",
           "power_gated": true,
           "enable_signal": "AUDIO_DIG_EN",
-          "isolator": "TI PCA9306DCUR (U404 on +3V3_AUDIO_DIG + U424 on +3V3_DAC_AVCC; 0V-offset LOWs < 0.4V V_IL & zero back-power when AUDIO_AUX_EN=0)"
+          "isolator": "TI TCA9617BDCUR (U404 on +3V3_AUDIO_DIG + B-to-A chained U424 on +3V3_DAC_AVCC; Ioff Hi-Z when AUDIO_DIG_EN=0 or AUDIO_AUX_EN=0)"
         },
         {
           "device": "TLV320ADC5120IRTER (2-Ch 120dB Audio ADC)",
@@ -347,7 +347,7 @@
           "power_domain": "+3V3_AUDIO_DIG",
           "power_gated": true,
           "enable_signal": "AUDIO_DIG_EN",
-          "isolator": "TI PCA9306DCUR (U404; VREF1=+3V3_MCU, VREF2=EN via 200k R556 to +3V3_AUDIO_DIG, gated by AUDIO_DIG_EN)",
+          "isolator": "TI TCA9617BDCUR (U404; VCCA=+3V3_MCU, VCCB=EN via 0R R556 to +3V3_AUDIO_DIG, gated by AUDIO_DIG_EN)",
           "notes": "Hardware fixed 7-bit I2C address 0x4E (0x4C broadcast); captures 3.5mm CTIA TRRS mic + on-board IM73A135V01 MEMS mic"
         }
       ]

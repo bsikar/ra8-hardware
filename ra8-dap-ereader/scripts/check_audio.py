@@ -541,7 +541,7 @@ def main() -> int:
 
     print(
         f"PASS check_audio: {len(all_parts)} unique components verified across 4 A2 sheets, "
-        f"0 ERC errors, all footprints resolved, PCA9306/I_off/FSC-BT1058/ES9039Q2M/OPA1612/OPA1622/OPA1656+8xBUF634AIDDAR/G6K-2F-Y OK."
+        f"0 ERC errors, all footprints resolved, TCA9617B/I_off/FSC-BT1058/ES9039Q2M/OPA1612/OPA1622/OPA1656+8xBUF634AIDDAR/G6K-2F-Y OK."
     )
     return 0
 
