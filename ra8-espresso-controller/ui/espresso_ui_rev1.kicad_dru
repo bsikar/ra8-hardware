@@ -13,7 +13,8 @@
 
 (rule "BGA289_U1_fanout_clearance"
     (condition "A.intersectsArea('U1_BGA_FANOUT') || B.intersectsArea('U1_BGA_FANOUT')")
-    (constraint clearance (min 0.10mm)))
+    (constraint clearance (min 0.10mm))
+    (constraint hole_clearance (min 0.15mm)))
 
 # Keep 4-layer copper strictly out of ESP32-C6 PCB antenna zone
 (rule "ESP32_C6_RF_keepout"
