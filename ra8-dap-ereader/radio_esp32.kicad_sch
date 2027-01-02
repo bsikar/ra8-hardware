@@ -7,7 +7,7 @@
 	(title_block
 		(title "Wi-Fi 6 / BLE 5.3 Radio (ESP32-C6-WROOM-1-N8)")
 		(date "2026-12-18")
-		(rev "1.1")
+		(rev "1.0")
 		(company "ra8-hardware")
 	)
 	(lib_symbols

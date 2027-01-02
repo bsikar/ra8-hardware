@@ -3,7 +3,7 @@
 #chapter_header(
   7,
   "Digital Audio Front-End, Clocks, Core Supply & Bluetooth 5.3 Sink",
-  sheets: "P19 (audio_digital.kicad_sch · Rev 1.1)",
+  sheets: "P19 (audio_digital.kicad_sch · Rev 1.0)",
   summary: [
     Complete chip-by-chip electrical, timing, isolation, and PCB-DFM verification of the Digital Audio Front-End (`P19`, `108` total schematic components including `18` active ICs/oscillators, `21` bench test points, and `1` staged bring-up jumper). This sheet bridges three independent digital audio sources—the `XMOS XU316-1024-QF60B-C24` USB-HS UAC2/DSD512 processor (`U400`), the `Feasycom FSC-BT1058` Bluetooth 5.3 lossless sink (`U405`), and the host `RA8P1` `SSI1_B` bus—through a hardware-default-muted `500 MHz` FET crossbar (`U408`/`U409`) clocked by dual `43 fs`-jitter NDK master oscillators (`Y401`/`Y402`). Every cross-domain control, reset, I2C, and UART wire is protected by true `I_off` translators (`U410–U414`) or zero-offset pass-FET isolation (`U404`), eliminating back-powering across `+3V3_MCU`, `+1V8_SYS`, `+3V3_AUDIO_DIG`, `+0V9_XU316`, and `BT_VBAT_IN`.
   ],
@@ -572,7 +572,7 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the Digit
 )
 
 #math_proof_box("U405 Complete BT_VBAT_IN I_off Isolation & Power-On Sequencing Proof", [
-  *1. Zero Back-Powering Compliance (Feasycom Datasheet p. 15):* Feasycom mandates that `VDD_IO` must be powered before any voltage is applied to any PIO pin to avoid forward-biasing internal ESD structures. In Rev 1.1 (Wave 2 closure), `R409.1` (`VDD_IO`), `U411.14/8` (`VCCB/OE`), `U412.6` (`VCCB`), `U413.6` (`VCCB`), `R565.1`, `C422`, and `C513` all connect exclusively to `BT_VBAT_IN`. Consequently, when `BT_PWR_EN = 0`:
+  *1. Zero Back-Powering Compliance (Feasycom Datasheet p. 15):* Feasycom mandates that `VDD_IO` must be powered before any voltage is applied to any PIO pin to avoid forward-biasing internal ESD structures. In Rev 1.0, `R409.1` (`VDD_IO`), `U411.14/8` (`VCCB/OE`), `U412.6` (`VCCB`), `U413.6` (`VCCB`), `R565.1`, `C422`, and `C513` all connect exclusively to `BT_VBAT_IN`. Consequently, when `BT_PWR_EN = 0`:
   - `VBAT_IN = VDD_IO = 0.00 V` simultaneously (zero rail skew);
   - All `6` MCU-to-BT signals (`UART TX/RX/RTS/CTS`, `RESET_N`, `SYS_CTRL`) are severed in hardware by `U411–U413` `I_off` (`<= 5 µA` per pin, `0 V` at `U405`);
   - All `4` I2S/MCLK lines (`BT_I2S_BCK/LRCK/DATA`, `BT_MCLK`) are actively pulled to `0.00 V` by `R418/R420/R422/R424 = 47 kΩ`, preventing `U408/U409` leakage from floating `U405` PIOs even while `+3V3_AUDIO_DIG = 3.30 V`.

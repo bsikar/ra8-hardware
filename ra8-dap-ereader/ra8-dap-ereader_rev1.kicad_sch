@@ -5,9 +5,9 @@
 	(uuid "0586cc51-9c57-495b-a0c9-c29ba0d48166")
 	(paper "A3")
 	(title_block
-		(title "RA8P1 E-Reader & Digital Audio Player - Rev 1.1 Schematic Index")
+		(title "RA8P1 E-Reader & Digital Audio Player - Rev 1.0 Schematic Index")
 		(date "2026-12-18")
-		(rev "1.1")
+		(rev "1.0")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
@@ -104,7 +104,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "RA8P1 E-READER & DIGITAL AUDIO PLAYER — REV 1.1 COMPLETE SCHEMATIC (RA8HW-74)"
+	(text "RA8P1 E-READER & DIGITAL AUDIO PLAYER — REV 1.0 COMPLETE SCHEMATIC (RA8HW-74)"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects
@@ -116,7 +116,7 @@
 		)
 		(uuid "023f4914-df49-4ef4-b2e2-f8b0e743c5f5")
 	)
-	(text "Complete Rev 1.1 Schematic Architecture (22 subsystem sheets + index = 23 pages): Core MCU, 16-bit SDRAM, 64 MiB Octal NOR, microSD, Dual USB-C PD 3.1/OTG/Crossbar, 2S Battery/Power Tree,\nDirect-Drive EPD, Touch/FL, ESP32-C6 Wi-Fi, Rear Camera (RPi IMX708) & Flash, Controls/Sensors, XU316 UAC2, FSC-BT1058 BT, ES9039Q2M DAC + OPA1612 I/V, Headphone Amps & Guard/Jacks/ADC."
+	(text "Complete Rev 1.0 Schematic Architecture (22 subsystem sheets + index = 23 pages): Core MCU, 16-bit SDRAM, 64 MiB Octal NOR, microSD, Dual USB-C PD 3.1/OTG/Crossbar, 2S Battery/Power Tree,\nDirect-Drive EPD, Touch/FL, ESP32-C6 Wi-Fi, Rear Camera (RPi IMX708) & Flash, Controls/Sensors, XU316 UAC2, FSC-BT1058 BT, ES9039Q2M DAC + OPA1612 I/V, Headphone Amps & Guard/Jacks/ADC."
 		(exclude_from_sim no)
 		(at 20.32 30.48 0)
 		(effects
@@ -1008,7 +1008,7 @@
 		)
 		(uuid "74bbe004-d873-57e2-9f7d-ffc91bdea47e")
 	)
-	(text "MASTER FAB, STACKUP & KEEP-OUT NOTES (REV 1.1)"
+	(text "MASTER FAB, STACKUP & KEEP-OUT NOTES (REV 1.0)"
 		(exclude_from_sim no)
 		(at 27.94 263.525 0)
 		(effects

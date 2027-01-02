@@ -5,7 +5,7 @@
   "Direct-Drive E-Ink EPD, Capacitive Touch & Dual-Temp Frontlight",
   sheets: "P13 (display_epd.kicad_sch) & P14 (display_touch_frontlight.kicad_sch)",
   summary: [
-    Complete chip-by-chip electrical, analytical, Ngspice, bench-testability, and mechanical/DFM verification of the RA8 Revision 1.1 display subsystem across Sheets P13 and P14. Covers the direct-drive `6.0"` Carta 1300 `ED060KHE` (`VD1405-FOH` / Kobo Clara BW `X-N365-NTX-EPD-0`) parallel interface (`J300`), the `TPS651851RSLR` high-voltage EPD PMIC (`U300`, `D300–D303`, `TH300`, `Q306`) with `0.40 mm` `EPD_HV` creepage enforcement, zero-offset and `1.8 V ↔ 3.3 V` `PCA9306DCUR` I2C isolators (`U301`, `U304`), `I_off`-isolated `SN74AXC8T245PWR` / `SN74AXC1T45DBVR` bus shifters (`U325–U327`, `U305–U306`) incorporating the TI `SCES875C` Table 7-1 `DIR1=H, DIR2=L` fix, `0.50 A` `TPS22950CDDCR` load switches (`U323`, `U302`, `U303`), dual-CCT `TPS61165DBVR` boost frontlight drivers (`U307`, `U308`, `D304–D305`, `C334/C337`), dual-contact Hirose `FH34SRJ` ZIF connectors (`J300–J302`) with `0.25 × 0.65 mm` paste reduction and `28–29 mm` 3D enclosure wrap geometry, and all `17` `PCB Copper Pad` bench test points (`TP300–TP309`, `TP316–TP318`, `TP324–TP327`).
+    Complete chip-by-chip electrical, analytical, Ngspice, bench-testability, and mechanical/DFM verification of the RA8 Revision 1.0 display subsystem across Sheets P13 and P14. Covers the direct-drive `6.0"` Carta 1300 `ED060KHE` (`VD1405-FOH` / Kobo Clara BW `X-N365-NTX-EPD-0`) parallel interface (`J300`), the `TPS651851RSLR` high-voltage EPD PMIC (`U300`, `D300–D303`, `TH300`, `Q306`) with `0.40 mm` `EPD_HV` creepage enforcement, zero-offset and `1.8 V ↔ 3.3 V` `PCA9306DCUR` I2C isolators (`U301`, `U304`), `I_off`-isolated `SN74AXC8T245PWR` / `SN74AXC1T45DBVR` bus shifters (`U325–U327`, `U305–U306`) incorporating the TI `SCES875C` Table 7-1 `DIR1=H, DIR2=L` fix, `0.50 A` `TPS22950CDDCR` load switches (`U323`, `U302`, `U303`), dual-CCT `TPS61165DBVR` boost frontlight drivers (`U307`, `U308`, `D304–D305`, `C334/C337`), dual-contact Hirose `FH34SRJ` ZIF connectors (`J300–J302`) with `0.25 × 0.65 mm` paste reduction and `28–29 mm` 3D enclosure wrap geometry, and all `17` `PCB Copper Pad` bench test points (`TP300–TP309`, `TP316–TP318`, `TP324–TP327`).
   ],
 ) <ch05-display-touch-fl>
 
@@ -309,7 +309,7 @@ Five Texas Instruments `AXC` dual-supply transceivers (`U325`, `U326`, `U327` on
 #design_rationale(title: "MANDATORY SILICON FIX — TI SCES875C Table 7-1 (p. 20): DIR1 = H, DIR2 = L for All-8-Bit A → B")[
   Unlike older octal transceivers where two direction pins share identical active-high polarity, the `SN74AXC8T245` (`TI SCES875C`, Section 7.4, *Table 7-1 Function Table*, p. 20) uses *`DIR2` as a polarity-inversion selector relative to `DIR1` for Bits 5:8*! Specifically:
   - Setting `~OE = L`, `DIR1 = H`, and `DIR2 = H` drives Bits 1:4 *`A → B`* but reverses Bits 5:8 to *`B → A`*! Had `DIR2` been tied HIGH naively, `U325` (`EPD_D4..D7`) and `U326` (`EPD_XON/OEV/CKV/SPV`) would drive directly into the active `RA8P1` output pins, causing severe CMOS bus contention and a dead display.
-  - Both *`U325`* and *`U326`* in the live Rev 1.1 schematic explicitly tie *`~OE` (Pin 22) = `GND (L)`*, *`DIR1` (Pin 2) = `+3V3_MCU (H)`*, and *`DIR2` (Pin 11) = `GND (L)`* (also regression-locked in `scripts/check_peripherals.py` L390–L394), guaranteeing all 8 bits transmit strictly *`A → B`* (`RA8P1 → J300`) as proven verbatim in @tab-ch5-sces875c!
+  - Both *`U325`* and *`U326`* in the live Rev 1.0 schematic explicitly tie *`~OE` (Pin 22) = `GND (L)`*, *`DIR1` (Pin 2) = `+3V3_MCU (H)`*, and *`DIR2` (Pin 11) = `GND (L)`* (also regression-locked in `scripts/check_peripherals.py` L390–L394), guaranteeing all 8 bits transmit strictly *`A → B`* (`RA8P1 → J300`) as proven verbatim in @tab-ch5-sces875c!
 ]
 
 #eng_table(
@@ -317,7 +317,7 @@ Five Texas Instruments `AXC` dual-supply transceivers (`U325`, `U326`, `U327` on
   align: (center, center, center, center, center, left),
   text-size: 7.7pt,
   caption: [Verbatim reproduction of TI `SN74AXC8T245` (`SCES875C`, p. 20) Table 7-1 Function Table proving the mandatory `DIR1 = H, DIR2 = L` strapping on `U325` and `U326`.],
-  [*`~OE` (Pin 22)*], [*`DIR1` (Pin 2)*], [*`DIR2` (Pin 11)*], [*Bits 1:4 (`A1..4`/`B1..4`)*], [*Bits 5:8 (`A5..8`/`B5..8`)*], [*RA8 Rev 1.1 Design Status*],
+  [*`~OE` (Pin 22)*], [*`DIR1` (Pin 2)*], [*`DIR2` (Pin 11)*], [*Bits 1:4 (`A1..4`/`B1..4`)*], [*Bits 5:8 (`A5..8`/`B5..8`)*], [*RA8 Rev 1.0 Design Status*],
   [`H`], [`X`], [`X`], [Disabled (`Hi-Z`)], [Disabled (`Hi-Z`)], [Not used (`VCC` isolation handles `Hi-Z`)],
   [`L`], [`L`], [`L`], [`B → A`], [`B → A`], [Not used],
   [`L`], [`L`], [`H`], [`B → A`], [`A → B`], [Split opposite-direction mode],

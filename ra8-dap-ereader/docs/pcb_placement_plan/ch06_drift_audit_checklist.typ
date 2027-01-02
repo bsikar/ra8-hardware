@@ -149,5 +149,5 @@ thermal, RF, or mechanical constraints established in Chapters 0–5:
     image("assets/diagrams/pcb_3d_top.png", width: 100%, height: 3.1in, fit: "contain"),
     image("assets/diagrams/pcb_3d_bottom.png", width: 100%, height: 3.1in, fit: "contain"),
   ),
-  caption: [Measured KiCad 10 raytraced 3D renders of the clean unrouted Rev 1.1 placement (`1,330` comps, `0` tracks/vias/pours). *Left:* Top (`F.Cu`) showing RF antennas, `RA8P1`, `8× BUF634AIDDAR`, `6× Omron G6K-2F-Y` showcase row, and gold audio jacks. *Right:* Bottom (`B.Cu`, `<= 1.1 mm`) showing radial `U1` core decoupling, `U321`/`U322`, `ESD441`, and clear POFV EP arrays.],
+  caption: [Measured KiCad 10 raytraced 3D renders of the clean unrouted Rev 1.0 placement (`1,330` comps, `0` tracks/vias/pours). *Left:* Top (`F.Cu`) showing RF antennas, `RA8P1`, `8× BUF634AIDDAR`, `6× Omron G6K-2F-Y` showcase row, and gold audio jacks. *Right:* Bottom (`B.Cu`, `<= 1.1 mm`) showing radial `U1` core decoupling, `U321`/`U322`, `ESD441`, and clear POFV EP arrays.],
 ) <fig-pcb-3d-pair>

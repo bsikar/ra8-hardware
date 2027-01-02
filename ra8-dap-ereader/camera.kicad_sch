@@ -7,7 +7,7 @@
 	(title_block
 		(title "Rear Camera: RPi Camera Module 3 (IMX708, 24 MHz) & Flash")
 		(date "2026-12-18")
-		(rev "1.1")
+		(rev "1.0")
 		(company "ra8-hardware")
 	)
 	(lib_symbols

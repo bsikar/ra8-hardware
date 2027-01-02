@@ -67,7 +67,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U441.png",
-  [Live Rev 1.1 P22 schematic crop of `U441`/`U442` (`LM339BPWR`), `R493` (`4×22 kΩ`), `C480–C483` (`4.7 µF`), and `R492/R494/R498` reference ladder.],
+  [Live Rev 1.0 P22 schematic crop of `U441`/`U442` (`LM339BPWR`), `R493` (`4×22 kΩ`), `C480–C483` (`4.7 µF`), and `R492/R494/R498` reference ladder.],
   "assets/ds_audio/ds_lm339_app.png",
   [Official TI `LM339B` datasheet window-comparator reference topology (`SLCS006`, p. 20) showing open-collector wired-OR output.],
   caption: [Side-by-side comparison of live `U441`/`U442` DC-offset window guard and official TI `LM339B` application reference.],
@@ -128,7 +128,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U448.png",
-  [Live Rev 1.1 P22 schematic crop of `U448` (`SN74LVC1G97DBVR`), `R487` (`100 kΩ`), and `TP458` (`RELAY_ALLOW`).],
+  [Live Rev 1.0 P22 schematic crop of `U448` (`SN74LVC1G97DBVR`), `R487` (`100 kΩ`), and `TP458` (`RELAY_ALLOW`).],
   "assets/ds_audio/ds_sn74lvc1g97_pinout.png",
   [Official TI `SN74LVC1G97` datasheet DBV pinout (`SCES416O`, p. 3) defining `Pin 1=In1`, `Pin 3=In0`, `Pin 6=In2`, `Pin 4=Y`.],
   caption: [Side-by-side comparison of live `U448` mute interlock and official TI `SN74LVC1G97` pinout.],
@@ -179,7 +179,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U453.png",
-  [Live Rev 1.1 P22 schematic crop of `U453` (`INA180A2`), `R530` (`20 mΩ`), and `U454` (`LM393BIDR`) fixed pins 5/6 latch.],
+  [Live Rev 1.0 P22 schematic crop of `U453` (`INA180A2`), `R530` (`20 mΩ`), and `U454` (`LM393BIDR`) fixed pins 5/6 latch.],
   "assets/ds_audio/ds_ina180a2_app.png",
   [Official TI `INA180` high-side current-sense application circuit (`SBOS741`, p. 1) matching `VSYS`/`VSYS_HP` Kelvin sensing.],
   caption: [Side-by-side comparison of live `U453` over-current sense front-end and official TI `INA180` reference.],
@@ -187,7 +187,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U454.png",
-  [Live Rev 1.1 P22 schematic crop of `U454` (`LM393BIDR`) showing fixed `Pin 5 (+) = OC_REF_1V65`, `Pin 6 (-) = OC_LATCH_H`, `OC_OUTB`, and `D415` (`Q403` and `D416` sit immediately adjacent on Sheet P22).],
+  [Live Rev 1.0 P22 schematic crop of `U454` (`LM393BIDR`) showing fixed `Pin 5 (+) = OC_REF_1V65`, `Pin 6 (-) = OC_LATCH_H`, `OC_OUTB`, and `D415` (`Q403` and `D416` sit immediately adjacent on Sheet P22).],
   "assets/ds_audio/ds_lm393b_pinout.png",
   [Official TI `LM393B` SOIC-8 (`D`) pinout (`SLCS005`, p. 3) confirming `Pin 5 = IN2+`, `Pin 6 = IN2-`, `Pin 7 = OUT2`.],
   caption: [Side-by-side verification of fixed `U454B` latch comparator pin polarity against official TI `LM393B` pinout.],
@@ -242,7 +242,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U452.png",
-  [Live Rev 1.1 P22 schematic crop of `U452` (`TMP1075DGKR`, `0x49`), `R550` (`10 kΩ`), `C508` (`100 nF`), and `TP449` (`THERM_ALERT_N`).],
+  [Live Rev 1.0 P22 schematic crop of `U452` (`TMP1075DGKR`, `0x49`), `R550` (`10 kΩ`), `C508` (`100 nF`), and `TP449` (`THERM_ALERT_N`).],
   "assets/ds_audio/ds_tmp1075_pinout.png",
   [Official TI `TMP1075` DGK pinout (`SBOS934`, p. 4) confirming `Pin 1=SDA`, `Pin 2=SCL`, `Pin 3=ALERT`, `Pin 7=A0`.],
   caption: [Side-by-side comparison of live `U452` thermal monitor and official TI `TMP1075` pinout.],
@@ -291,7 +291,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 
 #chip_figure_pair(
   "assets/sch_crops/sch_K400.png",
-  [Live Rev 1.1 P22 schematic crop of `K400`/`K401` mute relays, `R504` (`4×100 Ω` bleed), `Q400`, and `D402` flyback clamp.],
+  [Live Rev 1.0 P22 schematic crop of `K400`/`K401` mute relays, `R504` (`4×100 Ω` bleed), `Q400`, and `D402` flyback clamp.],
   "assets/ds_audio/ds_g6k_2f_y_pkg_pinout.png",
   [Official Omron `G6K-2F-Y` outside-L gull-wing DPDT package & bottom-view terminal arrangement (`en-g6k.pdf`, p. 6; `-2F` = outside-L, `-2G` = inside-L).],
   caption: [Side-by-side comparison of live `K400`/`K401` mute-relay stage and official Omron `G6K-2F-Y` terminal map.],
@@ -339,7 +339,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 
 #chip_figure_pair(
   "assets/sch_crops/sch_J401.png",
-  [Live Rev 1.1 P22 schematic crop of `J401` (`SJ-43516-SMT-TR`), `R537`/`R538`, `D409`/`D417`/`D418` (`PESD18VF1BL`), and `U444` (`SN74LVC1G04`).],
+  [Live Rev 1.0 P22 schematic crop of `J401` (`SJ-43516-SMT-TR`), `R537`/`R538`, `D409`/`D417`/`D418` (`PESD18VF1BL`), and `U444` (`SN74LVC1G04`).],
   "assets/ds_audio/ds_sj43516_mech_land.png",
   [Official Same Sky `SJ-43516-SMT-TR` mechanical drawing & PCB land pattern (`sj-4351x-smt.pdf`, p. 2).],
   caption: [Side-by-side comparison of live `J401` `3.5 mm` TRRS circuit and official Same Sky mechanical/land specification.],
@@ -347,7 +347,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U444.png",
-  [Live Rev 1.1 P22 schematic crop of `U444` (`SN74LVC1G04DBVR`), `R561` (`10 kΩ`), and `C487` (`10 nF`) jack-detect inverter.],
+  [Live Rev 1.0 P22 schematic crop of `U444` (`SN74LVC1G04DBVR`), `R561` (`10 kΩ`), and `C487` (`10 nF`) jack-detect inverter.],
   "assets/ds_audio/ds_sn74lvc1g04_pinout.png",
   [Official TI `SN74LVC1G04` DBV pinout (`SCES214`, p. 3) confirming `Pin 2=A`, `Pin 4=Y`, `Pin 5=VCC`.],
   caption: [Side-by-side verification of live `U444` `3.5 mm` detect inverter and official TI `SN74LVC1G04` pinout.],
@@ -385,7 +385,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 
 #chip_figure_pair(
   "assets/sch_crops/sch_J402.png",
-  [Live Rev 1.1 P22 schematic crop of `J402` (`NBA1-24-001`), `D410–D413`/`D419` (`PESD18VF1BL`), `R571` (`10 kΩ`), `D420` (`BAT54S`), and `C509` (feeding adjacent Schmitt buffer `U459` `SN74LVC1G17` and Wave 5 `R573`/`C522` moisture tap on Sheet P22).],
+  [Live Rev 1.0 P22 schematic crop of `J402` (`NBA1-24-001`), `D410–D413`/`D419` (`PESD18VF1BL`), `R571` (`10 kΩ`), `D420` (`BAT54S`), and `C509` (feeding adjacent Schmitt buffer `U459` `SN74LVC1G17` and Wave 5 `R573`/`C522` moisture tap on Sheet P22).],
   "UNAVAILABLE: Nippon Dics NBA1-24-001 mechanical drawing is distributor-restricted; JEITA RC-8141C 4.4 mm 5-pole pinout (Tip=L+, R1=L-, R2=R+, R3=R-, Sleeve=GND, B/TC=detect) and 12-pad footprint (7 unique nets) verified against custom Audio:NBA1-24-001.kicad_mod.",
   [Nippon Dics `NBA1-24-001` distributor-restricted drawing status (transparently noted; never fabricated).],
   caption: [Live `J402` `4.4 mm` balanced jack & wet-jack guard circuit alongside vendor datasheet status.],
@@ -438,7 +438,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U450.png",
-  [Live Rev 1.1 P22 schematic crop of `U450` (`TLV320ADC5120IRTER`), `FB401`, `R524–R527`, `C491–C504`, `TP405`, and `TP406`.],
+  [Live Rev 1.0 P22 schematic crop of `U450` (`TLV320ADC5120IRTER`), `FB401`, `R524–R527`, `C491–C504`, `TP405`, and `TP406`.],
   "assets/ds_audio/ds_tlv320adc5120_app.png",
   [Official TI `TLV320ADC5120` typical application schematic (`SBASA58A`, p. 112) confirming `AREG`/`DREG`/`VREF`/`MICBIAS` decoupling.],
   caption: [Side-by-side comparison of live `U450` audio ADC schematic and official TI `TLV320ADC5120` application reference.],
@@ -479,7 +479,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 
 #chip_figure_pair(
   "assets/sch_crops/sch_MK400.png",
-  [Live Rev 1.1 P22 schematic crop of `MK400` (`IM73A135V01`), matched `R520`/`R521` (`1 kΩ`) and `C493`/`C517` (`220 pF`), and `+2V5_MIC` feed (regulated by adjacent `U451` `TPS7A2025` with `TP459` on Sheet P22).],
+  [Live Rev 1.0 P22 schematic crop of `MK400` (`IM73A135V01`), matched `R520`/`R521` (`1 kΩ`) and `C493`/`C517` (`220 pF`), and `+2V5_MIC` feed (regulated by adjacent `U451` `TPS7A2025` with `TP459` on Sheet P22).],
   "UNAVAILABLE: Infineon IM73A135V01 PDF download endpoint returns HTTP 202 anti-bot challenge; electrical limits (VDD 1.52–3.0 V, 73 dB(A) SNR, 135 dBSPL AOP, IP57 sealed dual-membrane) verified against official Infineon product documentation.",
   [Infineon `IM73A135V01` WAF-gated datasheet status (transparently noted; never fabricated).],
   caption: [Live `MK400`/`U451` differential MEMS capture stage alongside Infineon datasheet availability note.],
@@ -507,7 +507,7 @@ To combine splash/wet-port survival (`IP54/IPX4+` unibody + exposed bottom ports
   align: (center, left, left, left),
   text-size: 7.5pt,
   inset: (x: 4.0pt, y: 3.3pt),
-  caption: [Master IPC-CC-830 selective conformal coating Keep-In / Keep-Out specification across Rev 1.1 PCBA.],
+  caption: [Master IPC-CC-830 selective conformal coating Keep-In / Keep-Out specification across Rev 1.0 PCBA.],
   [*Directive*], [*Subsystem & Sheets*], [*Protected / Masked RefDes*], [*Engineering Rationale & Process Control*],
   [#verdict_badge("KEEP-IN")], [USB-C Wet-Port Front-Ends (`P09`, `P23`)], [`D200/B`, `U200/B`, `U214/U215`, `Q200/201/B`, `SBU`/`CC` passives], [Prevents dendritic growth & `20 V` `VBUS`-to-`SBU`/`D±` leakage during wet-port events (mask `J200/B` shell interiors!).],
   [#verdict_badge("KEEP-IN")], [EPD High-Voltage Stage (`P13`)], [`U300` (`TPS651851`), `D302–D303`, `+22 V`/`-20 V`/`±15 V` passives], [Augments `0.40 mm` `EPD_HV` creepage margin (`42.2 V` peak `VGH-VGL`) against condensation.],
@@ -526,7 +526,7 @@ To combine splash/wet-port survival (`IP54/IPX4+` unibody + exposed bottom ports
   "Complete Five-Bus I2C Address Map & Sink-Current Verification",
   sheets: "All 5 Control Buses Across Sheets P05, P09–P10, P13–P14, P16, P18–P20, P22–P23",
   summary: [
-    Exhaustive verification of all `17` I2C slave devices across `5` strictly single-master `400 kHz` Fast-Mode buses derived directly from the live Rev 1.1 netlist (`exports/ereader_rev1_netlist.xml`). Every bus has zero 7-bit address collisions, `0 V`-offset `PCA9306DCUR` `I_off` isolation bridges across all power-gated or `0.4 V` `V_IL`-sensitive domains, and worst-case pull-up sink currents `I_OL < 2.0 mA` at `V_OL = 0.4 V`.
+    Exhaustive verification of all `17` I2C slave devices across `5` strictly single-master `400 kHz` Fast-Mode buses derived directly from the live Rev 1.0 netlist (`exports/ra8-dap-ereader_rev1_netlist.xml`). Every bus has zero 7-bit address collisions, `0 V`-offset `PCA9306DCUR` `I_off` isolation bridges across all power-gated or `0.4 V` `V_IL`-sensitive domains, and worst-case pull-up sink currents `I_OL < 2.0 mA` at `V_OL = 0.4 V`.
   ],
 ) <app-i2c>
 
@@ -594,7 +594,7 @@ The project repository contains *`25` custom `.kicad_mod` footprints* across `li
 - *Mandatory POFV (Resin-Plugged & Copper-Capped Via-in-Pad):* Required on all `0.4–0.5 mm` BGA/QFN and thermal exposed pads: `U1` (`289-LFBGA`), `U201`/`U201B` (`TPS25751S`), `U211` (`BQ29209` — *`EP = BATT_MINUS`*, NEVER tie to `GND`!), `U213` (`BQ25798`), `U300` (`TPS651851` — *`EP = VN_N16V = -16 V`*, NEVER tie to `GND`!), `U400` (`XU316`), `U421` (`LT3094` — *`EP = -5V5_AUDIO_PRE`*, NEVER tie to `GND`!), `U425`/`U426` (`OPA1622IDRCR` — *`EP = -5V0_AUDIO`*, NEVER tie to `GND`!), `U429–U436` (`8× BUF634AIDDAR` — *`EP = BW = -12V0_HP`*, NEVER tie to `GND`!), and `U437` (`LT8582`).
 - *RF, High-Voltage & Waterproof Keep-Outs:* `U309` (`ESP32-C6`: `18.0 × 6.73 mm` under-antenna + `15 mm` side keepout / dielectric PPS/LCP enclosure zone `Y >= +63.50 mm`); `U405` (`FSC-BT1058`: `23.0 × 10.1 mm` all-layer keepout); `EPD_HV` (`P13`: `>= 0.40 mm` track clearance for `42.2 V` `VGH-VGL`, `0.15 mm` package exemption at `U300`, expanded in Wave 5 `ereader_rev1.kicad_pro` to cover `*VB_16V*`, `*VB_SW*`, `*VN_N16V*`, `*VN_SW*`, `*VDDH_*`, `*VEE_*`, `*FL_COOL_P*`, `*FL_WARM_P*`); waterproof O-ring flange keep-outs around `J200`/`J200B`, `J100`, `J401`, `J402`, and `MK400`.
 
-== Mechanical Interface Cross-Reference (Rev 1.1 Production vs. Rev 2 ECOs)
+== Mechanical Interface Cross-Reference (Rev 1.0 Production vs. Rev 2 ECOs)
 
 Derived 1:1 from `mechanical/build_enclosure.py` (V3.6b monolithic `126.0 × 168.8 × 23.00 mm` CNC `6061-T6` unibody—including the V3.6b CNC foil-lip fix `24b_rf_seam_gasket` open-face `Z = 0.75..1.15 mm` floor channel with `0.75 mm` solid interior floor and `0.0000 mm³` interference—PCB `Ry(180°)` datum with `F.Cu` at `Z = 16.00 mm` facing rear `-Z` and `B.Cu` at `Z = 17.60 mm` facing front `+Z`, `Z_SPLIT = 19.20 mm` `Ø0.80 mm` Parker O-ring static face seal):
 
@@ -603,8 +603,8 @@ Derived 1:1 from `mechanical/build_enclosure.py` (V3.6b monolithic `126.0 × 168
   align: (left, left, left),
   text-size: 7.4pt,
   inset: (x: 4.0pt, y: 3.1pt),
-  caption: [Rev 1.1 PCBA-to-enclosure mechanical interface mapping and planned Rev 2 ECO roadmap (`build_enclosure.py`).],
-  [*Interface / Datum*], [*Rev 1.1 Verified Hardware (`ereader_rev1`)*], [*Rev 2 ECO Roadmap (Explicitly Deferred)*],
+  caption: [Rev 1.0 PCBA-to-enclosure mechanical interface mapping and planned Rev 2 ECO roadmap (`build_enclosure.py`).],
+  [*Interface / Datum*], [*Rev 1.0 Verified Hardware (`ra8-dap-ereader_rev1`)*], [*Rev 2 ECO Roadmap (Explicitly Deferred)*],
   [`J100` microSD Slot (P08)], [`DM3AT-SF-PEJM5` bare-card push-push socket (`Z_c = 15.05 mm`); sealed by CNC O-ring port plug (`Part 14`) actuated by exterior SIM-pin rocker (`14b`) outboard of O-ring.], [Upgrade `J100` to tray-eject socket (`Molex 505330` / `Hirose KP15B`) with full `15.2 × 11.2 mm` sled.],
   [`J200` / `J200B` USB-C (P09, P23)], [`12401610E4#2A` standard mid-mount (`Z_c = 14.42 mm`, `0.795 mm <= 0.80 mm` USB-IF latch setback) relying on enclosure face O-ring + `TMUXHS221` / `TPD6S300A` wet-port guard.], [Upgrade to native `IPX8` O-ring-flanged USB-C receptacles (retain wet-port electrical guard).],
   [`J304` Rear Camera (P16)], [`TE 1-1734248-5` 15-pin FFC (`IMX708` lens at `(+41.0, +42.0) mm`, `D306` flash at `(+25.5, +42.0) mm`) via `50–60 mm` Wurth `686715050001`/`60001` Type 2 origami FFC.], [Retain Type 2 FFC geometry; evaluate rigid-flex only for volume production.],
@@ -737,7 +737,7 @@ Wave 2 expanded board-wide testability from `44` baseline test points (`103` gap
   [*Verification Gate / Tool*], [*Baseline (Pre-W1)*], [*Final (Wave 5)*], [*Key Closure Highlights*], [*Verdict*],
   [KiCad 10 `sch erc --severity-all` (`23` sheets)], [`0` err / `6` warn], [*`0` err / `0` warn*], [Synced all `lib_symbol_mismatch` symbols and closed every wire/label ERC warning (`--exit-code-violations` exit `0`).], [#verdict_badge("PASS")],
   [`audit_schematic_`\ `excellence.py` (`23` sheets)], [`385` geom + `6` ERC (`391` total)], [*`0 / 391` defects*], [Eliminated all `2` ref mismatches, `68` low-deg / `23` 4-way junctions, `117` power/GND rotations, `97` far passives, `10` title-block hits.], [#verdict_badge("PASS")],
-  [Visual QA (250-DPI PNG + PIL zoom, P01–P23)], [`> 80` visual issues], [*`0` CRIT / `0` MAJ*], [All Wave 2D + Wave 5 visual audits `PASS`; all 23 title blocks synced `Rev 1.1` / `2026-12-18`.], [#verdict_badge("PASS")],
+  [Visual QA (250-DPI PNG + PIL zoom, P01–P23)], [`> 80` visual issues], [*`0` CRIT / `0` MAJ*], [All Wave 2D + Wave 5 visual audits `PASS`; all 23 title blocks synced `Rev 1.0` / `2026-12-18`.], [#verdict_badge("PASS")],
   [Canonical BOM, MPN & MLCC Derating (`#123`, W5)], [`22` findings (`5` CRIT)], [*`0` CRIT / `0` MAJ*], [`1,330` comps (`1,147` BOM / `183` excl / `0` `?` / `0` DNP); `0` caps `< 2.0×` nom / `1.8×` max; `50 V`/`100 V` upgrades (`C334`/`337`, `VBUS`), `C523–C542` bypasses, `L407`/`408` `3.8 A`, `D400`/`401` `B340A`.], [#verdict_badge("PASS")],
   [Custom & Std Footprints (`#101`, `#123`)], [`10` findings (`2` CRIT)], [*`0` mismatches*], [`1` created (`J1`), `8` patched (`U400`, `U450`, `J300–302`, `U405`, `J402`, `U309`), `TI_DMQ0006A` verified, `1,330/1,330` pin-pad exact.], [#verdict_badge("PASS")],
   [Subsystem Python Verification Suite (`7 / 7`)], [Partial], [*`7 / 7` PASS*], [`check_mcu_core.py`, `check_memory.py`, `check_power.py`, `check_power_budget.py`, `check_peripherals.py`, `check_audio.py`, `check_pinmux.py` (plus `check_full_board.py` post-PCB sync).], [#verdict_badge("PASS")],

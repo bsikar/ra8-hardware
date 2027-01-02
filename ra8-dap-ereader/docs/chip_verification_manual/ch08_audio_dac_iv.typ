@@ -5,7 +5,7 @@
   "Reference DAC, Ultra-Low-Noise Rails & Balanced I/V–LPF",
   sheets: "P20 (audio_dac_iv.kicad_sch · ES9039Q2M DAC, I/V LPF & Quiet Rails)",
   summary: [
-    Complete chip-by-chip electrical, mathematical, simulation, and physical layout verification of Sheet `P20` (`audio_dac_iv.kicad_sch`, Rev 1.1). This chapter audits the hardware enable interlock (`U423`), the dual-polarity switched pre-regulators (`U418` `Power:TPS629210DRLR`—explicitly documenting the Wave 2 critical recovery of six scrambled pins per TI `SLVSGE0B` Table 6-1—and `U419` `TPS63700DRCR` with `D404`), the cascaded ultra-low-noise linear post-regulators (`U420` `LT3045`, `U421` `LT3094`, `U422` `LT3042`) with `R532`/`R533` ROHM `PMR10EZPJ000` staged bring-up jumpers, the zero-offset `I2C` isolation bridge (`U424` `PCA9306DCUR` with `C514 = 100 pF` `C0G`), the 32-bit stereo HyperStream IV reference DAC (`U415` `ES9039Q2M`, `0x48`), and the balanced transimpedance I/V + 2nd-order ultrasonic low-pass filter (`U416`/`U417`, `2× OPA1612AIDR`).
+    Complete chip-by-chip electrical, mathematical, simulation, and physical layout verification of Sheet `P20` (`audio_dac_iv.kicad_sch`, Rev 1.0). This chapter audits the hardware enable interlock (`U423`), the dual-polarity switched pre-regulators (`U418` `Power:TPS629210DRLR`—explicitly documenting the Wave 2 critical recovery of six scrambled pins per TI `SLVSGE0B` Table 6-1—and `U419` `TPS63700DRCR` with `D404`), the cascaded ultra-low-noise linear post-regulators (`U420` `LT3045`, `U421` `LT3094`, `U422` `LT3042`) with `R532`/`R533` ROHM `PMR10EZPJ000` staged bring-up jumpers, the zero-offset `I2C` isolation bridge (`U424` `PCA9306DCUR` with `C514 = 100 pF` `C0G`), the 32-bit stereo HyperStream IV reference DAC (`U415` `ES9039Q2M`, `0x48`), and the balanced transimpedance I/V + 2nd-order ultrasonic low-pass filter (`U416`/`U417`, `2× OPA1612AIDR`).
   ],
 ) <ch08-audio-dac-iv>
 
@@ -116,7 +116,7 @@ Sheet `P20` sits at the exact digital-to-analog boundary of the RA8 audio subsys
   text-size: 7.4pt,
   inset: (x: 4.0pt, y: 3.1pt),
   caption: [Pin-by-pin audit of the Wave 2 `U418` (`TPS629210DRLR`) symbol recovery against TI `SLVSGE0B` Table 6-1.],
-  [*Pin*], [*Legacy `Audio:` Symbol*], [*TI `SLVSGE0B` Table 6-1*], [*Live Rev 1.1 Net (`Power:TPS629210DRLR`)*], [*Match*],
+  [*Pin*], [*Legacy `Audio:` Symbol*], [*TI `SLVSGE0B` Table 6-1*], [*Live Rev 1.0 Net (`Power:TPS629210DRLR`)*], [*Match*],
   [`1`], [`FB/VSET`], [`FB/VSET`], [`FB_PRE` (`R429 = 80.6 kΩ`, `R430 = 10.0 kΩ` `0.1%`)], [Matched],
   [`2`], [`AGND` _(WRONG)_], [`PG`], [`unconnected-(U418-PG-Pad2)` (NC open-drain)], [*Fixed*],
   [`3`], [`EN` _(WRONG)_], [`VOS`], [`+5V5_AUDIO_PRE` (output voltage sense after `L405`)], [*Fixed*],
@@ -142,7 +142,7 @@ Sheet `P20` sits at the exact digital-to-analog boundary of the RA8 audio subsys
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U418.png",
-  [Live Rev 1.1 schematic crop of `U418` (`Power:TPS629210DRLR`) showing all 8 pins verified against `SLVSGE0B`, `L405 = 2.2 µH`, and `R429/R430`.],
+  [Live Rev 1.0 schematic crop of `U418` (`Power:TPS629210DRLR`) showing all 8 pins verified against `SLVSGE0B`, `L405 = 2.2 µH`, and `R429/R430`.],
   "assets/ds_audio/ds_tps629210_pinout.png",
   [Official TI `SLVSGE0B` Figure 6-1 (`DRL` `SOT-583-8` top view): `1=FB/VSET`, `2=PG`, `3=VOS`, `4=SW`, `5=GND`, `6=VIN`, `7=EN`, `8=MODE/S-CONF`.],
   caption: [Side-by-side proof of the Wave 2 `U418` pinout recovery matching TI `SLVSGE0B` Table 6-1 / Figure 6-1 (`8/8` pins).],
@@ -286,7 +286,7 @@ Sheet `P20` sits at the exact digital-to-analog boundary of the RA8 audio subsys
 *Plain-English Purpose & System Role.* `U421` is the exact complementary negative twin to `U420`, regulating `-5V5_AUDIO_PRE` (`-5.495 V`) down to `-4.990 V` (`-5V0_AUDIO_RAW`) with `0.8 µVrms` output noise and `74 dB` PSRR at `1 MHz`. Its bidirectional `EN/UV` pin accepts the same positive `+3.3 V` `AUDIO_AUX_EN_GATED` signal directly from `U423.4` without requiring a negative level shifter, and its `PG` pin (`Pin 10`) wire-ORs directly onto `AUDIO_AUX_PG` alongside `U420.5` so downstream headphone stages only activate when _both_ `+5.0 V` and `-5.0 V` analog rails are in regulation (`|V| >= 4.71 V`).
 
 #design_rationale(title: "CRITICAL PCB LAYOUT INVARIANT — U421 Exposed Pad (Pin 13) Is -5V5_AUDIO_PRE, NOT GND", [
-  Unlike `U420` (`LT3045`) and `U422` (`LT3042`), the `LT3094EMSE#TRPBF` negative-LDO silicon substrate is internally bonded to `V_IN` (`-5V5_AUDIO_PRE`). Pin 13 (`EP_IN`) is therefore explicitly wired to `-5V5_AUDIO_PRE` in the live Rev 1.1 netlist (`U421.7 = U421.8 = U421.13 = -5V5_AUDIO_PRE`). During PCB layout, *`U421`'s exposed thermal pad and its POFV thermal vias MUST connect exclusively to an isolated `-5V5_AUDIO_PRE` copper thermal island and NEVER stitch to the `In1/In3/In5` `GND` planes*; shorting `EP_IN` to `GND` would clamp `-5V5_AUDIO_PRE` directly to ground and trip `U419` current limit!
+  Unlike `U420` (`LT3045`) and `U422` (`LT3042`), the `LT3094EMSE#TRPBF` negative-LDO silicon substrate is internally bonded to `V_IN` (`-5V5_AUDIO_PRE`). Pin 13 (`EP_IN`) is therefore explicitly wired to `-5V5_AUDIO_PRE` in the live Rev 1.0 netlist (`U421.7 = U421.8 = U421.13 = -5V5_AUDIO_PRE`). During PCB layout, *`U421`'s exposed thermal pad and its POFV thermal vias MUST connect exclusively to an isolated `-5V5_AUDIO_PRE` copper thermal island and NEVER stitch to the `In1/In3/In5` `GND` planes*; shorting `EP_IN` to `GND` would clamp `-5V5_AUDIO_PRE` directly to ground and trip `U419` current limit!
 ])
 
 #chip_signal_flow(
@@ -419,7 +419,7 @@ To guarantee safe first-article power-rail commissioning without risking `U415` 
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U424.png",
-  [Live Rev 1.1 schematic crop of `U424` showing `R559 = 200 kΩ`, Wave 2 `C514 = 100 pF C0G`, and `R557`/`R558` (`10 kΩ`) pull-ups to `+3V3_DAC_AVCC`.],
+  [Live Rev 1.0 schematic crop of `U424` showing `R559 = 200 kΩ`, Wave 2 `C514 = 100 pF C0G`, and `R557`/`R558` (`10 kΩ`) pull-ups to `+3V3_DAC_AVCC`.],
   "assets/ds_periph/ds_pca9306_app.png",
   [Official TI `SCPS113O` Figure 9-1 (`PCA9306` typical application circuit: `VREF2` tied to `EN` through `200 kΩ` + bypass cap to `GND`, pull-ups on both sides).],
   caption: [Side-by-side compliance check of `U424` (`PCA9306DCUR`) against TI `SCPS113O` Figure 9-1.],

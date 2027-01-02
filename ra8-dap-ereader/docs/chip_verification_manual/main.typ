@@ -1,5 +1,5 @@
 // ============================================================================
-// RA8 Dual-Domain E-Reader & Digital Audio Player (Rev 1.1)
+// RA8 Dual-Domain E-Reader & Digital Audio Player (Rev 1.0)
 // Chip-by-Chip Hardware Verification Manual — Master Build Driver
 // Compile: typst compile --root . docs/chip_verification_manual/main.typ \
 //            docs/ereader_rev1_chip_verification_manual.pdf
@@ -13,7 +13,7 @@
 #show: project-doc.with(
   title: "RA8 Dual-Domain E-Reader & Digital Audio Player",
   subtitle: "Chip-by-Chip Hardware Verification Manual",
-  rev: "Rev 1.1",
+  rev: "Rev 1.0",
   author: "bsikar <bsikar@tuta.io>",
 )
 
@@ -26,7 +26,7 @@
   #v(14pt)
 
   #text(size: 9.2pt, weight: "bold", fill: col-slate, tracking: 0.12em)[
-    CHIP-BY-CHIP HARDWARE VERIFICATION MANUAL · REVISION 1.1
+    CHIP-BY-CHIP HARDWARE VERIFICATION MANUAL · REVISION 1.0
   ]
   #v(8pt)
 
@@ -54,7 +54,7 @@
       set text(size: 9.4pt, fill: col-navy)
       [
         *Abstract.* This verification manual provides a complete, chip-by-chip electrical and
-        physical design audit of the RA8 Revision 1.1 Dual-Domain E-Reader and Balanced
+        physical design audit of the RA8 Revision 1.0 Dual-Domain E-Reader and Balanced
         Digital Audio Player (`ereader_rev1`). Spanning all 23 hierarchical KiCad 10
         schematic sheets (`P01` through `P23`), every active IC, wireless/camera module,
         mechanical relay, precision oscillator, and board-edge interface connector is verified
@@ -71,13 +71,13 @@
     columns: (28%, 72%),
     align: (left, left),
     [*Document Attribute*], [*Specification*],
-    [Platform Designation], [RA8 Hardware Revision 1.1 (`ereader_rev1`)],
+    [Platform Designation], [RA8 Hardware Revision 1.0 (`ra8-dap-ereader_rev1`)],
     [Schematic Hierarchy], [23 Hierarchical KiCad 10 Sheets (`P01`–`P23`, `1,330` Netlist Comps / `1,147` BOM / `173` TPs)],
     [Verification Scope], [100% Active ICs, RF/Camera Modules, Relays, Oscillators & Key Connectors (`25` Custom / `98` Unique FPs)],
     [PCB Stackup & DFM Rules], [8-Layer `1.60 mm` `JLC08161H-3313` ENIG POFV (`0.09/0.10 mm` T/S, `0.40 mm` `EPD_HV`)],
     [Primary Compute & Audio], [Renesas `RA8P1` (`1 GHz` M85/M33/NPU) · `XU316` · `ES9039Q2M` · `OPA1612/1622/1656` + `8× BUF634AIDDAR`],
     [Author & Maintainer], [`bsikar <bsikar@tuta.io>`],
-    [Release Status], [Revision 1.1 — Pre-Fabrication Engineering Sign-Off (`0` ERC, `0/391` Audit, `7/7` Checks, `14/14` SPICE)],
+    [Release Status], [Revision 1.0 — Pre-Fabrication Engineering Sign-Off (`0` ERC, `0/391` Audit, `7/7` Checks, `14/14` SPICE)],
   )
 
   #v(1fr)
@@ -86,7 +86,7 @@
   #grid(
     columns: (1fr, auto),
     align: (left, right),
-    text(size: 8.3pt, fill: col-muted)[Open-Source Hardware Verification Reference · Rev 1.1],
+    text(size: 8.3pt, fill: col-muted)[Open-Source Hardware Verification Reference · Rev 1.0],
     text(size: 8.3pt, fill: col-muted)[Typeset in New Computer Modern · IEEE Monograph Standard],
   )
 ]

@@ -7,7 +7,7 @@
 	(title_block
 		(title "RA8P1 I/O and analog supplies")
 		(date "2026-12-18")
-		(rev "1.1")
+		(rev "1.0")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
@@ -5576,7 +5576,7 @@
 		)
 		(uuid "9dbad046-064a-407d-b0b4-4205077b7c2b")
 	)
-	(text "CMS-013 sourcing / value review - 2026-10-05\nU23 LT3042 remains installed; qualified (Rev 1.1).\nLT3060-1.8 candidate: $4.79 qty-one CT, reverse protected.\nC110=100nF 50V X7R (TDK C1608X7R1H104K080AA) sets tau=1.8ms (10-90% = 3.956ms in ngspice).\nStartup/reset, PHY noise and native integration remain HOLD.\nSee design/mipi_ldo_selection.md; no purchase release."
+	(text "CMS-013 sourcing / value review - 2026-10-05\nU23 LT3042 remains installed; qualified (Rev 1.0).\nLT3060-1.8 candidate: $4.79 qty-one CT, reverse protected.\nC110=100nF 50V X7R (TDK C1608X7R1H104K080AA) sets tau=1.8ms (10-90% = 3.956ms in ngspice).\nStartup/reset, PHY noise and native integration remain HOLD.\nSee design/mipi_ldo_selection.md; no purchase release."
 		(exclude_from_sim no)
 		(at 279.4 218.44 0)
 		(effects

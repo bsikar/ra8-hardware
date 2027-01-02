@@ -7,7 +7,7 @@
 	(title_block
 		(title "RA8P1 internal core regulator")
 		(date "2026-12-18")
-		(rev "1.1")
+		(rev "1.0")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
