@@ -8,7 +8,7 @@
 	)
 	(paper "A4")
 	(title_block
-		(title "RA8 Dual-Domain E-Reader & Audiophile DAP (Rev 1.3 — 16-Layer Manual Route)")
+		(title "RA8 Dual-Domain E-Reader & Digital Audio Player (Rev 1.3 — 16-Layer Manual Route)")
 		(rev "1.3")
 		(company "bsikar <bsikar@tuta.io>")
 		(comment 1 "Placement strictly synced to docs/ereader_rev1_pcb_placement_guide.pdf")
