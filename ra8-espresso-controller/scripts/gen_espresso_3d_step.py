@@ -13,23 +13,17 @@ gen_espresso_3d_blender.py 1:1 (KiCad 3D local frame, mm units):
 
 from __future__ import annotations
 
-import json
-import math
 import pathlib
 import re
-import sys
 
 from build123d import (
     Align,
-    Axis,
     Box,
     Color,
     Compound,
     Cylinder,
     Face,
     Part,
-    Plane,
-    Polygon,
     Pos,
     Rot,
     Solid,

@@ -71,7 +71,7 @@ Per `ED060KHE` Simplified Spec Section 5.1 (p. 4):
 
 ---
 
-## 3. Rear Camera (`Digilent Pcam 5C` / `OV5640` & `RA8P1 VIN0` ISP Audit)
+## 3. Rear Camera Trade Study *(Historical — Rear Camera & Flash Removed in Rev 1.0)*
 
 - **Selected Module:** **Digilent `Pcam 5C` (`410-358`)** (`OV5640`, 5 MP, onboard ISP, `12.000 MHz` osc, M12 `2.78 mm f/2.0` lens).
 - **Qty-1 Buy Channels:** [DigiKey `1286-1191-ND`](https://www.digikey.com/en/products/detail/digilent-inc/410-358/8111762) (**~$55.00**, in stock) / Mouser `410-358`.

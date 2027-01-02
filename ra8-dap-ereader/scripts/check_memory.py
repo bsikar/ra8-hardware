@@ -1,10 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Memory & Storage verification gate (RA8HW-80 & RA8HW-81):
-SDRAM (AS4C16M32SC-7TIN), Octal NOR (S28HL01GTFPBHI030), and microSD (DM3AT-SF-PEJM5).
+"""Memory & Storage verification gate (Rev 1.0):
+SDRAM (IS42S16320F-6BLI), Octal NOR (IS25LX512M-JHLE), microSD (DM3AT-SF-PEJM5), and SD NAND (ZDSD64GLGEAG-R).
 
-Supports both standalone execution in `.swarm_work/p1_mem/` and integrated
-whole-board execution via `--root <repo_root>`.
+Supports both standalone subsheet execution and integrated whole-board execution via `--root <device_root>`.
 """
 
 from __future__ import annotations
@@ -16,7 +15,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from fractions import Fraction
@@ -450,7 +448,7 @@ def check_integrated_netlist_if_present(root: Path) -> dict[str, object] | None:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="Root containing ereader/ and libs/")
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="Device root directory containing schematics and exports/")
     args = parser.parse_args(argv)
     root = args.root.resolve()
 

@@ -63,7 +63,7 @@ def parse_bga289_authority(path: Path) -> tuple[dict[str, dict], dict[str, str]]
     # Section 2: Table 1.17 alternate functions per ball
     sec2 = text.split("2. Alternate functions per ball")[1].split("3. I/O port pin index")[0]
     lines = sec2.splitlines()
-    hdr_idx = next(i for i, l in enumerate(lines) if l.startswith("BALL "))
+    hdr_idx = next(i for i, line in enumerate(lines) if line.startswith("BALL "))
     hdr = lines[hdr_idx]
     cols = ["BALL", "PORT", "POWER", "EXBUS", "IRQ", "COMMS", "TIMER", "ANALOG", "VIDEO"]
     starts = [hdr.index(c) for c in cols]
@@ -90,7 +90,7 @@ def parse_bga289_authority(path: Path) -> tuple[dict[str, dict], dict[str, str]]
                 if val and val != "-":
                     balls[cur_ball]["cols"][c].append(val)
 
-    for b, info in balls.items():
+    for _b, info in balls.items():
         tokens: list[str] = []
         for c in cols[2:]:
             joined = "".join(info["cols"][c])

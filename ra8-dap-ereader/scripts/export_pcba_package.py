@@ -14,9 +14,8 @@ from __future__ import annotations
 
 import csv
 import hashlib
-import os
 import re
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 
 import pcbnew

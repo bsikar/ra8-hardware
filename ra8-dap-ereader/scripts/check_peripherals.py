@@ -9,7 +9,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from collections import defaultdict
@@ -161,13 +160,6 @@ def parse_global_labels(sch_text: str) -> set[str]:
     }
 
 
-def parse_local_labels(sch_text: str) -> set[str]:
-    return {
-        m.group(1)
-        for m in re.finditer(r'\(label\s+"((?:\\.|[^"\\])*)"', sch_text)
-    }
-
-
 def parse_embedded_lib_symbols(sch_text: str) -> dict[str, str]:
     lib_idx = sch_text.find("(lib_symbols")
     if lib_idx < 0:
@@ -283,48 +275,6 @@ def verify_j300_ed060khe(sch_text: str, spec_mods: dict, lib_sym_txt: str, error
                 errors.append(f"J300 pin {pin_num} ({exp_net}) missing wire connection at ({pin_x:.4f}, {py:.4f})")
 
 
-def verify_j304_pcam5c(sch_text: str, spec_mods: dict, lib_sym_txt: str, errors: list[str]) -> None:
-    raw = spec_mods["modules"]["rear_camera_csi2"]["pinout"]
-    expected = {int(k): v for k, v in raw.items()}
-    assert len(expected) == 15
-    sym_pins = set(int(m) for m in re.findall(r'\(number\s+"(\d+)"', lib_sym_txt))
-    if sym_pins != set(range(1, 16)):
-        errors.append(f"1-1734248-5 symbol missing pins 1..15: {sorted(set(range(1,16)) - sym_pins)}")
-
-    j304 = next((s for s in parse_symbols(sch_text) if s["ref"] == "J304"), None)
-    if not j304:
-        errors.append("camera.kicad_sch: missing J304 connector")
-        return
-    if j304["mpn"] != "1-1734248-5":
-        errors.append(f"J304 MPN mismatch: {j304['mpn']}")
-    jx, jy = j304["x"], j304["y"]
-    pin_x = jx - 12.70
-    spec_to_net = {
-        "LANE0_N": "CAM_D0_N",
-        "LANE0_P": "CAM_D0_P",
-        "LANE1_N": "CAM_D1_N",
-        "LANE1_P": "CAM_D1_P",
-        "MIPI_CLK_N": "CAM_CLK_N",
-        "MIPI_CLK_P": "CAM_CLK_P",
-        "PWUP": "CAM_PWUP",
-        "SCL": "CAM_SCL",
-        "SDA": "CAM_SDA",
-        "VCC3V3": "CAM_3V3",
-    }
-    for pin_num, spec_sig in expected.items():
-        py = jy - (7 - (pin_num - 1)) * 2.54
-        if spec_sig.startswith("NC"):
-            if not re.search(rf'\(no_connect\s+\(at\s+{pin_x:.4f}\s+{py:.4f}\)', sch_text):
-                errors.append(f"J304 pin {pin_num} ({spec_sig}) missing no_connect")
-        elif spec_sig == "GND":
-            if not re.search(rf'\(wire\s+\(pts\s+\(xy\s+{pin_x:.4f}\s+{py:.4f}\)', sch_text):
-                errors.append(f"J304 pin {pin_num} (GND) missing wire")
-        else:
-            exp_net = spec_to_net[spec_sig]
-            if not re.search(rf'\(xy\s+{pin_x:.4f}\s+{py:.4f}\)', sch_text):
-                errors.append(f"J304 pin {pin_num} ({exp_net}) missing connection at ({pin_x:.4f}, {py:.4f})")
-
-
 def parse_netlist_pin_map(xml_path: Path) -> tuple[dict[tuple[str, str], str], dict[str, set[tuple[str, str]]]]:
     """Return ((ref, pin) -> net_name, net_name -> {(ref, pin), ...}) from KiCad XML netlist."""
     tree = ET.parse(xml_path)
@@ -355,7 +305,7 @@ def verify_netlist_contracts(
     def pnet_leaf(ref: str, pin: str) -> str:
         return pnet(ref, pin).rsplit("/", 1)[-1]
 
-    # 1. U304 PCA9306DCUR: EN (pin 8) == VREF2 (pin 7), isolated from TP_PWR_EN via R317 (200k), #FLG3100 on node
+    # U304 PCA9306DCUR: EN (pin 8) == VREF2 (pin 7), isolated from TP_PWR_EN via R317 (200k), #FLG3100 on node
     u304_vref2 = pnet("U304", "7")
     u304_en = pnet("U304", "8")
     if u304_vref2 != u304_en or u304_vref2 == "<UNCONNECTED>":
@@ -609,7 +559,7 @@ def norm_sexpr(s: str) -> str:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Verify Peripherals deliverables.")
     default_root = Path(__file__).resolve().parent.parent
-    parser.add_argument("--root", type=Path, default=default_root, help="Workspace/deliverable root containing ereader/ and libs/")
+    parser.add_argument("--root", type=Path, default=default_root, help="Device directory containing ra8-dap-ereader schematics and exports/")
     parser.add_argument("--specs", type=Path, default=None, help="Path to specs/ directory (default: <root>/specs or canonical ra8-hardware/specs)")
     args = parser.parse_args()
 

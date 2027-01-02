@@ -623,7 +623,7 @@ def run_checks(root: Path, kicad_cli: Path | None) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Verify Power KiCad deliverables.")
-    ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="Repository root directory (containing ereader/, libs/)")
+    ap.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent, help="Device root directory containing power schematics and exports/")
     ap.add_argument("--kicad-cli", type=Path, default=KICAD_CLI_DEFAULT, help="Path to kicad-cli.exe")
     args = ap.parse_args()
     kicad_cli = args.kicad_cli if args.kicad_cli.is_file() else None

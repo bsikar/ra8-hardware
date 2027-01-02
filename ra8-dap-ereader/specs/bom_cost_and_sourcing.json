@@ -1845,13 +1845,12 @@
         "SW301",
         "SW302",
         "SW303",
-        "SW304",
-        "SW305"
+        "SW304"
       ],
-      "qty": 6,
+      "qty": 5,
       "subsystem": "Display, Wireless & Peripherals",
       "unit_price_usd": 0.28,
-      "ext_price_usd": 1.68,
+      "ext_price_usd": 1.4,
       "supplier": "DigiKey",
       "distributor_pn": "P16758CT-ND",
       "url": "https://industrial.panasonic.com/ww/products/pt/light-touch/models/EVQP7A01P",

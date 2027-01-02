@@ -280,7 +280,6 @@
         "+3V3_TP",
         "+3V3_AUDIO_DIG",
         "+0V9_XU316",
-        "TPS61052DRCT",
         "+1V8_MIPI_HOST"
       ]
     },
@@ -490,7 +489,6 @@
       "enable_signal": "PERIPH_5V_EN",
       "consumers": [
         "TPS651851 VIN (full 200 mA LDO rating unlocked at 5.0 V)",
-        "CAM_3V3 LDO",
         "BT_VBAT_IN LDO"
       ]
     },

@@ -534,7 +534,6 @@ def export_ieee_plots(results: dict[str, object]) -> dict[str, object]:
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    import numpy as np
 
     PLOT_DIR.mkdir(parents=True, exist_ok=True)
 

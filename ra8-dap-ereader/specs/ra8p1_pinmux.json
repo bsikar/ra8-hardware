@@ -4050,7 +4050,7 @@
         "GTCPPO5",
         "VIO_D13"
       ],
-      "notes": "IIC2_A SCL -> TPS25751 Port A (0x20), Port B (0x21), TPS61052 (0x33), MAX17261 (0x36), TMP1075 (0x49), TPS651851 (0x68 via U301 TCA9617BDCUR)"
+      "notes": "IIC2_A SCL -> TPS25751 Port A (0x20), Port B (0x21), MAX17261 (0x36), TMP1075 (0x49), TPS651851 (0x68 via U301 TCA9617BDCUR)"
     },
     {
       "ball": "N12",

@@ -43,7 +43,7 @@ All dead Rev 1 reservations from the archived `ereader_rev1` schematic (`RA8HW-A
 ## 3. Complete Subsystem Pinmux
 
 ### 3.1 Proven External Memory & Storage (79 Balls)
-- **32-bit SDRAM (`AS4C16M32SC-7TIN` / `IS42S32160F-6BLI`, 57 balls, `+3V3_MCU`):**
+- **16-bit 64 MiB SDRAM (`IS42S16320F-6BLI`, `+3V3_MCU`; upgraded from initial 32-bit concept):**
   - `SDRAM_A0..A12`: `PA03/G2 (A2)`, `PA02/F1 (A3)`, `PA01/H4 (A4)`, `PA00/G1 (A5)`, `P503/H2 (A6)`, `P504/H1 (A7)`, `P505/H3 (A8)`, `P506/J1 (A9)`, `P507/J2 (A10)`, `P508/J3 (A11)`, `P509/J4 (A12)`, `P510/K3 (A13)`, `P608/K2 (A14)`
   - `SDRAM_BA0..BA1`: `PD00/K4 (A15)`, `PC15/K1 (A16)`
   - `SDRAM_DQ0..DQ7`: `P302/A5`, `P301/C4`, `P300/B5`, `P112/A4`, `P113/A2`, `P114/B3`, `P115/A3`, `P609/A1`
@@ -51,7 +51,7 @@ All dead Rev 1 reservations from the archived `ereader_rev1` schematic (`RA8HW-A
   - `SDRAM_DQ16..DQ23`: `PC14/F5`, `PC13/J5`, `PC12/G5`, `PC11/H5`, `PC10/M5`, `PC09/L4`, `PC08/M4`, `PC07/K5`
   - `SDRAM_DQ24..DQ31` (`VCC2` bank): `PC06/N4`, `PC05/L5`, `PC04/L3`, `PC03/L1`, `PC02/L2`, `PC01/M3`, `PC00/M1`, `P607/M2`
   - Control: `SDRAM_CKE` `PA06/C1 (CKE)`, `SDRAM_CLK` `PA15/E1 (SDCLK)`, `SDRAM_DQM0..3` `P614/E3`, `PA05/G3`, `P615/E2`, `PA04/D1`, `SDRAM_WE_N` `PA08/F3`, `SDRAM_CAS_N` `PA09/F4`, `SDRAM_RAS_N` `PA10/F2`, `SDRAM_CS_N` `P813/B1 (SDCS)`
-- **128 MiB Octal NOR Flash (`S28HL01GTFPBHI030`, `OSPI0`, 12 balls):**
+- **64 MiB 3.0 V Octal xSPI NOR Flash (`IS25LX512M-JHLE`, `OSPI0`, 12 balls):**
   - `NOR_CS_N` `P104/M6 (OM_0_CS1)`, `NOR_CK_HOST` `P808/U5 (OM_0_SCLK)`, `NOR_DS_HOST` `P801/P6 (OM_0_DQS)`, `NOR_DQ_HOST0..7` `P100/U6`, `P803/P7`, `P103/R4`, `P101/R5`, `P102/P5`, `P800/T6`, `P802/R6`, `P804/R7`, `NOR_INT_N` `P105/N7 (IRQ0)`. (`RESET#` shares `MCU_RESET_N`).
 - **4-bit microSD (`DM3AT-SF-PEJM5`, `SDHI1_B`, 10 balls):**
   - `SD_CLK` `P400/P17 (SD1CLK_B)`, `SD_CMD` `P401/N17 (SD1CMD_B)`, `SD_DAT0..3` `P402/L14`, `P403/H13`, `P404/J13`, `P405/G12`, `SD_CD_N` `P406/F14 (SD1CD/IRQ31)`, `SD_PWR_EN` `P106/N6 (GPIO_OUT)`, `SD_IO_REQ` `P414/L13 (GPIO_OUT)`, `SD_READY` `P407/R17 (GPIO_IN)`.
@@ -85,7 +85,7 @@ Zero SDRAM conflicts — supports **both** `GLCDC + GPT` hybrid drive (`LCD_DATA
 - `FL_COOL_PWM`: `P810/M9` (`GTIOC10A`, 100k PD) — Cool 7-LED `TPS61165 CTRL`.
 - `FL_WARM_PWM`: `P811/N8` (`GTIOC10B`, 100k PD) — Warm 6-LED `TPS61165 CTRL`.
 
-### 3.4 Rear Camera (`Digilent Pcam 5C / OV5640`) & Flash/Torch (`TPS61052DRCT`)
+### 3.4 Rear Camera & Flash/Torch *(Removed in Rev 1.0 — balls freed as `no_connect` in `specs/ra8p1_pinmux.json`)*
 - **MIPI CSI-2 (`VIN0`):** `MIPI_DL0_P/N` (`T1/U1`), `MIPI_DL1_P/N` (`T3/U3`), `MIPI_CL_P/N` (`T2/U2`) -> `J3` (`TE 1-1734248-5`).
 - **`IIC1_CAM` (`0x3C`, optional `0x0C` VCM reserved):** `CAM_SCL` `P512/P13` (`SCL1_A*1`), `CAM_SDA` `P511/U15` (`SDA1_A*1`), `ICFER.FMPE=1` for 1.5k pull-ups + onboard `GTL2002` isolation.
 - **`CAM_PWR_EN`:** `P415/R15` (`GPIO_OUT`) -> enables `CAM_3V3` + `+1V8_MIPI_HOST` LDOs and `SN74LVC1G97DBVR` (`PWUP = CAM_PWR_EN AND MCU_RESET_N`). No host MCLK needed (onboard 12.000 MHz XVCLK).

@@ -8,7 +8,7 @@ Verifies coverage against all physical footprints in exports/ereader_rev1_bom.cs
 (excluding flat TestPoint pads and MountingHole footprints) and binds:
   ${KIPRJMOD}/../libs/3dmodels/RA8_Custom.3dshapes/<file>.step
 with offset=(0,0,0), rotate=(0,0,0), scale=(1,1,1) onto every mapped footprint
-in ereader/ereader_rev1.kicad_pcb when run with --apply.
+in ra8-dap-ereader/ra8-dap-ereader_rev1.kicad_pcb when run with --apply.
 
 Run with KiCad 10 Python:
   & "$env:USERPROFILE\\AppData\\Local\\Programs\\KiCad\\10.0\\bin\\python.exe" scripts/attach_3d_models.py --dry-run
@@ -23,7 +23,6 @@ import json
 import os
 import pathlib
 import re
-import sys
 from collections import Counter
 
 import pcbnew

@@ -14,8 +14,8 @@ Verifies:
 from __future__ import annotations
 
 import argparse
-import csv
 import json
+import os
 import re
 import sys
 import tempfile
@@ -209,14 +209,27 @@ def check_mechanical_gate(espresso_root: Path = ESPRESSO_ROOT) -> list[str]:
     return errors
 
 
+def _kicad_sys_fp_dirs() -> tuple[Path, ...]:
+    cands: list[Path] = []
+    env_dir = os.environ.get("KICAD10_FOOTPRINT_DIR")
+    if env_dir:
+        cands.append(Path(env_dir))
+    cands.extend(
+        (
+            Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints"),
+            Path.home() / "AppData/Local/Programs/KiCad/10.0/share/kicad/footprints",
+            Path("/usr/share/kicad/footprints"),
+        )
+    )
+    return tuple(cands)
+
+
 def _find_footprint_mod(fp_str: str, espresso_root: Path) -> Path | None:
     if ":" not in fp_str:
         return None
     lib, name = fp_str.split(":", 1)
     bases = (
-        Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints"),
-        Path(r"C:\Users\sikar\AppData\Local\Programs\KiCad\10.0\share\kicad\footprints"),
-        Path("/usr/share/kicad/footprints"),
+        *_kicad_sys_fp_dirs(),
         espresso_root.parent / "libs" / "footprints",
         espresso_root / "hv" / "local_lib",
         espresso_root / "ui" / "local_lib",
@@ -235,14 +248,7 @@ def check_symbol_to_footprint_pads(espresso_root: Path = ESPRESSO_ROOT) -> list[
         ("UI", False, espresso_root / "ui" / "exports" / "espresso_ui_netlist.net"),
         ("HV", True, espresso_root / "hv" / "exports" / "espresso_hv_netlist.xml"),
     ]
-    kicad_fps_available = any(
-        p.is_dir()
-        for p in (
-            Path(r"C:\Program Files\KiCad\10.0\share\kicad\footprints"),
-            Path(r"C:\Users\sikar\AppData\Local\Programs\KiCad\10.0\share\kicad\footprints"),
-            Path("/usr/share/kicad/footprints"),
-        )
-    )
+    kicad_fps_available = any(p.is_dir() for p in _kicad_sys_fp_dirs())
     for label, is_xml, net_path in boards:
         if not net_path.is_file():
             continue

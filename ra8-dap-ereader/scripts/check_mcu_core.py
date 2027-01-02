@@ -8,7 +8,6 @@ import argparse
 import csv
 import json
 import os
-import sys
 import xml.etree.ElementTree as ET
 from fractions import Fraction
 from pathlib import Path
