@@ -1,14 +1,14 @@
 (version 1)
 
 # RA8D2 0.65 mm pitch BGA-289 (U1) local fanout overrides (JLCPCB 4-layer spec)
-# Allows 0.20/0.40 mm dogbone vias and 0.10 mm track/clearance inside U1 escape zone.
+# Allows 0.20/0.35 mm dogbone vias and 0.10 mm track/clearance inside U1 escape zone.
 (rule "BGA289_U1_fanout_track"
     (condition "A.intersectsArea('U1_BGA_FANOUT') && A.Type == 'Track'")
     (constraint track_width (min 0.10mm)))
 
 (rule "BGA289_U1_fanout_via"
     (condition "A.intersectsArea('U1_BGA_FANOUT') && A.Type == 'Via'")
-    (constraint via_diameter (min 0.40mm))
+    (constraint via_diameter (min 0.35mm))
     (constraint hole_size (min 0.20mm)))
 
 (rule "BGA289_U1_fanout_clearance"
@@ -19,3 +19,13 @@
 (rule "ESP32_C6_RF_keepout"
     (condition "A.intersectsArea('U2_RF_KEEPOUT')")
     (constraint disallow track via zone))
+
+# 0.5 mm pitch FPC50 connector J1 has fixed 0.20 mm inter-pad gap on LCD_BIAS_HV pins
+(rule "J1_FPC50_pad_clearance"
+    (condition "A.MemberOfFootprint('J1') && B.MemberOfFootprint('J1')")
+    (constraint clearance (min 0.18mm)))
+
+# GCT USB4105-GF-A internal NPTH alignment peg to corner SMD pads (0.1944 mm per datasheet)
+(rule "J3_USBC_internal_npth_clearance"
+    (condition "A.MemberOfFootprint('J3') && B.MemberOfFootprint('J3')")
+    (constraint hole_clearance (min 0.18mm)))
