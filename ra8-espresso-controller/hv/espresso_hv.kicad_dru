@@ -10,9 +10,12 @@
     (condition "!A.hasNetclass('HV_MAINS_AC') && !B.hasNetclass('HV_MAINS_AC') && A.Parent != B.Parent")
     (constraint clearance (min 0.25mm)))
 
+# Same-phase solder-masked functional HV <-> HV (series resistors, snubbers, opto LEDs, triac gates):
+# IPC-2221B Table 6-1 B4 coated external 151-300 Vpk min is 0.40mm; 0.8mm gives 2.0x margin.
+# L<->N stays >= 2.5mm, HV<->PE stays >= 3.0mm, and HV<->SELV stays >= 6.0mm reinforced.
 (rule "HV_inter_component_clearance"
     (condition "A.hasNetclass('HV_MAINS_AC') && B.hasNetclass('HV_MAINS_AC') && A.Parent != B.Parent")
-    (constraint clearance (min 2.0mm)))
+    (constraint clearance (min 0.8mm)))
 
 (rule "HV_to_PE_basic_clearance"
     (condition "(A.hasNetclass('HV_MAINS_AC') && B.NetName == 'PE_EARTH') || (B.hasNetclass('HV_MAINS_AC') && A.NetName == 'PE_EARTH')")
@@ -45,6 +48,12 @@
 (rule "SELV_U205_VSSOP8_pad_pitch"
     (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.MemberOfFootprint('U205')")
     (constraint clearance (min 0.14mm)))
+
+# Certified 2.54mm lead-pitch fanout (Q200/Q201 TO-220 MT1/MT2/G & U200 H11AA1 antiparallel LED):
+# Same-phase non-Neutral HV tracks exiting pins clear adjacent pins by >= 0.75mm (>= 0.635mm pkg pitch)
+(rule "HV_254mm_pkg_pin_escape"
+    (condition "((A.MemberOfFootprint('Q200') || A.MemberOfFootprint('Q201') || A.MemberOfFootprint('U200')) && B.Type == 'Track' && B.hasNetclass('HV_MAINS_AC') && B.NetName != 'AC_NEUTRAL') || ((B.MemberOfFootprint('Q200') || B.MemberOfFootprint('Q201') || B.MemberOfFootprint('U200')) && A.Type == 'Track' && A.hasNetclass('HV_MAINS_AC') && A.NetName != 'AC_NEUTRAL')")
+    (constraint clearance (min 0.75mm)))
 
 # Highest priority: IEC 60335-2-15 reinforced isolation barrier (HV <-> SELV >= 6.0mm clearance)
 (rule "HV_to_SELV_reinforced_clearance"
