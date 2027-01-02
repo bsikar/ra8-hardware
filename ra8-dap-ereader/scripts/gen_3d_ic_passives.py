@@ -15,22 +15,17 @@ from __future__ import annotations
 
 import csv
 import json
-import math
-import os
 import re
 import sys
 import time
 from pathlib import Path
-from typing import Iterable, Sequence
+from typing import Sequence
 
 from build123d import (
-    Align,
-    Axis,
     Box,
     Color,
     Compound,
     Cylinder,
-    Face,
     Location,
     Part,
     Plane,
@@ -649,7 +644,7 @@ def build_res_array_4x0603(name: str) -> Compound:
       - White alumina body + glossy black top overcoat
       - 8 convex silver-tin terminals at X=+-0.80, Y=[-1.2, -0.4, +0.4, +1.2]
     """
-    bx, by, h = 1.60, 3.20, 0.50
+    _bx, _by, h = 1.60, 3.20, 0.50
     sub = box_at(0.0, 0.0, 0.02, 1.36, 3.12, h - 0.10)
     coat = box_at(0.0, 0.0, h - 0.08, 1.12, 3.04, 0.08)
     terms = []

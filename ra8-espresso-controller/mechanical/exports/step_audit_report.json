@@ -1,5 +1,5 @@
 {
-  "verified_via": "gemcad_check_step (step_checker.check_step_file OpenCASCADE B-Rep + process DFM)",
+  "verified_via": "step_checker.check_step_file (OpenCASCADE B-Rep + process DFM)",
   "all_passed": true,
   "passed_count": 9,
   "total_count": 9,
@@ -8,7 +8,7 @@
       "status": "ok",
       "ok": true,
       "passed": true,
-      "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\ra8-espresso-controller\\mechanical\\exports\\assembly1_display_head.step",
+      "file_path": "ra8-espresso-controller/mechanical/exports/assembly1_display_head.step",
       "file_size_bytes": 1373486,
       "cache_hit": false,
       "checks_run": [
@@ -222,7 +222,7 @@
       "status": "ok",
       "ok": true,
       "passed": true,
-      "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\ra8-espresso-controller\\mechanical\\exports\\display_front_bezel.step",
+      "file_path": "ra8-espresso-controller/mechanical/exports/display_front_bezel.step",
       "file_size_bytes": 249380,
       "cache_hit": false,
       "checks_run": [
@@ -481,7 +481,7 @@
       "status": "ok",
       "ok": true,
       "passed": true,
-      "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\ra8-espresso-controller\\mechanical\\exports\\display_rear_cover.step",
+      "file_path": "ra8-espresso-controller/mechanical/exports/display_rear_cover.step",
       "file_size_bytes": 558626,
       "cache_hit": false,
       "checks_run": [
@@ -744,7 +744,7 @@
       "status": "ok",
       "ok": true,
       "passed": true,
-      "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\ra8-espresso-controller\\mechanical\\exports\\rear_rf_cap.step",
+      "file_path": "ra8-espresso-controller/mechanical/exports/rear_rf_cap.step",
       "file_size_bytes": 71408,
       "cache_hit": false,
       "checks_run": [
@@ -1003,7 +1003,7 @@
       "status": "ok",
       "ok": true,
       "passed": true,
-      "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\ra8-espresso-controller\\mechanical\\exports\\funnel_mount.step",
+      "file_path": "ra8-espresso-controller/mechanical/exports/funnel_mount.step",
       "file_size_bytes": 230272,
       "cache_hit": false,
       "checks_run": [
@@ -1262,7 +1262,7 @@
       "status": "ok",
       "ok": true,
       "passed": true,
-      "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\ra8-espresso-controller\\mechanical\\exports\\funnel_collar.step",
+      "file_path": "ra8-espresso-controller/mechanical/exports/funnel_collar.step",
       "file_size_bytes": 186954,
       "cache_hit": false,
       "checks_run": [
@@ -1525,7 +1525,7 @@
       "status": "ok",
       "ok": true,
       "passed": true,
-      "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\ra8-espresso-controller\\mechanical\\exports\\trough_lid.step",
+      "file_path": "ra8-espresso-controller/mechanical/exports/trough_lid.step",
       "file_size_bytes": 34171,
       "cache_hit": false,
       "checks_run": [
@@ -1784,7 +1784,7 @@
       "status": "ok",
       "ok": true,
       "passed": true,
-      "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\ra8-espresso-controller\\mechanical\\exports\\assembly2_hv_bracket.step",
+      "file_path": "ra8-espresso-controller/mechanical/exports/assembly2_hv_bracket.step",
       "file_size_bytes": 365478,
       "cache_hit": false,
       "checks_run": [
@@ -2047,7 +2047,7 @@
       "status": "ok",
       "ok": true,
       "passed": true,
-      "file_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\ra8-espresso-controller\\mechanical\\exports\\assembly3_ssr_spreader.step",
+      "file_path": "ra8-espresso-controller/mechanical/exports/assembly3_ssr_spreader.step",
       "file_size_bytes": 179033,
       "cache_hit": false,
       "checks_run": [

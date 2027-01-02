@@ -15,13 +15,12 @@ from __future__ import annotations
 import json
 import math
 import pathlib
-import sys
 
 import bmesh
 import bpy
 from mathutils import Matrix, Vector
 
-REPO_ROOT = pathlib.Path(r"C:\Users\sikar\.gemini\antigravity\scratch\ra8-hardware")
+REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent.parent
 OUT_DIR = REPO_ROOT / "libs" / "3dmodels" / "Espresso_Custom.3dshapes"
 MANIFEST_PATH = OUT_DIR / "manifest_espresso.json"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -662,7 +661,7 @@ def main() -> None:
     bpy.context.scene.collection.children.link(col)
 
     print("=== Generating 12 Custom Espresso Blender 3D Models ===")
-    for (fname, builder_fn, ctr_off), slot in zip(MODELS, SLOTS):
+    for (fname, builder_fn, ctr_off), slot in zip(MODELS, SLOTS, strict=True):
         pb = builder_fn()
         out_path = OUT_DIR / fname
         tris, dims = pb.export_wrl(out_path)

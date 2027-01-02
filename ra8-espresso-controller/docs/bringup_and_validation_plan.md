@@ -33,12 +33,12 @@ safety_standard: IEC 60335-2-15 PD3 / FR-4 Material Group IIIa
      `ADC_B` counts and `BAT54S` clamping under simulated `12 V` fault.
    - Verify dry-contact `SW_BREW_N` / `SW_STEAM_N` / `SW_POWER_N` debounce and IEC 60335-1
      power-on `OFF -> ON` edge-arming (latched Brew switch on boot MUST be rejected).
-4. **Display Head (`RA8D2` + `ER-TFT070-6` + `ESP32-C6`):**
+4. **Display Head (`RA8D2` + `CFAF800480E3-050SN` + `ESP32-C6`):**
    - Verify `RA8D2` 2 MB internal SRAM boot (ZERO SDRAM), `ABS07-32.768KHZ-1-T` `VBATT` RTC
      retention across power cycles, and `USB-C` DFU + 10-pin SWD (`J4`, `ra8_probe --target ra8d2`) connectivity.
-   - Verify `TPS65150` bias sequencing (`AVDD = 9.6 V` -> `VGL = -6.0 V` -> `VGH = +18.0 V`,
-     `VGH - VGL = 24.0 V < 30 V`) and `TPS61169` CC LED backlight PWM dimming (`180 mA` max,
-     `0 mA` in Standby).
+   - Verify `CFAF800480E3-050SN` (`ST7262` integrated bias) `DISP` pull-down (`R49`) and `TPS61169` CC LED
+     backlight PWM dimming (`138.8 mA @ 12.0 V` max via `R38 = 1.47 Ω`, `0 mA` in Standby), plus `EC11` rotary
+     encoder (`SW1`) and `SW4`/`SW5` buttons.
 5. **Mains Energization (Isolation Transformer + Variac + Current Probe):**
    - Energize `120 VAC / 60 Hz` through an isolation transformer and 15 A HRC fuse (`0216015.MXP`).
    - Confirm Standby mains draw `< 0.50 W` with `K1` physically OPEN and LCD disabled.

@@ -13,7 +13,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 
 OUT_DIR = Path(__file__).resolve().parent / "out"

@@ -25,7 +25,7 @@
       ],
       "package": "PLBG0289JA-A (289-LFBGA, 12x12 mm, 0.65 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/R7KA8P1KFLCAC_Renesas_RA8P1.pdf",
+      "pdf_path": "datasheets/mcu_mem/R7KA8P1KFLCAC_Renesas_RA8P1.pdf",
       "source_url": "https://www.renesas.com/en/document/dst/ra8p1-group-datasheet",
       "key_spec_limits": {
         "vcc_range_v": "1.68-3.6 V (VCC >= 3.0 V for max SDCLK=133 MHz)",
@@ -86,7 +86,7 @@
       ],
       "package": "24-ball TFBGA (6x8 mm, 5x5 ball array, 1.0 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/25LX-25WX512M.pdf",
+      "pdf_path": "datasheets/mcu_mem/25LX-25WX512M.pdf",
       "source_url": "https://www.issi.com/WW/pdf/25LX-25WX512M.pdf",
       "key_spec_limits": {
         "vcc_range_v": "2.7-3.6 V (3.0 V nominal)",
@@ -118,7 +118,7 @@
       ],
       "package": "DSE0006A (WSON-6, 1.5x1.5 mm, 0.5 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/TPS389001DSET_TI.pdf",
+      "pdf_path": "datasheets/mcu_mem/TPS389001DSET_TI.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/tps3890.pdf",
       "key_spec_limits": {
         "vdd_range_v": "1.7-5.5 V",
@@ -179,7 +179,7 @@
       ],
       "package": "DDC0006A (TSOT-23-6 / SOT-23-THIN-6, 0.95 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/TPS22950CDDCR_TI.pdf",
+      "pdf_path": "datasheets/mcu_mem/TPS22950CDDCR_TI.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/tps22950.pdf",
       "key_spec_limits": {
         "vin_range_v": "1.8-5.5 V",
@@ -217,7 +217,7 @@
       ],
       "package": "DBV0006A (SOT-23-6, 0.95 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/TPS3808G30DBVR_TI.pdf",
+      "pdf_path": "datasheets/mcu_mem/TPS3808G30DBVR_TI.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
       "key_spec_limits": {
         "vdd_range_v": "1.7-6.5 V",
@@ -256,7 +256,7 @@
       ],
       "package": "DBV0006A (SOT-23-6, 0.95 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/SN74LVC1G97DBVR_TI.pdf",
+      "pdf_path": "datasheets/mcu_mem/SN74LVC1G97DBVR_TI.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g97.pdf",
       "key_spec_limits": {
         "vcc_range_v": "1.65-5.5 V",
@@ -299,7 +299,7 @@
       ],
       "package": "RSV0016A (UQFN-16, 1.8x2.6 mm, 0.4 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/TMUX1511RSVR_TI.pdf",
+      "pdf_path": "datasheets/mcu_mem/TMUX1511RSVR_TI.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/tmux1511.pdf",
       "key_spec_limits": {
         "vdd_range_v": "1.5-5.5 V (1.8 V logic compatible SEL inputs)",
@@ -343,7 +343,7 @@
       ],
       "package": "DPY0002A (X1SON-2 / DFN1006, 1.0x0.6 mm)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/mcu_mem/ESD441DPYR_TI.pdf",
+      "pdf_path": "datasheets/mcu_mem/ESD441DPYR_TI.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/esd441.pdf",
       "key_spec_limits": {
         "vrwm_v": "+/-3.6 V bidirectional standoff",
@@ -377,7 +377,7 @@
       ],
       "package": "RUK0020B (WQFN-20-1EP, 3.0x3.0 mm, 0.4 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/TPD6S300A_ti.pdf",
+      "pdf_path": "datasheets/power/TPD6S300A_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/tpd6s300a.pdf",
       "key_spec_limits": {
         "short_to_vbus_v": "Up to 20 V DC (24 V abs max) on C_CC1/2 and C_SBU1/2",
@@ -417,7 +417,7 @@
       ],
       "package": "RSM0032B (VQFN-32-1EP, 4.0x4.0 mm, 0.4 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/TPS25751_ti.pdf",
+      "pdf_path": "datasheets/power/TPS25751_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/tps25751.pdf",
       "key_spec_limits": {
         "usb_pd": "USB-PD 3.1 / Type-C DRP controller (5-20 V sink/source, external power path)",
@@ -457,7 +457,7 @@
       ],
       "package": "SOIC-8 (CASE 751BD, 3.9x4.9 mm, 1.27 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/CAT24C512_onsemi.pdf",
+      "pdf_path": "datasheets/power/CAT24C512_onsemi.pdf",
       "source_url": "https://www.onsemi.com/pdf/datasheet/cat24c512-d.pdf",
       "key_spec_limits": {
         "vcc_range_v": "1.8-5.5 V (1.7 V @ 400 kHz)",
@@ -490,7 +490,7 @@
       ],
       "package": "36-pin QFN (6.0x6.0 mm, 0.5 mm pitch, 4.1x4.1 mm EP)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/USB2512B_microchip.pdf",
+      "pdf_path": "datasheets/power/USB2512B_microchip.pdf",
       "source_url": "https://ww1.microchip.com/downloads/en/DeviceDoc/00001692C.pdf",
       "key_spec_limits": {
         "vdd33_v": "3.0-3.6 V (3.3 V nominal; internal 1.8 V core LDO)",
@@ -530,7 +530,7 @@
       ],
       "package": "DBV0005A (SOT-23-5, 0.95 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/SN74LVC1G07_ti.pdf",
+      "pdf_path": "datasheets/extra_mcu_pwr/SN74LVC1G07_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g07.pdf",
       "key_spec_limits": {
         "vcc_range_v": "1.65-5.5 V",
@@ -566,7 +566,7 @@
       ],
       "package": "DBV0005A (SOT-23-5, 0.95 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/SN74LVC1G08_ti.pdf",
+      "pdf_path": "datasheets/extra_mcu_pwr/SN74LVC1G08_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
       "key_spec_limits": {
         "vcc_range_v": "1.65-5.5 V",
@@ -606,7 +606,7 @@
       ],
       "package": "RSE0010A (UQFN-10, 1.5x2.0 mm, 0.5 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/TS3USB221_ti.pdf",
+      "pdf_path": "datasheets/extra_mcu_pwr/TS3USB221_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/ts3usb221.pdf",
       "key_spec_limits": {
         "vcc_range_v": "2.3-3.6 V (5.5 V tolerant I/O when powered off)",
@@ -645,7 +645,7 @@
       ],
       "package": "DBV0006A (SOT-23-6, 0.95 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/TPS2553_ti.pdf",
+      "pdf_path": "datasheets/extra_mcu_pwr/TPS2553_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/tps2553.pdf",
       "key_spec_limits": {
         "vin_range_v": "2.5-6.5 V",
@@ -683,7 +683,7 @@
       ],
       "package": "SOT-23-6 (MP006-A-P-SD)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/S-8252A_ablic.pdf",
+      "pdf_path": "datasheets/power/S-8252A_ablic.pdf",
       "source_url": "https://www.ablic.com/en/doc/datasheet/battery_protection/S8252_E.pdf",
       "key_spec_limits": {
         "topology": "2-series-cell Li-ion primary protection IC (CO/DO FET drivers)",
@@ -721,7 +721,7 @@
       ],
       "package": "DRB0008B (VSON-8-1EP, 3.0x3.0 mm, 0.65 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/BQ29209_ti.pdf",
+      "pdf_path": "datasheets/power/BQ29209_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/bq29209.pdf",
       "key_spec_limits": {
         "topology": "2-series-cell Li-ion secondary OV protector + automatic cell balancing",
@@ -759,7 +759,7 @@
       ],
       "package": "TDFN-14-1EP (3.0x3.0 mm, 0.4 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/MAX17261_adi.pdf",
+      "pdf_path": "datasheets/power/MAX17261_adi.pdf",
       "source_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/MAX17261.pdf",
       "key_spec_limits": {
         "algorithm": "ModelGauge m5 EZ 1-to-multi-cell Li-ion fuel gauge (I2C 400 kHz)",
@@ -796,7 +796,7 @@
       ],
       "package": "RQM0029A (VQFN-HR-29, 4.0x4.0 mm, 0.4 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/BQ25798_ti.pdf",
+      "pdf_path": "datasheets/power/BQ25798_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/bq25798.pdf",
       "key_spec_limits": {
         "vin_range_v": "3.6-24 V operating (28 V abs max); dual input ACDRV1/ACDRV2 mux",
@@ -834,7 +834,7 @@
       ],
       "package": "DGN0008C (HVSSOP-8-1EP / MSOP-8-EP, 3.0x3.0 mm, 0.65 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/TPS7A16_ti.pdf",
+      "pdf_path": "datasheets/power/TPS7A16_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/tps7a16.pdf",
       "key_spec_limits": {
         "vin_range_v": "3.0-60 V wide input",
@@ -872,7 +872,7 @@
       ],
       "package": "DRL0008A (SOT-583-8, 1.6x2.1 mm, 0.5 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/TPS62933_ti.pdf",
+      "pdf_path": "datasheets/power/TPS62933_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
       "key_spec_limits": {
         "vin_range_v": "3.8-30 V",
@@ -911,7 +911,7 @@
       ],
       "package": "DRL0008A (SOT-583-8, 1.6x2.1 mm, 0.5 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/TPS629210_ti.pdf",
+      "pdf_path": "datasheets/power/TPS629210_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/tps629210.pdf",
       "key_spec_limits": {
         "vin_range_v": "3.0-17 V",
@@ -949,7 +949,7 @@
       ],
       "package": "DCK0006A (SC-70-6 / SOT-363, 0.65 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/LM66100_ti.pdf",
+      "pdf_path": "datasheets/power/LM66100_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/lm66100.pdf",
       "key_spec_limits": {
         "vin_range_v": "1.5-5.5 V",
@@ -986,7 +986,7 @@
       ],
       "package": "DDC0006A (TSOT-23-6 / SOT-23-THIN-6, 0.95 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/TPS3700_ti.pdf",
+      "pdf_path": "datasheets/power/TPS3700_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/tps3700.pdf",
       "key_spec_limits": {
         "vdd_range_v": "1.8-18 V wide supply",
@@ -1023,7 +1023,7 @@
       ],
       "package": "TS8 (TSOT-23-8, 0.65 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/LTC2954_adi.pdf",
+      "pdf_path": "datasheets/power/LTC2954_adi.pdf",
       "source_url": "https://www.analog.com/media/en/technical-documentation/data-sheets/2954fb.pdf",
       "key_spec_limits": {
         "vin_range_v": "2.7-26.4 V operating (33 V abs max)",
@@ -1095,7 +1095,7 @@
       ],
       "package": "SOT-23 (3-pin)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/DMN2056U_diodes.pdf",
+      "pdf_path": "datasheets/extra_mcu_pwr/DMN2056U_diodes.pdf",
       "source_url": "https://www.diodes.com/assets/Datasheets/DMN2056U.pdf",
       "key_spec_limits": {
         "vds_max_v": "20 V N-channel enhancement MOSFET",
@@ -1136,7 +1136,7 @@
       ],
       "package": "SOT-23 (3-pin)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/DMP2035U_diodes.pdf",
+      "pdf_path": "datasheets/extra_mcu_pwr/DMP2035U_diodes.pdf",
       "source_url": "https://www.diodes.com/assets/Datasheets/DMP2035U.pdf",
       "key_spec_limits": {
         "vds_max_v": "-20 V P-channel enhancement MOSFET",
@@ -1203,7 +1203,7 @@
       ],
       "package": "SOD-323 (2-pin)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/extra_mcu_pwr/BAT54J_st.pdf",
+      "pdf_path": "datasheets/extra_mcu_pwr/BAT54J_st.pdf",
       "source_url": "https://www.st.com/resource/en/datasheet/bat54.pdf",
       "key_spec_limits": {
         "vrrm_v": "40 V single Schottky barrier diode",
@@ -1232,7 +1232,7 @@
       ],
       "package": "PowerPAK 1212-8 Single (3.3x3.3 mm, 0.65 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/SiS406DN_vishay.pdf",
+      "pdf_path": "datasheets/power/SiS406DN_vishay.pdf",
       "source_url": "https://www.vishay.com/docs/68805/sis406dn.pdf",
       "key_spec_limits": {
         "vds_max_v": "30 V TrenchFET N-channel MOSFET",
@@ -1269,7 +1269,7 @@
       ],
       "package": "PowerPAK 1212-8 Single (3.3x3.3 mm, 0.65 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/SiS412DN_vishay.pdf",
+      "pdf_path": "datasheets/power/SiS412DN_vishay.pdf",
       "source_url": "https://www.vishay.com/docs/69006/sis412dn.pdf",
       "key_spec_limits": {
         "vds_max_v": "30 V TrenchFET N-channel MOSFET (USB-PD 20 V VBUS back-to-back)",
@@ -1304,7 +1304,7 @@
       ],
       "package": "DRV0006A (WSON-6-1EP, 2.0x2.0 mm, 0.65 mm pitch)",
       "status": "available",
-      "pdf_path": ".swarm_work/design_doc/datasheets/power/TVS2200_ti.pdf",
+      "pdf_path": "datasheets/power/TVS2200_ti.pdf",
       "source_url": "https://www.ti.com/lit/ds/symlink/tvs2200.pdf",
       "key_spec_limits": {
         "vrwm_v": "22 V flat-clamp surge protector for 20 V USB-C PD VBUS",

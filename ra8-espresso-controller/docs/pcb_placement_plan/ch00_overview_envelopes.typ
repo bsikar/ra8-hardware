@@ -20,7 +20,7 @@
 
 Both boards derive their outlines, mounting holes, connector exit edges, and keepout zones
 directly from `mechanical/build_enclosure.py` (`mechanical/exports/build_metrics.json`,
-`9/9` `gemcad_check_step` PASS, zero interference, `443.64 mm` installed height providing
+`9/9` `step_checker` PASS, zero interference, `443.64 mm` installed height providing
 `+13.56 mm` margin beneath standard `457.2 mm` US upper cabinets).
 
 #eng_table(

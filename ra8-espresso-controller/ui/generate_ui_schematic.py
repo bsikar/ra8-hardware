@@ -408,7 +408,7 @@ class SheetBuilder:
         bus_x = (min(xs) - stub) if side == "left" else (max(xs) + stub)
         for px, py in pins:
             self.add_wire(px, py, bus_x, py)
-        for a, b in zip(ys, ys[1:]):
+        for a, b in zip(ys, ys[1:], strict=False):
             self.add_wire(bus_x, a, bus_x, b)
         for py in ys[1:-1]:
             self.add_junction(bus_x, py)
@@ -436,7 +436,7 @@ class SheetBuilder:
         bus_x = (min(xs) - stub) if side == "left" else (max(xs) + stub)
         for px, py in pins:
             self.add_wire(px, py, bus_x, py)
-        for a, b in zip(ys, ys[1:]):
+        for a, b in zip(ys, ys[1:], strict=False):
             self.add_wire(bus_x, a, bus_x, b)
         for py in ys[1:-1]:
             self.add_junction(bus_x, py)

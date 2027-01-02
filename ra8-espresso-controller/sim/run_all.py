@@ -8,7 +8,7 @@ Runs all five Phase 0 analog/mains/display SPICE verification benches:
   2. triac_snubber    - BTA16-600BW + 600 V MOC3052M + RC snubber + MOV dV/dt clamp
   3. safety_interlock - TPS3823 watchdog + 10k pull-downs cutting HV_EN < 200 ms
   4. sensors          - PT1000 MAX31865, 0.5-4.5V pressure divider/clamp, switch ESD/debounce
-  5. display_bias     - ER-TFT070-6 AVDD 9.6V / VGH 18V / VGL -6V sequencing & CC LED backlight
+  5. display_bias     - CFAF800480E3-050SN integrated ST7262 bias & 12V/138.8mA CC LED backlight
 
 Usage:
     python3 ra8-espresso-controller/sim/run_all.py

@@ -1,7 +1,7 @@
-"""Verification (GemCAD step_checker geometry + DFM) and PyVista multi-view/cutaway renderer.
+"""Verification (OpenCASCADE step_checker geometry + DFM) and PyVista multi-view/cutaway renderer.
 
 Runs real OpenCASCADE B-Rep geometry, interference, connectivity, and DFM checks via
-GemCAD's step_checker.check_step_file (process="fdm" for ASA/PETG parts using each part's
+step_checker.check_step_file (process="fdm" for ASA/PETG parts using each part's
 true bed-print orientation `print_up`, process="cnc" for the 6061-T6 Al SSR heat spreader
 plate) and generates multi-view + quarter-section cutaway PNG renders inside
 ra8-espresso-controller/mechanical/renders/.
@@ -18,14 +18,12 @@ import tempfile
 from pathlib import Path
 
 os.environ.setdefault("PYVISTA_OFF_SCREEN", "true")
-os.environ.setdefault("GEMCAD_CAD_VENV_PYTHON", sys.executable)
-os.environ.setdefault("GEMCAD_DATA_DIR", r"C:\Users\sikar\.gemini\antigravity\plugin_data\cad")
-
-_GEMCAD_RUNTIME = Path(r"C:\Users\sikar\.gemini\config\plugins\cad\runtime")
-_GEMCAD_PYLIB = _GEMCAD_RUNTIME / "gemcad_runtime.pylib"
-for p in (str(_GEMCAD_RUNTIME), str(_GEMCAD_PYLIB)):
-    if p not in sys.path:
-        sys.path.insert(0, p)
+_CAD_RUNTIME_ENV = os.environ.get("CAD_RUNTIME_DIR")
+if _CAD_RUNTIME_ENV:
+    _rt = Path(_CAD_RUNTIME_ENV)
+    for _p in (str(_rt), str(_rt / "runtime.pylib")):
+        if _p not in sys.path:
+            sys.path.insert(0, _p)
 
 import pyvista as pv
 import step_checker
@@ -74,7 +72,7 @@ def render_multiview(
     for r, c, label, mode in views:
         pl.subplot(r, c)
         pl.set_background("#f4f6f9", top="#ffffff")
-        for mesh, color, metallic, roughness in meshes_with_colors:
+        for mesh, color, _metallic, _roughness in meshes_with_colors:
             pl.add_mesh(
                 mesh,
                 color=color,
@@ -136,8 +134,8 @@ def render_quarter_section(
         try:
             if shp.volume > 1e-3:
                 loaded.append((_shape_to_pv_mesh(shp, tmp_dir, tag), col))
-        except Exception:
-            pass
+        except Exception as exc:
+            print(f"Warning: skipping empty/unmeshed cutaway part {tag}: {exc}", file=sys.stderr)
 
     pl = pv.Plotter(shape=(1, 2), off_screen=True, window_size=(1600, 820))
     _configure_lights(pl)
@@ -237,7 +235,7 @@ def main() -> None:
     ]
     audit_results: dict[str, dict] = {}
     all_passed = True
-    print("=== Running GemCAD step_checker (geometry + DFM) ===")
+    print("=== Running OpenCASCADE step_checker (geometry + DFM) ===")
     for fname, proc, mat, p_up, checks in audit_targets:
         fpath = str(exports_dir / fname)
         kwargs = dict(
@@ -268,7 +266,7 @@ def main() -> None:
 
     passed_count = sum(1 for r in audit_results.values() if r.get("passed"))
     report_payload = {
-        "verified_via": "gemcad_check_step (step_checker.check_step_file OpenCASCADE B-Rep + process DFM)",
+        "verified_via": "step_checker.check_step_file (OpenCASCADE B-Rep + process DFM)",
         "all_passed": all_passed,
         "passed_count": passed_count,
         "total_count": len(audit_results),

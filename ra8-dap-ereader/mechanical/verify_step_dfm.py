@@ -22,18 +22,17 @@ import pathlib
 import sys
 import time
 
-os.environ.setdefault("GEMCAD_CAD_VENV_PYTHON", sys.executable)
-os.environ.setdefault("GEMCAD_DATA_DIR", r"C:\Users\sikar\.gemini\antigravity\plugin_data\cad")
-_GEMCAD_RUNTIME = pathlib.Path(r"C:\Users\sikar\.gemini\config\plugins\cad\runtime")
-_GEMCAD_PYLIB = _GEMCAD_RUNTIME / "gemcad_runtime.pylib"
-for _p in (str(_GEMCAD_RUNTIME), str(_GEMCAD_PYLIB)):
-    if _p not in sys.path:
-        sys.path.insert(0, _p)
+_CAD_RUNTIME_ENV = os.environ.get("CAD_RUNTIME_DIR")
+if _CAD_RUNTIME_ENV:
+    _rt = pathlib.Path(_CAD_RUNTIME_ENV)
+    for _p in (str(_rt), str(_rt / "runtime.pylib")):
+        if _p not in sys.path:
+            sys.path.insert(0, _p)
 
 try:
-    import step_checker as gemcad_step_checker
-except Exception:
-    gemcad_step_checker = None
+    import step_checker
+except ImportError:
+    step_checker = None
 
 from OCP.Bnd import Bnd_Box
 from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
@@ -121,7 +120,7 @@ def check_step_file(step_path: pathlib.Path, check_overlaps: bool = True) -> dic
     total_vol = 0.0
     bboxes = []
     face_count = 0
-    for idx, s in enumerate(solids):
+    for s in solids:
         an = BRepCheck_Analyzer(s, True)
         if not an.IsValid():
             invalid += 1
@@ -206,25 +205,25 @@ def main() -> int:
     bezel = _load_solids(EXPORTS_DIR / "bezel_front.step")[0]
     rf_solids = _load_solids(EXPORTS_DIR / "rf_antenna_window_pc.step")
 
-    # 1. Verify ZERO SW305 shutter slot on +X lower-right wall (Y = -61.5, Z = 15.1)
+    # Verify ZERO SW305 shutter slot on +X lower-right wall (Y = -61.5, Z = 15.1)
     sw305_wall_t = _probe_solid_thickness(chassis, 60.5, 63.5, -61.6, -61.4, 15.0, 15.2, "x")
-    # 2. Verify crystal-clear rear glass has ZERO camera/flash holes at old camera (+41, +42) & flash (+25.5, +42) & upper RF (+38.5, +62.5)
+    # Verify crystal-clear rear glass has ZERO camera/flash holes at old camera (+41, +42) & flash (+25.5, +42) & upper RF (+38.5, +62.5)
     glass_cam_t = _probe_solid_thickness(glass, 40.9, 41.1, 41.9, 42.1, -1.0, 3.0, "z")
     glass_flash_t = _probe_solid_thickness(glass, 25.4, 25.6, 41.9, 42.1, -1.0, 3.0, "z")
     glass_u309_t = _probe_solid_thickness(glass, 38.4, 38.6, 62.4, 62.6, -1.0, 3.0, "z")
     glass_batt_t = _probe_solid_thickness(glass, 1.9, 2.1, -4.1, -3.9, -1.0, 3.0, "z")
-    # 3. Verify ZERO chassis aluminum floor behind U309 (+38.5, +62.5) & U405 (-37.0, +56.2)
+    # Verify ZERO chassis aluminum floor behind U309 (+38.5, +62.5) & U405 (-37.0, +56.2)
     al_u309_t = _probe_solid_thickness(chassis, 38.4, 38.6, 62.4, 62.6, -1.0, 5.0, "z")
     al_u405_t = _probe_solid_thickness(chassis, -37.1, -36.9, 56.1, 56.3, -1.0, 5.0, "z")
-    # 4. Verify CNC webs & roofs
+    # Verify CNC webs & roofs
     usbc_rim_web = _probe_solid_thickness(chassis, 41.95, 42.05, -79.0, -76.0, 17.45, 17.55, "y")
     j401_upper_web = _probe_solid_thickness(chassis, -20.05, -19.95, -79.0, -76.0, 17.45, 17.55, "y")
     j401_collar_web = _probe_solid_thickness(chassis, -20.05, -19.95, -79.0, -76.0, 8.95, 9.05, "y")
-    # 5. Verify U108 (B.Cu 8GB SD NAND at CAD (+44.5, +20.5), 8.0x6.2x0.92 mm, Z=[17.60, 18.52]) clearance to reloaded bezel
+    # Verify U108 (B.Cu 8GB SD NAND at CAD (+44.5, +20.5), 8.0x6.2x0.92 mm, Z=[17.60, 18.52]) clearance to reloaded bezel
     u108_box = BRepPrimAPI_MakeBox(gp_Pnt(40.5, 17.4, 17.60), gp_Pnt(48.5, 23.6, 18.52)).Shape()
     u108_dist = BRepExtrema_DistShapeShape(u108_box, bezel).Value()
     u108_roof = _probe_solid_thickness(bezel, 47.9, 48.1, 20.4, 20.6, 19.0, 21.0, "z")
-    # 6. Verify glass flushness (Z_min = 0.05 mm, zero bump) and chassis Z_min = 0.00 mm
+    # Verify glass flushness (Z_min = 0.05 mm, zero bump) and chassis Z_min = 0.00 mm
     g_bb = _bbox(glass)
     c_bb = _bbox(chassis)
 
@@ -253,10 +252,10 @@ def main() -> int:
             any_fail = True
         print(f"  [{st}] {label:48s}: {val:.4f}")
 
-    # Official gemcad_check_step (step_checker.check_step_file) audit on all 15 exported STEP files
-    gemcad_results = []
-    if gemcad_step_checker is not None:
-        print("\n=== Official gemcad_check_step (step_checker.check_step_file) Audit ===")
+    # step_checker.check_step_file audit on all 15 exported STEP files
+    step_checker_results = []
+    if step_checker is not None:
+        print("\n=== step_checker.check_step_file Audit ===")
         cnc_al_files = {
             "chassis_rear_al6061.step",
             "bezel_front.step",
@@ -274,9 +273,9 @@ def main() -> int:
             elif sf.name in {"rear_pmma_window.step", "front_optical_mask.step", "rf_antenna_window_pc.step"}:
                 kwargs.update({"checks": ["wall_thickness", "sharp_slivers"], "process": "general"})
             try:
-                gres = gemcad_step_checker.check_step_file(str(sf), **kwargs)
+                gres = step_checker.check_step_file(str(sf), **kwargs)
             except TypeError:
-                gres = gemcad_step_checker.check_step_file(str(sf))
+                gres = step_checker.check_step_file(str(sf))
             g_ok = bool(gres.get("ok", False))
             g_err = gres.get("error")
             g_ov = len(gres.get("overlaps", []) or gres.get("interferences", []) or [])
@@ -290,7 +289,7 @@ def main() -> int:
             st = "PASS" if not hard_fail else "FAIL"
             dfm_info = gres.get("dfm", {})
             dfm_warn = dfm_info.get("warnings", []) if isinstance(dfm_info, dict) else []
-            gemcad_results.append({
+            step_checker_results.append({
                 "file": sf.name,
                 "status": st,
                 "raw_ok": g_ok,
@@ -310,7 +309,7 @@ def main() -> int:
     report = {
         "overall": "PASS" if not any_fail else "FAIL",
         "step_files": results,
-        "gemcad_check_step": gemcad_results,
+        "step_checker_results": step_checker_results,
         "dfm_checks": [{"name": k, "value": round(v, 4), "pass": p} for k, v, p in dfm_checks],
     }
     out_json = EXPORTS_DIR / "step_dfm_audit.json"

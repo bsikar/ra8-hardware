@@ -5,7 +5,7 @@
   "revision": "C",
   "locked_option": "Option 2 — High Top-Left (+38.5, +56.5 / 26.5 mm from top edge)",
   "plm_target": "neutral_step_release",
-  "step_path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\mechanical\\fusion_exports\\RA8-ENC-V4-TOPLEFT_RevC.step",
+  "step_path": "mechanical/fusion_exports/RA8-ENC-V4-TOPLEFT_RevC.step",
   "step_size_bytes": 3178913,
   "sha256": "9bef7fb6fb8d520254dc673e4350b88770320398877698f484b6ac84151ec285",
   "body_count": 128,
@@ -55,46 +55,66 @@
     "BATT_CX": "2.0 mm",
     "BATT_CY": "-4.0 mm",
     "PCB_F_CU_Z": "16.0 mm",
-    "USBC_A_SHELL_CENTER_MM": [42.0, -77.6, 14.42],
-    "USBC_B_SHELL_CENTER_MM": [22.0, -77.6, 14.42],
-    "J401_35MM_AXIS_MM": [-20.0, -77.5, 13.45],
-    "J402_44MM_AXIS_MM": [-40.0, -76.9, 12.52],
-    "MK400_PINHOLE_MM": [-9.82, -79.2, 15.20]
+    "USBC_A_SHELL_CENTER_MM": [
+      42.0,
+      -77.6,
+      14.42
+    ],
+    "USBC_B_SHELL_CENTER_MM": [
+      22.0,
+      -77.6,
+      14.42
+    ],
+    "J401_35MM_AXIS_MM": [
+      -20.0,
+      -77.5,
+      13.45
+    ],
+    "J402_44MM_AXIS_MM": [
+      -40.0,
+      -76.9,
+      12.52
+    ],
+    "MK400_PINHOLE_MM": [
+      -9.82,
+      -79.2,
+      15.2
+    ]
   },
   "artifacts": [
     {
       "name": "RA8-ENC-V4-TOPLEFT_RevC.step",
-      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\mechanical\\fusion_exports\\RA8-ENC-V4-TOPLEFT_RevC.step",
+      "path": "mechanical/fusion_exports/RA8-ENC-V4-TOPLEFT_RevC.step",
       "size_bytes": 3178913,
       "sha256": "9bef7fb6fb8d520254dc673e4350b88770320398877698f484b6ac84151ec285"
     },
     {
       "name": "topleft_revc_rear_34.png",
-      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_rear_34.png"
+      "path": "images/fusion_enclosure/topleft_revc_rear_34.png"
     },
     {
       "name": "topleft_revc_rear_flat.png",
-      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_rear_flat.png"
+      "path": "images/fusion_enclosure/topleft_revc_rear_flat.png"
     },
     {
       "name": "topleft_revc_front_34.png",
-      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_front_34.png"
+      "path": "images/fusion_enclosure/topleft_revc_front_34.png"
     },
     {
       "name": "topleft_revc_bottom_ports.png",
-      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_bottom_ports.png"
+      "path": "images/fusion_enclosure/topleft_revc_bottom_ports.png"
     },
     {
       "name": "topleft_revc_side_controls.png",
-      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_side_controls.png"
+      "path": "images/fusion_enclosure/topleft_revc_side_controls.png"
     },
     {
       "name": "topleft_revc_camera_corner.png",
-      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_camera_corner.png"
+      "path": "images/fusion_enclosure/topleft_revc_camera_corner.png"
     },
     {
       "name": "topleft_revc_internal_xray.png",
-      "path": "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\images\\fusion_enclosure\\topleft_revc_internal_xray.png"
+      "path": "images/fusion_enclosure/topleft_revc_internal_xray.png"
     }
   ]
 }

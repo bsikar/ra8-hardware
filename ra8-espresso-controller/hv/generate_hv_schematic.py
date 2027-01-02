@@ -24,7 +24,6 @@ Fixes ALL Phase 1 HV mains safety, footprint, and cross-board harness blockers:
 
 from __future__ import annotations
 
-import json
 import math
 import uuid
 from dataclasses import dataclass, field

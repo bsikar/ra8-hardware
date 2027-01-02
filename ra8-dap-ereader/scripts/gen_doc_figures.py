@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 """Generate IEEE / MIT-Press publication figures and asset index for the
-RA8 Rev 1.0 Hardware Engineering Reference Manual (.swarm_work/design_doc_v2/assets_v2/).
+RA8 Rev 1.0 Hardware Engineering Reference Manual (docs/design_doc/assets/).
 
 Outputs:
   - 5 real Ngspice 300-DPI IEEE plots:
@@ -23,7 +23,6 @@ import os
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 from pathlib import Path
 
@@ -36,12 +35,12 @@ import numpy as np
 from PIL import Image
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-ASSETS_V2 = REPO_ROOT / ".swarm_work" / "design_doc_v2" / "assets_v2"
-ASSETS_MIRROR = REPO_ROOT / ".swarm_work" / "design_doc_v2" / "assets"
-PREVIEW_DIR = REPO_ROOT / ".swarm_work" / "3d_preview"
+ASSETS_V2 = REPO_ROOT / "docs" / "design_doc" / "assets"
+ASSETS_MIRROR = REPO_ROOT / "docs" / "design_doc" / "assets_mirror"
+PREVIEW_DIR = REPO_ROOT / "exports" / "renders"
 RENDERS_DIR = REPO_ROOT / "exports" / "renders"
 PAGES_DIR = REPO_ROOT / "exports" / "pages"
-DS_ROOT = REPO_ROOT / ".swarm_work" / "design_doc" / "assets"
+DS_ROOT = REPO_ROOT / "docs" / "chip_verification_manual" / "assets"
 PCB_PATH = REPO_ROOT / "ra8-dap-ereader_rev1.kicad_pcb"
 MECH_ENV_PATH = REPO_ROOT / "mechanical" / "pcb_mechanical_envelope.json"
 
@@ -257,7 +256,7 @@ quit
     d_wet = run_ngspice_wrdata(ngspice_bin, wet_cir, ["wet.dat"])["wet.dat"]
 
     t_seq = d_seq[:, 0] * 1e3
-    vsys, v_aon, v_en, v_mcu, v_pb = d_seq[:, 1], d_seq[:, 2], d_seq[:, 3], d_seq[:, 4], d_seq[:, 5]
+    vsys, v_aon, v_en, v_mcu, _v_pb = d_seq[:, 1], d_seq[:, 2], d_seq[:, 3], d_seq[:, 4], d_seq[:, 5]
 
     t_wet = d_wet[:, 0] * 1e3
     vbus, vgs, sbu, ce_n = d_wet[:, 1], d_wet[:, 2], d_wet[:, 3], d_wet[:, 4]
@@ -322,7 +321,7 @@ quit
     ax2.set_ylim(-1.5, 33.5)
     ax2_r.set_ylim(-0.3, 4.4)
     lines = [l1, l2, l3, l4]
-    ax2.legend(lines, [l.get_label() for l in lines], loc="upper left", ncol=2, fontsize=7.2)
+    ax2.legend(lines, [ln.get_label() for ln in lines], loc="upper left", ncol=2, fontsize=7.2)
 
     out_path = ASSETS_V2 / "sim_p2_power_rails.png"
     fig.savefig(out_path)
@@ -504,7 +503,7 @@ quit
     vcool, vwarm, icool, iwarm = d_fl[:, 1], d_fl[:, 2], d_fl[:, 3], d_fl[:, 4]
 
     t_pca = d_pca[:, 0] * 1e3
-    vref2, scl33, scl18, sda33, sda18 = d_pca[:, 1], d_pca[:, 2], d_pca[:, 3], d_pca[:, 4], d_pca[:, 5]
+    vref2, scl33, scl18, sda33, _sda18 = d_pca[:, 1], d_pca[:, 2], d_pca[:, 3], d_pca[:, 4], d_pca[:, 5]
 
     fig = plt.figure(figsize=(7.0, 6.2), constrained_layout=True)
     gs = gridspec.GridSpec(2, 2, figure=fig, height_ratios=[1.15, 1.0])
@@ -1367,7 +1366,7 @@ quit
     x_pos = np.arange(len(labels))
     bars = ax2.bar(x_pos, vals, width=0.56, color=cols, edgecolor=C_NAVY, linewidth=0.75, alpha=0.90)
     val_strs = [f"{hs_bias_v:.3f} V", f"{trs_short_ma:.3f} mA\n(2.84 mW)", f"{det_plug_v:.3f} V", f"{det_unplug_v*1e3:.2f} mV"]
-    for b, s in zip(bars, val_strs):
+    for b, s in zip(bars, val_strs, strict=True):
         ax2.text(b.get_x() + b.get_width() / 2.0, b.get_height() + 0.12, s,
                  ha="center", va="bottom", fontsize=6.8, fontweight="bold", color=C_NAVY)
     ax2.set_xticks(x_pos)
@@ -1718,7 +1717,7 @@ def gen_pcb_dimensioned_drawing() -> dict:
                 bbox=dict(boxstyle="square,pad=0.12", fc="white", ec="none", alpha=0.82), zorder=5)
 
     # Mounting holes MH1..MH4 (Ø2.70 mm)
-    for ref, mx, my in [("MH1", 4.0, 4.0), ("MH2", 108.0, 4.0), ("MH3", 4.0, 150.0), ("MH4", 108.0, 150.0)]:
+    for _ref, mx, my in [("MH1", 4.0, 4.0), ("MH2", 108.0, 4.0), ("MH3", 4.0, 150.0), ("MH4", 108.0, 150.0)]:
         ax_geo.add_patch(Circle((mx, my), 1.35, fc="white", ec=C_NAVY, lw=1.0, zorder=5))
         ax_geo.add_patch(Circle((mx, my), 2.5, fc="none", ec=C_SLATE, lw=0.55, ls=":", zorder=4))
         ax_geo.plot([mx - 2.6, mx + 2.6], [my, my], color=C_SLATE, lw=0.5, zorder=5)
@@ -1735,7 +1734,7 @@ def gen_pcb_dimensioned_drawing() -> dict:
         ("J302 FL", 60.8, 2.4, 7.4, 4.9, C_SLATE),
         ("J304 CAM", 29.0, 35.1, 22.0, 6.4, C_TEAL),
     ]
-    for lbl, x, y, w, h, col in connectors:
+    for _lbl, x, y, w, h, col in connectors:
         ax_geo.add_patch(Rectangle((x, y), w, h, fc="white", ec=col, lw=1.0, zorder=4))
     ax_geo.text(50.5, 11.0, "J300 / J301 / J302\n(38.5 / 54.5 / 64.5, 4.8)", ha="center", va="top",
                 fontsize=5.8, color=C_SLATE, fontweight="bold", zorder=6)
@@ -1940,7 +1939,7 @@ def gen_enclosure_dimensioned_drawing() -> dict:
     btns = {x["ref"]: x["cad_xy_mm"] for x in env["buttons"]}
     opt = {x["ref"]: x["cad_xy_mm"] for x in env["optical_and_sensors"]}
 
-    case_w, case_h, case_cy, case_r = 123.0, 172.0, 4.0, 5.0
+    case_w, case_h, _case_cy, case_r = 123.0, 172.0, 4.0, 5.0
     y_bot, y_top, y_rf = -82.0, 90.0, 63.50
     boss_xy = [(-58.3, 42.0), (-58.3, 6.0), (-58.3, -52.0), (58.3, 42.0), (58.3, 6.0), (58.3, -52.0)]
     als_x, als_y = opt["U321"]
@@ -1988,7 +1987,7 @@ def gen_enclosure_dimensioned_drawing() -> dict:
 
     for bx, by in boss_xy:
         ax_fr.add_patch(Circle((bx, by), 1.8, fc="#FEF3C7", ec=C_AMBER, lw=0.8, zorder=5))
-    for ref, (mx, my) in mh.items():
+    for _ref, (mx, my) in mh.items():
         ax_fr.add_patch(Circle((mx, my), 1.5, fc="white", ec=C_CRIMSON, lw=0.85, ls=":", zorder=5))
     ax_fr.annotate("6× M2.0 CSK\nX=±58.3, Y=+42/+6/-52", xy=(-58.3, 42.0), xytext=(-25.0, 44.0),
                    fontsize=5.7, color=C_AMBER, fontweight="bold", ha="center",
@@ -2584,8 +2583,8 @@ def build_asset_index(sim_metrics: dict, plates_meta: dict, blueprints_meta: dic
                                     "page": item.get("page"),
                                     "caption": item.get("caption", ""),
                                 }
-                except Exception:
-                    pass
+                except (OSError, json.JSONDecodeError) as exc:
+                    print(f"Warning: skipping invalid datasheet manifest {idx_fp}: {exc}")
 
         for png in sorted(folder.glob("*.png")):
             low = png.name.lower()
@@ -2622,7 +2621,7 @@ def build_asset_index(sim_metrics: dict, plates_meta: dict, blueprints_meta: dic
 
     return {
         "schema_version": "2.0",
-        "typst_root_note": "Compile with `typst compile --root . .swarm_work/design_doc_v2/ereader_rev1_design_doc.typ ...`; all typst_path values are repo-root-relative starting with '/'.",
+        "typst_root_note": "Compile with `typst compile --root . docs/chip_verification_manual/main.typ ...`; all typst_path values are repo-root-relative starting with '/'.",
         "sim_plots": sim_out,
         "models_3d_plates": plates_out,
         "dimensioned_blueprints": blueprints_out,
@@ -2690,7 +2689,7 @@ def main() -> int:
     shutil.copy2(idx_path, ASSETS_MIRROR / "index.json")
 
     print(json.dumps({"sim_metrics": sim_metrics, "blueprints": blueprints_meta}, indent=2))
-    print(f"Wrote {idx_path.relative_to(REPO_ROOT)} & mirrored {n_mir} PNGs to .swarm_work/design_doc_v2/assets/ "
+    print(f"Wrote {idx_path.relative_to(REPO_ROOT)} & mirrored {n_mir} PNGs to {ASSETS_MIRROR.relative_to(REPO_ROOT)}/ "
           f"({len(index['schematic_pages'])} sch pages, "
           f"{sum(len(v) for v in index['datasheet_crops'].values())} datasheet crops, "
           f"{len(index['sim_plots'])} sim plots, "

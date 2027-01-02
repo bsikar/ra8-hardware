@@ -15,7 +15,7 @@
 Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-reader and portable/desktop digital audio player (DAP) powered by a **2S LiPo/Li-Ion pack (`6.0–8.4 V`, `7.4 V` nominal)** and **USB-C PD (`5/9/15/20 V` SPR)**.
 
 ### 1.1 Retained & Upgraded Core Subsystems
-- **Host & Memory:** `R7KA8P1KFLCAC#UC0` (`289-BGA`), `64 MiB` 32-bit SDRAM (`AS4C16M32SC-7TIN`), `128 MiB` Octal NOR (`S28HL01GTFPBHI030`), `4-bit` microSD (`SDHI1_B`, `DM3AT-SF-PEJM5`).
+- **Host & Memory:** `R7KA8P1KFLCAC#UC0` (`289-BGA`), `64 MiB` 16-bit SDRAM (`IS42S16320F-6BLI`), `64 MiB` Octal NOR (`IS25LX512M-JHLE`), `4-bit` microSD (`SDHI1_B`, `DM3AT-SF-PEJM5`), and `8 GB` SD NAND (`ZDSD64GLGEAG-R`).
 - **Direct-Drive Display, Touch & Frontlight (`RA8HW-76`):** E Ink `VD1405-FOH (ED060KHE)` 6.0" Carta 1300 (`1072x1448`) driven directly over RA8P1 8-bit parallel interface + `TPS651851RSLR` HV PMIC; laminated Parade `TT21100-56LQI44` capacitive touch (`1.8 V` I2C `0x24`, level-translated); dual-channel Cool (7 LED) / Warm (6 LED) frontlight (`2x TPS61165DBVR` boost drivers, `<= 1.2 W` provisional budget).
 - **Wireless:** `ESP32-C6-WROOM-1-N8` Wi-Fi (`SDIO0` + UART) for home-server streaming and sync; `Feasycom FSC-BT1058` (`QCC5181`) Bluetooth 5.3 lossless audio sink (`3.3 V` LDO, clean 0-ohm DNP bypass fallback).
 - **Rear Camera & Illumination:** Single rear `Digilent Pcam 5C` (`410-358`, `OV5640`, 15-pin 1.0 mm FFC `TE 1-1734248-5`, 2-lane MIPI CSI-2 `VIN0`, I2C `0x3C`) + `TPS61052DRCT` (`10-VSON 3x3 mm`, `0x33`, POR default shutdown; replaces 0.4 mm DSBGA `LM3644YFFR`) rear flash/torch.
@@ -86,7 +86,7 @@ Rev 1 delivers a standalone **Renesas RA8P1 (`R7KA8P1KFLCAC#UC0`, 289-BGA)** e-r
 - **`VSYS` (`6.0–8.8 V`)** feeds ONLY converters rated `>= 17 V`:
   - **`+3V3_AON`** (`TPS7A1633DGNR`, 3–60 V in, 100 mA, `5 uA` Iq) -> `LM66100DCKR` -> `AON_HOLD` -> `LTC2954ITS8-1`, `TPS3700DDCR` (`1.8–18 V` window supervisor monitoring `VSYS` via `154 kOhm / 10.0 kOhm` 0.1% divider: `I_div = 39.4 uA > 1500x` `±25 nA` bias, `V_fall_nom = 6.4698 V`, worst-case corner `[6.2670, 6.6236] V > 6.00 V` pack cutoff), `74LVC1G14GW,125`, and `TPS25751` `VIN_3V3`.
   - **`+3V3_SYS`** (`TPS62933DRLR`, 3.8–30 V in, `3.0 A` continuous, `91%` eff, `12 uA` Iq, enabled by `MAIN_PWR_EN`) -> replaces `5.5 V-max TPS63806`:
-    - `+3V3_MCU` (`0.72 A` peak: `RA8P1`, `AS4C16M32SC-7TIN`, `S28HL01GTFPBHI030`, sensors/buttons)
+    - `+3V3_MCU` (`0.72 A` peak: `RA8P1`, `IS42S16320F-6BLI`, `IS25LX512M-JHLE`, sensors/buttons)
     - `+3V3_USB` (`70 mA` max -> `USB2512B-AEZG` 2-port USB 2.0 HS hub)
     - `+3V3_SD` (`TPS22950CDDCR`, `0.25 A` peak -> microSD)
     - `+3V3_RADIO` (`TPS22964CYZPT`, `0.50 A` TX peak -> `ESP32-C6-WROOM-1-N8`)
@@ -149,12 +149,12 @@ For stereo BTL Class-AB (`2x OPA1656IDR + 8x BUF634AIDR`, `4` driven legs, `6.9 
 | `I2C_PWR` | 3.3 V | `0x20` | `TPS25751SRSMR` (`I2Ct`) | Target addr strapped via `ADCIN1/2`; proxies `BQ25798` |
 | `I2C_PWR` | 3.3 V | `0x33` | `TPS61052DRCT` | Rear Flash/Torch (`10-VSON`; replaces `LM3644` `0x63`) |
 | `I2C_PWR` | 3.3 V | `0x36` | `MAX17261METD+T` | 2S ModelGauge m5 EZ (prod alt `BQ28Z610` uses `0x55`) |
-| `I2C_PWR` | 3.3 V | `0x68` | `TPS651851RSLR` | EPD HV PMIC (`0x48` factory alt) |
+| `I2C_PWR` | 3.3 V (isolated) | `0x68` | `TPS651851RSLR` | EPD HV PMIC behind `U301` `TCA9617BDCUR` (`EN=+3V3_EPD_LOGIC`) |
 | `I2C_SENS` | 3.3 V | `0x18` | `LIS2DTW12TR` | 3-axis Accelerometer (`SA0=GND`) |
-| `I2C_SENS` | 1.8 V (isolated) | `0x24` | `TT21100-56LQI44` | Behind `PCA9306DCUR` (`EN=TP_PWR_EN`) |
-| `I2C_SENS` | 3.3 V (isolated) | `0x42` | `XU316-1024-QF60B-C24` | Behind `TCA9517ADGKR` (`EN=AUDIO_DIG_EN`) |
+| `I2C_SENS` | 1.8 V (isolated) | `0x24` | `TT21100-56LQI44` | Behind `U304` `PCA9306DCUR` (`EN=TP_PWR_EN`) |
+| `I2C_SENS` | 3.3 V (isolated) | `0x42` | `XU316-1024-QF60B-C24` | Behind `U404` `TCA9617BDCUR` (`EN=AUDIO_DIG_EN`) |
 | `I2C_SENS` | 3.3 V | `0x44` | `OPT4001DTSR` | Ambient Light Sensor (`ADDR=GND`) |
-| `I2C_SENS` | 3.3 V (isolated) | `0x48` | `ES9039Q2M` | Behind `TCA9517ADGKR` (`EN=AUDIO_DIG_EN`) |
+| `I2C_SENS` | 3.3 V (isolated) | `0x48` | `ES9039Q2M` | Behind B-to-A chained `U404` + `U424` `TCA9617BDCUR` (`EN=AUDIO_DIG_EN`/`AUDIO_AUX_EN`) |
 | `IIC1_CAM` | 3.3 V | `0x3C` | `OV5640` (`Pcam 5C`) | Dedicated `IIC1` w/ `ICFER.FMPE=1` (`1.5k` pull-ups; `0x0C` AF VCM reserved) |
 
 ### 5.2 Power & Control GPIO Signals (3.3 V MCU Domain)

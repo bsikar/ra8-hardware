@@ -17,9 +17,9 @@ Parametric **Build123d** mechanical CAD for mounting the **5.0" Non-Touch `1,000
 | **Overhead cabinet clearance margin** | **`+30.52 mm` (`+1.20"`)** | Clears standard 18" US upper cabinets with generous headroom |
 | Lower-front bezel drop below deck (`B-Rep min.Z`) | `-40.86 mm` | Rear face clears front stainless face by `+5.42 mm` & collar hook by `+1.62 mm` |
 
-## 2. Assemblies & Verified `gemcad_check_step` Results (`9/9` PASS)
+## 2. Assemblies & Verified `step_checker` Results (`9/9` PASS)
 
-All dimensions match [`exports/build_metrics.json`](exports/build_metrics.json) and [`exports/step_audit_report.json`](exports/step_audit_report.json) exactly. Every part passed OpenCASCADE B-Rep validity, interference, connectivity, and process-specific DFM checks (`step_checker.check_step_file` / `gemcad_check_step`):
+All dimensions match [`exports/build_metrics.json`](exports/build_metrics.json) and [`exports/step_audit_report.json`](exports/step_audit_report.json) exactly. Every part passed OpenCASCADE B-Rep validity, interference, connectivity, and process-specific DFM checks (`step_checker.check_step_file`):
 
 | Assembly / Part | File (`exports/`) | Process & Material | Envelope (mm) | Print Up | DFM Overhang | Result |
 | --- | --- | --- | --- | :---: | :---: | :---: |
@@ -48,10 +48,9 @@ All dimensions match [`exports/build_metrics.json`](exports/build_metrics.json) 
 
 ## 5. Regenerating CAD, Audits & Renders
 
-```powershell
-$py = "C:\Users\sikar\.gemini\antigravity\plugin_data\cad\venv\Scripts\python.exe"
-& $py ra8-espresso-controller/mechanical/build_enclosure.py
-& $py ra8-espresso-controller/mechanical/verify_and_render.py
+```sh
+python3 ra8-espresso-controller/mechanical/build_enclosure.py
+python3 ra8-espresso-controller/mechanical/verify_and_render.py
 ```
 
 - Exported `.STEP` / `.STL` + `build_metrics.json` + `step_audit_report.json`: [`exports/`](exports/)

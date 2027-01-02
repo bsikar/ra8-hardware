@@ -69,13 +69,13 @@ The RA8 Revision 1.0 hardware platform integrates two orthogonal embedded engine
           - *5 Primary Trunks + UVLO:* `TPS7A1633`, `TPS62933`, `2× TPS629210`, `LTC2954-1`, `TPS3700`
         ]),
         _arch-box("DOMAIN 3 · DISPLAY, RF, CAMERA & SENSORS (P13–P18 · Ch. 5–6)", rgb("#0F766E"), [
-          - *Direct-Drive EPD (`J300`):* `ED060KHE` `8-bit` `GLCDC` via `SN74AXC8T245/1T45` `I_off`, `TPS651851` (`±15/+22/-20 V`, `PCA9306` I2C)
+          - *Direct-Drive EPD (`J300`):* `ED060KHE` `8-bit` `GLCDC` via `SN74AXC8T245/1T45` `I_off`, `TPS651851` (`±15/+22/-20 V`, `TCA9617B` I2C)
           - *Touch & Frontlight (`J301–J302`):* `TT21100` (`1.8 V`, `PCA9306`), `2× TPS61165` Cool/Warm
           - *Wi-Fi 6 / BLE (`U309`):* `ESP32-C6-WROOM-1` (`SDIO0` + UART via `TMUX1511`/`TXU0304`)
           - *Rear Camera & Sensors (`J304`):* `RPi Cam 3 (IMX708)` `2-lane` CSI-2 + `PCA9306` I2C + `TPS61052` flash; `LIS2DTW12`, `OPT4001`, `DRV5032`, `6× EVQP7A01P`
         ]),
         _arch-box("DOMAIN 4 · AUDIO DIGITAL, DAC, AMPS & GUARDS (P19–P22 · Ch. 7–10)", rgb("#6D28D9"), [
-          - *Digital Front-End (P19):* `XU316-1024` + `W25Q64JV` + `FSC-BT1058` (`QCC5181`) + `SN74CB3Q3253` + dual `45.1584/49.152 MHz` XOs + `PCA9306`
+          - *Digital Front-End (P19):* `XU316-1024` + `W25Q64JV` + `FSC-BT1058` (`QCC5181`) + `SN74CB3Q3253` + dual `45.1584/49.152 MHz` XOs + `TCA9617B`
           - *DAC & I/V–LPF (P20):* `ES9039Q2M` + `2× OPA1612` + `LT3045/LT3094/LT3042` (`±5V0_AUDIO`)
           - *Dual-Mode Amps (P21):* `2× OPA1622` (`±5 V` IEM) & `2× OPA1656 + 8× BUF634AIDDAR` (`LT8582` `XGL4030-682MEC`/`B340A-13-F`, `±8.5/±12 V` BTL)
           - *Guards, Relays & ADC (P22):* `6× G6K-2F-Y`, `4× AQY212GSX`, `LM339BPWR` DC, `INA180A2/LM393` OC, `TMP1075`, `J401/J402` + `8× PESD18VF1BL`/`U459` + passive `JACK35/44_MOIST_ADC`, `TLV320ADC5120` + `IM73A135V01`
@@ -119,13 +119,13 @@ The Rev 1.0 schematic splits the headphone amplifier and protection stages into 
   [`P10`], [`battery_charger_2s`], [`J201`, `U210–213` (`S-8252AAG`, `BQ29209`, `MAX17261`, `BQ25798`)], [`VBAT_PROT`, `VSYS`, `I2C_PD_LOCAL`, `I2C_PWR`], [`Ch. 4`],
   [`P11`], [`main_3v3_supply`], [`U220–223` (`TPS7A1633`, `TPS62933`, `2× TPS629210`)], [`+3V3_AON`, `+3V3_SYS`, `+1V8_SYS`, `+5V0_PERIPH`], [`Ch. 4`],
   [`P12`], [`power_button`], [`U230–233` (`LM66100`, `LTC2954-1`, `TPS3700`, `74LVC1G14`)], [`MAIN_PWR_EN`, `POWER_BUTTON_N`, `POWER_KILL_N`], [`Ch. 4`],
-  [`P13`], [`display_epd`], [`J300`, `U300` (`TPS651851`), `U301` (`PCA9306`), `U323` (`TPS22950`), `U325–327` (`AXC8T/1T245`)], [`EPD_D0..7`, `EPD_CKH/V`, `EPD_HV` (`±15/+22/-20 V`)], [`Ch. 5`],
+  [`P13`], [`display_epd`], [`J300`, `U300` (`TPS651851`), `U301` (`TCA9617B`), `U323` (`TPS22950`), `U325–327` (`AXC8T/1T245`)], [`EPD_D0..7`, `EPD_CKH/V`, `EPD_HV` (`±15/+22/-20 V`)], [`Ch. 5`],
   [`P14`], [`display_touch_frontlight`], [`J301–302`, `U302–308` (`2× TPS61165`, `PCA9306`, `2× AXC1T45`, `2× TPS22950`)], [`+3V3_TP`, `VDD_TOUCH_1V8`, `FL_COOL/WARM`], [`Ch. 5`],
   [`P15`], [`radio_esp32`], [`U309` (`ESP32-C6`), `U310–316` (`TPS22964C`, `TPS389001`, `2× TMUX1511`, `TXU0304`)], [`+3V3_RADIO`, `RADIO_SDIO_*`, `RADIO_UART_*`], [`Ch. 6`],
   [`P16`], [`camera`], [`J304` (`IMX708`), `U317` (`TPS7A2033`), `U318` (`1G97`), `U319` (`TPS61052`), `U328` (`PCA9306`)], [`CAM_CLK/D0/D1`, `IIC1_CAM`, `CAM_3V3`, `D306`], [`Ch. 6`],
   [`P17`], [`user_controls`], [`SW300–305` (`6× EVQP7A01P`), `D307–311, D313` (`ESD441DPYR`)], [`PAGE_*`, `VOL_*`, `CAM_SHUTTER_N`, `POWER_SW_PB_N`], [`Ch. 6`],
   [`P18`], [`orientation_sensor`], [`U320` (`LIS2DTW12`), `U321` (`OPT4001`), `U322` (`DRV5032`), `D312` (`ESD441DPYR`)], [`I2C_SENS`, `SENS_INT1`, `ALS_INT_N`, `COVER_INT_N`], [`Ch. 6`],
-  [`P19`], [`audio_digital`], [`U400` (`XU316`), `U401` (`W25Q64JV`), `U402–411` (`TPS62825`, `PCA9306`, `FSC-BT1058`, `CB3Q3253`)], [`+0V9_XU316`, `+3V3_AUDIO_DIG`, `I2S/DSD`, `MCLK`], [`Ch. 7`],
+  [`P19`], [`audio_digital`], [`U400` (`XU316`), `U401` (`W25Q64JV`), `U402–411` (`TPS62825`, `TCA9617B`, `FSC-BT1058`, `CB3Q3253`)], [`+0V9_XU316`, `+3V3_AUDIO_DIG`, `I2S/DSD`, `MCLK`], [`Ch. 7`],
   [`P20`], [`audio_dac_iv`], [`U415` (`ES9039Q2M`), `2× OPA1612`, `TPS629210`, `TPS63700`, `LT3045/3094/3042`], [`±5V0_AUDIO`, `+3V3_DAC_AVCC`, `DAC_L/R_P/N`], [`Ch. 8`],
   [`P21`], [`audio_headphones`], [`U437` (`LT8582`, `XGL4030-682MEC`, `B340A-13-F`), `2× OPA1622`, `2× OPA1656`, `8× BUF634AIDDAR`, `U439/456–458`], [`VSYS_HP`, `±8.5/±12V0_HP`, `IEM_*`, `DESK_*`], [`Ch. 9`],
   [`P22`], [`audio_hp_guard_jacks_adc`], [`K400–405` (`G6K-2F-Y`), `4× AQY212GSX`, `LM339BPWR`, `INA180A2/LM393`, `TMP1075`, `TLV320ADC5120`, `U459`, `MK400`, `J401–402`], [`AUDIO_FAULT_N`, `AUDIO_OUT_SEL`, `3.5/4.4 mm`, `JACK35/44_MOIST_ADC`, `MIC`], [`Ch. 10`],
