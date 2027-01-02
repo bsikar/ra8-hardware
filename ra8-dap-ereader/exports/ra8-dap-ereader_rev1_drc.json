@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2027-01-01T16:44:00",
+    "date": "2027-01-01T18:30:35",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -1643,6 +1643,21 @@
             "description": "Track has unconnected end",
             "items": [
                 {
+                    "description": "Track [+3V3_AUDIO_DIG] on In12.Cu, length 2.0750 mm",
+                    "pos": {
+                        "x": 77.575,
+                        "y": 107.425
+                    },
+                    "uuid": "185da9e5-0642-4265-890a-1d922a2f5c16"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
                     "description": "Track [/Headphone Guard, Jacks & Audio ADC/RELAY_ALLOW] on In13.Cu, length 0.0354 mm",
                     "pos": {
                         "x": 37.525,
@@ -2328,6 +2343,96 @@
             ],
             "severity": "warning",
             "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [-12V0_HP] on F.Cu, length 0.6944 mm",
+                    "pos": {
+                        "x": 76.869408,
+                        "y": 102.094408
+                    },
+                    "uuid": "70c6b386-b9b2-4623-934c-e30a355e4e80"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Track has unconnected end",
+            "items": [
+                {
+                    "description": "Track [+12V0_HP] on F.Cu, length 1.4306 mm",
+                    "pos": {
+                        "x": 77.469408,
+                        "y": 101.4
+                    },
+                    "uuid": "fd2a71b4-0af4-478a-9673-db2f08e2d64c"
+                }
+            ],
+            "severity": "warning",
+            "type": "track_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [+12V0_HP] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 75.15,
+                        "y": 107.8
+                    },
+                    "uuid": "1b4ef2cf-baf7-4ba9-8dbd-7b6d516a09ec"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [+12V0_HP] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 75.425,
+                        "y": 104.35
+                    },
+                    "uuid": "32ccfef2-7897-410a-b08b-7f06989c467e"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [+12V0_HP] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 87.9,
+                        "y": 104.2
+                    },
+                    "uuid": "bf2f759d-d064-4408-99ba-ed116c77b5e1"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [+12V0_HP] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 79.75,
+                        "y": 99.2
+                    },
+                    "uuid": "cb1ac651-0658-4526-8fc9-8f27d7e45c8a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
         },
         {
             "description": "Track has unconnected end",
@@ -4355,21 +4460,6 @@
             "type": "via_dangling"
         },
         {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [/Direct-Drive EPD & TPS651851/EPD_I2C_SCL] on In7.Cu, length 9.0000 mm",
-                    "pos": {
-                        "x": 54.95,
-                        "y": 15.3
-                    },
-                    "uuid": "455ed461-4abe-4c29-b146-acce9613df3e"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
             "description": "Via is not connected or connected on only one layer",
             "items": [
                 {
@@ -4383,36 +4473,6 @@
             ],
             "severity": "warning",
             "type": "via_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [/Headphone Guard, Jacks & Audio ADC/DC_WLO] on In9.Cu, length 1.1314 mm",
-                    "pos": {
-                        "x": 51.3,
-                        "y": 86.0
-                    },
-                    "uuid": "4b026e0d-17f6-430a-97f8-b963e0170ae5"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
-        },
-        {
-            "description": "Track has unconnected end",
-            "items": [
-                {
-                    "description": "Track [Net-(U213-BTST1)] on F.Cu, length 0.0725 mm",
-                    "pos": {
-                        "x": 20.083762,
-                        "y": 111.24
-                    },
-                    "uuid": "6756f4a1-dbdb-4058-8c64-d1fc25d321a7"
-                }
-            ],
-            "severity": "warning",
-            "type": "track_dangling"
         },
         {
             "description": "Via is not connected or connected on only one layer",
