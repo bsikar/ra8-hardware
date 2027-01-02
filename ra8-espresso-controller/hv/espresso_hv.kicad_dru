@@ -49,6 +49,11 @@
     (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Parent == B.Parent && A.MemberOfFootprint('U205')")
     (constraint clearance (min 0.14mm)))
 
+# U205 VSSOP-8 0.50mm pitch pin escape (0.25mm track exiting pad clears adjacent pad by 0.20mm; PCBWay 2oz 6mil/0.15mm OK)
+(rule "SELV_U205_VSSOP8_pin_escape"
+    (condition "(A.MemberOfFootprint('U205') && B.Type == 'Track' && !B.hasNetclass('HV_MAINS_AC')) || (B.MemberOfFootprint('U205') && A.Type == 'Track' && !A.hasNetclass('HV_MAINS_AC'))")
+    (constraint clearance (min 0.15mm)))
+
 # Certified 2.54mm lead-pitch fanout (Q200/Q201 TO-220 MT1/MT2/G & U200 H11AA1 antiparallel LED):
 # Same-phase non-Neutral HV tracks exiting pins clear adjacent pins by >= 0.75mm (>= 0.635mm pkg pitch)
 (rule "HV_254mm_pkg_pin_escape"

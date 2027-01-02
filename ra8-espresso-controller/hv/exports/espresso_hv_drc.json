@@ -1,0 +1,2959 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2027-01-02T00:06:20",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.8",
+    "schematic_parity": [],
+    "source": "espresso_hv.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 100.8
+                    },
+                    "uuid": "53162f88-699e-4483-be06-125a33eb6083"
+                },
+                {
+                    "description": "Segment of U202 on F.Silkscreen",
+                    "pos": {
+                        "x": 106.87,
+                        "y": 105.235
+                    },
+                    "uuid": "c3e35e77-bd50-4414-9abf-5200e0172252"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 100.8
+                    },
+                    "uuid": "53162f88-699e-4483-be06-125a33eb6083"
+                },
+                {
+                    "description": "Arc of U202 on F.Silkscreen",
+                    "pos": {
+                        "x": 99.13,
+                        "y": 102.0
+                    },
+                    "uuid": "f64d3765-c942-4fe7-a5db-9c33bf0b3132"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 100.8
+                    },
+                    "uuid": "53162f88-699e-4483-be06-125a33eb6083"
+                },
+                {
+                    "description": "Reference field of U201",
+                    "pos": {
+                        "x": 109.13,
+                        "y": 102.0
+                    },
+                    "uuid": "72aa86d7-d6ac-400a-8848-6130bb393296"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 100.8
+                    },
+                    "uuid": "53162f88-699e-4483-be06-125a33eb6083"
+                },
+                {
+                    "description": "Segment of U201 on F.Silkscreen",
+                    "pos": {
+                        "x": 110.13,
+                        "y": 98.765
+                    },
+                    "uuid": "da730dd6-212f-439f-92c7-129e0fc83ce1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 100.8
+                    },
+                    "uuid": "53162f88-699e-4483-be06-125a33eb6083"
+                },
+                {
+                    "description": "Segment of U201 on F.Silkscreen",
+                    "pos": {
+                        "x": 110.13,
+                        "y": 103.0
+                    },
+                    "uuid": "691233e5-736f-4cac-b550-8831f7941753"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 99.0,
+                        "y": 100.8
+                    },
+                    "uuid": "53162f88-699e-4483-be06-125a33eb6083"
+                },
+                {
+                    "description": "Segment of U201 on F.Silkscreen",
+                    "pos": {
+                        "x": 117.87,
+                        "y": 105.235
+                    },
+                    "uuid": "0a6b578d-f62f-4b27-8c45-590dda80b3f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 130.8,
+                        "y": 97.5
+                    },
+                    "uuid": "23348ce6-8ae9-49b6-8bdf-614016b162a7"
+                },
+                {
+                    "description": "Reference field of U200",
+                    "pos": {
+                        "x": 132.0,
+                        "y": 98.13
+                    },
+                    "uuid": "01538167-3474-4b8f-b5e3-c583513523ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 130.8,
+                        "y": 97.5
+                    },
+                    "uuid": "23348ce6-8ae9-49b6-8bdf-614016b162a7"
+                },
+                {
+                    "description": "Segment of U200 on F.Silkscreen",
+                    "pos": {
+                        "x": 128.765,
+                        "y": 106.87
+                    },
+                    "uuid": "94c3ee79-8f17-4f3b-8676-1dea32bc6a1a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 130.8,
+                        "y": 97.5
+                    },
+                    "uuid": "23348ce6-8ae9-49b6-8bdf-614016b162a7"
+                },
+                {
+                    "description": "Segment of U200 on F.Silkscreen",
+                    "pos": {
+                        "x": 131.0,
+                        "y": 99.13
+                    },
+                    "uuid": "0f99ea7b-4a34-4fa7-a18e-69a3ccbfe970"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Silkscreen clipped by board edge",
+            "items": [
+                {
+                    "description": "Rectangle on Edge.Cuts",
+                    "pos": {
+                        "x": 130.8,
+                        "y": 97.5
+                    },
+                    "uuid": "23348ce6-8ae9-49b6-8bdf-614016b162a7"
+                },
+                {
+                    "description": "Segment of U200 on F.Silkscreen",
+                    "pos": {
+                        "x": 135.235,
+                        "y": 99.13
+                    },
+                    "uuid": "c6124b9f-17a8-4c11-9e4b-53183a19337a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_edge_clearance"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U204",
+                    "pos": {
+                        "x": 159.0,
+                        "y": 85.2
+                    },
+                    "uuid": "9e5848a5-d6ea-4fb9-88d0-c81661752878"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C214",
+                    "pos": {
+                        "x": 164.5,
+                        "y": 89.07
+                    },
+                    "uuid": "f04ea8c2-1beb-4a6d-971b-36abb7d02e7c"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R226",
+                    "pos": {
+                        "x": 160.4,
+                        "y": 102.57
+                    },
+                    "uuid": "5bb5ea82-7dce-4e9c-99a7-4554375495ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J201",
+                    "pos": {
+                        "x": 167.38,
+                        "y": 65.5
+                    },
+                    "uuid": "370239f4-0218-45d8-b7df-d573b59dceb3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C216",
+                    "pos": {
+                        "x": 153.5,
+                        "y": 85.57
+                    },
+                    "uuid": "24339890-b0c6-44ca-a97c-152b08755f33"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U202",
+                    "pos": {
+                        "x": 98.13,
+                        "y": 102.0
+                    },
+                    "uuid": "64e698ce-f595-405c-baa4-e6189cc575b2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C202",
+                    "pos": {
+                        "x": 140.5,
+                        "y": 102.57
+                    },
+                    "uuid": "82dbb13e-2f85-46f9-b001-7c1162ba22a8"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R217",
+                    "pos": {
+                        "x": 157.17,
+                        "y": 80.0
+                    },
+                    "uuid": "1080ad8b-9ea0-49b9-81cc-893e6196a1b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R213",
+                    "pos": {
+                        "x": 165.0,
+                        "y": 50.57
+                    },
+                    "uuid": "2d3fdbdb-1774-417b-9938-3da3acf27de3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R232",
+                    "pos": {
+                        "x": 161.5,
+                        "y": 105.27
+                    },
+                    "uuid": "a81ae6da-7e8c-47e7-bee0-5c5673916284"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C210",
+                    "pos": {
+                        "x": 173.0,
+                        "y": 102.57
+                    },
+                    "uuid": "18adb715-e308-4e2a-8cbb-2240b8521075"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of Q204",
+                    "pos": {
+                        "x": 112.5,
+                        "y": 109.6
+                    },
+                    "uuid": "7c79149a-afe2-45a4-bf77-227773a1db08"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of F200",
+                    "pos": {
+                        "x": 73.995,
+                        "y": 65.0
+                    },
+                    "uuid": "232d2402-8afd-46f8-b1de-3089303cdaf2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R220",
+                    "pos": {
+                        "x": 173.0,
+                        "y": 70.77
+                    },
+                    "uuid": "e17421b0-9825-4b53-819c-896972893642"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of Q207",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 73.1
+                    },
+                    "uuid": "6d772578-809b-4d0f-b65e-d48d75ee4b2e"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C209",
+                    "pos": {
+                        "x": 168.5,
+                        "y": 102.57
+                    },
+                    "uuid": "1d72d277-de47-4383-b3c4-7d2485897232"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C206",
+                    "pos": {
+                        "x": 156.92,
+                        "y": 72.0
+                    },
+                    "uuid": "33a0a665-5bb8-40c1-8c5c-e702843d82f1"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of Q208",
+                    "pos": {
+                        "x": 165.0,
+                        "y": 81.1
+                    },
+                    "uuid": "8bbf7dff-e513-44b1-b1a4-84774ca97710"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R211",
+                    "pos": {
+                        "x": 164.87,
+                        "y": 63.5
+                    },
+                    "uuid": "92d52192-6bc2-4650-b8d3-762f8924fa08"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R237",
+                    "pos": {
+                        "x": 176.8,
+                        "y": 70.77
+                    },
+                    "uuid": "6ef1258b-543c-46e0-b6ae-63bcabfeafa0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R212",
+                    "pos": {
+                        "x": 148.5,
+                        "y": 81.07
+                    },
+                    "uuid": "a7a609b0-baf8-42b7-a240-c85fa15dd9bb"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R236",
+                    "pos": {
+                        "x": 164.87,
+                        "y": 67.5
+                    },
+                    "uuid": "085c01e7-8302-405e-b7cb-c975943fc993"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J204",
+                    "pos": {
+                        "x": 172.0,
+                        "y": 73.925
+                    },
+                    "uuid": "79ec89c1-105e-4da4-a218-0fa93ffd0268"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R218",
+                    "pos": {
+                        "x": 159.37,
+                        "y": 81.5
+                    },
+                    "uuid": "ca84dbd2-6857-4756-b6d8-e234aeb721e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of Q206",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 69.1
+                    },
+                    "uuid": "f066d2a2-4dc3-42a7-ac72-a8335ec70d2e"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of D200",
+                    "pos": {
+                        "x": 151.005,
+                        "y": 88.0
+                    },
+                    "uuid": "2a9bd7ab-eae1-4c25-9965-f88e4e783267"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J209",
+                    "pos": {
+                        "x": 153.5,
+                        "y": 107.537
+                    },
+                    "uuid": "7efa80db-2382-4a97-9d1a-5135f6f85716"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J202",
+                    "pos": {
+                        "x": 80.495,
+                        "y": 103.78
+                    },
+                    "uuid": "ca759292-187c-49ed-a206-04c6950afa53"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J207",
+                    "pos": {
+                        "x": 152.0,
+                        "y": 94.925
+                    },
+                    "uuid": "ba546fe0-c154-43a2-a437-3dce4ad147af"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C208",
+                    "pos": {
+                        "x": 164.2,
+                        "y": 97.37
+                    },
+                    "uuid": "c5bb9f79-a563-4361-a9b4-40a6155e27c5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C203",
+                    "pos": {
+                        "x": 81.5,
+                        "y": 95.25
+                    },
+                    "uuid": "222476e5-b761-49f9-8fe2-7fbae16bf2e3"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J203",
+                    "pos": {
+                        "x": 68.995,
+                        "y": 103.78
+                    },
+                    "uuid": "4979b9e4-04de-45a8-9947-e4a4d6ef0cfc"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R209",
+                    "pos": {
+                        "x": 157.17,
+                        "y": 76.0
+                    },
+                    "uuid": "f059a23d-36c8-43c0-b30c-0bdba897342a"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R227",
+                    "pos": {
+                        "x": 140.5,
+                        "y": 95.07
+                    },
+                    "uuid": "fb496a8c-9dc5-4bd8-9468-3260e7e2511c"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J205",
+                    "pos": {
+                        "x": 167.38,
+                        "y": 88.5
+                    },
+                    "uuid": "8678f378-dc91-44e2-926f-f2cd7839f784"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U201",
+                    "pos": {
+                        "x": 109.13,
+                        "y": 102.0
+                    },
+                    "uuid": "72aa86d7-d6ac-400a-8848-6130bb393296"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of D201",
+                    "pos": {
+                        "x": 164.5,
+                        "y": 93.1
+                    },
+                    "uuid": "ca0b490e-b2b9-4e43-89ff-d651a61af8b9"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of Q202",
+                    "pos": {
+                        "x": 148.5,
+                        "y": 83.6
+                    },
+                    "uuid": "43770cab-f1dd-4b63-bb88-85dc6a6cd7d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J211",
+                    "pos": {
+                        "x": 93.995,
+                        "y": 51.28
+                    },
+                    "uuid": "cfb2d27a-1db2-4b2d-8912-5092c0162456"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C200",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 52.65
+                    },
+                    "uuid": "652bada4-0d8b-4317-ab53-2af6b657c5ca"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R224",
+                    "pos": {
+                        "x": 160.4,
+                        "y": 97.57
+                    },
+                    "uuid": "7701b11e-62ad-4369-9d42-17176c3d6445"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C204",
+                    "pos": {
+                        "x": 61.5,
+                        "y": 95.45
+                    },
+                    "uuid": "494330f6-b0fd-4eda-8229-e7228a0c8165"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R225",
+                    "pos": {
+                        "x": 160.4,
+                        "y": 100.07
+                    },
+                    "uuid": "9cdb3d8e-dd18-4a88-b125-2a0dd1fb0a13"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J200",
+                    "pos": {
+                        "x": 66.995,
+                        "y": 51.28
+                    },
+                    "uuid": "48635fea-ad95-4790-a889-3f565da1b164"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R205",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 110.07
+                    },
+                    "uuid": "26c90c5e-e5f2-4582-9960-1ea68f1d7e38"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U200",
+                    "pos": {
+                        "x": 132.0,
+                        "y": 98.13
+                    },
+                    "uuid": "01538167-3474-4b8f-b5e3-c583513523ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C211",
+                    "pos": {
+                        "x": 141.5,
+                        "y": 105.27
+                    },
+                    "uuid": "08d52cfa-628b-4a6f-a6d9-bac669b3b84d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R204",
+                    "pos": {
+                        "x": 81.5,
+                        "y": 91.08
+                    },
+                    "uuid": "195ea908-2d5e-4d01-bf20-ce0309fad071"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R223",
+                    "pos": {
+                        "x": 160.4,
+                        "y": 95.07
+                    },
+                    "uuid": "f8459d8e-03d0-4acb-95b2-945887802d37"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R230",
+                    "pos": {
+                        "x": 149.5,
+                        "y": 105.27
+                    },
+                    "uuid": "fdddcb71-aa8c-4453-8b88-7eff6bf6eea1"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of RV202",
+                    "pos": {
+                        "x": 56.5,
+                        "y": 109.5
+                    },
+                    "uuid": "cd74a4b8-9d1a-4efc-b782-5af8f724c4a6"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of RV200",
+                    "pos": {
+                        "x": 91.0,
+                        "y": 74.5
+                    },
+                    "uuid": "a49042b1-b06f-44af-b5df-75c0ff8505a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C207",
+                    "pos": {
+                        "x": 153.5,
+                        "y": 83.07
+                    },
+                    "uuid": "6fa056df-a2e7-4563-a8e7-a228e201d3e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of D204",
+                    "pos": {
+                        "x": 155.005,
+                        "y": 102.15
+                    },
+                    "uuid": "e52517b1-7b5b-4eee-ba4d-d4f2772b7821"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R203",
+                    "pos": {
+                        "x": 81.37,
+                        "y": 86.28
+                    },
+                    "uuid": "9c56f496-7df0-4348-92ec-8e9f3fc925ac"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R219",
+                    "pos": {
+                        "x": 169.0,
+                        "y": 70.77
+                    },
+                    "uuid": "446066a8-c6a6-4bff-b5b2-f75383e7e332"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C201",
+                    "pos": {
+                        "x": 160.5,
+                        "y": 50.57
+                    },
+                    "uuid": "aee56784-fee7-4dbf-8476-0154ddef0f81"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J210",
+                    "pos": {
+                        "x": 80.5,
+                        "y": 51.8
+                    },
+                    "uuid": "1364f854-48d8-4183-8e43-c87161ba274f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of TH200",
+                    "pos": {
+                        "x": 164.0,
+                        "y": 100.07
+                    },
+                    "uuid": "b4190de5-5f89-47b7-ba36-b1790603d79d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of D202",
+                    "pos": {
+                        "x": 147.005,
+                        "y": 102.15
+                    },
+                    "uuid": "b3858ef6-3e87-40c8-82a5-f7de8b9c7637"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R215",
+                    "pos": {
+                        "x": 117.5,
+                        "y": 113.07
+                    },
+                    "uuid": "4658801e-230a-4421-8019-73b269d98ac5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of Q205",
+                    "pos": {
+                        "x": 101.5,
+                        "y": 109.6
+                    },
+                    "uuid": "bc8530c4-32ad-4423-b49e-8062b6599cb5"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of K200",
+                    "pos": {
+                        "x": 130.955,
+                        "y": 95.795
+                    },
+                    "uuid": "b0f4b1bd-4256-4181-b56e-f7ca992c8f33"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R222",
+                    "pos": {
+                        "x": 160.4,
+                        "y": 92.57
+                    },
+                    "uuid": "0e598035-2763-4ac3-886f-0a32ba8e1aab"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of Q203",
+                    "pos": {
+                        "x": 169.8,
+                        "y": 54.6
+                    },
+                    "uuid": "eea4df91-f255-40ac-9c56-9a39f8e6cf22"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R229",
+                    "pos": {
+                        "x": 145.5,
+                        "y": 105.27
+                    },
+                    "uuid": "d3a2b75f-4de1-4452-ab05-53dd51216802"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R228",
+                    "pos": {
+                        "x": 140.5,
+                        "y": 97.57
+                    },
+                    "uuid": "7e66d364-29d2-41b6-8df2-4b6569a04bfb"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R210",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 77.57
+                    },
+                    "uuid": "731d680c-0831-43df-9fc6-b6885f95d01b"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C215",
+                    "pos": {
+                        "x": 157.17,
+                        "y": 67.5
+                    },
+                    "uuid": "08411b13-579e-4218-9491-9618086e50e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R202",
+                    "pos": {
+                        "x": 140.5,
+                        "y": 100.07
+                    },
+                    "uuid": "746b4393-74b5-4850-a13d-5741af6672cf"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of D203",
+                    "pos": {
+                        "x": 151.005,
+                        "y": 102.15
+                    },
+                    "uuid": "9c46965d-b0d7-4520-870f-e98a9f9e32f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R216",
+                    "pos": {
+                        "x": 106.5,
+                        "y": 113.07
+                    },
+                    "uuid": "a89a0fb1-be0c-40b3-afb6-d0cb5381a7e2"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of RV201",
+                    "pos": {
+                        "x": 85.2,
+                        "y": 109.5
+                    },
+                    "uuid": "93ec2e48-1a04-4e54-b2ea-589a5b83e07f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R206",
+                    "pos": {
+                        "x": 81.37,
+                        "y": 81.58
+                    },
+                    "uuid": "403179c6-dd76-4849-89b1-03d9e03c1dca"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C205",
+                    "pos": {
+                        "x": 157.17,
+                        "y": 63.5
+                    },
+                    "uuid": "40f7af45-7eb2-4e39-9495-db954edfe4ec"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C213",
+                    "pos": {
+                        "x": 165.5,
+                        "y": 105.27
+                    },
+                    "uuid": "c9bd3742-0451-4d44-a8c3-553e75b0197f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of PS200",
+                    "pos": {
+                        "x": 130.5,
+                        "y": 50.5
+                    },
+                    "uuid": "50000ee5-7f7c-4266-9733-1f58c7988970"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R235",
+                    "pos": {
+                        "x": 164.2,
+                        "y": 102.57
+                    },
+                    "uuid": "05c26cae-5362-49f5-bbb6-935f48e1ea92"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R201",
+                    "pos": {
+                        "x": 61.5,
+                        "y": 86.28
+                    },
+                    "uuid": "a6f16c4a-91a4-4483-93dd-938bd35f35a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R207",
+                    "pos": {
+                        "x": 61.5,
+                        "y": 91.38
+                    },
+                    "uuid": "c4e1c57f-4ec0-4ae9-b952-c46c2201a728"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R200",
+                    "pos": {
+                        "x": 61.5,
+                        "y": 81.23
+                    },
+                    "uuid": "775d0aa6-3494-4340-be77-f1389e40f987"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U203",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 61.1
+                    },
+                    "uuid": "b6cdb314-7f9e-427f-ba7d-7133ad569a0d"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of U205",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 65.55
+                    },
+                    "uuid": "159cf6b1-f383-46ce-8817-ccd6b23fdf17"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R221",
+                    "pos": {
+                        "x": 164.5,
+                        "y": 86.35
+                    },
+                    "uuid": "766b3b35-55b1-49d8-8ca9-b151d527fac7"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of Q200",
+                    "pos": {
+                        "x": 110.5,
+                        "y": 84.85
+                    },
+                    "uuid": "fa186d3c-dc6f-4cfb-87f5-6a76bed74370"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R208",
+                    "pos": {
+                        "x": 106.5,
+                        "y": 110.07
+                    },
+                    "uuid": "eb430f8c-785a-4f81-82cc-48996d98c28f"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R214",
+                    "pos": {
+                        "x": 169.8,
+                        "y": 52.37
+                    },
+                    "uuid": "2c092e65-855e-4712-95ec-47d417906d19"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of J206",
+                    "pos": {
+                        "x": 172.0,
+                        "y": 94.925
+                    },
+                    "uuid": "ead68115-9fa9-4ef8-8114-536665d24cc9"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of R231",
+                    "pos": {
+                        "x": 157.5,
+                        "y": 105.27
+                    },
+                    "uuid": "83574cb8-cefc-439a-b4d9-d9b815d74fa0"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of C212",
+                    "pos": {
+                        "x": 153.5,
+                        "y": 105.27
+                    },
+                    "uuid": "57693e5f-c4a9-4821-ba2d-7ea14fbb4808"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of F201",
+                    "pos": {
+                        "x": 67.5,
+                        "y": 74.0
+                    },
+                    "uuid": "8755234a-2622-4587-b107-4915516ada88"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Text height out of range (board setup constraints silk text height min height 0.8000 mm; actual 0.7000 mm)",
+            "items": [
+                {
+                    "description": "Reference field of Q201",
+                    "pos": {
+                        "x": 99.5,
+                        "y": 84.85
+                    },
+                    "uuid": "c0d3ccd9-a8bd-47fb-a305-41db74ea2c10"
+                }
+            ],
+            "severity": "warning",
+            "type": "text_height"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of J204 on F.Silkscreen",
+                    "pos": {
+                        "x": 165.69,
+                        "y": 75.015
+                    },
+                    "uuid": "14f71930-75b2-4e31-94ed-82a9b6cc47e6"
+                },
+                {
+                    "description": "Reference field of Q208",
+                    "pos": {
+                        "x": 165.0,
+                        "y": 81.1
+                    },
+                    "uuid": "8bbf7dff-e513-44b1-b1a4-84774ca97710"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of C208",
+                    "pos": {
+                        "x": 164.2,
+                        "y": 97.37
+                    },
+                    "uuid": "c5bb9f79-a563-4361-a9b4-40a6155e27c5"
+                },
+                {
+                    "description": "Segment of D201 on F.Silkscreen",
+                    "pos": {
+                        "x": 163.74,
+                        "y": 97.06
+                    },
+                    "uuid": "c8e09e60-ad7e-47fc-a7b9-c0df3deec2e0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of C208",
+                    "pos": {
+                        "x": 164.2,
+                        "y": 97.37
+                    },
+                    "uuid": "c5bb9f79-a563-4361-a9b4-40a6155e27c5"
+                },
+                {
+                    "description": "Segment of D201 on F.Silkscreen",
+                    "pos": {
+                        "x": 165.26,
+                        "y": 97.06
+                    },
+                    "uuid": "f340eefe-e66d-4639-839d-35280ed27b84"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of D201 on F.Silkscreen",
+                    "pos": {
+                        "x": 165.26,
+                        "y": 96.06
+                    },
+                    "uuid": "43644f4d-df04-4d56-abd6-7946bc96ddc4"
+                },
+                {
+                    "description": "Reference field of C208",
+                    "pos": {
+                        "x": 164.2,
+                        "y": 97.37
+                    },
+                    "uuid": "c5bb9f79-a563-4361-a9b4-40a6155e27c5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of R221 on F.Silkscreen",
+                    "pos": {
+                        "x": 164.272936,
+                        "y": 88.735
+                    },
+                    "uuid": "63e50b0c-8621-45b5-92d7-46071a35e97b"
+                },
+                {
+                    "description": "Reference field of C214",
+                    "pos": {
+                        "x": 164.5,
+                        "y": 89.07
+                    },
+                    "uuid": "f04ea8c2-1beb-4a6d-971b-36abb7d02e7c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R217",
+                    "pos": {
+                        "x": 157.17,
+                        "y": 80.0
+                    },
+                    "uuid": "1080ad8b-9ea0-49b9-81cc-893e6196a1b3"
+                },
+                {
+                    "description": "Rectangle of PS200 on F.Silkscreen",
+                    "pos": {
+                        "x": 104.25,
+                        "y": 52.3
+                    },
+                    "uuid": "794666ac-e55c-4aff-ad86-ad8504ee64b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of C206",
+                    "pos": {
+                        "x": 156.92,
+                        "y": 72.0
+                    },
+                    "uuid": "33a0a665-5bb8-40c1-8c5c-e702843d82f1"
+                },
+                {
+                    "description": "Rectangle of PS200 on F.Silkscreen",
+                    "pos": {
+                        "x": 104.25,
+                        "y": 52.3
+                    },
+                    "uuid": "794666ac-e55c-4aff-ad86-ad8504ee64b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of R217 on F.Silkscreen",
+                    "pos": {
+                        "x": 159.1225,
+                        "y": 80.237258
+                    },
+                    "uuid": "15529123-fe85-4c44-acff-12b5f54eaa6d"
+                },
+                {
+                    "description": "Reference field of R218",
+                    "pos": {
+                        "x": 159.37,
+                        "y": 81.5
+                    },
+                    "uuid": "ca84dbd2-6857-4756-b6d8-e234aeb721e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of J207 on F.Silkscreen",
+                    "pos": {
+                        "x": 145.69,
+                        "y": 96.015
+                    },
+                    "uuid": "e417270c-0027-4a99-8513-c6b4367ce4f4"
+                },
+                {
+                    "description": "Reference field of D204",
+                    "pos": {
+                        "x": 155.005,
+                        "y": 102.15
+                    },
+                    "uuid": "e52517b1-7b5b-4eee-ba4d-d4f2772b7821"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of D203",
+                    "pos": {
+                        "x": 151.005,
+                        "y": 102.15
+                    },
+                    "uuid": "9c46965d-b0d7-4520-870f-e98a9f9e32f4"
+                },
+                {
+                    "description": "Rectangle of J207 on F.Silkscreen",
+                    "pos": {
+                        "x": 145.69,
+                        "y": 96.015
+                    },
+                    "uuid": "e417270c-0027-4a99-8513-c6b4367ce4f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R204",
+                    "pos": {
+                        "x": 81.5,
+                        "y": 91.08
+                    },
+                    "uuid": "195ea908-2d5e-4d01-bf20-ce0309fad071"
+                },
+                {
+                    "description": "Rectangle of R203 on F.Silkscreen",
+                    "pos": {
+                        "x": 76.3,
+                        "y": 87.28
+                    },
+                    "uuid": "6f778ee4-c971-4fd1-b3e5-d39fb13f890c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R203",
+                    "pos": {
+                        "x": 81.37,
+                        "y": 86.28
+                    },
+                    "uuid": "9c56f496-7df0-4348-92ec-8e9f3fc925ac"
+                },
+                {
+                    "description": "Rectangle of R206 on F.Silkscreen",
+                    "pos": {
+                        "x": 76.3,
+                        "y": 82.58
+                    },
+                    "uuid": "bfcae06e-a29e-43b9-a59e-655f5272c3ae"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R201 on F.Silkscreen",
+                    "pos": {
+                        "x": 56.43,
+                        "y": 87.28
+                    },
+                    "uuid": "8cdd9e19-24ac-4fb8-9435-bab1dec2e39b"
+                },
+                {
+                    "description": "Reference field of R207",
+                    "pos": {
+                        "x": 61.5,
+                        "y": 91.38
+                    },
+                    "uuid": "c4e1c57f-4ec0-4ae9-b952-c46c2201a728"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of R200 on F.Silkscreen",
+                    "pos": {
+                        "x": 56.43,
+                        "y": 82.23
+                    },
+                    "uuid": "97f4245f-6e83-4b6b-bc53-522d54f06255"
+                },
+                {
+                    "description": "Reference field of R201",
+                    "pos": {
+                        "x": 61.5,
+                        "y": 86.28
+                    },
+                    "uuid": "a6f16c4a-91a4-4483-93dd-938bd35f35a4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of U205",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 65.55
+                    },
+                    "uuid": "159cf6b1-f383-46ce-8817-ccd6b23fdf17"
+                },
+                {
+                    "description": "Segment of U203 on F.Silkscreen",
+                    "pos": {
+                        "x": 163.41,
+                        "y": 65.01
+                    },
+                    "uuid": "ca27a80a-5d5e-4f09-8cbf-4c74c959e53d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of U205",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 65.55
+                    },
+                    "uuid": "159cf6b1-f383-46ce-8817-ccd6b23fdf17"
+                },
+                {
+                    "description": "Segment of U203 on F.Silkscreen",
+                    "pos": {
+                        "x": 163.41,
+                        "y": 65.06
+                    },
+                    "uuid": "42d9e1a0-4c23-4657-936a-66a439a1f103"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of R214 on F.Silkscreen",
+                    "pos": {
+                        "x": 169.562742,
+                        "y": 54.3225
+                    },
+                    "uuid": "d7431d15-aed2-491a-a83e-a7d605829903"
+                },
+                {
+                    "description": "Reference field of Q203",
+                    "pos": {
+                        "x": 169.8,
+                        "y": 54.6
+                    },
+                    "uuid": "eea4df91-f255-40ac-9c56-9a39f8e6cf22"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of U205 on F.Silkscreen",
+                    "pos": {
+                        "x": 163.76,
+                        "y": 68.685
+                    },
+                    "uuid": "befb8245-68a3-45d9-9920-9e969194fa2a"
+                },
+                {
+                    "description": "Reference field of Q206",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 69.1
+                    },
+                    "uuid": "f066d2a2-4dc3-42a7-ac72-a8335ec70d2e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of Q207",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 73.1
+                    },
+                    "uuid": "6d772578-809b-4d0f-b65e-d48d75ee4b2e"
+                },
+                {
+                    "description": "Segment of Q206 on F.Silkscreen",
+                    "pos": {
+                        "x": 161.74,
+                        "y": 73.06
+                    },
+                    "uuid": "9bc9c206-cbfe-4f48-9deb-f611c8bb452b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of Q207",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 73.1
+                    },
+                    "uuid": "6d772578-809b-4d0f-b65e-d48d75ee4b2e"
+                },
+                {
+                    "description": "Segment of Q206 on F.Silkscreen",
+                    "pos": {
+                        "x": 163.26,
+                        "y": 73.06
+                    },
+                    "uuid": "ea8d19b2-bf1f-470c-8672-559b086b1c36"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of Q207",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 73.1
+                    },
+                    "uuid": "6d772578-809b-4d0f-b65e-d48d75ee4b2e"
+                },
+                {
+                    "description": "Segment of Q206 on F.Silkscreen",
+                    "pos": {
+                        "x": 163.26,
+                        "y": 72.06
+                    },
+                    "uuid": "ac9b2f5e-5fb0-45a8-8698-51dc268cc342"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Rectangle of PS200 on F.Silkscreen",
+                    "pos": {
+                        "x": 104.25,
+                        "y": 52.3
+                    },
+                    "uuid": "794666ac-e55c-4aff-ad86-ad8504ee64b1"
+                },
+                {
+                    "description": "Reference field of R209",
+                    "pos": {
+                        "x": 157.17,
+                        "y": 76.0
+                    },
+                    "uuid": "f059a23d-36c8-43c0-b30c-0bdba897342a"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R237",
+                    "pos": {
+                        "x": 176.8,
+                        "y": 70.77
+                    },
+                    "uuid": "6ef1258b-543c-46e0-b6ae-63bcabfeafa0"
+                },
+                {
+                    "description": "Segment of J201 on F.Silkscreen",
+                    "pos": {
+                        "x": 177.62,
+                        "y": 68.3
+                    },
+                    "uuid": "d62fdb62-bf7c-4f5e-90f3-79a9f71e0a70"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R237",
+                    "pos": {
+                        "x": 176.8,
+                        "y": 70.77
+                    },
+                    "uuid": "6ef1258b-543c-46e0-b6ae-63bcabfeafa0"
+                },
+                {
+                    "description": "Segment of J201 on F.Silkscreen",
+                    "pos": {
+                        "x": 177.62,
+                        "y": 70.62
+                    },
+                    "uuid": "b967a3c0-6a14-44aa-9701-dcb521d1ac4f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R237",
+                    "pos": {
+                        "x": 176.8,
+                        "y": 70.77
+                    },
+                    "uuid": "6ef1258b-543c-46e0-b6ae-63bcabfeafa0"
+                },
+                {
+                    "description": "Segment of J201 on F.Silkscreen",
+                    "pos": {
+                        "x": 176.0,
+                        "y": 70.62
+                    },
+                    "uuid": "de5fa0a4-8bfd-44bd-b7c1-c665179fcefe"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R237",
+                    "pos": {
+                        "x": 176.8,
+                        "y": 70.77
+                    },
+                    "uuid": "6ef1258b-543c-46e0-b6ae-63bcabfeafa0"
+                },
+                {
+                    "description": "Segment of J201 on F.Silkscreen",
+                    "pos": {
+                        "x": 177.1,
+                        "y": 70.62
+                    },
+                    "uuid": "ce2c9d6b-7211-481f-8713-94932f018d59"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of J201 on F.Silkscreen",
+                    "pos": {
+                        "x": 177.62,
+                        "y": 70.62
+                    },
+                    "uuid": "b967a3c0-6a14-44aa-9701-dcb521d1ac4f"
+                },
+                {
+                    "description": "Reference field of R220",
+                    "pos": {
+                        "x": 173.0,
+                        "y": 70.77
+                    },
+                    "uuid": "e17421b0-9825-4b53-819c-896972893642"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of J201 on F.Silkscreen",
+                    "pos": {
+                        "x": 168.38,
+                        "y": 70.62
+                    },
+                    "uuid": "0848efbc-516c-4005-bc3b-f3465e882181"
+                },
+                {
+                    "description": "Reference field of R219",
+                    "pos": {
+                        "x": 169.0,
+                        "y": 70.77
+                    },
+                    "uuid": "446066a8-c6a6-4bff-b5b2-f75383e7e332"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R219",
+                    "pos": {
+                        "x": 169.0,
+                        "y": 70.77
+                    },
+                    "uuid": "446066a8-c6a6-4bff-b5b2-f75383e7e332"
+                },
+                {
+                    "description": "Segment of J201 on F.Silkscreen",
+                    "pos": {
+                        "x": 177.62,
+                        "y": 70.62
+                    },
+                    "uuid": "b967a3c0-6a14-44aa-9701-dcb521d1ac4f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of C215",
+                    "pos": {
+                        "x": 157.17,
+                        "y": 67.5
+                    },
+                    "uuid": "08411b13-579e-4218-9491-9618086e50e0"
+                },
+                {
+                    "description": "Rectangle of PS200 on F.Silkscreen",
+                    "pos": {
+                        "x": 104.25,
+                        "y": 52.3
+                    },
+                    "uuid": "794666ac-e55c-4aff-ad86-ad8504ee64b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of C205",
+                    "pos": {
+                        "x": 157.17,
+                        "y": 63.5
+                    },
+                    "uuid": "40f7af45-7eb2-4e39-9495-db954edfe4ec"
+                },
+                {
+                    "description": "Rectangle of PS200 on F.Silkscreen",
+                    "pos": {
+                        "x": 104.25,
+                        "y": 52.3
+                    },
+                    "uuid": "794666ac-e55c-4aff-ad86-ad8504ee64b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of C212",
+                    "pos": {
+                        "x": 153.5,
+                        "y": 105.27
+                    },
+                    "uuid": "57693e5f-c4a9-4821-ba2d-7ea14fbb4808"
+                },
+                {
+                    "description": "Segment of D204 on F.Silkscreen",
+                    "pos": {
+                        "x": 153.395,
+                        "y": 104.85
+                    },
+                    "uuid": "b7afb05e-fa28-4f6e-8ec9-a38dc48ba581"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of C212",
+                    "pos": {
+                        "x": 153.5,
+                        "y": 105.27
+                    },
+                    "uuid": "57693e5f-c4a9-4821-ba2d-7ea14fbb4808"
+                },
+                {
+                    "description": "Segment of D204 on F.Silkscreen",
+                    "pos": {
+                        "x": 153.395,
+                        "y": 103.15
+                    },
+                    "uuid": "fd835b4d-742d-469f-bb35-3292c412ae9d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of D202",
+                    "pos": {
+                        "x": 147.005,
+                        "y": 102.15
+                    },
+                    "uuid": "b3858ef6-3e87-40c8-82a5-f7de8b9c7637"
+                },
+                {
+                    "description": "Rectangle of J207 on F.Silkscreen",
+                    "pos": {
+                        "x": 145.69,
+                        "y": 96.015
+                    },
+                    "uuid": "e417270c-0027-4a99-8513-c6b4367ce4f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of D203 on F.Silkscreen",
+                    "pos": {
+                        "x": 149.395,
+                        "y": 104.85
+                    },
+                    "uuid": "2d68f3d3-14c9-4d72-89cd-af21338f9caf"
+                },
+                {
+                    "description": "Reference field of R230",
+                    "pos": {
+                        "x": 149.5,
+                        "y": 105.27
+                    },
+                    "uuid": "fdddcb71-aa8c-4453-8b88-7eff6bf6eea1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of J209",
+                    "pos": {
+                        "x": 153.5,
+                        "y": 107.537
+                    },
+                    "uuid": "7efa80db-2382-4a97-9d1a-5135f6f85716"
+                },
+                {
+                    "description": "Segment of C212 on F.Silkscreen",
+                    "pos": {
+                        "x": 153.35942,
+                        "y": 107.21
+                    },
+                    "uuid": "956ce609-c447-49c7-99d3-7b98023ce7fc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of D202 on F.Silkscreen",
+                    "pos": {
+                        "x": 145.395,
+                        "y": 103.15
+                    },
+                    "uuid": "19339033-8856-4788-a5d5-86138b8faa6e"
+                },
+                {
+                    "description": "Reference field of R229",
+                    "pos": {
+                        "x": 145.5,
+                        "y": 105.27
+                    },
+                    "uuid": "d3a2b75f-4de1-4452-ab05-53dd51216802"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of D202 on F.Silkscreen",
+                    "pos": {
+                        "x": 145.395,
+                        "y": 104.85
+                    },
+                    "uuid": "b76ffb85-0f87-4a98-9b43-4585dec0dcee"
+                },
+                {
+                    "description": "Reference field of R229",
+                    "pos": {
+                        "x": 145.5,
+                        "y": 105.27
+                    },
+                    "uuid": "d3a2b75f-4de1-4452-ab05-53dd51216802"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Segment of D203 on F.Silkscreen",
+                    "pos": {
+                        "x": 149.395,
+                        "y": 103.15
+                    },
+                    "uuid": "ee362d38-1d3c-45e3-b49f-d6b5937a87ef"
+                },
+                {
+                    "description": "Reference field of R230",
+                    "pos": {
+                        "x": 149.5,
+                        "y": 105.27
+                    },
+                    "uuid": "fdddcb71-aa8c-4453-8b88-7eff6bf6eea1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Footprint text of PS200 (4kVAC BARRIER)",
+                    "pos": {
+                        "x": 130.5,
+                        "y": 66.0
+                    },
+                    "uuid": "6a07724a-9064-4374-8979-19c416d4c9ec"
+                },
+                {
+                    "description": "Segment of PS200 on F.Silkscreen",
+                    "pos": {
+                        "x": 130.5,
+                        "y": 52.3
+                    },
+                    "uuid": "f019a03f-3597-4daf-bf1b-d875d33fcf92"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R200",
+                    "pos": {
+                        "x": 61.5,
+                        "y": 81.23
+                    },
+                    "uuid": "775d0aa6-3494-4340-be77-f1389e40f987"
+                },
+                {
+                    "description": "Segment of F201 on F.Silkscreen",
+                    "pos": {
+                        "x": 62.45,
+                        "y": 81.675
+                    },
+                    "uuid": "f576492d-56bb-48af-8d4b-904033a39740"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clearance",
+            "items": [
+                {
+                    "description": "Reference field of R200",
+                    "pos": {
+                        "x": 61.5,
+                        "y": 81.23
+                    },
+                    "uuid": "775d0aa6-3494-4340-be77-f1389e40f987"
+                },
+                {
+                    "description": "Segment of F201 on F.Silkscreen",
+                    "pos": {
+                        "x": 72.55,
+                        "y": 81.0
+                    },
+                    "uuid": "fee70c91-d745-4e9c-986e-4890c3378ed4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_overlap"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C214",
+                    "pos": {
+                        "x": 164.5,
+                        "y": 89.07
+                    },
+                    "uuid": "f04ea8c2-1beb-4a6d-971b-36abb7d02e7c"
+                },
+                {
+                    "description": "Pad 1 [RTD_BIAS] of R221 on F.Cu",
+                    "pos": {
+                        "x": 163.5875,
+                        "y": 88.0
+                    },
+                    "uuid": "84a13bea-48c6-427b-bddc-ab4f9af2e469"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C214",
+                    "pos": {
+                        "x": 164.5,
+                        "y": 89.07
+                    },
+                    "uuid": "f04ea8c2-1beb-4a6d-971b-36abb7d02e7c"
+                },
+                {
+                    "description": "Pad 2 [RTD_P] of R221 on F.Cu",
+                    "pos": {
+                        "x": 165.4125,
+                        "y": 88.0
+                    },
+                    "uuid": "0fb5f82a-ae43-4d0d-b382-e6450a0b1790"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R218",
+                    "pos": {
+                        "x": 159.37,
+                        "y": 81.5
+                    },
+                    "uuid": "ca84dbd2-6857-4756-b6d8-e234aeb721e5"
+                },
+                {
+                    "description": "Pad 1 [+5V0_HV_EN] of R217 on F.Cu",
+                    "pos": {
+                        "x": 158.6,
+                        "y": 80.825
+                    },
+                    "uuid": "ea121bfd-222b-412d-a4b7-8afc2ff4acbe"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of Q203",
+                    "pos": {
+                        "x": 169.8,
+                        "y": 54.6
+                    },
+                    "uuid": "eea4df91-f255-40ac-9c56-9a39f8e6cf22"
+                },
+                {
+                    "description": "Pad 1 [+5V0_HV_EN] of R214 on F.Cu",
+                    "pos": {
+                        "x": 168.975,
+                        "y": 53.8
+                    },
+                    "uuid": "bb34c364-31e8-4578-9a88-973794955bd3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of Q203",
+                    "pos": {
+                        "x": 169.8,
+                        "y": 54.6
+                    },
+                    "uuid": "eea4df91-f255-40ac-9c56-9a39f8e6cf22"
+                },
+                {
+                    "description": "Pad 2 [SSR_CTRL_HI] of R214 on F.Cu",
+                    "pos": {
+                        "x": 170.625,
+                        "y": 53.8
+                    },
+                    "uuid": "218e6438-ec93-428f-9a96-8dd16873c733"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R236",
+                    "pos": {
+                        "x": 164.87,
+                        "y": 67.5
+                    },
+                    "uuid": "085c01e7-8302-405e-b7cb-c975943fc993"
+                },
+                {
+                    "description": "Pad 6 [WDT_RST_N] of U205 on F.Cu",
+                    "pos": {
+                        "x": 163.9,
+                        "y": 67.75
+                    },
+                    "uuid": "602238dd-0132-4e03-92ad-6f0b56ee49a6"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R236",
+                    "pos": {
+                        "x": 164.87,
+                        "y": 67.5
+                    },
+                    "uuid": "085c01e7-8302-405e-b7cb-c975943fc993"
+                },
+                {
+                    "description": "Pad 7 [+3V3_MCU] of U205 on F.Cu",
+                    "pos": {
+                        "x": 163.9,
+                        "y": 67.25
+                    },
+                    "uuid": "2cd72249-52e2-49e2-a999-1f0ebb2e08f7"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R236",
+                    "pos": {
+                        "x": 164.87,
+                        "y": 67.5
+                    },
+                    "uuid": "085c01e7-8302-405e-b7cb-c975943fc993"
+                },
+                {
+                    "description": "Pad 8 [+3V3_MCU] of U205 on F.Cu",
+                    "pos": {
+                        "x": 163.9,
+                        "y": 66.75
+                    },
+                    "uuid": "0c0dd32e-1fb0-4fcc-ba72-eb2427eef275"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R236",
+                    "pos": {
+                        "x": 164.87,
+                        "y": 67.5
+                    },
+                    "uuid": "085c01e7-8302-405e-b7cb-c975943fc993"
+                },
+                {
+                    "description": "Pad 5 [POEG_HV_FAULT_N] of U205 on F.Cu",
+                    "pos": {
+                        "x": 163.9,
+                        "y": 68.25
+                    },
+                    "uuid": "864974b1-1764-47bd-8934-92629d9f386c"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of Q207",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 73.1
+                    },
+                    "uuid": "6d772578-809b-4d0f-b65e-d48d75ee4b2e"
+                },
+                {
+                    "description": "Pad 2 [+5V0_SELV] of Q206 on F.Cu",
+                    "pos": {
+                        "x": 161.5625,
+                        "y": 72.45
+                    },
+                    "uuid": "6182d3eb-10d1-4a2e-98c5-35e3456f8639"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C200",
+                    "pos": {
+                        "x": 162.5,
+                        "y": 52.65
+                    },
+                    "uuid": "652bada4-0d8b-4317-ab53-2af6b657c5ca"
+                },
+                {
+                    "description": "Pad 2 [GND] of C201 on F.Cu",
+                    "pos": {
+                        "x": 161.275,
+                        "y": 52.0
+                    },
+                    "uuid": "e3fcfef5-f50f-4f2b-8fe6-4581f3d4b587"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of J209",
+                    "pos": {
+                        "x": 153.5,
+                        "y": 107.537
+                    },
+                    "uuid": "7efa80db-2382-4a97-9d1a-5135f6f85716"
+                },
+                {
+                    "description": "Pad 1 [SW_STEAM_N] of C212 on F.Cu",
+                    "pos": {
+                        "x": 152.725,
+                        "y": 106.7
+                    },
+                    "uuid": "55a2a488-5bda-4510-8be0-f7d16f03fdde"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of J209",
+                    "pos": {
+                        "x": 153.5,
+                        "y": 107.537
+                    },
+                    "uuid": "7efa80db-2382-4a97-9d1a-5135f6f85716"
+                },
+                {
+                    "description": "Pad 2 [GND] of C212 on F.Cu",
+                    "pos": {
+                        "x": 154.275,
+                        "y": 106.7
+                    },
+                    "uuid": "5c83e0ed-ba46-46ee-9c3c-ec29166b1d78"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of J210 on F.Silkscreen",
+                    "pos": {
+                        "x": 76.7,
+                        "y": 53.8
+                    },
+                    "uuid": "b80f36ce-2aa1-4ef3-823f-8973073a277e"
+                },
+                {
+                    "description": "PTH pad 2 [PE_EARTH] of J210",
+                    "pos": {
+                        "x": 83.04,
+                        "y": 56.0
+                    },
+                    "uuid": "18db7a09-013f-4804-95a1-5d411e270baa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Rectangle of J210 on F.Silkscreen",
+                    "pos": {
+                        "x": 76.7,
+                        "y": 53.8
+                    },
+                    "uuid": "b80f36ce-2aa1-4ef3-823f-8973073a277e"
+                },
+                {
+                    "description": "PTH pad 1 [PE_EARTH] of J210",
+                    "pos": {
+                        "x": 77.96,
+                        "y": 56.0
+                    },
+                    "uuid": "b0f3aeae-89b2-486a-8d98-57e8e85950b4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}
