@@ -1,0 +1,87 @@
+================================================================================
+ra8-dap-ereader rev1 — 16-Layer PCB Fabrication & Assembly Notes
+Board File:  ra8-dap-ereader_rev1.kicad_pcb
+Board Size:  112.00 mm x 154.00 mm x 1.60 mm (+/-10%)
+Layer Count: 16 Copper Layers (Standard Through-Via POFV — ZERO Blind/Micro/Buried)
+Git Commit:  6eae22f (stage6f_pi_fix_done; v1 branch untouched)
+PCB SHA-256: 79A44BAB33D1AEAA9C6960735BA1E5407BF6BFC9C281493DC86DBB08DD7240BA
+DRC Status:  0 Errors | 0 Unconnected (100.00% routed) | 0 Isolated Copper | 0 Shorts
+================================================================================
+
+1. STACKUP, COPPER WEIGHT, SURFACE FINISH & CONTROLLED IMPEDANCE
+   - Fabrication Stackup: JLCPCB 16-Layer Standard "JLC16161H-3313"
+   - Finished Thickness:  1.60 mm +/-10% (nominal dielectric stackup 1.6028 mm)
+   - Copper Weight:       1 oz (35 um) outer layers (F.Cu / B.Cu)
+                          0.5 oz (15.2 um) inner layers (In1.Cu – In14.Cu)
+   - Surface Finish:      ENIG (Electroless Nickel Immersion Gold, 2 uin Au)
+   - Solder Mask:         Matte Black (both sides; verify with order UI)
+   - Silkscreen:          White (both sides)
+   - Controlled Impedance (Layers In2.Cu & In3.Cu, referenced to solid GND planes):
+       * DIFF100_CSI2 (3 pairs: CAM_CLK, CAM_D0, CAM_D1): 100 Ohm +/-10% differential
+       * DIFF90_USB   (10 pairs: USBHS, USB_A, USB_B, USB_B_MUX, USB_HUB_UP,
+                       USB_HUB_P1, USB_HUB_P2, USB_HUB_P3, USB_OTG_BYPASS, USB_SEL):
+                       90 Ohm +/-10% differential
+     CAM NOTE: Fab house is explicitly AUTHORIZED to tune trace width / spacing /
+     prepreg thickness by +/-15% on In2.Cu and In3.Cu to hit 100 Ohm +/-10% and
+     90 Ohm +/-10% on the actual JLC16161H-3313 production stackup.
+
+2. MANDATORY IPC-4761 TYPE VII POFV — VIA-IN-PAD (FAB-B3)
+   - ALL 4,975 vias are Standard Through-Vias (F.Cu <-> B.Cu; 0 blind/micro/buried):
+       * 4,796x 0.250 mm pad / 0.150 mm finished drill (AR = 0.050 mm, 10.67:1 <= 16:1)
+       *    93x 0.350 mm pad / 0.200 mm finished drill (AR = 0.075 mm)
+       *    86x 0.400 mm pad / 0.200 mm finished drill (AR = 0.100 mm)
+   - REQUIREMENT: ALL 4,796x 0.250/0.150 mm vias MUST be manufactured as
+     IPC-4761 Type VII — EPOXY RESIN FILLED & COPPER-CAPPED (POFV / Via-in-Pad)
+     to prevent solder wicking on BGA, QFN, and thermal EPAD pads (incl. U1 RA8P1
+     BGA-289, U400 XU316, U437 LT8582, U415 ES9039Q2M, U203 USB2513B, U213 BQ25798,
+     and BUF634A banks U429..U436).
+   - ORDER UI OVERRIDE NOTE: Due to a KiCad 10 bulk Track & Via Properties modal
+     freeze bug, the source .kicad_pcb header carries `(filling no) (capping no)`.
+     The engineer MUST explicitly select "Via-in-Pad / Epoxy Filled & Capped"
+     (IPC-4761 Type VII) in the JLCPCB order UI.
+
+3. AMPHENOL 12401610E4-2A USB-C (J200 / J200B) NPTH LOCATING SLOT PRE-APPROVAL (FAB-B1)
+   - Locations: J200 (17.60, 143.64) mm and J200B (37.60, 143.64) mm
+   - Footprint specifies 0.65 x 0.95 mm NPTH oval locating slots (0.05 mm shorter
+     than JLCPCB's 1.00 mm minimum NPTH slot length).
+   - CAM PRE-APPROVAL: Pre-authorize JLCPCB CAM to fabricate these two locating
+     slots either as:
+       (a) isolated plated slots (no pad copper / no electrical net, >= 0.50 mm cap), OR
+       (b) 0.65 x 1.00 mm NPTH slots
+     so production proceeds without an EQ hold.
+   - DRC WAIVER: The 4 footprint-intrinsic copper_edge_clearance warnings on J200/J200B
+     (A12 [GND] = 0.3341 mm, SH [CHASSIS_GND] = 0.2982 mm) exceed JLCPCB's 0.250 mm
+     NPTH-to-copper capability and are waived.
+
+4. INNER-LAYER HOLE-TO-COPPER (H2C) & MIN TRACE/SPACE ACKNOWLEDGMENT (FAB-B2)
+   - Global Minimums Verified Across All 16 Layers (4,975 vias, 31,652 segments):
+       * Min Trace Width:          0.0900 mm (3.54 mil) — 0 violations < 0.090 mm
+       * Min Cu-to-Cu Clearance:   0.1000 mm (3.94 mil) — 0 violations < 0.100 mm
+       * Min Hole-to-Hole (H2H):   0.2000 mm            — 0 violations < 0.200 mm
+       * Min Hole-to-Copper (H2C): 0.1500 mm            — 0 violations < 0.150 mm
+       * Routed Board Edge Clear:  0.5750 mm (vias) / 0.5000 mm (tracks)
+   - Acknowledge 2,544 inner-layer H2C pairs in [0.150, 0.199] mm (0 < 0.150 mm)
+     under JLCPCB 16-layer 3.5 mil (0.090 mm) manufacturing capability.
+
+5. SILKSCREEN ADVISORY & NON-BLOCKING NOTES
+   - 113/177 visible reference designators are 0.65 mm height / 0.11 mm stroke
+     (49x 0.80/0.12 mm, 15x 1.00/0.15 mm). CAM should auto-clip any silkscreen
+     ink overlapping exposed solder mask openings (60 silk_over_copper warnings,
+     9 minor silk_overlap warnings — all non-blocking).
+   - RF Antenna Keepouts: U309 (ESP32-C6) and U405 (FSC-BT1058) keepouts span all
+     16/16 copper layers (0 vias, 0 tracks inside either keepout).
+   - Audio Quiet Cavity: Layers In9.Cu and In10.Cu carry strictly quiet analog/audio
+     signals shielded between solid GND planes (In8.Cu & In11.Cu); zero switching
+     or high-speed digital power runs present on In9.Cu/In10.Cu.
+   - All 5/5 post-closure swarm verification audits (SI, PI/PDN/Thermal, Fab/MCAD,
+     Visual/PDF, Live DRC + 3-Way Connectivity) signed off: UNANIMOUS PASS.
+
+6. RELATED RELEASE ARTIFACTS (ra8-dap-ereader/exports/)
+   - ra8-dap-ereader_rev1_gerbers.zip  (Gerbers + Excellon drills + drill map + .gbrjob + FAB_NOTES.txt)
+   - ra8-dap-ereader_rev1_cpl.csv      (Top & Bottom SMT pick-and-place centroid CSV, mm)
+   - ra8-dap-ereader_rev1_bom.csv      (Bill of Materials)
+   - ra8-dap-ereader_rev1_pcb.pdf      (25-page inspection pack: 4x 3D renders + Silkscreen + L01-L16 Cu)
+   - ra8-dap-ereader_rev1_drc.json     (Full kicad-cli DRC report: 0 errors, 0 unconnected)
+   - Note: Mechanical enclosure Rev D CNC backlog (MCAD-B1..B5) tracked separately
+           and does NOT block bare PCB Gerber fabrication.
+================================================================================

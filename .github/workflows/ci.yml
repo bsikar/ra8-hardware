@@ -86,13 +86,14 @@ jobs:
           assert not courtyards, f"DRC courtyard overlaps present: {courtyards[:5]}"
           assert not isolated, f"DRC isolated_copper islands present: {isolated[:5]}"
           assert not real_parity, f"Real DRC schematic_parity issues present: {real_parity[:5]}"
+          unconnected = drc.get("unconnected_items", [])
+          assert not unconnected, f"DRC unconnected_items present: {unconnected[:5]}"
 
           bringup = Path("ra8-dap-ereader/docs/bringup_and_validation_plan.md").read_text(encoding="utf-8")
           assert "purchasing_authorized: false" in bringup, "Missing purchasing_authorized: false gate"
 
           print(
-              f"DRC PASS: 0 errors, 0 shorts, 0 courtyard overlaps, 0 isolated copper, 0 real parity issues "
-              f"(synthetic_nc_unit_parity={len(drc.get('schematic_parity', []))}, "
-              f"unconnected_items={len(drc.get('unconnected_items', []))} during active Stage 6 manual routing)"
+              f"DRC PASS: 0 errors, 0 unconnected, 0 shorts, 0 courtyard overlaps, 0 isolated copper, 0 real parity issues "
+              f"(synthetic_nc_unit_parity={len(drc.get('schematic_parity', []))})"
           )
           PY
