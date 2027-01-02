@@ -5,7 +5,7 @@
 	(uuid "0586cc51-9c57-495b-a0c9-c29ba0d48166")
 	(paper "A3")
 	(title_block
-		(title "RA8P1 E-Reader & Audiophile DAP - Rev 1.1 Schematic Index")
+		(title "RA8P1 E-Reader & Digital Audio Player - Rev 1.1 Schematic Index")
 		(date "2026-12-18")
 		(rev "1.1")
 		(company "ra8-hardware")
@@ -104,7 +104,7 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "RA8P1 E-READER & AUDIOPHILE DAP — REV 1.1 COMPLETE SCHEMATIC (RA8HW-74)"
+	(text "RA8P1 E-READER & DIGITAL AUDIO PLAYER — REV 1.1 COMPLETE SCHEMATIC (RA8HW-74)"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects

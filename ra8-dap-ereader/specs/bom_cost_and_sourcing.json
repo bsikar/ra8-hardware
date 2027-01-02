@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "project": "RA8P1 E-Reader / Audiophile DAP \u2014 Rev 1",
+  "project": "RA8P1 E-Reader / Digital Audio Player \u2014 Rev 1",
   "author": "bsikar <bsikar@tuta.io>",
   "date": "2026-12-16",
   "source_bom_csv": "exports/ereader_rev1_bom.csv",
@@ -30,7 +30,7 @@
     "grand_total_first_prototype_cash_out_usd": 1242.53
   },
   "subsystem_electronics_breakdown": {
-    "Audiophile Audio": {
+    "Precision Audio": {
       "unique_mpns": 37,
       "qty": 84,
       "ext_usd": 253.22
@@ -270,7 +270,7 @@
       "qty": 8,
       "unit_price_usd": 3.847,
       "ext_price_usd": 30.78,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "provenance": "verified_ti_live"
     },
     {
@@ -288,7 +288,7 @@
       "qty": 6,
       "unit_price_usd": 4.66,
       "ext_price_usd": 27.96,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -306,7 +306,7 @@
       "qty": 1,
       "unit_price_usd": 19.0,
       "ext_price_usd": 19.0,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -315,7 +315,7 @@
       "qty": 1,
       "unit_price_usd": 18.7,
       "ext_price_usd": 18.7,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -342,7 +342,7 @@
       "qty": 1,
       "unit_price_usd": 13.9,
       "ext_price_usd": 13.9,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "provenance": "architecture_audit"
     },
     {
@@ -351,7 +351,7 @@
       "qty": 2,
       "unit_price_usd": 6.79,
       "ext_price_usd": 13.58,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "provenance": "verified_ti_live"
     },
     {
@@ -360,7 +360,7 @@
       "qty": 2,
       "unit_price_usd": 6.758,
       "ext_price_usd": 13.52,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "provenance": "verified_ti_live"
     },
     {
@@ -369,7 +369,7 @@
       "qty": 1,
       "unit_price_usd": 13.05,
       "ext_price_usd": 13.05,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -378,7 +378,7 @@
       "qty": 1,
       "unit_price_usd": 12.94,
       "ext_price_usd": 12.94,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -387,7 +387,7 @@
       "qty": 4,
       "unit_price_usd": 3.18,
       "ext_price_usd": 12.72,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "provenance": "verified_web_search_dk_mouser"
     },
     {
@@ -396,7 +396,7 @@
       "qty": 1,
       "unit_price_usd": 11.37,
       "ext_price_usd": 11.37,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "provenance": "verified_web_search_dk_mouser"
     }
   ],
@@ -417,7 +417,7 @@
         "U436"
       ],
       "qty": 8,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 3.847,
       "ext_price_usd": 30.78,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -460,7 +460,7 @@
         "K405"
       ],
       "qty": 6,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 4.66,
       "ext_price_usd": 27.96,
       "supplier": "DigiKey",
@@ -498,7 +498,7 @@
         "J402"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 19.0,
       "ext_price_usd": 19.0,
       "supplier": "Pentaconn Official Shop / Sengoku",
@@ -517,7 +517,7 @@
         "U415"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 18.7,
       "ext_price_usd": 18.7,
       "supplier": "Mouser",
@@ -525,7 +525,7 @@
       "url": "https://www.esstech.com/products-overview/digital-to-analog-converters/sabre-audiophile-dacs/",
       "provenance": "verified_web_search_dk_mouser",
       "status": "in_stock",
-      "notes": "ESS SABRE 32-bit 2-ch audiophile DAC QFN-28"
+      "notes": "ESS SABRE 32-bit 2-ch stereo DAC QFN-28"
     },
     {
       "mpn": "LT3042IMSE#PBF",
@@ -575,7 +575,7 @@
         "U405"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 13.9,
       "ext_price_usd": 13.9,
       "supplier": "Feasystore (Architecture verified)",
@@ -595,7 +595,7 @@
         "U426"
       ],
       "qty": 2,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 6.79,
       "ext_price_usd": 13.58,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -615,7 +615,7 @@
         "U417"
       ],
       "qty": 2,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 6.758,
       "ext_price_usd": 13.52,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -634,7 +634,7 @@
         "U400"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 13.05,
       "ext_price_usd": 13.05,
       "supplier": "DigiKey",
@@ -653,7 +653,7 @@
         "U437"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 12.94,
       "ext_price_usd": 12.94,
       "supplier": "DigiKey",
@@ -675,7 +675,7 @@
         "U449"
       ],
       "qty": 4,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 3.18,
       "ext_price_usd": 12.72,
       "supplier": "DigiKey",
@@ -694,7 +694,7 @@
         "U420"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 11.37,
       "ext_price_usd": 11.37,
       "supplier": "DigiKey",
@@ -713,7 +713,7 @@
         "U421"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 10.0,
       "ext_price_usd": 10.0,
       "supplier": "DigiKey",
@@ -753,7 +753,7 @@
         "L409"
       ],
       "qty": 3,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 2.15,
       "ext_price_usd": 6.45,
       "supplier": "Coilcraft Direct / DK Mkt",
@@ -772,7 +772,7 @@
         "U450"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 6.26,
       "ext_price_usd": 6.26,
       "supplier": "TI.com Direct / DigiKey (296-TLV320ADC5120IRTERCT-ND)",
@@ -811,7 +811,7 @@
         "U428"
       ],
       "qty": 2,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 2.931,
       "ext_price_usd": 5.86,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1080,7 +1080,7 @@
         "U401"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 4.23,
       "ext_price_usd": 4.23,
       "supplier": "DigiKey",
@@ -1240,7 +1240,7 @@
         "Y401"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 2.94,
       "ext_price_usd": 2.94,
       "supplier": "DigiKey (series match)",
@@ -1259,7 +1259,7 @@
         "Y402"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 2.94,
       "ext_price_usd": 2.94,
       "supplier": "DigiKey",
@@ -1309,7 +1309,7 @@
         "U458"
       ],
       "qty": 12,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 0.238,
       "ext_price_usd": 2.86,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1371,7 +1371,7 @@
         "MK400"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 2.71,
       "ext_price_usd": 2.71,
       "supplier": "DigiKey / Mouser",
@@ -1515,7 +1515,7 @@
         "D418"
       ],
       "qty": 6,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 0.41,
       "ext_price_usd": 2.46,
       "supplier": "DigiKey",
@@ -1534,7 +1534,7 @@
         "U419"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 2.44,
       "ext_price_usd": 2.44,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -1582,7 +1582,7 @@
         "D404"
       ],
       "qty": 3,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 0.73,
       "ext_price_usd": 2.19,
       "supplier": "DigiKey",
@@ -1601,7 +1601,7 @@
         "L405"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 2.15,
       "ext_price_usd": 2.15,
       "supplier": "Coilcraft Direct / DK Mkt",
@@ -1620,7 +1620,7 @@
         "L400"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 2.15,
       "ext_price_usd": 2.15,
       "supplier": "Coilcraft Direct / DK Mkt",
@@ -1928,7 +1928,7 @@
         "J401"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 1.54,
       "ext_price_usd": 1.54,
       "supplier": "DigiKey / Same Sky Direct",
@@ -2023,7 +2023,7 @@
         "U453"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 1.26,
       "ext_price_usd": 1.26,
       "supplier": "DigiKey",
@@ -2043,7 +2043,7 @@
         "U409"
       ],
       "qty": 2,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 0.63,
       "ext_price_usd": 1.26,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2083,7 +2083,7 @@
         "D414"
       ],
       "qty": 3,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 0.39,
       "ext_price_usd": 1.17,
       "supplier": "DigiKey",
@@ -2141,7 +2141,7 @@
         "U402"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 1.07,
       "ext_price_usd": 1.07,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2298,7 +2298,7 @@
         "D408"
       ],
       "qty": 4,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 0.23,
       "ext_price_usd": 0.92,
       "supplier": "DigiKey",
@@ -2422,7 +2422,7 @@
         "U452"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 0.65,
       "ext_price_usd": 0.65,
       "supplier": "DigiKey",
@@ -2504,7 +2504,7 @@
         "U442"
       ],
       "qty": 2,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 0.273,
       "ext_price_usd": 0.55,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2523,7 +2523,7 @@
         "L406"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 0.51,
       "ext_price_usd": 0.51,
       "supplier": "Mouser / DigiKey",
@@ -2542,7 +2542,7 @@
         "U451"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 0.45,
       "ext_price_usd": 0.45,
       "supplier": "TI.com Direct / DigiKey",
@@ -2563,7 +2563,7 @@
         "U447"
       ],
       "qty": 3,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 0.132,
       "ext_price_usd": 0.4,
       "supplier": "Texas Instruments Store (ti.com)",
@@ -2717,7 +2717,7 @@
         "U454"
       ],
       "qty": 1,
-      "subsystem": "Audiophile Audio",
+      "subsystem": "Precision Audio",
       "unit_price_usd": 0.28,
       "ext_price_usd": 0.28,
       "supplier": "DigiKey",
