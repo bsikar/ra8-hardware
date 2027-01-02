@@ -10,8 +10,8 @@ Coordinate convention (KiCad 3D standard, offset=(0,0,0), rotate=(0,0,0), scale=
   - Y_step = -Y_fp_local (mm)   [KiCad fp +Y down -> 3D +Y up; Pin 1 at (-X, +Y)]
   - Z_step = 0.0 on PCB pad plane, +Z rising away from PCB
 
-Run with Python 3.12:
-  C:\\Users\\sikar\\AppData\\Local\\Programs\\Python\\Python312\\python.exe -B scripts/gen_dap_missing_3d.py
+Run with Python 3:
+  python3 -B ra8-dap-ereader/scripts/gen_dap_missing_3d.py
 """
 
 from __future__ import annotations

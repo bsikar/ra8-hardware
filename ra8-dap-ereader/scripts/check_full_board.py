@@ -1,20 +1,17 @@
-"""Full-board Rev 1 sign-off verification script (RA8HW-93..97).
+"""Full-board Rev 1.0 sign-off verification script.
 
 Verifies:
-1. 0-blank BOM (exports/ra8-dap-ereader_rev1_bom.csv)
-2. All netlist footprints resolve on disk (libs/footprints/*.pretty or KiCad 10 sys libs)
-3. 0-error integrated ERC (exports/ra8-dap-ereader_rev1_erc.json)
-4. 16-layer KiCad 10 PCB (ereader/ereader_rev1.kicad_pcb) with:
-   - all 1,330 netlist RefDes placed
-   - 16 copper layers (F.Cu, In1.Cu..In14.Cu, B.Cu)
-   - closed Edge.Cuts outline (112.0 x 154.0 mm)
-   - filled copper zones & routed tracks/vias
-5. Non-empty fab package under exports/fab/ (gerbers/*.gbr, drill/*.drl, ra8-dap-ereader_rev1_cpl.csv, ra8-dap-ereader_rev1.step)
-6. Rendered PCB top/bottom PNGs under exports/pages/{pcb_top,pcb_bottom}.png
-7. DRC JSON check (exports/ra8-dap-ereader_rev1_drc.json): 0 shorts (shorting_items) and 0 courtyard overlaps (courtyard_overlap).
+- 0-blank BOM (exports/ra8-dap-ereader_rev1_bom.csv)
+- All netlist footprints resolve on disk (../libs/footprints/*.pretty or KiCad 10 sys libs)
+- 0-error integrated ERC (exports/ra8-dap-ereader_rev1_erc.json)
+- 16-layer KiCad 10 PCB (ra8-dap-ereader_rev1.kicad_pcb) with all netlist RefDes placed,
+  16 copper layers, closed Edge.Cuts outline (112.0 x 154.0 mm), filled copper zones, and routed tracks/vias
+- Non-empty fab package under exports/gerbers/ (or exports/fab/) + CPL
+- Rendered PCB top/bottom PNGs under exports/pages/
+- DRC JSON check (exports/ra8-dap-ereader_rev1_drc.json): 0 errors, 0 shorts, 0 courtyard overlaps, 0 unconnected
 
 Usage:
-    python scripts/check_full_board.py [--repo-root <repo>] [--pcb-root <overlay>]
+    python3 ra8-dap-ereader/scripts/check_full_board.py [--repo-root <dir>] [--pcb-root <overlay>]
 """
 from __future__ import annotations
 
@@ -173,30 +170,34 @@ def check_fab_and_pages(pcb_root: pathlib.Path, repo_root: pathlib.Path, require
     assert bot_png.is_file() and bot_png.stat().st_size > 1000, f"Missing/empty {bot_png}"
 
     fab_dir = pick_file("exports/fab", pcb_root, repo_root)
-    if not fab_dir.is_dir():
+    gerber_dir = fab_dir / "gerbers" if fab_dir.is_dir() else pick_file("exports/gerbers", pcb_root, repo_root)
+    if not gerber_dir.is_dir():
         if require_fab:
-            raise AssertionError(f"Missing fab dir: {fab_dir}")
+            raise AssertionError(f"Missing fab/gerbers dir: {gerber_dir}")
         return {"fab_exported": False}
 
-    gerbers = list((fab_dir / "gerbers").glob("*.g*"))
-    drills = list((fab_dir / "drill").glob("*.drl"))
-    cpl = fab_dir / "ra8-dap-ereader_rev1_cpl.csv"
-    step = fab_dir / "ra8-dap-ereader_rev1.step"
+    drill_dir = fab_dir / "drill" if fab_dir.is_dir() else gerber_dir
+    gerbers = [g for g in gerber_dir.glob("*.g*") if g.suffix != ".gbrjob"]
+    drills = list(drill_dir.glob("*.drl"))
+    cpl = (fab_dir / "ra8-dap-ereader_rev1_cpl.csv") if fab_dir.is_dir() else pick_file("exports/ra8-dap-ereader_rev1_cpl.csv", pcb_root, repo_root)
 
     assert len(gerbers) >= 10, f"Expected >= 10 Gerber files, got {len(gerbers)}"
     assert all(g.stat().st_size > 0 for g in gerbers), "Empty Gerber file found"
     assert len(drills) >= 1, f"Expected >= 1 drill (.drl) file, got {len(drills)}"
     assert any(d.stat().st_size > 0 for d in drills), "All drill files empty"
     assert cpl.is_file() and cpl.stat().st_size > 100, f"Missing/empty CPL: {cpl}"
-    assert step.is_file() and step.stat().st_size > 1024, f"Missing/empty STEP: {step}"
 
-    return {
+    info = {
         "fab_exported": True,
         "gerber_count": len(gerbers),
         "drill_count": len(drills),
         "cpl_bytes": cpl.stat().st_size,
-        "step_bytes": step.stat().st_size,
     }
+    step = fab_dir / "ra8-dap-ereader_rev1.step"
+    if fab_dir.is_dir():
+        assert step.is_file() and step.stat().st_size > 1024, f"Missing/empty STEP: {step}"
+        info["step_bytes"] = step.stat().st_size
+    return info
 
 
 def check_drc(drc_path: pathlib.Path) -> dict:
@@ -231,17 +232,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     default_pcb = pathlib.Path(__file__).resolve().parent.parent
     default_repo = default_pcb
-    if (default_pcb.parent.name == ".swarm_work") or (".swarm_work" in default_pcb.parts):
-        # Walk up to repo root containing exports/ra8-dap-ereader_rev1_netlist.xml
-        cur = default_pcb
-        while cur.parent != cur:
-            if (cur / "exports" / "ra8-dap-ereader_rev1_netlist.xml").is_file():
-                default_repo = cur
-                break
-            cur = cur.parent
     ap.add_argument("--repo-root", type=pathlib.Path, default=default_repo)
     ap.add_argument("--pcb-root", type=pathlib.Path, default=default_pcb)
-    ap.add_argument("--require-fab", action="store_true", help="Fail if exports/fab/ is missing")
+    ap.add_argument("--require-fab", action="store_true", help="Fail if exports/gerbers/ (or exports/fab/) is missing")
     args = ap.parse_args()
 
     bom_count = check_bom(pick_file("exports/ra8-dap-ereader_rev1_bom.csv", args.pcb_root, args.repo_root))

@@ -71,7 +71,7 @@
   let p = src.trim().replace("\\", "/")
   if p.starts-with("/") {
     p
-  } else if p.starts-with("docs/") or p.starts-with("exports/") or p.starts-with(".swarm_work/") {
+  } else if p.starts-with("docs/") or p.starts-with("exports/") {
     "/" + p
   } else if p.starts-with("assets/") {
     "/docs/chip_verification_manual/" + p

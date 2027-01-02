@@ -275,7 +275,7 @@ def main() -> int:
         "--root",
         type=pathlib.Path,
         default=pathlib.Path(__file__).resolve().parents[1],
-        help="Root directory containing ereader/ and libs/ (default: p4_audio root)",
+        help="Device root directory containing audio schematics and exports/",
     )
     args = parser.parse_args()
     root = args.root.resolve()

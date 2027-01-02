@@ -47,7 +47,7 @@ Because E Ink `.wbf` waveform files are NDA-controlled and not publicly distribu
 ## 2. Rear Camera (`Pcam 5C` vs. Autofocus & Higher-IQ Alternatives)
 
 ### 2.1 Renesas RA8P1 `VIN0` Capability Audit
-- **Verified Hardware Pipeline (`r_vin` FSP & RA8P1 Hardware Spec):** The RA8P1 **Video Input Module (`VIN`)** paired with the 2-lane **MIPI CSI-2** D-PHY (`<= 720 Mbps/lane`) supports **pre-clipping/cropping, 2×/3× scaling, YCbCr-422 ↔ RGB Color Space Conversion (CSC), RGB → ARGB formatting, and RAW8 passthrough** via zero-copy DMA.
+- **Verified Hardware Pipeline (RA8P1 `VIN0` Hardware Spec; note: rear camera removed in Rev 1.0):** The RA8P1 **Video Input Module (`VIN`)** paired with the 2-lane **MIPI CSI-2** D-PHY (`<= 720 Mbps/lane`) supports **pre-clipping/cropping, 2×/3× scaling, YCbCr-422 ↔ RGB Color Space Conversion (CSC), RGB → ARGB formatting, and RAW8 passthrough** via zero-copy DMA.
 - **CRITICAL FINDING:** RA8P1 `VIN0` has **NO hardware Image Signal Processor (ISP)** — no hardware Bayer demosaicing, auto-exposure (AE), auto-white-balance (AWB), color correction matrix (CCM), or gamma pipeline.
 - **Impact on Raw Bayer Sensors (`IMX219` / RPi Cam 3 `IMX708`):**
   - **RPi Camera Module 3 (`IMX708`, 12 MP PDAF, `$25` DigiKey `SC1223`)** and **RPi Camera v2 (`IMX219`, 8 MP)** output **RAW10/RAW12 Bayer** only. Running them on RA8P1 requires CPU-side software debayering/AWB/AE (Renesas "Simple ISP" on Cortex-M85), consumes major SRAM/CPU bandwidth, and lacks public bare-metal Sony `IMX708` register/PDAF-VCM calibration tables (NDA-gated). **Rejected for bare-metal/RTOS Rev 1.**

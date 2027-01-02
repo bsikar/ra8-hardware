@@ -1,6 +1,6 @@
 # Rev 1 Bring-Up & Validation Plan (`RA8HW-98`)
 
-- **Project:** RA8P1 Direct-Drive E-Reader & Portable/Desktop DAC/Amp (`ereader_rev1`)
+- **Project:** RA8P1 Direct-Drive E-Reader & Portable/Desktop DAC/Amp (`ra8-dap-ereader_rev1`, Rev 1.0)
 - **Tracked Work:** `RA8HW-75` / `RA8HW-98`
 - **Procurement Gate:** **`purchasing_authorized: false`** — *Zero parts, PCBs, or specialty modules may be purchased until all Rev 1 sign-off gates (`check_full_board.py`, DRC `0` shorts/courtyard overlaps, and explicit user authorization) are complete.*
 
@@ -27,7 +27,7 @@
 - [ ] **Visual & Mechanical:** Inspect Carta 1300 glass (`101.8 × 138.4 × 1.94 mm`) for micro-cracks, polarizer scratches, or delamination; verify 3 separate FPC tails (34-pin EPD, 10-pin touch, 6-pin frontlight).
 - [ ] **Waterproof Gel & ZIF Cleanliness:** Inspect FPC gold fingers for conformal/waterproof gel residue from donor/service assembly; clean contacts gently with IPA before inserting into `J300` (`FH34S-34S-0.5SH`), `J301` (`FH34SRJ-10S-0.5SH`), and `J302` (`FH34SRJ-6S-0.5SH`).
 - [ ] **Open-for-Sample-Receipt Verification (`RA8HW-76`):**
-  - [ ] Measure exact pinout orientation and continuity of 34-pin EPD, 10-pin `TT21100` touch, and 6-pin cool/warm frontlight FPCs against `ereader/display_epd.kicad_sch` and `ereader/display_touch_frontlight.kicad_sch`.
+  - [ ] Measure exact pinout orientation and continuity of 34-pin EPD, 10-pin `TT21100` touch, and 6-pin cool/warm frontlight FPCs against `ra8-dap-ereader/display_epd.kicad_sch` and `ra8-dap-ereader/display_touch_frontlight.kicad_sch`.
   - [ ] Record factory `VCOM` voltage printed on the EPD barcode label (`0 to -5.11 V` range; program into `TPS651851` `0x68` before panel drive).
   - [ ] Measure frontlight LED string `Vf` and current limit at `5–10 mA` bench-limited current (`2x TPS61165DBVR`).
 
@@ -38,10 +38,8 @@
   - [ ] Verify `AT+I2SCFG` clock controller/peripheral behavior and MCLK/BCLK/LRCLK phase alignment with `U400` (`XU316`) and `U408`/`U409` (`SN74CB3Q3253PWR`) I2S mux.
   - [ ] Confirm `BT_SYS_CTRL` (`100 kΩ` PD) and `0 Ω` DNP bypass footprint option if `FSC-BT1058` is omitted during initial audio bring-up.
 
-### 2.3 Rear CSI-2 Camera (`Raspberry Pi Camera Module 3`, `SC1223`, `Sony IMX708`, `J304`)
-- [ ] **Optical & Mechanical:** Inspect `Raspberry Pi Camera Module 3` (`SC1223`, `Sony IMX708` 12 MP PDAF sensor + `Dongwoon DW9807` VCM autofocus lens) and 15-pin `1.0 mm` pitch FFC cable (`Wurth 686715100001`).
-- [ ] **FPC Contact Orientation:** Confirm bottom-mounted `1-1734248-5` (`J304`) contact side matches the exposed contacts on the RPi Camera Module 3 FFC before powering `CAM_3V3`.
-- [ ] **Onboard Clock & I2C Isolation Check:** Confirm `24.000 MHz` onboard XVCLK PLL configuration for `IMX708` (`450 MHz` MIPI DDR clock, 2-lane CSI-2) and I2C ACKs at **`0x1A` (`IMX708`)** and **`0x0C` (`DW9807` VCM AF)** on `IIC1_CAM` across `U328` (`TCA9617BDCUR`, `R366/R367 = 3.3 kΩ` to `+3V3_MCU`, `R391/R392 = 3.3 kΩ` to `CAM_3V3`, `VCCB=EN` to `CAM_3V3` for zero back-power when `CAM_PWR_EN=0`, `ICFER.FMPE=1`).
+### 2.3 Rear Camera Subsystem (Removed in Rev 1.0)
+- *Scope note:* The rear MIPI CSI-2 camera (`J304`), rear flash (`TPS61052`), and shutter switch (`SW305`) were removed from Rev 1.0 (`U23` `LT3042` remains held disabled via `R388` `100 kΩ` pull-down for `RA8P1` `VCC18_MIPI` ball compliance).
 
 ---
 
@@ -96,10 +94,10 @@ For first-article bring-up, keep the downstream `0 Ω` / shunt isolation bridges
 4. Verify `USB2512B-AEZG` (`U203`, `+3V3_USB`) enumerates both Port 1 (`RA8P1` USBHS) and Port 2 (`XU316` UAC2) simultaneously on Port A (`J200`, default `USB_PORT_SEL=0`), and verify software switching to Port B (`J200B`) when firmware drives `USB_PORT_SEL=1`.
 5. Connect 2S pack (`J201` + `Semitec 104JT-025` NTC `R250`, probing `TP205`–`TP209`) only after verifying `S-8252AAG` (`U210`), `BQ29209` (`U211`), `MAX17261` (`U212` `0x36`), and `BQ25798` (`U213` `0x6B`) telemetry and NTC `0–45 °C` charge inhibit.
 
-### Stage 6 — Peripheral Rails (`+5V0_PERIPH`, EPD, Touch, Frontlight, Camera, Wi-Fi)
+### Stage 6 — Peripheral Rails (`+5V0_PERIPH`, EPD, Touch, Frontlight, Wi-Fi)
 1. Enable `PERIPH_5V_EN` and verify `TP214` (`+5V0_PERIPH`): **`5.00 V ± 0.15 V`**, and `TP316` (`+3V3_EPD_LOGIC`): **`3.30 V ± 0.10 V`**.
 2. Enable `EPD` (`U300` `TPS651851` `0x68` via `U301` `TCA9617BDCUR` I2C bus repeater (`0 Ω` `R378`), with panel disconnected first): confirm monotonic turn-on order `VNEG (-15 V, TP301)` -> `VEE (-20 V, TP303)` -> `VPOS (+15 V, TP300)` -> `VDDH (+22 V, TP302)` and `VCOM` (`TP304`), plus discharge `< 0.5 V` before plugging `ED060KHE`.
-3. Bring up `TT21100` (`0x24` via `U304` `PCA9306DCUR`), `ESP32-C6` (`U309` SDIO/UART, `TP310`–`TP312`), `microSD` (`J100`), `RPi Camera Module 3` (`IMX708` `0x1A` + `DW9807` VCM `0x0C` via `U328` `TCA9617BDCUR`, `24 MHz` onboard osc, `TP313` `CAM_3V3`, `TP6` `+1V8_MIPI_HOST`, `TP314` `CAM_PWUP`, 2-lane CSI-2), and `TPS61052` (`0x33`, verifying POR shutdown `0.3 µA` before strobe).
+3. Bring up `TT21100` (`0x24` via `U304` `PCA9306DCUR`), `ESP32-C6` (`U309` SDIO/UART, `TP310`–`TP312`), `microSD` (`J100`), and `SD NAND` (`U108`); confirm `U23` (`+1V8_MIPI_HOST`, `TP6`) stays cleanly disabled (`0 V`) via `R388` `100 kΩ` PD.
 
 ### Stage 7 — Audio Digital (`1.8 V` xTAG), Quiet `±5V0_AUDIO` Rails & Headphone DC-Fault Guard
 1. Enable `AUDIO_DIG_EN` & `XU_CORE_EN` (`+0V9_XU316` `0.90 V`, `TP404` `XU_CORE_PG` + `+3V3_AUDIO_DIG` `3.30 V`); verify `Y401` (`45.1584 MHz`) / `Y402` (`49.152 MHz`) clock switching and I2C readback of `XU316` (`0x42`) & `TLV320ADC5120` (`0x4E`) via `U404` (`TCA9617BDCUR`, `0 Ω` `R556`) and `ES9039Q2M` (`0x48`) via B-to-A chained `U404` + `U424` (`TCA9617BDCUR`, `0 Ω` `R559`, enabled once `+3V3_DAC_AVCC` is up).

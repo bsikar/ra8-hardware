@@ -14,33 +14,27 @@ Run with Build123d Python:
 from __future__ import annotations
 
 import json
-import math
 import pathlib
 import re
 import sys
 from typing import Callable
 
 from build123d import (
-    Align,
-    Axis,
     Box,
     BuildPart,
     BuildSketch,
-    Circle,
     Color,
     Compound,
     Cylinder,
     Locations,
     Mode,
     Plane,
-    Rectangle,
     RectangleRounded,
     Shape,
     Solid,
     chamfer,
     export_step,
     extrude,
-    fillet,
     import_step,
 )
 

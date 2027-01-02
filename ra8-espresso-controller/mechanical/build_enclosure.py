@@ -40,8 +40,8 @@ Assemblies generated:
        for genuine Omron G3NA-220B chassis SSR (43 x 58 mm footprint, exact 47.6 mm pitch,
        Ø3.3 mm tapped M4 pilot bores for M4x10 SHCS, >= 6.0 mm M5 outer edge margin).
 
-Run with GemCAD venv Python:
-  C:\\Users\\sikar\\.gemini\\antigravity\\plugin_data\\cad\\venv\\Scripts\\python.exe ra8-espresso-controller/mechanical/build_enclosure.py
+Run with Build123d Python environment:
+  python3 ra8-espresso-controller/mechanical/build_enclosure.py
 """
 
 from __future__ import annotations
@@ -51,9 +51,7 @@ import math
 from pathlib import Path
 
 from build123d import (
-    Align,
     Axis,
-    Box,
     BuildPart,
     BuildSketch,
     Circle,

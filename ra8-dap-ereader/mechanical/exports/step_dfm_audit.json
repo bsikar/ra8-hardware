@@ -407,7 +407,7 @@
       "elapsed_s": 0.31
     }
   ],
-  "gemcad_check_step": [
+  "step_checker_results": [
     {
       "file": "battery_armor_plate.step",
       "status": "PASS",
