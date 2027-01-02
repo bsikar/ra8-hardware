@@ -312487,6 +312487,30 @@
 		(layer "Edge.Cuts")
 		(uuid "0d1bc434-c098-4bca-aed7-3b0e5ec4e48b")
 	)
+	(gr_text "github.com/bsikar  |  2027-01"
+		(at 56 22 0)
+		(layer "B.SilkS")
+		(uuid "5da38382-5883-4bbc-a7de-5156efa373ee")
+		(effects
+			(font
+				(size 1.2 1.2)
+				(thickness 0.18)
+			)
+			(justify bottom mirror)
+		)
+	)
+	(gr_text "ra8-dap-ereader  Rev 1.0"
+		(at 56 18 0)
+		(layer "B.SilkS")
+		(uuid "fb8b1680-53ed-4eaa-9e29-fe34d05cf02a")
+		(effects
+			(font
+				(size 1.6 1.6)
+				(thickness 0.24)
+			)
+			(justify bottom mirror)
+		)
+	)
 	(segment
 		(start 19 45.825)
 		(end 19 42.15)
