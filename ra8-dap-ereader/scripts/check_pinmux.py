@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import json
 import re
+import xml.etree.ElementTree as ET
 import sys
 from pathlib import Path
 
@@ -505,6 +506,100 @@ def check_pinmux() -> int:
             errors.append(f"specialty_modules.json i2c_devices_summary {addr} missing from ra8p1_pinmux.json")
         elif abs(pm_all_addrs[addr]["voltage_v"] - sm_dev["bus_voltage_v"]) > 0.01:
             errors.append(f"specialty_modules.json voltage mismatch on {addr}")
+
+
+    # 7. Netlist-vs-spec I2C isolator part & pullup resistance parity check
+    netlist_path = ROOT / "exports" / "ra8-dap-ereader_rev1_netlist.xml"
+    if netlist_path.is_file():
+        nl_root = ET.parse(netlist_path).getroot()
+        nl_parts: dict[str, tuple[str, str]] = {}
+        for comp in nl_root.findall("./components/comp"):
+            ref = comp.attrib.get("ref", "")
+            val = (comp.findtext("value") or "").strip()
+            mpn = ""
+            for prop in comp.findall("property"):
+                if prop.attrib.get("name") in ("Manufacturer_Part_Number", "MPN"):
+                    mpn = prop.attrib.get("value", "").strip()
+            nl_parts[ref] = (val, mpn)
+
+        # Verify every named isolator RefDes in ra8p1_pinmux.json matches netlist MPN/value
+        iso_part_pat = re.compile(r"(PCA9306DCUR|TCA9617BDCUR)")
+        ref_pat = re.compile(r"\b(U\d+)\b")
+        for bus_name, bus_info in i2c_buses.items():
+            for dev in bus_info.get("devices", []):
+                iso_str = dev.get("isolator")
+                if not iso_str:
+                    continue
+                declared_parts = iso_part_pat.findall(iso_str)
+                refs = ref_pat.findall(iso_str)
+                if not refs:
+                    errors.append(f"I2C isolator for {dev['device']} on {bus_name} missing U* RefDes: {iso_str!r}")
+                    continue
+                for idx_r, ref in enumerate(refs):
+                    if ref not in nl_parts:
+                        errors.append(f"I2C isolator {ref} for {dev['device']} ({bus_name}) absent from netlist")
+                        continue
+                    nl_val, nl_mpn = nl_parts[ref]
+                    expected_part = declared_parts[idx_r] if idx_r < len(declared_parts) else (declared_parts[-1] if declared_parts else "")
+                    if expected_part and expected_part not in (nl_val, nl_mpn):
+                        errors.append(
+                            f"I2C isolator part drift on {ref} ({dev['device']}): "
+                            f"spec={expected_part!r} vs netlist=(value={nl_val!r}, MPN={nl_mpn!r})"
+                        )
+
+        # Verify no two TCA9617B B-sides (pins 6/7 SDAB/SCLB) are chained together
+        for net in nl_root.findall("./nets/net"):
+            b_side_tca = []
+            for node in net.findall("node"):
+                ref = node.attrib.get("ref", "")
+                pin = node.attrib.get("pin", "")
+                if ref in nl_parts and "TCA9617B" in (nl_parts[ref][0] + " " + nl_parts[ref][1]):
+                    if pin in ("6", "7"):
+                        b_side_tca.append(f"{ref}.{pin}")
+            if len(b_side_tca) > 1:
+                errors.append(
+                    f"Illegal TCA9617B B-to-B chaining on net {net.attrib.get('name')!r}: {b_side_tca}"
+                )
+
+        # Verify active I2C bus pullup_ohm matches populated (non-DNP) pullups on <BUS>_SCL / <BUS>_SDA
+        def _parse_ohms(val_str: str) -> int | None:
+            m_r = re.match(r"^([0-9]+(?:\.[0-9]+)?)\s*([kKmM])?", val_str.strip())
+            if not m_r:
+                return None
+            num = float(m_r.group(1))
+            unit = (m_r.group(2) or "").lower()
+            if unit == "k":
+                num *= 1000.0
+            elif unit == "m":
+                num *= 1_000_000.0
+            return int(round(num))
+
+        net_resistors: dict[str, list[tuple[str, str]]] = {}
+        for net in nl_root.findall("./nets/net"):
+            nname = net.attrib.get("name", "")
+            rlist = []
+            for node in net.findall("node"):
+                ref = node.attrib.get("ref", "")
+                if ref.startswith("R") and ref in nl_parts:
+                    val = nl_parts[ref][0]
+                    if "DNP" not in val.upper():
+                        rlist.append((ref, val))
+            if rlist:
+                net_resistors[nname] = rlist
+
+        for bus_name, bus_info in i2c_buses.items():
+            spec_ohm = bus_info.get("pullup_ohm")
+            if not isinstance(spec_ohm, int):
+                continue
+            for suffix in ("_SCL", "_SDA"):
+                net_key = f"{bus_name}{suffix}"
+                if net_key not in net_resistors:
+                    continue
+                ohms_found = [_parse_ohms(v) for _, v in net_resistors[net_key]]
+                if spec_ohm not in ohms_found:
+                    errors.append(
+                        f"I2C pullup drift on {net_key}: spec={spec_ohm} ohm vs netlist={net_resistors[net_key]}"
+                    )
 
     if errors:
         print(f"PINMUX VALIDATION FAILED ({len(errors)} errors):")
