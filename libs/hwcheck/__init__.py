@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: MIT
+"""Shared pure-Python hardware verification utilities for ra8-hardware."""
+
+from .checks_common import (
+    DEFAULT_FORBIDDEN_ERC_TYPES,
+    REQUIRED_BOM_FIELDS,
+    check_bom_completeness,
+    check_purchasing_hold,
+    check_refdes_range,
+    load_json_spec,
+    run_drc_gate,
+)
+from .kicad_env import (
+    find_kicad_cli,
+    find_kicad_sys_fp_dir,
+    find_kicad_sys_sym_dir,
+    find_repo_libs_dir,
+    resolve_footprint,
+)
+from .kicad_parse import (
+    DrcSummary,
+    ErcSummary,
+    Netlist,
+    NetlistComponent,
+    NetNode,
+    find_matching_paren,
+    parse_bom_csv,
+    parse_drc_json,
+    parse_embedded_lib_symbols,
+    parse_erc_json,
+    parse_netlist_xml,
+    parse_sch_global_labels,
+    parse_sch_symbols,
+    parse_sexpr_blocks,
+    parse_sexpr_netlist,
+    parse_sym_lib_symbols,
+)
+from .spice_harness import find_ngspice, require_range, run_ngspice, run_ngspice_wrdata
+
+__all__ = [
+    "DEFAULT_FORBIDDEN_ERC_TYPES",
+    "DrcSummary",
+    "ErcSummary",
+    "NetNode",
+    "Netlist",
+    "NetlistComponent",
+    "REQUIRED_BOM_FIELDS",
+    "check_bom_completeness",
+    "check_purchasing_hold",
+    "check_refdes_range",
+    "find_kicad_cli",
+    "find_kicad_sys_fp_dir",
+    "find_kicad_sys_sym_dir",
+    "find_matching_paren",
+    "find_ngspice",
+    "find_repo_libs_dir",
+    "load_json_spec",
+    "parse_bom_csv",
+    "parse_drc_json",
+    "parse_embedded_lib_symbols",
+    "parse_erc_json",
+    "parse_netlist_xml",
+    "parse_sch_global_labels",
+    "parse_sch_symbols",
+    "parse_sexpr_blocks",
+    "parse_sexpr_netlist",
+    "parse_sym_lib_symbols",
+    "require_range",
+    "resolve_footprint",
+    "run_drc_gate",
+    "run_ngspice",
+    "run_ngspice_wrdata",
+]

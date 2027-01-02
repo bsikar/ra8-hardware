@@ -18,51 +18,30 @@ All schematics values match ereader_rev1 live netlist:
 from __future__ import annotations
 
 import json
-import re
-import subprocess
 import sys
 from pathlib import Path
 
-NGSPICE_DEFAULT = r"C:\Spice64\bin\ngspice_con.exe"
+_WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
+if str(_WORKSPACE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_WORKSPACE_ROOT))
+
+from libs.hwcheck.spice_harness import find_ngspice, run_ngspice  # noqa: E402
+
 OUT_DIR = Path(__file__).resolve().parent / "out"
 
 
 def _run_ngspice(ngspice_bin: str, cir_name: str, netlist: str, timeout: int = 90) -> dict[str, float]:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    cir_path = OUT_DIR / cir_name
-    log_path = OUT_DIR / f"{Path(cir_name).stem}.log"
-    cir_path.write_text(netlist.strip() + "\n", encoding="utf-8")
-
-    proc = subprocess.run(
-        [ngspice_bin, "-b", str(cir_path)],
-        cwd=OUT_DIR.parent,
-        capture_output=True,
-        text=True,
-        timeout=timeout,
-    )
-    combined = proc.stdout + ("\n" + proc.stderr if proc.stderr else "")
-    log_path.write_text(combined, encoding="utf-8")
-    low = combined.lower()
-    if proc.returncode != 0 or "fatal" in low or "simulation interrupted" in low:
-        raise RuntimeError(f"ngspice exited {proc.returncode} on {cir_name}:\n{combined[-1200:]}")
-
-    meas: dict[str, float] = {}
-    for m in re.finditer(
-        r"^\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*=\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)",
-        combined,
-        re.MULTILINE,
-    ):
-        meas[m.group(1).lower()] = float(m.group(2))
-    return meas
+    return run_ngspice(ngspice_bin, cir_name, netlist, out_dir=OUT_DIR, timeout=timeout)
 
 
-def test_power_button_and_2s_sequencing(ngspice_bin: str = NGSPICE_DEFAULT) -> dict:
+def test_power_button_and_2s_sequencing(ngspice_bin: str | None = None) -> dict:
     """Verify TRUE open-drain MAIN_PWR_EN (R293=10k PU + R271/R280/R428=470k PDs),
     TPS7A1633 (+3V3_AON), LM66100 (~CE=VOUT RCB) + R288=100R + C281=100u (GRM31CR61A107ME39L),
     LTC2954ITS8-1 + TPS3700 (154k/10.0k: 6.560V rise / 6.470V fall hysteresis) -> TPS62933 (3.328V),
     high-side Q200+Q201 back-to-back SiS412DN wet-port gate-source clamp (0..15V up to 28V),
     off-state +3V3_MCU backfeed isolation, and D215/F200 reverse-polarity crowbar.
     """
+    ngspice_bin = ngspice_bin or find_ngspice()
     # --- Simulation 1: TRUE Open-Drain 2S Sequencing, C281=100uF Hold-Up, TPS3700 Hysteresis, & Active Discharge ---
     seq_cir = """* Power: TRUE Open-Drain MAIN_PWR_EN, C281=100uF (GRM31CR61A107ME39L), TPS3700 Rise/Fall Hyst, LM66100 RCB
 .option reltol=1e-3 abstol=1e-9 vntol=1e-5 itl4=100
@@ -336,11 +315,12 @@ quit
     }
 
 
-def test_bq25798_and_s8252_2s_protection(ngspice_bin: str = NGSPICE_DEFAULT) -> dict:
+def test_bq25798_and_s8252_2s_protection(ngspice_bin: str | None = None) -> dict:
     """Verify U210 S-8252AAG + back-to-back Q210/Q211 (SiS406DN with explicit body diodes)
     2S LiPo discharge OCD & single-cell OV cutoffs, plus U213 BQ25798 2S NVDC buck-boost
     regulation (20V -> 8.4V) and TS JEITA 0..45 C window (R253=68.1k, R254=374k, 104JT NTC).
     """
+    ngspice_bin = ngspice_bin or find_ngspice()
     s8252_cir = """* P10: U210 S-8252AAG-M6T1U + Q210/Q211 SiS406DN Back-to-Back MOSFETs (with Body Diodes) + R261=10mR
 .option reltol=1e-3 abstol=1e-9 vntol=1e-5 itl4=100
 
@@ -515,11 +495,12 @@ quit
     }
 
 
-def test_dual_usbc_bbm_backfeed_reject(ngspice_bin: str = NGSPICE_DEFAULT) -> dict:
+def test_dual_usbc_bbm_backfeed_reject(ngspice_bin: str | None = None) -> dict:
     """Verify Q216A/Q216B break-before-make backfeed interlock using REAL back-to-back
     SiS412DN MOSFET pairs (Q200+Q201 for Port A, Q200B+Q201B for Port B) with explicit
     anti-parallel body diodes and real loaded VBUS_PROT node (no ideal VBUS_PROT mock!).
     """
+    ngspice_bin = ngspice_bin or find_ngspice()
     cir = """* Dual USB-C: Break-Before-Make Backfeed Interlock with REAL Q200+Q201 & Q200B+Q201B Back-to-Back Body Diodes
 .option reltol=1e-3 abstol=1e-9 itl4=100
 .model D_Z15 D(IS=1e-12 BV=15.0 IBV=5m RS=5)
@@ -655,8 +636,9 @@ quit
     return {"pass": ok, **m}
 
 
-def test_dual_usbc_otg_reverse_block_and_ilim(ngspice_bin: str = NGSPICE_DEFAULT) -> dict:
+def test_dual_usbc_otg_reverse_block_and_ilim(ngspice_bin: str | None = None) -> dict:
     """Verify TPS2553DDBVR (20k->1.28A) + PMEG4050EP 20V reverse-blocking keeps OUT < 7V abs max."""
+    ngspice_bin = ngspice_bin or find_ngspice()
     cir = """* Dual USB-C: TPS2553DDBVR (20k -> 1.28A ILIM) + PMEG4050EP 40V Reverse-Blocking
 .option reltol=1e-3 abstol=1e-8 vntol=1e-4 itl4=100
 .model D_PMEG4050 D(IS=4.5e-6 RS=0.015 N=1.18 BV=40 IBV=1e-3)
@@ -704,8 +686,9 @@ quit
     return {"pass": ok, **m}
 
 
-def test_dual_usbc_simultaneous_20v_sink_5v_otg(ngspice_bin: str = NGSPICE_DEFAULT) -> dict:
+def test_dual_usbc_simultaneous_20v_sink_5v_otg(ngspice_bin: str | None = None) -> dict:
     """Verify simultaneous Port A = 20V sink + Port B = 5V OTG (500mA) with Q217/Q218 OTG hardware inhibit."""
+    ngspice_bin = ngspice_bin or find_ngspice()
     cir = """* Dual USB-C: Simultaneous Port A 20V Sink + Port B 5V OTG (500mA) + Q218A HW OTG Inhibit
 .option reltol=1e-3 abstol=1e-8 vntol=1e-4 itl4=100
 .model D_PMEG4050 D(IS=4.5e-6 RS=0.015 N=1.18 BV=40 IBV=1e-3)
@@ -759,7 +742,7 @@ quit
 
 
 if __name__ == "__main__":
-    ngspice = sys.argv[1] if len(sys.argv) > 1 else NGSPICE_DEFAULT
+    ngspice = sys.argv[1] if len(sys.argv) > 1 else find_ngspice()
     all_ok = True
     for fn in (
         test_power_button_and_2s_sequencing,

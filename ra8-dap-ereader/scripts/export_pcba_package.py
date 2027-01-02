@@ -18,7 +18,15 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+import sys
+
 import pcbnew
+
+_WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
+if str(_WORKSPACE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_WORKSPACE_ROOT))
+
+from libs.hwcheck.kicad_parse import parse_bom_csv  # noqa: E402
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 PCB_PATH = PROJECT_ROOT / "ra8-dap-ereader_rev1.kicad_pcb"
@@ -158,8 +166,7 @@ def main() -> None:
     # Load existing master BOM strictly as fallback for full Lib:Footprint / Manufacturer_Name
     fallback_by_ref: dict[str, dict[str, str]] = {}
     if MASTER_BOM_PATH.is_file():
-        with MASTER_BOM_PATH.open("r", encoding="utf-8-sig", newline="") as f:
-            for row in csv.DictReader(f):
+        for row in parse_bom_csv(MASTER_BOM_PATH):
                 clean_ref = row["Reference"].strip().rstrip("?")
                 fallback_by_ref[clean_ref] = {
                     "Footprint": row.get("Footprint", "").strip(),

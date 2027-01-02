@@ -25,9 +25,9 @@ if _CAD_RUNTIME_ENV:
         if _p not in sys.path:
             sys.path.insert(0, _p)
 
-import pyvista as pv
-import step_checker
-from build123d import Align, Box, Pos, export_stl, import_step
+import pyvista as pv  # noqa: E402
+import step_checker  # noqa: E402
+from build123d import Align, Box, Pos, export_stl, import_step  # noqa: E402
 
 pv.OFF_SCREEN = True
 

@@ -13,7 +13,6 @@ Coordinate convention (KiCad 3D standard, at offset=(0,0,0) rot=(0,0,0)):
 
 from __future__ import annotations
 
-import csv
 import json
 import re
 import sys
@@ -54,6 +53,12 @@ from OCP.TopLoc import TopLoc_Location
 from OCP.XCAFApp import XCAFApp_Application
 from OCP.XCAFDoc import XCAFDoc_ColorGen, XCAFDoc_ColorSurf, XCAFDoc_DocumentTool, XCAFDoc_ShapeTool
 from OCP.XSControl import XSControl_WorkSession
+
+_WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
+if str(_WORKSPACE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_WORKSPACE_ROOT))
+
+from libs.hwcheck.kicad_parse import parse_bom_csv  # noqa: E402
 
 # ---------------------------------------------------------------------------
 # Paths (strictly relative to repository root)
@@ -1799,10 +1804,7 @@ def main() -> int:
 
     # Cross-check against BOM
     if BOM_PATH.exists():
-        bom_fps = set()
-        with BOM_PATH.open(newline="", encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                bom_fps.add(row["Footprint"])
+        bom_fps = {row["Footprint"] for row in parse_bom_csv(BOM_PATH)}
         covered = bom_fps & set(manifest.keys())
         remaining = sorted(bom_fps - set(manifest.keys()))
         print(f"\nBOM cross-check: {len(covered)}/{len(bom_fps)} BOM footprints covered by manifest_ic_passives.json.")

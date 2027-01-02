@@ -6,12 +6,14 @@ on:
     paths:
       - "ra8-espresso-controller/**"
       - "libs/footprints/**"
+      - "libs/hwcheck/**"
       - ".github/workflows/espresso-ci.yml"
   pull_request:
     branches: [main]
     paths:
       - "ra8-espresso-controller/**"
       - "libs/footprints/**"
+      - "libs/hwcheck/**"
       - ".github/workflows/espresso-ci.yml"
 
 permissions:
@@ -33,6 +35,7 @@ jobs:
           sparse-checkout: |
             /ra8-espresso-controller/
             /libs/footprints/
+            /libs/hwcheck/
             /.github/workflows/espresso-ci.yml
 
       - name: Set up Python

@@ -15,7 +15,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 if str(SCRIPT_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPT_DIR))
 
-import studio_common as sc
+import studio_common as sc  # noqa: E402
 
 
 DEFAULT_EINK_TEX = (

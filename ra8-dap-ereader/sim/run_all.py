@@ -20,18 +20,18 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import re
-import shutil
-import subprocess
 import sys
 from pathlib import Path
 from typing import Callable
 
 SIM = Path(__file__).resolve().parent
 REPO_ROOT = SIM.parent
-if str(SIM) not in sys.path:
-    sys.path.insert(0, str(SIM))
+WORKSPACE_ROOT = REPO_ROOT.parent
+for _p in (WORKSPACE_ROOT, SIM):
+    if str(_p) not in sys.path:
+        sys.path.insert(0, str(_p))
+
+from libs.hwcheck.spice_harness import find_ngspice, run_ngspice  # noqa: E402
 from bench_memory import test_microsd_power_cycle  # noqa: E402
 from bench_power import (  # noqa: E402
     test_bq25798_and_s8252_2s_protection,
@@ -46,73 +46,9 @@ from bench_audio import test_dac_iv_lpf_and_hp_amp_dc_fault  # noqa: E402
 OUT = SIM / "out"
 PLOT_DIR = REPO_ROOT / "docs" / "chip_verification_manual" / "assets" / "sim_plots"
 
-WINDOWS_CANDIDATES = (
-    Path(r"C:\Spice64\bin\ngspice_con.exe"),
-    Path(r"C:\Spice64\bin\ngspice.exe"),
-    Path(r"C:\Program Files\Spice64\bin\ngspice_con.exe"),
-    Path(r"C:\Program Files\Spice64\bin\ngspice.exe"),
-)
-
-
-def find_ngspice() -> str:
-    """Locate a runnable ngspice CLI executable across Windows and POSIX."""
-    env_bin = os.environ.get("NGSPICE_BIN")
-    if env_bin:
-        p = Path(env_bin)
-        if p.is_file():
-            return str(p)
-        resolved = shutil.which(env_bin)
-        if resolved:
-            return resolved
-        raise FileNotFoundError(f"NGSPICE_BIN={env_bin!r} does not exist")
-
-    for name in ("ngspice_con.exe", "ngspice_con", "ngspice.exe", "ngspice"):
-        resolved = shutil.which(name)
-        if resolved:
-            return resolved
-
-    if os.name == "nt":
-        for candidate in WINDOWS_CANDIDATES:
-            if candidate.is_file():
-                return str(candidate)
-
-    raise FileNotFoundError(
-        "Could not locate ngspice. Install ngspice (e.g. C:\\Spice64\\bin\\ngspice_con.exe "
-        "on Windows) or set NGSPICE_BIN."
-    )
-
-
 def run_spice(ngspice_bin: str, name: str, netlist: str, timeout: int = 120) -> dict[str, float]:
     """Write netlist, invoke ngspice in batch mode, parse scalar measurements."""
-    OUT.mkdir(parents=True, exist_ok=True)
-    cir_path = OUT / f"{name}.cir"
-    log_path = OUT / f"{name}.log"
-    cir_path.write_text(netlist.strip() + "\n", encoding="utf-8")
-
-    proc = subprocess.run(
-        [ngspice_bin, "-b", str(cir_path)],
-        cwd=SIM,
-        capture_output=True,
-        text=True,
-        timeout=timeout,
-    )
-    log_text = proc.stdout + ("\n" + proc.stderr if proc.stderr else "")
-    log_path.write_text(log_text, encoding="utf-8")
-
-    lower = log_text.lower()
-    if proc.returncode != 0 or "fatal" in lower or "simulation interrupted" in lower:
-        raise RuntimeError(
-            f"ngspice failed for {name!r} (rc={proc.returncode}); see {log_path}"
-        )
-
-    values: dict[str, float] = {}
-    for key, val in re.findall(
-        r"^\s*([a-z_][a-z0-9_]*)\s*=\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)",
-        log_text,
-        re.M | re.I,
-    ):
-        values[key.lower()] = float(val)
-    return values
+    return run_ngspice(ngspice_bin, name, netlist, out_dir=OUT, timeout=timeout)
 
 
 def test_lc_power_filter_smoke(ngspice_bin: str) -> dict[str, object]:

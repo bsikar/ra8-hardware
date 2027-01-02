@@ -12,70 +12,20 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
-import re
-import shutil
-import subprocess
+import sys
 from pathlib import Path
 
 SIM_DIR = Path(__file__).resolve().parent
 OUT_DIR = SIM_DIR / "out"
+_WORKSPACE_ROOT = SIM_DIR.parents[1]
+if str(_WORKSPACE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_WORKSPACE_ROOT))
 
-WINDOWS_CANDIDATES = (
-    Path(r"C:\Spice64\bin\ngspice_con.exe"),
-    Path(r"C:\Spice64\bin\ngspice.exe"),
-    Path(r"C:\Program Files\Spice64\bin\ngspice_con.exe"),
-    Path(r"C:\Program Files\Spice64\bin\ngspice.exe"),
-)
-
-
-def find_ngspice() -> str:
-    env_bin = os.environ.get("NGSPICE_BIN")
-    if env_bin:
-        p = Path(env_bin)
-        if p.is_file():
-            return str(p)
-        resolved = shutil.which(env_bin)
-        if resolved:
-            return resolved
-    for name in ("ngspice_con.exe", "ngspice_con", "ngspice.exe", "ngspice"):
-        resolved = shutil.which(name)
-        if resolved:
-            return resolved
-    if os.name == "nt":
-        for cand in WINDOWS_CANDIDATES:
-            if cand.is_file():
-                return str(cand)
-    raise FileNotFoundError("Could not locate ngspice executable")
+from libs.hwcheck.spice_harness import find_ngspice, run_ngspice  # noqa: E402
 
 
 def _run_spice(ngspice_bin: str, name: str, netlist: str, timeout: int = 120) -> dict[str, float]:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    cir = OUT_DIR / f"{name}.cir"
-    log = OUT_DIR / f"{name}.log"
-    cir.write_text(netlist.strip() + "\n", encoding="utf-8")
-
-    proc = subprocess.run(
-        [ngspice_bin, "-b", str(cir)],
-        cwd=SIM_DIR,
-        capture_output=True,
-        text=True,
-        timeout=timeout,
-    )
-    log_txt = proc.stdout + ("\n" + proc.stderr if proc.stderr else "")
-    log.write_text(log_txt, encoding="utf-8")
-    low = log_txt.lower()
-    if proc.returncode != 0 or "fatal" in low or "simulation interrupted" in low:
-        raise RuntimeError(f"ngspice failed for {name!r} (rc={proc.returncode}); see {log}")
-
-    vals: dict[str, float] = {}
-    for k, v in re.findall(
-        r"^\s*([a-z_][a-z0-9_]*)\s*=\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)",
-        log_txt,
-        re.M | re.I,
-    ):
-        vals[k.lower()] = float(v)
-    return vals
+    return run_ngspice(ngspice_bin, name, netlist, out_dir=OUT_DIR, timeout=timeout)
 
 
 def test_epd_tps651851_hv_and_frontlight(ngspice_bin: str) -> dict[str, object]:
