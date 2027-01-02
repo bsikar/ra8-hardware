@@ -1,0 +1,28 @@
+(version 1)
+
+# IEC 60335-2-15 PD3 / FR-4 Group IIIa reinforced isolation rules (espresso_hv)
+# Note: HV_MAINS_AC netclass holds intra-HV clearance (2.0 mm); cross-domain
+# mains-to-SELV reinforced clearance (6.0 mm) is enforced here.
+
+(rule "HV_to_SELV_reinforced_clearance"
+    (condition "(A.hasNetclass('HV_MAINS_AC') && !B.hasNetclass('HV_MAINS_AC') && B.NetName != 'PE_EARTH') || (B.hasNetclass('HV_MAINS_AC') && !A.hasNetclass('HV_MAINS_AC') && A.NetName != 'PE_EARTH')")
+    (constraint clearance (min 6.0mm)))
+
+(rule "HV_to_PE_basic_clearance"
+    (condition "(A.hasNetclass('HV_MAINS_AC') && B.NetName == 'PE_EARTH') || (B.hasNetclass('HV_MAINS_AC') && A.NetName == 'PE_EARTH')")
+    (constraint clearance (min 3.0mm)))
+
+(rule "HV_Line_to_Neutral_clearance"
+    (condition "(A.NetName == 'AC_LINE*' && B.NetName == 'AC_NEUTRAL') || (B.NetName == 'AC_LINE*' && A.NetName == 'AC_NEUTRAL')")
+    (constraint clearance (min 2.5mm)))
+
+# Allow tight intra-device lead pitches on certified HV packages (MKDS-3 5.08mm = 2.48mm gap,
+# TO-220 2.54mm, DIP-6 2.54mm on same side of barrier)
+(rule "HV_same_component_pad_pitch"
+    (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.hasNetclass('HV_MAINS_AC') && B.hasNetclass('HV_MAINS_AC') && A.Parent == B.Parent")
+    (constraint clearance (min 1.2mm)))
+
+# High-current 15A heater path (2oz Cu F.Cu + B.Cu parallel pours/traces)
+(rule "HV_15A_heater_track_width"
+    (condition "A.NetName == 'AC_LINE_RAW' || A.NetName == 'AC_LINE_FUSED' || A.NetName == 'AC_HEATER_SAFE' || A.NetName == 'AC_HEATER_OUT'")
+    (constraint track_width (min 4.5mm)))

@@ -68,6 +68,10 @@
       },
       {
         "netclass": "LCD_BIAS_HV",
+        "pattern": "*AVDD_*"
+      },
+      {
+        "netclass": "LCD_BIAS_HV",
         "pattern": "*LED_A*"
       }
     ]

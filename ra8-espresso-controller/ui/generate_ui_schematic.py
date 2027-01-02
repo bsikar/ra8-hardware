@@ -516,6 +516,7 @@ def write_project_and_tables() -> None:
                 {"netclass": "SELV_5V", "pattern": "*+5V0_*"},
                 {"netclass": "LCD_BIAS_HV", "pattern": "*VGH_*"},
                 {"netclass": "LCD_BIAS_HV", "pattern": "*VGL_*"},
+                {"netclass": "LCD_BIAS_HV", "pattern": "*AVDD_*"},
                 {"netclass": "LCD_BIAS_HV", "pattern": "*LED_A*"},
             ],
         },

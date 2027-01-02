@@ -1,0 +1,21 @@
+(version 1)
+
+# RA8D2 0.65 mm pitch BGA-289 (U1) local fanout overrides (JLCPCB 4-layer spec)
+# Allows 0.20/0.40 mm dogbone vias and 0.10 mm track/clearance inside U1 escape zone.
+(rule "BGA289_U1_fanout_track"
+    (condition "A.intersectsArea('U1_BGA_FANOUT') && A.Type == 'Track'")
+    (constraint track_width (min 0.10mm)))
+
+(rule "BGA289_U1_fanout_via"
+    (condition "A.intersectsArea('U1_BGA_FANOUT') && A.Type == 'Via'")
+    (constraint via_diameter (min 0.40mm))
+    (constraint hole_size (min 0.20mm)))
+
+(rule "BGA289_U1_fanout_clearance"
+    (condition "A.intersectsArea('U1_BGA_FANOUT') || B.intersectsArea('U1_BGA_FANOUT')")
+    (constraint clearance (min 0.10mm)))
+
+# Keep 4-layer copper strictly out of ESP32-C6 PCB antenna zone
+(rule "ESP32_C6_RF_keepout"
+    (condition "A.intersectsArea('U2_RF_KEEPOUT')")
+    (constraint disallow track via zone))
