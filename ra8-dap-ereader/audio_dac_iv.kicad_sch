@@ -7,7 +7,7 @@
 	(title_block
 		(title "ES9039Q2M DAC, OPA1612 I/V LPF & Quiet +/-5V Rails")
 		(date "2026-12-18")
-		(rev "1.1")
+		(rev "1.0")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
@@ -3856,7 +3856,7 @@
 		)
 		(uuid "b1f915e6-26d8-5f73-ab8c-2d0b39a7a97c")
 	)
-	(text "DESIGN NOTES (RA8HW-91, REV 1.1):\n1. U418 Power:TPS629210DRLR (SLVSGE0B Table 6-1) +5.436V & U419 TPS63700 -5.495V -> LT3045/LT3094/LT3042.\n2. R532/R533: ROHM PMR10EZPJ000 (<=0.5mR, 31.6A) staged bring-up jumpers (+/-5V0_AUDIO_RAW -> +/-5V0_AUDIO).\n3. U424 PCA9306DCUR: C514=100pF C0G (tau=20us); ES9039Q2M (0x48) + OPA1612 I/V LPF (+1.65V CM, fc=82.2kHz).\n4. GND PARTITION & POFV: Isolate Quiet Analog Audio GND (U415/U416/U417/LDOs) from U418/U419 switch loops;\n   star-join at U415. POFV thermal vias under U415/U419/U420/U421/U422 (NOTE: U421 EP = -5V5_AUDIO_PRE, NOT GND!)."
+	(text "DESIGN NOTES (RA8HW-91, REV 1.0):\n1. U418 Power:TPS629210DRLR (SLVSGE0B Table 6-1) +5.436V & U419 TPS63700 -5.495V -> LT3045/LT3094/LT3042.\n2. R532/R533: ROHM PMR10EZPJ000 (<=0.5mR, 31.6A) staged bring-up jumpers (+/-5V0_AUDIO_RAW -> +/-5V0_AUDIO).\n3. U424 PCA9306DCUR: C514=100pF C0G (tau=20us); ES9039Q2M (0x48) + OPA1612 I/V LPF (+1.65V CM, fc=82.2kHz).\n4. GND PARTITION & POFV: Isolate Quiet Analog Audio GND (U415/U416/U417/LDOs) from U418/U419 switch loops;\n   star-join at U415. POFV thermal vias under U415/U419/U420/U421/U422 (NOTE: U421 EP = -5V5_AUDIO_PRE, NOT GND!)."
 		(exclude_from_sim no)
 		(at 20.32 370.84 0)
 		(effects

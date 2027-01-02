@@ -1,5 +1,5 @@
 // ============================================================================
-// RA8 Dual-Domain E-Reader & Digital Audio Player (Rev 1.1)
+// RA8 Dual-Domain E-Reader & Digital Audio Player (Rev 1.0)
 // Chip-by-Chip Hardware Verification Manual — Typst Template
 // IEEE / MIT Press Engineering Reference Style (Typst 0.15+)
 // ============================================================================
@@ -142,7 +142,7 @@
 #let project-doc(
   title: "RA8 Dual-Domain E-Reader & Digital Audio Player",
   subtitle: "Chip-by-Chip Hardware Verification Manual",
-  rev: "Rev 1.1",
+  rev: "Rev 1.0",
   author: "bsikar <bsikar@tuta.io>",
   body,
 ) = {

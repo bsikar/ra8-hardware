@@ -7,7 +7,7 @@
 	(title_block
 		(title "USB-C Port B PD 3.1, Dual OTG & USB Crossbar")
 		(date "2026-12-18")
-		(rev "1.1")
+		(rev "1.0")
 		(company "ra8-hardware")
 	)
 	(lib_symbols

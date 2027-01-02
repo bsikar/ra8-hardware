@@ -7,7 +7,7 @@
 	(title_block
 		(title "Headphone Amps (IEM, Desktop 8xBUF634A & +/-12V LT8582)")
 		(date "2026-12-18")
-		(rev "1.1")
+		(rev "1.0")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
@@ -3081,7 +3081,7 @@
 		)
 		(uuid "71f28315-db97-5071-a46a-fed7ae30267d")
 	)
-	(text "DESIGN NOTES (RA8HW-92A, REV 1.1 — SHEET 1 OF 2; GUARD, JACKS & ADC ON audio_hp_guard_jacks_adc.kicad_sch):\n1. LT8582 (+/-12.0V Hi-Z / +/-8.50V Lo-Z): L407/L408 upgraded to XGL4030-682MEC (Isat20%=3.8A, 3.0mm H); D400/D401 upgraded\n   to B340A (3A/40V SMA); R534/R535 = ROHM PMR10EZPJ000 (<=0.5mR) bring-up jumpers; SYNC1/2=GND.\n2. IEM STAGE (+6.0/+9.5dB): U439 gated by AUDIO_AUX_PG + R570=10k series R ahead of U425/U426.8 EN; R472/R489=470R (8.8mA).\n3. GND PARTITION & POFV: Isolate U437 LT8582 switch return loops from Quiet Analog Audio GND (U425-U436); star-tie at entry.\n   POFV resin-plugged/capped thermal vias under U437 (EP=GND) and U429-U436 BUF634AIDDAR (EP=-12V0_HP pour, NOT GND!)."
+	(text "DESIGN NOTES (RA8HW-92A, REV 1.0 — SHEET 1 OF 2; GUARD, JACKS & ADC ON audio_hp_guard_jacks_adc.kicad_sch):\n1. LT8582 (+/-12.0V Hi-Z / +/-8.50V Lo-Z): L407/L408 upgraded to XGL4030-682MEC (Isat20%=3.8A, 3.0mm H); D400/D401 upgraded\n   to B340A (3A/40V SMA); R534/R535 = ROHM PMR10EZPJ000 (<=0.5mR) bring-up jumpers; SYNC1/2=GND.\n2. IEM STAGE (+6.0/+9.5dB): U439 gated by AUDIO_AUX_PG + R570=10k series R ahead of U425/U426.8 EN; R472/R489=470R (8.8mA).\n3. GND PARTITION & POFV: Isolate U437 LT8582 switch return loops from Quiet Analog Audio GND (U425-U436); star-tie at entry.\n   POFV resin-plugged/capped thermal vias under U437 (EP=GND) and U429-U436 BUF634AIDDAR (EP=-12V0_HP pour, NOT GND!)."
 		(exclude_from_sim no)
 		(at 20.32 370.84 0)
 		(effects

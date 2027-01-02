@@ -11,7 +11,7 @@
 
 == Memory Hierarchy & Subsystem Architecture
 
-The RA8 Revision 1.1 compute core (`U1`, `R7KA8P1KFLCAC#UC0`) requires three distinct external memory tiers that cannot be satisfied by on-chip `1 MiB` MRAM and `2 MiB` SRAM alone:
+The RA8 Revision 1.0 compute core (`U1`, `R7KA8P1KFLCAC#UC0`) requires three distinct external memory tiers that cannot be satisfied by on-chip `1 MiB` MRAM and `2 MiB` SRAM alone:
 
 1. *High-Bandwidth Volatile Framebuffer & Working RAM (Sheet P06, `sdram.kicad_sch`):* A `512 Mbit` (`64 MiB`, `32M × 16`) `3.3 V` parallel SDRAM (`U100`, `IS42S16320F-6BLI`, `166 MHz CL3` silicon clocked up to `133 MHz` by the `RA8P1` external SDRAM controller) holds dual E-Ink `GLCDC` framebuffers, Ethos-U55 NPU inference tensors, and lossless FLAC/DSD decode ring buffers.
 2. *Non-Volatile XIP Code, Font & Waveform Store (Sheet P07, `nor_flash.kicad_sch`):* A `512 Mbit` (`64 MiB`) `3.0 V` Octal xSPI NOR flash (`U101`, `IS25LX512M-JHLE`, `133 MHz` SDR/DDR with `DQS` capture strobe and on-chip ECC) stores XIP firmware images, E-Ink `.wbf` temperature lookup tables, typography packs, and dictionaries while running natively on `+3V3_MCU` without level shifters.
@@ -289,7 +289,7 @@ Sheet P08 (`microsd.kicad_sch`) isolates the user-accessible `DM3AT-SF-PEJM5` so
 ) <fig-ch02-j100>
 
 #design_rationale(title: "Honest Hardware-Enclosure Tradeoff: Rev 1 Push-Push O-Ring Plug vs. Rev 2 Tray-Eject ECO (SD-003)", [
-  Because the Revision 1.1 PCB footprint is locked to *Hirose `DM3AT-SF-PEJM5`* — a *bare-card push-push spring-eject socket* requiring `~1.0 mm` of inward over-travel and offering *no* built-in SIM-pin eject lever — a card-carrying sliding SIM sled *cannot* physically actuate `J100`. Rather than forcing an incompatible sliding tray onto Rev 1, the V3.6b unibody enclosure (`mechanical/build_enclosure.py`) and schematic note `SD-003` document an honest two-revision plan:
+  Because the Revision 1.0 PCB footprint is locked to *Hirose `DM3AT-SF-PEJM5`* — a *bare-card push-push spring-eject socket* requiring `~1.0 mm` of inward over-travel and offering *no* built-in SIM-pin eject lever — a card-carrying sliding SIM sled *cannot* physically actuate `J100`. Rather than forcing an incompatible sliding tray onto Rev 1, the V3.6b unibody enclosure (`mechanical/build_enclosure.py`) and schematic note `SD-003` document an honest two-revision plan:
   - *Rev 1 Production Baseline (Waterproof Flush Plug + Outboard Eject Rocker):* The `+X` wall integrates a flush CNC `6061-T6` O-ring plug (`14_microsd_door`, `12.20 × 2.70 mm` sealing neck at `Y = +18.30 mm`, terminating at `X = 60.85 mm` — *`5.66 mm` clear of `J100`*!), sealed by a molded silicone perimeter O-ring (`27_microsd_oring` in groove `X = 61.32..61.90 mm`, *`18%` radial squeeze*). A miniature stainless SIM-pin eject rocker (`14b_microsd_eject_rocker`, `Y = +26.20 mm`, `X = 61.54..61.88 mm`) sits inside a *blind exterior pocket strictly outboard of the O-ring*, preserving zero water ingress path while popping the flush door cleanly for finger/nail push-push card insertion and removal.
   - *Rev 2 Hardware ECO (True Tray-Eject Socket):* Replace `J100` with a dedicated pin-eject tray socket (e.g., *Molex `505330` / `104168`* or *Hirose `KP15B`*, or push-pull *`DM3D-SF`* paired with an internal chassis rocker), adopt a full `15.2 × 11.2 mm` card-carrying sled, and re-verify `SD_CD_N` contact polarity (`N.O.` vs. `N.C.`) in firmware.
 ])

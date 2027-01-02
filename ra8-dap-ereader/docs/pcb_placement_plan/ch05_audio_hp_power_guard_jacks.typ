@@ -1,5 +1,5 @@
 // ============================================================================
-// RA8 Dual-Domain E-Reader & Digital Audio Player (Rev 1.1)
+// RA8 Dual-Domain E-Reader & Digital Audio Player (Rev 1.0)
 // Datasheet-Backed PCB Placement & Floorplan Guide
 // Chapter 5: Headphone Amplifiers, ±12 V Switcher, Guard Relays, ADC & Jacks (Zone 6)
 // ============================================================================
@@ -297,7 +297,7 @@ All six ultra-miniature DPDT gold-clad signal relays (`G6K-2F-Y DC3`, `10.0 × 6
   "LEGACY DATASHEET WARNING — DO NOT USE SJ3-35063AG.pdf FOR J401 OR J402",
   col-warn-fg, col-warn-bg, col-warn-bd,
   [
-    The repository file `datasheets/audio/SJ3-35063AG.pdf` is a legacy Rev 1.0 Same Sky *through-hole 3.5 mm 3-pole TRS* datasheet (`notes_audio_hp.json`). It matches *neither* live Rev 1.1 `J401` (`SJ-43516-SMT-TR` SMT 4-pole TRRS) *nor* `J402` (`NBA1-24-001` 4.4 mm thru-hole Pentaconn). Always use `extra_audio/SJ-43516-SMT-TR.pdf` for `J401` and live `Audio:NBA1-24-001.kicad_mod` + `ch10_guard_and_appendices.typ` for `J402`.
+    The repository file `datasheets/audio/SJ3-35063AG.pdf` is an unused archived Same Sky *through-hole 3.5 mm 3-pole TRS* datasheet (`notes_audio_hp.json`). It matches *neither* live Rev 1.0 `J401` (`SJ-43516-SMT-TR` SMT 4-pole TRRS) *nor* `J402` (`NBA1-24-001` 4.4 mm thru-hole Pentaconn). Always use `extra_audio/SJ-43516-SMT-TR.pdf` for `J401` and live `Audio:NBA1-24-001.kicad_mod` + `ch10_guard_and_appendices.typ` for `J402`.
   ],
 )
 

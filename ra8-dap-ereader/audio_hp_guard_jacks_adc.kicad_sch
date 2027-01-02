@@ -7,7 +7,7 @@
 	(title_block
 		(title "Headphone Relays, DC/OC/Therm Guard, Jacks & Audio ADC")
 		(date "2026-12-18")
-		(rev "1.1")
+		(rev "1.0")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
@@ -4451,7 +4451,7 @@
 		)
 		(uuid "c699a639-8493-5daa-ac15-f059e59334cf")
 	)
-	(text "DESIGN & CONFORMAL-COATING NOTES (RA8HW-92B, REV 1.1):\n1. CONFORMAL COATING KEEP-IN / KEEP-OUT (IPC-CC-830, P19-P22):\n   KEEP-OUT (MASK): J401/J402 interiors, MK400 port, TP400-TP461,\n   U405 RF antenna, U429-U437 TIM tops, K400-K405 relay bodies.\n   KEEP-IN (COAT): J401/J402 rear terminations, D409-D421 ESD,\n   U441/U442 DC guard, U437 +/-12V stage.\n2. WET-JACK SAFETY: J402.B uses D419(PESD18VF1BL)+R571(10k)+\n   D420(BAT54S)+U459(SN74LVC1G17); D409=PESD18VF1BL; K404/K405\n   on +3V3_MCU. FW: >=50ms debounce before Desktop +/-12V.\n3. DC GUARD & THERMAL: U441/U442=LM339BPWR, R493=4x22k, C480-483\n   =4.7uF (<5.3mV bias shift, +/-350mV HP trip). U452 TMP1075\n   ALERT<=75C opens DESK on sustained 1-leg short.\n4. BOM FIX: R537/R538 DK PN = 311-10.0KHRCT-ND (10k)."
+	(text "DESIGN & CONFORMAL-COATING NOTES (RA8HW-92B, REV 1.0):\n1. CONFORMAL COATING KEEP-IN / KEEP-OUT (IPC-CC-830, P19-P22):\n   KEEP-OUT (MASK): J401/J402 interiors, MK400 port, TP400-TP461,\n   U405 RF antenna, U429-U437 TIM tops, K400-K405 relay bodies.\n   KEEP-IN (COAT): J401/J402 rear terminations, D409-D421 ESD,\n   U441/U442 DC guard, U437 +/-12V stage.\n2. WET-JACK SAFETY: J402.B uses D419(PESD18VF1BL)+R571(10k)+\n   D420(BAT54S)+U459(SN74LVC1G17); D409=PESD18VF1BL; K404/K405\n   on +3V3_MCU. FW: >=50ms debounce before Desktop +/-12V.\n3. DC GUARD & THERMAL: U441/U442=LM339BPWR, R493=4x22k, C480-483\n   =4.7uF (<5.3mV bias shift, +/-350mV HP trip). U452 TMP1075\n   ALERT<=75C opens DESK on sustained 1-leg short.\n4. BOM FIX: R537/R538 DK PN = 311-10.0KHRCT-ND (10k)."
 		(exclude_from_sim no)
 		(at 469.9 302.26 0)
 		(effects

@@ -1,8 +1,8 @@
 // ============================================================================
-// RA8 Dual-Domain E-Reader & Digital Audio Player (Rev 1.1)
+// RA8 Dual-Domain E-Reader & Digital Audio Player (Rev 1.0)
 // Datasheet-Backed PCB Placement & Floorplan Guide — Master Build Driver
 // Compile: typst compile --root . docs/pcb_placement_plan/main.typ \
-//            docs/ereader_rev1_pcb_placement_guide.pdf
+//            docs/ra8-dap-ereader_rev1_pcb_placement_guide.pdf
 // ============================================================================
 
 #import "template.typ": (
@@ -13,7 +13,7 @@
 #show: project-doc.with(
   title: "RA8 Dual-Domain E-Reader & Digital Audio Player",
   subtitle: "Datasheet-Backed PCB Placement & Floorplan Guide",
-  rev: "Rev 1.1",
+  rev: "Rev 1.0",
   author: "bsikar <bsikar@tuta.io>",
 )
 
@@ -26,12 +26,12 @@
   #v(14pt)
 
   #text(size: 9.2pt, weight: "bold", fill: col-slate, tracking: 0.12em)[
-    DATASHEET-BACKED PCB PLACEMENT & FLOORPLAN GUIDE · REVISION 1.1
+    DATASHEET-BACKED PCB PLACEMENT & FLOORPLAN GUIDE · REVISION 1.0
   ]
   #v(8pt)
 
   #text(size: 23.0pt, weight: "bold", fill: col-navy)[
-    RA8 Rev 1.1 — Datasheet-Backed\
+    RA8 Rev 1.0 — Datasheet-Backed\
     PCB Placement & Floorplan Guide
   ]
   #v(8pt)
@@ -54,7 +54,7 @@
       set text(size: 9.3pt, fill: col-navy)
       [
         *Abstract.* This engineering monograph establishes the authoritative physical floorplan and
-        component placement specification for the RA8 Revision 1.1 Dual-Domain E-Reader and Balanced
+        component placement specification for the RA8 Revision 1.0 Dual-Domain E-Reader and Balanced
         Digital Audio Player (`ereader_rev1`). Anchored to the verified 23-sheet KiCad 10
         netlist (`1,330` components, `996` nets, `98` unique footprints, `0` ERC violations) and
         locked Enclosure V2.5 mechanical constraints (`47` datum-locked items), every subsystem
@@ -75,7 +75,7 @@
     columns: (28%, 72%),
     align: (left, left),
     [*Document Attribute*], [*Specification*],
-    [Platform Designation], [RA8 Hardware Revision 1.1 (`ereader_rev1`)],
+    [Platform Designation], [RA8 Hardware Revision 1.0 (`ra8-dap-ereader_rev1`)],
     [Board Outline & Stackup], [`112.0 × 154.0 × 1.60 mm` (`R2.0 mm` corners), 8-Layer `JLC08161H-3313` ENIG POFV],
     [Component Population], [`1,330 / 1,330` Placed (`F.Cu = 995`, `B.Cu = 335`, `173/173` TPs on `F.Cu`, `0` Overlaps, `0` THT/POFV Hits)],
     [Courtyard Utilization], [`13,961.4 mm²` Total (`80.9%` of `17,248.0 mm²`; `F.Cu = 72.15%`, `B.Cu = 8.80%`)],
@@ -92,7 +92,7 @@
   #grid(
     columns: (1fr, auto),
     align: (left, right),
-    text(size: 8.3pt, fill: col-muted)[RA8 Hardware Physical Placement Reference · Rev 1.1],
+    text(size: 8.3pt, fill: col-muted)[RA8 Hardware Physical Placement Reference · Rev 1.0],
     text(size: 8.3pt, fill: col-muted)[Typeset in New Computer Modern · IEEE Monograph Standard],
   )
 ]

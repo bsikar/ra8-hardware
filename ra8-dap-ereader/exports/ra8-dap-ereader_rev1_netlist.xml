@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <export version="E">
   <design>
-    <source>C:\Users\sikar\.gemini\antigravity\scratch\ra8-hardware\ra8-dap-ereader\ra8-dap-ereader_rev1.kicad_sch</source>
-    <date>2026-12-29T09:34:46</date>
+    <source>ra8-dap-ereader/ra8-dap-ereader_rev1.kicad_sch</source>
+    <date>2027-01-01T21:47:21</date>
     <tool>Eeschema 10.0.8</tool>
     <sheet number="1" name="/" tstamps="/">
       <title_block>
-        <title>RA8P1 E-Reader &amp; Digital Audio Player - Rev 1.1 Schematic Index</title>
+        <title>RA8P1 E-Reader &amp; Digital Audio Player - Rev 1.0 Schematic Index</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>ra8-dap-ereader_rev1.kicad_sch</source>
         <comment number="1" value=""/>
@@ -26,7 +26,7 @@
       <title_block>
         <title>RA8P1 internal core regulator</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>mcu_core_power.kicad_sch</source>
         <comment number="1" value=""/>
@@ -44,7 +44,7 @@
       <title_block>
         <title>RA8P1 I/O and analog supplies</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>mcu_supply_power.kicad_sch</source>
         <comment number="1" value=""/>
@@ -62,7 +62,7 @@
       <title_block>
         <title>RA8P1 clocks, reset and debug</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>mcu_clocks_debug.kicad_sch</source>
         <comment number="1" value=""/>
@@ -80,7 +80,7 @@
       <title_block>
         <title>RA8P1 IO allocation</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>mcu_interfaces.kicad_sch</source>
         <comment number="1" value=""/>
@@ -98,7 +98,7 @@
       <title_block>
         <title>RA8P1 Rev 1 - 64 MiB 16-bit SDRAM</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>sdram.kicad_sch</source>
         <comment number="1" value=""/>
@@ -116,7 +116,7 @@
       <title_block>
         <title>RA8P1 Rev 1 - Internal Storage (64 MiB NOR + 8/16 GB SD NAND)</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>nor_flash.kicad_sch</source>
         <comment number="1" value=""/>
@@ -134,7 +134,7 @@
       <title_block>
         <title>RA8P1 Rev 1 - microSD Storage</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>microsd.kicad_sch</source>
         <comment number="1" value=""/>
@@ -152,7 +152,7 @@
       <title_block>
         <title>USB-C PD 3.1, Wet-Port Inhibit &amp; USB 2.0 HS Hub</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>usb_c_pd_wetport.kicad_sch</source>
         <comment number="1" value=""/>
@@ -170,7 +170,7 @@
       <title_block>
         <title>2S Battery Charger, Protection &amp; Fuel Gauge</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>battery_charger_2s.kicad_sch</source>
         <comment number="1" value=""/>
@@ -188,7 +188,7 @@
       <title_block>
         <title>Main 3.3V, 1.8V &amp; 5V Power Rails</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>main_3v3_supply.kicad_sch</source>
         <comment number="1" value=""/>
@@ -206,7 +206,7 @@
       <title_block>
         <title>Power Button, Latch &amp; Rail Sequencing</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>power_button.kicad_sch</source>
         <comment number="1" value=""/>
@@ -224,7 +224,7 @@
       <title_block>
         <title>Direct-Drive EPD (ED060KHE + TPS651851)</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>display_epd.kicad_sch</source>
         <comment number="1" value=""/>
@@ -242,7 +242,7 @@
       <title_block>
         <title>Capacitive Touch (TT21100) &amp; Frontlight (2x TPS61165)</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>display_touch_frontlight.kicad_sch</source>
         <comment number="1" value=""/>
@@ -260,7 +260,7 @@
       <title_block>
         <title>Wi-Fi 6 / BLE 5.3 Radio (ESP32-C6-WROOM-1-N8)</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>radio_esp32.kicad_sch</source>
         <comment number="1" value=""/>
@@ -278,7 +278,7 @@
       <title_block>
         <title>Rear Camera: RPi Camera Module 3 (IMX708, 24 MHz) &amp; Flash</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>camera.kicad_sch</source>
         <comment number="1" value=""/>
@@ -296,7 +296,7 @@
       <title_block>
         <title>User Controls: 4 Page/Vol + Power + Photo</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>user_controls.kicad_sch</source>
         <comment number="1" value=""/>
@@ -314,7 +314,7 @@
       <title_block>
         <title>Sensors: LIS2DTW12, OPT4001 &amp; DRV5032</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>orientation_sensor.kicad_sch</source>
         <comment number="1" value=""/>
@@ -332,7 +332,7 @@
       <title_block>
         <title>Digital Audio Front-End (XU316, BT1058, MCLK, I2S Mux)</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>audio_digital.kicad_sch</source>
         <comment number="1" value=""/>
@@ -350,7 +350,7 @@
       <title_block>
         <title>ES9039Q2M DAC, OPA1612 I/V LPF &amp; Quiet +/-5V Rails</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>audio_dac_iv.kicad_sch</source>
         <comment number="1" value=""/>
@@ -368,7 +368,7 @@
       <title_block>
         <title>Headphone Amps (IEM, Desktop 8xBUF634A &amp; +/-12V LT8582)</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>audio_headphones.kicad_sch</source>
         <comment number="1" value=""/>
@@ -386,7 +386,7 @@
       <title_block>
         <title>Headphone Relays, DC/OC/Therm Guard, Jacks &amp; Audio ADC</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>audio_hp_guard_jacks_adc.kicad_sch</source>
         <comment number="1" value=""/>
@@ -404,7 +404,7 @@
       <title_block>
         <title>USB-C Port B PD 3.1, Dual OTG &amp; USB Crossbar</title>
         <company>ra8-hardware</company>
-        <rev>1.1</rev>
+        <rev>1.0</rev>
         <date>2026-12-18</date>
         <source>usb_c_port_b_crossbar.kicad_sch</source>
         <comment number="1" value=""/>

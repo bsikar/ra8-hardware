@@ -5,13 +5,13 @@
   "System Architecture, Power Tree & Verification Methodology",
   sheets: "Sheet 1 (ereader_rev1.kicad_sch) & 23-Sheet Hierarchical Topology (P01–P23)",
   summary: [
-    Authoritative system-level architecture, 5-rail primary power distribution tree, inter-sheet signal highways, 5-bus collision-free I2C fabric, and 6-pillar chip-by-chip verification methodology governing the RA8 Dual-Domain E-Reader and Balanced Digital Audio Player (`ereader_rev1`, Revision 1.1). Every active semiconductor, module, relay, oscillator, and interface connector across Sheets P01–P23 is traced from this overview into Chapters 1–10.
+    Authoritative system-level architecture, 5-rail primary power distribution tree, inter-sheet signal highways, 5-bus collision-free I2C fabric, and 6-pillar chip-by-chip verification methodology governing the RA8 Dual-Domain E-Reader and Balanced Digital Audio Player (`ra8-dap-ereader_rev1`, Revision 1.0). Every active semiconductor, module, relay, oscillator, and interface connector across Sheets P01–P23 is traced from this overview into Chapters 1–10.
   ],
 ) <ch00-overview>
 
 == Platform Overview & Dual-Domain Partitioning
 
-The RA8 Revision 1.1 hardware platform integrates two orthogonal embedded engineering domains inside a `112.0 × 154.0 mm` 8-layer (`JLC08161H-3313`, `1.60 mm` ENIG POFV) printed circuit board housed in a CNC `6061-T6` unibody chassis:
+The RA8 Revision 1.0 hardware platform integrates two orthogonal embedded engineering domains inside a `112.0 × 154.0 mm` 8-layer (`JLC08161H-3313`, `1.60 mm` ENIG POFV) printed circuit board housed in a CNC `6061-T6` unibody chassis:
 
 1. *Ultra-Low-Power Electrophoretic E-Reader & Compute Core:* Driven by a `1 GHz` Renesas `RA8P1` (`R7KA8P1KFLCAC#UC0`, Cortex-M85 + `250 MHz` Cortex-M33 + Ethos-U55 NPU in `289-LFBGA`) paired with `64 MiB` 16-bit parallel SDRAM (`IS42S16320F-6BLI`), `64 MiB` Octal-DDR NOR flash (`IS25LX512M-JHLE`), removable 4-bit `SDHI1` microSD storage, direct-drive 8-bit parallel `6.0"` Carta 1300 E-Ink (`ED060KHE` + `TPS651851` HV PMIC), capacitive touch (`TT21100`), dual-CCT frontlight (`2× TPS61165`), `Wi-Fi 6 / BLE` (`ESP32-C6-WROOM-1`), rear `12 MP` AF CSI-2 camera (`RPi Camera Module 3 / IMX708`), and tactile/environmental sensors (`LIS2DTW12`, `OPT4001`, `DRV5032`).
 2. *Galvanically Partitioned Balanced DAP & USB-C DAC/Amp:* Centered on an `XMOS XU316-1024-QF60B` (`PCM768` / `DSD512`) and `Feasycom FSC-BT1058` lossless Bluetooth sink feeding an `ES9039Q2M` HyperStream IV DAC clocked by dual ultra-low-phase-noise `45.1584 / 49.152 MHz` oscillators, followed by `OPA1612` differential I/V + MFB LPF stages, a `< 1.0 µVrms` `±5.0 V` portable IEM amplifier (`2× OPA1622`), and a `±8.5 V / ±12.0 V` composite balanced desktop amplifier (`2× OPA1656 + 8× BUF634AIDDAR`) guarded by hardware DC-offset (`LM339BPWR`), over-current, thermal, wet-jack (`U459`), and mechanical relay interlocks (`6× Omron G6K-2F-Y`).
@@ -44,7 +44,7 @@ The RA8 Revision 1.1 hardware platform integrates two orthogonal embedded engine
 
 #figure(
   kind: image,
-  caption: [Top-level RA8 Revision 1.1 dual-domain system architecture across all 23 hierarchical schematic sheets (P01–P23), showing strict digital, power, RF/optical, and analog audio partitioning.],
+  caption: [Top-level RA8 Revision 1.0 dual-domain system architecture across all 23 hierarchical schematic sheets (P01–P23), showing strict digital, power, RF/optical, and analog audio partitioning.],
   block(
     width: 100%,
     fill: col-bg,
@@ -98,7 +98,7 @@ The RA8 Revision 1.1 hardware platform integrates two orthogonal embedded engine
 
 == Complete 23-Sheet Schematic & Manual Chapter Map
 
-Following the Rev 1.1 schematic overhaul—which splits the dense headphone amplifier and protection sheet into two uncluttered A2 sheets (`audio_headphones.kicad_sch` on P21 and `audio_hp_guard_jacks_adc.kicad_sch` on P22) and assigns USB-C Port B & Crossbar to P23—the complete platform spans `23` hierarchical KiCad 10 sheets (`1,302` XML netlist components, `1,122` canonical BOM rows, `0` `?` unannotated references, `180` `in_bom=no` exclusions including `171` dedicated `TP*` test pads, and `25` custom / `98` unique footprints). @tab-ch0-sheet-map indexes every sheet to its primary active silicon, key global nets, and dedicated verification chapter in this manual.
+The Rev 1.0 schematic splits the headphone amplifier and protection stages into two uncluttered A2 sheets (`audio_headphones.kicad_sch` on P21 and `audio_hp_guard_jacks_adc.kicad_sch` on P22) and assigns USB-C Port B & Crossbar to P23, spanning `23` hierarchical KiCad 10 sheets (`1,302` XML netlist components, `1,122` canonical BOM rows, `0` `?` unannotated references, `180` `in_bom=no` exclusions including `171` dedicated `TP*` test pads, and `25` custom / `98` unique footprints). @tab-ch0-sheet-map indexes every sheet to its primary active silicon, key global nets, and dedicated verification chapter in this manual.
 
 #eng_table(
   columns: (0.36fr, 1.55fr, 1.65fr, 1.45fr, 0.50fr),
@@ -202,7 +202,7 @@ A strict *voltage-rating invariant* is enforced across the entire tree: `VSYS` (
   align: (left, right, left, left, right, left, left),
   text-size: 7.4pt,
   inset: (x: 4.0pt, y: 3.3pt),
-  caption: [Master 17-rail Revision 1.1 power distribution, enable sequencing, and staged bring-up matrix.],
+  caption: [Master 17-rail Revision 1.0 power distribution, enable sequencing, and staged bring-up matrix.],
   [*Rail*], [*Nominal*], [*Source*], [*Regulator / Switch*], [*Peak*], [*Enable / Gate*], [*Consumers & Bring-Up Isolation*],
   [`VSYS`], [`7.4 V` (`6.0–8.8`)], [`VBUS` / `2S`], [`BQ25798RQMR` NVDC], [`4.50 A`], [Always-On], [All `>= 17 V` bucks, `TPS7A1633`, `TPS61165`, `LT8582` (`R299` `0 Ω`)],
   [`+3V3_AON`], [`3.30 V`], [`VSYS`], [`TPS7A1633DGNR` (`60 V` LDO)], [`0.01 A`], [Always-On], [`RA8P1 VBATT`, `LM66100`, `LTC2954-1`, `TPS3700`, `TPS25751`],
@@ -261,7 +261,7 @@ All control telemetry uses five strictly single-master I2C buses with zero 7-bit
 To guarantee zero silent omissions between schematic capture, official vendor silicon specifications, and 8-layer PCB fabrication, Chapters 1–10 evaluate *every active chip, RF/camera module, mechanical relay, crystal/oscillator, and critical connector* through a uniform six-pillar engineering protocol:
 
 1. *Pillar 1 — Pin-for-Pin Netlist Provenance (`#chip_signal_flow`):* Every functional pin is traced directly from the live `kicad-cli` XML netlist and `.kicad_sch` files to its exact upstream source (`Ref.Pin`, Sheet) and downstream consumer (`Ref.Pin`, Sheet), explicitly tagging voltage domains and `I_off` isolation boundaries.
-2. *Pillar 2 — Live Schematic vs. Vendor Datasheet Comparison (`#chip_figure_pair`):* Each chip pairs a `240 DPI` cropped render of its live Rev 1.1 schematic block alongside the corresponding official vendor datasheet pinout, typical application circuit, or land pattern—flagging any gated/unavailable vendor PDF transparently as `TBD`.
+2. *Pillar 2 — Live Schematic vs. Vendor Datasheet Comparison (`#chip_figure_pair`):* Each chip pairs a `240 DPI` cropped render of its live Rev 1.0 schematic block alongside the corresponding official vendor datasheet pinout, typical application circuit, or land pattern—flagging any gated/unavailable vendor PDF transparently as `TBD`.
 3. *Pillar 3 — First-Principles Mathematical Proof (`#math_proof_box`):* Every regulator feedback divider, inductor ripple/saturation ratio ($I_"sat" > 1.3 times I_"pk"$), MLCC DC-bias derating, crystal load capacitance & negative-resistance margin ($S >= 5 times$), I2C rise time ($t_r = 0.8473 R_p C_"bus" <= 300 " ns"$), filter pole/phase margin, and worst-case junction temperature ($T_j = T_"amb" + P_d R_(theta,J A)$) is derived explicitly.
 4. *Pillar 4 — Automated ERC, Visual Excellence & SPICE Cross-Check:* Cross-referenced against zero-error `kicad-cli sch erc --severity-all`, the automated `audit_schematic_excellence.py` suite (zero annotation mismatches, zero orphan junctions, proper power/GND orientation, zero label collisions), and Ngspice transient/AC verification benches (`sim/out/results.json`).
 5. *Pillar 5 — Bench Testability & Staged Bring-Up (`#testability_footprint_box`):* Confirms accessible non-BOM test pads (`TP*`), adjacent `GND` probe points, `0 Ω` staged isolation jumpers (`R299`, `R284`, `R285` on `+1V8_SYS`, `R286` on `+5V0_PERIPH`, `R530`, `R532–R535`), and programming/debug interfaces (`J1` SWD, `J303` ESP32-C6 UART, `TP400–TP403, TP407–TP409` XU316 `1.8 V` JTAG — note `TP405`/`TP406` are P22 Audio ADC pads).
@@ -276,26 +276,26 @@ To guarantee zero silent omissions between schematic capture, official vendor si
   [#verdict_badge("PASS")], [Fully Verified — Production Ready], [Pinout, math margins, ERC/SPICE, testability, and `.kicad_mod` DFM all pass with zero open defects.],
   [#verdict_badge("PASS (PROVISIONAL)")], [Verified Pending Sample Receipt], [Circuit & margins verified, with minor passive tuning deferred to physical module arrival (e.g., `ED060KHE` frontlight $I_f$ resistor).],
   [#verdict_badge("WARN / MINOR")], [Minor Advisory or Watch Item], [Electrically functional with tight margin or bench-bring-up caveat; documented mitigation required during bring-up.],
-  [#verdict_badge("FAIL / CRITICAL")], [Blocking Hardware Defect], [Must be resolved and re-verified before Gerber/BOM release (zero `FAIL` badges permitted in final Rev 1.1 sign-off).],
+  [#verdict_badge("FAIL / CRITICAL")], [Blocking Hardware Defect], [Must be resolved and re-verified before Gerber/BOM release (zero `FAIL` badges permitted in final Rev 1.0 sign-off).],
 ) <tab-ch0-verdicts>
 
 #pagebreak()
-== Revision 1.1 Live Verification Telemetry Snapshot
+== Revision 1.0 Live Verification Telemetry Snapshot
 
-Every metric in this manual is synchronized against the final converged Wave 5 KiCad 10 database (`ereader_rev1`, Rev 1.1):
+Every metric in this manual is synchronized against the final converged Wave 5 KiCad 10 database (`ra8-dap-ereader_rev1`, Rev 1.0):
 
 #eng_table(
   columns: (1.50fr, 1.35fr, 2.35fr),
   align: (left, left, left),
   text-size: 7.5pt,
   inset: (x: 4.0pt, y: 3.1pt),
-  caption: [Revision 1.1 converged schematic, BOM, footprint, automated-check, and SPICE telemetry baseline.],
-  [*Verification Metric*], [*Converged Rev 1.1 Value*], [*Scope & Key Hardened Parts*],
+  caption: [Revision 1.0 converged schematic, BOM, footprint, automated-check, and SPICE telemetry baseline.],
+  [*Verification Metric*], [*Converged Rev 1.0 Value*], [*Scope & Key Hardened Parts*],
   [Schematic & Netlist Inventory], [`23` sheets · `1,330` netlist comps], [`1,147` canonical BOM rows (`0` `?` refs, `0` DNP), `183` `in_bom=no` (`173` `TP*` + `4` `MH` + `6` DNP)],
   [Automated Quality & SPICE Gates], [`0` ERC · `0/391` audit · `7/7` · `14/14`], [`0` ERC errors/warnings, `0/391` excellence defects, `7/7` Python check scripts `PASS`, `14/14` Ngspice sims `PASS`],
   [Footprint Library & Parity], [`25` custom / `98` unique FPs], [`1,330/1,330` exact symbol-to-footprint pin-pad parity (`JLC08161H-3313` 8-layer DFM verified)],
-  [Key Rev 1.1 Silicon & Passive ECOs], [Zero open `CRIT`/`MAJ` items], [`2× TMUXHS221FRSWR`, `LM339BPWR`, `8× BUF634AIDDAR`, `U459`, `XGL4030-682MEC`, `B340A-13-F`, `R274=32.4 kΩ`, `FB200=BLM18SG121TN1D`, `R163` `OM_0_DQS` `10 kΩ` PD, `D421`/`R572–573`/`C521–522`/`TP460–461` `JACK35/44_MOIST_ADC`, `C523–C542` bypasses],
-) <tab-ch0-rev11-telemetry>
+  [Key Rev 1.0 Hardened Silicon & Passives], [Zero open `CRIT`/`MAJ` items], [`2× TMUXHS221FRSWR`, `LM339BPWR`, `8× BUF634AIDDAR`, `U459`, `XGL4030-682MEC`, `B340A-13-F`, `R274=32.4 kΩ`, `FB200=BLM18SG121TN1D`, `R163` `OM_0_DQS` `10 kΩ` PD, `D421`/`R572–573`/`C521–522`/`TP460–461` `JACK35/44_MOIST_ADC`, `C523–C542` bypasses],
+) <tab-ch0-rev10-telemetry>
 
 #design_rationale(title: "Master 6-Part DNP Placement Guide & Passive Aux-Jack Moisture Sensing (Wave 5)")[
   *Master 6-Part DNP Placement Guide (P01 Root Sheet):* All six intentional Do-Not-Populate components carry `(dnp yes)` and `(in_bom no)` so they never pollute PCBA pick-and-place BOMs:

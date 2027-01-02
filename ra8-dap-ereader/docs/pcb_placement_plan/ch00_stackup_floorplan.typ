@@ -5,7 +5,7 @@
   "8-Layer Stackup, Mechanical Envelope & Master Floorplan",
   sheets: "All 23 Schematic Sheets (P01–P23) · PCB Zones Z0–Z6",
   summary: [
-    System-wide physical foundation for the RA8 Revision 1.1 (`ereader_rev1`) printed circuit board:
+    System-wide physical foundation for the RA8 Revision 1.0 (`ra8-dap-ereader_rev1`) printed circuit board:
     the JLCPCB `JLC08161H-3313` 8-layer ENIG POFV stackup, KiCad/STEP/Enclosure V2.5 coordinate
     transformations, locked mechanical envelope (`47` datum items), master 6-zone floorplan across
     all `1,330` components (`F.Cu = 995`, `B.Cu = 335`, `0` overlaps, `0` cross-side THT/NPTH/via
@@ -18,7 +18,7 @@
 
 == JLCPCB `JLC08161H-3313` 8-Layer ENIG POFV Stackup
 
-The RA8 Revision 1.1 PCB is engineered on JLCPCB's impedance-controlled `JLC08161H-3313` 8-layer
+The RA8 Revision 1.0 PCB is engineered on JLCPCB's impedance-controlled `JLC08161H-3313` 8-layer
 symmetric FR-4 build (`112.0 × 154.0 mm`, `2.0 mm` corner radius, `1.60 mm` nominal thickness,
 electroless nickel immersion gold (`ENIG`) surface finish, and epoxy-filled plated-over
 via-in-pad (`POFV`)). Three uninterrupted internal ground reference planes (`In1.Cu`, `In3.Cu`,
@@ -136,7 +136,7 @@ overlaps, zero cross-side THT/NPTH/via pad hits, and zero cross-side POFV therma
 
 #chip_figure_single(
   "assets/diagrams/floorplan_master_overview.png",
-  [Master RA8 Revision 1.1 V2.1 dual-sided PCB floorplan (`F.Cu` rear/battery/showcase side with `995` components and `B.Cu` display side with `335` low-profile components), showing all six functional zones (`Z1`–`Z6`), V3.6 battery bay envelope (`86.0×52.0 mm`, KiCad `Y ∈ [55, 107]`, `4.22 mm` net Z-clearance), both all-8-layer RF antenna keepout rectangles, zero courtyard overlaps, and zero cross-side THT/POFV hits.],
+  [Master RA8 Revision 1.0 V2.1 dual-sided PCB floorplan (`F.Cu` rear/battery/showcase side with `995` components and `B.Cu` display side with `335` low-profile components), showing all six functional zones (`Z1`–`Z6`), V3.6 battery bay envelope (`86.0×52.0 mm`, KiCad `Y ∈ [55, 107]`, `4.22 mm` net Z-clearance), both all-8-layer RF antenna keepout rectangles, zero courtyard overlaps, and zero cross-side THT/POFV hits.],
   tag: "MASTER FLOORPLAN OVERVIEW · F.Cu (995 PARTS) & B.Cu (335 PARTS)",
   max_height: 4.35in,
 ) <fig-ch0-master-floorplan>
@@ -181,7 +181,7 @@ is enforced across three hard geometric tiers defined in `mechanical_constraints
   title: "CRITICAL ASSEMBLY & ROUTING HAZARD — 14 NON-GND EXPOSED PADS / ISOLATED RETURNS",
   kind: "fail",
 )[
-  Fourteen active ICs on RA8 Revision 1.1 have exposed thermal pads (or isolated battery-pack return
+  Fourteen active ICs on RA8 Revision 1.0 have exposed thermal pads (or isolated battery-pack return
   pins) that are *NOT* at system `GND` potential. Connecting any of these pads or thermal via arrays
   to the `In1.Cu`/`In3.Cu`/`In5.Cu` unified `GND` planes — or using an electrically conductive TIM
   pad against the `Al 6061` chassis — will create a direct dead short across `-16 V`, `-5.5 V`,

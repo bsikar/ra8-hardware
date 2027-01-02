@@ -5,7 +5,7 @@
   "2S LiPo Protection, Charger, Main Rails & UVLO",
   sheets: "P10–P12 (battery_charger_2s.kicad_sch, main_3v3_supply.kicad_sch, power_button.kicad_sch)",
   summary: [
-    Complete chip-by-chip verification of the RA8 Revision 1.1 two-series (`2S1P`) LiPo battery front end, multi-layer hardware safety protection, ModelGauge m5 EZ fuel gauge, `1.5 MHz` NVDC buck-boost charger, five-rail primary distribution tree (`VSYS`, `+3V3_AON`, `+3V3_SYS`, `+1V8_SYS`, `+5V0_PERIPH`), reverse-current-blocking hold-up domain (`+3V3_AON_HOLD`), precision `2S` `VSYS` under-voltage lockout (`6.560 V / 6.470 V`), and `6.48 s` pushbutton sequencer. Every active IC, power FET, fuse, Schottky barrier, ferrite bead, and staged bring-up jumper is verified against the live KiCad 10 XML netlist, canonical BOM, official vendor datasheets, and closed-loop Ngspice transient benches (`100% PASS`).
+    Complete chip-by-chip verification of the RA8 Revision 1.0 two-series (`2S1P`) LiPo battery front end, multi-layer hardware safety protection, ModelGauge m5 EZ fuel gauge, `1.5 MHz` NVDC buck-boost charger, five-rail primary distribution tree (`VSYS`, `+3V3_AON`, `+3V3_SYS`, `+1V8_SYS`, `+5V0_PERIPH`), reverse-current-blocking hold-up domain (`+3V3_AON_HOLD`), precision `2S` `VSYS` under-voltage lockout (`6.560 V / 6.470 V`), and `6.48 s` pushbutton sequencer. Every active IC, power FET, fuse, Schottky barrier, ferrite bead, and staged bring-up jumper is verified against the live KiCad 10 XML netlist, canonical BOM, official vendor datasheets, and closed-loop Ngspice transient benches (`100% PASS`).
   ],
 ) <ch04-battery-power>
 

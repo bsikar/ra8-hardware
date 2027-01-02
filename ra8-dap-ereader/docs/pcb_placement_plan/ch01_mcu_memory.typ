@@ -120,7 +120,7 @@
   "Zone 3 — Host MCU, Core Buck, High-Speed Memory & microSD Storage",
   sheets: "P02–P08 (MCU Core, Supply, Clocks/Debug, Interfaces, SDRAM, Octal NOR, microSD) · Zones Z3_MCU_MEM & Z2_LEFT_IO",
   summary: [
-    Datasheet-backed PCB placement, land-pattern hygiene, mandatory `B.Cu` POFV backside `VCL0..11` decoupling, and high-speed bus topology for the RA8 Revision 1.1 digital compute core (`U1` `RA8P1` 289-BGA, `L1`/`C9`/`C42`, `Y1`/`Y2`, `U2`, `U23`, `J1`, `U100` `IS42S16320F-6BLI` SDRAM + `R43`, `U101` `IS25LX512M-JHLE` Octal NOR + `R139`/`R163`) and the West-edge microSD powered-off isolation chain (`J100`, `U102–U107`, `D100–D106`). All coordinates and clearances are taken verbatim from `placement_spec.json` (`1,330/1,330` placed, `0` overlaps) on the `112.0 × 154.0 × 1.6 mm` JLCPCB `JLC08161H-3313` 8-layer ENIG POFV stackup.
+    Datasheet-backed PCB placement, land-pattern hygiene, mandatory `B.Cu` POFV backside `VCL0..11` decoupling, and high-speed bus topology for the RA8 Revision 1.0 digital compute core (`U1` `RA8P1` 289-BGA, `L1`/`C9`/`C42`, `Y1`/`Y2`, `U2`, `U23`, `J1`, `U100` `IS42S16320F-6BLI` SDRAM + `R43`, `U101` `IS25LX512M-JHLE` Octal NOR + `R139`/`R163`) and the West-edge microSD powered-off isolation chain (`J100`, `U102–U107`, `D100–D106`). All coordinates and clearances are taken verbatim from `placement_spec.json` (`1,330/1,330` placed, `0` overlaps) on the `112.0 × 154.0 × 1.6 mm` JLCPCB `JLC08161H-3313` 8-layer ENIG POFV stackup.
   ],
 ) <ch01-mcu-mem>
 
@@ -188,7 +188,7 @@ Zone 3 (`Z3_MCU_MEM`) contains `125` components (`67` on `F.Cu`, `58` on `B.Cu`)
   kind: "info",
   title: "BOM Reconciliation & Local Datasheet Disclosure",
   [
-    In strict compliance with RA8 Rev 1.1 BOM locks (`docs/chip_verification_manual/ch02_memory_storage.typ`), `U100` is ISSI `IS42S16320F-6BLI` (64 MiB 54-TFBGA SDRAM, not `W9825G6KH`) and `U101` is ISSI `IS25LX512M-JHLE` (64 MiB 24-TFBGA 3.0 V Octal NOR, directly backed by local PDF `25LX-25WX512M.pdf` Rev.0C). Vendor PDFs for `U100` (ISSI anti-bot interstitial), `Y1` (`XRCGB24M000F3M19R0`, Murata WAF), `J1` (`20021221-00010C4LF`), `U23` (`LT3042IMSE#PBF`), and `J100` (`DM3AT-SF-PEJM5`) were unavailable locally; all placement specifications for those five parts are transparently cross-referenced from the verified RA8 Chip Verification Manual (`ch01_mcu.typ`, `ch02_memory_storage.typ`) and Renesas `R01DS0439EJ0140` with zero fabricated page citations.
+    In strict compliance with RA8 Rev 1.0 BOM locks (`docs/chip_verification_manual/ch02_memory_storage.typ`), `U100` is ISSI `IS42S16320F-6BLI` (64 MiB 54-TFBGA SDRAM, not `W9825G6KH`) and `U101` is ISSI `IS25LX512M-JHLE` (64 MiB 24-TFBGA 3.0 V Octal NOR, directly backed by local PDF `25LX-25WX512M.pdf` Rev.0C). Vendor PDFs for `U100` (ISSI anti-bot interstitial), `Y1` (`XRCGB24M000F3M19R0`, Murata WAF), `J1` (`20021221-00010C4LF`), `U23` (`LT3042IMSE#PBF`), and `J100` (`DM3AT-SF-PEJM5`) were unavailable locally; all placement specifications for those five parts are transparently cross-referenced from the verified RA8 Chip Verification Manual (`ch01_mcu.typ`, `ch02_memory_storage.typ`) and Renesas `R01DS0439EJ0140` with zero fabricated page citations.
   ],
 )
 

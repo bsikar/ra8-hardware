@@ -7,7 +7,7 @@
 	(title_block
 		(title "Digital Audio Front-End (XU316, BT1058, MCLK, I2S Mux)")
 		(date "2026-12-18")
-		(rev "1.1")
+		(rev "1.0")
 		(company "ra8-hardware")
 	)
 	(lib_symbols
@@ -7596,7 +7596,7 @@
 		)
 		(uuid "03baef7f-f1c4-5a80-acc1-1ae05b4e2438")
 	)
-	(text "DESIGN NOTES (RA8HW-90, REV 1.1):\n1. U402 TPS62825: C520=560pF C0G across R401 (TI SLVSEF9I) + R568 PMR10\n   bring-up jumper (+0V9_XU316_RAW -> +0V9_XU316); DMQ0006A HotRod.\n2. U404 PCA9306DCUR: C404=100pF C0G (tau=20us); 0V-offset LOWs.\n3. BT Ioff: R409, U411(VCCB/OE), U412/U413(VCCB), R565 on BT_VBAT_IN.\n4. MCLK/Mux: R426 pulls SEL0/1 HIGH (11=MUTE) by default; R569=10k on Y402.1.\n5. GND PARTITION & POFV: Keep U400/U402/U405 in Digital Audio GND zone\n   (single-point bridge to Quiet Analog GND at U415). U400 EP: POFV vias.\n6. BT antenna keepout: 13.0 x 10.1 mm copper keepout at U405 edge."
+	(text "DESIGN NOTES (RA8HW-90, REV 1.0):\n1. U402 TPS62825: C520=560pF C0G across R401 (TI SLVSEF9I) + R568 PMR10\n   bring-up jumper (+0V9_XU316_RAW -> +0V9_XU316); DMQ0006A HotRod.\n2. U404 PCA9306DCUR: C404=100pF C0G (tau=20us); 0V-offset LOWs.\n3. BT Ioff: R409, U411(VCCB/OE), U412/U413(VCCB), R565 on BT_VBAT_IN.\n4. MCLK/Mux: R426 pulls SEL0/1 HIGH (11=MUTE) by default; R569=10k on Y402.1.\n5. GND PARTITION & POFV: Keep U400/U402/U405 in Digital Audio GND zone\n   (single-point bridge to Quiet Analog GND at U415). U400 EP: POFV vias.\n6. BT antenna keepout: 13.0 x 10.1 mm copper keepout at U405 edge."
 		(exclude_from_sim no)
 		(at 393.7 365.76 0)
 		(effects
