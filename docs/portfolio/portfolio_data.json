@@ -1,0 +1,1586 @@
+{
+  "generated_at": "2027-01-02 12:28",
+  "repo": "github.com/bsikar/ra8-hardware",
+  "author": "bsikar <bsikar@tuta.io>",
+  "purchasing_authorized": false,
+  "report_stage": "LIVE ENGINEERING DRAFT",
+  "summary": {
+    "platforms": 2,
+    "custom_pcbs": 3,
+    "ci_passed": 11,
+    "ci_total": 11,
+    "ci_all_passed": true,
+    "spice_passed": 19,
+    "spice_total": 19,
+    "step_passed": 24,
+    "step_total": 24,
+    "erc_total_errors": 0,
+    "erc_total_warnings": 0,
+    "total_schematic_sheets": 34
+  },
+  "ci_matrix": [
+    {
+      "project": "ra8-dap-ereader",
+      "check": "Power & thermal budget",
+      "script": "check_power_budget.py",
+      "passed": true,
+      "status": "PASS",
+      "duration_s": 0.06,
+      "summary": "ALL REV 1 POWER & THERMAL BUDGET CHECKS PASS"
+    },
+    {
+      "project": "ra8-dap-ereader",
+      "check": "RA8P1 289-BGA pinmux & I2C",
+      "script": "check_pinmux.py",
+      "passed": true,
+      "status": "PASS",
+      "duration_s": 0.06,
+      "summary": "PINMUX VALIDATION PASS: 289/289 balls verified (180 active + 19 spare ports + 90 dedicated), 26 unique..."
+    },
+    {
+      "project": "ra8-dap-ereader",
+      "check": "MCU core, ERC & BGA289 netlist",
+      "script": "check_mcu_core.py",
+      "passed": true,
+      "status": "PASS",
+      "duration_s": 0.19,
+      "summary": "PASS: MCU core, power, clocks, debug, & 289-BGA netlist verified."
+    },
+    {
+      "project": "ra8-dap-ereader",
+      "check": "Memory & storage (SDRAM/NOR/SD)",
+      "script": "check_memory.py",
+      "passed": true,
+      "status": "PASS",
+      "duration_s": 0.14,
+      "summary": "PASS: Memory & Storage (SDRAM, Octal NOR, microSD) verified."
+    },
+    {
+      "project": "ra8-dap-ereader",
+      "check": "Dual USB-C PD & 2S power sheets",
+      "script": "check_power.py",
+      "passed": true,
+      "status": "PASS",
+      "duration_s": 10.14,
+      "summary": "POWER CHECK PASSED (5 sheets, 417 unique non-power RefDes, 0 ERC errors, 0 lib_symbol_mismatch)"
+    },
+    {
+      "project": "ra8-dap-ereader",
+      "check": "Peripherals, EPD, touch & radio",
+      "script": "check_peripherals.py",
+      "passed": true,
+      "status": "PASS",
+      "duration_s": 10.85,
+      "summary": "PASS JSON audit: 5 sheets, 0 errors"
+    },
+    {
+      "project": "ra8-dap-ereader",
+      "check": "Audio DSP, DAC, amp & guard",
+      "script": "check_audio.py",
+      "passed": true,
+      "status": "PASS",
+      "duration_s": 3.2,
+      "summary": "PASS check_audio: 479 unique components verified across 4 A2 sheets, 0 ERC errors, all footprints reso..."
+    },
+    {
+      "project": "ra8-espresso-controller",
+      "check": "RA8D2 289-BGA pinmux (0 SDRAM)",
+      "script": "check_espresso_pinmux.py",
+      "passed": true,
+      "status": "PASS",
+      "duration_s": 0.07,
+      "summary": "PASS check_espresso_pinmux: pinmux.json (289 balls, 0 collisions, 0 SDRAM pins, all required signals l..."
+    },
+    {
+      "project": "ra8-espresso-controller",
+      "check": "Mains & SELV power budget",
+      "script": "check_espresso_power_budget.py",
+      "passed": true,
+      "status": "PASS",
+      "duration_s": 0.06,
+      "summary": "PASS check_espresso_power_budget: power_budget.json (mains <= 12 A, SELV <= 7.5 W @ 75C, standby < 0.5..."
+    },
+    {
+      "project": "ra8-espresso-controller",
+      "check": "IEC 60335-2-15 safety & BOM",
+      "script": "check_espresso_safety.py",
+      "passed": true,
+      "status": "PASS",
+      "duration_s": 0.07,
+      "summary": "PASS check_espresso_safety: 0 errors (>=8.0mm creepage, >=6.0mm clearance, >=2.0mm slot, 0 blank BOM, ..."
+    },
+    {
+      "project": "ra8-espresso-controller",
+      "check": "Composite board + 5/5 SPICE",
+      "script": "check_espresso_full_board.py",
+      "passed": true,
+      "status": "PASS",
+      "duration_s": 0.28,
+      "summary": "PASS check_espresso_full_board: 0 errors (specs locked, safety gate PASS, 5/5 ngspice benches PASS, 0 ..."
+    }
+  ],
+  "dap": {
+    "name": "ra8-dap-ereader",
+    "title": "Dual-Core RA8P1 16-Layer Portable DAP & E-Ink E-Reader",
+    "purchasing_authorized": false,
+    "hold_verified": true,
+    "board_mm": "112.0 × 154.0 × 1.6",
+    "stackup": "16-Layer JLCPCB JLC16161H-3313 (1.6028 mm, ENIG POFV, 0 blind/buried vias)",
+    "pinmux": {
+      "part_number": "R7KA8P1KFLCAC#UC0",
+      "package": "PLBG0289JA-A (P-LFBGA289-12x12-0.65)",
+      "total_balls": 289,
+      "port_balls": 199,
+      "dedicated_balls": 90,
+      "active_port_balls": 180,
+      "spare_port_balls": 19,
+      "i2c_bus_count": 4,
+      "purchasing_authorized": false
+    },
+    "erc": {
+      "present": true,
+      "sheets": 22,
+      "errors": 0,
+      "warnings": 0,
+      "date": "2027-01-02T10:21:29",
+      "status": "PASS"
+    },
+    "drc": {
+      "present": true,
+      "errors": 0,
+      "warnings": 441,
+      "unconnected": 0,
+      "parity_total": 0,
+      "real_parity": 0,
+      "shorts": 0,
+      "courtyards": 0,
+      "isolated_copper": 0,
+      "date": "2027-01-01T19:03:05",
+      "top_warnings": [
+        {
+          "type": "track_dangling",
+          "count": 199
+        },
+        {
+          "type": "via_dangling",
+          "count": 169
+        },
+        {
+          "type": "silk_over_copper",
+          "count": 60
+        },
+        {
+          "type": "silk_overlap",
+          "count": 9
+        },
+        {
+          "type": "copper_edge_clearance",
+          "count": 4
+        }
+      ],
+      "clean_zero_errors": true,
+      "status": "PASS (0 ERR / 441 WARN)"
+    },
+    "bom_csv": {
+      "present": true,
+      "row_count": 1162,
+      "total_qty": 1162,
+      "unique_mpns": 262
+    },
+    "mech_bom": {
+      "present": true,
+      "line_items": 33,
+      "total_parts": 57,
+      "categories": {
+        "Custom CNC-Machined Parts": 11,
+        "Custom Glass / Optical / Die-Cut / Molded Elastomer Parts": 8,
+        "Off-the-Shelf Mechanical Hardware": 14
+      }
+    },
+    "battery": {
+      "topology": "2S1P",
+      "capacity_mah": 3500.0,
+      "nominal_wh": 25.9,
+      "usable_wh": 20.72,
+      "max_discharge_a": 3.0
+    },
+    "power_modes": [
+      {
+        "name": "deep_sleep",
+        "source": "battery_2s",
+        "power_w": 0.012,
+        "min_runtime_h": 1000.0,
+        "est_runtime_h": 1755.9,
+        "notes": "Deep software standby (cover closed / idle sleep, RAM retained, wake on Power or Hall)"
+      },
+      {
+        "name": "eink_reading_fl_off",
+        "source": "battery_2s",
+        "power_w": 0.461,
+        "min_runtime_h": 35.0,
+        "est_runtime_h": 45.0,
+        "notes": "E-ink reading (frontlight off, Wi-Fi/audio off, 1 page refresh per 20 s avg)"
+      },
+      {
+        "name": "eink_reading_fl_50pct",
+        "source": "battery_2s",
+        "power_w": 0.811,
+        "min_runtime_h": 20.0,
+        "est_runtime_h": 25.6,
+        "notes": "E-ink reading with 50% indoor frontlight (~300 mW LED load)"
+      },
+      {
+        "name": "wifi_sync",
+        "source": "battery_2s",
+        "power_w": 1.116,
+        "min_runtime_h": 14.0,
+        "est_runtime_h": 18.6,
+        "notes": "Active ESP32-C6 Wi-Fi sync / library download + microSD write"
+      },
+      {
+        "name": "portable_iem_local_reading",
+        "source": "battery_2s",
+        "power_w": 1.079,
+        "min_runtime_h": 10.0,
+        "est_runtime_h": 19.2,
+        "notes": "Local microSD music playback on IEMs (OPA1622 ±5V) + e-ink reading (FL off)"
+      },
+      {
+        "name": "portable_iem_wifi_streaming",
+        "source": "battery_2s",
+        "power_w": 1.454,
+        "min_runtime_h": 8.0,
+        "est_runtime_h": 14.3,
+        "notes": "Own-server Wi-Fi streaming (ESP32-C6) + IEM playback (OPA1622 ±5V) + display idle"
+      },
+      {
+        "name": "portable_iem_bt_lossless",
+        "source": "battery_2s",
+        "power_w": 0.989,
+        "min_runtime_h": 10.0,
+        "est_runtime_h": 21.0,
+        "notes": "Bluetooth sink (FSC-BT1058 LDAC/aptX) + IEM playback (OPA1622 ±5V)"
+      },
+      {
+        "name": "desktop_balanced_32ohm_1p5w",
+        "source": "PD_15V_3A",
+        "power_w": null,
+        "min_runtime_h": null,
+        "est_runtime_h": null,
+        "notes": "±8.5 V rail, 1.5 W/ch @ 32 Ω balanced (12 dB crest factor)"
+      },
+      {
+        "name": "desktop_balanced_300ohm_400mw",
+        "source": "PD_15V_3A",
+        "power_w": null,
+        "min_runtime_h": null,
+        "est_runtime_h": null,
+        "notes": "±12.0 V rail, 0.4 W/ch @ 300 Ω balanced (12 dB crest factor)"
+      },
+      {
+        "name": "desktop_balanced_300ohm_500mw",
+        "source": "PD_15V_3A",
+        "power_w": null,
+        "min_runtime_h": null,
+        "est_runtime_h": null,
+        "notes": "±12.0 V rail, 0.5 W/ch @ 300 Ω balanced (12 dB crest factor)"
+      }
+    ],
+    "sim_total": 14,
+    "sim_passed": 14,
+    "sim_rows": [
+      {
+        "bench": "lc_power_filter_smoke",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "1.5 MHz atten -69.6 dB; settled 3.25 V"
+      },
+      {
+        "bench": "rc_inrush_smoke",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "VSYS 8.4 V; I_inrush_pk 0.84 A; V@900us 8.39 V"
+      },
+      {
+        "bench": "uvlo_divider_bias_audit",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "154k/10k trip 6.45 V (drift -22.5 mV vs -203 mV old)"
+      },
+      {
+        "bench": "wetport_ovp_and_sbu_detect",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "SBU dry 3.00 V / wet 0.54 V; VBUS inhibit 2.6 mV"
+      },
+      {
+        "bench": "handheld_thermal_rc_transient",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "R_thCA 4.8 K/W; Music SS 54.9 °C; Foldback 49.9 °C"
+      },
+      {
+        "bench": "mcu_reset_and_lt3042_startup",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "TPS389001 delay 11.0 ms; LT3042 1.799 V"
+      },
+      {
+        "bench": "microsd_power_cycle",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "I_pk 0.24 A; 250 mA drop 3.27 V; discharge 23.4 ms"
+      },
+      {
+        "bench": "power_button_and_2s_sequencing",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "UVLO 6.47 V; rev-pol crowbar 43.2 A"
+      },
+      {
+        "bench": "bq25798_and_s8252_2s_protection",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "S-8252 OCD/OV cut <0.2 mA; JEITA 0–45 °C active 1.5 A, cold/hot 0.0 A"
+      },
+      {
+        "bench": "epd_tps651851_hv_and_frontlight",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "VGH-VGL 42.2 V (<45 V); FL 1042 mW; 0 uA I2C off"
+      },
+      {
+        "bench": "dac_iv_lpf_and_hp_amp_dc_fault",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "LPF f_-3dB 83.6 kHz; DC trip 18.3 ms; BTL 1.49 W @ 32 Ω"
+      },
+      {
+        "bench": "dual_usbc_bbm_backfeed_reject",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "20 V swap VBUS_PROT 19.96 V; reverse backfeed <0.4 uA"
+      },
+      {
+        "bench": "dual_usbc_otg_reverse_block_and_ilim",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "5 V OTG 4.60 V; I_lim fault 1.28 A; 20 V rev block 66 uA"
+      },
+      {
+        "bench": "dual_usbc_simultaneous_20v_sink_5v_otg",
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "Port A 20 V sink + Port B 5 V/500 mA OTG (4.59 V); A OTG inhibited"
+      }
+    ],
+    "step_overall": "PASS",
+    "step_total": 15,
+    "step_passed": 15,
+    "step_rows": [
+      {
+        "file": "battery_armor_plate.step",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 3727.7,
+        "envelope_mm": "111.8 × 52.0 × 0.8",
+        "status": "PASS"
+      },
+      {
+        "file": "battery_kapton_foam_pad.step",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 3573.3,
+        "envelope_mm": "86.0 × 52.0 × 0.8",
+        "status": "PASS"
+      },
+      {
+        "file": "bezel_front.step",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 15213.3,
+        "envelope_mm": "126.0 × 142.3 × 5.9",
+        "status": "PASS"
+      },
+      {
+        "file": "button_caps.step",
+        "solids": 4,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 308.6,
+        "envelope_mm": "7.8 × 31.5 × 3.3",
+        "status": "PASS"
+      },
+      {
+        "file": "button_preload_gasket.step",
+        "solids": 2,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 78.5,
+        "envelope_mm": "4.9 × 33.4 × 4.6",
+        "status": "PASS"
+      },
+      {
+        "file": "chassis_rear_al6061.step",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 25925.1,
+        "envelope_mm": "126.0 × 142.3 × 19.2",
+        "status": "PASS"
+      },
+      {
+        "file": "ereader_enclosure_assembly.step",
+        "solids": 68,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 190220.3,
+        "envelope_mm": "127.4 × 168.8 × 23.4",
+        "status": "PASS"
+      },
+      {
+        "file": "front_optical_mask.step",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 3458.3,
+        "envelope_mm": "112.4 × 160.4 × 0.5",
+        "status": "PASS"
+      },
+      {
+        "file": "internal_cables_harnesses.step",
+        "solids": 8,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 376.8,
+        "envelope_mm": "66.0 × 119.2 × 18.8",
+        "status": "PASS"
+      },
+      {
+        "file": "mic_gasket.step",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 14.9,
+        "envelope_mm": "3.3 × 3.1 × 1.9",
+        "status": "PASS"
+      },
+      {
+        "file": "microsd_door.step",
+        "solids": 2,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 106.1,
+        "envelope_mm": "2.1 × 18.0 × 4.2",
+        "status": "PASS"
+      },
+      {
+        "file": "rear_pmma_window.step",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 28028.1,
+        "envelope_mm": "108.8 × 154.6 × 1.8",
+        "status": "PASS"
+      },
+      {
+        "file": "rf_antenna_window_pc.step",
+        "solids": 2,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 14744.0,
+        "envelope_mm": "126.0 × 30.2 × 23.0",
+        "status": "PASS"
+      },
+      {
+        "file": "upper_buf_spreader.step",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 227.3,
+        "envelope_mm": "34.3 × 15.4 × 1.2",
+        "status": "PASS"
+      },
+      {
+        "file": "waterproof_seals.step",
+        "solids": 9,
+        "invalid": 0,
+        "overlaps": 0,
+        "volume_mm3": 368.7,
+        "envelope_mm": "124.8 × 167.1 × 18.5",
+        "status": "PASS"
+      }
+    ],
+    "dfm_checks_total": 15,
+    "dfm_checks_passed": 15,
+    "dfm_checks": [
+      {
+        "name": "SW305 lower-right wall solid (mm)",
+        "value": 2.0,
+        "pass": true
+      },
+      {
+        "name": "Rear glass solid at old camera (+41,+42) (mm)",
+        "value": 1.85,
+        "pass": true
+      },
+      {
+        "name": "Rear glass solid at old flash (+25.5,+42) (mm)",
+        "value": 1.85,
+        "pass": true
+      },
+      {
+        "name": "Rear glass solid over U309 (+38.5,+62.5) (mm)",
+        "value": 1.85,
+        "pass": true
+      },
+      {
+        "name": "Rear glass thickness under battery bay (mm)",
+        "value": 1.35,
+        "pass": true
+      },
+      {
+        "name": "Zero Al floor behind U309 (+38.5,+62.5) (mm)",
+        "value": 0.0,
+        "pass": true
+      },
+      {
+        "name": "Zero Al floor behind U405 (-37.0,+56.2) (mm)",
+        "value": 0.0,
+        "pass": true
+      },
+      {
+        "name": "CNC USB-C upper rim web (mm)",
+        "value": 0.95,
+        "pass": true
+      },
+      {
+        "name": "CNC J401 upper PCB-edge web (mm)",
+        "value": 0.95,
+        "pass": true
+      },
+      {
+        "name": "CNC J401 circular collar web (mm)",
+        "value": 1.7,
+        "pass": true
+      },
+      {
+        "name": "U108 B.Cu 3D clearance to front bezel (mm)",
+        "value": 1.0171,
+        "pass": true
+      },
+      {
+        "name": "Bezel Al roof above U108 pocket (mm)",
+        "value": 1.06,
+        "pass": true
+      },
+      {
+        "name": "Rear glass flush Z_min (mm)",
+        "value": 0.05,
+        "pass": true
+      },
+      {
+        "name": "Chassis rear flush Z_min (mm)",
+        "value": -0.0,
+        "pass": true
+      },
+      {
+        "name": "RF crown solid count (20a + 20b)",
+        "value": 2.0,
+        "pass": true
+      }
+    ],
+    "cost": {
+      "onboard_non_rc_usd": 501.58,
+      "onboard_passives_usd": 91.96,
+      "onboard_total_usd": 593.54,
+      "offboard_active_usd": 128.99,
+      "offboard_snapshot_usd": 153.99,
+      "fab_mech_amortized_usd": 264.5,
+      "fab_mech_moq_usd": 495.0,
+      "unit_amortized_nocam_usd": 987.03,
+      "first_proto_cash_nocam_usd": 1217.53,
+      "snapshot_unique_mpns": 252,
+      "snapshot_placements": 1074,
+      "subsystems": [
+        {
+          "subsystem": "Precision Audio",
+          "unique_mpns": 37,
+          "qty": 84,
+          "ext_usd": 253.22
+        },
+        {
+          "subsystem": "MCU & Memory",
+          "unique_mpns": 13,
+          "qty": 34,
+          "ext_usd": 104.17
+        },
+        {
+          "subsystem": "Power & Battery",
+          "unique_mpns": 37,
+          "qty": 108,
+          "ext_usd": 91.76
+        },
+        {
+          "subsystem": "Display, Wireless & Peripherals",
+          "unique_mpns": 31,
+          "qty": 72,
+          "ext_usd": 52.43
+        }
+      ],
+      "top_drivers": [
+        {
+          "mpn": "BUF634AIDDAR",
+          "manufacturer": "Texas Instruments",
+          "qty": 8,
+          "unit_price_usd": 3.847,
+          "ext_price_usd": 30.78,
+          "subsystem": "Precision Audio",
+          "provenance": "verified_ti_live"
+        },
+        {
+          "mpn": "R7KA8P1KFLCAC#UC0",
+          "manufacturer": "Renesas Electronics",
+          "qty": 1,
+          "unit_price_usd": 29.47,
+          "ext_price_usd": 29.47,
+          "subsystem": "MCU & Memory",
+          "provenance": "verified_web_search_dk_mouser"
+        },
+        {
+          "mpn": "G6K-2F-Y DC3",
+          "manufacturer": "Omron",
+          "qty": 6,
+          "unit_price_usd": 4.66,
+          "ext_price_usd": 27.96,
+          "subsystem": "Precision Audio",
+          "provenance": "verified_web_search_dk_mouser"
+        },
+        {
+          "mpn": "IS25LX512M-JHLE",
+          "manufacturer": "ISSI",
+          "qty": 1,
+          "unit_price_usd": 20.66,
+          "ext_price_usd": 20.66,
+          "subsystem": "MCU & Memory",
+          "provenance": "verified_web_search_dk_mouser"
+        },
+        {
+          "mpn": "NBA1-24-001",
+          "manufacturer": "Nippon Dics",
+          "qty": 1,
+          "unit_price_usd": 19.0,
+          "ext_price_usd": 19.0,
+          "subsystem": "Precision Audio",
+          "provenance": "verified_web_search_dk_mouser"
+        },
+        {
+          "mpn": "ES9039Q2M",
+          "manufacturer": "ESS Technology",
+          "qty": 1,
+          "unit_price_usd": 18.7,
+          "ext_price_usd": 18.7,
+          "subsystem": "Precision Audio",
+          "provenance": "verified_web_search_dk_mouser"
+        },
+        {
+          "mpn": "LT3042IMSE#PBF",
+          "manufacturer": "Analog Devices",
+          "qty": 2,
+          "unit_price_usd": 9.04,
+          "ext_price_usd": 18.08,
+          "subsystem": "MCU & Memory",
+          "provenance": "verified_web_search_dk_mouser"
+        },
+        {
+          "mpn": "IS42S16320F-6BLI",
+          "manufacturer": "ISSI",
+          "qty": 1,
+          "unit_price_usd": 15.58,
+          "ext_price_usd": 15.58,
+          "subsystem": "MCU & Memory",
+          "provenance": "verified_web_search_dk_mouser"
+        },
+        {
+          "mpn": "FSC-BT1058",
+          "manufacturer": "Feasycom",
+          "qty": 1,
+          "unit_price_usd": 13.9,
+          "ext_price_usd": 13.9,
+          "subsystem": "Precision Audio",
+          "provenance": "architecture_audit"
+        },
+        {
+          "mpn": "OPA1622IDRCR",
+          "manufacturer": "Texas Instruments",
+          "qty": 2,
+          "unit_price_usd": 6.79,
+          "ext_price_usd": 13.58,
+          "subsystem": "Precision Audio",
+          "provenance": "verified_ti_live"
+        }
+      ],
+      "offboard_modules": [
+        {
+          "item": "Kobo Clara BW 6.0\" E Ink Carta 1300 Display + Touch + Dual-Temp Frontlight Assembly",
+          "mpn": "X-N365-NTX-EPD-0 (ED060KHE / IF200-010-2)",
+          "manufacturer": "E Ink / Netronix (via iFixit OEM partner)",
+          "qty": 1,
+          "unit_price_usd": 104.99,
+          "ext_price_usd": 104.99,
+          "supplier": "iFixit",
+          "url": "https://www.ifixit.com/products/kobo-clara-bw-n365-screen-assembly-genuine",
+          "provenance": "verified_vendor_web",
+          "status": "in_stock",
+          "notes": "Live verified $104.99 USD on ifixit.com (captcha=False). Laminated TT21100 touch + Cool/Warm frontlight."
+        },
+        {
+          "item": "2S1P 3500 mAh LiPo Battery Pack (7.4V nom, 25.9 Wh, 86x62x8.5 mm, JST XH 4-pin + 104JT NTC)",
+          "mpn": "Custom 2S1P-3500mAh-866285 (or 2x 1S 3500mAh matched pouch)",
+          "manufacturer": "LP / EEMB / Custom Pack",
+          "qty": 1,
+          "unit_price_usd": 24.0,
+          "ext_price_usd": 24.0,
+          "supplier": "Specialty LiPo vendor (custom 2S pack + JST-XH pigtail)",
+          "url": "",
+          "provenance": "estimate_fab_mech",
+          "status": "custom_sourcing",
+          "notes": "Sized per mechanical/pcb_mechanical_envelope.json (86x62x8.5 mm, 3500 mAh 2S1P). Includes JST-XH-4 mating plug + balance tap + cell-contact NTC harness."
+        }
+      ],
+      "risk_flags": [
+        {
+          "mpn": "BAT54JFILM",
+          "references": [
+            "D201",
+            "D201B",
+            "D202",
+            "D202B",
+            "D206",
+            "D206B",
+            "D210",
+            "D211",
+            "D212",
+            "D217A",
+            "D217B",
+            "D218A",
+            "D218B",
+            "D218C",
+            "D415",
+            "D416"
+          ],
+          "qty": 16,
+          "status": "backorder_flag_dk",
+          "notes": "Schottky 40V 300mA SOD-323; DK backorder flag — alternate BAT54WS-7-F or Mouser"
+        },
+        {
+          "mpn": "BAV99,215",
+          "references": [
+            "D302",
+            "D303"
+          ],
+          "qty": 2,
+          "status": "backorder_flag_dk",
+          "notes": "Dual switching diode SOT-23; DK backorder flag — alternate BAV99-7-F"
+        },
+        {
+          "mpn": "BAT54S-7-F",
+          "references": [
+            "D405",
+            "D406",
+            "D407",
+            "D408"
+          ],
+          "qty": 4,
+          "status": "backorder_flag_dk",
+          "notes": "Dual series Schottky SOT-23; DK backorder flag — alternate BAT54S,215"
+        },
+        {
+          "mpn": "NBA1-24-001",
+          "references": [
+            "J402"
+          ],
+          "qty": 1,
+          "status": "specialty_jdm_only",
+          "notes": "SOURCING NOTE: Nippon Dics Pentaconn 4.4mm balanced jack, JPY 2,750 (~$18-$20 USD) via Pentaconn shop / JDM audio distributors; NOT on DigiKey/Mouser"
+        },
+        {
+          "mpn": "XGL4020-471MEC",
+          "references": [
+            "L400"
+          ],
+          "qty": 1,
+          "status": "coilcraft_direct",
+          "notes": "Coilcraft 0.47uH 4x4mm molded inductor (dedicated Coilcraft_XGL4020_4.0x4.0mm footprint)"
+        },
+        {
+          "mpn": "XGL4020-222MEC",
+          "references": [
+            "L405"
+          ],
+          "qty": 1,
+          "status": "coilcraft_direct",
+          "notes": "Coilcraft 2.2uH 4x4mm molded inductor (dedicated Coilcraft_XGL4020_4.0x4.0mm footprint)"
+        },
+        {
+          "mpn": "XGL4020-682MEC",
+          "references": [
+            "L407",
+            "L408",
+            "L409"
+          ],
+          "qty": 3,
+          "status": "coilcraft_direct",
+          "notes": "Coilcraft 6.8uH 4x4mm molded inductor (LT8582; dedicated Coilcraft_XGL4020_4.0x4.0mm footprint)"
+        },
+        {
+          "mpn": "FSC-BT1058",
+          "references": [
+            "U405"
+          ],
+          "qty": 1,
+          "status": "direct_vendor_stock",
+          "notes": "Feasycom Qualcomm QCC5181 BT 5.3 / LE Audio module (architecture audit $13.90; BCD Atlantik EU ~GBP 17.95)"
+        }
+      ]
+    },
+    "renders": {
+      "hero_rear_showcase": "ra8-dap-ereader/mechanical/exports/renders/hero_rear_showcase.png",
+      "hero_front_34": "ra8-dap-ereader/mechanical/exports/renders/hero_front_34.png",
+      "enclosure_cutaway": "ra8-dap-ereader/mechanical/exports/renders/enclosure_cutaway.png",
+      "enclosure_exploded": "ra8-dap-ereader/mechanical/exports/renders/enclosure_exploded.png",
+      "bottom_ports": "ra8-dap-ereader/mechanical/exports/renders/bottom_ports.png",
+      "pcb_3d_iso_front": "ra8-dap-ereader/exports/pages/pcb_3d_iso_front.png",
+      "pcb_3d_bare_front": "ra8-dap-ereader/exports/pages/pcb_3d_bare_front_top.png",
+      "pcb_3d_back": "ra8-dap-ereader/exports/pages/pcb_3d_back_bottom.png",
+      "pcb_composite": "ra8-dap-ereader/exports/pages/pcb_all_signals_composite.png"
+    }
+  },
+  "espresso": {
+    "name": "ra8-espresso-controller",
+    "title": "Dual-Core RA8D2 Gaggia Classic E24 Two-Board Controller",
+    "purchasing_authorized": false,
+    "hold_verified": true,
+    "isolation": {
+      "standard": "IEC 60335-2-15 PD3 / FR-4 Material Group IIIa",
+      "min_creepage_mm": 8.0,
+      "min_clearance_mm": 6.0,
+      "min_milled_slot_mm": 2.0,
+      "isolation_test_kvac": 4.0,
+      "pcb_layers": 2,
+      "pcb_copper_oz": 2.0,
+      "single_reinforced_barrier": true
+    },
+    "pinmux": {
+      "part_number": "R7KA8D2KFLCAC",
+      "package": "289-LFBGA (12x12 mm, 0.65 mm pitch, PLBG0289JA-A)",
+      "total_balls": 289,
+      "port_balls": 199,
+      "dedicated_balls": 90,
+      "active_port_balls": 79,
+      "spare_port_balls": 120,
+      "i2c_bus_count": 1,
+      "purchasing_authorized": false
+    },
+    "hv_erc": {
+      "present": true,
+      "sheets": 6,
+      "errors": 0,
+      "warnings": 0,
+      "date": "2027-01-02T00:06:22",
+      "status": "PASS"
+    },
+    "hv_drc": {
+      "present": true,
+      "errors": 0,
+      "warnings": 159,
+      "unconnected": 0,
+      "parity_total": 0,
+      "real_parity": 0,
+      "shorts": 0,
+      "courtyards": 0,
+      "isolated_copper": 0,
+      "date": "2027-01-02T00:06:20",
+      "top_warnings": [
+        {
+          "type": "text_height",
+          "count": 92
+        },
+        {
+          "type": "silk_overlap",
+          "count": 42
+        },
+        {
+          "type": "silk_over_copper",
+          "count": 15
+        },
+        {
+          "type": "silk_edge_clearance",
+          "count": 10
+        }
+      ],
+      "clean_zero_errors": true,
+      "status": "PASS (0 ERR / 159 WARN)"
+    },
+    "ui_erc": {
+      "present": true,
+      "sheets": 6,
+      "errors": 0,
+      "warnings": 0,
+      "date": "2027-01-02T10:25:08",
+      "status": "PASS"
+    },
+    "ui_drc": {
+      "present": false,
+      "errors": -1,
+      "warnings": -1,
+      "unconnected": -1,
+      "parity_total": -1,
+      "real_parity": -1,
+      "shorts": -1,
+      "courtyards": -1,
+      "isolated_copper": -1,
+      "date": "",
+      "top_warnings": [],
+      "status": "PENDING"
+    },
+    "hv_bom": {
+      "present": true,
+      "row_count": 56,
+      "total_qty": 93,
+      "unique_mpns": 44
+    },
+    "ui_bom": {
+      "present": true,
+      "row_count": 53,
+      "total_qty": 111,
+      "unique_mpns": 45
+    },
+    "mech_bom": {
+      "present": true,
+      "line_items": 22,
+      "total_parts": 57,
+      "categories": {
+        "Assembly 1": 15,
+        "Assembly 2": 3,
+        "Assembly 3": 4
+      }
+    },
+    "forbidden_parts": [
+      {
+        "pattern": "MOC3023",
+        "reason": "400 V V_DRM insufficient for 120 VAC inductive pump commutation + snubber overshoot; use 600 V MOC3052M or MOC3063M"
+      },
+      {
+        "pattern": "MOC3021",
+        "reason": "400 V V_DRM insufficient for mains inductive load; use 600 V MOC3052M or MOC3063M"
+      },
+      {
+        "pattern": "MOC3022",
+        "reason": "400 V V_DRM insufficient for mains inductive load; use 600 V MOC3052M or MOC3063M"
+      },
+      {
+        "pattern": "HX711",
+        "reason": "Bit-banged non-I2C scale ADC with poor EMI immunity; use Nuvoton NAU7802SGI"
+      },
+      {
+        "pattern": "Fotek",
+        "reason": "Widely counterfeited SSRs with severe thermal runaway / fire risk; use genuine DigiKey Omron G3NA-220B or Crydom"
+      },
+      {
+        "pattern": "SSR-25DA",
+        "reason": "Generic counterfeit-prone Fotek-style SSR form factor banned; use genuine Omron G3NA-220B"
+      },
+      {
+        "pattern": "SSR-40DA",
+        "reason": "Generic counterfeit-prone Fotek-style SSR form factor banned; use genuine Omron G3NA-220B"
+      }
+    ],
+    "key_bom": [
+      {
+        "ref": "U1",
+        "mpn": "R7KA8D2KFLCAC",
+        "mfr": "Renesas Electronics",
+        "qty": 1,
+        "subsystem": "MCU Display Head",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "U2",
+        "mpn": "ESP32-C6-WROOM-1-N8",
+        "mfr": "Espressif Systems",
+        "qty": 1,
+        "subsystem": "Wi-Fi 6 / BLE 5.3 Co-Processor",
+        "cert": "FCC/CE",
+        "dnp": false
+      },
+      {
+        "ref": "PS1",
+        "mpn": "RAC15-05SK",
+        "mfr": "RECOM Power",
+        "qty": 1,
+        "subsystem": "Isolated SELV Power",
+        "cert": "IEC 60335-1 / 4 kVAC Reinforced",
+        "dnp": false
+      },
+      {
+        "ref": "F1",
+        "mpn": "0326015.MXP",
+        "mfr": "Littelfuse",
+        "qty": 1,
+        "subsystem": "HV Mains Protection",
+        "cert": "UL 248-14 / IEC 60127-2 HRC 1500A (30A BeCu clip 01220088Z)",
+        "dnp": false
+      },
+      {
+        "ref": "RV1",
+        "mpn": "V150LA20AP",
+        "mfr": "Littelfuse",
+        "qty": 3,
+        "subsystem": "HV Mains, Pump & Solenoid Surge Clamping",
+        "cert": "UL 1449",
+        "dnp": false
+      },
+      {
+        "ref": "K1",
+        "mpn": "G2RL-1A-E DC5",
+        "mfr": "Omron Electronics",
+        "qty": 1,
+        "subsystem": "HV Heater Safety Interlock",
+        "cert": "UL/VDE 5 kVAC / 10 mm creepage",
+        "dnp": false
+      },
+      {
+        "ref": "SSR1",
+        "mpn": "G3NA-220B-UTU DC5-24",
+        "mfr": "Omron Automation and Safety",
+        "qty": 1,
+        "subsystem": "HV Boiler Heater Control",
+        "cert": "UL/CSA/TUV 4 kVAC",
+        "dnp": false
+      },
+      {
+        "ref": "Q1",
+        "mpn": "BTA16-600BWRG",
+        "mfr": "STMicroelectronics",
+        "qty": 1,
+        "subsystem": "HV ULKA Pump PSM",
+        "cert": "UL1557 2.5 kVrms insulated tab",
+        "dnp": false
+      },
+      {
+        "ref": "Q2",
+        "mpn": "BTA08-600SWRG",
+        "mfr": "STMicroelectronics",
+        "qty": 1,
+        "subsystem": "HV 3-Way Solenoid Control",
+        "cert": "UL1557 2.5 kVrms insulated tab",
+        "dnp": false
+      },
+      {
+        "ref": "U3",
+        "mpn": "MOC3052TVM",
+        "mfr": "onsemi",
+        "qty": 1,
+        "subsystem": "HV ULKA Pump Isolation",
+        "cert": "UL1577 4.17 kVrms / IEC 60747-5-5 / >=10mm creepage",
+        "dnp": false
+      },
+      {
+        "ref": "U4",
+        "mpn": "MOC3063TVM",
+        "mfr": "onsemi",
+        "qty": 1,
+        "subsystem": "HV 3-Way Solenoid Isolation",
+        "cert": "UL1577 4.17 kVrms / IEC 60747-5-5 / >=10mm creepage",
+        "dnp": false
+      },
+      {
+        "ref": "U5",
+        "mpn": "H11AA1TVM",
+        "mfr": "onsemi",
+        "qty": 1,
+        "subsystem": "HV AC Zero-Cross Sense",
+        "cert": "UL1577 4.17 kVrms / IEC 60747-5-5 / >=10mm creepage",
+        "dnp": false
+      },
+      {
+        "ref": "R1,R2",
+        "mpn": "PR01000103302JR500",
+        "mfr": "Vishay Beyschlag",
+        "qty": 2,
+        "subsystem": "HV AC Zero-Cross Dropper",
+        "cert": "IEC 60115-1 / Flameproof",
+        "dnp": false
+      },
+      {
+        "ref": "C1,C2",
+        "mpn": "B32922C3104M000",
+        "mfr": "TDK Electronics",
+        "qty": 2,
+        "subsystem": "HV Triac RC Snubber",
+        "cert": "IEC 60384-14 Class X2",
+        "dnp": false
+      },
+      {
+        "ref": "R3,R4",
+        "mpn": "PR01000104709JR500",
+        "mfr": "Vishay Beyschlag",
+        "qty": 2,
+        "subsystem": "HV Triac RC Snubber",
+        "cert": "IEC 60115-1 / Flameproof",
+        "dnp": false
+      },
+      {
+        "ref": "U6",
+        "mpn": "TPS3823-33DBVR",
+        "mfr": "Texas Instruments",
+        "qty": 1,
+        "subsystem": "SELV Safety Interlock",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "Q3",
+        "mpn": "SI2305CDS-T1-GE3",
+        "mfr": "Vishay Siliconix",
+        "qty": 1,
+        "subsystem": "SELV Safety Interlock",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "U7",
+        "mpn": "MAX31865ATP+",
+        "mfr": "Analog Devices",
+        "qty": 1,
+        "subsystem": "SELV Boiler Temperature",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "R10",
+        "mpn": "RG2012P-4021-B-T5",
+        "mfr": "Susumu",
+        "qty": 1,
+        "subsystem": "SELV Boiler Temperature",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "R11",
+        "mpn": "RT0603BRD0710KL",
+        "mfr": "YAGEO",
+        "qty": 1,
+        "subsystem": "SELV Pressure Conditioning",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "R12",
+        "mpn": "RT0603BRD0715KL",
+        "mfr": "YAGEO",
+        "qty": 1,
+        "subsystem": "SELV Pressure Conditioning",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "D1",
+        "mpn": "BAV99,215",
+        "mfr": "Nexperia",
+        "qty": 1,
+        "subsystem": "SELV Pressure Conditioning",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "D2",
+        "mpn": "PESD3V3S1BA,115",
+        "mfr": "Nexperia",
+        "qty": 3,
+        "subsystem": "SELV Switch Debounce & ESD",
+        "cert": "IEC 61000-4-2 Level 4",
+        "dnp": false
+      },
+      {
+        "ref": "U8",
+        "mpn": "NAU7802SGI",
+        "mfr": "Nuvoton Technology",
+        "qty": 1,
+        "subsystem": "Optional Wired Scale Expansion",
+        "cert": "SELV",
+        "dnp": true
+      },
+      {
+        "ref": "U9",
+        "mpn": "TPS563201DDCR",
+        "mfr": "Texas Instruments",
+        "qty": 1,
+        "subsystem": "SELV 3.3V Regulation",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "Y1",
+        "mpn": "ABS07-32.768KHZ-1-T",
+        "mfr": "Abracon LLC",
+        "qty": 1,
+        "subsystem": "VBATT Hardware RTC Wake Schedule",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "U11",
+        "mpn": "TPS61169DCKR",
+        "mfr": "Texas Instruments",
+        "qty": 1,
+        "subsystem": "Display CC LED Backlight Driver",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "J1",
+        "mpn": "FH12-40S-0.5SH(55)",
+        "mfr": "Hirose Electric",
+        "qty": 1,
+        "subsystem": "5.0in IPS Display Interface",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "DS1",
+        "mpn": "CFAF800480E3-050SN",
+        "mfr": "Crystalfontz America",
+        "qty": 1,
+        "subsystem": "5.0in IPS Display Module",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "SW4,SW5",
+        "mpn": "PTS645VM58-2 LFS",
+        "mfr": "C&K",
+        "qty": 2,
+        "subsystem": "UI Dedicated Tactile Controls",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "D10,D11",
+        "mpn": "PESD3V3S1BA,115",
+        "mfr": "Nexperia",
+        "qty": 2,
+        "subsystem": "UI Tactile Switch ESD Protection",
+        "cert": "IEC 61000-4-2 Level 4",
+        "dnp": false
+      },
+      {
+        "ref": "F201",
+        "mpn": "02183.15MXP",
+        "mfr": "Littelfuse",
+        "qty": 1,
+        "subsystem": "HV Mains PSU Dedicated Protection",
+        "cert": "UL 248-14 / IEC 60127-2",
+        "dnp": false
+      },
+      {
+        "ref": "U205",
+        "mpn": "SN74LVC1G74DCUR",
+        "mfr": "Texas Instruments",
+        "qty": 1,
+        "subsystem": "SELV Safety Interlock",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "Q202-Q205,Q207-Q208",
+        "mpn": "SI2302CDS-T1-GE3",
+        "mfr": "Vishay Siliconix",
+        "qty": 6,
+        "subsystem": "SELV Low-Side Actuator Drivers",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "J5,J209",
+        "mpn": "87832-3420",
+        "mfr": "Molex",
+        "qty": 2,
+        "subsystem": "Unified Inter-Board SELV Harness",
+        "cert": "SELV",
+        "dnp": false
+      },
+      {
+        "ref": "TH200",
+        "mpn": "NCP18XH103F03RB",
+        "mfr": "Murata Electronics",
+        "qty": 1,
+        "subsystem": "HV Enclosure Thermal Monitor",
+        "cert": "SELV",
+        "dnp": false
+      }
+    ],
+    "power_modes": [
+      {
+        "name": "standby_sleep",
+        "relay_closed": "OPEN",
+        "lcd_on": "OFF",
+        "selv_w": 0.12,
+        "mains_w": 0.294,
+        "margin_w": 7.38
+      },
+      {
+        "name": "preheat",
+        "relay_closed": "CLOSED",
+        "lcd_on": "ON",
+        "selv_w": 3.85,
+        "mains_w": null,
+        "margin_w": 3.65
+      },
+      {
+        "name": "brew_active",
+        "relay_closed": "CLOSED",
+        "lcd_on": "ON",
+        "selv_w": 4.39,
+        "mains_w": null,
+        "margin_w": 3.11
+      },
+      {
+        "name": "steam_active",
+        "relay_closed": "CLOSED",
+        "lcd_on": "ON",
+        "selv_w": 4.09,
+        "mains_w": null,
+        "margin_w": 3.41
+      },
+      {
+        "name": "wifi_ota_peak",
+        "relay_closed": "OPEN",
+        "lcd_on": "ON",
+        "selv_w": 4.5,
+        "mains_w": null,
+        "margin_w": 3.0
+      }
+    ],
+    "sim_total": 5,
+    "sim_passed": 5,
+    "sim_checks_total": 44,
+    "sim_checks_passed": 44,
+    "sim_rows": [
+      {
+        "bench": "ac_zerocross",
+        "checks": 8,
+        "passed_checks": 8,
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "Mains 120.0 Vrms; 33k P=0.107 W; ZC pulse 0.55 ms (delay 33 us)"
+      },
+      {
+        "bench": "triac_snubber",
+        "checks": 4,
+        "passed_checks": 4,
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "Pump Vpk 335.6 V (<380 V); dv/dt 2.20 V/us; Solenoid Vpk 170.5 V"
+      },
+      {
+        "bench": "safety_interlock",
+        "checks": 8,
+        "passed_checks": 8,
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "Hang cutoff 0.57 ms (<200 ms); Brownout 1.39 ms; Relay off 0.49 uA"
+      },
+      {
+        "bench": "sensors",
+        "checks": 14,
+        "passed_checks": 14,
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "PT1000 93°C ratio 0.3379 (P=0.19 mW); 9 bar=1.65 V; 10 kHz LPF -32.9 dB"
+      },
+      {
+        "bench": "display_bias",
+        "checks": 10,
+        "passed_checks": 10,
+        "passed": true,
+        "status": "PASS",
+        "key_metrics": "VDD 3.29 V (3.4 mVpp); BL 138.7 mA @ 13.09 V; Standby 0.41 uA"
+      }
+    ],
+    "mech_metrics": {
+      "housing_mm": [
+        148.0,
+        92.0,
+        34.0
+      ],
+      "e24_deck_mm": 380.0,
+      "peak_above_deck_mm": 46.68,
+      "total_installed_mm": 426.68,
+      "us_cabinet_mm": 457.2,
+      "cabinet_margin_mm": 30.52,
+      "display_tilt_deg": 45.0,
+      "hv_enclosure": "Hammond 1591DBK (UL 94 V-0, 150.0 x 80.0 x 50.0 mm ext)",
+      "hv_pcb_mm": [
+        130.0,
+        68.0
+      ],
+      "ssr_hole_pitch_mm": 47.6
+    },
+    "step_overall": "PASS",
+    "step_total": 9,
+    "step_passed": 9,
+    "step_rows": [
+      {
+        "file": "assembly1_display_head.step",
+        "process_mat": "ASSEMBLY — 6-solid mated",
+        "solids": 6,
+        "invalid": 0,
+        "overlaps": 0,
+        "envelope_mm": "204.0 × 146.2 × 87.5",
+        "min_wall_mm": "—",
+        "overhang_pct": "—",
+        "status": "PASS"
+      },
+      {
+        "file": "display_front_bezel.step",
+        "process_mat": "FDM — ASA",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "envelope_mm": "148.0 × 72.7 × 72.7",
+        "min_wall_mm": "1.40 mm",
+        "overhang_pct": "0.00%",
+        "status": "PASS"
+      },
+      {
+        "file": "display_rear_cover.step",
+        "process_mat": "FDM — ASA",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "envelope_mm": "148.0 × 80.2 × 80.2",
+        "min_wall_mm": "1.20 mm",
+        "overhang_pct": "1.54%",
+        "status": "PASS"
+      },
+      {
+        "file": "rear_rf_cap.step",
+        "process_mat": "FDM — ASA",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "envelope_mm": "50.0 × 17.3 × 17.3",
+        "min_wall_mm": "1.50 mm",
+        "overhang_pct": "0.00%",
+        "status": "PASS"
+      },
+      {
+        "file": "funnel_mount.step",
+        "process_mat": "FDM — ASA",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "envelope_mm": "204.0 × 75.5 × 22.5",
+        "min_wall_mm": "3.00 mm",
+        "overhang_pct": "0.00%",
+        "status": "PASS"
+      },
+      {
+        "file": "funnel_collar.step",
+        "process_mat": "FDM — ASA",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "envelope_mm": "180.0 × 69.8 × 9.0",
+        "min_wall_mm": "2.50 mm",
+        "overhang_pct": "0.06%",
+        "status": "PASS"
+      },
+      {
+        "file": "trough_lid.step",
+        "process_mat": "FDM — ASA",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "envelope_mm": "22.0 × 60.0 × 3.0",
+        "min_wall_mm": "3.00 mm",
+        "overhang_pct": "0.00%",
+        "status": "PASS"
+      },
+      {
+        "file": "assembly2_hv_bracket.step",
+        "process_mat": "FDM — ASA",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "envelope_mm": "204.8 × 87.8 × 25.5",
+        "min_wall_mm": "3.50 mm",
+        "overhang_pct": "0.01%",
+        "status": "PASS"
+      },
+      {
+        "file": "assembly3_ssr_spreader.step",
+        "process_mat": "CNC — 6061-T6 Aluminum",
+        "solids": 1,
+        "invalid": 0,
+        "overlaps": 0,
+        "envelope_mm": "98.0 × 70.0 × 6.5",
+        "min_wall_mm": "6.00 mm",
+        "overhang_pct": "—",
+        "status": "PASS"
+      }
+    ],
+    "renders": {
+      "hero_mech_kit": "ra8-espresso-controller/mechanical/renders/hero_full_mechanical_kit.png",
+      "assembly1_multiview": "ra8-espresso-controller/mechanical/renders/assembly1_multiview.png",
+      "assembly1_quarter_section": "ra8-espresso-controller/mechanical/renders/assembly1_quarter_section.png",
+      "assembly2_hv_bracket": "ra8-espresso-controller/mechanical/renders/assembly2_hv_bracket_multiview.png",
+      "assembly3_ssr_spreader": "ra8-espresso-controller/mechanical/renders/assembly3_ssr_spreader_multiview.png",
+      "hv_pcb_3d_iso": "ra8-espresso-controller/hv/exports/pages/pcb_3d_iso_front.png",
+      "hv_pcb_bare_front": "ra8-espresso-controller/hv/exports/pages/pcb_3d_bare_front_top.png",
+      "hv_pcb_copper": "ra8-espresso-controller/hv/exports/pages/pcb_copper_composite.png",
+      "hv_pcb_3d_back": "ra8-espresso-controller/hv/exports/pages/pcb_3d_iso_back.png",
+      "ui_pcb_3d_iso": "ra8-espresso-controller/ui/exports/sheets/01_espresso_ui_index.png",
+      "ui_pcb_bare_front": "ra8-espresso-controller/ui/exports/sheets/05_display_tft_bias.png",
+      "ui_has_pcb_renders": false
+    }
+  },
+  "phase_closure": [
+    {
+      "phase": "Phase A — Specs, SPICE & Mechanical CAD",
+      "scope": "Both projects: 289-BGA pinmux, power/safety specs, 19 ngspice benches, V3.7 DAP & Rev 3 Espresso STEP DFM",
+      "live_state": "SPICE 19/19 PASS · STEP 24/24 PASS",
+      "status": "PASS"
+    },
+    {
+      "phase": "Phase B — Espresso HV PCB Closure",
+      "scope": "espresso_hv.kicad_pcb: 3 single-pad opens, bare-copper audit, mandatory ch03 HV safety silkscreen, 0 DRC warnings",
+      "live_state": "ERC 0/0 · DRC 0 err / 0 unconn / 159 warn",
+      "status": "IN PROGRESS"
+    },
+    {
+      "phase": "Phase C — Espresso UI 5.0\" PCB Closure",
+      "scope": "espresso_ui_rev1.kicad_pcb: CFAF800480E3-050SN J1 + SW4/SW5 coaxial layout, 40P RGB routing, DRC 0/0, 3D renders",
+      "live_state": "ERC 0/0 · DRC export pending Phase C layout",
+      "status": "IN PROGRESS"
+    },
+    {
+      "phase": "Phase D — DAP 16L SI/PI & No-Cam Cleanup",
+      "scope": "ra8-dap-ereader_rev1.kicad_pcb: F8 37-part camera/SW305 removal, 90 Ω USB stackup, heavy power pours, 0 DRC warnings",
+      "live_state": "ERC 0/0 · DRC 0 err / 0 unconn / 441 warn",
+      "status": "IN PROGRESS"
+    },
+    {
+      "phase": "Phase E — Final Portfolio PDF Sign-Off",
+      "scope": "Regenerate RA8_Hardware_Portfolio_Design_Report.pdf via build_portfolio_report.py (< 15 s) after Phases B–D hit 0 issues",
+      "live_state": "Live draft preview active; auto-updates on re-run",
+      "status": "DRAFT"
+    }
+  ]
+}
