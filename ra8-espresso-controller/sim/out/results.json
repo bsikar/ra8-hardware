@@ -304,112 +304,80 @@
       "passed": true,
       "checks": [
         {
-          "name": "lcd_avdd_avg_v",
-          "value": 9.58602,
-          "min": 9.3,
-          "max": 9.9,
+          "name": "lcd_vdd_avg_v",
+          "value": 3.29124,
+          "min": 3.2,
+          "max": 3.35,
           "unit": "V",
           "passed": true
         },
         {
-          "name": "lcd_avdd_ripple_mvpp",
-          "value": 28.5746,
+          "name": "lcd_vdd_ripple_mvpp",
+          "value": 3.38054,
           "min": 0.0,
-          "max": 60.0,
+          "max": 40.0,
           "unit": "mVpp",
           "passed": true
         },
         {
-          "name": "lcd_vgl_avg_v",
-          "value": -5.99251,
-          "min": -6.3,
-          "max": -5.7,
+          "name": "lcd_disp_reset_v",
+          "value": 0.0,
+          "min": -0.05,
+          "max": 0.1,
           "unit": "V",
           "passed": true
         },
         {
-          "name": "lcd_vgl_ripple_mvpp",
-          "value": 46.4846,
-          "min": 0.0,
-          "max": 100.0,
-          "unit": "mVpp",
-          "passed": true
-        },
-        {
-          "name": "lcd_vgh_avg_v",
-          "value": 17.99,
-          "min": 17.1,
-          "max": 18.9,
+          "name": "lcd_disp_on_v",
+          "value": 3.29835,
+          "min": 3.15,
+          "max": 3.35,
           "unit": "V",
           "passed": true
         },
         {
-          "name": "lcd_vgh_ripple_mvpp",
-          "value": 44.4423,
-          "min": 0.0,
-          "max": 100.0,
-          "unit": "mVpp",
-          "passed": true
-        },
-        {
-          "name": "lcd_vgh_minus_vgl_v",
-          "value": 23.98251,
-          "min": 22.5,
-          "max": 26.0,
-          "unit": "V",
-          "passed": true
-        },
-        {
-          "name": "lcd_seq_avdd_before_vgl_ms",
-          "value": 2.17708,
-          "min": 0.5,
-          "max": 5.0,
-          "unit": "ms",
-          "passed": true
-        },
-        {
-          "name": "lcd_seq_vgl_before_vgh_ms",
-          "value": 3.27369,
-          "min": 0.5,
+          "name": "lcd_seq_vdd_before_disp_ms",
+          "value": 2.637838,
+          "min": 1.0,
           "max": 5.0,
           "unit": "ms",
           "passed": true
         },
         {
           "name": "bl_string_voltage_v",
-          "value": 10.512,
-          "min": 8.5,
-          "max": 11.0,
+          "value": 13.093,
+          "min": 11.2,
+          "max": 13.2,
           "unit": "V",
           "passed": true
         },
         {
           "name": "bl_full_current_ma",
-          "value": 172.795,
-          "min": 160.0,
-          "max": 186.0,
+          "value": 138.669,
+          "min": 130.0,
+          "max": 145.0,
           "unit": "mA",
           "passed": true
         },
         {
           "name": "bl_pwm50_current_ma",
-          "value": 89.7972,
-          "min": 75.0,
-          "max": 98.0,
+          "value": 72.0383,
+          "min": 62.0,
+          "max": 77.0,
           "unit": "mA",
           "passed": true
         },
         {
           "name": "bl_pwm50_ripple_mapp",
-          "value": 14.5804,
+          "value": 8.56594,
           "min": 0.0,
-          "max": 25.0,
+          "max": 20.0,
           "unit": "mApp",
           "passed": true
         },
         {
           "name": "bl_standby_leakage_ma",
-          "value": 0.00034,
+          "value": 0.00041,
           "min": 0.0,
           "max": 0.5,
           "unit": "mA",

@@ -6,10 +6,10 @@
 	(paper "A3")
 	(title_block
 		(title "ESP32-C6-WROOM-1-N8 Radio & RF Keepout")
-		(date "2027-01-01")
-		(rev "2.0")
+		(date "2027-01-02")
+		(rev "2.1")
 		(company "ra8-hardware — RA8FW-2090")
-		(comment 1 "Gaggia Classic E24 (SIN035R) — RA8D2 12x12mm 0.65mm BGA-289 + ESP32-C6 + ER-TFT070-6")
+		(comment 1 "Gaggia Classic E24 — RA8D2 BGA-289 + ESP32-C6 + CFAF800480E3-050SN")
 		(comment 2 "Unified 34P Molex Milli-Grid J5 (87832-3420) | purchasing_authorized: false")
 	)
 	(lib_symbols

@@ -30,7 +30,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
   [`U452`], [`TMP1075DGKR`], [`BUF634A` hot-zone thermal monitor (`0x49`)], [`ALERT <= 75 °C` (`T_LOW=65 °C`) cuts DESK], [#verdict_badge("PASS")],
   [`K400–K405`], [`6× G6K-2F-Y DC3`], [Mute, IEM/Desk & `3.5/4.4 mm` lockout relays (`Q400–402`)], [`K404/405` on `+3V3_MCU`; `36.3 mA`/coil], [#verdict_badge("PASS")],
   [`J401` / `U444`], [`SJ-43516-SMT-TR` / `1G04`], [`3.5 mm` TRRS jack, ESD (`D409/417/418`) & moisture ADC], [`R537/538` `311-10.0KHRCT-ND`; `D421`/`R572`/`C521` -> `AN003`], [#verdict_badge("PASS")],
-  [`J402` / `U459`], [`NBA1-24-001` / `1G17`], [`4.4 mm` balanced jack + wet-jack `±12 V` & moisture ADC], [`D419/R571/D420/U459` `<= 1.17 mA`; `R573`/`C522` -> `AN007`], [#verdict_badge("PASS")],
+  [`J402` / `U459`], [`NBA1-24-001` / `1G14`], [`4.4 mm` balanced jack + wet-jack `±12 V` & moisture ADC], [`D419/R571/D420/U459` `<= 1.17 mA`; `R573`/`C522` -> `AN007`], [#verdict_badge("PASS")],
   [`U450`], [`TLV320ADC5120IRTER`], [`120 dB` stereo audio ADC (`0x4E`, `RTE0020A` L-pads)], [Patched `48.5%` corner paste; `1.82 mA` I2C], [#verdict_badge("PASS")],
   [`U451` / `U443`], [`TPS7A2025` / `AXC1T45`], [`2.50 V` ULN mic LDO & `I_off` ADC IRQ isolator], [`6.0 µVrms` noise; `0 V` power-off backfeed], [#verdict_badge("PASS")],
   [`MK400`], [`IM73A135V01XTSA1`], [IP57 bottom-port analog differential MEMS mic], [`C493`/`C517=220 pF` matched `723 kHz` RF LPF], [#verdict_badge("PASS")],
@@ -360,7 +360,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 
 #chip_header(
   "J402, U459",
-  "NBA1-24-001 + SN74LVC1G17DBVR (+ D410–D413/D419 PESD18VF1BL, R571, D420 BAT54S, R573/C522)",
+  "NBA1-24-001 + SN74LVC1G14DBVR (+ D410–D413/D419 PESD18VF1BL, R571, D420 BAT54S, R573/C522)",
   "4.4 mm Pentaconn 5-Pole Balanced Jack, ±18 V ESD, Wet-Jack ±12 V Protection & Passive Moisture ADC",
   "audio_hp_guard_jacks_adc.kicad_sch",
   22,
@@ -369,7 +369,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
   "PASS",
 )
 
-*Purpose & System Role.* `J402` (`Nippon Dics NBA1-24-001`, JEITA `RC-8141C` 4.4 mm 5-pole balanced jack) delivers full differential Desktop power (`Tip = L+`, `R1 = L-`, `R2 = R+`, `R3 = R-`, `Sleeve = GND`). All four signal poles carry bidirectional `±18 V` ESD diodes `D410–D413` (`PESD18VF1BL`, `5.97 V` standoff margin above `±12.03 V` Desktop rails). Crucially, *Wave 2 added a dedicated 4-element wet-jack protection network (`D419` + `R571` + `D420` + `U459`)* on isolated detect contact `J402.B` (`DET44_RAW`, normally open to `J402.TC = GND`, pulled up via `R497 = 100 kΩ` to `+3V3_MCU`): if conductive water inside the `4.4 mm` barrel bridges a live `±12 V` audio pole to `J402.B`, `D419` (`PESD18VF1BL`) clamps fast ESD/overvoltage, `R571 = 10 kΩ` limits continuous clamp current into `D420` (`BAT54S-7-F` to `+3V3_MCU` / `GND`), and `U459` (`SN74LVC1G17DBVR` non-inverting Schmitt-trigger buffer, filtered by `C509 = 10 nF` and bypassed by Wave 5 dedicated `100 nF` `+3V3_MCU` cap) isolates `RA8P1` pin `P10` (`HP_JACK_DET_44_N`, P05) from slow wet-jack transitions and `±12 V` latch-up. In *Wave 5*, `R573 = 10 kΩ` and `C522 = 100 nF 50 V X7R` tap `DET44_FILT` to `JACK44_MOIST_ADC` (`RA8P1` `U1.T12` `P007`/`AN007`, P05), enabling analog moisture-film detection prior to arming `K400`/`K401` relays or `±12 V` Desktop rails. Firmware enforces *`>= 50 ms` debounce* and verifies dry/no-fault ADC status before arming Desktop `±12 V` rails.
+*Purpose & System Role.* `J402` (`Nippon Dics NBA1-24-001`, JEITA `RC-8141C` 4.4 mm 5-pole balanced jack) delivers full differential Desktop power (`Tip = L+`, `R1 = L-`, `R2 = R+`, `R3 = R-`, `Sleeve = GND`). All four signal poles carry bidirectional `±18 V` ESD diodes `D410–D413` (`PESD18VF1BL`, `5.97 V` standoff margin above `±12.03 V` Desktop rails). Crucially, *Wave 2 added a dedicated 4-element wet-jack protection network (`D419` + `R571` + `D420` + `U459`)* on isolated detect contact `J402.B` (`DET44_RAW`, normally open to `J402.TC = GND`, pulled up via `R497 = 100 kΩ` to `+3V3_MCU`): if conductive water inside the `4.4 mm` barrel bridges a live `±12 V` audio pole to `J402.B`, `D419` (`PESD18VF1BL`) clamps fast ESD/overvoltage, `R571 = 10 kΩ` limits continuous clamp current into `D420` (`BAT54S-7-F` to `+3V3_MCU` / `GND`), and `U459` (`SN74LVC1G14DBVR` inverting Schmitt-trigger, filtered by `C509 = 10 nF` and bypassed by Wave 5 dedicated `100 nF` `+3V3_MCU` cap) isolates `RA8P1` pin `P10` (`HP_JACK_DET_44_N`, P05) from slow wet-jack transitions and `±12 V` latch-up. In *Wave 5*, `R573 = 10 kΩ` and `C522 = 100 nF 50 V X7R` tap `DET44_FILT` to `JACK44_MOIST_ADC` (`RA8P1` `U1.T12` `P007`/`AN007`, P05), enabling analog moisture-film detection prior to arming `K400`/`K401` relays or `±12 V` Desktop rails. Firmware enforces *`>= 50 ms` debounce* and verifies dry/no-fault ADC status before arming Desktop `±12 V` rails.
 
 #chip_signal_flow(
   (
@@ -378,14 +378,14 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
     ([`J402.B` (`SW_DET_B`)], [OUT], [`DET44_RAW` (`R497=100 kΩ` PU, `D419` `PESD18VF1BL`) → `R571` (`10 kΩ`)], [Open = `3.3 V`, Plugged = `0 V`]),
     ([`DET44_FILT` → `U459.2`], [IN], [`R571.1`, `C509` (`10 nF`), `D420.3` (`BAT54S-7-F` to `+3V3_MCU`/`GND`)], [Clamped `[-0.35 V, +3.65 V]`]),
     ([`R573`/`C522` → `JACK44_MOIST_ADC`], [OUT], [Taps `DET44_FILT` via `10 kΩ`/`100 nF` → `U1.T12` (`P007`/`AN007`, P05) + `D1.0 mm` TP], [Wave 5 passive moisture ADC (`0.5–2.8 V` wet block!)]),
-    ([`U459.4` (`Y`)], [OUT], [`HP_JACK_DET_44_N` → `U1.P10` (P05)], [`+3V3_MCU` (`SN74LVC1G17` Schmitt: `0 V` = plugged)]),
+    ([`U459.4` (`Y`)], [OUT], [`HP_JACK_DET_44_N` → `U1.P10` (P05)], [`+3V3_MCU` (`SN74LVC1G14` Schmitt inverter)]),
   ),
   caption: [Pin-level signal provenance for `J402` (`NBA1-24-001`), the `D419`/`R571`/`D420`/`U459` wet-jack guard, and Wave 5 `R573`/`C522` moisture ADC tap.],
 ) <tab-ch10-j402-flow>
 
 #chip_figure_pair(
   "assets/sch_crops/sch_J402.png",
-  [Live Rev 1.0 P22 schematic crop of `J402` (`NBA1-24-001`), `D410–D413`/`D419` (`PESD18VF1BL`), `R571` (`10 kΩ`), `D420` (`BAT54S`), and `C509` (feeding adjacent Schmitt buffer `U459` `SN74LVC1G17` and Wave 5 `R573`/`C522` moisture tap on Sheet P22).],
+  [Live Rev 1.0 P22 schematic crop of `J402` (`NBA1-24-001`), `D410–D413`/`D419` (`PESD18VF1BL`), `R571` (`10 kΩ`), `D420` (`BAT54S`), and `C509` (feeding adjacent Schmitt inverter `U459` `SN74LVC1G14` and Wave 5 `R573`/`C522` moisture tap on Sheet P22).],
   "UNAVAILABLE: Nippon Dics NBA1-24-001 mechanical drawing is distributor-restricted; JEITA RC-8141C 4.4 mm 5-pole pinout (Tip=L+, R1=L-, R2=R+, R3=R-, Sleeve=GND, B/TC=detect) and 12-pad footprint (7 unique nets) verified against custom Audio:NBA1-24-001.kicad_mod.",
   [Nippon Dics `NBA1-24-001` distributor-restricted drawing status (transparently noted; never fabricated).],
   caption: [Live `J402` `4.4 mm` balanced jack & wet-jack guard circuit alongside vendor datasheet status.],
@@ -394,7 +394,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 #math_proof_box("Wet-Jack ±12 V Survival Current, Schmitt Noise Immunity & Wave 5 Passive Moisture ADC Thresholds")[
   *1. Wet-Jack `±12 V` Clamp Current (`R571 = 10 kΩ`, `D420` `BAT54S-7-F`):* If saline moisture inside `J402` directly bridges a live `±12.0 V` desktop audio pole to `J402.B` (`DET44_RAW`), `R571 = 10 kΩ` (`0603`, `0.1 W`) restricts continuous forward current through `D420` (`I_F,max = 200 mA`, `V_F approx 0.35 V`) to:
   $ I_("clamp,+12V") = frac(12.0 - (3.30 + 0.35), 10" k"Omega) = 0.835" mA", quad I_("clamp,-12V") = frac(12.0 - 0.35, 10" k"Omega) = 1.165" mA" $
-  Worst-case dissipation in `R571` is $P_(R 571) <= (12.0)^2 / 10" k"Omega = 14.4" mW"$ (`14.4%` of `100 mW` rating), while `U459.2` (`SN74LVC1G17DBVR`, abs max `[-0.5 V, +6.5 V]`) stays strictly within `[-0.35 V, +3.65 V]`, protecting `RA8P1` pin `P10` (`abs max VDD + 0.3 V`) with zero over-stress. `U459` adds `~1.0 V` Schmitt hysteresis (`V_T+ approx 2.0 V`, `V_T- approx 1.0 V` at `3.3 V`) across `R571`/`C509` ($tau = 100" "mu"s"$, $f_c = 1.59" kHz"$), eliminating chatter during wet or slow plug insertion.
+  Worst-case dissipation in `R571` is $P_(R 571) <= (12.0)^2 / 10" k"Omega = 14.4" mW"$ (`14.4%` of `100 mW` rating), while `U459.2` (`SN74LVC1G14DBVR`, abs max `[-0.5 V, +6.5 V]`) stays strictly within `[-0.35 V, +3.65 V]`, protecting `RA8P1` pin `P10` (`abs max VDD + 0.3 V`) with zero over-stress. `U459` adds `~1.0 V` Schmitt hysteresis (`V_T+ approx 2.0 V`, `V_T- approx 1.0 V` at `3.3 V`) across `R571`/`C509` ($tau = 100" "mu"s"$, $f_c = 1.59" kHz"$), eliminating chatter during wet or slow plug insertion.
   *2. Wave 5 Aux-Jack Passive Moisture ADC (`D421`, `R572`/`C521` → `AN003`; `R573`/`C522` → `AN007`):* Both `DET35_FILT` (clamped by `D421` `BAT54S-7-F`) and `DET44_FILT` (clamped by `D420`) feed passive anti-aliasing RC filters (`R572 = R573 = 10 kΩ`, `C521 = C522 = 100 nF 50 V X7R`, $tau = 1.00" ms"$, $f_c = 159" Hz"$) directly into spare `RA8P1` 12-bit SAR ADC inputs `U1.R12` (`P003`/`AN003` `JACK35_MOIST_ADC`) and `U1.T12` (`P007`/`AN007` `JACK44_MOIST_ADC`) with *zero audio-path load or noise*. Because `C521`/`C522` (`100 nF`) hold charge across the SAR sample-and-hold aperture (`<= 10 pF`), ADC kickback error is `< 0.01%`. Firmware classifies jack state continuously using three voltage zones:
   - *Dry Empty (`J402` NO switch open):* *`~3.3 V`* (`> 2.8 V`; on `J401` NC switch closed to `R537 = 10 kΩ`, dry empty sits at `~0.30 V` muted / `~0.00 V` active and dry plugged sits at *`~3.3 V`*).
   - *Wet Moisture Film (`~20–500 kΩ` conductive water/saline bridging contacts):* Pulls the `100 kΩ` pull-up node into the intermediate *`0.5–2.8 V`* analog band — *firmware immediately blocks `K400`/`K401` output relays and `±12 V` Desktop boost (`AUDIO_DESK_EN = 0`) and displays a dry-jack warning!*
@@ -429,7 +429,7 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
     ([`U450.3`/`4` (`IN2P`/`2M`)], [IN], [`MIC_MEMS_P`/`N` ← `C491`/`C492` (`1 µF`) ← `MK400` (`R520`/`R521`, `C493`/`C517`)], [True-diff onboard IP57 MEMS input]),
     ([`U450.19` (`MICBIAS`)], [OUT], [`ADC_MICBIAS` (`C497=1 µF`, `TP405`) → `R523` (`2.2 kΩ 1%`) → `J401.1`], [Programmable `2.0 V` ULN bias]),
     ([`U450.6`/`7`/`8`], [BI], [`SDOUT` → `R524` (`33 Ω`) → `U400.9`; `BCLK`/`FSYNC` ← `R525`/`R526` ← `U400.13`/`14`], [`+3V3_AUDIO_DIG` (`TP406`/`427`/`428`)]),
-    ([`U450.12`/`13` (`SDA`/`SCL`)], [BI], [`I2C_AUDIO_DIG_SDA`/`SCL` ← `U404` `PCA9306` (P19), `R404`/`R405` (`4.7 kΩ`)], [`+3V3_AUDIO_DIG`, `400 kHz`, addr `0x4E`]),
+    ([`U450.12`/`13` (`SDA`/`SCL`)], [BI], [`I2C_AUDIO_DIG_SDA`/`SCL` ← `U404` `TCA9617B` (P19), `R404`/`R405` (`4.7 kΩ`)], [`+3V3_AUDIO_DIG`, `400 kHz`, addr `0x4E`]),
     ([`U450.11` (`GPIO1`)], [OUT], [`ADC_INT_DIG_N` (`R527=10 kΩ` PU) → `U443.3` (`SN74AXC1T45`) → `U1.B13`], [`I_off` isolated IRQ to `+3V3_MCU`]),
     ([`U450.16`/`9`/`14`/`17`/`18`], [PWR], [`AVDD` (`FB401` ← `+3V3_DAC_AVCC`), `IOVDD` (`+3V3_AUDIO_DIG`), `DREG`/`AREG`/`VREF`], [Power-order independent (`t >= 2 ms` before I2C)]),
   ),
@@ -462,13 +462,13 @@ Sheet P22 (`audio_hp_guard_jacks_adc.kicad_sch`, `153` total components after Wa
 )
 
 *Purpose & System Role.* Three supporting elements complete the capture block:
-- *`U443` (`SN74AXC1T45DBVR`, `VCCA = DIR = +3V3_AUDIO_DIG`, `VCCB = +3V3_MCU`):* Translates `ADC_INT_DIG_N` (`U450.11`) to `AUDIO_ADC_INT_N` (`U1.B13`, `R560 = 100 kΩ` PU) with full hardware `I_off` Hi-Z isolation whenever the audio digital rail is powered down, guaranteeing zero back-powering into `U450`.
+- *`U443` (`SN74AXC1T45DBVR`, `VCCA = DIR = +3V3_AUDIO_DIG`, `VCCB = +3V3_MCU`):* Translates `ADC_INT_DIG_N` (`U450.11`) to `AUDIO_ADC_INT_N` (`U1.B13`, `R560 = 10 kΩ` PU) with full hardware `I_off` Hi-Z isolation whenever the audio digital rail is powered down, guaranteeing zero back-powering into `U450`.
 - *`U451` (`TPS7A2025PDBVR`, `IN = EN = +3V3_AUDIO_DIG`, `C488 = 1 µF`, `C489 = 1 µF`, `C490 = 100 nF`):* Generates an ultra-quiet *`+2V5_MIC = 2.50 V`* supply (`6.0 µVrms` noise, `85 dB` PSRR @ `1 kHz`, `300 mA` rated vs `0.17 mA` load) centered cleanly inside the `IM73A135V01` normal-mode window (`2.3–3.0 V`).
 - *`MK400` (`Infineon IM73A135V01XTSA1`, IP57 sealed dual-membrane bottom-port MEMS):* Provides `73 dB(A)` SNR and `135 dBSPL` AOP differential analog output (`OUT+` / `OUT-`) through matched series resistors `R520`/`R521 = 1.0 kΩ` and *Wave 2 matched RF shunt capacitors `C493 = 220 pF` (`OUT+`) and `C517 = 220 pF` (`OUT-`)*, eliminating common-mode-to-differential RF demodulation from the adjacent `2.4 GHz` Wi-Fi/BT radios.
 
 #chip_signal_flow(
   (
-    ([`U443.3` → `.4` (`A->B`)], [OUT], [`ADC_INT_DIG_N` (`U450.11`) → `AUDIO_ADC_INT_N` (`U1.B13`, `R560=100 kΩ`)], [`VCCA=DIR=+3V3_AUDIO_DIG`, `VCCB=+3V3_MCU`]),
+    ([`U443.3` → `.4` (`A->B`)], [OUT], [`ADC_INT_DIG_N` (`U450.11`) → `AUDIO_ADC_INT_N` (`U1.B13`, `R560=10 kΩ`)], [`VCCA=DIR=+3V3_AUDIO_DIG`, `VCCB=+3V3_MCU`]),
     ([`U451.1`/`3` → `.5`], [PWR], [`+3V3_AUDIO_DIG` (`C488=1 µF`) → `+2V5_MIC` (`C489=1 µF`, `C490=100 nF`, `TP459`)], [`2.50 V`, `800 mV` dropout headroom]),
     ([`MK400.2` (`VDD`)], [PWR], [`+2V5_MIC` ← `U451.5` (`170 µA` typ)], [Centered in `2.3–3.0 V` normal mode]),
     ([`MK400.1`/`3` (`OUT+/-`)], [OUT], [`R520`/`R521` (`1 kΩ`) + `C493`/`C517` (`220 pF`) → `C491`/`C492` (`1 µF`) → `U450.3`/`4`], [Matched `723 kHz` diff RF LPF]),
@@ -532,7 +532,7 @@ To combine splash/wet-port survival (`IP54/IPX4+` unibody + exposed bottom ports
 
 == Master Five-Bus & Seventeen-Device I2C Registry
 
-@tab-app-a-i2c lists all `17` slave endpoints verified against the live XML netlist. Notice two critical Wave 2 updates verified in hardware: `R360`/`R361` on `I2C_SENS` were raised to *`4.7 kΩ`* so worst-case cumulative sink current across all four simultaneously active branches (`+3V3_MCU`, `VDD_TOUCH_1V8` via `U304`, `+3V3_AUDIO_DIG` via `U404`, and `+3V3_DAC_AVCC` via `U424`) stays at *`1.82 mA < 2.0 mA`* (protecting `OPT4001`/`LIS2DTW12` `V_OL` margins), and `U328` (`PCA9306DCUR`) was inserted on `IIC1_CAM` (`3.3 kΩ` each side) to prevent back-powering the `IMX708` camera module when `CAM_3V3` is off.
+@tab-app-a-i2c lists all `17` slave endpoints verified against the live XML netlist. Notice two critical Wave 2 updates verified in hardware: `R360`/`R361` on `I2C_SENS` were raised to *`4.7 kΩ`* so worst-case cumulative sink current across all four simultaneously active branches (`+3V3_MCU`, `VDD_TOUCH_1V8` via `U304`, `+3V3_AUDIO_DIG` via `U404`, and `+3V3_DAC_AVCC` via `U424`) stays at *`1.82 mA < 2.0 mA`* (protecting `OPT4001`/`LIS2DTW12` `V_OL` margins), `U301`, `U404`, `U424`, and `U328` are updated to `TCA9617BDCUR` (`I_off` active repeaters, `0 Ω`/`100 nF` `EN/VCCB`) per the applied Rev 1.0 ECO, while `U304` (`1.8 V ↔ 3.3 V` touch) intentionally remains `PCA9306DCUR`.
 
 #eng_table(
   columns: (0.88fr, 0.92fr, 0.50fr, 1.38fr, 1.05fr, 1.32fr),
@@ -543,9 +543,9 @@ To combine splash/wet-port survival (`IP54/IPX4+` unibody + exposed bottom ports
   [*Bus & Master*], [*Pull-Ups & Rails*], [*Addr*], [*Slave RefDes & MPN (Sheet)*], [*Isolation / Bridge*], [*Bus `I_OL` @ `0.4 V` & Notes*],
   [`I2C_PD_LOCAL`\ `U201` `I2Cc`], [`R210`/`211` `2.2 kΩ`\ (`LDO_3V3`)], [`0x50`\ `0x6B`], [`U202` `CAT24C512` (P09)\ `U213` `BQ25798` (P10)], [Direct (`LDO_3V3`)\ (`R260`/`262` DNP)], [`1.32 mA` (`1.50 mA` @ `0 V`)\ Dead-battery PD patch + charger],
   [`I2C_PDB_LOCAL`\ `U201B` `I2Cc`], [`R210B`/`211B` `2.2 kΩ`\ (`LDO_3V3_B`)], [`0x50`], [`U202B` `CAT24C512` (P23)], [Private Port B bus\ (`LDO_3V3_B`)], [`1.32 mA` (`1.50 mA` @ `0 V`)\ Independent Port B patch EEPROM],
-  [`I2C_PWR`\ `U1` `IIC2_A`\ (`P16`/`N12`)], [`R213`/`214` `2.2 kΩ`\ (`+3V3_MCU`) +\ `R307`/`308` `4.7 kΩ`\ (`+3V3_EPD_LOGIC`)], [`0x20`\ `0x21`\ `0x33`\ `0x36`\ `0x49`\ `0x68`], [`U201` `TPS25751S` A (P09)\ `U201B` `TPS25751S` B (P23)\ `U319` `TPS61052` (P16)\ `U212` `MAX17261` (P10)\ `U452` `TMP1075` (P22)\ `U300` `TPS651851` (P13)], [Direct (`R258`/`259` DNP)\ Direct (`ADCIN1` \#2)\ Direct\ Direct\ Direct (`A0=3V3`)\ `U301` `PCA9306` (`I_off`)], [`1.94 mA` (`2.20 mA` @ `0 V`)\ `6` distinct addresses; `U301` delivers `46 mV` LOW at `U300` (`<< 400 mV` `V_IL` max) & `0 µA` off-leakage],
-  [`I2C_SENS`\ `U1` `IIC0_A`\ (`K13`/`R16`)], [`R360`/`361` `4.7 kΩ`\ (`+3V3_MCU`) +\ `R319`/`320` `4.7 kΩ` (`1.8 V`)\ `R404`/`405` `4.7 kΩ` (`3.3 V`)\ `R557`/`558` `10 kΩ` (`3.3 V`)], [`0x18`\ `0x44`\ `0x24`\ `0x42`\ `0x4E`\ `0x48`], [`U320` `LIS2DTW12` (P18)\ `U321` `OPT4001` (P18)\ `J301` `TT21100` (P14)\ `U400` `XU316` (P19)\ `U450` `TLV320ADC5120` (P22)\ `U415` `ES9039Q2M` (P20)], [Direct (`SA0=GND`)\ Direct (`ADDR=GND`)\ `U304` `PCA9306` (`1.8 V`)\ `U404` `PCA9306` (`I_off`)\ `U404` `PCA9306` (`I_off`)\ `U404` + `U424` `PCA9306`], [`1.82 mA` (`2.12 mA` @ `0 V`)\ All `6` distinct; Wave 2 `R360`/`361=4.7 kΩ` keeps worst-case parallel sink *`< 2.0 mA`* with all 3 bridges enabled!],
-  [`IIC1_CAM`\ `U1` `IIC1_A`\ (`P13`/`U15`)], [`R366`/`367` `3.3 kΩ`\ (`+3V3_MCU`) +\ `R391`/`392` `3.3 kΩ`\ (`CAM_3V3`)], [`0x1A`\ `0x0C`], [`J304` `IMX708` sensor (P16)\ `J304` `DW9807` VCM (P16)], [`U328` `PCA9306` (`I_off`,\ `EN=CAM_3V3`)], [`1.76 mA` (`2.00 mA` @ `0 V`)\ `2` distinct addresses; zero back-power when camera OFF],
+  [`I2C_PWR`\ `U1` `IIC2_A`\ (`P16`/`N12`)], [`R213`/`214` `2.2 kΩ`\ (`+3V3_MCU`) +\ `R307`/`308` `4.7 kΩ`\ (`+3V3_EPD_LOGIC`)], [`0x20`\ `0x21`\ `0x36`\ `0x49`\ `0x68`], [`U201` `TPS25751S` A (P09)\ `U201B` `TPS25751S` B (P23)\ `U212` `MAX17261` (P10)\ `U452` `TMP1075` (P22)\ `U300` `TPS651851` (P13)], [Direct (`R258`/`259` DNP)\ Direct (`ADCIN1` \#2)\ Direct\ Direct (`A0=3V3`)\ `U301` `TCA9617B` (`I_off`)], [`1.94 mA` (`2.20 mA` @ `0 V`)\ `5` distinct addresses (`U319` `TPS61052` `0x33` removed with camera/flash); Rev 1.0 ECO updated `U301` to `TCA9617BDCUR` (`0 Ω`/`100 nF`)],
+  [`I2C_SENS`\ `U1` `IIC0_A`\ (`K13`/`R16`)], [`R360`/`361` `4.7 kΩ`\ (`+3V3_MCU`) +\ `R319`/`320` `4.7 kΩ` (`1.8 V`)\ `R404`/`405` `4.7 kΩ` (`3.3 V`)\ `R557`/`558` `10 kΩ` (`3.3 V`)], [`0x18`\ `0x44`\ `0x24`\ `0x42`\ `0x4E`\ `0x48`], [`U320` `LIS2DTW12` (P18)\ `U321` `OPT4001` (P18)\ `J301` `TT21100` (P14)\ `U400` `XU316` (P19)\ `U450` `TLV320ADC5120` (P22)\ `U415` `ES9039Q2M` (P20)], [Direct (`SA0=GND`)\ Direct (`ADDR=GND`)\ `U304` `PCA9306` (`1.8 V`)\ `U404` `TCA9617B` (`I_off`)\ `U404` `TCA9617B` (`I_off`)\ `U404` + `U424` `TCA9617B`], [`1.82 mA` (`2.12 mA` @ `0 V`)\ All `6` distinct; Rev 1.0 ECO updated `U404`/`U424` to `TCA9617BDCUR` (valid B→A cascade); `U304` stays `PCA9306DCUR`!],
+  [`IIC1_CAM`\ *(REMOVED)*], [*(Removed in Rev 1.0)*], [*(none)*], [*(Camera `J304`/`IMX708`/`DW9807` & `U328` removed)*], [*(Freed `P13`/`U15` → NC)*], [Rear camera/flash/`SW305` removed per Rev 1.0 no-camera scope update],
 ) <tab-app-a-i2c>
 
 #math_proof_box("Worst-Case I2C Sink Current & Fast-Mode Rise-Time Summary")[

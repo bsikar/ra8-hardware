@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "issue": "RA8FW-2088",
   "stage": "phase0_locked_spec",
-  "updated_date": "2027-01-01",
+  "updated_date": "2027-01-02",
   "purchasing_authorized": false,
   "target_machine": {
     "model": "Gaggia Classic E24 (SIN035R)",
@@ -85,7 +85,7 @@
       "max_v": 3.465,
       "max_current_a": 1.5,
       "efficiency": 0.9,
-      "notes": "Supplies RA8D2, ESP32-C6, MAX31865, GT911, NAU7802 (DNP), TPS3823"
+      "notes": "Supplies RA8D2, ESP32-C6, MAX31865, CFAF800480E3-050SN ST7262 logic+integrated bias (55 mA typ / 85 mA max), NAU7802 (DNP), TPS3823"
     },
     "VBATT_RTC": {
       "source": "CR2032_3V0_COIN",
@@ -97,18 +97,26 @@
     },
     "LCD_BIAS_RAILS": {
       "source": "+5V0_SELV",
-      "regulator": "TI TPS65150RGER triple bias + TPS61169 backlight boost",
-      "avdd_v": 9.6,
-      "vgh_v": 18.0,
-      "vgl_v": -6.0,
-      "vcom_v": 3.8,
-      "vgh_minus_vgl_v": 24.0,
-      "vgh_minus_vgl_abs_max_v": 35.0,
-      "backlight_v": 9.6,
-      "backlight_max_ma": 173.0,
-      "backlight_max_w": 1.66,
-      "efficiency": 0.85,
-      "notes": "7.0-inch 1024x600 ER-TFT070-6 parallel TFT bias (AVDD 9.6V, VGH 18V, VGL -6V) + CC LED backlight (R38=1.18R -> 172.9 mA nom); disabled in Standby"
+      "regulator": "Integrated ST7262/ST7265 bias inside CFAF800480E3-050SN (+3V3_MCU, 55 mA typ / 85 mA max) + TI TPS61169DCKR CC LED backlight boost",
+      "panel_model": "Crystalfontz CFAF800480E3-050SN (5.0in 800x480 IPS, 1000 nits, non-touch; DigiKey alt: NHD-5.0-800480AF-ASXP)",
+      "external_bias_pmic": false,
+      "logic_v": 3.3,
+      "logic_typ_ma": 55.0,
+      "logic_max_ma": 85.0,
+      "backlight_v_min": 11.2,
+      "backlight_v": 12.0,
+      "backlight_v_max": 13.2,
+      "backlight_max_ma": 140.0,
+      "backlight_nom_ma": 138.8,
+      "backlight_rset_ohm": 1.47,
+      "backlight_typ_w": 1.67,
+      "backlight_max_w": 1.83,
+      "tps61169_ovp_v": 38.0,
+      "tps61169_min_isw_a": 1.2,
+      "l3_peak_current_a": 0.587,
+      "l3_isat_a": 1.4,
+      "efficiency": 0.86,
+      "notes": "5.0-inch 800x480 CFAF800480E3-050SN IPS (integrated ST7262 bias on 3.3V VDD, 0.18W typ / 0.28W max) + TPS61169 CC LED backlight (R38=1.47R 1% 0805 -> 138.8 mA @ 12.0V = 1.67W typ / 1.83W max, ~1.94W SELV @ 86% eff); disabled in Standby. DigiKey alternate NHD-5.0-800480AF-ASXP (60 mA @ 21.1V) swaps only R38=3.40R."
     }
   },
   "operating_modes": {

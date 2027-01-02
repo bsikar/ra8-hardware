@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "issue": "RA8FW-2088",
   "stage": "phase0_locked_spec",
-  "updated_date": "2027-01-01",
+  "updated_date": "2027-01-02",
   "purchasing_authorized": false,
   "mcu": {
     "part_number": "R7KA8D2KFLCAC",
@@ -40,17 +40,6 @@
     }
   },
   "i2c_buses": {
-    "IIC1_TOUCH": {
-      "scl_port": "P512",
-      "sda_port": "P511",
-      "speed_khz": 400,
-      "devices": [
-        {
-          "name": "GT911 Capacitive Touch Controller",
-          "addr_7bit": "0x5D"
-        }
-      ]
-    },
     "IIC0_SCALE": {
       "scl_port": "P410",
       "sda_port": "P409",
@@ -587,19 +576,19 @@
     {
       "ball": "E8",
       "port": "P111",
-      "signal": "TP_INT_N",
-      "subsystem": "display_touch",
-      "function": "IRQ19",
-      "direction": "input",
-      "irq": "IRQ19",
+      "signal": "NC_P111",
+      "subsystem": "unassigned",
+      "function": "NC",
+      "direction": "unconnected",
+      "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "none",
       "table_1_17_tokens": [
         "IRQ19",
         "SD0DAT3_C",
         "GTIOC9A"
       ],
-      "notes": "GT911 touch interrupt"
+      "notes": "Freed from removed GT911 touch IRQ; reserved spare GPIO on 289-BGA"
     },
     {
       "ball": "A4",
@@ -1902,11 +1891,11 @@
     {
       "ball": "U15",
       "port": "P511",
-      "signal": "TP_I2C_SDA",
-      "subsystem": "display_touch",
-      "function": "SDA1_A*1",
-      "direction": "bidir",
-      "irq": null,
+      "signal": "BTN_BACK_N",
+      "subsystem": "ui_buttons",
+      "function": "IRQ15",
+      "direction": "input",
+      "irq": "IRQ15",
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
       "table_1_17_tokens": [
@@ -1919,16 +1908,16 @@
         "ET1_LINKSTA",
         "GTIOC0B"
       ],
-      "notes": "GT911 capacitive touch I2C1 SDA (0x5D)"
+      "notes": "Dedicated Back tactile switch SW4 (C&K PTS645VM58-2 LFS) + 10k PU + 1k/100nF RC + PESD3V3S1BA ESD TVS"
     },
     {
       "ball": "P13",
       "port": "P512",
-      "signal": "TP_I2C_SCL",
-      "subsystem": "display_touch",
-      "function": "SCL1_A*1",
-      "direction": "output",
-      "irq": null,
+      "signal": "BTN_ACTION_N",
+      "subsystem": "ui_buttons",
+      "function": "IRQ14",
+      "direction": "input",
+      "irq": "IRQ14",
       "io_domain": "+3V3_MCU",
       "external_domain": "3.3V",
       "table_1_17_tokens": [
@@ -1939,18 +1928,18 @@
         "ET1_INT",
         "GTIOC0A"
       ],
-      "notes": "GT911 capacitive touch I2C1 SCL"
+      "notes": "Dedicated Action tactile switch SW5 (C&K PTS645VM58-2 LFS) + 10k PU + 1k/100nF RC + PESD3V3S1BA ESD TVS"
     },
     {
       "ball": "R13",
       "port": "P513",
-      "signal": "LCD_TCON3",
-      "subsystem": "display_glcdc",
-      "function": "LCD_TCON3_B",
-      "direction": "output",
+      "signal": "NC_P513",
+      "subsystem": "unassigned",
+      "function": "NC",
+      "direction": "unconnected",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "none",
       "table_1_17_tokens": [
         "IRQ31",
         "SCK8_A",
@@ -1962,7 +1951,7 @@
         "LCD_TCON3_B",
         "VIO_FLD"
       ],
-      "notes": "GLCDC TCON3"
+      "notes": "Freed from removed TPS65150 external bias PMIC; CFAF800480E3-050SN ST7262 has integrated bias"
     },
     {
       "ball": "R14",
@@ -1983,7 +1972,7 @@
         "GTIOC13B",
         "LCD_EXTCLK_B"
       ],
-      "notes": "TPS61169 backlight PWM dim (hardware GPT13B GTIOC13B) + 100k PD"
+      "notes": "TPS61169 backlight PWM dim for CFAF800480E3-050SN (138.8 mA @ 12.0 V, R38=1.47R 1%) + 100k PD R39"
     },
     {
       "ball": "P15",
@@ -2144,7 +2133,7 @@
         "IRQ24",
         "OM_1_SIO6"
       ],
-      "notes": "TFT & GT911 reset"
+      "notes": "CFAF800480E3-050SN Pin 31 DISP / ST7262 STBYB active-high display enable (100k PD R49 keeps panel OFF/Hi-Z in reset & Standby)"
     },
     {
       "ball": "M2",

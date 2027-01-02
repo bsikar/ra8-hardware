@@ -2,10 +2,11 @@
 
 #chapter_header(
   6,
-  "Wi-Fi 6 Radio, CSI-2 Camera, Controls & Sensors",
-  sheets: "P15–P18 (radio_esp32, camera, user_controls, orientation_sensor)",
+  "Wi-Fi 6 Radio, Controls & Sensors (Camera/Flash Removed)",
+  sheets: "P15, P17–P18 (radio_esp32, user_controls, orientation_sensor; camera.kicad_sch removed)",
   summary: [
-    Complete chip-by-chip electrical, analytical, RF/optical keep-out, and bench-testability verification of all peripheral communication, imaging, human-interface, and environmental sensing hardware across Sheets `P15` through `P18` (`130` placed components: `16` active ICs and modules, `2` board connectors, `6` tactile switches, `7` ESD protection diodes, `1` ceramic flash LED, `1` shielded power inductor, `15` dedicated `1.0 mm` bench test points, and supporting precision passives). Every active pin is verified against the live XML netlist (`ereader_rev1_netlist.xml`), canonical BOM (`ereader_rev1_bom.csv`), `ra8p1_pinmux.json`, `specialty_modules.json`, official vendor datasheets, and the V3.6b unibody enclosure envelope.
+    *Rev 1.0 Scope Update:* The rear `IMX708` camera (`J304`, `U317`, `U318`, `U328`), flash/torch driver (`U319` `TPS61052DRCT`, `L304`, `D306`), and shutter button (`SW305`, `R375/R376`, `C368`, `D313`) have been **removed** from the schematics, specs, and flush clear-back enclosure. Camera/flash sections below remain for historical archive only; `MK400` MEMS mic + `U450` (`TLV320ADC5120`) + `U451` LDO remain **ACTIVE**.
+    Complete chip-by-chip electrical, analytical, RF keep-out, and bench-testability verification of peripheral communication, human-interface, and environmental sensing hardware across Sheets `P15`, `P17`, and `P18`. Every active pin is verified against `ra8p1_pinmux.json`, `specialty_modules.json`, and official vendor datasheets.
   ],
 ) <ch06-radio-camera-sensors>
 
@@ -14,8 +15,8 @@
 Sheets `P15` through `P18` implement the wireless, imaging, tactile-control, and environmental-awareness perimeter of the RA8 hardware platform while preserving strict power-domain isolation (`I_off` zero-back-powering on every power-gated domain) and ultra-low standby current in e-reader sleep mode:
 
 - *Wi-Fi 6 / BLE 5.3 Co-Processor (`P15`, `radio_esp32`):* An `ESP32-C6-WROOM-1-N8` (`U309`) powered from a gated `+3V3_RADIO` island (`U310` `TPS22964CYZPT`) monitored by a precision `3.048 V` supervisor (`U311` `TPS389001DSET`). Its `RADIO_PG` output gates all twelve host-interface lines through powered-off-protected bilateral switches (`U313`, `U314` `TMUX1511RSVR`), a single-supply `RADIO_PG`-gated analog switch (`U316` `TS5A3166DBVR`), and a dual-supply `I_off` Schmitt-trigger level translator (`U315` `TXU0304PWR`), while `U312` + `U324` form a contention-free open-drain `C6_EN` reset path exposed alongside UART0 and `IO9` on `J303`.
-- *Rear 12 MP CSI-2 Camera & Flash (`P16`, `camera`):* A 15-pin vertical ZIF receptacle (`J304` `TE 1-1734248-5`) mates directly to a Raspberry Pi Camera Module 3 (`SC1223`, Sony `IMX708` + `DW9807` VCM autofocus) via a developable dual-`45°` origami-folded `50–60 mm` Wurth Type 2 FFC. Imaging power (`CAM_3V3`) is regulated by a `7 µVrms` LDO (`U317` `TPS7A2033PDBVR`), `CAM_PWUP` is hardware-sequenced by `U318` (`SN74LVC1G97DBVR` + `R374`/`C367`), `IIC1_CAM` is isolated against back-powering by `U328` (`PCA9306DCUR`), and rear flash/torch illumination is driven by a `2 MHz` synchronous boost (`U319` `TPS61052DRCT` + `L304` + `D306` Cree XLamp XQ-E).
-- *Physical Tactile Controls (`P17`, `user_controls`):* Six side-actuated `EVQP7A01P` switches (`SW300–SW305`) guarded by `±30 kV` `ESD441DPYR` diodes (`D307–D311`, `D313`) and hardware `1 kΩ / 100 nF` RC filters, driving deep-standby wake interrupts (`IRQ21/23/24/25/27-DS`) and the zero-bleed `POWER_SW_PB_N` input to `P12`.
+- *Rear 12 MP CSI-2 Camera & Flash (`P16`, `camera`):* **REMOVED in Rev 1.0** (no-camera flush clear-back enclosure scope update; freed MCU balls `P13/U15/R15/B14/B15` and `MIPI_*` marked `no_connect` in `mcu_interfaces.kicad_sch`). *(Historical note below retained for archive only.)*
+- *Physical Tactile Controls (`P17`, `user_controls`):* Five side-actuated `EVQP7A01P` switches (`SW300–SW304`; `SW305` shutter removed) guarded by `±30 kV` `ESD441DPYR` diodes (`D307–D311`) and hardware `1 kΩ / 100 nF` RC filters, driving deep-standby wake interrupts (`IRQ23/24/25/27-DS`) and the zero-bleed `POWER_SW_PB_N` input to `P12`.
 - *Motion, Ambient Light & Folio Cover Sensors (`P18`, `orientation_sensor`):* An `LIS2DTW12TR` accelerometer (`U320`, `0x18`), `OPT4001DTSR` ambient light sensor (`U321`, `0x44`), and `DRV5032FADBZR` omnipolar Hall cover sensor (`U322` + `D312`) residing on `+3V3_MCU` and the shared `I2C_SENS` (`IIC0_A`) bus with `R360`/`R361 = 4.7 kΩ` pull-ups engineered for `I_OL < 2.0 mA`.
 
 #eng_table(

@@ -5484,7 +5484,7 @@
 		)
 		(uuid "2b19cc9f-41f2-4e39-b95a-741f3a9a7e45")
 	)
-	(text "CMS-013: LT3042 MIPI host 1.8 V supply - conditional design screens\nR95: 18k, 0.1%, 25ppm/C; ISET 98..102uA, offset +/-2mV, leakage alloc 100nA.\nModeled DC: 1.754..1.846 V; RA8P1 range 1.65..1.95 V. R94 1k load (>=1.62mA).\nC110 100nF 50V X7R (C1608X7R1H104K080AA): min 94.7nF; SET slope 0.00108V/us.\nSET charging model is not a guaranteed OUT ramp; RA8P1 min rise 8.4us/V.\nC108/C109: 22uF * 0.8 * 0.85 * 0.6 = 8.98uF each (>=4.7uF req); verify bias/leakage.\nEN/UV driven by CAM_PWR_EN (R388 100k PD); PGFB tied to +3V3_MCU; fast start disabled.\nILIM grounded; PG unused. Bring-up check: measure AVCC_MIPI -> VCC18_MIPI leakage\nwhen CAM_PWR_EN=0 (if non-zero on silicon, keep CAM_PWR_EN asserted at init).\nADI LT3042 Rev C; RA8P1 Tables 2.2, 2.39, 2.44. See design/camera_storage_interfaces.md."
+	(text "CMS-013: LT3042 MIPI host 1.8 V supply - conditional design screens\nR95: 18k, 0.1%, 25ppm/C; ISET 98..102uA, offset +/-2mV, leakage alloc 100nA.\nModeled DC: 1.754..1.846 V; RA8P1 range 1.65..1.95 V. R94 1k load (>=1.62mA).\nC110 100nF 50V X7R (C1608X7R1H104K080AA): min 94.7nF; SET slope 0.00108V/us.\nSET charging model is not a guaranteed OUT ramp; RA8P1 min rise 8.4us/V.\nC108/C109: 22uF * 0.8 * 0.85 * 0.6 = 8.98uF each (>=4.7uF req); verify bias/leakage.\nEN/UV tied low via R388 100k PD (camera removed); PGFB tied to +3V3_MCU; fast start disabled.\nILIM grounded; PG unused. Bring-up check: measure AVCC_MIPI -> VCC18_MIPI leakage\nwhen EN/UV=0 (camera removed; U23 held cleanly disabled).\nADI LT3042 Rev C; RA8P1 Tables 2.2, 2.39, 2.44. See design/camera_storage_interfaces.md."
 		(exclude_from_sim no)
 		(at 35.56 254.0 0)
 		(effects
@@ -14282,6 +14282,14 @@
 		(pin "1"
 			(uuid "571e2b0a-f971-4737-b297-d33e82613b3d")
 		)
+		(instances
+			(project "ra8-dap-ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
+					(reference "#PWR0921")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -14330,6 +14338,14 @@
 		)
 		(pin "1"
 			(uuid "86e17c74-a0d8-4b22-8328-f72ad69975a7")
+		)
+		(instances
+			(project "ra8-dap-ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/198cc37d-6c5c-468c-9fd6-b5d3ced7957b"
+					(reference "#PWR0904")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(wire
@@ -14382,22 +14398,11 @@
 	)
 
 	(wire
-		(pts (xy 62.23 220.98) (xy 27.94 220.98))
+		(pts (xy 62.23 220.98) (xy 35.56 220.98))
 		(stroke (width 0) (type default))
 		(uuid "5737b2b4-19cb-5329-91b2-37ce9f3b7a30")
 	)
 	(junction (at 35.56 220.98) (diameter 0) (color 0 0 0 0) (uuid "13603d5a-1915-56b3-b6c1-8d9bfec5f81c"))
-	(global_label "CAM_PWR_EN"
-		(shape input)
-		(at 27.94 220.98 180)
-		(fields_autoplaced yes)
-		(effects (font (size 1.27 1.27)) (justify right))
-		(uuid "6a7ab509-d43d-5339-a87d-2b215da1e3c8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 27.94 220.98 0)
-			(effects (font (size 1.016 1.016)) (hide yes))
-		)
-	)
 	(symbol
 		(lib_id "Device:R")
 		(at 35.56 224.79 0)
@@ -14866,7 +14871,7 @@
 			)
 		)
 	)
-			(text "TP5 (+3V3_MCU): 3.30V nom (3.20-3.45V)\nTP6 (+1V8_MIPI_HOST): 1.80V (CAM_PWR_EN=1), 0V off\nTP7 (GND): 0V local return"
+			(text "TP5 (+3V3_MCU): 3.30V nom (3.20-3.45V)\nTP6 (+1V8_MIPI_HOST): 0V off (camera removed)\nTP7 (GND): 0V local return"
 		(exclude_from_sim no)
 		(at 347.98 151.13 0)
 		(effects

@@ -1,0 +1,52 @@
+{
+  "Audio:TI_DMQ0006A_VQFN-HR-6_1.5x1.5mm": {
+    "refs": [
+      "U402"
+    ],
+    "model": "${KIPRJMOD}/../libs/3dmodels/DAP_Custom.3dshapes/ti_dmq0006a_vqfn_hr6_1p5x1p5.step",
+    "source": "generated (DAP_Custom.3dshapes, AP214 closed-manifold B-Rep)"
+  },
+  "Package_SO:SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm": {
+    "refs": [
+      "U429",
+      "U430",
+      "U431",
+      "U432",
+      "U433",
+      "U434",
+      "U435",
+      "U436"
+    ],
+    "model": "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm.step",
+    "source": "KiCad 10 stock library (exact 3.9x4.9mm P1.27mm SOIC-8-1EP body, 6.0mm span, 1.55mm H)"
+  },
+  "Package_DFN_QFN:Texas_RSW0010A_UQFN-10_1.4x1.8mm_P0.4mm": {
+    "refs": [
+      "U214",
+      "U215"
+    ],
+    "model": "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/UQFN-10_1.4x1.8mm_P0.4mm.step",
+    "source": "KiCad 10 stock library (exact 1.4x1.8mm UQFN-10 body, 0.58mm H)"
+  },
+  "Package_DFN_QFN:UQFN-16_1.8x2.6mm_P0.4mm": {
+    "refs": [
+      "U460"
+    ],
+    "model": "${KIPRJMOD}/../libs/3dmodels/RA8_Custom.3dshapes/qfn_uqfn16_1p8x2p6_p0p4.step",
+    "source": "RA8_Custom.3dshapes (existing build123d STEP, 1.84x2.64x0.565mm)"
+  },
+  "Package_DFN_QFN:Texas_UQFN-10_1.5x2mm_P0.5mm": {
+    "refs": [
+      "U216"
+    ],
+    "model": "${KIPRJMOD}/../libs/3dmodels/RA8_Custom.3dshapes/uqfn_10_1p5x2_p0p5.step",
+    "source": "RA8_Custom.3dshapes (existing build123d STEP, 1.54x2.04x0.565mm)"
+  },
+  "Package_LGA:LGA-8_8x6.2mm_P1.27mm": {
+    "refs": [
+      "U108"
+    ],
+    "model": "${KIPRJMOD}/../libs/3dmodels/DAP_Custom.3dshapes/lga_8_8x6p2_p1p27.step",
+    "source": "generated (DAP_Custom.3dshapes, AP214 closed-manifold B-Rep)"
+  }
+}

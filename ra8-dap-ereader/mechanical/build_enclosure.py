@@ -1,20 +1,20 @@
-"""Parametric B-Rep mechanical enclosure assembly (V3.6 Monolithic: iPhone 17e x EPZ TP35 Pro x Questyle M15i).
+"""Parametric B-Rep mechanical enclosure assembly (V3.7 No-Cam Flush Crystal-Clear Showcase Back).
 
-Builds the complete V3.6 multi-body IP54/IPX4+-sealed DFA-optimized enclosure in Build123d, derived
+Builds the complete V3.7 multi-body IP54/IPX4+-sealed DFA-optimized enclosure in Build123d, derived
 1:1 from KiCad PCB datums in ``pcb_mechanical_envelope.json`` under rigid 3D transform
 Ry(180 deg) (F.Cu facing -Z rear at Z=16.00 mm, B.Cu facing +Z front at Z=17.60 mm):
 
-  * V3.6 Monolithic Rear Glass Backplate: Single flush tempered-glass backplate (01_rear_pmma_window,
-    Y=[-70.24, +81.50]) spans continuously across BOTH the lower crystal-clear audio showcase window AND
-    the upper camera + RF antenna zone with underside matte obsidian-graphite ceramic frit (01b_rear_upper_frit)
-    and NCVM Cerakote dark-graphite color-matched top RF perimeter rim (20a/20b) — ZERO two-tone plastic band!
-  * NOTE (Monolithic Cover Glass): Parts 03_display_glass + 19_front_optical_mask (front) and 01_rear_pmma_window
-    + 01b_rear_upper_frit (rear) each represent ONE monolithic laminated glass sheet with underside ceramic frit.
-  * NOTE (Rev 2 ECO — microSD Tray & Status Light Pipes): Rev 1 PCB J100 (DM3AT-SF-PEJM5) is a bare-card
-    push-push socket; Part 14 is therefore a flush waterproof CNC O-ring port plug actuated by a sealed
-    exterior SIM-pin rocker (14b) outboard of the O-ring (zero water leak path). Rev 2 ECO upgrades J100
-    to a tray-eject socket (Molex 505330 / Hirose KP15B) + full 15.2x11.2 mm sled, and adds dedicated
-    rear-facing PCB status LEDs + light pipes (omitted from Rev 1 CAD to match ereader_rev1.kicad_pcb 1:1).
+  * V3.7 Flush Crystal-Clear Glass Showcase Back (Camera, Flash & Shutter Removed):
+    Single monolithic flush crystal-clear dual-AR tempered-glass backplate (01_rear_pmma_window,
+    Y=[-70.24, +81.44], X=[-52.94, +52.94]) spanning the FULL height of the device with ZERO camera
+    bump, ZERO camera pill/bezel/gold ring, ZERO flash hole/diffuser/baffle tube, ZERO opaque upper
+    ceramic frit, and ZERO SW305 lower-right shutter button slot!
+  * Unobstructed RF Clearance: Full-height dielectric tempered glass behind both U309 (ESP32-C6) and
+    U405 (FSC-BT1058) + 100% dielectric PPS/LCP RF perimeter rim (20a/20b for Y >= +63.56 mm) + PEEK
+    fasteners in the RF zone -> 0.0000 mm^3 RF metal obstruction.
+  * Full I/O & Control Retention: Keeps MK400 bottom MEMS mic duct + ePTFE vent, dual bottom USB-C
+    (J200/J200B), 3.5 mm / 4.4 mm audio jacks (J401/J402), flush waterproof microSD port plug (J100),
+    and all 5 side buttons (SW300..SW304), plus verified B.Cu clearance over U108 (8GB SD NAND).
 """
 
 from __future__ import annotations
@@ -58,7 +58,6 @@ DIAMOND_CHAMFER = 0.35                            # Subtle 0.35 mm diamond-cut c
 
 # Flush Color-Matched RF Antenna Window split (ZERO ugly hood, ZERO wide V-groove!)
 Y_RF_SPLIT = 63.50                                # 100% dielectric PPS/LCP for Y >= +63.50 (clears U309/U405!)
-Y_SHOWCASE_TOP = 31.80                            # Top edge of lower-rear tempered-glass audio showcase window
 RF_RABBET_W = 2.00                                # Open 2.0 mm 3-axis CNC stepped rabbet (stops below Z_SPLIT flange!)
 HAIRLINE_SEAM = 0.06                              # Precision 0.06 mm hairline CNC slip fit (NO wide V-grooves!)
 
@@ -129,25 +128,21 @@ CASE_BOSS_XY = [
 ]
 REAR_SCREW_SEAT_Z = 2.00
 
-# Minimalist iPhone 17e Rear Camera & Flush Flash (NO chunky visor bar!)
-D306_X, D306_Y = [float(v) for v in OPT["D306"]["cad_xy_mm"]]  # (+25.5, +42.0)
-CAM_LENS_X, CAM_LENS_Y = [
-    float(v) for v in ENV.get("enclosure_v25", {}).get("camera_lens_cad_xy_mm", [41.0, D306_Y])
-]  # (+41.0, +42.0)
-CAM_RING_Z_BOT = -0.75                            # <= 0.85 mm minimal iPhone 17e circular lens ring!
-STABILITY_PAD_Z_BOT = -0.95                       # V3.4+: 0.20 mm dynamic clearance over 0.75 mm lens ring + 0.50 mm pocket!
+# V3.7 No-Cam Flush Rear: low-profile 0.35 mm anti-scratch silicone corner pads (ZERO camera bump -> 0.000 mm wobble!)
+STABILITY_PAD_Z_BOT = -0.35                       # 0.35 mm desk-scratch clearance for flush anodized rim & AR rear glass
 STABILITY_PAD_XY = [(-50.5, -73.4), (50.5, -73.4), (-48.0, 84.2), (48.0, 84.2)]
 
-# Monolithic Full-Height Rear Tempered-Glass Backplate (Y=[-70.30, +81.50] symmetric 8.5 mm top/bottom rim!)
-# Lower zone (Y<=+31.80): crystal-clear AR showcase over ENIG-gold PCBA; Upper zone (Y>+31.80): underside obsidian ceramic frit!
+# Monolithic Full-Height Flush Crystal-Clear Rear Tempered-Glass Showcase Backplate (Y=[-70.30, +81.50] symmetric 8.5 mm rim!)
+# 100% crystal-clear AR tempered glass from audio showcase bay all the way over U309 (ESP32-C6) & U405 (FSC-BT1058)!
 REAR_WIN_W = 109.0                                # Inner rebate X in [-54.50, +54.50]
 REAR_WIN_Y_MIN = -71.80                           # Inner rebate Y_min (tracks CASE_Y_MIN=-78.80!)
 REAR_GLASS_Y_MAX = 81.50                          # Symmetric 8.50 mm top perimeter frame (90.00 - 8.50 = +81.50!)
-REAR_UPPER_GLASS_Z = 0.75                         # 0.70 mm flush upper glass+frit seated cleanly over Z=0.75..1.90 sub-floor!
-REAR_FRIT_T = 0.12                                # 0.12 mm underside matte obsidian-graphite ceramic frit (Z=0.63..0.75)
 REAR_WIN_R = 4.20
-GLASS_RABBET_W = 1.50                             # 1.50 mm positive retention & VHB/silicone sealing ledge!
+GLASS_RABBET_W = 1.50                             # 1.50 mm continuous perimeter retention & VHB/silicone sealing ledge!
 GLASS_RABBET_Z = 1.05
+
+# U108 8GB SD NAND on B.Cu (KiCad (11.5, 56.5) -> CAD (+44.5, +20.5), Z=[17.60, 18.52])
+U108_X, U108_Y = [float(v) for v in MAJ["U108"]["cad_xy_mm"]]
 
 # True EVQP7A01P side-actuated switch datum (kicad_bbox.x_min = -0.125 -> X_cad = +56.125!)
 SW_ACT_X = 56.0 - float(BTNS["SW300"]["kicad_bbox_mm"]["x_min"])  # +56.125 mm
@@ -314,28 +309,18 @@ def build_chassis_rear() -> Solid:
                     Circle(0.30)
             extrude(amount=12.0, mode=Mode.SUBTRACT)
 
-        # 2b. Monolithic Rear Tempered-Glass Backplate Aperture & Upper Sub-Floor Recess!
-        #     Lower zone (Y <= +31.80): full through-cut + 1.50 mm CNC rebate step (crystal-clear audio showcase!).
-        #     Upper zone (Y = +31.80 .. +63.50): 0.75 mm deep precision outer recess (Z = 0.00..0.75) seating the
-        #     monolithic frit-backed tempered glass flush over the intact Z=0.75..1.90 structural sub-floor!
+        # 2b. Full-Height Flush Crystal-Clear Rear Tempered-Glass Showcase Aperture & Continuous 1.50 mm Rebate!
+        #     V3.7 No-Cam: Full through-cut across Y=[-70.30, +81.50] (clipped at Y=63.50 here, continued in 20a_rf_crown_rear)
+        #     -> ZERO solid aluminum floor under U309 (ESP32-C6) & U405 (FSC-BT1058), ZERO camera/flash holes!
         ext_w = REAR_WIN_W - 2.0 * GLASS_RABBET_W         # 106.00 mm exterior glass opening
         ext_y_min = REAR_WIN_Y_MIN + GLASS_RABBET_W       # -70.30 mm
-        ext_y_max = Y_SHOWCASE_TOP                        # +31.80 mm
-        ext_len = ext_y_max - ext_y_min
-        ext_cy = 0.5 * (ext_y_min + ext_y_max)
+        full_len = REAR_GLASS_Y_MAX - ext_y_min           # 151.80 mm
+        full_cy = 0.5 * (ext_y_min + REAR_GLASS_Y_MAX)    # +5.60 mm
 
-        # Full monolithic rear glass outer recess (Z = 0.00 .. 0.75) spanning Y = -70.30 .. +81.50 (clipped at Y=63.50 here)
-        full_len = REAR_GLASS_Y_MAX - ext_y_min
-        full_cy = 0.5 * (ext_y_min + REAR_GLASS_Y_MAX)
+        # Full-height through-cut (Z = -0.5 .. FLOOR_T = 1.90)
         with BuildSketch(Plane.XY.offset(-0.5)):
             with Locations((0.0, full_cy)):
                 RectangleRounded(ext_w, full_len, REAR_WIN_R - 0.8)
-        extrude(amount=REAR_UPPER_GLASS_Z + 0.5, mode=Mode.SUBTRACT)
-
-        # Lower showcase window through-cut (Z = -0.5 .. FLOOR_T) strictly for Y <= Y_SHOWCASE_TOP (+31.80)
-        with BuildSketch(Plane.XY.offset(-0.5)):
-            with Locations((0.0, ext_cy)):
-                RectangleRounded(ext_w, ext_len, REAR_WIN_R - 0.8)
         extrude(amount=FLOOR_T + 1.0, mode=Mode.SUBTRACT)
 
         # Crisp 0.35 mm diamond-cut accent chamfer framing the full monolithic rear glass aperture!
@@ -350,53 +335,17 @@ def build_chassis_rear() -> Solid:
             except Exception:
                 pass
 
-        # Internal 1.50 mm CNC rebate step (Z = GLASS_RABBET_Z=1.05 .. FLOOR_T=1.90) seating lower tempered glass & VHB seal!
-        rab_y_min = REAR_WIN_Y_MIN
-        rab_y_max = Y_SHOWCASE_TOP + GLASS_RABBET_W
-        rab_len = rab_y_max - rab_y_min
-        rab_cy = 0.5 * (rab_y_min + rab_y_max)
+        # Continuous internal 1.50 mm CNC rebate step (Z = GLASS_RABBET_Z=1.05 .. FLOOR_T=1.90) seating full-height tempered glass!
+        rab_y_min = REAR_WIN_Y_MIN                        # -71.80 mm
+        rab_y_max = REAR_GLASS_Y_MAX + GLASS_RABBET_W     # +83.00 mm
+        rab_len = rab_y_max - rab_y_min                   # 154.80 mm
+        rab_cy = 0.5 * (rab_y_min + rab_y_max)            # +5.60 mm
         with BuildSketch(Plane.XY.offset(GLASS_RABBET_Z)):
             with Locations((0.0, rab_cy)):
                 RectangleRounded(REAR_WIN_W, rab_len, REAR_WIN_R)
         extrude(amount=FLOOR_T - GLASS_RABBET_Z + 0.3, mode=Mode.SUBTRACT)
 
-        # 2c. Minimalist iPhone 17e rear camera & flash bores + INTERNAL AXIAL O-RING & FLANGE COUNTERBORES!
-        with BuildSketch(Plane.XY.offset(-0.5)):
-            with Locations((CAM_LENS_X, CAM_LENS_Y)):
-                Circle(7.16)
-        extrude(amount=FLOOR_T + 1.0, mode=Mode.SUBTRACT)
-        with BuildSketch(Plane.XY.offset(FLOOR_T - 0.35)):
-            with Locations((CAM_LENS_X, CAM_LENS_Y)):
-                Circle(8.05)
-        extrude(amount=0.50, mode=Mode.SUBTRACT)
-
-        with BuildSketch(Plane.XY.offset(-0.5)):
-            with Locations((D306_X, D306_Y)):
-                Circle(3.56)
-        extrude(amount=FLOOR_T + 1.0, mode=Mode.SUBTRACT)
-        with BuildSketch(Plane.XY.offset(FLOOR_T - 0.35)):
-            with Locations((D306_X, D306_Y)):
-                Circle(4.45)
-        extrude(amount=0.50, mode=Mode.SUBTRACT)
-
-        # 2x internal standoffs on gunmetal rear floor for separate SC1223 camera carrier bracket (Z_seat = 10.60 mm!)
-        for mx in (CAM_LENS_X - 10.5, CAM_LENS_X + 10.5):
-            with BuildSketch(Plane.XY.offset(FLOOR_T)):
-                with Locations((mx, CAM_LENS_Y + 9.0)):
-                    Circle(2.0)
-            extrude(amount=10.55 - FLOOR_T)
-            with BuildSketch(Plane.XY.offset(6.50)):
-                with Locations((mx, CAM_LENS_Y + 9.0)):
-                    Circle(0.80)
-            extrude(amount=4.20, mode=Mode.SUBTRACT)
-
-        # 2c-bis. Dedicated recessed CSI-2 FFC service bay in solid aluminum rear floor (Z = 1.55..1.90)
-        with BuildSketch(Plane.XY.offset(1.55)):
-            with Locations((38.0, 42.2)):
-                RectangleRounded(16.8, 13.6, 2.0)
-        extrude(amount=FLOOR_T - 1.55 + 0.10, mode=Mode.SUBTRACT)
-
-        # 2d. 2x Lower Rear Corner Recessed Pockets for Anti-Wobble Silicone Stability Pads (0.50 mm deep pocket!)
+        # 2d. 2x Lower Rear Corner Recessed Pockets for Low-Profile Silicone Stability Pads (0.50 mm deep pocket!)
         for px, py in STABILITY_PAD_XY[:2]:
             with BuildSketch(Plane.XY.offset(-0.1)):
                 with Locations((px, py)):
@@ -411,21 +360,20 @@ def build_chassis_rear() -> Solid:
                     RectangleRounded(3.60, RF_RABBET_W + 1.0, 1.40)
             extrude(amount=(Z_SPLIT - 1.30) - 4.20, mode=Mode.SUBTRACT)
 
-            # Vertical +Z crown-retention lug fused deep into ±X wall (Y=59.2..62.8, Z=5.0..9.2) w/ vertical M2.0 tap!
+            # Vertical +Z crown-retention lug fused deep into ±X wall (Y=58.6..63.50, Z=5.0..9.2 -> 0.00 mm^3 in RF crown!)
             with BuildSketch(Plane.XY.offset(5.0)):
-                with Locations((sx * 58.6, 60.8)):
+                with Locations((sx * 58.6, 60.5)):
                     RectangleRounded(6.6, 3.8, 1.2)
-                with Locations((sx * 57.10, 62.0)):
+                with Locations((sx * 57.10, 61.5)):
                     Circle(2.0)
             extrude(amount=4.20)
             with BuildSketch(Plane.XY.offset(5.60)):
-                with Locations((sx * 57.10, 62.0)):
+                with Locations((sx * 57.10, 61.5)):
                     Circle(0.80)
             extrude(amount=4.0, mode=Mode.SUBTRACT)
 
-        # 3a. Continuous U-shaped molded silicone lap-gasket groove along Y=+63.50 seam
-        # V3.6b CNC fix: horizontal floor span opens directly to Z=0.75 glass-recess floor (Z=0.75..1.15 open-face channel),
-        # eliminating any thin foil lip while leaving 0.75 mm solid interior floor (Z=1.15..1.90) & 0.70 mm outer rim floor!
+        # 3a. Symmetric Left & Right L-Shaped Molded Silicone Lap-Gasket Grooves along Y=+63.50 seam
+        # V3.7: trimmed strictly outboard of full-height glass rebate (|X| >= 54.60 mm) so zero gasket crosses clear glass!
         seam_plane = Plane(origin=(0.0, Y_RF_SPLIT + 0.05, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
         with BuildSketch(seam_plane):
             with Locations((0.0, 18.50)):
@@ -434,6 +382,8 @@ def build_chassis_rear() -> Solid:
                 RectangleRounded(123.38, 34.70, 2.20, mode=Mode.SUBTRACT)
             with Locations((0.0, 29.00)):
                 Rectangle(130.0, 22.0, mode=Mode.SUBTRACT)
+            with Locations((0.0, 18.50)):
+                Rectangle(109.20, 40.0, mode=Mode.SUBTRACT)
         extrude(amount=0.45, mode=Mode.SUBTRACT)
 
         # 3b. (Moved below Step 5 so CASE_BOSS_XY bridges never intrude into the continuous O-ring gland!)
@@ -681,69 +631,44 @@ def build_chassis_rear() -> Solid:
                     RectangleRounded(5.22, 2.62, 0.92)
             extrude(amount=WALL_T + 4.0, mode=Mode.SUBTRACT)
 
-        # 9c. 6.0 mm tall finger-contoured scalloped recess for Camera Control Shutter (SW305)
-        sh_y = BTNS["SW305"]["cad_xy_mm"][1]
-        with BuildSketch(Plane.YZ.offset(wall_x_out - 0.55)):
-            with Locations((sh_y, BTN_Z_C)):
-                RectangleRounded(15.0, 6.0, 2.8)
-        extrude(amount=1.10, mode=Mode.SUBTRACT)
-        with BuildSketch(Plane.YZ.offset(wall_x_out - WALL_T - 2.0)):
-            with Locations((sh_y, BTN_Z_C)):
-                RectangleRounded(10.32, 2.52, 1.02)
-        extrude(amount=WALL_T + 4.0, mode=Mode.SUBTRACT)
+        # V3.7: SW305 lower-right shutter button slot REMOVED — solid unbroken dark-graphite aluminum lower-right rail!
 
     assert len(bp.part.solids()) == 1, f"Expected 1 chassis solid, got {len(bp.part.solids())}"
     return bp.part.solids()[0]
 
 
-def build_rear_showcase_glass() -> tuple[Solid, Solid]:
-    """Parts 01 & 01b: Monolithic full-height flush rear tempered-glass backplate (Y=[-70.24, +81.50]) + underside obsidian frit!
+def build_rear_showcase_glass() -> Solid:
+    """Part 01: Full-height flush crystal-clear AR tempered-glass showcase backplate (Y=[-70.24, +81.44]).
 
-    Spans continuously across BOTH the crystal-clear lower audio showcase (Y<=+31.80) AND the upper camera + RF zone
-    (Y=+31.80..+81.50) with underside matte obsidian-graphite ceramic frit (01b_rear_upper_frit, 100% RF-transparent!)
-    and crisp 0.06 mm hairline circular cutouts for 09_camera_barrel & 11_flash_diffuser — ZERO two-tone plastic band!
+    V3.7 No-Cam: 100% crystal-clear monolithic aluminosilicate glass spanning BOTH the lower audio showcase
+    AND the upper MCU / RF zone (U309 ESP32-C6 & U405 FSC-BT1058) with ZERO camera/flash holes, ZERO bump,
+    and ZERO opaque ceramic frit! Seated in the continuous 1.50 mm perimeter CNC rebate (Z=1.05..1.90) with
+    a 0.30 mm optical air gap over 18_battery_armor_plate.
     """
     ext_w = REAR_WIN_W - 2.0 * GLASS_RABBET_W - 2.0 * HAIRLINE_SEAM   # 105.88 mm
     ext_y_min = REAR_WIN_Y_MIN + GLASS_RABBET_W + HAIRLINE_SEAM       # -70.24 mm
-    ext_y_max_lo = Y_SHOWCASE_TOP - HAIRLINE_SEAM                     # +31.74 mm
-    ext_y_max_hi = REAR_GLASS_Y_MAX - HAIRLINE_SEAM                   # +81.44 mm
-    full_len = ext_y_max_hi - ext_y_min                               # 151.68 mm
-    full_cy = 0.5 * (ext_y_min + ext_y_max_hi)
+    ext_y_max = REAR_GLASS_Y_MAX - HAIRLINE_SEAM                      # +81.44 mm
+    full_len = ext_y_max - ext_y_min                                  # 151.68 mm
+    full_cy = 0.5 * (ext_y_min + ext_y_max)                           # +5.60 mm
 
-    lo_len = ext_y_max_lo - ext_y_min
-    lo_cy = 0.5 * (ext_y_min + ext_y_max_lo)
+    flg_w = REAR_WIN_W - 0.16                                         # 108.84 mm (seats inside 1.50 mm continuous rebate!)
+    flg_y_min = REAR_WIN_Y_MIN + 0.08                                 # -71.72 mm
+    flg_y_max = REAR_GLASS_Y_MAX + GLASS_RABBET_W - 0.08              # +82.92 mm
+    flg_len = flg_y_max - flg_y_min                                   # 154.64 mm
+    flg_cy = 0.5 * (flg_y_min + flg_y_max)                            # +5.60 mm
 
-    flg_w = REAR_WIN_W - 0.16                                         # 108.84 mm (seats inside 1.50 mm lower CNC rebate!)
-    flg_y_min = REAR_WIN_Y_MIN + 0.08
-    flg_y_max = Y_SHOWCASE_TOP + GLASS_RABBET_W - 0.08
-    flg_len = flg_y_max - flg_y_min
-    flg_cy = 0.5 * (flg_y_min + flg_y_max)
-
-    # Part 01: Continuous outer clear anti-reflective tempered-glass monolith (Z=0.05..0.62 upper, Z=0.05..1.90 lower)
     with BuildPart() as bp:
-        # Full-height monolithic exterior glass layer (Z = 0.05 .. 0.62 -> zero seam across Y=+31.80 & Y=+63.50!)
+        # Flush crystal-clear exterior glass layer (Z = 0.05 .. GLASS_RABBET_Z = 1.05)
         with BuildSketch(Plane.XY.offset(GLASS_Z_OUT)):
             with Locations((0.0, full_cy)):
                 RectangleRounded(ext_w, full_len, REAR_WIN_R - 0.86)
-        extrude(amount=(REAR_UPPER_GLASS_Z - REAR_FRIT_T) - GLASS_Z_OUT)
+        extrude(amount=GLASS_RABBET_Z - GLASS_Z_OUT + 0.05)
 
-        # Lower showcase glass thickness & rebate flange (Z = 0.60 .. FLOOR_T=1.90, Y <= +31.80)
-        with BuildSketch(Plane.XY.offset(REAR_UPPER_GLASS_Z - REAR_FRIT_T - 0.03)):
-            with Locations((0.0, lo_cy)):
-                RectangleRounded(ext_w, lo_len, REAR_WIN_R - 0.86)
-        extrude(amount=GLASS_RABBET_Z - (REAR_UPPER_GLASS_Z - REAR_FRIT_T - 0.03) + 0.05)
-
+        # Continuous perimeter retention flange (Z = GLASS_RABBET_Z = 1.05 .. FLOOR_T = 1.90)
         with BuildSketch(Plane.XY.offset(GLASS_RABBET_Z)):
             with Locations((0.0, flg_cy)):
                 RectangleRounded(flg_w, flg_len, REAR_WIN_R - 0.08)
         extrude(amount=FLOOR_T - GLASS_RABBET_Z)
-
-        # Crisp 0.06 mm hairline circular apertures for circular gunmetal camera ring & flush flash baffle!
-        for ox, oy, rad in ((CAM_LENS_X, CAM_LENS_Y, 7.16), (D306_X, D306_Y, 3.56)):
-            with BuildSketch(Plane.XY.offset(-0.5)):
-                with Locations((ox, oy)):
-                    Circle(rad)
-            extrude(amount=FLOOR_T + 1.0, mode=Mode.SUBTRACT)
 
         # Precision inner recess under battery armor bay (Z = 1.40 .. 1.90) -> guaranteed 0.30 mm optical air gap!
         with BuildSketch(Plane.XY.offset(GLASS_BATT_POCKET_Z)):
@@ -751,27 +676,8 @@ def build_rear_showcase_glass() -> tuple[Solid, Solid]:
                 RectangleRounded(BATT_L + 1.20, BATT_W + 1.20, 2.8)
         extrude(amount=FLOOR_T - GLASS_BATT_POCKET_Z + 0.2, mode=Mode.SUBTRACT)
 
-    # Part 01b: Underside matte obsidian-graphite ceramic frit over upper camera & RF zone (Y=[+31.80, +81.44], Z=0.63..0.74)
-    # Bonded directly to underside of Part 01 (monolithic glass sheet; RF-transparent dielectric over U309 & U405!)
-    with BuildPart() as bp_frit:
-        with BuildSketch(Plane.XY.offset(REAR_UPPER_GLASS_Z - REAR_FRIT_T + 0.01)):
-            with Locations((0.0, full_cy)):
-                RectangleRounded(ext_w, full_len, REAR_WIN_R - 0.86)
-        extrude(amount=REAR_FRIT_T - 0.02)
-        # Trim strictly to upper opaque zone Y >= Y_SHOWCASE_TOP (+31.80) so lower audio showcase is 100% crystal clear!
-        with BuildSketch(Plane.XY.offset(0.0)):
-            with Locations((0.0, Y_SHOWCASE_TOP - 60.0)):
-                Rectangle(ext_w + 10.0, 120.0)
-        extrude(amount=2.0, mode=Mode.SUBTRACT)
-        for ox, oy, rad in ((CAM_LENS_X, CAM_LENS_Y, 7.16), (D306_X, D306_Y, 3.56)):
-            with BuildSketch(Plane.XY.offset(0.0)):
-                with Locations((ox, oy)):
-                    Circle(rad)
-            extrude(amount=2.0, mode=Mode.SUBTRACT)
-
     assert len(bp.part.solids()) == 1, f"Expected 1 rear showcase glass solid, got {len(bp.part.solids())}"
-    assert len(bp_frit.part.solids()) == 1, f"Expected 1 rear upper frit solid, got {len(bp_frit.part.solids())}"
-    return bp.part.solids()[0], bp_frit.part.solids()[0]
+    return bp.part.solids()[0]
 
 
 def build_rf_crown_split() -> tuple[Solid, Solid, Solid, Solid]:
@@ -836,7 +742,7 @@ def build_rf_crown_split() -> tuple[Solid, Solid, Solid, Solid]:
                 RectangleRounded(ORING_W - ORING_GLAND_W, ORING_H - ORING_GLAND_W, ORING_R - ORING_GLAND_W / 2.0, mode=Mode.SUBTRACT)
         extrude(amount=ORING_GLAND_D_LOW + 0.15, mode=Mode.SUBTRACT)
 
-        # Matching upper rear recess (Z = 0.00 .. 0.75) seating monolithic rear tempered glass up to Y=+81.50!
+        # Matching full-height rear crystal-clear glass through-cut + 1.50 mm perimeter rebate up to Y=+81.50!
         ext_w = REAR_WIN_W - 2.0 * GLASS_RABBET_W
         ext_y_min = REAR_WIN_Y_MIN + GLASS_RABBET_W
         full_len = REAR_GLASS_Y_MAX - ext_y_min
@@ -844,7 +750,7 @@ def build_rf_crown_split() -> tuple[Solid, Solid, Solid, Solid]:
         with BuildSketch(Plane.XY.offset(-0.5)):
             with Locations((0.0, full_cy)):
                 RectangleRounded(ext_w, full_len, REAR_WIN_R - 0.8)
-        extrude(amount=REAR_UPPER_GLASS_Z + 0.5, mode=Mode.SUBTRACT)
+        extrude(amount=FLOOR_T + 1.0, mode=Mode.SUBTRACT)
 
         win_rf_edges = bp_a.edges().filter_by(
             lambda e: abs(e.center().Z) < 0.05
@@ -857,8 +763,17 @@ def build_rf_crown_split() -> tuple[Solid, Solid, Solid, Solid]:
             except Exception:
                 pass
 
-        # Matching continuous U-shaped silicone lap-gasket groove along Y=+63.56 mating face
-        # V3.6b CNC fix: opens cleanly to Z=0.75 glass recess -> Z=0.75..1.15 open-face channel, 0.75 mm solid interior floor!
+        # Matching continuous 1.50 mm internal rebate step (Z = GLASS_RABBET_Z = 1.05 .. FLOOR_T = 1.90)
+        rab_y_min = REAR_WIN_Y_MIN
+        rab_y_max = REAR_GLASS_Y_MAX + GLASS_RABBET_W
+        rab_len = rab_y_max - rab_y_min
+        rab_cy = 0.5 * (rab_y_min + rab_y_max)
+        with BuildSketch(Plane.XY.offset(GLASS_RABBET_Z)):
+            with Locations((0.0, rab_cy)):
+                RectangleRounded(REAR_WIN_W, rab_len, REAR_WIN_R)
+        extrude(amount=FLOOR_T - GLASS_RABBET_Z + 0.3, mode=Mode.SUBTRACT)
+
+        # Matching symmetric Left & Right L-shaped silicone lap-gasket grooves along Y=+63.56 mating face
         seam_plane_rf = Plane(origin=(0.0, Y_RF_SPLIT + HAIRLINE_SEAM - 0.05, 0.0), x_dir=(1, 0, 0), z_dir=(0, 1, 0))
         with BuildSketch(seam_plane_rf):
             with Locations((0.0, -18.50)):
@@ -867,6 +782,8 @@ def build_rf_crown_split() -> tuple[Solid, Solid, Solid, Solid]:
                 RectangleRounded(123.38, 34.70, 2.20, mode=Mode.SUBTRACT)
             with Locations((0.0, -29.00)):
                 Rectangle(130.0, 22.0, mode=Mode.SUBTRACT)
+            with Locations((0.0, -18.50)):
+                Rectangle(109.20, 40.0, mode=Mode.SUBTRACT)
         extrude(amount=0.40, mode=Mode.SUBTRACT)
 
         # 2x Upper Rear Corner Recessed Pockets for Anti-Wobble Silicone Stability Pads (0.50 mm deep pocket!)
@@ -885,11 +802,11 @@ def build_rf_crown_split() -> tuple[Solid, Solid, Solid, Solid]:
             extrude(amount=(Z_SPLIT - 1.38) - 9.30)
 
             with BuildSketch(Plane.XY.offset(9.30)):
-                with Locations((sx * 57.6, 62.6)):
-                    RectangleRounded(5.4, 4.4, 1.2)
+                with Locations((sx * 57.6, 62.3)):
+                    RectangleRounded(5.4, 5.0, 1.2)
             extrude(amount=1.95)
             with BuildSketch(Plane.XY.offset(9.15)):
-                with Locations((sx * 57.10, 62.0)):
+                with Locations((sx * 57.10, 61.5)):
                     Circle(1.08)
             extrude(amount=2.30, mode=Mode.SUBTRACT)
 
@@ -1078,6 +995,7 @@ def build_bezel_front() -> Solid:
             (-20.0, -72.0, 12.0, 11.0),
             (-40.0, -70.0, 12.0, 14.0),
             (HALL_X, HALL_Y, 4.4, 4.4),
+            (U108_X, U108_Y, 9.6, 7.8),
         ):
             with BuildSketch(Plane.XY.offset(Z_SPLIT - 0.2)):
                 with Locations((rx, ry)):
@@ -1150,8 +1068,8 @@ def build_helicoil_inserts() -> list[Solid]:
     return inserts
 
 
-def build_waterproof_seals() -> tuple[Solid, Solid, list[Solid], Solid, Solid, list[Solid]]:
-    """IP54/IPX4+ Sealing Suite: 24 perim O-ring (Ø0.80, 20% sq), 24b RF seam gasket, 25 port/optic O-rings, 26 ePTFE, 27 uSD, 33 pads."""
+def build_waterproof_seals() -> tuple[Solid, list[Solid], list[Solid], Solid, Solid, list[Solid]]:
+    """IP54/IPX4+ Sealing Suite: 24 perim O-ring (Ø0.80, 20% sq), 24b L/R RF seam gaskets, 25 port O-rings, 26 ePTFE, 27 uSD, 33 pads."""
     # Part 24: Continuous Ø0.80 mm fluoroelastomer perimeter O-ring (20.0% squeeze, 78.5% fill inside 1.00 x 0.64 mm gland!)
     with BuildPart() as bp_perim:
         with BuildSketch(Plane.XY.offset(Z_SPLIT - ORING_GLAND_D_LOW + 0.01)):
@@ -1167,8 +1085,8 @@ def build_waterproof_seals() -> tuple[Solid, Solid, list[Solid], Solid, Solid, l
             except Exception:
                 pass
 
-    # Part 24b: ONE continuous watertight U-shaped molded silicone lap gasket sealing Y=+63.50 floor + BOTH ±X walls!
-    # V3.6b: floor leg seats in open-face Z=0.75..1.15 channel compressing directly against bonded 01b_rear_upper_frit!
+    # Part 24b: Symmetric Left & Right L-shaped molded silicone lap gaskets sealing Y=+63.50 chassis/RF-rim rails
+    # (Strictly outboard of |X|=54.64 mm glass rebate -> ZERO gasket crossing full-height crystal-clear glass!)
     wall_x_out = CASE_W / 2.0
     seam_g_plane = Plane(origin=(0.0, Y_RF_SPLIT + 0.34, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
     with BuildPart() as bp_seam:
@@ -1179,11 +1097,14 @@ def build_waterproof_seals() -> tuple[Solid, Solid, list[Solid], Solid, Solid, l
                 RectangleRounded(123.50, 34.76, 2.26, mode=Mode.SUBTRACT)
             with Locations((0.0, 28.80)):
                 Rectangle(130.0, 22.0, mode=Mode.SUBTRACT)
+            with Locations((0.0, 18.50)):
+                Rectangle(109.28, 40.0, mode=Mode.SUBTRACT)
         extrude(amount=0.64)
-    assert len(bp_seam.part.solids()) == 1, f"Expected 1 continuous U-shaped rf_seam_gasket solid, got {len(bp_seam.part.solids())}"
+    seam_solids = list(bp_seam.part.solids())
+    assert len(seam_solids) == 2, f"Expected 2 symmetric L/R rf_seam_gasket solids, got {len(seam_solids)}"
 
-    # Part 25: Waterproof Port & Optic O-Rings — EVERY ring seated directly onto its real component body (15-20% squeeze)!
-    # Upper flats trimmed cleanly at Z <= 15.94 (0.06 mm below PCB_F_CU_Z = 16.00 -> ZERO PCB substrate overlap!)
+    # Part 25: Waterproof Port O-Rings — EVERY ring seated directly onto its real component body (15-20% squeeze)!
+    # V3.7: Camera & flash axial flange O-rings REMOVED (keeps 2x USB-C + 2x audio jack O-rings = 4 rings)
     port_orings: list[Solid] = []
     usbc_or_plane = Plane(origin=(0.0, -76.30, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))
     for usbc_ref in ("J200", "J200B"):
@@ -1219,20 +1140,6 @@ def build_waterproof_seals() -> tuple[Solid, Solid, list[Solid], Solid, Solid, l
             extrude(amount=4.0, mode=Mode.SUBTRACT)
         port_orings.append(bp_j.part.solids()[0])
 
-    # Axial silicone O-rings under internal retaining flanges of 09_camera_barrel & 09d_flash_baffle_tube!
-    for ox, oy, r_in, r_out in (
-        (CAM_LENS_X, CAM_LENS_Y, 7.18, 8.00),
-        (D306_X, D306_Y, 3.58, 4.40),
-    ):
-        with BuildPart() as bp_o:
-            with BuildSketch(Plane.XY.offset(FLOOR_T - 0.34)):
-                with Locations((ox, oy)):
-                    Circle(r_out)
-                with Locations((ox, oy)):
-                    Circle(r_in, mode=Mode.SUBTRACT)
-            extrude(amount=0.33)
-        port_orings.append(bp_o.part.solids()[0])
-
     # Part 26: Circular hydrophobic ePTFE acoustic vent membrane (Ø2.5 mm x 0.18 mm) behind MK400 pinhole!
     with BuildPart() as bp_eptfe:
         with BuildSketch(Plane(origin=(0.0, -76.52, 0.0), x_dir=(1, 0, 0), z_dir=(0, -1, 0))):
@@ -1241,7 +1148,6 @@ def build_waterproof_seals() -> tuple[Solid, Solid, list[Solid], Solid, Solid, l
         extrude(amount=0.18)
 
     # Part 27: Molded perimeter silicone O-ring sealing flush microSD plug throat (Y=18.30, 18% radial squeeze in fab!)
-    # Installed OD 12.39 x 2.89 inside 12.40 x 2.90 CNC throat (free OD 12.66 x 3.16 -> 18% squeeze; 0.0000 mm^3 clash!)
     usd_y = PORTS["J100"]["cad_xy_mm"][1]
     with BuildPart() as bp_sd_or:
         with BuildSketch(Plane.YZ.offset(wall_x_out - 1.65)):
@@ -1251,7 +1157,7 @@ def build_waterproof_seals() -> tuple[Solid, Solid, list[Solid], Solid, Solid, l
                 RectangleRounded(11.42, 1.92, 0.65, mode=Mode.SUBTRACT)
         extrude(amount=0.52)
 
-    # Part 33: 4x Flush-Recessed Corner Silicone Stability Pads (Z = -0.95 .. +0.48 -> 0.20 mm over lens + 0.50 mm pocket!)
+    # Part 33: 4x Low-Profile Flush-Recessed Corner Silicone Anti-Scratch Pads (Z = -0.35 .. +0.48 -> 0.35 mm desk clearance!)
     pads: list[Solid] = []
     for px, py in STABILITY_PAD_XY:
         with BuildPart() as bp_pad:
@@ -1259,10 +1165,10 @@ def build_waterproof_seals() -> tuple[Solid, Solid, list[Solid], Solid, Solid, l
                 Cylinder(radius=2.00, height=0.48 - STABILITY_PAD_Z_BOT, align=(Align.CENTER, Align.CENTER, Align.MIN))
             pe = bp_pad.edges().filter_by(lambda e: abs(e.center().Z - STABILITY_PAD_Z_BOT) < 0.05)
             if pe:
-                fillet(pe, radius=0.30)
+                fillet(pe, radius=0.20)
         pads.append(bp_pad.part.solids()[0])
 
-    return bp_perim.part.solids()[0], bp_seam.part.solids()[0], port_orings, bp_eptfe.part.solids()[0], bp_sd_or.part.solids()[0], pads
+    return bp_perim.part.solids()[0], seam_solids, port_orings, bp_eptfe.part.solids()[0], bp_sd_or.part.solids()[0], pads
 
 
 def build_display_glass() -> Solid:
@@ -1346,7 +1252,7 @@ def build_pcba_ref() -> Solid:
                 Rectangle(16.0, 14.0)
         extrude(amount=-1.85)
 
-        for ref in ("SW300", "SW301", "SW302", "SW303", "SW304", "SW305"):
+        for ref in ("SW300", "SW301", "SW302", "SW303", "SW304"):
             sx, sy = BTNS[ref]["cad_xy_mm"]
             with BuildSketch(Plane.XY.offset(PCB_F_CU_Z)):
                 with Locations((SW_ACT_X - 2.05, sy)):
@@ -1357,7 +1263,6 @@ def build_pcba_ref() -> Solid:
             ("J300", 20.4, 3.9, 1.8),
             ("J301", 8.4, 3.9, 1.8),
             ("J302", 6.4, 3.9, 1.8),
-            ("J304", 22.05, 6.45, 7.7),
             ("J201", 12.5, 6.8, 7.0),
         ]:
             fx, fy = (FPCS[ref] if ref in FPCS else MAJ[ref])["cad_xy_mm"]
@@ -1382,6 +1287,7 @@ def build_pcba_ref() -> Solid:
             ("K402", 6.5, 10.0, 5.2),
             ("K403", 6.5, 10.0, 5.2),
             ("K404", 6.5, 10.0, 5.2),
+            ("K405", 6.5, 10.0, 5.2),
             ("C42", 4.3, 4.3, 5.4),
             ("J1", 6.4, 3.4, 4.4),
         ]:
@@ -1393,10 +1299,18 @@ def build_pcba_ref() -> Solid:
                     Rectangle(w_i, h_i)
             extrude(amount=-z_i)
 
-        with BuildSketch(Plane.XY.offset(PCB_F_CU_Z)):
-            with Locations((-50.5, -56.2)):
-                Rectangle(6.5, 10.0)
-        extrude(amount=-5.2)
+        # B.Cu ICs facing +Z (Z = 17.60 .. 17.60 + height): U108 8GB SD NAND, U322 Hall, U321 ALS, U216, U460
+        for bx_c, by_c, bw_c, bh_c, bz_c in [
+            (U108_X, U108_Y, 8.0, 6.2, 0.92),
+            (HALL_X, HALL_Y, 3.0, 2.4, 1.15),
+            (ALS_X, ALS_Y, 2.1, 1.9, 0.65),
+            (11.75, -66.50, 1.54, 2.04, 0.57),
+            (-49.50, 19.75, 1.84, 2.64, 0.57),
+        ]:
+            with BuildSketch(Plane.XY.offset(PCB_B_CU_Z)):
+                with Locations((bx_c, by_c)):
+                    Rectangle(bw_c, bh_c)
+            extrude(amount=bz_c)
 
         for ref in ("U429", "U430", "U431", "U432", "U433", "U434", "U435", "U436"):
             tx, ty = THERM[ref]["cad_xy_mm"]
@@ -1484,7 +1398,7 @@ def build_tim_pad() -> list[Solid]:
     return pads
 
 
-def build_button_caps() -> tuple[Solid, list[Solid], Solid]:
+def build_button_caps() -> tuple[Solid, list[Solid]]:
     wall_x_out = CASE_W / 2.0
     wall_x_in = wall_x_out - WALL_T
     # Shift inner retention flange 0.65 mm inboard so continuous molded silicone gaiter clamps directly onto X=61.00 wall!
@@ -1587,32 +1501,12 @@ def build_button_caps() -> tuple[Solid, list[Solid], Solid]:
             extrude(amount=flange_x_start - plunger_x_start)
         silver_btns.append(bp_pg.part.solids()[0])
 
-    # 4. SW305 +0.05 mm Obsidian-Sapphire Camera Shutter Pill in 6.0 mm Scalloped Recess
-    sh_y = BTNS["SW305"]["cad_xy_mm"][1]
-    sh_tip = wall_x_out + 0.05
-    with BuildPart() as bp_sh:
-        with BuildSketch(Plane.YZ.offset(flange_x_start)):
-            with Locations((sh_y, BTN_Z_C)):
-                RectangleRounded(10.20, 2.40, 0.98)
-        extrude(amount=sh_tip - flange_x_start)
-        sh_edges = bp_sh.edges().filter_by(lambda e: abs(e.center().X - sh_tip) < 0.05)
-        if sh_edges:
-            chamfer(sh_edges, length=0.28)
-        with BuildSketch(Plane.YZ.offset(flange_x_start)):
-            with Locations((sh_y, BTN_Z_C)):
-                RectangleRounded(11.20, 3.25, 0.90)
-        extrude(amount=0.70)
-        with BuildSketch(Plane.YZ.offset(plunger_x_start)):
-            with Locations((sh_y, BTN_Z_C)):
-                RectangleRounded(3.00, 1.40, 0.40)
-        extrude(amount=flange_x_start - plunger_x_start)
-    btn_shutter = bp_sh.part.solids()[0]
-
-    return btn_power, silver_btns, btn_shutter
+    # V3.7: SW305 Camera Shutter Pill REMOVED!
+    return btn_power, silver_btns
 
 
 def build_button_seal_gaiter() -> list[Solid]:
-    """Part 17: Continuous molded waterproof silicone button-seal gaiter FLANGED directly onto X=61.00 +X inner wall!"""
+    """Part 17: Continuous molded waterproof silicone button-seal gaiter FLANGED directly onto X=61.00 +X inner wall (SW300..SW304)!"""
     wall_x_in = CASE_W / 2.0 - WALL_T  # 61.00 mm
     strip_z_c = 14.95
     strips: list[Solid] = []
@@ -1647,24 +1541,6 @@ def build_button_seal_gaiter() -> list[Solid]:
                 RectangleRounded(32.8, 1.85, 0.55)
         extrude(amount=BTN_PRELOAD_T)
     strips.append(bp1.part.solids()[0])
-
-    # 2. SW305 Shutter wall-clamped perimeter silicone gasket (X=60.38..60.98 -> seated on X=61.00 wall!) + actuator pad
-    sh_y = BTNS["SW305"]["cad_xy_mm"][1]
-    with BuildPart() as bp_w2:
-        with BuildSketch(Plane.YZ.offset(60.38)):
-            with Locations((sh_y, BTN_Z_C)):
-                RectangleRounded(13.2, 4.6, 1.4)
-            with Locations((sh_y, BTN_Z_C)):
-                RectangleRounded(10.32, 2.52, 1.02, mode=Mode.SUBTRACT)
-        extrude(amount=wall_x_in - 60.38 - 0.02)
-    strips.append(bp_w2.part.solids()[0])
-
-    with BuildPart() as bp2:
-        with BuildSketch(Plane.YZ.offset(SW_ACT_X)):
-            with Locations((sh_y, strip_z_c)):
-                RectangleRounded(11.4, 1.85, 0.55)
-        extrude(amount=BTN_PRELOAD_T)
-    strips.append(bp2.part.solids()[0])
     return strips
 
 
@@ -1721,12 +1597,12 @@ def build_fasteners() -> tuple[list[Solid], list[Solid]]:
         loc = Pos(bx, by, REAR_SCREW_SEAT_Z) * Rot(180, 0, 0)
         metal_screws.append(m20_t6_rear.moved(loc))
 
-    # V3.4: 2x Vertical +Z PEEK M2.0 Torx T6 crown-retention screws at (±57.10, 62.0) (ZERO RF metal, straight-down T6 access!)
+    # V3.7: 2x Vertical +Z PEEK M2.0 Torx T6 crown-retention screws at (±57.10, 61.5) (ZERO RF metal, straight-down T6 access!)
     m20_t6_crown_peek = _make_torx_screw(
         head_r=1.55, head_h=1.05, shank_r=0.98, shank_len=2.05, thread_minor_r=0.78, thread_len=3.10, lobe_r=0.78
     )
     for sx in (-1.0, 1.0):
-        peek_screws.append(m20_t6_crown_peek.moved(Pos(sx * 57.10, 62.0, 11.30)))
+        peek_screws.append(m20_t6_crown_peek.moved(Pos(sx * 57.10, 61.5, 11.30)))
 
     # V3.4: 2x M2.0 Torx T6 copper heat-spreader retaining screws (positive drop-shock retention at X=-46.0 & -15.5!)
     m20_t6_spreader = _make_torx_screw(
@@ -1736,108 +1612,6 @@ def build_fasteners() -> tuple[list[Solid], list[Solid]]:
         metal_screws.append(m20_t6_spreader.moved(Pos(sp_x, sp_y, 13.47)))
 
     return metal_screws, peek_screws
-
-
-def build_camera_assembly() -> dict[str, Solid]:
-    """Minimalist iPhone 17e lens ring & flash baffle w/ 1.0 mm internal retaining flanges + 13.5x13.5 mm SC1223 VCM carrier!"""
-    # 1. Part 09: Minimalist circular gunmetal lens ring + 1.0 mm internal retaining flange (Ø16.2 mm at Z=1.92..2.65!)
-    with BuildPart() as bp_ring:
-        with BuildSketch(Plane.XY.offset(CAM_RING_Z_BOT)):
-            with Locations((CAM_LENS_X, CAM_LENS_Y)):
-                Circle(7.10)
-        extrude(amount=2.65 - CAM_RING_Z_BOT)
-        # 1.0 mm internal retaining flange locking cleanly inside chassis floor against axial O-ring!
-        with BuildSketch(Plane.XY.offset(FLOOR_T + 0.02)):
-            with Locations((CAM_LENS_X, CAM_LENS_Y)):
-                Circle(8.10)
-        extrude(amount=0.73)
-        ring_edges = bp_ring.edges().filter_by(lambda e: abs(e.center().Z - CAM_RING_Z_BOT) < 0.05)
-        if ring_edges:
-            chamfer(ring_edges, length=0.28)
-        with BuildSketch(Plane.XY.offset(CAM_RING_Z_BOT - 0.1)):
-            with Locations((CAM_LENS_X, CAM_LENS_Y)):
-                Circle(6.10)
-        extrude(amount=0.45, mode=Mode.SUBTRACT)
-        with BuildSketch(Plane.XY.offset(CAM_RING_Z_BOT - 0.1)):
-            with Locations((CAM_LENS_X, CAM_LENS_Y)):
-                Circle(5.30)
-        extrude(amount=1.40, mode=Mode.SUBTRACT)
-        with BuildSketch(Plane.XY.offset(CAM_RING_Z_BOT - 0.1)):
-            with Locations((CAM_LENS_X, CAM_LENS_Y)):
-                Circle(4.70)
-        extrude(amount=4.20, mode=Mode.SUBTRACT)
-
-    # 2. Part 09b: Deep recessed matte-black internal optical lens stack & Ø3.8 mm Leica pupil behind sapphire!
-    with BuildPart() as bp_pupil:
-        with BuildSketch(Plane.XY.offset(0.75)):
-            with Locations((CAM_LENS_X, CAM_LENS_Y)):
-                Circle(4.65)
-            with Locations((CAM_LENS_X, CAM_LENS_Y)):
-                Circle(1.90, mode=Mode.SUBTRACT)
-        extrude(amount=2.50)
-        with BuildSketch(Plane.XY.offset(2.85)):
-            with Locations((CAM_LENS_X, CAM_LENS_Y)):
-                Circle(4.65)
-        extrude(amount=0.60)
-
-    # 3. Part 09c: Separate flat SC1223 (IMX708) carrier bracket seated at Z=10.60 mm w/ 13.5x13.5 mm VCM cutout!
-    with BuildPart() as bp_brk:
-        with BuildSketch(Plane.XY.offset(10.60)):
-            with Locations((CAM_LENS_X + 0.5, CAM_LENS_Y + 6.5)):
-                RectangleRounded(24.0, 18.0, 2.0)
-        extrude(amount=1.30)
-        with BuildSketch(Plane.XY.offset(10.50)):
-            with Locations((CAM_LENS_X, CAM_LENS_Y + 1.5)):
-                RectangleRounded(13.5, 13.5, 1.5)
-        extrude(amount=1.60, mode=Mode.SUBTRACT)
-
-    # 4. Part 09d: Flush black Delrin/PC light-tight D306 flash baffle w/ 1.0 mm internal retaining flange (Ø9.0 mm)!
-    with BuildPart() as bp_baffle:
-        with BuildSketch(Plane.XY.offset(0.00)):
-            with Locations((D306_X, D306_Y)):
-                Circle(3.50)
-        extrude(amount=13.50)
-        with BuildSketch(Plane.XY.offset(FLOOR_T + 0.02)):
-            with Locations((D306_X, D306_Y)):
-                Circle(4.50)
-        extrude(amount=0.73)
-        with BuildSketch(Plane.XY.offset(-0.1)):
-            with Locations((D306_X, D306_Y)):
-                Circle(2.50)
-        extrude(amount=2.20, mode=Mode.SUBTRACT)
-        with BuildSketch(Plane.XY.offset(-0.1)):
-            with Locations((D306_X, D306_Y)):
-                Circle(2.00)
-        extrude(amount=15.0, mode=Mode.SUBTRACT)
-
-    # 5. Part 21: Subtle diamond-cut dark-champagne inner optical trim ring
-    with BuildPart() as bp_accent:
-        with BuildSketch(Plane.XY.offset(CAM_RING_Z_BOT + 0.05)):
-            with Locations((CAM_LENS_X, CAM_LENS_Y)):
-                Circle(6.04)
-            with Locations((CAM_LENS_X, CAM_LENS_Y)):
-                Circle(5.36, mode=Mode.SUBTRACT)
-        extrude(amount=0.28)
-
-    # 6. Part 10: Flush multi-coated dark sapphire crystal optical glass (Z = -0.35 .. +0.45)
-    with BuildPart() as bp_optic:
-        with Locations((CAM_LENS_X, CAM_LENS_Y, CAM_RING_Z_BOT + 0.40)):
-            Cylinder(radius=5.20, height=0.80, align=(Align.CENTER, Align.CENTER, Align.MIN))
-
-    # 7. Part 11: Flush circular True-Tone frosted Fresnel LED flash lens (Z = 0.02 .. +2.02)
-    with BuildPart() as bp_flash:
-        with Locations((D306_X, D306_Y, 0.02)):
-            Cylinder(radius=2.38, height=2.00, align=(Align.CENTER, Align.CENTER, Align.MIN))
-
-    return {
-        "barrel": bp_ring.part.solids()[0],
-        "pupil": bp_pupil.part.solids()[0],
-        "carrier": bp_brk.part.solids()[0],
-        "baffle": bp_baffle.part.solids()[0],
-        "optic": bp_optic.part.solids()[0],
-        "flash": bp_flash.part.solids()[0],
-        "accent": bp_accent.part.solids()[0],
-    }
 
 
 def build_battery_kapton_foam_pad() -> Solid:
@@ -1981,92 +1755,6 @@ def build_display_fpcs() -> tuple[list[Solid], dict[str, float]]:
     return solids, lengths
 
 
-def build_camera_ffc() -> tuple[Solid, float]:
-    """Part 31: Developable dual-45° origami-folded 15-pin 1.0 mm CSI-2 FFC (SC1223 -> J304, Wurth 50-60 mm).
-
-    ZERO impossible in-plane sideways bends! Every segment is strictly flat & developable:
-      1. Exits J304 (X=30.0, Y=33.0, Z=8.15) straight -Z + exact R=2.50 mm bend onto Z=4.20 at Y=30.2 (clear of battery Y<=22.0!)
-      2. First 45-deg origami crease fold at (30.0, 30.2, Z=4.20 -> 4.44) turns ribbon 90 deg cleanly from -Y to +X
-         (Y span [22.4, 38.0] -> 100% south of flash baffle Y_min=38.5 & north of trimmed battery Y_max=22.0!)
-      3. Flat +X run to X=44.0 (Z=4.44) + second 45-deg origami crease fold at (44.0, 30.2, Z=4.44 -> 4.68) turns 90 deg to +Y
-         (X span [36.2, 51.8] -> 7.2 mm east of flash baffle X_max=29.0 & 1.2 mm above camera pupil Z_top=3.45!)
-      4. Flat +Y run to Y=46.5 + exact R=2.50 mm 180-deg S-bend up to Z=9.68 -> runs -Y to Y=41.5 under SC1223 (Z=10.60)!
-    """
-    ribbon_w = 15.6
-    ribbon_t = 0.24
-    hw = ribbon_w * 0.5
-    ht = ribbon_t * 0.5
-    r_b = 2.50
-    z1 = 4.20
-    z2 = z1 + ribbon_t
-    z3 = z2 + ribbon_t
-    z_hi = z3 + 2.0 * r_b  # 4.68 + 5.00 = 9.68 mm (0.80 mm clear below SC1223 carrier at Z=10.60!)
-
-    # Segment 1: Pure Y-Z plane at X=30.0 (J304 drop -> R=2.50 bend -> Y=30.2 flat into 1st 45-deg crease!)
-    with BuildLine() as bl1:
-        Line((30.0, 33.0, 8.15), (30.0, 33.0, z1 + r_b))
-        ThreePointArc(
-            (30.0, 33.0, z1 + r_b),
-            (30.0, 33.0 - r_b * 0.293, z1 + r_b * 0.293),
-            (30.0, 33.0 - r_b, z1),
-        )
-        Line((30.0, 33.0 - r_b, z1), (30.0, 30.2, z1))
-    w1 = bl1.wire()
-    sec1: list[Wire] = []
-    wv_x = Vector(1.0, 0.0, 0.0)
-    for i in range(29):
-        u = i / 28
-        p = w1.position_at(u)
-        t = w1.tangent_at(u).normalized()
-        n = t.cross(wv_x).normalized()
-        sec1.append(Wire.make_polygon([p - wv_x * hw - n * ht, p + wv_x * hw - n * ht, p + wv_x * hw + n * ht, p - wv_x * hw + n * ht], close=True))
-    s1 = Solid.make_loft(sec1, ruled=True)
-
-    # First 45-deg origami fold triangle at (30.0, 30.2) + flat +X bridge to (44.0, 30.2) + second 45-deg fold triangle
-    with BuildPart() as bp_mid:
-        # Fold 1 triangle on Z=z1..z2
-        with BuildSketch(Plane.XY.offset(z1 - ht)):
-            with BuildLine():
-                Polyline((30.0 - hw, 30.2 + hw), (30.0 + hw, 30.2 + hw), (30.0 + hw, 30.2 - hw), (30.0 - hw, 30.2 + hw))
-            make_face()
-        extrude(amount=ribbon_t + 0.02)
-        # Flat +X ribbon spanning X=30.0..44.0, Y=30.2±hw on Z=z2
-        with BuildSketch(Plane.XY.offset(z2 - ht)):
-            with Locations((37.0, 30.2)):
-                Rectangle(14.0 + ribbon_w * 0.5, ribbon_w)
-        extrude(amount=ribbon_t)
-        # Fold 2 triangle on Z=z2..z3 turning +X cleanly to +Y at X=44.0, Y=30.2
-        with BuildSketch(Plane.XY.offset(z2 - ht)):
-            with BuildLine():
-                Polyline((44.0 - hw, 30.2 - hw), (44.0 + hw, 30.2 - hw), (44.0 + hw, 30.2 + hw), (44.0 - hw, 30.2 - hw))
-            make_face()
-        extrude(amount=ribbon_t + 0.02)
-
-    # Segment 3: Pure Y-Z plane at X=44.0 (+Y run to Y=46.2 -> exact R=2.50 180-deg S-bend -> Y=40.2 under SC1223!)
-    with BuildLine() as bl3:
-        Line((44.0, 30.2, z3), (44.0, 46.2, z3))
-        ThreePointArc((44.0, 46.2, z3), (44.0, 46.2 + r_b, z3 + r_b), (44.0, 46.2, z_hi))
-        Line((44.0, 46.2, z_hi), (44.0, 40.2, z_hi))
-    w3 = bl3.wire()
-    sec3: list[Wire] = []
-    for i in range(37):
-        u = i / 36
-        p = w3.position_at(u)
-        t = w3.tangent_at(u).normalized()
-        n = t.cross(wv_x).normalized()
-        sec3.append(Wire.make_polygon([p - wv_x * hw - n * ht, p + wv_x * hw - n * ht, p + wv_x * hw + n * ht, p - wv_x * hw + n * ht], close=True))
-    s3 = Solid.make_loft(sec3, ruled=True)
-
-    # Fuse into 1 watertight developable origami FFC solid
-    fused = s1 + bp_mid.part + s3
-    sol = fused.solids()[0]
-    bb = sol.bounding_box()
-    assert bb.min.Z > 3.55 and bb.max.Z < 10.50, f"camera_ffc Z out of bounds: {bb}"
-    # Exact straight-unfolded centerline length: seg1 + flat +X run (14.0 mm) + seg3
-    unfolded_len = float(w1.length) + 14.0 + float(w3.length)
-    return sol, unfolded_len
-
-
 def build_battery_harness() -> tuple[list[Solid], float]:
     """Part 32: 55 mm flexible 22 AWG silicone 4-WIRE JST-XH harness (B+, BMID, B-, NTC) + plug to 4-pin J201!"""
     solids: list[Solid] = []
@@ -2079,25 +1767,40 @@ def build_battery_harness() -> tuple[list[Solid], float]:
         extrude(amount=1.48)
     solids.append(bp_plug.part.solids()[0])
 
-    # 4x parallel Ø1.14 mm (22 AWG silicone: B+ Red, BMID Yellow, B- Black, NTC White) exiting battery -Y at Y=-30.75,
-    # gliding north of U213 pedestal, curving cleanly between CNC retention fingers (X=43.8 & 55.6) -> 4-pin J201!
-    wire_r = 0.57
+    # 4x parallel Ø1.08 mm (22 AWG ultra-flex silicone: B+ Red, BMID Yellow, B- Black, NTC White) in 4 non-overlapping
+    # stacked horizontal planes (1.20 mm Z pitch > 1.08 mm OD -> >= 0.12 mm clearance everywhere!) exiting
+    # battery -Y at Y=-30.75, gliding north of U213 pedestal, curving inside CNC retention fingers -> 4-pin J201!
+    wire_r = 0.54
     center_len = 0.0
-    for idx, off_k in enumerate((-1.5, -0.5, 0.5, 1.5)):
+    # Ordered bottom-to-top so rightmost pin turns up on top and leftmost pin stays on bottom (zero crossings!)
+    wire_specs = [
+        (-1.5, 2.70),
+        (-0.5, 3.90),
+        (+0.5, 5.10),
+        (+1.5, 6.30),
+    ]
+    for idx, (off_k, z_run) in enumerate(wire_specs):
+        x_pin = j201x + off_k * 2.50
         pts = [
-            (25.5 + off_k * 1.25, -30.75, 5.80),
-            (26.5 + off_k * 1.15, -31.80 + off_k * 0.22, 5.65),
-            (37.0, -31.95 + off_k * 0.45, 5.30),
-            (46.5, -32.00 + off_k * 0.45, 4.95),
-            (54.8 + off_k * 0.45, -35.60, 4.65),
-            (53.4 + off_k * 0.40, -38.80 + off_k * 0.28, 4.90),
-            (49.5, -39.40 + off_k * 0.35, 5.15),
-            (46.2 + off_k * 0.35, -38.40, 5.80),
-            (j201x + off_k * 2.50, j201y, 6.75),
-            (j201x + off_k * 2.50, j201y, 7.38),
+            (25.5, -30.75, z_run),
+            (27.5, -32.20, z_run),
+            (54.2, -32.20, z_run),
+            (54.2, -39.20, z_run),
+            (x_pin, -39.20, z_run),
+            (x_pin, j201y, z_run),
+            (x_pin, j201y, 7.40),
         ]
+        if abs(x_pin - 54.2) < 1.2:
+            # Rightmost pin (53.75): glide straight in at x_pin to avoid tiny horizontal jog
+            pts = [
+                (25.5, -30.75, z_run),
+                (27.5, -32.20, z_run),
+                (x_pin, -32.20, z_run),
+                (x_pin, j201y, z_run),
+                (x_pin, j201y, 7.40),
+            ]
         with BuildLine() as bl:
-            Spline(pts)
+            FilletPolyline(*pts, radius=0.95)
         w = bl.wire()
         if idx == 1:
             center_len = float(w.length)
@@ -2109,7 +1812,7 @@ def build_battery_harness() -> tuple[list[Solid], float]:
             sweep(path=w)
         s = bp_w.part.solids()[0]
         bb = s.bounding_box()
-        assert bb.min.Z > 3.5 and bb.max.Y < -30.05, f"battery wire {idx} out of bounds: {bb}"
+        assert bb.min.Z > 2.05 and bb.max.Y < -30.05, f"battery wire {idx} out of bounds: {bb}"
         solids.append(s)
 
     return solids, center_len
@@ -2156,22 +1859,25 @@ def build_assembly(run_check: bool = True) -> Compound:
     PARTS_DIR.mkdir(parents=True, exist_ok=True)
     for stale in PARTS_DIR.glob("*.stl"):
         stale.unlink()
+    for stale_step in ("camera_pill_bezel.step", "camera_carrier_bracket.step", "flash_baffle_tube.step"):
+        sp = EXPORTS_DIR / stale_step
+        if sp.exists():
+            sp.unlink()
 
     chassis = build_chassis_rear()
-    rear_glass, rear_upper_frit = build_rear_showcase_glass()
+    rear_glass = build_rear_showcase_glass()
     rf_crown_rear, rf_bezel_cap, als_win, als_seal = build_rf_crown_split()
     bezel = build_bezel_front()
     helicoils = build_helicoil_inserts()
-    perim_oring, rf_seam_gasket, port_orings, eptfe_mem, microsd_oring, stab_pads = build_waterproof_seals()
+    perim_oring, rf_seam_gaskets, port_orings, eptfe_mem, microsd_oring, stab_pads = build_waterproof_seals()
     display = build_display_glass()
     front_mask = build_front_optical_mask()
     pcba = build_pcba_ref()
     battery = build_battery_lipo()
     upper_spreader = build_upper_buf_spreader()
     tim_pads = build_tim_pad()
-    btn_power, silver_btns, btn_shutter = build_button_caps()
+    btn_power, silver_btns = build_button_caps()
     metal_fasteners, peek_fasteners = build_fasteners()
-    cam = build_camera_assembly()
     microsd_plug, microsd_rocker = build_microsd_tray()
     mic_gasket_assy = build_mic_gasket(compressed=True)
     mic_gasket_fab = build_mic_gasket(compressed=False)
@@ -2179,11 +1885,9 @@ def build_assembly(run_check: bool = True) -> Compound:
     btn_gaiter = build_button_seal_gaiter()
     batt_armor = build_battery_armor_plate()
     disp_fpcs, disp_fpc_lens = build_display_fpcs()
-    cam_ffc, cam_ffc_len = build_camera_ffc()
     batt_harness, batt_harness_len = build_battery_harness()
 
-    # Verify exact B-Rep U-gasket bbox & -Y upper USB-C stadium wall web via real B-Rep line intersections!
-    g_bb = rf_seam_gasket.bounding_box()
+    # Verify exact B-Rep L/R seam gasket bbox, -Y port webs, RF clearance (U309/U405), & U108 B.Cu clearance!
     def _measure_y_web(x_val: float, z_val: float) -> float:
         probe = Box(0.02, 5.0, 0.02).moved(Pos(x_val, -77.5, z_val))
         sec = chassis & probe
@@ -2195,25 +1899,51 @@ def build_assembly(run_check: bool = True) -> Compound:
     web_usbc_low = _measure_y_web(42.0, 11.20)
     web_j401_up = _measure_y_web(-20.0, 17.50)
 
-    print("V3.5 Freeze Telemetry (Sealing, Continuous U-Gasket, B-Rep Webs, Fasteners & 3D Cables):")
-    print(f"  24b_rf_seam_gasket (1 solid): X=[{g_bb.min.X:.2f}, {g_bb.max.X:.2f}], Y=[{g_bb.min.Y:.2f}, {g_bb.max.Y:.2f}], Z=[{g_bb.min.Z:.2f}, {g_bb.max.Z:.2f}] mm")
+    # RF metal clearance audit over U309 (ESP32-C6) & U405 (FSC-BT1058)
+    metal_parts = [chassis, bezel, *metal_fasteners, *helicoils, batt_armor, upper_spreader]
+    u309_rear_zone = Box(20.1, 26.1, 16.0).moved(Pos(38.5, 62.5, 8.0))
+    u405_rear_zone = Box(23.2, 33.2, 16.0).moved(Pos(-37.0, 56.2, 8.0))
+    rf_crown_zone = Box(CASE_W, CASE_Y_MAX - (Y_RF_SPLIT + HAIRLINE_SEAM), BEZEL_Z_TOP).moved(
+        Pos(0.0, 0.5 * (Y_RF_SPLIT + HAIRLINE_SEAM + CASE_Y_MAX), 0.5 * BEZEL_Z_TOP)
+    )
+    def _zone_overlap(zone: Solid, solids: list[Solid]) -> float:
+        tot = 0.0
+        for s in solids:
+            inter = zone & s
+            if inter:
+                tot += sum(sol.volume for sol in inter.solids())
+        return tot
+
+    rf_u309_rear_vol = _zone_overlap(u309_rear_zone, metal_parts)
+    rf_u405_rear_vol = _zone_overlap(u405_rear_zone, metal_parts)
+    rf_crown_metal_vol = _zone_overlap(rf_crown_zone, metal_parts)
+    assert rf_u309_rear_vol < 1e-4, f"Metal behind U309: {rf_u309_rear_vol:.4f} mm^3"
+    assert rf_u405_rear_vol < 1e-4, f"Metal behind U405: {rf_u405_rear_vol:.4f} mm^3"
+    assert rf_crown_metal_vol < 1e-4, f"Metal in RF crown: {rf_crown_metal_vol:.4f} mm^3"
+
+    # U108 (B.Cu 8GB SD NAND) exact 3D B-Rep clearance to front bezel & display
+    u108_box = Box(8.0, 6.2, 0.92).moved(Pos(U108_X, U108_Y, PCB_B_CU_Z + 0.46))
+    u108_bezel_dist = float(u108_box.distance_to(bezel))
+    u108_disp_dist = float(u108_box.distance_to(display))
+    assert u108_bezel_dist >= 0.90, f"U108 bezel clearance too tight: {u108_bezel_dist:.3f} mm"
+
+    print("V3.7 No-Cam Flush Showcase Freeze Telemetry:")
+    print(f"  01_rear_pmma_window:        Full-height crystal-clear AR glass (105.88x151.68 mm, Z_out={GLASS_Z_OUT:.2f} mm, ZERO camera/flash holes!)")
+    print(f"  24b_rf_seam_gasket (2x L/R):Symmetric L/R rail gaskets outboard of |X|=54.64 mm (ZERO gasket across clear glass!)")
+    print(f"  RF Metal Clearance Audit:   U309 rear={rf_u309_rear_vol:.4f} mm^3, U405 rear={rf_u405_rear_vol:.4f} mm^3, RF crown={rf_crown_metal_vol:.4f} mm^3 (100% CLEAR!)")
+    print(f"  U108 (B.Cu SD NAND) Clear.: min 3D dist to 02_bezel_front={u108_bezel_dist:.2f} mm, to 03_display_glass={u108_disp_dist:.2f} mm (PASS!)")
     print(f"  B-Rep -Y Webs:              USB-C upper rim (X=42,Z=17.5)={web_usbc_rim:.2f} mm, stadium bridge (X=32,Z=16.5)={web_usbc_mid:.2f} mm, lower={web_usbc_low:.2f} mm, J401 upper={web_j401_up:.2f} mm")
     print(f"  Perimeter O-ring (24):      Ø0.80 mm cord in 1.00x0.64 mm gland (2.60 mm flange -> 0.80 mm lips both sides, 20.0% squeeze, 78.5% fill)")
     print(f"  -Y Port Setback & Collar:   J200/J200B setback = 0.795 mm (<=0.80 mm USB-IF!), J401/J402 intact circular collars = 1.05 mm")
-    print(f"  Helicoil STI Bores (6x):    M2.0x2.0 (1.0D), total drill depth 2.95 mm (Z<=22.15 -> 0.85 mm solid roof; MASK_W=112.4 clears STI |X|>=56.45!)")
-    print(f"  MH3/MH4 (SS M2.5 T8):       2.05 mm boss engagement (2.60 mm incl. pilot; drill tip Z=20.00 -> 0.76 mm roof below DISP_POCKET 20.76)")
-    print(f"  MH1/MH2 (PEEK M2.5 T8):     3.10 mm boss engagement (3.65 mm incl. pilot; Z_tip=20.70 -> 1.80 mm roof below MASK_Z_BOT 22.50)")
-    print(f"  Crown & Spreader Screws:    2x vertical +Z PEEK M2.0 T6 at (±57.10, 62.0) + 2x M2.0 T6 copper spreader retention screws")
-    print(f"  Battery Bay (Safety #9):    86.0x52.0x6.80 mm at Y=[-30.0,+22.0] (>=2.5 mm clear of C42 @ Y=24.5, >=2.15 mm swell margin!)")
+    print(f"  Buttons & Controls:         SW300..SW304 (5 switches, 4 caps); SW305 shutter REMOVED; J100 microSD plug + MK400 mic KEPT")
+    print(f"  Stability Pads (33):        4x recessed low-profile silicone corner feet (Z=-0.35 mm -> 0.35 mm desk protection, 0.000 mm wobble)")
     for k, v in disp_fpc_lens.items():
         print(f"  Display FPC {k:20s}: modeled 3D arc = {v:.2f} mm (+1.50 mm ZIF tail = {v + 1.50:.2f} mm)")
-    print(f"  Camera CSI-2 FFC (Origami): unfolded 3D length = {cam_ffc_len:.2f} mm (+3.00 mm ZIF tails = {cam_ffc_len + 3.00:.2f} mm -> 50-60 mm Wurth FFC, 0 in-plane bend!)")
     print(f"  Battery 4-Wire Harness:     modeled 3D arc = {batt_harness_len:.2f} mm (+3.00 mm crimp/BMS = {batt_harness_len + 3.00:.2f} mm -> 55 mm nominal, 4 wires B+/BMID/B-/NTC)")
 
     named_groups = [
         ("00_chassis_rear_al6061", [chassis]),
         ("01_rear_pmma_window", [rear_glass]),
-        ("01b_rear_upper_frit", [rear_upper_frit]),
         ("02_bezel_front", [bezel]),
         ("03_display_glass", [display]),
         ("04_pcba_ref", [pcba]),
@@ -2223,13 +1953,6 @@ def build_assembly(run_check: bool = True) -> Compound:
         ("07a_btn_power", [btn_power]),
         ("08_fasteners", metal_fasteners),
         ("08b_fasteners_peek", peek_fasteners),
-        ("09_camera_barrel", [cam["barrel"]]),
-        ("09b_camera_inner_pupil", [cam["pupil"]]),
-        ("09c_camera_carrier_bracket", [cam["carrier"]]),
-        ("09d_flash_baffle_tube", [cam["baffle"]]),
-        ("10_camera_optic", [cam["optic"]]),
-        ("11_flash_diffuser", [cam["flash"]]),
-        ("12_shutter_button", [btn_shutter]),
         ("13_als_window", [als_win]),
         ("14_microsd_door", [microsd_plug]),
         ("14b_microsd_eject_rocker", [microsd_rocker]),
@@ -2240,17 +1963,15 @@ def build_assembly(run_check: bool = True) -> Compound:
         ("19_front_optical_mask", [front_mask]),
         ("20a_rf_crown_rear", [rf_crown_rear]),
         ("20b_rf_bezel_cap", [rf_bezel_cap]),
-        ("21_camera_accent_ring", [cam["accent"]]),
         ("22_als_light_seal", [als_seal]),
         ("23_upper_buf_spreader", [upper_spreader]),
         ("24_perimeter_oring", [perim_oring]),
-        ("24b_rf_seam_gasket", [rf_seam_gasket]),
+        ("24b_rf_seam_gasket", rf_seam_gaskets),
         ("25_port_orings", port_orings),
         ("26_mic_eptfe_membrane", [eptfe_mem]),
         ("27_microsd_oring", [microsd_oring]),
         ("29_helicoil_inserts", helicoils),
         ("30_display_fpcs", disp_fpcs),
-        ("31_camera_ffc", [cam_ffc]),
         ("32_battery_harness", batt_harness),
         ("33_rear_stability_pads", stab_pads),
     ]
@@ -2278,22 +1999,19 @@ def build_assembly(run_check: bool = True) -> Compound:
     step_outputs = [
         (EXPORTS_DIR / "ereader_enclosure_assembly.step", assy),
         (EXPORTS_DIR / "chassis_rear_al6061.step", chassis),
-        (EXPORTS_DIR / "rear_pmma_window.step", Compound(children=[rear_glass, rear_upper_frit])),
+        (EXPORTS_DIR / "rear_pmma_window.step", rear_glass),
         (EXPORTS_DIR / "rf_antenna_window_pc.step", Compound(children=[rf_crown_rear, rf_bezel_cap])),
         (EXPORTS_DIR / "bezel_front.step", bezel),
         (EXPORTS_DIR / "front_optical_mask.step", front_mask),
-        (EXPORTS_DIR / "button_caps.step", Compound(children=[btn_power, *silver_btns, btn_shutter])),
-        (EXPORTS_DIR / "camera_pill_bezel.step", cam["barrel"]),
-        (EXPORTS_DIR / "camera_carrier_bracket.step", cam["carrier"]),
-        (EXPORTS_DIR / "flash_baffle_tube.step", cam["baffle"]),
+        (EXPORTS_DIR / "button_caps.step", Compound(children=[btn_power, *silver_btns])),
         (EXPORTS_DIR / "microsd_door.step", Compound(children=[microsd_plug, microsd_rocker])),
         (EXPORTS_DIR / "mic_gasket.step", mic_gasket_fab),
         (EXPORTS_DIR / "battery_kapton_foam_pad.step", batt_kapton_pad),
         (EXPORTS_DIR / "button_preload_gasket.step", Compound(children=list(btn_gaiter))),
         (EXPORTS_DIR / "battery_armor_plate.step", batt_armor),
         (EXPORTS_DIR / "upper_buf_spreader.step", upper_spreader),
-        (EXPORTS_DIR / "waterproof_seals.step", Compound(children=[perim_oring, rf_seam_gasket, *port_orings, eptfe_mem, microsd_oring])),
-        (EXPORTS_DIR / "internal_cables_harnesses.step", Compound(children=[*disp_fpcs, cam_ffc, *batt_harness])),
+        (EXPORTS_DIR / "waterproof_seals.step", Compound(children=[perim_oring, *rf_seam_gaskets, *port_orings, eptfe_mem, microsd_oring])),
+        (EXPORTS_DIR / "internal_cables_harnesses.step", Compound(children=[*disp_fpcs, *batt_harness])),
     ]
     for path, shp in step_outputs:
         _write_step_clean(shp, path)
@@ -2310,6 +2028,6 @@ if __name__ == "__main__":
     assy = build_assembly(run_check=not skip_check)
     bb = assy.bounding_box()
     print(
-        f"V3.6 monolithic enclosure built: {len(assy.solids())} solids, "
+        f"V3.7 No-Cam flush showcase enclosure built: {len(assy.solids())} solids, "
         f"outer={CASE_W:.1f}x{CASE_H:.1f}x{BEZEL_Z_TOP:.2f} mm, bbox={bb}"
     )

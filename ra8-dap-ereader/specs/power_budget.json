@@ -417,24 +417,6 @@
         "FSC-BT1058 BT_VDD_IO (10 mA max)"
       ]
     },
-    "+3V3_FLASH": {
-      "nominal_v": 3.3,
-      "min_v": 3.1,
-      "max_v": 3.45,
-      "source": "+3V3_SYS",
-      "regulator_mpn": "TPS61052DRCT (10-VSON 3x3mm, ACTIVE; replaces 0.4mm DSBGA LM3644YFFR)",
-      "regulator_type": "Boost_LED_Driver",
-      "regulator_vin_min_v": 2.5,
-      "regulator_vin_max_v": 6.0,
-      "max_current_a": 1.2,
-      "allocated_peak_a": 0.6,
-      "efficiency": 0.88,
-      "iq_ua": 0.3,
-      "enable_signal": "FLASH_STROBE -> FLASH_SYNC (100k PD; ENVM 100k PD; I2C 0x33 POR default shutdown)",
-      "consumers": [
-        "Rear Flash/Torch High-CRI LED (100 mA torch, 500 mA 200ms flash)"
-      ]
-    },
     "+1V8_SYS": {
       "nominal_v": 1.8,
       "min_v": 1.71,
@@ -465,13 +447,14 @@
       "regulator_vin_min_v": 2.2,
       "regulator_vin_max_v": 20.0,
       "max_current_a": 0.2,
-      "allocated_peak_a": 0.03,
+      "allocated_peak_a": 0.0,
       "efficiency": 0.545,
       "iq_ua": 2000.0,
-      "enable_signal": "CAM_PWR_EN",
+      "enable_signal": "R388 100k PD (disabled; camera removed)",
       "consumers": [
         "RA8P1 VCC18_MIPI (ball R2, 30 mA alloc)"
-      ]
+      ],
+      "notes": "U23 LT3042 retained on MCU supply sheet for RA8P1 VCC18_MIPI ball compliance, held disabled by R388 100k PD (rear camera removed)."
     },
     "+0V9_XU316": {
       "nominal_v": 0.9,
@@ -509,24 +492,6 @@
         "TPS651851 VIN (full 200 mA LDO rating unlocked at 5.0 V)",
         "CAM_3V3 LDO",
         "BT_VBAT_IN LDO"
-      ]
-    },
-    "CAM_3V3": {
-      "nominal_v": 3.3,
-      "min_v": 3.2,
-      "max_v": 3.4,
-      "source": "+5V0_PERIPH",
-      "regulator_mpn": "TPS7A2033PDBVR",
-      "regulator_type": "LDO",
-      "regulator_vin_min_v": 3.6,
-      "regulator_vin_max_v": 6.0,
-      "max_current_a": 0.3,
-      "allocated_peak_a": 0.2,
-      "efficiency": 0.66,
-      "iq_ua": 6.5,
-      "enable_signal": "CAM_PWR_EN",
-      "consumers": [
-        "Digilent Pcam 5C (410-358) pin 15 (200 mA max; onboard 1.8V/2.8V LDOs)"
       ]
     },
     "BT_VBAT_IN": {
@@ -810,36 +775,6 @@
       "min_runtime_hours": 10.0
     },
     {
-      "name": "rear_camera_torch",
-      "description": "Rear Pcam 5C (OV5640) viewfinder + continuous 100 mA rear torch LED",
-      "power_source": "battery_2s",
-      "subsystem_loads_mw": {
-        "aon_control": 1.35,
-        "mcu_sdram_vin0_csi2": 780.0,
-        "pcam5c_cam_3v3_and_mipi": 714.0,
-        "epd_preview_refresh": 450.0,
-        "rear_torch_led_100ma": 330.0
-      },
-      "effective_conversion_eff": 0.85,
-      "battery_power_w": 2.6769,
-      "min_runtime_hours": 5.0
-    },
-    {
-      "name": "rear_camera_flash_peak",
-      "description": "Rear Pcam 5C capture + 500 mA pulsed flash peak (200 ms HW timeout)",
-      "power_source": "battery_2s",
-      "subsystem_loads_mw": {
-        "aon_control": 1.35,
-        "mcu_sdram_vin0_csi2": 850.0,
-        "pcam5c_cam_3v3_and_mipi": 714.0,
-        "epd_preview_refresh": 450.0,
-        "rear_flash_led_500ma_pulse": 1650.0
-      },
-      "effective_conversion_eff": 0.84,
-      "battery_power_w": 4.3635,
-      "min_runtime_hours": null
-    },
-    {
       "name": "desktop_balanced_32ohm_1p5w",
       "description": "USB-PD desktop balanced mode: 1.5 W/ch peak music @ 32 ohm (both ch, \u00b18.5 V low-Z rail step, 2x OPA1656 + 8x BUF634A, USB2512B + XU316 + ES9039Q2M; continuous 0 dBFS sine requires thermal foldback)",
       "power_source": "usb_pd_15v_or_20v",
@@ -941,13 +876,6 @@
         "notes": "Target addr strapped via ADCIN1/ADCIN2; proxies BQ25798 via I2Cr/I2Cw"
       },
       {
-        "device": "TPS61052DRCT (Rear Flash/Torch LED Driver)",
-        "bus": "I2C_PWR",
-        "i2c_address_7bit": "0x33",
-        "voltage_v": 3.3,
-        "notes": "10-VSON 3x3mm ACTIVE (replaces 0.4mm DSBGA LM3644YFFR 0x63); ENVM & FLASH_SYNC 100k PD"
-      },
-      {
         "device": "TMP1075DGKR (Audio Hot-Zone Temp Sensor)",
         "bus": "I2C_PWR",
         "i2c_address_7bit": "0x49",
@@ -1021,18 +949,6 @@
         "device": "TPS25751SRSMR Port B (U201B I2Ct)",
         "i2c_address_7bit": "0x21",
         "voltage_v": 3.3
-      },
-      {
-        "bus": "IIC1_CAM",
-        "device": "Sony IMX708 (RPi Camera Module 3)",
-        "i2c_address_7bit": "0x1A",
-        "voltage_v": 1.8
-      },
-      {
-        "bus": "IIC1_CAM",
-        "device": "DW9807 VCM AF (RPi Camera Module 3)",
-        "i2c_address_7bit": "0x0C",
-        "voltage_v": 1.8
       }
     ],
     "gpio_signals": [
@@ -1113,12 +1029,6 @@
         "direction": "output",
         "domain_v": 3.3,
         "dest": "TT21100 1.8V/3.3V load switches EN"
-      },
-      {
-        "signal": "CAM_PWR_EN",
-        "direction": "output",
-        "domain_v": 3.3,
-        "dest": "CAM_3V3 + +1V8_MIPI_HOST LDO EN & PWUP gate"
       },
       {
         "signal": "BT_PWR_EN",
@@ -1203,12 +1113,6 @@
         "direction": "output",
         "domain_v": 3.3,
         "dest": "TPS651851 VCOM_CTRL"
-      },
-      {
-        "signal": "FLASH_STROBE",
-        "direction": "output",
-        "domain_v": 3.3,
-        "dest": "TPS61052DRCT FLASH_SYNC (100k PD; LOW=torch, HIGH=flash; ENVM 100k PD)"
       },
       {
         "signal": "AUDIO_ADC_INT_N",

@@ -1,0 +1,639 @@
+{
+  "overall": "PASS",
+  "step_files": [
+    {
+      "file": "battery_armor_plate.step",
+      "status": "PASS",
+      "size_bytes": 148785,
+      "solids": 1,
+      "faces": 42,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 3727.68,
+      "bbox_mm": {
+        "x": [
+          -55.9,
+          55.9
+        ],
+        "y": [
+          -30.0,
+          22.0
+        ],
+        "z": [
+          1.7,
+          2.5
+        ]
+      },
+      "elapsed_s": 0.04
+    },
+    {
+      "file": "battery_kapton_foam_pad.step",
+      "status": "PASS",
+      "size_bytes": 35037,
+      "solids": 1,
+      "faces": 10,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 3573.31,
+      "bbox_mm": {
+        "x": [
+          -41.0,
+          45.0
+        ],
+        "y": [
+          -30.0,
+          22.0
+        ],
+        "z": [
+          9.3,
+          10.1
+        ]
+      },
+      "elapsed_s": 0.01
+    },
+    {
+      "file": "bezel_front.step",
+      "status": "PASS",
+      "size_bytes": 763293,
+      "solids": 1,
+      "faces": 194,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 15213.28,
+      "bbox_mm": {
+        "x": [
+          -63.0,
+          63.0
+        ],
+        "y": [
+          -78.8,
+          63.5
+        ],
+        "z": [
+          17.05,
+          23.0
+        ]
+      },
+      "elapsed_s": 0.16
+    },
+    {
+      "file": "button_caps.step",
+      "status": "PASS",
+      "size_bytes": 728206,
+      "solids": 4,
+      "faces": 200,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 308.62,
+      "bbox_mm": {
+        "x": [
+          56.55,
+          64.37
+        ],
+        "y": [
+          -30.875,
+          0.6
+        ],
+        "z": [
+          13.475,
+          16.725
+        ]
+      },
+      "elapsed_s": 0.17
+    },
+    {
+      "file": "button_preload_gasket.step",
+      "status": "PASS",
+      "size_bytes": 211347,
+      "solids": 2,
+      "faces": 58,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 78.46,
+      "bbox_mm": {
+        "x": [
+          56.125,
+          60.98
+        ],
+        "y": [
+          -31.7,
+          1.7
+        ],
+        "z": [
+          12.8,
+          17.4
+        ]
+      },
+      "elapsed_s": 0.06
+    },
+    {
+      "file": "chassis_rear_al6061.step",
+      "status": "PASS",
+      "size_bytes": 2801004,
+      "solids": 1,
+      "faces": 684,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 25925.13,
+      "bbox_mm": {
+        "x": [
+          -63.0,
+          63.0
+        ],
+        "y": [
+          -78.8,
+          63.5
+        ],
+        "z": [
+          -0.0,
+          19.2
+        ]
+      },
+      "elapsed_s": 0.62
+    },
+    {
+      "file": "ereader_enclosure_assembly.step",
+      "status": "PASS",
+      "size_bytes": 10654001,
+      "solids": 68,
+      "faces": 3070,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 190220.28,
+      "bbox_mm": {
+        "x": [
+          -63.0,
+          64.37
+        ],
+        "y": [
+          -78.8,
+          90.0
+        ],
+        "z": [
+          -0.35,
+          23.0
+        ]
+      },
+      "elapsed_s": 10.73
+    },
+    {
+      "file": "front_optical_mask.step",
+      "status": "PASS",
+      "size_bytes": 75916,
+      "solids": 1,
+      "faces": 19,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 3458.3,
+      "bbox_mm": {
+        "x": [
+          -56.2,
+          56.2
+        ],
+        "y": [
+          -74.6,
+          85.8
+        ],
+        "z": [
+          22.5,
+          23.0
+        ]
+      },
+      "elapsed_s": 0.03
+    },
+    {
+      "file": "internal_cables_harnesses.step",
+      "status": "PASS",
+      "size_bytes": 2190045,
+      "solids": 8,
+      "faces": 736,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 376.84,
+      "bbox_mm": {
+        "x": [
+          -10.25,
+          55.8
+        ],
+        "y": [
+          -39.74,
+          79.49
+        ],
+        "z": [
+          2.16,
+          20.99
+        ]
+      },
+      "elapsed_s": 0.78
+    },
+    {
+      "file": "mic_gasket.step",
+      "status": "PASS",
+      "size_bytes": 102421,
+      "solids": 1,
+      "faces": 22,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 14.94,
+      "bbox_mm": {
+        "x": [
+          -11.47,
+          -8.17
+        ],
+        "y": [
+          -76.35,
+          -73.2
+        ],
+        "z": [
+          17.62,
+          19.5
+        ]
+      },
+      "elapsed_s": 0.03
+    },
+    {
+      "file": "microsd_door.step",
+      "status": "PASS",
+      "size_bytes": 182350,
+      "solids": 2,
+      "faces": 48,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 106.14,
+      "bbox_mm": {
+        "x": [
+          60.85,
+          63.0
+        ],
+        "y": [
+          10.0,
+          28.0
+        ],
+        "z": [
+          12.95,
+          17.15
+        ]
+      },
+      "elapsed_s": 0.05
+    },
+    {
+      "file": "rear_pmma_window.step",
+      "status": "PASS",
+      "size_bytes": 101055,
+      "solids": 1,
+      "faces": 28,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 28028.13,
+      "bbox_mm": {
+        "x": [
+          -54.42,
+          54.42
+        ],
+        "y": [
+          -71.72,
+          82.92
+        ],
+        "z": [
+          0.05,
+          1.9
+        ]
+      },
+      "elapsed_s": 0.03
+    },
+    {
+      "file": "rf_antenna_window_pc.step",
+      "status": "PASS",
+      "size_bytes": 803352,
+      "solids": 2,
+      "faces": 208,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 14743.96,
+      "bbox_mm": {
+        "x": [
+          -63.0,
+          63.0
+        ],
+        "y": [
+          59.8,
+          90.0
+        ],
+        "z": [
+          -0.0,
+          23.0
+        ]
+      },
+      "elapsed_s": 0.24
+    },
+    {
+      "file": "upper_buf_spreader.step",
+      "status": "PASS",
+      "size_bytes": 62474,
+      "solids": 1,
+      "faces": 17,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 227.27,
+      "bbox_mm": {
+        "x": [
+          -48.2,
+          -13.9
+        ],
+        "y": [
+          -33.0,
+          -17.6
+        ],
+        "z": [
+          12.25,
+          13.45
+        ]
+      },
+      "elapsed_s": 0.02
+    },
+    {
+      "file": "waterproof_seals.step",
+      "status": "PASS",
+      "size_bytes": 477970,
+      "solids": 9,
+      "faces": 140,
+      "invalid_solids": 0,
+      "overlap_pairs": 0,
+      "overlap_volume_mm3": 0.0,
+      "overlaps": [],
+      "volume_mm3": 368.72,
+      "bbox_mm": {
+        "x": [
+          -62.41,
+          62.41
+        ],
+        "y": [
+          -77.97,
+          89.17
+        ],
+        "z": [
+          0.76,
+          19.29
+        ]
+      },
+      "elapsed_s": 0.31
+    }
+  ],
+  "gemcad_check_step": [
+    {
+      "file": "battery_armor_plate.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 1,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "battery_kapton_foam_pad.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 1,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "bezel_front.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 1,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "button_caps.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 4,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "button_preload_gasket.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 2,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "chassis_rear_al6061.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 1,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "ereader_enclosure_assembly.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 68,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "front_optical_mask.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 1,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "internal_cables_harnesses.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 8,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "mic_gasket.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 1,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "microsd_door.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 2,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "rear_pmma_window.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 1,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "rf_antenna_window_pc.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 2,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "upper_buf_spreader.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 1,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    },
+    {
+      "file": "waterproof_seals.step",
+      "status": "PASS",
+      "raw_ok": true,
+      "solids": 9,
+      "invalid_solids": 0,
+      "overlaps": 0,
+      "dfm_warnings": [],
+      "summary": ""
+    }
+  ],
+  "dfm_checks": [
+    {
+      "name": "SW305 lower-right wall solid (mm)",
+      "value": 2.0,
+      "pass": true
+    },
+    {
+      "name": "Rear glass solid at old camera (+41,+42) (mm)",
+      "value": 1.85,
+      "pass": true
+    },
+    {
+      "name": "Rear glass solid at old flash (+25.5,+42) (mm)",
+      "value": 1.85,
+      "pass": true
+    },
+    {
+      "name": "Rear glass solid over U309 (+38.5,+62.5) (mm)",
+      "value": 1.85,
+      "pass": true
+    },
+    {
+      "name": "Rear glass thickness under battery bay (mm)",
+      "value": 1.35,
+      "pass": true
+    },
+    {
+      "name": "Zero Al floor behind U309 (+38.5,+62.5) (mm)",
+      "value": 0.0,
+      "pass": true
+    },
+    {
+      "name": "Zero Al floor behind U405 (-37.0,+56.2) (mm)",
+      "value": 0.0,
+      "pass": true
+    },
+    {
+      "name": "CNC USB-C upper rim web (mm)",
+      "value": 0.95,
+      "pass": true
+    },
+    {
+      "name": "CNC J401 upper PCB-edge web (mm)",
+      "value": 0.95,
+      "pass": true
+    },
+    {
+      "name": "CNC J401 circular collar web (mm)",
+      "value": 1.7,
+      "pass": true
+    },
+    {
+      "name": "U108 B.Cu 3D clearance to front bezel (mm)",
+      "value": 1.0171,
+      "pass": true
+    },
+    {
+      "name": "Bezel Al roof above U108 pocket (mm)",
+      "value": 1.06,
+      "pass": true
+    },
+    {
+      "name": "Rear glass flush Z_min (mm)",
+      "value": 0.05,
+      "pass": true
+    },
+    {
+      "name": "Chassis rear flush Z_min (mm)",
+      "value": -0.0,
+      "pass": true
+    },
+    {
+      "name": "RF crown solid count (20a + 20b)",
+      "value": 2.0,
+      "pass": true
+    }
+  ]
+}

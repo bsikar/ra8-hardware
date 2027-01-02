@@ -427,118 +427,6 @@
         "Verify AT+I2SCFG clock master/slave behavior and MCLK/BCLK/LRCLK phase against XMOS XU316 and ASRC/mux."
       ]
     },
-    "rear_camera_csi2": {
-      "role": "Rear-facing 2-lane MIPI CSI-2 color camera module (RA8P1 VIN0)",
-      "selected_mpn": "SC1223",
-      "manufacturer": "Raspberry Pi",
-      "module_name": "Raspberry Pi Camera Module 3 (12 MP PDAF Autofocus, Standard 66 deg)",
-      "image_sensor": "Sony IMX708",
-      "qty1_buy_verified": true,
-      "qty1_unit_price_usd": 25.0,
-      "qty1_buy_urls": [
-        "https://www.digikey.com/en/products/detail/raspberry-pi/SC1223/17813731",
-        "https://www.mouser.com/ProductDetail/Raspberry-Pi/SC1223",
-        "https://www.raspberrypi.com/products/camera-module-3/"
-      ],
-      "digikey_part_number": "2648-SC1223-ND",
-      "datasheet_sources": [
-        "https://datasheets.raspberrypi.com/camera/camera-module-3-product-brief.pdf",
-        "https://www.raspberrypi.com/documentation/accessories/camera.html",
-        "YouTrack KB RA8HW-A-40 (CMS-014, CMS-015)"
-      ],
-      "ra8p1_vin0_isp_audit": {
-        "hardware_bayer_isp_present": false,
-        "vin0_supported_operations": [
-          "MIPI CSI-2 capture",
-          "Pre-clipping",
-          "2x/3x scaling",
-          "YCbCr-422 <-> RGB CSC",
-          "RGB -> ARGB",
-          "RAW8 passthrough"
-        ],
-        "implication": "Raw Bayer sensors (IMX219, RPi Cam 3 IMX708) require CPU software demosaic/AE/AWB (Simple ISP) and NDA Sony PDAF init tables; OV5640 onboard ISP is architecturally optimal for bare-metal/RTOS RA8P1.",
-        "alternatives_evaluated": [
-          "Leopard Imaging LI-OV5640-MIPI-AF ($60 DK 2289-LI-OV5640-MIPI-AF-ND, AF OV5640, rejected due to 24-pin FPC + 4 separate rails + no onboard osc)",
-          "Digilent Pcam 5C (OV5640, $55 DK 1286-1208-ND, earlier baseline replaced with Raspberry Pi Camera Module 3 SC1223 $25.00)",
-          "3rd-party 15-pin OV5640 AF modules (rejected as primary due to zero DigiKey/Mouser qty-1 stock and missing schematics; J3 pinout compatible)"
-        ],
-        "focus_note": "RPi Camera Module 3 (SC1223, Sony IMX708) features integrated VCM closed-loop autofocus (DW9807 @ 0x0C on IIC1_CAM), f/1.8 66 deg HFoV lens, and PDAF."
-      },
-      "host_connector_and_cable": {
-        "host_connector_ref": "J304",
-        "host_connector_mpn": "1-1734248-5",
-        "host_connector_manufacturer": "TE Connectivity",
-        "host_connector_digikey": "A101418CT-ND",
-        "host_connector_url": "https://www.digikey.com/en/products/detail/te-connectivity-amp-connectors/1-1734248-5/2272380",
-        "pin_count": 15,
-        "pitch_mm": 1.0,
-        "flex_thickness_mm": "0.30 +/- 0.05",
-        "mating_cable_mpn": "Wurth 686715050001 (50mm) / 686715060001 (60mm) (15-pin, 1.0mm pitch, Type 2 opposite-side exposed contacts, 0.30mm thick; direct connection to J304, zero extenders)"
-      },
-      "interface": {
-        "mipi_csi2_lanes": 2,
-        "mipi_clk_typ_mhz": 450.0,
-        "onboard_xvclk_mhz": 24.0,
-        "host_mclk_required": false,
-        "i2c_sccb": {
-          "i2c_address_7bit": "0x1A",
-          "i2c_address_8bit_write_in_manual": "0x34",
-          "optional_vcm_reserved_7bit": "0x0C",
-          "max_freq_khz": 400,
-          "host_pullups_ohm": 3300,
-          "pullup_rail_v": 3.3,
-          "mcu_peripheral_requirement": "Dedicated RA8P1 IIC1 with ICFER.FMPE=1 (15mA sink rating); U328 TCA9617BDCUR isolates IIC1_CAM (3.3k pull-ups both sides; combined <= 2.6 mA sink with onboard 1.8V pull-ups, zero back-power when CAM_3V3 OFF)"
-        },
-        "pwup_timing": {
-          "logic_voltage_v": 3.3,
-          "host_gate": "SN74LVC1G97DBVR (PWUP = CAM_PWR_REQ AND MCU_RESET_N)",
-          "low_reset_min_ms": 100,
-          "high_before_sccb_min_ms": 50
-        }
-      },
-      "rails": [
-        {
-          "name": "CAM_3V3",
-          "pin": 15,
-          "voltage_v": 3.3,
-          "voltage_min_v": 3.0,
-          "voltage_max_v": 3.6,
-          "max_current_ma": 200.0,
-          "current_basis": "RPi Camera Module 3 (SC1223, Sony IMX708 + DW9807 VCM) worst-case active capture + VCM actuator budget from CAM_3V3 (onboard LDOs generate 1.8V/1.05V/2.8V)",
-          "ldo_recommendation": "Ultra-low-noise LDO (e.g. TPS7A2033) for imaging noise isolation"
-        },
-        {
-          "name": "VCC18_MIPI_HOST",
-          "voltage_v": 1.8,
-          "voltage_min_v": 1.65,
-          "voltage_max_v": 1.95,
-          "max_current_ma": 30.0,
-          "current_basis": "RA8P1 MIPI PHY host rail (ball R2); required on host MCU alongside AVCC_MIPI (ball T4, 3.3V)"
-        }
-      ],
-      "pinout": {
-        "1": "GND",
-        "2": "LANE0_N",
-        "3": "LANE0_P",
-        "4": "GND",
-        "5": "LANE1_N",
-        "6": "LANE1_P",
-        "7": "GND",
-        "8": "MIPI_CLK_N",
-        "9": "MIPI_CLK_P",
-        "10": "GND",
-        "11": "PWUP",
-        "12": "NC",
-        "13": "SCL",
-        "14": "SDA",
-        "15": "VCC3V3"
-      },
-      "pin_compatibility_note": "J304 TE 1-1734248-5 matches standard Raspberry Pi 15-pin 1.0mm CSI-2 pinout (pins 1-15 match RPi Camera Module 3 SC1223 directly). IMX708 uses 0x1A and DW9807 VCM uses 0x0C on IIC1_CAM; software demosaic/AE/AWB runs on RA8P1.",
-      "open_for_sample_receipt": [
-        "Confirm FFC contact orientation on J304 vs Raspberry Pi Camera Module 3 (SC1223) CSI-2 connector during first-article bringup.",
-        "Confirm IMX708 24.000 MHz onboard XVCLK PLL register configuration against RA8P1 VIN0 / MIPI CSI-2 receiver clock limits."
-      ]
-    },
     "usb_c_hs_hub": {
       "role": "2-port USB 2.0 High-Speed Hub enabling simultaneous RA8P1 USBHS and XMOS XU316 operation over one USB-C cable (supersedes TS3USB221 mux)",
       "selected_mpn": "USB2513B-AEZG",
@@ -716,18 +604,6 @@
       "i2c_address_7bit": "0x21",
       "bus": "I2C_PWR",
       "bus_voltage_v": 3.3
-    },
-    {
-      "device": "Sony IMX708 (RPi Cam 3)",
-      "i2c_address_7bit": "0x1A",
-      "bus": "IIC1_CAM",
-      "bus_voltage_v": 1.8
-    },
-    {
-      "device": "DW9807 VCM AF (RPi Cam 3)",
-      "i2c_address_7bit": "0x0C",
-      "bus": "IIC1_CAM",
-      "bus_voltage_v": 1.8
     }
   ]
 }

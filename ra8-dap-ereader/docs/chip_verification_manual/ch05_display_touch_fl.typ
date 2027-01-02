@@ -5,7 +5,7 @@
   "Direct-Drive E-Ink EPD, Capacitive Touch & Dual-Temp Frontlight",
   sheets: "P13 (display_epd.kicad_sch) & P14 (display_touch_frontlight.kicad_sch)",
   summary: [
-    Complete chip-by-chip electrical, analytical, Ngspice, bench-testability, and mechanical/DFM verification of the RA8 Revision 1.0 display subsystem across Sheets P13 and P14. Covers the direct-drive `6.0"` Carta 1300 `ED060KHE` (`VD1405-FOH` / Kobo Clara BW `X-N365-NTX-EPD-0`) parallel interface (`J300`), the `TPS651851RSLR` high-voltage EPD PMIC (`U300`, `D300–D303`, `TH300`, `Q306`) with `0.40 mm` `EPD_HV` creepage enforcement, zero-offset and `1.8 V ↔ 3.3 V` `PCA9306DCUR` I2C isolators (`U301`, `U304`), `I_off`-isolated `SN74AXC8T245PWR` / `SN74AXC1T45DBVR` bus shifters (`U325–U327`, `U305–U306`) incorporating the TI `SCES875C` Table 7-1 `DIR1=H, DIR2=L` fix, `0.50 A` `TPS22950CDDCR` load switches (`U323`, `U302`, `U303`), dual-CCT `TPS61165DBVR` boost frontlight drivers (`U307`, `U308`, `D304–D305`, `C334/C337`), dual-contact Hirose `FH34SRJ` ZIF connectors (`J300–J302`) with `0.25 × 0.65 mm` paste reduction and `28–29 mm` 3D enclosure wrap geometry, and all `17` `PCB Copper Pad` bench test points (`TP300–TP309`, `TP316–TP318`, `TP324–TP327`).
+    Complete chip-by-chip electrical, analytical, Ngspice, bench-testability, and mechanical/DFM verification of the RA8 Revision 1.0 display subsystem across Sheets P13 and P14. Covers the direct-drive `6.0"` Carta 1300 `ED060KHE` (`VD1405-FOH` / Kobo Clara BW `X-N365-NTX-EPD-0`) parallel interface (`J300`), the `TPS651851RSLR` high-voltage EPD PMIC (`U300`, `D300–D303`, `TH300`, `Q306`) with `0.40 mm` `EPD_HV` creepage enforcement, zero-offset (`U304` `PCA9306DCUR`, `1.8 V ↔ 3.3 V`) and `TCA9617BDCUR` (`U301`, `I2C_PWR ↔ EPD_I2C`) I2C isolators, `I_off`-isolated `SN74AXC8T245PWR` / `SN74AXC1T45DBVR` bus shifters (`U325–U327`, `U305–U306`) incorporating the TI `SCES875C` Table 7-1 `DIR1=H, DIR2=L` fix, `0.50 A` `TPS22950CDDCR` load switches (`U323`, `U302`, `U303`), dual-CCT `TPS61165DBVR` boost frontlight drivers (`U307`, `U308`, `D304–D305`, `C334/C337`), dual-contact Hirose `FH34SRJ` ZIF connectors (`J300–J302`) with `0.25 × 0.65 mm` paste reduction and `28–29 mm` 3D enclosure wrap geometry, and all `17` `PCB Copper Pad` bench test points (`TP300–TP309`, `TP316–TP318`, `TP324–TP327`).
   ],
 ) <ch05-display-touch-fl>
 
@@ -33,7 +33,7 @@ Three architectural invariants govern every circuit in this chapter:
   [`D302–303`], [`BAV99,215` (Nexperia)], [`P13`], [`CP1` `+22 V` & `CP2` `-20 V` dual diodes (`100 V`)], [`SOT-23`], verdict_badge("PASS"),
   [`TH300`], [`NCP18XH103F03RB` (Murata)], [`P13`], [`10 kΩ` NTC EPD glass thermistor (`TS` pin)], [`0603` SMD], verdict_badge("PASS"),
   [`Q306`], [`2N7002LT1G` (onsemi)], [`P13`], [`EPD_INT_N` `I_off` open-drain isolator (`60 V`)], [`SOT-23`], verdict_badge("PASS"),
-  [`U301`], [`PCA9306DCUR` (TI)], [`P13`], [`I2C_PWR ↔ EPD_I2C` `0 V`-offset switch], [`VSSOP-8` (`0.50 mm`)], verdict_badge("PASS"),
+  [`U301`], [`TCA9617BDCUR` (TI)], [`P13`], [`I2C_PWR ↔ EPD_I2C` level-translating repeater (`R378=0 Ω`, `C375=100 nF`)], [`VSSOP-8` (`0.50 mm`)], verdict_badge("PASS"),
   [`U323`], [`TPS22950CDDCR` (TI)], [`P13`], [`+3V3_EPD_LOGIC` `0.50 A` load switch (RCB/QOD)], [`TSOT-23-6` (`0.95 mm`)], verdict_badge("PASS"),
   [`U325–326`], [`SN74AXC8T245PWR` (TI)], [`P13`], [`2× 8-bit` `I_off` EPD bus (`DIR1=H, DIR2=L`)], [`TSSOP-24` (`0.65 mm`)], verdict_badge("PASS"),
   [`U327`], [`SN74AXC1T45DBVR` (TI)], [`P13`], [`1-bit` `I_off` shifter (`EPD_BORDER`)], [`SOT-23-6` (`0.95 mm`)], verdict_badge("PASS"),
@@ -94,7 +94,7 @@ Three architectural invariants govern every circuit in this chapter:
     ([`33–36` / `EPD_VGH_VDDH`], [OUT], [`D302` (`BAV99`), `C315–C317`, `R301/R302` (`1 MΩ/47.5 kΩ`) → `J300.34`, `TP302`], [`+22.0 V` `CP1` (`EPD_HV`); `C317 = 2.2 µF/50 V` 1206]),
     ([`28–31` / `EPD_VGL_VEE`], [OUT], [`D303` (`BAV99`), `C318–C320`, `R303/R304` (`1 MΩ/52.3 kΩ`) → `J300.2`, `TP303`], [`-20.0 V` `CP2` (`EPD_HV`); `R306 = 1 kΩ` on `VEE_DIS`]),
     ([`15, 14` / `EPD_VCOM`], [OUT], [`J300.21` (`VCOM_21`, P13) + `TP304`; `VCOM_DIS` → `GND`], [`-0.3..-5.11 V`; `C314 = 4.7 µF/16 V` `GRM188R61C475KAAJD`]),
-    ([`17, 18` / `EPD_I2C_SCL/SDA`], [BI], [`U301.6/5` (`PCA9306DCUR`, P13) + `TP324/TP325`], [`0x68` `400 kHz`; `R307/R308 = 4.7 kΩ` to `+3V3_EPD_LOGIC`]),
+    ([`17, 18` / `EPD_I2C_SCL/SDA`], [BI], [`U301.6/5` (`TCA9617BDCUR`, P13) + `TP324/TP325`], [`0x68` `400 kHz`; `R307/R308 = 4.7 kΩ` to `+3V3_EPD_LOGIC`]),
     ([`5, 21, 12` / `WAKEUP`, `PWRUP`, `VCOM_CTRL`], [IN], [`U1.A14` (`P905`), `U1.A13` (`P906`), `U1.A15` (`P907`, P02/P05)], [`3.3 V` CMOS; `R311/R312/R313 = 100 kΩ` pull-downs]),
     ([`23` / `EPD_PWRGOOD`], [OUT], [`U1.U7` (`P500`, P02/P05) + `TP326`], [Open-drain; `R310 = 10 kΩ` PU to `+3V3_EPD_LOGIC`]),
     ([`2` / `EPD_INT_N_PMIC`], [OUT], [`Q306.2` (`2N7002LT1G`, `G=+3V3_EPD_LOGIC`) → `Q306.3` `EPD_INT_N` → `U1.T13` (`P001`), `TP327`], [`R309 = 10 kΩ` (`+3V3_EPD_LOGIC`), `R389 = 100 kΩ` (`+3V3_MCU`) `I_off`]),
@@ -183,12 +183,12 @@ Three architectural invariants govern every circuit in this chapter:
   ],
 )
 
-== Zero-Offset & Mixed-Voltage I2C Bus Isolators (`U301` & `U304` `PCA9306DCUR` · P13 & P14)
+== I2C Bus Isolators (`U301` `TCA9617BDCUR` & `U304` `PCA9306DCUR` · P13 & P14)
 
 #chip_header(
   "U301 / U304",
-  "PCA9306DCUR",
-  "Dual Bidirectional Passive Pass-FET I2C Isolator (U301: 3.3 V ↔ 3.3 V EPD_I2C) & Level Translator (U304: 1.8 V ↔ 3.3 V Touch I2C)",
+  "TCA9617BDCUR (U301) / PCA9306DCUR (U304)",
+  "Buffered I2C Repeater (U301: 3.3 V ↔ 3.3 V EPD_I2C, Rev 1.0 ECO) & Pass-FET Level Translator (U304: 1.8 V ↔ 3.3 V Touch I2C)",
   "display_epd / display_touch_frontlight",
   "P13 & P14",
   "U301: +3V3_MCU ↔ +3V3_EPD_LOGIC · U304: VDD_TOUCH_1V8 ↔ +3V3_MCU",
@@ -199,8 +199,8 @@ Three architectural invariants govern every circuit in this chapter:
 === Purpose & Why `PCA9306` Solved Both the `TCA9517A` `V_IL` Violation and `1.8 V` Touch Clamping
 
 Two `PCA9306DCUR` (`TI SCPS113O`) bidirectional pass-FET I2C switches protect the host MCU I2C buses from unpowered peripheral clamping while meeting strict voltage-threshold requirements:
-- *`U301` (P13 — Equal-Voltage `3.3 V ↔ 3.3 V` Switch Configuration, `SCPS113O` Fig. 8-5):* Isolates `I2C_PWR` (`+3V3_MCU`, shared with `TPS25751S` `0x20/0x21`, `MAX17261`, `TPS61052`, `TMP1075`) from `EPD_I2C` (`+3V3_EPD_LOGIC` → `U300` `TPS651851` `0x68`). Early Rev 0 designs considered an active `TCA9517A` buffer, but `TCA9517A`'s static B-side `V_OLB = 0.52–0.60 V` offset *violates* `TPS651851`'s tight `V_IL(max) = 0.40 V` specification (`SLVSAQ8G` p. 11), causing guaranteed I2C NACKs! By switching to passive pass-FET `PCA9306` (`R_on ≈ 3.5–11 Ω`, `0 V` static offset), LOWs propagate directly through the NMOS channel at `< 50 mV`, while pulling `+3V3_EPD_LOGIC` to `0 V` turns `EN` OFF and guarantees `0.00 µA` back-powering.
-- *`U304` (P14 — Mixed-Voltage `1.8 V ↔ 3.3 V` Translator Configuration, `SCPS113O` Fig. 8-6):* Connects `I2C_SENS` (`+3V3_MCU`, shared with `LIS2DTW12` `0x18`, `OPT4001` `0x44`, and `TLV320ADC5120` `0x4E`) to the `1.8 V` Parade `TT21100` touch controller (`0x24`) on `J301`. `VREF1` ties to `VDD_TOUCH_1V8` (`1.8 V`), while `VREF2` (Pin 7) and `EN` (Pin 8) short together and connect to `TP_PWR_EN` through `R317 = 200 kΩ` bypassed by *`C328 = 100 pF` C0G/NP0* (`GRM1555C1H101JA01D`, `DK 490-5922-1-ND`). An identical `R378 = 200 kΩ` + *`C375 = 100 pF` C0G/NP0* bias leg governs `U301`.
+- *`U301` (P13 — Rev 1.0 ECO Update to `TCA9617BDCUR`, `SCPS228`):* *Applied ECO note:* `U301` was updated in the converged Rev 1.0 schematic/PCB/BOM from `PCA9306DCUR` to `TCA9617BDCUR` (`R378 = 0 Ω` tying `EN` to `VCCB = +3V3_EPD_LOGIC`, `C375 = 100 nF` decoupling). Side A (`VCCA = +3V3_MCU`, `0 V` static offset) faces `I2C_PWR`, and Side B (`VCCB = +3V3_EPD_LOGIC`) faces `U300` (`TPS651851` `0x68`). *(Bench bring-up note: verify `U300` ACK margin against `TCA9617B` Side-B `V_OLB` during Stage 5 bring-up; `U301` keeps `I_off` high-Z isolation when `+3V3_EPD_LOGIC = 0 V`.)*
+- *`U304` (P14 — Mixed-Voltage `1.8 V ↔ 3.3 V` Translator Configuration, `SCPS113O` Fig. 8-6 — Intentionally Retained `PCA9306DCUR`):* Connects `I2C_SENS` (`+3V3_MCU`, shared with `LIS2DTW12` `0x18`, `OPT4001` `0x44`, and `TLV320ADC5120` `0x4E`) to the `1.8 V` Parade `TT21100` touch controller (`0x24`) on `J301`. `VREF1` ties to `VDD_TOUCH_1V8` (`1.8 V`), while `VREF2` (Pin 7) and `EN` (Pin 8) short together and connect to `TP_PWR_EN` through `R317 = 200 kΩ` bypassed by *`C328 = 100 pF` C0G/NP0* (`GRM1555C1H101JA01D`, `DK 490-5922-1-ND`).
 
 === Inter-Chip Signal Provenance (`U301` & `U304`)
 
@@ -211,7 +211,7 @@ Two `PCA9306DCUR` (`TI SCPS113O`) bidirectional pass-FET I2C switches protect th
     ([`U301.2` / `VREF1`], [PWR], [`+3V3_MCU` (`FB200.2`, P11)], [Side-1 voltage reference (`3.3 V`)]),
     ([`U301.3, 4` / `SCL1, SDA1`], [BI], [`I2C_PWR_SCL/SDA` → `U1.P16/N12`, `U201/B`, `U212`, `U319`, `U452`], [`R214/R213 = 2.2 kΩ` PU to `+3V3_MCU` (P09)]),
     ([`U301.6, 5` / `SCL2, SDA2`], [BI], [`EPD_I2C_SCL/SDA` → `U300.17/18` (`0x68`, P13) + `TP324/TP325`], [`R307/R308 = 4.7 kΩ` PU to `+3V3_EPD_LOGIC`]),
-    ([`U301.7, 8` / `VREF2==EN`], [IN], [`+3V3_EPD_LOGIC` via `R378 = 200 kΩ`; `C375 = 100 pF` C0G to `GND`], [Switch mode (`SCPS113O` Fig. 8-5); `tau = 20 µs`]),
+    ([`U301.7, 8` / `VCCB, EN`], [PWR/IN], [`+3V3_EPD_LOGIC` (`C375 = 100 nF` decoupling to `GND`, `R378 = 0 Ω` jumper `EN→VCCB`)], [Applied Rev 1.0 ECO: `TCA9617BDCUR` active repeater; `I_off` disables when `+3V3_EPD_LOGIC = 0 V`]),
     ([`U304.1` / `GND`], [PWR], [Solid `GND` plane], [Reference ground]),
     ([`U304.2` / `VREF1`], [PWR], [`VDD_TOUCH_1V8` (`U303.5`, P14) + `TP307` + `R318 = 10 kΩ` bleed], [`1.8 V` low-side ref; `C327 = 100 nF`]),
     ([`U304.3, 4` / `SCL1, SDA1`], [BI], [`TP_SCL_1V8` / `TP_SDA_1V8` → `J301.6/5` (`TT21100` `0x24`, P14)], [`R319/R320 = 4.7 kΩ` PU to `VDD_TOUCH_1V8`]),
@@ -224,10 +224,10 @@ Two `PCA9306DCUR` (`TI SCPS113O`) bidirectional pass-FET I2C switches protect th
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U301.png",
-  "Live P13 crop of U301 (PCA9306DCUR) configured as an equal-voltage 3.3 V ↔ 3.3 V zero-offset isolator with R378=200 kΩ and C375=100 pF C0G.",
+  "Legacy P13 crop of U301 (prior to Rev 1.0 ECO updating U301 to TCA9617BDCUR with R378=0 Ω and C375=100 nF).",
   "assets/ds_periph/ds_pca9306_app.png",
-  "Official TI SCPS113O Figure 9-1 Typical Application showing the mandatory VREF2==EN tie through a 200 kΩ bias resistor and dual-side I2C pull-ups.",
-  caption: [Verification of `U301` (`PCA9306DCUR` P13) zero-offset isolation wiring against TI `SCPS113O` Figure 9-1.],
+  "Historical TI SCPS113O Figure 9-1 reference (pre-ECO PCA9306; U301 is now TCA9617BDCUR per Rev 1.0 ECO).",
+  caption: [Historical verification of `U301` (pre-ECO `PCA9306DCUR`; current Rev 1.0 hardware uses `TCA9617BDCUR` with `R378=0 Ω`, `C375=100 nF`).],
 ) <fig-ch5-u301-pair>
 
 #chip_figure_pair(

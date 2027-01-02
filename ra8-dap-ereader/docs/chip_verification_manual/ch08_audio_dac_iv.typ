@@ -5,7 +5,7 @@
   "Reference DAC, Ultra-Low-Noise Rails & Balanced I/V–LPF",
   sheets: "P20 (audio_dac_iv.kicad_sch · ES9039Q2M DAC, I/V LPF & Quiet Rails)",
   summary: [
-    Complete chip-by-chip electrical, mathematical, simulation, and physical layout verification of Sheet `P20` (`audio_dac_iv.kicad_sch`, Rev 1.0). This chapter audits the hardware enable interlock (`U423`), the dual-polarity switched pre-regulators (`U418` `Power:TPS629210DRLR`—explicitly documenting the Wave 2 critical recovery of six scrambled pins per TI `SLVSGE0B` Table 6-1—and `U419` `TPS63700DRCR` with `D404`), the cascaded ultra-low-noise linear post-regulators (`U420` `LT3045`, `U421` `LT3094`, `U422` `LT3042`) with `R532`/`R533` ROHM `PMR10EZPJ000` staged bring-up jumpers, the zero-offset `I2C` isolation bridge (`U424` `PCA9306DCUR` with `C514 = 100 pF` `C0G`), the 32-bit stereo HyperStream IV reference DAC (`U415` `ES9039Q2M`, `0x48`), and the balanced transimpedance I/V + 2nd-order ultrasonic low-pass filter (`U416`/`U417`, `2× OPA1612AIDR`).
+    Complete chip-by-chip electrical, mathematical, simulation, and physical layout verification of Sheet `P20` (`audio_dac_iv.kicad_sch`, Rev 1.0). This chapter audits the hardware enable interlock (`U423`), the dual-polarity switched pre-regulators (`U418` `Power:TPS629210DRLR`—explicitly documenting the Wave 2 critical recovery of six scrambled pins per TI `SLVSGE0B` Table 6-1—and `U419` `TPS63700DRCR` with `D404`), the cascaded ultra-low-noise linear post-regulators (`U420` `LT3045`, `U421` `LT3094`, `U422` `LT3042`) with `R532`/`R533` ROHM `PMR10EZPJ000` staged bring-up jumpers, the `I2C` isolation bridge (`U424` `TCA9617BDCUR` with `R559 = 0 Ω`, `C514 = 100 nF` decoupling, Rev 1.0 ECO), the 32-bit stereo HyperStream IV reference DAC (`U415` `ES9039Q2M`, `0x48`), and the balanced transimpedance I/V + 2nd-order ultrasonic low-pass filter (`U416`/`U417`, `2× OPA1612AIDR`).
   ],
 ) <ch08-audio-dac-iv>
 
@@ -14,7 +14,7 @@
 Sheet `P20` sits at the exact digital-to-analog boundary of the RA8 audio subsystem (`H4` signal highway). Digital `I2S/DSD` audio streams and `45.1584 / 49.152 MHz` reference clocks arrive from Sheet `P19` (`audio_digital`, `U408`/`U409` `SN74CB3Q3253PWR` multiplexers) alongside the isolated `I2C_AUDIO_DIG` control bus, while unregulated system power enters from `VSYS` (`6.0–8.8 V`). Sheet `P20` executes three tightly coupled engineering functions:
 
 1. *Two-Stage Quiet Analog Power Tree:* Hardware-gated by `U423` (`AUDIO_AUX_EN_GATED = AUDIO_AUX_EN` $and$ `MAIN_PWR_EN`), a `2.5 MHz` synchronous buck (`U418`) and `1.38 MHz` inverting buck-boost (`U419` + `D404`) generate compact, high-efficiency `±5.5 V` pre-regulated rails (`+5.436 V` / `-5.495 V`). Three `0.8 µVrms` Analog Devices linear regulators (`U420` `LT3045`, `U421` `LT3094`, `U422` `LT3042`) strip switching ripple by `> 70 dB` (single stage) to `> 140 dB` (cascaded) to deliver `±5V0_AUDIO` (`±4.990 V` via `R532`/`R533` bring-up jumpers) and `+3V3_DAC_AVCC` (`+3.320 V`).
-2. *Zero-Offset I2C Isolation & Current-Output Reference Conversion:* `U424` (`PCA9306DCUR`) isolates `U415` (`ES9039Q2M`, `0x48`) from the digital audio I2C domain with zero static $V_(O L)$ offset and zero back-powering when `+3V3_DAC_AVCC` is unpowered. `U415` synthesizes balanced differential current outputs (`ES_DAC_LP/LN`, `ES_DAC_RP/RN`) at `+130 dB` DNR and `-120 dB` THD+N.
+2. *I2C Isolation & Current-Output Reference Conversion:* `U424` (`TCA9617BDCUR`, Rev 1.0 ECO) isolates `U415` (`ES9039Q2M`, `0x48`) from the digital audio I2C domain with active `B→A` cascading from `U404` and zero back-powering when `+3V3_DAC_AVCC` is unpowered. `U415` synthesizes balanced differential current outputs (`ES_DAC_LP/LN`, `ES_DAC_RP/RN`) at `+130 dB` DNR and `-120 dB` THD+N.
 3. *Ultra-Low-Noise Balanced I/V & 2nd-Order Ultrasonic LPF:* Dual bipolar `OPA1612AIDR` amplifiers (`U416` Left, `U417` Right) convert the DAC currents around a low-impedance `+1.66 V` virtual-ground bias (`V_CM_1V65`), strip out-of-band delta-sigma modulator noise (`f_-3dB = 83.0 kHz` analytical / `83.6 kHz` simulated, `-35.0 dB @ 1 MHz`), and AC-couple (`22 µF`, `f_HP = 0.723 Hz`) clean `1.49 Vpk` (`1.05 Vrms`) balanced analog audio (`DAC_L_P/N`, `DAC_R_P/N`) to the IEM (`OPA1622`) and Desktop (`OPA1656 + 8× BUF634A`) headphone stages on Sheet `P21`.
 
 #eng_table(
@@ -32,7 +32,7 @@ Sheet `P20` sits at the exact digital-to-analog boundary of the RA8 audio subsys
   [`U421`], [`LT3094EMSE#TRPBF` (ADI)], [`-5V0_AUDIO_RAW` (`-4.990 V`, `500 mA`, `0.8 µVrms`, `EP = -5.5 V`)], [`MSOP-12-1EP` (`MSE`)], [#verdict_badge("PASS")],
   [`U422`], [`LT3042IMSE#PBF` (ADI)], [`+3V3_DAC_AVCC` (`+3.320 V`, `200 mA`, cascaded `> 140 dB` PSRR)], [`MSOP-10-1EP` (`MSE`)], [#verdict_badge("PASS")],
   [`R532–533`], [`PMR10EZPJ000` (ROHM)], [`±5V0_AUDIO_RAW` $arrow.r$ `±5V0_AUDIO` `0 Ω` jumpers (`<= 0.5 mΩ`, `3 A` nom / `31.6 A` pulse)], [`0805` (`2012` Metric)], [#verdict_badge("PASS")],
-  [`U424`], [`PCA9306DCUR` (TI)], [Zero-offset `I2C` isolator (`C514 = 100 pF` `C0G`, $tau = 20 " "mu"s"$)], [`VSSOP-8` (`DCU`)], [#verdict_badge("PASS")],
+  [`U424`], [`TCA9617BDCUR` (TI)], [`I2C` repeater (`R559 = 0 Ω`, `C514 = 100 nF`, Rev 1.0 ECO)], [`VSSOP-8` (`DCU`)], [#verdict_badge("PASS")],
   [`U415`], [`ES9039Q2M` (ESS)], [32-bit Stereo HyperStream IV DAC (`0x48`, `PCM768` / `DSD512`)], [`HVQFN-32-1EP` (`5×5 mm`)], [#verdict_badge("PASS")],
   [`U416–417`], [`2× OPA1612AIDR` (TI)], [Balanced L/R I/V (`200 Ω || 4.7 nF`) + 2nd-order LPF (`83.6 kHz`)], [`SOIC-8` (`3.9×4.9 mm`)], [#verdict_badge("PASS")],
 ) <tab-ch08-inventory>
@@ -391,12 +391,12 @@ To guarantee safe first-article power-rail commissioning without risking `U415` 
 // ============================================================================
 == Zero-Offset I2C Isolation & HyperStream IV Reference DAC (`U424`, `U415`)
 
-=== `U424` · Zero-Offset I2C Domain Isolator (`PCA9306DCUR` w/ `C514 = 100 pF` C0G)
+=== `U424` · I2C Domain Repeater (`TCA9617BDCUR` w/ `R559 = 0 Ω`, `C514 = 100 nF`)
 
 #chip_header(
   "U424",
-  "PCA9306DCUR",
-  "Dual Bidirectional Passive Pass-FET I2C Isolator (+3V3_AUDIO_DIG <-> +3V3_DAC_AVCC)",
+  "TCA9617BDCUR",
+  "Dual Bidirectional Level-Translating I2C Repeater (+3V3_AUDIO_DIG <-> +3V3_DAC_AVCC, Rev 1.0 ECO)",
   "audio_dac_iv.kicad_sch",
   20,
   "+3V3_AUDIO_DIG (Side 1) <-> +3V3_DAC_AVCC (Side 2)",
@@ -404,17 +404,17 @@ To guarantee safe first-article power-rail commissioning without risking `U415` 
   "PASS — WAVE 2 FIXED",
 )
 
-*Plain-English Purpose & System Role.* `U415` (`ES9039Q2M`) is powered by the quiet analog rail `+3V3_DAC_AVCC` (controlled by `AUDIO_AUX_EN`), whereas the upstream audio I2C fabric (`I2C_AUDIO_DIG_SCL/SDA`, shared with `XU316` `U400` on P19 and `TLV320ADC5120` `U450` on P22 behind `U404`) lives on `+3V3_AUDIO_DIG` (controlled independently by `AUDIO_DIG_EN`). Without `U424`, bringing up the digital audio bus while the analog DAC rails are off would back-power `U415` through its `SCL`/`SDA` ESD diodes. Because `PCA9306DCUR` uses passive NMOS pass-FETs rather than active buffered current-offset drivers (like `TCA9517`), it introduces *`0 V` static $V_(O L)$ offset*—critical for `ES9039Q2M`'s tight `I2C` low threshold—and automatically disconnects both sides whenever either `+3V3_AUDIO_DIG` or `+3V3_DAC_AVCC` collapses.
+*Plain-English Purpose & System Role.* `U415` (`ES9039Q2M`) is powered by the quiet analog rail `+3V3_DAC_AVCC` (controlled by `AUDIO_AUX_EN`), whereas the upstream audio I2C fabric (`I2C_AUDIO_DIG_SCL/SDA`, shared with `XU316` `U400` on P19 and `TLV320ADC5120` `U450` on P22 behind `U404`) lives on `+3V3_AUDIO_DIG` (controlled independently by `AUDIO_DIG_EN`). Without `U424`, bringing up the digital audio bus while the analog DAC rails are off would back-power `U415` through its `SCL`/`SDA` ESD diodes. Per the applied Rev 1.0 ECO, `U424` uses `TCA9617BDCUR` (`R559 = 0 Ω` tying `EN` to `VCCB = +3V3_DAC_AVCC`, `C514 = 100 nF` decoupling), forming a valid B→A cascade downstream of `U404` (`TCA9617BDCUR`) and automatically isolating both sides whenever either rail collapses.
 
 #chip_signal_flow(
   (
     ([Pin 1 (`GND`)\ `GND`], [PWR], [Analog/digital boundary `GND` (P20)], [`0 V` pass-FET body reference]),
     ([Pin 2 (`VREF1`)\ `+3V3_AUDIO_DIG`], [PWR], [`U403.5` (`TPS22950`, P19); local Wave 5 bypass cap `C524` (`100 nF 50 V X7R`) at `U424.2`; `TP421` (P19)], [Side-1 reference (`3.30 V`, `1.0–3.6 V` spec)]),
-    ([Pin 3 (`SCL1`), Pin 4 (`SDA1`)\ `I2C_AUDIO_DIG_SCL/SDA`], [BI], [`U404.6/5` (`PCA9306`, P19), `U400.7/6` (`XU316`, P19), `U450.13/12` (`ADC5120`, P22); `R404`/`R405` (`4.7 kΩ` PU, P19)], [Shared `400 kHz` audio-digital I2C trunk (`TP424`/`TP425` on P19)]),
+    ([Pin 3 (`SCL1`), Pin 4 (`SDA1`)\ `I2C_AUDIO_DIG_SCL/SDA`], [BI], [`U404.6/5` (`TCA9617B`, P19), `U400.7/6` (`XU316`, P19), `U450.13/12` (`ADC5120`, P22); `R404`/`R405` (`4.7 kΩ` PU, P19)], [Shared `400 kHz` audio-digital I2C trunk (`TP424`/`TP425` on P19)]),
     ([Pin 6 (`SCL2`), Pin 5 (`SDA2`)\ `DAC_I2C_SCL/SDA`], [BI], [`U415.15/16` (`ES9039Q2M`, P20); `R557`/`R558` (`10 kΩ` PU to `+3V3_DAC_AVCC`); `TP438`/`TP439`], [Isolated DAC I2C local branch (`0x48` target)]),
-    ([Pins 7, 8 (`VREF2`, `EN`)\ `Net-(U424-EN)`], [IN], [`R559` (`200 kΩ`) to `+3V3_DAC_AVCC`; `C514` (`100 pF` `50 V` `C0G`, `GRM1885C1H101JA01D`) to `GND`], [*Wave 2 fix:* `C514 = 100 pF C0G` gives $tau = 20 " "mu"s"$ per TI `SCPS113O` §9.2.1]),
+    ([Pins 7, 8 (`VCCB`, `EN`)\ `Net-(U424-EN)`], [PWR/IN], [`R559` (`0 Ω` jumper) to `+3V3_DAC_AVCC`; `C514` (`100 nF` `25 V` `X7R`) to `GND`], [*Applied Rev 1.0 ECO:* `TCA9617BDCUR` active repeater (`R559=0 Ω`, `C514=100 nF` decoupling)]),
   ),
-  caption: [Pin-level inter-chip signal provenance for `U424` (`PCA9306DCUR`, Sheet P20).],
+  caption: [Pin-level inter-chip signal provenance for `U424` (`TCA9617BDCUR`, Sheet P20).],
 )
 
 #chip_figure_pair(
@@ -440,7 +440,7 @@ To guarantee safe first-article power-rail commissioning without risking `U415` 
 #testability_footprint_box(
   [`TP438` (`DAC_I2C_SCL`) and `TP439` (`DAC_I2C_SDA`, `D1.0 mm` pads, `in_bom=no`): verify `3.32 V` idle when `+3V3_DAC_AVCC` is active, `0.00 V` when `AUDIO_AUX_EN = 0` even while `TP424`/`TP425` (P19) toggle at `3.30 V` (proves zero back-powering).],
   [`Package_SO:VSSOP-8_2.3x2mm_P0.5mm` matching TI `DCU0008A` (`SCPS113O` p. 32).],
-  [Place `U424` straddling the digital-to-analog moat boundary directly west of `U415` pins `15`/`16`, with `C514` (`100 pF C0G`) and `R559` (`200 kΩ`) within `2 mm` of pins `7`/`8`.],
+  [Place `U424` straddling the digital-to-analog moat boundary directly west of `U415` pins `15`/`16`, with `C514` (`100 nF X7R`) and `R559` (`0 Ω`) within `2 mm` of pins `7`/`8` (Rev 1.0 `TCA9617BDCUR` ECO).],
 )
 
 // ----------------------------------------------------------------------------
@@ -465,7 +465,7 @@ To guarantee safe first-article power-rail commissioning without risking `U415` 
     ([Pin 9 (`DVDD`)\ `DAC_DVDD_1V2`], [PWR], [Internal `1.2 V` digital LDO output; bypassed by `C437` (`2.2 µF 16 V X7R`)], [Dedicated local decoupling (`13.3×` voltage margin); do not load externally]),
     ([Pin 32 (`MCLK`)\ `DAC_MCLK`], [IN], [`U409.9` (`SN74CB3Q3253`, P19); `R443.8` (`100 kΩ` PD); `TP440`], [`45.1584 / 49.152 MHz` master clock (`3.3 V` CMOS); pulled LOW when muted]),
     ([Pins 12, 13, 14 (`DATA_CLK`, `DATA1`, `DATA2`)\ `DAC_I2S_BCK/LRCK/DATA`], [IN], [`U408.7/9`, `U409.7` (P19); `R443.7/6/5` (`3× 100 kΩ` PD); `TP441–TP443`], [`I2S/DSD` serial audio bus (`3.3 V` CMOS); `U408`/`U409` default `11=MUTE` prevents back-powering]),
-    ([Pins 15, 16 (`SCL`, `SDA`)\ `DAC_I2C_SCL/SDA`], [BI], [`U424.6/5` (`PCA9306`, P20); `R557`/`R558` (`10 kΩ` PU); `TP438`/`TP439`], [`400 kHz` `I2C` control (`0x48` 7-bit address)]),
+    ([Pins 15, 16 (`SCL`, `SDA`)\ `DAC_I2C_SCL/SDA`], [BI], [`U424.6/5` (`TCA9617B`, P20); `R557`/`R558` (`10 kΩ` PU); `TP438`/`TP439`], [`400 kHz` `I2C` control (`0x48` 7-bit address)]),
     ([Pin 18 (`CHIP_EN`)\ `DAC_CHIP_EN`], [IN], [`R442` (`10 kΩ`) to `+3V3_DAC_AVCC`, `C438` (`100 nF 50 V`) to `GND`], [Hardware RC POR delay ($tau = 1.0 " ms"$, $t_("POR") approx 1.2 " ms"$)]),
     ([Pins 3, 2 (`DAC1_LP`, `DAC1B_LN`)\ `ES_DAC_LP`, `ES_DAC_LN`], [OUT], [`U416.2/6` (`OPA1612`, P20); `R444`/`R446` (`200 Ω 0.1%`), `C445`/`C447` (`4.7 nF C0G`)], [Left-channel balanced current outputs (`±3.76 mApk` @ `0 dBFS`, `+1.66 V` `V_CM`)]),
     ([Pins 7, 6 (`DAC2_RP`, `DAC2B_RN`)\ `ES_DAC_RP`, `ES_DAC_RN`], [OUT], [`U417.2/6` (`OPA1612`, P20); `R448`/`R450` (`200 Ω 0.1%`), `C451`/`C453` (`4.7 nF C0G`)], [Right-channel balanced current outputs (`±3.76 mApk` @ `0 dBFS`, `+1.66 V` `V_CM`)]),
@@ -612,6 +612,6 @@ All `16` test points on Sheet `P20` are non-BOM SMD probe pads (`in_bom=no`, exp
   1. *Strict Switcher-vs.-Analog Physical Partitioning:* Although Sheet `P20` uses a single unified `GND` net (preventing broken-return-plane EMI loops), copper return currents are strictly partitioned by placement. The switched pre-regulators (`U418`, `L405`, `C424`, `C425` and `U419`, `L406`, `D404`, `C430`, `C434`) sit on the northern perimeter of the audio zone so their `1.38 / 2.5 MHz` high-`di/dt` ground currents close locally without crossing beneath the southeast quiet analog bay (`U420`–`U422`, `U415`, `U416`–`U417`, `C445`–`C454`).
   2. *Single Star-Join Beneath `U415` (`ES9039Q2M`):* All local analog ground returns (`C439–C442` `AVCC` bypasses, `C478`/`C479` `V_CM`, `C446`/`C448`/`C452`/`C454` `15 nF C0G` LPF shunts, and `U420`/`U422` `SET` grounds) converge directly into the solid `In1/In3/In5` `GND` planes at `U415` Pins `4`/`5` (`AGND_DAC1/2`) and `Pin 33` (`EPAD_GND`).
   3. *POFV Copper-Filled Thermal Via Discipline:* Under `JLC08161H-3313` ENIG POFV (`0.25 mm` drill / `0.45 mm` pad, resin-plugged & copper-capped), exposed thermal pads on `U415` (`3×3` array), `U419` (`2×2`), `U420` (`2×3`), and `U422` (`2×2`) stitch directly into `In1/In3/In5` `GND`. *`U421` (`LT3094`) Pin 13 (`EP_IN`) is the sole exception on Sheet P20: its `2×3` POFV vias MUST terminate ONLY on an isolated `-5V5_AUDIO_PRE` inner-layer copper pour, with `>= 0.30 mm` clearance from all `GND` planes.*
-  4. *100% Ceramic Capacitor Voltage Derating Compliance:* Every single capacitor on Sheet `P20` (`40` total, including Wave 5 `C523`/`C524` `100 nF 50 V X7R 0603` local bypass caps at `U423.5` `+3V3_MCU` and `U424.2` `+3V3_AUDIO_DIG`, `15.1×` derating) passes the `>= 2.0×` nominal / `>= 1.8×` maximum voltage-derating rule verified by Wave 2D DFM QA (`#123`): `C424`/`C478` (`10 µF 35 V X7R 1206` on `8.8 V` / `1.66 V` $arrow.r$ `>= 3.98×`), `C430`/`C434`/`C474–C477` (`22 µF 25 V X7R 1210` on `±5.5 V` / `1.66 V` $arrow.r$ `>= 4.55×`), `C425`/`C427`/`C429`/`C436` (`22 µF 16 V X7R 1210` on `5.44/5.0/3.32 V` $arrow.r$ `>= 2.94×`), `C439–C442` (`1 µF 25 V X7R` on `3.32 V` $arrow.r$ `7.53×`), `C437` (`2.2 µF 16 V X7R` on `1.2 V` $arrow.r$ `13.3×`), and all filter/compensation capacitors (`C432`, `C445–C454`, `C514`) are `50 V C0G/NP0` (`±5%`, zero piezoelectric microphonics).
+  4. *100% Ceramic Capacitor Voltage Derating Compliance:* Every single capacitor on Sheet `P20` (`40` total, including Wave 5 `C523`/`C524` `100 nF 50 V X7R 0603` local bypass caps at `U423.5` `+3V3_MCU` and `U424.2` `+3V3_AUDIO_DIG`, `15.1×` derating) passes the `>= 2.0×` nominal / `>= 1.8×` maximum voltage-derating rule verified by Wave 2D DFM QA (`#123`): `C424`/`C478` (`10 µF 35 V X7R 1206` on `8.8 V` / `1.66 V` $arrow.r$ `>= 3.98×`), `C430`/`C434`/`C474–C477` (`22 µF 25 V X7R 1210` on `±5.5 V` / `1.66 V` $arrow.r$ `>= 4.55×`), `C425`/`C427`/`C429`/`C436` (`22 µF 16 V X7R 1210` on `5.44/5.0/3.32 V` $arrow.r$ `>= 2.94×`), `C439–C442` (`1 µF 25 V X7R` on `3.32 V` $arrow.r$ `7.53×`), `C437` (`2.2 µF 16 V X7R` on `1.2 V` $arrow.r$ `13.3×`), and all filter/compensation capacitors (`C432`, `C445–C454`) are `50 V C0G/NP0` (`±5%`, zero piezoelectric microphonics); `C514` is `100 nF 25 V X7R` decoupling for `U424` (`TCA9617BDCUR`).
   5. *Conformal Coating Masking (IPC-CC-830):* Per P22 manufacturing notes, `TP414–TP417` and `TP432–TP443` remain strictly inside the solder-side / component-side coating keep-out mask so probe contact resistance remains `< 50 mΩ` during factory calibration and bench FFT characterization.
 ])

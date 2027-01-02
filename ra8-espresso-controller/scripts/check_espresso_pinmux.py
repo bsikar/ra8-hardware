@@ -57,9 +57,8 @@ REQUIRED_SIGNALS = (
     "LCD_DE",
     "LCD_BLEN",
     "LCD_RST_N",
-    "TP_I2C_SDA",
-    "TP_I2C_SCL",
-    "TP_INT_N",
+    "BTN_BACK_N",
+    "BTN_ACTION_N",
     "C6_SPI_SCK",
     "C6_SPI_MISO",
     "C6_SPI_MOSI",
@@ -184,8 +183,8 @@ def run_selftest(pinmux_path: Path) -> int:
 
     # Negative 3: I2C 7-bit address collision must fail
     i2c_bad = copy.deepcopy(live)
-    i2c_bad["i2c_buses"]["IIC1_TOUCH"]["devices"].append(
-        {"name": "Colliding Sensor", "addr_7bit": "0x5D"}
+    i2c_bad["i2c_buses"]["IIC0_SCALE"]["devices"].append(
+        {"name": "Colliding Sensor", "addr_7bit": "0x2A"}
     )
     if not check_pinmux_data(i2c_bad):
         failures.append("I2C address collision negative fixture failed to trip gate")

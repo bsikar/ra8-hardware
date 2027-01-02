@@ -116,7 +116,7 @@
 		)
 		(uuid "023f4914-df49-4ef4-b2e2-f8b0e743c5f5")
 	)
-	(text "Complete Rev 1.0 Schematic Architecture (22 subsystem sheets + index = 23 pages): Core MCU, 16-bit SDRAM, 64 MiB Octal NOR, microSD, Dual USB-C PD 3.1/OTG/Crossbar, 2S Battery/Power Tree,\nDirect-Drive EPD, Touch/FL, ESP32-C6 Wi-Fi, Rear Camera (RPi IMX708) & Flash, Controls/Sensors, XU316 UAC2, FSC-BT1058 BT, ES9039Q2M DAC + OPA1612 I/V, Headphone Amps & Guard/Jacks/ADC."
+	(text "Complete Rev 1.0 Schematic Architecture (21 subsystem sheets + index = 22 pages): Core MCU, 16-bit SDRAM, 64 MiB Octal NOR, microSD, Dual USB-C PD 3.1/OTG/Crossbar, 2S Battery/Power Tree,\nDirect-Drive EPD, Touch/FL, ESP32-C6 Wi-Fi, Rear Camera (RPi IMX708) & Flash, Controls/Sensors, XU316 UAC2, FSC-BT1058 BT, ES9039Q2M DAC + OPA1612 I/V, Headphone Amps & Guard/Jacks/ADC."
 		(exclude_from_sim no)
 		(at 20.32 30.48 0)
 		(effects
@@ -543,36 +543,6 @@
 			(project "ra8-dap-ereader_rev1"
 				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
 					(page "15")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 218.44 162.56)
-		(size 86.36 22.86)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(stroke (width 0.1524) (type solid))
-		(fill (color 0 0 0 0))
-		(uuid "ae3a48cf-d759-412f-a6bb-486d2e0826e9")
-		(property "Sheetname" "Rear Camera (RPi IMX708) & Flash"
-			(at 218.44 161.29 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)) (justify left))
-		)
-		(property "Sheetfile" "camera.kicad_sch"
-			(at 218.44 186.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects (font (size 1.27 1.27)) (justify left))
-		)
-		(instances
-			(project "ra8-dap-ereader_rev1"
-				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166"
-					(page "16")
 				)
 			)
 		)
@@ -1020,7 +990,7 @@
 		)
 		(uuid "2c034963-e3cf-5a69-86f9-0c9e2b557cad")
 	)
-	(text "1. Stackup & Impedance: JLCPCB 8-layer controlled-impedance (JLC08161H-3313, 1.6 mm FR-4, ENIG); 90 ohm diff (USB 2.0 HS/OTG), 100 ohm diff (MIPI CSI-2), 50 ohm SE (SDRAM/Octal-NOR/SDIO/RF).\n2. POFV & Thermal Vias: Resin-plugged & copper-capped via-in-pad (POFV) required on all exposed-pad (EP) ICs and 0.4-0.5 mm BGA/QFN pads (U1, U201/B, U213, U300 [VN_N16V], U400, U429-U436 [-12V0_HP], U437).\n3. Waterproof Flange / O-Ring Keep-Outs: Mechanical seal keep-outs at J200/J200B (Rev 1 12401610E4#2A relies on enclosure O-ring; see P09/P23 IPX8 notes), J401 (3.5 mm), J402 (4.4 mm), J100 (bare-card O-ring plug door; see P08), MK400 (mic port).\n4. Conformal Coat: KEEP-IN on USB-C wet-port front-ends (D200/U200/Q200/Q201 + SBU/CC passives, P09/P23) & EPD HV rails (P13). KEEP-OUT (masked) on all connectors, SW300-SW305, all TP* pads, MK400 port, U321 ALS, RF antennas (U309/U405), & TIM tops (U213/U429-U436/U437).\n5. PCB Release Gate (ECO Sync): Run KiCad Update PCB from Schematic before Gerber/CPL release to sync all Wave 1/2 footprint & part ECOs, enable board-setup POFV plugging/capping, and verify 0 DRC & 0 unrouted nets."
+	(text "1. Stackup & Impedance: JLCPCB 8-layer controlled-impedance (JLC08161H-3313, 1.6 mm FR-4, ENIG); 90 ohm diff (USB 2.0 HS/OTG), 50 ohm SE (SDRAM/Octal-NOR/SDIO/RF).\n2. POFV & Thermal Vias: Resin-plugged & copper-capped via-in-pad (POFV) required on all exposed-pad (EP) ICs and 0.4-0.5 mm BGA/QFN pads (U1, U201/B, U213, U300 [VN_N16V], U400, U429-U436 [-12V0_HP], U437).\n3. Waterproof Flange / O-Ring Keep-Outs: Mechanical seal keep-outs at J200/J200B (Rev 1 12401610E4#2A relies on enclosure O-ring; see P09/P23 IPX8 notes), J401 (3.5 mm), J402 (4.4 mm), J100 (bare-card O-ring plug door; see P08), MK400 (mic port).\n4. Conformal Coat: KEEP-IN on USB-C wet-port front-ends (D200/U200/Q200/Q201 + SBU/CC passives, P09/P23) & EPD HV rails (P13). KEEP-OUT (masked) on all connectors, SW300-SW305, all TP* pads, MK400 port, U321 ALS, RF antennas (U309/U405), & TIM tops (U213/U429-U436/U437).\n5. PCB Release Gate (ECO Sync): Run KiCad Update PCB from Schematic before Gerber/CPL release to sync all Wave 1/2 footprint & part ECOs, enable board-setup POFV plugging/capping, and verify 0 DRC & 0 unrouted nets."
 		(exclude_from_sim no)
 		(at 27.94 266.7 0)
 		(effects

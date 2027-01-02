@@ -1,0 +1,22 @@
+SUPERSEDED ARCHIVE NOTICE (V3.7 No-Cam Enclosure Update)
+=========================================================
+
+All Fusion 360 enclosure STEP files in this directory:
+  - RA8-ENC-V4-TOPLEFT_RevC.step
+  - RA8-ENC-V4-TOPLEFT_RevB.step
+  - RA8-ENC-V4-TOPLEFT_RevA.step
+  - RA8-ENC-V4-HIGHCAM_RevB.step
+  - RA8-ENC-V4-HIGHCAM_RevA.step
+  - release_manifest.json
+
+are SUPERSEDED and MUST NOT be used for fabrication. They include the removed
+rear camera (IMX708/SC1223), flash LED (D306), and shutter button (SW305).
+
+Authoritative Enclosure Release (Flush Crystal-Clear Back, No Camera):
+  - Generator: mechanical/build_enclosure.py (V3.7)
+  - Assembly:  mechanical/exports/ereader_enclosure_assembly.step
+  - Parts:     mechanical/exports/*.step and mechanical/exports/parts/*.stl
+  - Envelope:  mechanical/pcb_mechanical_envelope.json (schema 3.7.0)
+
+Note: pcba_rev1_placed.step, pcba_rev1_routed_*.step, and pcba_rev1_*_tex.png
+remain in this directory for studio rendering / PCB reference only.

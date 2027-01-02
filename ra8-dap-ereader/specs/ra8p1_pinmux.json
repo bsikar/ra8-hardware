@@ -218,16 +218,6 @@
           "notes": "Target addr strapped via ADCIN1/ADCIN2; proxies BQ25798 via I2Cr/I2Cw 4CC commands; open-drain I2Ct pulled up to +3V3_MCU"
         },
         {
-          "device": "TPS61052DRCT (Rear Flash/Torch LED Driver)",
-          "address_7bit": "0x33",
-          "alt_addresses_7bit": [],
-          "voltage_v": 3.3,
-          "power_domain": "+3V3_SYS",
-          "power_gated": false,
-          "isolator": null,
-          "notes": "10-VSON 3x3mm ACTIVE (replaces 0.4mm DSBGA LM3644YFFR 0x63); ENVM & FLASH_SYNC 100k PD"
-        },
-        {
           "device": "MAX17261METD+T (2S ModelGauge m5 EZ Fuel Gauge)",
           "address_7bit": "0x36",
           "alt_addresses_7bit": [
@@ -362,51 +352,6 @@
         }
       ]
     },
-    "IIC1_CAM": {
-      "bus_type": "mcu_hardware_iic",
-      "mcu_peripheral": "IIC1_A",
-      "multi_master": false,
-      "scl": {
-        "port": "P512",
-        "ball": "P13",
-        "function": "SCL1_A*1"
-      },
-      "sda": {
-        "port": "P511",
-        "ball": "U15",
-        "function": "SDA1_A*1"
-      },
-      "speed_khz": 400,
-      "pullup_domain_v": 3.3,
-      "pullup_rail": "+3V3_MCU",
-      "pullup_ohm": 4700,
-      "icfer_fmpe": true,
-      "notes": "Dedicated IIC1 with ICFER.FMPE=1 (15mA sink) + U328 TCA9617BDCUR isolator (R366/R367=3.3k -> +3V3_MCU, R391/R392=3.3k -> CAM_3V3, VREF2=EN via 200k R390 -> CAM_3V3; zero back-power when CAM_PWR_EN=0); hosts RPi Camera Module 3 IMX708 (0x1A) + DW9807 VCM AF (0x0C)",
-      "devices": [
-        {
-          "device": "Sony IMX708 (RPi Camera Module 3 12MP PDAF Sensor)",
-          "address_7bit": "0x1A",
-          "alt_addresses_7bit": [],
-          "voltage_v": 1.8,
-          "power_domain": "CAM_3V3 (onboard 1.8V LDO)",
-          "power_gated": true,
-          "enable_signal": "CAM_PWR_EN",
-          "isolator": "TI PCA9306DCUR (U328; VREF1=+3V3_MCU, VREF2=EN via 200k R390 to CAM_3V3, zero back-power when CAM_PWR_EN=0)",
-          "notes": "12MP BSI CMOS MIPI CSI-2 image sensor; 24.000 MHz onboard osc; open-source Linux imx708.c driver"
-        },
-        {
-          "device": "Dongwoon DW9807 VCM AF Actuator (onboard RPi Cam 3)",
-          "address_7bit": "0x0C",
-          "alt_addresses_7bit": [],
-          "voltage_v": 1.8,
-          "power_domain": "CAM_3V3 (onboard 1.8V/2.8V LDO)",
-          "power_gated": true,
-          "enable_signal": "CAM_PWR_EN",
-          "isolator": "TI PCA9306DCUR (U328; VREF1=+3V3_MCU, VREF2=EN via 200k R390 to CAM_3V3)",
-          "notes": "Hardware PDAF voice-coil autofocus lens driver inside RPi Camera Module 3"
-        }
-      ]
-    },
     "I2C_PDB_LOCAL": {
       "bus_type": "private_controller_local",
       "mcu_peripheral": null,
@@ -496,13 +441,6 @@
         "ES9039Q2M XI/MCLK"
       ],
       "ra8p1_ssi_note": "RA8P1 SSI1_B (P700/P701/P702) operates in I2S slave mode clocked by XU316/audio clock bank for <=192 kHz local playback (respecting 12.5 MHz SSI limit); PCM384/768 & DSD512 stream over USBHS -> XU316."
-    },
-    "camera_clock": {
-      "source": "Onboard 24.000 MHz XVCLK on Raspberry Pi Camera Module 3 (SC1223 / Sony IMX708)",
-      "frequency_mhz": 24.0,
-      "host_mclk_required": false,
-      "mipi_csi2_bitrate_mbps_per_lane": 672.0,
-      "imx708_pll_note": "RPi Camera Module 3 (Sony IMX708) has an onboard 24.000 MHz oscillator; firmware programs IMX708 PLL for 24.000 MHz XVCLK (336 MHz MIPI DDR clock, 672 Mbps/lane <= 720 Mbps/lane RA8P1 Table 2.96 HS-RX max) and controls DW9807 VCM AF at 0x0C on IIC1_CAM."
     }
   },
   "pinmux": [
@@ -3062,13 +3000,13 @@
     {
       "ball": "P13",
       "port": "P512",
-      "signal": "CAM_SCL",
-      "subsystem": "camera",
-      "function": "SCL1_A*1",
-      "direction": "bidirectional",
+      "signal": "SPARE_P512",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "IRQ14",
         "CTS8_A",
@@ -3077,18 +3015,18 @@
         "ET1_INT",
         "GTIOC0A"
       ],
-      "notes": "Dedicated IIC1_CAM SCL (U328 TCA9617BDCUR isolator, R366=3.3k PU to +3V3_MCU, ICFER.FMPE=1)"
+      "notes": "Freed (no_connect) \u2014 formerly CAM_SCL; rear camera, flash & SW305 shutter removed."
     },
     {
       "ball": "U15",
       "port": "P511",
-      "signal": "CAM_SDA",
-      "subsystem": "camera",
-      "function": "SDA1_A*1",
-      "direction": "bidirectional",
+      "signal": "SPARE_P511",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "IRQ15",
         "CTS_RTS8_A",
@@ -3099,18 +3037,18 @@
         "ET1_LINKSTA",
         "GTIOC0B"
       ],
-      "notes": "Dedicated IIC1_CAM SDA (U328 TCA9617BDCUR isolator, R367=3.3k PU to +3V3_MCU, ICFER.FMPE=1)"
+      "notes": "Freed (no_connect) \u2014 formerly CAM_SDA; rear camera, flash & SW305 shutter removed."
     },
     {
       "ball": "R15",
       "port": "P415",
-      "signal": "CAM_PWR_EN",
-      "subsystem": "camera",
-      "function": "GPIO_OUT",
-      "direction": "output",
+      "signal": "SPARE_P415",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "WAIT",
         "IRQ8",
@@ -3123,7 +3061,7 @@
         "GTIOC0A",
         "VIO_HD"
       ],
-      "notes": "CAM_3V3 + +1V8_MIPI_HOST LDO EN & SN74LVC1G97 PWUP gate (moved from P709)"
+      "notes": "Freed (no_connect) \u2014 formerly CAM_PWR_EN; rear camera, flash & SW305 shutter removed."
     },
     {
       "ball": "B13",
@@ -3157,13 +3095,13 @@
     {
       "ball": "B14",
       "port": "P909",
-      "signal": "CAM_SHUTTER_N",
-      "subsystem": "buttons_sensors",
-      "function": "IRQ21-DS",
-      "direction": "input_irq_ds",
-      "irq": "IRQ21-DS",
+      "signal": "SPARE_P909",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
+      "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "IRQ21-DS",
         "RXD6_A",
@@ -3181,18 +3119,18 @@
         "LCD_DATA23_A",
         "VIO_D2"
       ],
-      "notes": "SW6/SW305 Dedicated iPhone-style Camera Control / Photo Shutter switch (active-low, deep-standby wake IRQ21-DS; reallocated from spare P909)."
+      "notes": "Freed (no_connect) \u2014 formerly CAM_SHUTTER_N; rear camera, flash & SW305 shutter removed."
     },
     {
       "ball": "B15",
       "port": "P206",
-      "signal": "FLASH_STROBE",
-      "subsystem": "camera",
-      "function": "GPIO_OUT",
-      "direction": "output",
+      "signal": "SPARE_P206",
+      "subsystem": "spare",
+      "function": "GPIO_SPARE",
+      "direction": "nc_spare",
       "irq": null,
       "io_domain": "+3V3_MCU",
-      "external_domain": "3.3V",
+      "external_domain": "unused",
       "table_1_17_tokens": [
         "CLKOUT",
         "CS7",
@@ -3208,7 +3146,7 @@
         "ULPTOB1",
         "VIO_D0"
       ],
-      "notes": "TPS61052DRCT FLASH_SYNC (100k PD; LOW=torch, HIGH=flash; ENVM 100k PD; I2C 0x33 POR shutdown)"
+      "notes": "Freed (no_connect) \u2014 formerly FLASH_STROBE; rear camera, flash & SW305 shutter removed."
     },
     {
       "ball": "C16",

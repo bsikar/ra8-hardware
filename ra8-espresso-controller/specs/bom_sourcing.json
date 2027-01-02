@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "issue": "RA8FW-2088",
   "stage": "phase0_locked_spec",
-  "updated_date": "2027-01-01",
+  "updated_date": "2027-01-02",
   "purchasing_authorized": false,
   "project": "Gaggia Classic E24 (SIN035R) RA8D2 HV Mains & Display Controller - Rev 0",
   "mains_isolation_spec": {
@@ -397,20 +397,6 @@
       "Safety_Certification": "SELV"
     },
     {
-      "Reference": "U10",
-      "Value": "TPS65150RGER LCD Triple Bias PMIC",
-      "Footprint": "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",
-      "Manufacturer_Name": "Texas Instruments",
-      "Manufacturer_Part_Number": "TPS65150RGER",
-      "Distributor": "DigiKey",
-      "Distributor_PN": "296-24372-1-ND",
-      "Qty": 1,
-      "Subsystem": "Display Bias Power",
-      "DNP": false,
-      "Lifecycle": "Active",
-      "Safety_Certification": "SELV"
-    },
-    {
       "Reference": "Y1",
       "Value": "32.768kHz 12.5pF RTC Crystal",
       "Footprint": "Crystal:Crystal_SMD_3215-2Pin_3.2x1.5mm",
@@ -426,7 +412,7 @@
     },
     {
       "Reference": "U11",
-      "Value": "TPS61169 CC LED Backlight Boost",
+      "Value": "TPS61169 CC LED Backlight Boost (138.8mA @ 12V)",
       "Footprint": "Package_TO_SOT_SMD:SOT-353_SC-70-5",
       "Manufacturer_Name": "Texas Instruments",
       "Manufacturer_Part_Number": "TPS61169DCKR",
@@ -437,6 +423,62 @@
       "DNP": false,
       "Lifecycle": "Active",
       "Safety_Certification": "SELV"
+    },
+    {
+      "Reference": "J1",
+      "Value": "40P 0.5mm Bottom-Contact FPC (CFAF800480E3-050SN)",
+      "Footprint": "Connector_FFC-FPC:Hirose_FH12-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal",
+      "Manufacturer_Name": "Hirose Electric",
+      "Manufacturer_Part_Number": "FH12-40S-0.5SH(55)",
+      "Distributor": "DigiKey",
+      "Distributor_PN": "26-FH12-40S-0.5SH(55)CT-ND",
+      "Qty": 1,
+      "Subsystem": "5.0in IPS Display Interface",
+      "DNP": false,
+      "Lifecycle": "Active",
+      "Safety_Certification": "SELV"
+    },
+    {
+      "Reference": "DS1",
+      "Value": "5.0in 800x480 IPS TFT Non-Touch 1000-nit (Alt: NHD-5.0-800480AF-ASXP)",
+      "Footprint": "OffBoard_CFAF800480E3_050SN_120p7x75p8mm",
+      "Manufacturer_Name": "Crystalfontz America",
+      "Manufacturer_Part_Number": "CFAF800480E3-050SN",
+      "Distributor": "Crystalfontz",
+      "Distributor_PN": "CFAF800480E3-050SN",
+      "Qty": 1,
+      "Subsystem": "5.0in IPS Display Module",
+      "DNP": false,
+      "Lifecycle": "Active",
+      "Safety_Certification": "SELV"
+    },
+    {
+      "Reference": "SW4,SW5",
+      "Value": "Right-Angle Tactile Switch (BTN_BACK_N / BTN_ACTION_N)",
+      "Footprint": "Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx58-2LFS",
+      "Manufacturer_Name": "C&K",
+      "Manufacturer_Part_Number": "PTS645VM58-2 LFS",
+      "Distributor": "DigiKey",
+      "Distributor_PN": "CKN10921-ND",
+      "Qty": 2,
+      "Subsystem": "UI Dedicated Tactile Controls",
+      "DNP": false,
+      "Lifecycle": "Active",
+      "Safety_Certification": "SELV"
+    },
+    {
+      "Reference": "D10,D11",
+      "Value": "PESD3V3S1BA 3.3V Tactile Button ESD TVS",
+      "Footprint": "Diode_SMD:D_SOD-323",
+      "Manufacturer_Name": "Nexperia",
+      "Manufacturer_Part_Number": "PESD3V3S1BA,115",
+      "Distributor": "DigiKey",
+      "Distributor_PN": "1727-3827-1-ND",
+      "Qty": 2,
+      "Subsystem": "UI Tactile Switch ESD Protection",
+      "DNP": false,
+      "Lifecycle": "Active",
+      "Safety_Certification": "IEC 61000-4-2 Level 4"
     },
     {
       "Reference": "F201",

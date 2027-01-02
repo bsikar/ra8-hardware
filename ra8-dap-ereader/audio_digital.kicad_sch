@@ -12075,7 +12075,7 @@
 		(property "Value" "0R" (at 154.686 125.349 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 152.4 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "https://www.yageo.com/" (at 152.4 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "200 kOhm 1% 0603 SMD Resistor (PCA9306 VREF2/EN pull-up)" (at 152.4 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "0 Ohm 0603 SMD Jumper Resistor (TCA9617B EN tie to VCCB)" (at 152.4 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Manufacturer_Name" "YAGEO" (at 152.4 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Manufacturer_Part_Number" "RC0603JR-070RL" (at 152.4 124.46 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "38c54726-42fb-56f2-9345-2867a6dfa6d4"))
@@ -12127,7 +12127,7 @@
 		(property "Datasheet" "https://www.murata.com/" (at 175.26 139.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Manufacturer_Name" "Murata Electronics" (at 175.26 139.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Manufacturer_Part_Number" "GRM188R71E104KA01D" (at 175.26 139.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "100 pF 50V C0G/NP0 5% 0603 Capacitor (PCA9306 VREF2/EN)" (at 175.26 139.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "100 nF 25V X7R 0603 Decoupling Capacitor (TCA9617B VCCB/EN)" (at 175.26 139.7 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "56c6b232-7af6-5193-9a72-3b412a4b2eab"))
 		(pin "2" (uuid "8b2e8a82-bbb9-5fa7-9cff-c017a7009d4c"))
 		(instances

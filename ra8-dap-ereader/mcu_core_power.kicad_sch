@@ -11431,6 +11431,14 @@
 		(pin "1"
 			(uuid "e108d340-7185-4c57-b901-eda1e1a71071")
 		)
+		(instances
+			(project "ra8-dap-ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/54d783e1-4b99-4022-8488-16692793f6ae"
+					(reference "#PWR0902")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:PWR_FLAG")
@@ -11479,6 +11487,14 @@
 		)
 		(pin "1"
 			(uuid "e7c92509-1a28-4812-8a86-228af83104c4")
+		)
+		(instances
+			(project "ra8-dap-ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/54d783e1-4b99-4022-8488-16692793f6ae"
+					(reference "#FLG0902")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(text "GND reference PWR_FLAG;\n+3V3_MCU driven by TPS62933 (main_3v3_supply)."

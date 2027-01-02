@@ -145,16 +145,20 @@ def check_ic_pin_counts_and_footprints(espresso_root: Path = ESPRESSO_ROOT) -> l
     if ui_net.is_file():
         ui_txt = ui_net.read_text(encoding="utf-8")
         # Single U1 check (no U301/U302!)
-        for bad_ref in ('"U301"', '"U302"'):
+        for bad_ref in ('"U301"', '"U302"', '"U10"', '"J2"'):
             if f'(comp (ref {bad_ref})' in ui_txt:
-                errors.append(f"Duplicate MCU package {bad_ref} found in UI netlist")
+                errors.append(f"Removed/duplicate component {bad_ref} found in UI netlist")
         if "BGA289C65P17X17_1200X1200X138" not in ui_txt:
             errors.append("UI U1 missing 12x12mm 0.65mm BGA289C65P17X17_1200X1200X138 footprint")
         for ref, exp_pins, fp_sub in (
             ("U2", 29, "XCVR_ESP32-C6-WROOM-1-N8"),
-            ("U10", 25, "VQFN-24-1EP_4x4mm"),
-            ("J1", 51, "Molex_54132-5033"),
+            ("U11", 5, "SOT-353_SC-70-5"),
+            ("J1", 41, "Hirose_FH12-40S-0.5SH"),
             ("J5", 34, "Molex_8783234xx_2x17"),
+            ("SW4", 2, "SW_Tactile_SPST_Angled_PTS645Vx58-2LFS"),
+            ("SW5", 2, "SW_Tactile_SPST_Angled_PTS645Vx58-2LFS"),
+            ("D10", 2, "D_SOD-323"),
+            ("D11", 2, "D_SOD-323"),
         ):
             pins = _parse_ui_connector_nets(ui_net, ref)
             if len(pins) != exp_pins:

@@ -10,10 +10,10 @@ Fixes ALL Phase 1 UI schematic & pinmux audit blockers:
   - Correct clock/USB balls (P213/P212 24 MHz 4-pin ABM8G + 12 pF C0G; P215/P214 32.768 kHz;
     P814/P815 USBFS + P407 USB_VBUS via 10k/15k divider -> 3.0V max; dual-side USB-C + USBLC6-2SC6)
   - Exact 29-pin ESP32-C6-WROOM-1-N8 on Peripherals:XCVR_ESP32-C6-WROOM-1-N8 + 1k UART isolation
-  - Full 50-pin+MP ER-TFT070-6 FPC (Molex 54132-5033) matching datasheet pinout
-  - Full 25-pin TPS65150RGER triple bias PMIC (AVDD 9.68V, VGH 18.2V, VGL -6.05V, VCOM 3.8V)
-  - Complete TPS61169DCKR backlight (VIN/VOUT caps, 100k CTRL PD, 60V B160, R38=1.18R -> 172.9 mA)
-  - EC11 with MP shield pin + 1k series debounce; unified 34P Molex Milli-Grid J5 (87832-3420)
+  - Full 40-pin+MP CFAF800480E3-050SN FPC (Hirose FH12-40S-0.5SH(55), bottom-contact, integrated ST7262 bias; drop-in alt NHD-5.0-800480AF-ASXP)
+  - Complete TPS61169DCKR backlight (VIN/VOUT caps, 100k CTRL PD, 60V B160, R38=1.47R -> 138.8 mA @ 12.0 V)
+  - EC11 with MP shield pin + 1k series debounce + 2 dedicated right-angle tactile buttons SW4 (BTN_BACK_N) & SW5 (BTN_ACTION_N) w/ RC debounce + PESD3V3S1BA ESD TVS
+  - Unified 34P Molex Milli-Grid J5 (87832-3420)
   - DNP J7 (NAU7802) with 4.7k DNP pull-ups on relocated P409/P410/P411
 """
 
@@ -474,10 +474,10 @@ class SheetBuilder:
             f'\t(paper "{self.paper}")\n'
             "\t(title_block\n"
             f'\t\t(title "{self.title}")\n'
-            '\t\t(date "2027-01-01")\n'
-            '\t\t(rev "2.0")\n'
+            '\t\t(date "2027-01-02")\n'
+            '\t\t(rev "2.1")\n'
             '\t\t(company "ra8-hardware — RA8FW-2090")\n'
-            '\t\t(comment 1 "Gaggia Classic E24 (SIN035R) — RA8D2 12x12mm 0.65mm BGA-289 + ESP32-C6 + ER-TFT070-6")\n'
+            '\t\t(comment 1 "Gaggia Classic E24 — RA8D2 BGA-289 + ESP32-C6 + CFAF800480E3-050SN")\n'
             '\t\t(comment 2 "Unified 34P Molex Milli-Grid J5 (87832-3420) | purchasing_authorized: false")\n'
             "\t)\n"
             "\t(lib_symbols\n"
@@ -492,46 +492,46 @@ class SheetBuilder:
 
 
 def write_project_and_tables() -> None:
-    pro = {
-        "board": {"3dviewports": [], "design_settings": {"defaults": {}}},
-        "cvpcb": {"equivalence_files": []},
-        "erc": {
-            "erc_exclusions": [],
-            "meta": {"version": 0},
-            "rule_severities": {
-                "single_global_label": "error",
-                "four_way_junction": "warning",
+    # Preserve existing espresso_ui_rev1.kicad_pro (holds live PCB DRC/netclass rules like USB_90OHM)
+    pro_path = UI_DIR / "espresso_ui_rev1.kicad_pro"
+    if not pro_path.is_file():
+        pro = {
+            "board": {"3dviewports": [], "design_settings": {"defaults": {}}},
+            "cvpcb": {"equivalence_files": []},
+            "erc": {
+                "erc_exclusions": [],
+                "meta": {"version": 0},
+                "rule_severities": {
+                    "single_global_label": "error",
+                    "four_way_junction": "warning",
+                },
             },
-        },
-        "libraries": {"pinned_footprint_libs": [], "pinned_symbol_libs": []},
-        "meta": {"filename": "espresso_ui_rev1.kicad_pro", "version": 3},
-        "net_settings": {
-            "classes": [
-                {"name": "Default", "clearance": 0.15, "track_width": 0.15, "via_diameter": 0.45, "via_drill": 0.2},
-                {"name": "SELV_5V", "clearance": 0.2, "track_width": 0.5, "via_diameter": 0.6, "via_drill": 0.3},
-                {"name": "LCD_BIAS_HV", "clearance": 0.25, "track_width": 0.3, "via_diameter": 0.5, "via_drill": 0.25},
-            ],
-            "meta": {"version": 4},
-            "netclass_patterns": [
-                {"netclass": "SELV_5V", "pattern": "*+5V0_*"},
-                {"netclass": "LCD_BIAS_HV", "pattern": "*VGH_*"},
-                {"netclass": "LCD_BIAS_HV", "pattern": "*VGL_*"},
-                {"netclass": "LCD_BIAS_HV", "pattern": "*AVDD_*"},
-                {"netclass": "LCD_BIAS_HV", "pattern": "*LED_A*"},
-            ],
-        },
-        "pcbnew": {"last_paths": {}, "page_layout_descr_file": ""},
-        "schematic": {
-            "legacy_lib_dir": "",
-            "legacy_lib_list": [],
-            "meta": {"version": 1},
-            "ngspice": {},
-            "text_var_overrides": {},
-        },
-        "sheets": [],
-        "text_vars": {},
-    }
-    (UI_DIR / "espresso_ui_rev1.kicad_pro").write_text(json.dumps(pro, indent=2) + "\n", encoding="utf-8")
+            "libraries": {"pinned_footprint_libs": [], "pinned_symbol_libs": []},
+            "meta": {"filename": "espresso_ui_rev1.kicad_pro", "version": 3},
+            "net_settings": {
+                "classes": [
+                    {"name": "Default", "clearance": 0.15, "track_width": 0.15, "via_diameter": 0.45, "via_drill": 0.2},
+                    {"name": "SELV_5V", "clearance": 0.2, "track_width": 0.5, "via_diameter": 0.6, "via_drill": 0.3},
+                    {"name": "LCD_BIAS_HV", "clearance": 0.25, "track_width": 0.3, "via_diameter": 0.5, "via_drill": 0.25},
+                ],
+                "meta": {"version": 4},
+                "netclass_patterns": [
+                    {"netclass": "SELV_5V", "pattern": "*+5V0_*"},
+                    {"netclass": "LCD_BIAS_HV", "pattern": "*LED_A*"},
+                ],
+            },
+            "pcbnew": {"last_paths": {}, "page_layout_descr_file": ""},
+            "schematic": {
+                "legacy_lib_dir": "",
+                "legacy_lib_list": [],
+                "meta": {"version": 1},
+                "ngspice": {},
+                "text_var_overrides": {},
+            },
+            "sheets": [],
+            "text_vars": {},
+        }
+        pro_path.write_text(json.dumps(pro, indent=2) + "\n", encoding="utf-8")
 
     sym_table = """(sym_lib_table
 \t(version 7)
@@ -576,7 +576,7 @@ def main() -> None:
         p for p in pinmux_data["pinmux"]
         if p["subsystem"] != "unassigned" and p["port"] not in unit1_port_set
     ]
-    bank_a_subs = {"display_glcdc", "display_touch", "debug_swd"}
+    bank_a_subs = {"display_glcdc", "debug_swd"}
     bank_a = [p for p in active_io if p["subsystem"] in bank_a_subs]
     bank_b = [p for p in active_io if p["subsystem"] not in bank_a_subs]
 
@@ -690,20 +690,13 @@ def main() -> None:
         ],
     )
     sym_sw = make_2pin_symbol("EspressoUI:SW_Push", "SW", "PUSH", "1", "2")
+    sym_tvs = make_2pin_symbol("EspressoUI:PESD3V3S1BA", "D", "PESD3V3S1BA", "1", "2")
     sym_bat54c = make_ic_symbol(
         "EspressoUI:BAT54C",
         "D",
         "BAT54C",
         left_pins=[("1", "A1", "passive"), ("2", "A2", "passive")],
         right_pins=[("3", "K_COM", "passive")],
-        box_w=17.78,
-    )
-    sym_bat54s = make_ic_symbol(
-        "EspressoUI:BAT54S",
-        "D",
-        "BAT54S",
-        left_pins=[("1", "A1", "passive"), ("2", "K2", "passive")],
-        right_pins=[("3", "COM", "passive")],
         box_w=17.78,
     )
     sym_usblc6 = make_ic_symbol(
@@ -733,10 +726,12 @@ def main() -> None:
     # =========================================================================
     # SHEET 1: Root Block Diagram
     # =========================================================================
-    s1 = SheetBuilder("espresso_ui_rev1.kicad_sch", "RA8D2 Espresso UI Carrier — Root Index (Rev 2.0)", root_uuid, "A3", pwr_base=100)
+    s1 = SheetBuilder("espresso_ui_rev1.kicad_sch", "RA8D2 Espresso UI Carrier — Root Index (Rev 2.1)", root_uuid, "A3", pwr_base=100)
     s1.add_text(
-        "RA8D2 ESPRESSO CONTROLLER — UI & DISPLAY CARRIER (REV 2.0, RA8FW-2090)\n"
+        "RA8D2 ESPRESSO CONTROLLER — UI & DISPLAY CARRIER (REV 2.1, RA8FW-2090)\n"
         "Target Machine: Gaggia Classic E24 (SIN035R) | Envelope: 105 x 70 mm (4-layer SELV)\n"
+        "Display: 5.0in Crystalfontz CFAF800480E3-050SN (800x480 IPS, 1000 nits, non-touch, 40P FPC, integrated ST7262 bias)\n"
+        "Controls: Knurled EC11 push-rotary dial + 2 dedicated tactile buttons (SW4 Back, SW5 Action) + Gaggia front switches\n"
         "MCU: Single multi-unit R7KA8D2KFLCAC (12x12 mm, 0.65 mm pitch LFBGA-289, ZERO SDRAM)\n"
         "Harness: Unified 34P Molex Milli-Grid J5 (87832-3420) matching HV J209 pin-for-pin\n"
         "RF Rule: ESP32-C6-WROOM-1-N8 antenna aligns with removable ASA/PETG rear RF cap",
@@ -744,11 +739,11 @@ def main() -> None:
         25.4,
         size=2.032,
     )
-    s1.add_hierarchical_sheet("02_RA8D2_Power_Clocks_Debug", "sheet_02_ra8d2_power_clk_debug.kicad_sch", s2_uuid, 35.56, 71.12, 81.28, 38.1)
-    s1.add_hierarchical_sheet("03_RA8D2_IO_Pinmux_ZeroSDRAM", "sheet_03_ra8d2_io_pinmux.kicad_sch", s3_uuid, 142.24, 71.12, 81.28, 38.1)
-    s1.add_hierarchical_sheet("04_ESP32C6_WiFi6_BLE_Radio", "sheet_04_esp32c6_radio.kicad_sch", s4_uuid, 248.92, 71.12, 81.28, 38.1)
-    s1.add_hierarchical_sheet("05_ER_TFT070_6_Display_Bias", "sheet_05_display_tft_bias.kicad_sch", s5_uuid, 88.9, 134.62, 86.36, 38.1)
-    s1.add_hierarchical_sheet("06_EC11_Rotary_HV_Harness", "sheet_06_rotary_harness.kicad_sch", s6_uuid, 203.2, 134.62, 86.36, 38.1)
+    s1.add_hierarchical_sheet("02_RA8D2_Power_Clocks_Debug", "sheet_02_ra8d2_power_clk_debug.kicad_sch", s2_uuid, 35.56, 76.2, 81.28, 38.1)
+    s1.add_hierarchical_sheet("03_RA8D2_IO_Pinmux_ZeroSDRAM", "sheet_03_ra8d2_io_pinmux.kicad_sch", s3_uuid, 142.24, 76.2, 81.28, 38.1)
+    s1.add_hierarchical_sheet("04_ESP32C6_WiFi6_BLE_Radio", "sheet_04_esp32c6_radio.kicad_sch", s4_uuid, 248.92, 76.2, 81.28, 38.1)
+    s1.add_hierarchical_sheet("05_CFAF800480_5in_Display_BL", "sheet_05_display_tft_bias.kicad_sch", s5_uuid, 88.9, 139.7, 86.36, 38.1)
+    s1.add_hierarchical_sheet("06_EC11_Buttons_HV_Harness", "sheet_06_rotary_harness.kicad_sch", s6_uuid, 203.2, 139.7, 86.36, 38.1)
 
     # =========================================================================
     # SHEET 2: RA8D2 Power (All 90 Dedicated Balls), Buck, 1.8V MIPI LDO, Clocks, USB-C, SWD
@@ -1046,7 +1041,7 @@ def main() -> None:
     s3 = SheetBuilder("sheet_03_ra8d2_io_pinmux.kicad_sch", "RA8D2 289-BGA IO Pinmux — U1 Units 2 & 3", s3_uuid, "A2", pwr_base=300)
     s3.add_text(
         "SHEET 3: U1 (UNITS 2 & 3 OF 3) — R7KA8D2KFLCAC ACTIVE I/O PINMUX LOCKED TO specs/pinmux.json (ZERO EXTERNAL SDRAM)\n"
-        "Unit 2: GLCDC 24-bit RGB + GT911 Touch + SWD | Unit 3: ESP32-C6 + M33 HV Safety + Sensors + Switches + Scale (P409/410/411) + EC11",
+        "Unit 2: GLCDC 24-bit RGB (CFAF800480E3-050SN) + SWD | Unit 3: ESP32-C6 + M33 HV Safety + Sensors + Switches + Scale + EC11 + SW4/SW5 Buttons",
         25.4,
         17.78,
         size=1.778,
@@ -1178,48 +1173,82 @@ def main() -> None:
     s4.wire_pin_to_power(*j6_p["6"], "GND", "left")
 
     # =========================================================================
-    # SHEET 5: Exact 51P ER-TFT070-6 FPC, GT911 + ESD, Full 25P TPS65150, Complete TPS61169
+    # SHEET 5: 40P+MP CFAF800480E3-050SN FPC (Integrated ST7262 Bias) & TPS61169 Backlight
     # =========================================================================
-    s5 = SheetBuilder("sheet_05_display_tft_bias.kicad_sch", "ER-TFT070-6 FPC50 (Exact), GT911, TPS65150 (25P) & TPS61169", s5_uuid, "A2", pwr_base=500)
+    s5 = SheetBuilder("sheet_05_display_tft_bias.kicad_sch", "CFAF800480E3-050SN FPC40 & TPS61169 Backlight", s5_uuid, "A2", pwr_base=500)
     s5.add_text(
-        "SHEET 5: EXACT 50-PIN+MP ER-TFT070-6 FPC (Molex 54132-5033) | GT911 CTP w/ ESD | FULL 25-PIN TPS65150RGER (SLVS576B) | TPS61169DCKR (172.9 mA)\n"
-        "Bias: AVDD=+9.57V (147k/20k @ Vfb=1.146V + 100pF FF), VGH=+18.21V (280k/20k on CPI, 330nF flying), VGL=-6.05V (249k/49.9k), VCOM=3.83V (150k/100k + 1uF) | FDLY->VIN",
+        "SHEET 5: 5.0in CRYSTALFONTZ CFAF800480E3-050SN 40P+MP FPC (Hirose FH12-40S-0.5SH(55), Bottom-Contact) | TPS61169DCKR (138.8 mA @ 12.0 V)\n"
+        "ST7262 integrated bias on +3V3_MCU (C65=10uF + C66=100nF) | R38=1.47R 1% -> 138.8 mA @ 12.0V (Alt NHD-5.0-800480AF-ASXP: R38=3.40R -> 60mA @ 21.1V)",
         25.4,
-        15.24,
+        17.78,
         size=1.778,
     )
 
     fpc_map_left = [
-        ("1", "LED_A1", "LCD_LED_A"), ("2", "LED_A2", "LCD_LED_A"),
-        ("3", "LED_K1", "LCD_LED_K"), ("4", "LED_K2", "LCD_LED_K"),
-        ("5", "GND5", "PWR:GND"), ("6", "VCOM6", "LCD_VCOM"),
-        ("7", "DVDD_3V3", "PWR:+3V3_MCU"), ("8", "MODE_DE", "PWR:+3V3_MCU"),
-        ("9", "DE", "LCD_DE"), ("10", "VSYNC", "LCD_VSYNC"), ("11", "HSYNC", "LCD_HSYNC"),
-        ("12", "B7", "LCD_B7"), ("13", "B6", "LCD_B6"), ("14", "B5", "LCD_B5"), ("15", "B4", "LCD_B4"),
-        ("16", "B3", "LCD_B3"), ("17", "B2", "LCD_B2"), ("18", "B1", "LCD_B1"), ("19", "B0", "LCD_B0"),
-        ("20", "G7", "LCD_G7"), ("21", "G6", "LCD_G6"), ("22", "G5", "LCD_G5"), ("23", "G4", "LCD_G4"),
-        ("24", "G3", "LCD_G3"), ("25", "G2", "LCD_G2"),
+        ("1", "VLED_K", "LCD_LED_K"),
+        ("2", "VLED_A", "LCD_LED_A"),
+        ("3", "GND3", "PWR:GND"),
+        ("4", "VDD_3V3", "PWR:+3V3_MCU"),
+        ("5", "R0", "LCD_R0"),
+        ("6", "R1", "LCD_R1"),
+        ("7", "R2", "LCD_R2"),
+        ("8", "R3", "LCD_R3"),
+        ("9", "R4", "LCD_R4"),
+        ("10", "R5", "LCD_R5"),
+        ("11", "R6", "LCD_R6"),
+        ("12", "R7", "LCD_R7"),
+        ("13", "G0", "LCD_G0"),
+        ("14", "G1", "LCD_G1"),
+        ("15", "G2", "LCD_G2"),
+        ("16", "G3", "LCD_G3"),
+        ("17", "G4", "LCD_G4"),
+        ("18", "G5", "LCD_G5"),
+        ("19", "G6", "LCD_G6"),
+        ("20", "G7", "LCD_G7"),
     ]
     fpc_map_right = [
-        ("26", "G1", "LCD_G1"), ("27", "G0", "LCD_G0"),
-        ("28", "R7", "LCD_R7"), ("29", "R6", "LCD_R6"), ("30", "R5", "LCD_R5"), ("31", "R4", "LCD_R4"),
-        ("32", "R3", "LCD_R3"), ("33", "R2", "LCD_R2"), ("34", "R1", "LCD_R1"), ("35", "R0", "LCD_R0"),
-        ("36", "GND36", "PWR:GND"), ("37", "DCLK", "LCD_CLK"), ("38", "GND38", "PWR:GND"),
-        ("39", "LR_HI", "PWR:+3V3_MCU"), ("40", "UD_LO", "PWR:GND"),
-        ("41", "VGH_18V", "PWR:VGH_18V"), ("42", "VGL_N6V", "PWR:VGL_N6V"), ("43", "AVDD_9V6", "PWR:AVDD_9V6"),
-        ("44", "RESET", "LCD_RST_N"), ("45", "NC45", "NC"), ("46", "VCOM46", "LCD_VCOM"),
-        ("47", "DITHB_HI", "PWR:+3V3_MCU"), ("48", "GND48", "PWR:GND"),
-        ("49", "NC49", "NC"), ("50", "NC50", "NC"), ("MP", "SHIELD_MP", "PWR:GND"),
+        ("21", "B0", "LCD_B0"),
+        ("22", "B1", "LCD_B1"),
+        ("23", "B2", "LCD_B2"),
+        ("24", "B3", "LCD_B3"),
+        ("25", "B4", "LCD_B4"),
+        ("26", "B5", "LCD_B5"),
+        ("27", "B6", "LCD_B6"),
+        ("28", "B7", "LCD_B7"),
+        ("29", "GND29", "PWR:GND"),
+        ("30", "DCLK", "LCD_CLK"),
+        ("31", "DISP", "LCD_RST_N"),
+        ("32", "HSYNC", "LCD_HSYNC"),
+        ("33", "VSYNC", "LCD_VSYNC"),
+        ("34", "DEN", "LCD_DE"),
+        ("35", "NC35", "NC"),
+        ("36", "GND36", "PWR:GND"),
+        ("37", "NC37_XP", "NC"),
+        ("38", "NC38_YM", "NC"),
+        ("39", "NC39_XM", "NC"),
+        ("40", "NC40_YP", "NC"),
+        ("MP", "SHIELD_MP", "PWR:GND"),
     ]
     sym_fpc = make_ic_symbol(
-        "EspressoUI:ER_TFT070_6_FPC50",
+        "EspressoUI:CFAF800480E3_050SN_FPC40",
         "J",
-        "ER-TFT070-6_FPC50",
-        [(n, nm, "power_in" if (t.startswith("PWR:") or t == "LCD_VCOM") else "bidirectional") for n, nm, t in fpc_map_left],
-        [(n, nm, "power_in" if (t.startswith("PWR:") or t == "LCD_VCOM") else ("passive" if t == "NC" else "bidirectional")) for n, nm, t in fpc_map_right],
-        box_w=38.1,
+        "CFAF800480E3_FPC40",
+        [(n, nm, "power_in" if t.startswith("PWR:") else "bidirectional") for n, nm, t in fpc_map_left],
+        [(n, nm, "power_in" if t.startswith("PWR:") else ("passive" if t == "NC" else "bidirectional")) for n, nm, t in fpc_map_right],
+        box_w=40.64,
     )
-    j1_p = s5.add_symbol(sym_fpc, "J1", "ER-TFT070-6 FPC50", 111.76, 121.92, "Connector_FFC-FPC:Molex_54132-5033_1x50-1MP_P0.5mm_Horizontal", "Molex", "0541325062", "DigiKey", "WM19044CT-ND")
+    j1_p = s5.add_symbol(
+        sym_fpc,
+        "J1",
+        "CFAF800480E3 FPC40",
+        121.92,
+        119.38,
+        "Connector_FFC-FPC:Hirose_FH12-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal",
+        "Hirose Electric",
+        "FH12-40S-0.5SH(55)",
+        "DigiKey",
+        "26-FH12-40S-0.5SH(55)CT-ND",
+    )
     for n, _, tgt in fpc_map_left:
         if tgt.startswith("PWR:"):
             s5.wire_pin_to_power(*j1_p[n], tgt[4:], "left", stub=12.7)
@@ -1235,194 +1264,18 @@ def main() -> None:
         else:
             s5.wire_pin_to_label(*j1_p[n], tgt, "right")
 
-    # GT911 Capacitive Touch Header J2 + 100nF C39 + INT 0x5D strap R32 + USBLC6-2SC6 ESD D4
-    sym_ctp = make_ic_symbol(
-        "EspressoUI:CTP_I2C_6P",
-        "J",
-        "GT911_CTP_6P",
-        left_pins=[("1", "VDD_3V3", "power_in"), ("2", "GND", "power_in"), ("3", "SDA", "bidirectional"), ("4", "SCL", "bidirectional"), ("5", "INT_N", "bidirectional"), ("6", "RST_N", "bidirectional")],
-        right_pins=[],
-        box_w=22.86,
-    )
-    j2_p = s5.add_symbol(sym_ctp, "J2", "GT911 CTP 6P", 132.08, 223.52, "Connector_FFC-FPC:Hirose_FH12-6S-0.5SH_1x06-1MP_P0.50mm_Horizontal", "Hirose Electric", "FH12-6S-0.5SH(55)", "DigiKey", "HFK106CT-ND")
-    s5.wire_pin_to_power(*j2_p["1"], "+3V3_MCU", "left", stub=15.24)
-    s5.wire_pin_to_power(*j2_p["2"], "GND", "left", stub=22.86)
-    s5.wire_pin_to_label(*j2_p["3"], "TP_I2C_SDA", "left")
-    s5.wire_pin_to_label(*j2_p["4"], "TP_I2C_SCL", "left")
-    s5.wire_pin_to_label(*j2_p["5"], "TP_INT_N", "left")
-    s5.wire_pin_to_label(*j2_p["6"], "LCD_RST_N", "left")
+    # Local +3V3_MCU decoupling at J1 Pin 4 VDD (ST7262 integrated bias 55mA typ / 85mA max) + R49 DISP pull-down
+    c65_p = s5.add_symbol(sym_c, "C65", "10uF 10V", 96.52, 200.66, "Capacitor_SMD:C_0805_2012Metric", "Murata", "GRM21BR61A106KE19L", "DigiKey", "490-3331-1-ND")
+    s5.wire_pin_to_power(*c65_p["1"], "+3V3_MCU", "left")
+    s5.wire_pin_to_power(*c65_p["2"], "GND", "right")
+    c66_p = s5.add_symbol(sym_c, "C66", "100nF 16V", 147.32, 200.66, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R71C104KA01D", "DigiKey", "490-1532-1-ND")
+    s5.wire_pin_to_power(*c66_p["1"], "+3V3_MCU", "left")
+    s5.wire_pin_to_power(*c66_p["2"], "GND", "right")
+    r49_p = s5.add_symbol(sym_r, "R49", "100k PD", 121.92, 215.9, "Resistor_SMD:R_0603_1608Metric", "YAGEO", "RC0603FR-07100KL", "DigiKey", "311-100KHRCT-ND")
+    s5.wire_pin_to_label(*r49_p["1"], "LCD_RST_N", "left")
+    s5.wire_pin_to_power(*r49_p["2"], "GND", "right")
 
-    r30_p = s5.add_symbol(sym_r, "R30", "4.7k 1%", 55.88, 213.36, "Resistor_SMD:R_0603_1608Metric", "YAGEO", "RC0603FR-074K7L", "DigiKey", "311-4.70KHRCT-ND")
-    s5.wire_pin_to_power(*r30_p["1"], "+3V3_MCU", "left")
-    s5.wire_pin_to_label(*r30_p["2"], "TP_I2C_SDA", "right")
-    r31_p = s5.add_symbol(sym_r, "R31", "4.7k 1%", 55.88, 223.52, "Resistor_SMD:R_0603_1608Metric", "YAGEO", "RC0603FR-074K7L", "DigiKey", "311-4.70KHRCT-ND")
-    s5.wire_pin_to_power(*r31_p["1"], "+3V3_MCU", "left")
-    s5.wire_pin_to_label(*r31_p["2"], "TP_I2C_SCL", "right")
-    r32_p = s5.add_symbol(sym_r, "R32", "10.0k 0x5D", 55.88, 233.68, "Resistor_SMD:R_0603_1608Metric", "YAGEO", "RC0603FR-0710KL", "DigiKey", "311-10.0KHRCT-ND")
-    s5.wire_pin_to_label(*r32_p["1"], "TP_INT_N", "left")
-    s5.wire_pin_to_power(*r32_p["2"], "GND", "right")
-    c39_p = s5.add_symbol(sym_c, "C39", "100nF 16V", 55.88, 243.84, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R71C104KA01D", "DigiKey", "490-1532-1-ND")
-    s5.wire_pin_to_power(*c39_p["1"], "+3V3_MCU", "left")
-    s5.wire_pin_to_power(*c39_p["2"], "GND", "right")
-    d4_p = s5.add_symbol(sym_usblc6, "D4", "USBLC6-2SC6", 132.08, 256.54, "Package_TO_SOT_SMD:SOT-23-6", "STMicroelectronics", "USBLC6-2SC6", "DigiKey", "497-5235-1-ND")
-    s5.wire_pin_to_label(*d4_p["1"], "TP_I2C_SDA", "left")
-    s5.wire_pin_to_label(*d4_p["3"], "TP_I2C_SCL", "left")
-    s5.wire_pin_to_power(*d4_p["2"], "GND", "left")
-    s5.add_no_connect(*d4_p["6"])
-    s5.add_no_connect(*d4_p["4"])
-    s5.wire_pin_to_power(*d4_p["5"], "+3V3_MCU", "right")
-
-    # Full 25-pin TPS65150RGER (TI SLVS576 VQFN-24-1EP)
-    sym_u10 = make_ic_symbol(
-        "EspressoUI:TPS65150RGER_25P",
-        "U",
-        "TPS65150RGER",
-        left_pins=[
-            ("7", "VIN", "power_in"),
-            ("16", "CTRL", "input"),
-            ("1", "COMP", "passive"),
-            ("3", "FDLY", "passive"),
-            ("5", "DLY1", "passive"),
-            ("6", "DLY2", "passive"),
-            ("23", "REF", "passive"),
-            ("17", "ADJ", "passive"),
-            ("14", "IN", "input"),
-            ("10", "PGND1", "power_in"),
-            ("11", "PGND2", "power_in"),
-            ("22", "GND", "power_in"),
-            ("25", "EP", "power_in"),
-        ],
-        right_pins=[
-            ("8", "SW1", "passive"),
-            ("9", "SW2", "passive"),
-            ("4", "FB", "input"),
-            ("2", "GD", "output"),
-            ("12", "SUP", "power_in"),
-            ("13", "VCOM", "power_out"),
-            ("15", "FBP", "input"),
-            ("18", "VGH", "power_out"),
-            ("19", "CPI", "passive"),
-            ("20", "DRVP", "passive"),
-            ("21", "DRVN", "passive"),
-            ("24", "FBN", "input"),
-        ],
-        box_w=33.02,
-    )
-    u10_p = s5.add_symbol(sym_u10, "U10", "TPS65150RGER", 294.64, 83.82, "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm", "Texas Instruments", "TPS65150RGER", "DigiKey", "296-24372-1-ND")
-    s5.wire_pin_to_power(*u10_p["7"], "+5V0_SELV", "left")
-    s5.wire_pin_to_label(*u10_p["16"], "LCD_TCON3", "left")
-    s5.wire_pin_to_label(*u10_p["1"], "BIAS_COMP", "left")
-    s5.wire_pin_to_label(*u10_p["3"], "BIAS_FDLY", "left")
-    s5.wire_pin_to_label(*u10_p["5"], "BIAS_DLY1", "left")
-    s5.wire_pin_to_label(*u10_p["6"], "BIAS_DLY2", "left")
-    s5.wire_pin_to_label(*u10_p["23"], "BIAS_REF", "left")
-    s5.wire_pin_to_label(*u10_p["17"], "BIAS_ADJ", "left")
-    s5.wire_pin_to_label(*u10_p["14"], "BIAS_VCOM_IN", "left")
-    s5.wire_pins_to_shared_power([u10_p["10"], u10_p["11"], u10_p["22"], u10_p["25"]], "GND", "left", stub=7.62)
-
-    s5.wire_pins_to_shared_label([u10_p["8"], u10_p["9"]], "BIAS_SW", "right", stub=7.62)
-    s5.wire_pin_to_label(*u10_p["4"], "BIAS_FB", "right")
-    s5.add_no_connect(*u10_p["2"])
-    s5.wire_pin_to_power(*u10_p["12"], "AVDD_9V6", "right", stub=12.7)
-    s5.wire_pin_to_label(*u10_p["13"], "LCD_VCOM", "right")
-    s5.wire_pin_to_label(*u10_p["15"], "BIAS_FBP", "right")
-    s5.wire_pin_to_power(*u10_p["18"], "VGH_18V", "right", stub=12.7)
-    s5.wire_pin_to_label(*u10_p["19"], "BIAS_CPI", "right")
-    s5.wire_pin_to_label(*u10_p["20"], "BIAS_DRVP", "right")
-    s5.wire_pin_to_label(*u10_p["21"], "BIAS_DRVN", "right")
-    s5.wire_pin_to_label(*u10_p["24"], "BIAS_FBN", "right")
-
-    # TPS65150 boost inductor L4 + Schottky D6 -> AVDD_9V6 (+ PWR_FLAGs)
-    l4_p = s5.add_symbol(sym_l, "L4", "4.7uH 2.5A", 398.78, 40.64, "Inductor_SMD:L_Vishay_IFSC-1515AH_4x4x1.8mm", "Bourns", "SRN4018-4R7M", "DigiKey", "SRN4018-4R7MCT-ND")
-    s5.wire_pin_to_power(*l4_p["1"], "+5V0_SELV", "left")
-    s5.wire_pin_to_label(*l4_p["2"], "BIAS_SW", "right")
-    d6_p = s5.add_symbol(sym_d, "D6", "SS24 40V 2A", 398.78, 50.8, "Diode_SMD:D_SMA", "onsemi", "SS24", "DigiKey", "SS24FSCT-ND")
-    s5.wire_pin_to_label(*d6_p["2"], "BIAS_SW", "left")
-    s5.wire_pin_to_power(*d6_p["1"], "AVDD_9V6", "right", stub=7.62)
-    s5.add_junction(d6_p["1"][0] + 7.62, d6_p["1"][1])
-    s5.add_wire(d6_p["1"][0] + 7.62, d6_p["1"][1], d6_p["1"][0] + 17.78, d6_p["1"][1])
-    s5.add_power("PWR_FLAG", d6_p["1"][0] + 17.78, d6_p["1"][1])
-
-    # Charge pumps: VGH tripler -> CPI (330nF flying caps per SLVS576B §8.2.2.8.1!) & VGL inverting
-    c44_p = s5.add_symbol(sym_c, "C44", "330nF 50V X7R", 398.78, 63.5, "Capacitor_SMD:C_0805_2012Metric", "Murata", "GRM21BR71H334KA88L", "DigiKey", "490-1678-1-ND")
-    s5.wire_pin_to_label(*c44_p["1"], "BIAS_DRVP", "left")
-    s5.wire_pin_to_label(*c44_p["2"], "VGH_CP1", "right")
-    d7_p = s5.add_symbol(sym_bat54s, "D7", "BAT54S", 464.82, 63.5, "Package_TO_SOT_SMD:SOT-23", "Nexperia", "BAT54S,215", "DigiKey", "1727-1662-1-ND")
-    s5.wire_pin_to_power(*d7_p["1"], "AVDD_9V6", "left")
-    s5.wire_pin_to_label(*d7_p["2"], "VGH_CP2", "left")
-    s5.wire_pin_to_label(*d7_p["3"], "VGH_CP1", "right")
-    c56_p = s5.add_symbol(sym_c, "C56", "330nF 50V X7R", 520.7, 63.5, "Capacitor_SMD:C_0805_2012Metric", "Murata", "GRM21BR71H334KA88L", "DigiKey", "490-1678-1-ND")
-    s5.wire_pin_to_label(*c56_p["1"], "VGH_CP2", "left")
-    s5.wire_pin_to_power(*c56_p["2"], "GND", "right")
-    c45_p = s5.add_symbol(sym_c, "C45", "330nF 50V X7R", 398.78, 76.2, "Capacitor_SMD:C_0805_2012Metric", "Murata", "GRM21BR71H334KA88L", "DigiKey", "490-1678-1-ND")
-    s5.wire_pin_to_label(*c45_p["1"], "BIAS_DRVP", "left")
-    s5.wire_pin_to_label(*c45_p["2"], "VGH_CP3", "right")
-    d8_p = s5.add_symbol(sym_bat54s, "D8", "BAT54S", 464.82, 81.28, "Package_TO_SOT_SMD:SOT-23", "Nexperia", "BAT54S,215", "DigiKey", "1727-1662-1-ND")
-    s5.wire_pin_to_label(*d8_p["1"], "VGH_CP2", "left")
-    s5.wire_pin_to_label(*d8_p["2"], "BIAS_CPI", "left")
-    s5.wire_pin_to_label(*d8_p["3"], "VGH_CP3", "right")
-
-    c46_p = s5.add_symbol(sym_c, "C46", "330nF 50V X7R", 398.78, 91.44, "Capacitor_SMD:C_0805_2012Metric", "Murata", "GRM21BR71H334KA88L", "DigiKey", "490-1678-1-ND")
-    s5.wire_pin_to_label(*c46_p["1"], "BIAS_DRVN", "left")
-    s5.wire_pin_to_label(*c46_p["2"], "VGL_CP", "right")
-    d9_p = s5.add_symbol(sym_bat54s, "D9", "BAT54S", 464.82, 99.06, "Package_TO_SOT_SMD:SOT-23", "Nexperia", "BAT54S,215", "DigiKey", "1727-1662-1-ND")
-    s5.wire_pin_to_power(*d9_p["1"], "VGL_N6V", "left", stub=10.16)
-    s5.add_junction(d9_p["1"][0] - 10.16, d9_p["1"][1])
-    s5.add_wire(d9_p["1"][0] - 10.16, d9_p["1"][1], d9_p["1"][0] - 10.16, d9_p["1"][1] - 7.62)
-    s5.add_power("PWR_FLAG", d9_p["1"][0] - 10.16, d9_p["1"][1] - 7.62)
-    s5.wire_pin_to_power(*d9_p["2"], "GND", "left")
-    s5.wire_pin_to_label(*d9_p["3"], "VGL_CP", "right")
-
-    # TPS65150 dividers, compensation, delays, output caps (SLVS576B exact!)
-    bias_rs = [
-        ("R40", "147k 1%", "RC0603FR-07147KL", "311-147KHRCT-ND", "AVDD_9V6", "BIAS_FB", True, 254.0, 129.54),
-        ("R41", "20.0k 1%", "RC0603FR-0720KL", "311-20.0KHRCT-ND", "BIAS_FB", "GND", False, 254.0, 139.7),
-        ("R42", "280k 1%", "RC0603FR-07280KL", "311-280KHRCT-ND", "BIAS_CPI", "BIAS_FBP", False, 304.8, 129.54),
-        ("R43", "20.0k 1%", "RC0603FR-0720KL", "311-20.0KHRCT-ND", "BIAS_FBP", "GND", False, 304.8, 139.7),
-        ("R44", "249k 1%", "RC0603FR-07249KL", "311-249KHRCT-ND", "VGL_N6V", "BIAS_FBN", True, 355.6, 129.54),
-        ("R45", "49.9k 1%", "RC0603FR-0749K9L", "311-49.9KHRCT-ND", "BIAS_FBN", "BIAS_REF", False, 355.6, 139.7),
-        ("R46", "150k 1%", "RC0603FR-07150KL", "311-150KHRCT-ND", "AVDD_9V6", "BIAS_VCOM_IN", True, 406.4, 129.54),
-        ("R47", "100k 1%", "RC0603FR-07100KL", "311-100KHRCT-ND", "BIAS_VCOM_IN", "GND", False, 406.4, 139.7),
-        ("R49", "100k PD", "RC0603FR-07100KL", "311-100KHRCT-ND", "LCD_TCON3", "GND", False, 457.2, 139.7),
-    ]
-    for ref, val, mpn, dpn, na, nb, a_is_pwr, rx, ry in bias_rs:
-        rp = s5.add_symbol(sym_r, ref, val, rx, ry, "Resistor_SMD:R_0603_1608Metric", "YAGEO", mpn, "DigiKey", dpn)
-        if a_is_pwr:
-            s5.wire_pin_to_power(*rp["1"], na, "left")
-        else:
-            s5.wire_pin_to_label(*rp["1"], na, "left")
-        if nb == "GND":
-            s5.wire_pin_to_power(*rp["2"], "GND", "right")
-        else:
-            s5.wire_pin_to_label(*rp["2"], nb, "right")
-
-    bias_cs = [
-        ("C40", "10uF 25V X7R", "AVDD_9V6", True, "GND", True, 254.0, 154.94, "Capacitor_SMD:C_0805_2012Metric", "Murata", "GRM21BR71E106KA73L", "490-10475-1-ND"),
-        ("C41", "4.7uF 50V X7R", "BIAS_CPI", False, "GND", True, 304.8, 154.94, "Capacitor_SMD:C_0805_2012Metric", "TDK", "C2012X7R1H475K125AB", "445-173573-1-ND"),
-        ("C42", "4.7uF 25V X7R", "VGL_N6V", True, "GND", True, 355.6, 154.94, "Capacitor_SMD:C_0805_2012Metric", "Murata", "GRM21BR71E475KA73L", "490-7206-1-ND"),
-        ("C47", "2.2nF 50V X7R", "BIAS_COMP", False, "GND", True, 406.4, 154.94, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R71H222KA01D", "490-1504-1-ND"),
-        ("C48", "220nF 50V", "BIAS_REF", False, "GND", True, 457.2, 154.94, "Capacitor_SMD:C_0603_1608Metric", "TDK", "C1608X7R1H224K080AB", "445-173571-1-ND"),
-        ("C49", "10nF 50V X7R", "BIAS_DLY1", False, "GND", True, 254.0, 167.64, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R71H103KA01D", "490-1512-1-ND"),
-        ("C50", "10nF 50V X7R", "BIAS_DLY2", False, "GND", True, 304.8, 167.64, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R71H103KA01D", "490-1512-1-ND"),
-        ("C51", "100nF 16V", "BIAS_FDLY", False, "+5V0_SELV", True, 355.6, 167.64, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R71C104KA01D", "490-1532-1-ND"),
-        ("C54", "1uF 25V X7R", "AVDD_9V6", True, "GND", True, 406.4, 167.64, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R71E105KA12D", "490-10467-1-ND"),
-        ("C55", "100pF 50V C0G", "AVDD_9V6", True, "BIAS_FB", False, 457.2, 167.64, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM1885C1H101JA01D", "490-1427-1-ND"),
-        ("C57", "1nF 50V C0G", "BIAS_VCOM_IN", False, "GND", True, 254.0, 180.34, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM1885C1H102JA01D", "490-1414-1-ND"),
-        ("C58", "1uF 16V", "LCD_VCOM", False, "GND", True, 304.8, 180.34, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R61C105KA93D", "490-1524-1-ND"),
-        ("C59", "22pF 50V C0G", "BIAS_ADJ", False, "GND", True, 355.6, 180.34, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM1885C1H220JA01D", "490-1411-1-ND"),
-    ]
-    for ref, val, net_a, a_is_pwr, net_b, b_is_pwr, cx, cy, fp, mfr, mpn, dpn in bias_cs:
-        cp = s5.add_symbol(sym_c, ref, val, cx, cy, fp, mfr, mpn, "DigiKey", dpn)
-        if a_is_pwr:
-            s5.wire_pin_to_power(*cp["1"], net_a, "left")
-        else:
-            s5.wire_pin_to_label(*cp["1"], net_a, "left")
-        if b_is_pwr:
-            s5.wire_pin_to_power(*cp["2"], net_b, "right")
-        else:
-            s5.wire_pin_to_label(*cp["2"], net_b, "right")
-
-    # Complete TPS61169DCKR Backlight Driver U11 (VIN/VOUT caps, 100k CTRL PD, 60V B160, R38=1.18R -> 172.9 mA)
+    # Complete TPS61169DCKR Backlight Driver U11 (VIN/VOUT caps, 100k CTRL PD, 60V B160, R38=1.47R -> 138.8 mA @ 12.0 V)
     sym_u11 = make_ic_symbol(
         "EspressoUI:TPS61169DCKR",
         "U",
@@ -1431,38 +1284,38 @@ def main() -> None:
         right_pins=[("1", "SW", "passive"), ("3", "FB", "input")],
         box_w=27.94,
     )
-    u11_p = s5.add_symbol(sym_u11, "U11", "TPS61169DCKR", 289.56, 218.44, "Package_TO_SOT_SMD:SOT-353_SC-70-5", "Texas Instruments", "TPS61169DCKR", "DigiKey", "296-37817-1-ND")
+    u11_p = s5.add_symbol(sym_u11, "U11", "TPS61169DCKR", 289.56, 119.38, "Package_TO_SOT_SMD:SOT-353_SC-70-5", "Texas Instruments", "TPS61169DCKR", "DigiKey", "296-37817-1-ND")
     s5.wire_pin_to_power(*u11_p["5"], "+5V0_SELV", "left")
     s5.wire_pin_to_label(*u11_p["4"], "LCD_BLEN", "left")
     s5.wire_pin_to_power(*u11_p["2"], "GND", "left")
     s5.wire_pin_to_label(*u11_p["1"], "BL_SW", "right")
     s5.wire_pin_to_label(*u11_p["3"], "LCD_LED_K", "right")
 
-    l3_p = s5.add_symbol(sym_l, "L3", "10uH 1.4A", 363.22, 203.2, "Inductor_SMD:L_Vishay_IFSC-1515AH_4x4x1.8mm", "Bourns", "SRN4018-100M", "DigiKey", "SRN4018-100MCT-ND")
+    l3_p = s5.add_symbol(sym_l, "L3", "10uH 1.4A", 363.22, 104.14, "Inductor_SMD:L_Vishay_IFSC-1515AH_4x4x1.8mm", "Bourns", "SRN4018-100M", "DigiKey", "SRN4018-100MCT-ND")
     s5.wire_pin_to_power(*l3_p["1"], "+5V0_SELV", "left")
     s5.wire_pin_to_label(*l3_p["2"], "BL_SW", "right")
-    d5_p = s5.add_symbol(sym_d, "D5", "B160 60V 1A", 363.22, 213.36, "Diode_SMD:D_SMA", "Diodes Incorporated", "B160-13-F", "DigiKey", "B160-FDICT-ND")
+    d5_p = s5.add_symbol(sym_d, "D5", "B160 60V 1A", 363.22, 114.3, "Diode_SMD:D_SMA", "Diodes Incorporated", "B160-13-F", "DigiKey", "B160-FDICT-ND")
     s5.wire_pin_to_label(*d5_p["2"], "BL_SW", "left")
     s5.wire_pin_to_label(*d5_p["1"], "LCD_LED_A", "right")
-    r38_p = s5.add_symbol(sym_r, "R38", "1.18R 1%", 363.22, 223.52, "Resistor_SMD:R_0805_2012Metric", "YAGEO", "RC0805FR-071R18L", "DigiKey", "311-1.18CRCT-ND")
+    r38_p = s5.add_symbol(sym_r, "R38", "1.47R 1%", 363.22, 124.46, "Resistor_SMD:R_0805_2012Metric", "YAGEO", "RC0805FR-071R47L", "DigiKey", "311-1.47CRCT-ND")
     s5.wire_pin_to_label(*r38_p["1"], "LCD_LED_K", "left")
     s5.wire_pin_to_power(*r38_p["2"], "GND", "right")
-    r39_p = s5.add_symbol(sym_r, "R39", "100k PD", 363.22, 233.68, "Resistor_SMD:R_0603_1608Metric", "YAGEO", "RC0603FR-07100KL", "DigiKey", "311-100KHRCT-ND")
+    r39_p = s5.add_symbol(sym_r, "R39", "100k PD", 363.22, 134.62, "Resistor_SMD:R_0603_1608Metric", "YAGEO", "RC0603FR-07100KL", "DigiKey", "311-100KHRCT-ND")
     s5.wire_pin_to_label(*r39_p["1"], "LCD_BLEN", "left")
     s5.wire_pin_to_power(*r39_p["2"], "GND", "right")
-    c52_p = s5.add_symbol(sym_c, "C52", "1uF 16V", 424.18, 213.36, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R61C105KA93D", "DigiKey", "490-1524-1-ND")
+    c52_p = s5.add_symbol(sym_c, "C52", "1uF 16V", 424.18, 114.3, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R61C105KA93D", "DigiKey", "490-1524-1-ND")
     s5.wire_pin_to_power(*c52_p["1"], "+5V0_SELV", "left")
     s5.wire_pin_to_power(*c52_p["2"], "GND", "right")
-    c53_p = s5.add_symbol(sym_c, "C53", "2.2uF 50V X7R", 424.18, 226.06, "Capacitor_SMD:C_0805_2012Metric", "TDK", "C2012X7R1H225K125AB", "DigiKey", "445-173574-1-ND")
+    c53_p = s5.add_symbol(sym_c, "C53", "2.2uF 50V X7R", 424.18, 127.0, "Capacitor_SMD:C_0805_2012Metric", "TDK", "C2012X7R1H225K125AB", "DigiKey", "445-173574-1-ND")
     s5.wire_pin_to_label(*c53_p["1"], "LCD_LED_A", "left")
     s5.wire_pin_to_power(*c53_p["2"], "GND", "right")
 
     # =========================================================================
-    # SHEET 6: EC11 Rotary Encoder (MP shield + 1k debounce) & Unified 34P Milli-Grid J5
+    # SHEET 6: EC11 Rotary Encoder, Dedicated Tactile Buttons (SW4/SW5) & Unified 34P Milli-Grid J5
     # =========================================================================
-    s6 = SheetBuilder("sheet_06_rotary_harness.kicad_sch", "EC11 Rotary Encoder & Unified 34P Molex Milli-Grid Harness (J5)", s6_uuid, "A2", pwr_base=600)
+    s6 = SheetBuilder("sheet_06_rotary_harness.kicad_sch", "EC11 Rotary, SW4/SW5 Tactile Buttons & 34P Harness (J5)", s6_uuid, "A2", pwr_base=600)
     s6.add_text(
-        "SHEET 6: SIDE EC11 ROTARY ENCODER (MP SHIELD + 1k DEBOUNCE) & UNIFIED 34P MOLEX MILLI-GRID J5 (87832-3420)\n"
+        "SHEET 6: SIDE EC11 ROTARY (SW1) + 2 DEDICATED TACTILE BUTTONS (SW4 BACK / SW5 ACTION w/ RC + PESD3V3S1BA ESD) & 34P MOLEX MILLI-GRID J5\n"
         "Pin-for-pin mate to HV board J209 (51110-3451 crimp housing). Pin 34 SHIELD_DRAIN left NC on UI (tied GND at HV end only).",
         25.4,
         17.78,
@@ -1496,6 +1349,55 @@ def main() -> None:
         s6.wire_pin_to_label(*rs["1"], raw_sig, "left")
         s6.wire_pin_to_label(*rs["2"], sig, "right")
         cp = s6.add_symbol(sym_c, cref, "100nF 16V", 147.32, ry, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R71C104KA01D", "DigiKey", "490-1532-1-ND")
+        s6.wire_pin_to_label(*cp["1"], sig, "left")
+        s6.wire_pin_to_power(*cp["2"], "GND", "right")
+
+    # Dedicated Tactile Buttons SW4 (BTN_BACK_N -> U1.U15 P511/IRQ15) & SW5 (BTN_ACTION_N -> U1.P13 P512/IRQ14)
+    # Right-angle C&K PTS645VM58-2 LFS + 10k PU + 1k/100nF RC debounce + PESD3V3S1BA ESD TVS
+    for idx, (sw_ref, sw_val, raw_sig, sig, r_pu, r_ser, cref, dref) in enumerate([
+        ("SW4", "BTN_BACK", "BTN_BACK_RAW", "BTN_BACK_N", "R58", "R59", "C63", "D10"),
+        ("SW5", "BTN_ACTION", "BTN_ACTION_RAW", "BTN_ACTION_N", "R60", "R61", "C64", "D11"),
+    ]):
+        by = 208.28 + idx * 33.02
+        swp = s6.add_symbol(
+            sym_sw,
+            sw_ref,
+            sw_val,
+            55.88,
+            by,
+            "Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx58-2LFS",
+            "C&K",
+            "PTS645VM58-2 LFS",
+            "DigiKey",
+            "CKN10921-ND",
+        )
+        s6.wire_pin_to_label(*swp["1"], raw_sig, "left")
+        s6.wire_pin_to_power(*swp["2"], "GND", "right")
+
+        dp = s6.add_symbol(
+            sym_tvs,
+            dref,
+            "PESD3V3S1BA",
+            101.6,
+            by,
+            "Diode_SMD:D_SOD-323",
+            "Nexperia",
+            "PESD3V3S1BA,115",
+            "DigiKey",
+            "1727-3827-1-ND",
+        )
+        s6.wire_pin_to_label(*dp["1"], raw_sig, "left")
+        s6.wire_pin_to_power(*dp["2"], "GND", "right")
+
+        rp = s6.add_symbol(sym_r, r_pu, "10.0k 1%", 55.88, by + 12.7, "Resistor_SMD:R_0603_1608Metric", "YAGEO", "RC0603FR-0710KL", "DigiKey", "311-10.0KHRCT-ND")
+        s6.wire_pin_to_power(*rp["1"], "+3V3_MCU", "left")
+        s6.wire_pin_to_label(*rp["2"], raw_sig, "right")
+
+        rs = s6.add_symbol(sym_r, r_ser, "1.0k 1%", 119.38, by + 12.7, "Resistor_SMD:R_0603_1608Metric", "YAGEO", "RC0603FR-071KL", "DigiKey", "311-1.00KHRCT-ND")
+        s6.wire_pin_to_label(*rs["1"], raw_sig, "left")
+        s6.wire_pin_to_label(*rs["2"], sig, "right")
+
+        cp = s6.add_symbol(sym_c, cref, "100nF 16V", 180.34, by + 12.7, "Capacitor_SMD:C_0603_1608Metric", "Murata", "GRM188R71C104KA01D", "DigiKey", "490-1532-1-ND")
         s6.wire_pin_to_label(*cp["1"], sig, "left")
         s6.wire_pin_to_power(*cp["2"], "GND", "right")
 
@@ -1620,7 +1522,7 @@ def main() -> None:
         out_path.write_text(sh.render(root_uuid), encoding="utf-8")
         print(f"Wrote {out_path.name} ({len(sh.used_symbols)} unique symbols)")
 
-    print(f"UI schematic v2.0 complete (U1: {len(dedicated)+len(unit1_ports)} + {len(bank_a)} + {len(bank_b)} = {len(dedicated)+len(unit1_ports)+len(bank_a)+len(bank_b)} pins across 3 units).")
+    print(f"UI schematic v2.1 complete (U1: {len(dedicated)+len(unit1_ports)} + {len(bank_a)} + {len(bank_b)} = {len(dedicated)+len(unit1_ports)+len(bank_a)+len(bank_b)} pins across 3 units).")
 
 
 if __name__ == "__main__":

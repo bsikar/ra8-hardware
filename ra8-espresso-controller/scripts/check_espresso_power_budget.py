@@ -8,7 +8,7 @@ Enforces:
 - 15 A HRC fuse >= worst-case mains load current
 - 5 V / 3 A SELV PSU thermally derated 2x (<= 7.5 W continuous at 75 degC)
 - Standby / Sleep mains power strictly < 0.50 W with 16 A safety relay OPEN
-- ER-TFT070-6 LCD bias rails (AVDD 9.6 V, VGH 18 V, VGL -6 V) with >= 5 V headroom below abs max
+- CFAF800480E3-050SN integrated ST7262 bias + TPS61169 backlight (OVP headroom >= 5 V, peak I_L <= 80% switch/Isat)
 - TPS3823 HV_EN watchdog cutoff <= 200 ms and gates relay, optotriacs, and BLDC header
 """
 
@@ -64,9 +64,24 @@ def _check_rails_and_modes(data: dict[str, object], derated_w: float, errors: li
     )
 
     lcd = rails["LCD_BIAS_RAILS"]
-    span = float(lcd["vgh_v"]) - float(lcd["vgl_v"])
-    if span > float(lcd["vgh_minus_vgl_abs_max_v"]) - MIN_LCD_BIAS_MARGIN_V:
-        errors.append(f"LCD VGH-VGL span {span:.1f} V lacks >= 5 V margin below abs max")
+    if lcd.get("external_bias_pmic") is False:
+        v_bl_max = float(lcd["backlight_v_max"])
+        ovp_v = float(lcd["tps61169_ovp_v"])
+        if v_bl_max > ovp_v - MIN_LCD_BIAS_MARGIN_V:
+            errors.append(
+                f"LCD backlight max {v_bl_max:.1f} V lacks >= 5 V margin below OVP {ovp_v:.1f} V"
+            )
+        if float(lcd["backlight_nom_ma"]) > float(lcd["backlight_max_ma"]):
+            errors.append("LCD backlight nominal current exceeds panel max current rating")
+        i_lim = min(float(lcd["tps61169_min_isw_a"]), float(lcd["l3_isat_a"]))
+        if float(lcd["l3_peak_current_a"]) > 0.80 * i_lim:
+            errors.append(
+                f"LCD backlight L3 peak {lcd['l3_peak_current_a']} A > 80% of limit {i_lim} A"
+            )
+    else:
+        span = float(lcd["vgh_v"]) - float(lcd["vgl_v"])
+        if span > float(lcd["vgh_minus_vgl_abs_max_v"]) - MIN_LCD_BIAS_MARGIN_V:
+            errors.append(f"LCD VGH-VGL span {span:.1f} V lacks >= 5 V margin below abs max")
 
     modes = data["operating_modes"]  # type: ignore[index]
     standby = modes["standby_sleep"]
@@ -165,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     print(
         f"PASS check_espresso_power_budget: {args.budget.name} "
-        "(mains <= 12 A, SELV <= 7.5 W @ 75C, standby < 0.5 W, AVDD 9.6V/VGH 18V/VGL -6V)"
+        "(mains <= 12 A, SELV <= 7.5 W @ 75C, standby < 0.5 W, CFAF800480E3-050SN integrated bias + 12V/138.8mA BL)"
     )
     return 0
 

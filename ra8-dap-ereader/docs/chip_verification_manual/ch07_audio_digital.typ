@@ -28,7 +28,7 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the Digit
   [`U401`], [`W25Q64JVSSIQ`], [64 Mbit Quad-SPI boot flash for `U400`], [`+3V3_AUDIO_DIG`], [`SOIC-8` (208-mil)], [#verdict_badge("PASS")],
   [`U402`], [`TPS62825DMQR`], [`0.900 V / 2 A` DCS-Control core buck (`C520` `C_ff`)], [`+3V3_SYS` → `+0V9_XU316`], [`Audio:TI_DMQ0006A` (`VQFN-HR-6`)], [#verdict_badge("PASS")],
   [`U403`], [`TPS22950CDDCR`], [`1.18 A` load switch w/ true RCB], [`+3V3_SYS` → `+3V3_AUDIO_DIG`], [`TSOT-23-6`], [#verdict_badge("PASS")],
-  [`U404`], [`PCA9306DCUR`], [`0 V`-offset I2C domain isolator (`C404=100 pF`)], [`+3V3_MCU` ↔ `+3V3_AUDIO_DIG`], [`VSSOP-8` (`2.3×2.0 mm`)], [#verdict_badge("PASS")],
+  [`U404`], [`TCA9617BDCUR`], [`I2C` domain repeater (`R556=0 Ω`, `C404=100 nF`)], [`+3V3_MCU` ↔ `+3V3_AUDIO_DIG`], [`VSSOP-8` (`2.3×2.0 mm`)], [#verdict_badge("PASS")],
   [`U405`], [`FSC-BT1058`], [Qualcomm `QCC5181` BT 5.3 lossless sink], [`BT_VBAT_IN` (`3.30 V`)], [`Audio:FSC-BT1058` (`52-pin`)], [#verdict_badge("PASS")],
   [`U406`], [`TPS7A2033PDBVR`], [`3.30 V / 300 mA` `7 µVrms` BT LDO], [`+5V0_PERIPH` → `BT_VBAT_IN`], [`SOT-23-5`], [#verdict_badge("PASS")],
   [`U407`], [`SN74LVC1G04DBVR`], [Complementary MCLK oscillator selector], [`+3V3_AUDIO_DIG`], [`SOT-23-5`], [#verdict_badge("PASS")],
@@ -145,7 +145,7 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the Digit
 
 #chip_header(
   "U404",
-  "PCA9306DCUR",
+  "TCA9617BDCUR",
   "TI Dual Bidirectional 0 V-Offset I2C Bus Switch & Domain Isolator (I2C_SENS <-> I2C_AUDIO_DIG)",
   "audio_digital.kicad_sch",
   19,
@@ -154,7 +154,7 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the Digit
   "PASS",
 )
 
-*Plain-English Purpose & System Role.* `U404` isolates the powered-down digital audio I2C branch (`I2C_AUDIO_DIG_SCL/SDA`, serving `U400` at `0x42`, `U450` `TLV320ADC5120` at `0x4E`, and cascaded `U424` -> `U415` `ES9039Q2M` at `0x48`) from the always-active `I2C_SENS` bus (`U1`, `LIS2DTW12`, `OPT4001`, `U304`). Replacing static-offset buffers (`TCA9517A`, `V_OLB = 0.52 V`) with a passive `0 V`-offset `PCA9306` allows safe daisy-chaining into P20's `U424` (`PCA9306`) while guaranteeing zero back-powering when `+3V3_AUDIO_DIG = 0 V`. Wave 2 corrected `C404` from `100 nF` to *`100 pF` C0G* (`GRM1885C1H101JA01D`) per TI `SCPS113O` §9.2.1.
+*Plain-English Purpose & System Role.* `U404` isolates the powered-down digital audio I2C branch (`I2C_AUDIO_DIG_SCL/SDA`, serving `U400` at `0x42`, `U450` `TLV320ADC5120` at `0x4E`, and cascaded `U424` -> `U415` `ES9039Q2M` at `0x48`) from the always-active `I2C_SENS` bus (`U1`, `LIS2DTW12`, `OPT4001`, `U304`). Per the applied Rev 1.0 ECO, `U404` was updated from passive `PCA9306DCUR` to active `TCA9617BDCUR` (`R556 = 0 Ω` tying `EN` to `VCCB = +3V3_AUDIO_DIG`, `C404 = 100 nF` decoupling), with valid B→A daisy-chaining into P20's `U424` (`TCA9617BDCUR`) while guaranteeing `I_off` high-Z isolation when `+3V3_AUDIO_DIG = 0 V`.
 
 #chip_signal_flow((
   ([`Pin 1 / GND` · `GND`], [PWR], [Digital Audio `GND`], [Pass-FET substrate reference]),
@@ -163,7 +163,7 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the Digit
   ([`Pin 4 / SDA1` · `I2C_SENS_SDA`], [BI], [`U1.R16` (P02/P05), `U304.5` (P14), `U320.4`/`U321.8` (P18); `R361` (`4.7 kΩ`)], [`+3V3_MCU` `400 kHz` host I2C]),
   ([`Pin 5 / SDA2` · `I2C_AUDIO_DIG_SDA`], [BI], [`U400.6` (P19), `U424.4` (P20), `U450.12` (P22); `R405` (`4.7 kΩ`); `TP425`], [`+3V3_AUDIO_DIG` isolated segment]),
   ([`Pin 6 / SCL2` · `I2C_AUDIO_DIG_SCL`], [BI], [`U400.7` (P19), `U424.3` (P20), `U450.13` (P22); `R404` (`4.7 kΩ`); `TP424`], [`+3V3_AUDIO_DIG` isolated segment]),
-  ([`Pins 7–8 / VREF2, EN` · `Net-(U404-EN)`], [BIAS], [`R556` (`200 kΩ`) to `+3V3_AUDIO_DIG`; `C404` (`100 pF` C0G `50 V`) to `GND`], [`τ = 20 µs`; auto-disconnects when audio off]),
+  ([`Pins 7–8 / VCCB, EN` · `Net-(U404-EN)`], [PWR/BIAS], [`R556` (`0 Ω` jumper) to `+3V3_AUDIO_DIG`; `C404` (`100 nF` X7R `25 V`) to `GND`], [Applied Rev 1.0 ECO: `TCA9617BDCUR` active repeater; auto-disconnects when audio off]),
 ))
 
 #chip_figure_pair(
@@ -189,7 +189,7 @@ Sheet `P19` (`audio_digital.kicad_sch`) forms the digital front-end of the Digit
 #testability_footprint_box(
   [`TP424` (`I2C_AUDIO_DIG_SCL`, `1.0 mm`), `TP425` (`I2C_AUDIO_DIG_SDA`, `1.0 mm`); compare against `TP330`/`TP331` (`I2C_SENS` on P18) to confirm `0.00 V` isolation when `AUDIO_DIG_EN = 0` and clean `400 kHz` waveforms when enabled.],
   [Standard `Package_SO:VSSOP-8_2.3x2mm_P0.5mm` (`TI DCU`, `0.50 mm` pitch); matches `ds_pca9306_land.png`.],
-  [Place `C404` (`100 pF` C0G) and `R556` (`200 kΩ`) within `<= 3 mm` of pins `7–8` (`VREF2/EN`) to minimize parasitic pickup on the high-impedance bias node.],
+  [Place `C404` (`100 nF` X7R) and `R556` (`0 Ω`) within `<= 3 mm` of pins `7–8` (`VCCB/EN`) for local supply decoupling (Rev 1.0 `TCA9617BDCUR` ECO).],
 )
 
 == XMOS USB-HS Audio Bridge & QSPI Boot Flash (`U400`, `U401`)

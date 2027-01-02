@@ -2,21 +2,21 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\sikar\\.gemini\\antigravity\\scratch\\ra8-hardware\\ra8-espresso-controller\\ui\\espresso_ui_rev1.kicad_sch")
-		(date "2027-01-01T20:08:23")
+		(date "2027-01-02T10:25:10")
 		(tool "Eeschema 10.0.8")
 		(sheet
 			(number "1")
 			(name "/")
 			(tstamps "/")
 			(title_block
-				(title "RA8D2 Espresso UI Carrier — Root Index (Rev 2.0)")
+				(title "RA8D2 Espresso UI Carrier — Root Index (Rev 2.1)")
 				(company "ra8-hardware — RA8FW-2090")
-				(rev "2.0")
-				(date "2027-01-01")
+				(rev "2.1")
+				(date "2027-01-02")
 				(source "espresso_ui_rev1.kicad_sch")
 				(comment
 					(number "1")
-					(value "Gaggia Classic E24 (SIN035R) — RA8D2 12x12mm 0.65mm BGA-289 + ESP32-C6 + ER-TFT070-6")
+					(value "Gaggia Classic E24 — RA8D2 BGA-289 + ESP32-C6 + CFAF800480E3-050SN")
 				)
 				(comment
 					(number "2")
@@ -59,12 +59,12 @@
 			(title_block
 				(title "RA8D2 Power (90 Dedicated), Buck, Clocks, USB-C & SWD")
 				(company "ra8-hardware — RA8FW-2090")
-				(rev "2.0")
-				(date "2027-01-01")
+				(rev "2.1")
+				(date "2027-01-02")
 				(source "sheet_02_ra8d2_power_clk_debug.kicad_sch")
 				(comment
 					(number "1")
-					(value "Gaggia Classic E24 (SIN035R) — RA8D2 12x12mm 0.65mm BGA-289 + ESP32-C6 + ER-TFT070-6")
+					(value "Gaggia Classic E24 — RA8D2 BGA-289 + ESP32-C6 + CFAF800480E3-050SN")
 				)
 				(comment
 					(number "2")
@@ -102,17 +102,17 @@
 		)
 		(sheet
 			(number "3")
-			(name "/05_ER_TFT070_6_Display_Bias/")
+			(name "/05_CFAF800480_5in_Display_BL/")
 			(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
 			(title_block
-				(title "ER-TFT070-6 FPC50 (Exact), GT911, TPS65150 (25P) & TPS61169")
+				(title "CFAF800480E3-050SN FPC40 & TPS61169 Backlight")
 				(company "ra8-hardware — RA8FW-2090")
-				(rev "2.0")
-				(date "2027-01-01")
+				(rev "2.1")
+				(date "2027-01-02")
 				(source "sheet_05_display_tft_bias.kicad_sch")
 				(comment
 					(number "1")
-					(value "Gaggia Classic E24 (SIN035R) — RA8D2 12x12mm 0.65mm BGA-289 + ESP32-C6 + ER-TFT070-6")
+					(value "Gaggia Classic E24 — RA8D2 BGA-289 + ESP32-C6 + CFAF800480E3-050SN")
 				)
 				(comment
 					(number "2")
@@ -155,12 +155,12 @@
 			(title_block
 				(title "RA8D2 289-BGA IO Pinmux — U1 Units 2 & 3")
 				(company "ra8-hardware — RA8FW-2090")
-				(rev "2.0")
-				(date "2027-01-01")
+				(rev "2.1")
+				(date "2027-01-02")
 				(source "sheet_03_ra8d2_io_pinmux.kicad_sch")
 				(comment
 					(number "1")
-					(value "Gaggia Classic E24 (SIN035R) — RA8D2 12x12mm 0.65mm BGA-289 + ESP32-C6 + ER-TFT070-6")
+					(value "Gaggia Classic E24 — RA8D2 BGA-289 + ESP32-C6 + CFAF800480E3-050SN")
 				)
 				(comment
 					(number "2")
@@ -198,17 +198,17 @@
 		)
 		(sheet
 			(number "5")
-			(name "/06_EC11_Rotary_HV_Harness/")
+			(name "/06_EC11_Buttons_HV_Harness/")
 			(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			(title_block
-				(title "EC11 Rotary Encoder & Unified 34P Molex Milli-Grid Harness (J5)")
+				(title "EC11 Rotary, SW4/SW5 Tactile Buttons & 34P Harness (J5)")
 				(company "ra8-hardware — RA8FW-2090")
-				(rev "2.0")
-				(date "2027-01-01")
+				(rev "2.1")
+				(date "2027-01-02")
 				(source "sheet_06_rotary_harness.kicad_sch")
 				(comment
 					(number "1")
-					(value "Gaggia Classic E24 (SIN035R) — RA8D2 12x12mm 0.65mm BGA-289 + ESP32-C6 + ER-TFT070-6")
+					(value "Gaggia Classic E24 — RA8D2 BGA-289 + ESP32-C6 + CFAF800480E3-050SN")
 				)
 				(comment
 					(number "2")
@@ -251,12 +251,12 @@
 			(title_block
 				(title "ESP32-C6-WROOM-1-N8 Radio & RF Keepout")
 				(company "ra8-hardware — RA8FW-2090")
-				(rev "2.0")
-				(date "2027-01-01")
+				(rev "2.1")
+				(date "2027-01-02")
 				(source "sheet_04_esp32c6_radio.kicad_sch")
 				(comment
 					(number "1")
-					(value "Gaggia Classic E24 (SIN035R) — RA8D2 12x12mm 0.65mm BGA-289 + ESP32-C6 + ER-TFT070-6")
+					(value "Gaggia Classic E24 — RA8D2 BGA-289 + ESP32-C6 + CFAF800480E3-050SN")
 				)
 				(comment
 					(number "2")
@@ -4987,9 +4987,6 @@
 					(name "B")
 					(pins
 						(pin
-							(num "E8")
-						)
-						(pin
 							(num "A17")
 						)
 						(pin
@@ -5000,15 +4997,6 @@
 						)
 						(pin
 							(num "D6")
-						)
-						(pin
-							(num "U15")
-						)
-						(pin
-							(num "P13")
-						)
-						(pin
-							(num "R13")
 						)
 						(pin
 							(num "R14")
@@ -5170,6 +5158,12 @@
 						)
 						(pin
 							(num "M14")
+						)
+						(pin
+							(num "U15")
+						)
+						(pin
+							(num "P13")
 						)
 						(pin
 							(num "P4")
@@ -5522,846 +5516,6 @@
 			)
 		)
 		(comp
-			(ref "C39")
-			(value "100nF 16V")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM188R71C104KA01D")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-1532-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM188R71C104KA01D")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-1532-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "cc354854-3e2c-5949-a3cd-b70f41343d9d")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C40")
-			(value "10uF 25V X7R")
-			(footprint "Capacitor_SMD:C_0805_2012Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM21BR71E106KA73L")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-10475-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM21BR71E106KA73L")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-10475-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "0aa279dc-4bd3-5c34-9fbf-a9cd757a74b0")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C41")
-			(value "4.7uF 50V X7R")
-			(footprint "Capacitor_SMD:C_0805_2012Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "TDK")
-				(field
-					(name "Manufacturer_Part_Number") "C2012X7R1H475K125AB")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "445-173573-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "TDK")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "C2012X7R1H475K125AB")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "445-173573-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "a9cdacd2-ccc7-5451-bb97-8d73f5116457")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C42")
-			(value "4.7uF 25V X7R")
-			(footprint "Capacitor_SMD:C_0805_2012Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM21BR71E475KA73L")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-7206-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM21BR71E475KA73L")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-7206-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "3ac732bb-5ac0-5357-8a5d-3962e85ce977")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C44")
-			(value "330nF 50V X7R")
-			(footprint "Capacitor_SMD:C_0805_2012Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM21BR71H334KA88L")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-1678-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM21BR71H334KA88L")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-1678-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "8c3b361f-bf1c-5cbc-8395-8b3332ee5d07")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C45")
-			(value "330nF 50V X7R")
-			(footprint "Capacitor_SMD:C_0805_2012Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM21BR71H334KA88L")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-1678-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM21BR71H334KA88L")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-1678-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "b76ca481-0bcb-5217-a42f-b5230d85aade")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C46")
-			(value "330nF 50V X7R")
-			(footprint "Capacitor_SMD:C_0805_2012Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM21BR71H334KA88L")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-1678-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM21BR71H334KA88L")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-1678-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "299e527e-c039-5d02-8864-c0d71ac022bc")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C47")
-			(value "2.2nF 50V X7R")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM188R71H222KA01D")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-1504-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM188R71H222KA01D")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-1504-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "2a927b92-f78d-5136-b3b7-38f2acb84808")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C48")
-			(value "220nF 50V")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "TDK")
-				(field
-					(name "Manufacturer_Part_Number") "C1608X7R1H224K080AB")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "445-173571-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "TDK")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "C1608X7R1H224K080AB")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "445-173571-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "e2cdc0f9-8f87-50f0-9551-5121d2787a52")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C49")
-			(value "10nF 50V X7R")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM188R71H103KA01D")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-1512-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM188R71H103KA01D")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-1512-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "33768c28-3787-51de-a216-e9d32cbf2c7f")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C50")
-			(value "10nF 50V X7R")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM188R71H103KA01D")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-1512-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM188R71H103KA01D")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-1512-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "a4438330-3d6a-5488-9ef6-8b6f2b52abc0")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C51")
-			(value "100nF 16V")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM188R71C104KA01D")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-1532-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM188R71C104KA01D")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-1532-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "ee60be5a-aacf-5cf7-b21f-561bbb674abd")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
 			(ref "C52")
 			(value "1uF 16V")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
@@ -6406,17 +5560,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
+				(value "05_CFAF800480_5in_Display_BL")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_05_display_tft_bias.kicad_sch")
 			)
 			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
+				(names "/05_CFAF800480_5in_Display_BL/")
 				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
 			)
-			(tstamps "c048a257-3bc6-5dfd-a583-f1823f6ac7d9")
+			(tstamps "9019c103-90b6-514e-ab24-f99fc0fdc5df")
 			(units
 				(unit
 					(name "A")
@@ -6476,17 +5630,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
+				(value "05_CFAF800480_5in_Display_BL")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_05_display_tft_bias.kicad_sch")
 			)
 			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
+				(names "/05_CFAF800480_5in_Display_BL/")
 				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
 			)
-			(tstamps "91c89303-91ed-5371-9dbd-00f8de47ca68")
+			(tstamps "3a42ab90-d801-569e-8ea4-cdb8af31472c")
 			(units
 				(unit
 					(name "A")
@@ -6502,158 +5656,18 @@
 			)
 		)
 		(comp
-			(ref "C54")
-			(value "1uF 25V X7R")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM188R71E105KA12D")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-10467-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM188R71E105KA12D")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-10467-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "87668271-c985-5ae6-84c8-ce877aa34db6")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C55")
-			(value "100pF 50V C0G")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM1885C1H101JA01D")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-1427-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM1885C1H101JA01D")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-1427-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "3b19ad90-7199-54ea-bfe9-a72729d4b35b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C56")
-			(value "330nF 50V X7R")
+			(ref "C65")
+			(value "10uF 10V")
 			(footprint "Capacitor_SMD:C_0805_2012Metric")
 			(fields
 				(field
 					(name "Manufacturer_Name") "Murata")
 				(field
-					(name "Manufacturer_Part_Number") "GRM21BR71H334KA88L")
+					(name "Manufacturer_Part_Number") "GRM21BR61A106KE19L")
 				(field
 					(name "Distributor") "DigiKey")
 				(field
-					(name "Distributor_PN") "490-1678-1-ND")
+					(name "Distributor_PN") "490-3331-1-ND")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
 				(field
@@ -6674,7 +5688,7 @@
 			)
 			(property
 				(name "Manufacturer_Part_Number")
-				(value "GRM21BR71H334KA88L")
+				(value "GRM21BR61A106KE19L")
 			)
 			(property
 				(name "Distributor")
@@ -6682,21 +5696,21 @@
 			)
 			(property
 				(name "Distributor_PN")
-				(value "490-1678-1-ND")
+				(value "490-3331-1-ND")
 			)
 			(property
 				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
+				(value "05_CFAF800480_5in_Display_BL")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_05_display_tft_bias.kicad_sch")
 			)
 			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
+				(names "/05_CFAF800480_5in_Display_BL/")
 				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
 			)
-			(tstamps "741c2c71-56b7-5947-8130-243c740ac402")
+			(tstamps "496ce514-dce0-5855-916b-00947ed3ea42")
 			(units
 				(unit
 					(name "A")
@@ -6712,18 +5726,18 @@
 			)
 		)
 		(comp
-			(ref "C57")
-			(value "1nF 50V C0G")
+			(ref "C66")
+			(value "100nF 16V")
 			(footprint "Capacitor_SMD:C_0603_1608Metric")
 			(fields
 				(field
 					(name "Manufacturer_Name") "Murata")
 				(field
-					(name "Manufacturer_Part_Number") "GRM1885C1H102JA01D")
+					(name "Manufacturer_Part_Number") "GRM188R71C104KA01D")
 				(field
 					(name "Distributor") "DigiKey")
 				(field
-					(name "Distributor_PN") "490-1414-1-ND")
+					(name "Distributor_PN") "490-1532-1-ND")
 				(field
 					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
 				(field
@@ -6744,7 +5758,7 @@
 			)
 			(property
 				(name "Manufacturer_Part_Number")
-				(value "GRM1885C1H102JA01D")
+				(value "GRM188R71C104KA01D")
 			)
 			(property
 				(name "Distributor")
@@ -6752,21 +5766,21 @@
 			)
 			(property
 				(name "Distributor_PN")
-				(value "490-1414-1-ND")
+				(value "490-1532-1-ND")
 			)
 			(property
 				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
+				(value "05_CFAF800480_5in_Display_BL")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_05_display_tft_bias.kicad_sch")
 			)
 			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
+				(names "/05_CFAF800480_5in_Display_BL/")
 				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
 			)
-			(tstamps "3484376b-0d25-5450-b4fe-37fa6b8fcd7d")
+			(tstamps "8c882203-b1fe-5af5-bddb-b1095569d064")
 			(units
 				(unit
 					(name "A")
@@ -6776,228 +5790,6 @@
 						)
 						(pin
 							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C58")
-			(value "1uF 16V")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM188R61C105KA93D")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-1524-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM188R61C105KA93D")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-1524-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "53b109b3-b44b-5652-80d3-e0bfb23969c4")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "C59")
-			(value "22pF 50V C0G")
-			(footprint "Capacitor_SMD:C_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Murata")
-				(field
-					(name "Manufacturer_Part_Number") "GRM1885C1H220JA01D")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "490-1411-1-ND")
-				(field
-					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "C")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Murata")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "GRM1885C1H220JA01D")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "490-1411-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "1c883e61-e34c-5748-aba4-724965f507b0")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D4")
-			(value "USBLC6-2SC6")
-			(footprint "Package_TO_SOT_SMD:SOT-23-6")
-			(fields
-				(field
-					(name "Manufacturer_Name") "STMicroelectronics")
-				(field
-					(name "Manufacturer_Part_Number") "USBLC6-2SC6")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "497-5235-1-ND")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23-6")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "USBLC6_2SC6")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "STMicroelectronics")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "USBLC6-2SC6")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "497-5235-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "985aa4c7-c863-5903-9e4f-9598014506bf")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
 						)
 					)
 				)
@@ -7048,17 +5840,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
+				(value "05_CFAF800480_5in_Display_BL")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_05_display_tft_bias.kicad_sch")
 			)
 			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
+				(names "/05_CFAF800480_5in_Display_BL/")
 				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
 			)
-			(tstamps "e97a021d-4dc1-5af5-84ec-c703b166e034")
+			(tstamps "0d33708a-0846-5035-9fcc-93060b96a06b")
 			(units
 				(unit
 					(name "A")
@@ -7068,295 +5860,6 @@
 						)
 						(pin
 							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D6")
-			(value "SS24 40V 2A")
-			(footprint "Diode_SMD:D_SMA")
-			(fields
-				(field
-					(name "Manufacturer_Name") "onsemi")
-				(field
-					(name "Manufacturer_Part_Number") "SS24")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "SS24FSCT-ND")
-				(field
-					(name "Footprint") "Diode_SMD:D_SMA")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "D_Schottky")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "onsemi")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "SS24")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "SS24FSCT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "038512f9-2629-51ac-b567-ef3a0390500e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "1")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D7")
-			(value "BAT54S")
-			(footprint "Package_TO_SOT_SMD:SOT-23")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Nexperia")
-				(field
-					(name "Manufacturer_Part_Number") "BAT54S,215")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "1727-1662-1-ND")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "BAT54S")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Nexperia")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "BAT54S,215")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "1727-1662-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "58e8b525-7b69-5ca8-b7ac-924184ecfca2")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D8")
-			(value "BAT54S")
-			(footprint "Package_TO_SOT_SMD:SOT-23")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Nexperia")
-				(field
-					(name "Manufacturer_Part_Number") "BAT54S,215")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "1727-1662-1-ND")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "BAT54S")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Nexperia")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "BAT54S,215")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "1727-1662-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "1d8ae050-8d24-5f86-94ce-c5a8111cc4d8")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "D9")
-			(value "BAT54S")
-			(footprint "Package_TO_SOT_SMD:SOT-23")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Nexperia")
-				(field
-					(name "Manufacturer_Part_Number") "BAT54S,215")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "1727-1662-1-ND")
-				(field
-					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "BAT54S")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Nexperia")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "BAT54S,215")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "1727-1662-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "bf1aba52-99bd-5546-a45e-d55a9fee5505")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
 						)
 					)
 				)
@@ -7364,19 +5867,19 @@
 		)
 		(comp
 			(ref "J1")
-			(value "ER-TFT070-6 FPC50")
-			(footprint "Connector_FFC-FPC:Molex_54132-5033_1x50-1MP_P0.5mm_Horizontal")
+			(value "CFAF800480E3 FPC40")
+			(footprint "Connector_FFC-FPC:Hirose_FH12-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal")
 			(fields
 				(field
-					(name "Manufacturer_Name") "Molex")
+					(name "Manufacturer_Name") "Hirose Electric")
 				(field
-					(name "Manufacturer_Part_Number") "0541325062")
+					(name "Manufacturer_Part_Number") "FH12-40S-0.5SH(55)")
 				(field
 					(name "Distributor") "DigiKey")
 				(field
-					(name "Distributor_PN") "WM19044CT-ND")
+					(name "Distributor_PN") "26-FH12-40S-0.5SH(55)CT-ND")
 				(field
-					(name "Footprint") "Connector_FFC-FPC:Molex_54132-5033_1x50-1MP_P0.5mm_Horizontal")
+					(name "Footprint") "Connector_FFC-FPC:Hirose_FH12-40S-0.5SH_1x40-1MP_P0.50mm_Horizontal")
 				(field
 					(name "Datasheet")
 				)
@@ -7386,16 +5889,16 @@
 			)
 			(libsource
 				(lib "EspressoUI")
-				(part "ER_TFT070_6_FPC50")
+				(part "CFAF800480E3_050SN_FPC40")
 				(description "")
 			)
 			(property
 				(name "Manufacturer_Name")
-				(value "Molex")
+				(value "Hirose Electric")
 			)
 			(property
 				(name "Manufacturer_Part_Number")
-				(value "0541325062")
+				(value "FH12-40S-0.5SH(55)")
 			)
 			(property
 				(name "Distributor")
@@ -7403,18 +5906,18 @@
 			)
 			(property
 				(name "Distributor_PN")
-				(value "WM19044CT-ND")
+				(value "26-FH12-40S-0.5SH(55)CT-ND")
 			)
 			(property
 				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
+				(value "05_CFAF800480_5in_Display_BL")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_05_display_tft_bias.kicad_sch")
 			)
 			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
+				(names "/05_CFAF800480_5in_Display_BL/")
 				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
 			)
 			(tstamps "4b011a43-c7d9-58ae-bf7e-c80ad3d2b825")
@@ -7543,119 +6046,7 @@
 							(num "40")
 						)
 						(pin
-							(num "41")
-						)
-						(pin
-							(num "42")
-						)
-						(pin
-							(num "43")
-						)
-						(pin
-							(num "44")
-						)
-						(pin
-							(num "45")
-						)
-						(pin
-							(num "46")
-						)
-						(pin
-							(num "47")
-						)
-						(pin
-							(num "48")
-						)
-						(pin
-							(num "49")
-						)
-						(pin
-							(num "50")
-						)
-						(pin
 							(num "MP")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "J2")
-			(value "GT911 CTP 6P")
-			(footprint "Connector_FFC-FPC:Hirose_FH12-6S-0.5SH_1x06-1MP_P0.50mm_Horizontal")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Hirose Electric")
-				(field
-					(name "Manufacturer_Part_Number") "FH12-6S-0.5SH(55)")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "HFK106CT-ND")
-				(field
-					(name "Footprint") "Connector_FFC-FPC:Hirose_FH12-6S-0.5SH_1x06-1MP_P0.50mm_Horizontal")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "CTP_I2C_6P")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Hirose Electric")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "FH12-6S-0.5SH(55)")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "HFK106CT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "0ca4f2d8-a7e0-5428-8f0e-dd21ce4fc14e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
 						)
 					)
 				)
@@ -7706,297 +6097,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
+				(value "05_CFAF800480_5in_Display_BL")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_05_display_tft_bias.kicad_sch")
 			)
 			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
+				(names "/05_CFAF800480_5in_Display_BL/")
 				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
 			)
-			(tstamps "21e3d58b-bb74-53e7-86fd-5d008f43d12a")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "L4")
-			(value "4.7uH 2.5A")
-			(footprint "Inductor_SMD:L_Vishay_IFSC-1515AH_4x4x1.8mm")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Bourns")
-				(field
-					(name "Manufacturer_Part_Number") "SRN4018-4R7M")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "SRN4018-4R7MCT-ND")
-				(field
-					(name "Footprint") "Inductor_SMD:L_Vishay_IFSC-1515AH_4x4x1.8mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "L")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Bourns")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "SRN4018-4R7M")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "SRN4018-4R7MCT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "2744b297-5d36-5859-bf65-a6ce900bcfcc")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R30")
-			(value "4.7k 1%")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "YAGEO")
-				(field
-					(name "Manufacturer_Part_Number") "RC0603FR-074K7L")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "311-4.70KHRCT-ND")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "R")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "YAGEO")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "RC0603FR-074K7L")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "311-4.70KHRCT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "54470095-b9d6-5abe-8875-a69afa5c9ce0")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R31")
-			(value "4.7k 1%")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "YAGEO")
-				(field
-					(name "Manufacturer_Part_Number") "RC0603FR-074K7L")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "311-4.70KHRCT-ND")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "R")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "YAGEO")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "RC0603FR-074K7L")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "311-4.70KHRCT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "7e3bf2a4-3542-5ce1-9ebb-e81a102f8673")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R32")
-			(value "10.0k 0x5D")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "YAGEO")
-				(field
-					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "311-10.0KHRCT-ND")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "R")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "YAGEO")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "RC0603FR-0710KL")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "311-10.0KHRCT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "dcac4180-3f58-59ef-aa4a-b087c0e6d6b4")
+			(tstamps "bd8f28b0-d0fd-5f82-993f-a5b7f971288e")
 			(units
 				(unit
 					(name "A")
@@ -8013,17 +6124,17 @@
 		)
 		(comp
 			(ref "R38")
-			(value "1.18R 1%")
+			(value "1.47R 1%")
 			(footprint "Resistor_SMD:R_0805_2012Metric")
 			(fields
 				(field
 					(name "Manufacturer_Name") "YAGEO")
 				(field
-					(name "Manufacturer_Part_Number") "RC0805FR-071R18L")
+					(name "Manufacturer_Part_Number") "RC0805FR-071R47L")
 				(field
 					(name "Distributor") "DigiKey")
 				(field
-					(name "Distributor_PN") "311-1.18CRCT-ND")
+					(name "Distributor_PN") "311-1.47CRCT-ND")
 				(field
 					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
 				(field
@@ -8044,7 +6155,7 @@
 			)
 			(property
 				(name "Manufacturer_Part_Number")
-				(value "RC0805FR-071R18L")
+				(value "RC0805FR-071R47L")
 			)
 			(property
 				(name "Distributor")
@@ -8052,21 +6163,21 @@
 			)
 			(property
 				(name "Distributor_PN")
-				(value "311-1.18CRCT-ND")
+				(value "311-1.47CRCT-ND")
 			)
 			(property
 				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
+				(value "05_CFAF800480_5in_Display_BL")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_05_display_tft_bias.kicad_sch")
 			)
 			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
+				(names "/05_CFAF800480_5in_Display_BL/")
 				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
 			)
-			(tstamps "963445ab-b734-577b-8ec5-47092a3ec332")
+			(tstamps "6086c0fc-30d0-5248-a7ec-cfee101cb3a2")
 			(units
 				(unit
 					(name "A")
@@ -8126,577 +6237,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
+				(value "05_CFAF800480_5in_Display_BL")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_05_display_tft_bias.kicad_sch")
 			)
 			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
+				(names "/05_CFAF800480_5in_Display_BL/")
 				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
 			)
-			(tstamps "1b61c771-a80a-5df5-8e4d-c8c19bfb558d")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R40")
-			(value "147k 1%")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "YAGEO")
-				(field
-					(name "Manufacturer_Part_Number") "RC0603FR-07147KL")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "311-147KHRCT-ND")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "R")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "YAGEO")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "RC0603FR-07147KL")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "311-147KHRCT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "0648158e-f813-516c-a8f8-e49fa391e78b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R41")
-			(value "20.0k 1%")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "YAGEO")
-				(field
-					(name "Manufacturer_Part_Number") "RC0603FR-0720KL")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "311-20.0KHRCT-ND")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "R")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "YAGEO")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "RC0603FR-0720KL")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "311-20.0KHRCT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "e8e811a0-5cc0-5dac-a592-5e1b996e9890")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R42")
-			(value "280k 1%")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "YAGEO")
-				(field
-					(name "Manufacturer_Part_Number") "RC0603FR-07280KL")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "311-280KHRCT-ND")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "R")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "YAGEO")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "RC0603FR-07280KL")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "311-280KHRCT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "b32da2b5-7346-5342-aaba-32d72edc04b7")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R43")
-			(value "20.0k 1%")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "YAGEO")
-				(field
-					(name "Manufacturer_Part_Number") "RC0603FR-0720KL")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "311-20.0KHRCT-ND")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "R")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "YAGEO")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "RC0603FR-0720KL")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "311-20.0KHRCT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "f6e9b968-0aa0-5c45-abc2-14786d3ed911")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R44")
-			(value "249k 1%")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "YAGEO")
-				(field
-					(name "Manufacturer_Part_Number") "RC0603FR-07249KL")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "311-249KHRCT-ND")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "R")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "YAGEO")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "RC0603FR-07249KL")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "311-249KHRCT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "2e962467-a832-5d11-96e7-feeeecec773b")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R45")
-			(value "49.9k 1%")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "YAGEO")
-				(field
-					(name "Manufacturer_Part_Number") "RC0603FR-0749K9L")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "311-49.9KHRCT-ND")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "R")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "YAGEO")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "RC0603FR-0749K9L")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "311-49.9KHRCT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "ee8f9216-d684-5702-bc3e-be90d5c65507")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R46")
-			(value "150k 1%")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "YAGEO")
-				(field
-					(name "Manufacturer_Part_Number") "RC0603FR-07150KL")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "311-150KHRCT-ND")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "R")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "YAGEO")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "RC0603FR-07150KL")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "311-150KHRCT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "aa0ed291-2e97-532f-abd8-6120a2b7dd0e")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R47")
-			(value "100k 1%")
-			(footprint "Resistor_SMD:R_0603_1608Metric")
-			(fields
-				(field
-					(name "Manufacturer_Name") "YAGEO")
-				(field
-					(name "Manufacturer_Part_Number") "RC0603FR-07100KL")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "311-100KHRCT-ND")
-				(field
-					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "R")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "YAGEO")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "RC0603FR-07100KL")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "311-100KHRCT-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "8b1c2af4-84e1-5f11-9dcf-cb8072bb9046")
+			(tstamps "eaf346f6-27c0-58a0-b991-4d43285ea653")
 			(units
 				(unit
 					(name "A")
@@ -8756,17 +6307,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
+				(value "05_CFAF800480_5in_Display_BL")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_05_display_tft_bias.kicad_sch")
 			)
 			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
+				(names "/05_CFAF800480_5in_Display_BL/")
 				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
 			)
-			(tstamps "93f51e82-1ece-5ba3-9b69-807b35f3543a")
+			(tstamps "ac86962f-e9d7-5488-b06e-cb48b4ac1119")
 			(units
 				(unit
 					(name "A")
@@ -8776,145 +6327,6 @@
 						)
 						(pin
 							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "U10")
-			(value "TPS65150RGER")
-			(footprint "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm")
-			(fields
-				(field
-					(name "Manufacturer_Name") "Texas Instruments")
-				(field
-					(name "Manufacturer_Part_Number") "TPS65150RGER")
-				(field
-					(name "Distributor") "DigiKey")
-				(field
-					(name "Distributor_PN") "296-24372-1-ND")
-				(field
-					(name "Footprint") "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "EspressoUI")
-				(part "TPS65150RGER_25P")
-				(description "")
-			)
-			(property
-				(name "Manufacturer_Name")
-				(value "Texas Instruments")
-			)
-			(property
-				(name "Manufacturer_Part_Number")
-				(value "TPS65150RGER")
-			)
-			(property
-				(name "Distributor")
-				(value "DigiKey")
-			)
-			(property
-				(name "Distributor_PN")
-				(value "296-24372-1-ND")
-			)
-			(property
-				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
-			)
-			(property
-				(name "Sheetfile")
-				(value "sheet_05_display_tft_bias.kicad_sch")
-			)
-			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
-				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
-			)
-			(tstamps "eb1b72e5-2a23-5cee-a07c-c3d6d2f14d55")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "7")
-						)
-						(pin
-							(num "16")
-						)
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "3")
-						)
-						(pin
-							(num "5")
-						)
-						(pin
-							(num "6")
-						)
-						(pin
-							(num "23")
-						)
-						(pin
-							(num "17")
-						)
-						(pin
-							(num "14")
-						)
-						(pin
-							(num "10")
-						)
-						(pin
-							(num "11")
-						)
-						(pin
-							(num "22")
-						)
-						(pin
-							(num "25")
-						)
-						(pin
-							(num "8")
-						)
-						(pin
-							(num "9")
-						)
-						(pin
-							(num "4")
-						)
-						(pin
-							(num "2")
-						)
-						(pin
-							(num "12")
-						)
-						(pin
-							(num "13")
-						)
-						(pin
-							(num "15")
-						)
-						(pin
-							(num "18")
-						)
-						(pin
-							(num "19")
-						)
-						(pin
-							(num "20")
-						)
-						(pin
-							(num "21")
-						)
-						(pin
-							(num "24")
 						)
 					)
 				)
@@ -8965,17 +6377,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "05_ER_TFT070_6_Display_Bias")
+				(value "05_CFAF800480_5in_Display_BL")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_05_display_tft_bias.kicad_sch")
 			)
 			(sheetpath
-				(names "/05_ER_TFT070_6_Display_Bias/")
+				(names "/05_CFAF800480_5in_Display_BL/")
 				(tstamps "/8bde5995-95d2-5f83-80ed-c223c6442e70/")
 			)
-			(tstamps "2c9c9a80-cc31-5550-b384-19d19fb5257d")
+			(tstamps "9feab34f-d525-58ad-a426-877e8b17f72b")
 			(units
 				(unit
 					(name "A")
@@ -9044,14 +6456,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_06_rotary_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
 			(tstamps "fe65ceaf-b356-510c-abf0-d72736ecf087")
@@ -9114,14 +6526,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_06_rotary_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
 			(tstamps "c06a8072-beee-555f-9a9c-7c9b6d4a64d1")
@@ -9184,17 +6596,297 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_06_rotary_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
 			(tstamps "50e139fb-4963-5ea7-999f-a64aa9b077f0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C63")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Murata")
+				(field
+					(name "Manufacturer_Part_Number") "GRM188R71C104KA01D")
+				(field
+					(name "Distributor") "DigiKey")
+				(field
+					(name "Distributor_PN") "490-1532-1-ND")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "EspressoUI")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Murata")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "GRM188R71C104KA01D")
+			)
+			(property
+				(name "Distributor")
+				(value "DigiKey")
+			)
+			(property
+				(name "Distributor_PN")
+				(value "490-1532-1-ND")
+			)
+			(property
+				(name "Sheetname")
+				(value "06_EC11_Buttons_HV_Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sheet_06_rotary_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/06_EC11_Buttons_HV_Harness/")
+				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
+			)
+			(tstamps "bff6d53b-3453-5ef0-8651-39d9297fcd8c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C64")
+			(value "100nF 16V")
+			(footprint "Capacitor_SMD:C_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Murata")
+				(field
+					(name "Manufacturer_Part_Number") "GRM188R71C104KA01D")
+				(field
+					(name "Distributor") "DigiKey")
+				(field
+					(name "Distributor_PN") "490-1532-1-ND")
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "EspressoUI")
+				(part "C")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Murata")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "GRM188R71C104KA01D")
+			)
+			(property
+				(name "Distributor")
+				(value "DigiKey")
+			)
+			(property
+				(name "Distributor_PN")
+				(value "490-1532-1-ND")
+			)
+			(property
+				(name "Sheetname")
+				(value "06_EC11_Buttons_HV_Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sheet_06_rotary_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/06_EC11_Buttons_HV_Harness/")
+				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
+			)
+			(tstamps "7407f10b-c03c-58bf-a0ff-ba6b771a613b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D10")
+			(value "PESD3V3S1BA")
+			(footprint "Diode_SMD:D_SOD-323")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Nexperia")
+				(field
+					(name "Manufacturer_Part_Number") "PESD3V3S1BA,115")
+				(field
+					(name "Distributor") "DigiKey")
+				(field
+					(name "Distributor_PN") "1727-3827-1-ND")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-323")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "EspressoUI")
+				(part "PESD3V3S1BA")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Nexperia")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "PESD3V3S1BA,115")
+			)
+			(property
+				(name "Distributor")
+				(value "DigiKey")
+			)
+			(property
+				(name "Distributor_PN")
+				(value "1727-3827-1-ND")
+			)
+			(property
+				(name "Sheetname")
+				(value "06_EC11_Buttons_HV_Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sheet_06_rotary_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/06_EC11_Buttons_HV_Harness/")
+				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
+			)
+			(tstamps "671b7c0e-b5dc-5102-bb0e-0f56f618d3ac")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D11")
+			(value "PESD3V3S1BA")
+			(footprint "Diode_SMD:D_SOD-323")
+			(fields
+				(field
+					(name "Manufacturer_Name") "Nexperia")
+				(field
+					(name "Manufacturer_Part_Number") "PESD3V3S1BA,115")
+				(field
+					(name "Distributor") "DigiKey")
+				(field
+					(name "Distributor_PN") "1727-3827-1-ND")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-323")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "EspressoUI")
+				(part "PESD3V3S1BA")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "Nexperia")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "PESD3V3S1BA,115")
+			)
+			(property
+				(name "Distributor")
+				(value "DigiKey")
+			)
+			(property
+				(name "Distributor_PN")
+				(value "1727-3827-1-ND")
+			)
+			(property
+				(name "Sheetname")
+				(value "06_EC11_Buttons_HV_Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sheet_06_rotary_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/06_EC11_Buttons_HV_Harness/")
+				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
+			)
+			(tstamps "1c074b62-dea6-5102-8a99-1d16f0641854")
 			(units
 				(unit
 					(name "A")
@@ -9254,17 +6946,17 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_06_rotary_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
-			(tstamps "223b4c86-4b79-535c-85bf-54f9be3afd9a")
+			(tstamps "e842c09d-e1ea-56d5-9c0c-8eef0243216b")
 			(units
 				(unit
 					(name "A")
@@ -9420,7 +7112,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
@@ -9430,10 +7122,10 @@
 				(name "dnp")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
-			(tstamps "e6c75498-e1a3-564d-b8d8-ee02c9b3bfa2")
+			(tstamps "ea892c6e-b26a-5788-a4bb-3ea8b3af21e1")
 			(units
 				(unit
 					(name "A")
@@ -9502,14 +7194,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_06_rotary_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
 			(tstamps "61e23cf4-0a49-5fac-aa81-f3eb8c514e23")
@@ -9572,14 +7264,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_06_rotary_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
 			(tstamps "03193c41-da4a-55bb-b0e9-4b17a10c43ed")
@@ -9642,14 +7334,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_06_rotary_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
 			(tstamps "5989e9ac-116e-5eb1-81eb-ed849b12bfbd")
@@ -9712,14 +7404,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_06_rotary_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
 			(tstamps "7b4f175c-cab3-50b8-b5b5-82ea706582e1")
@@ -9782,14 +7474,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_06_rotary_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
 			(tstamps "e1ec373b-7c15-5caa-97d4-8e37ba56116a")
@@ -9852,14 +7544,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_06_rotary_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
 			(tstamps "6c7110ad-7784-5d83-828c-1f278bc02e2b")
@@ -9922,7 +7614,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
@@ -9932,10 +7624,10 @@
 				(name "dnp")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
-			(tstamps "33246206-49b2-5284-96fe-3cd4cd8af2e5")
+			(tstamps "3897b789-68c1-5c77-a0c9-87f5bc1bb585")
 			(units
 				(unit
 					(name "A")
@@ -9995,7 +7687,7 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
@@ -10005,10 +7697,290 @@
 				(name "dnp")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
-			(tstamps "dcc0b32d-e2d9-5d83-aa08-ab162a02fa0f")
+			(tstamps "181ef62b-d241-5719-8a62-2a7699561fd8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R58")
+			(value "10.0k 1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Distributor") "DigiKey")
+				(field
+					(name "Distributor_PN") "311-10.0KHRCT-ND")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "EspressoUI")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Distributor")
+				(value "DigiKey")
+			)
+			(property
+				(name "Distributor_PN")
+				(value "311-10.0KHRCT-ND")
+			)
+			(property
+				(name "Sheetname")
+				(value "06_EC11_Buttons_HV_Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sheet_06_rotary_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/06_EC11_Buttons_HV_Harness/")
+				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
+			)
+			(tstamps "8f2da714-0cc1-59fc-84ac-ab8caca2ae30")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R59")
+			(value "1.0k 1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-071KL")
+				(field
+					(name "Distributor") "DigiKey")
+				(field
+					(name "Distributor_PN") "311-1.00KHRCT-ND")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "EspressoUI")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "Distributor")
+				(value "DigiKey")
+			)
+			(property
+				(name "Distributor_PN")
+				(value "311-1.00KHRCT-ND")
+			)
+			(property
+				(name "Sheetname")
+				(value "06_EC11_Buttons_HV_Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sheet_06_rotary_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/06_EC11_Buttons_HV_Harness/")
+				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
+			)
+			(tstamps "df8891e2-e471-54b8-85d5-91255d6f2c32")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R60")
+			(value "10.0k 1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-0710KL")
+				(field
+					(name "Distributor") "DigiKey")
+				(field
+					(name "Distributor_PN") "311-10.0KHRCT-ND")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "EspressoUI")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-0710KL")
+			)
+			(property
+				(name "Distributor")
+				(value "DigiKey")
+			)
+			(property
+				(name "Distributor_PN")
+				(value "311-10.0KHRCT-ND")
+			)
+			(property
+				(name "Sheetname")
+				(value "06_EC11_Buttons_HV_Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sheet_06_rotary_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/06_EC11_Buttons_HV_Harness/")
+				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
+			)
+			(tstamps "28f424ca-2b40-57c7-963c-7fac091b683d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R61")
+			(value "1.0k 1%")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(fields
+				(field
+					(name "Manufacturer_Name") "YAGEO")
+				(field
+					(name "Manufacturer_Part_Number") "RC0603FR-071KL")
+				(field
+					(name "Distributor") "DigiKey")
+				(field
+					(name "Distributor_PN") "311-1.00KHRCT-ND")
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "EspressoUI")
+				(part "R")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "YAGEO")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "RC0603FR-071KL")
+			)
+			(property
+				(name "Distributor")
+				(value "DigiKey")
+			)
+			(property
+				(name "Distributor_PN")
+				(value "311-1.00KHRCT-ND")
+			)
+			(property
+				(name "Sheetname")
+				(value "06_EC11_Buttons_HV_Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sheet_06_rotary_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/06_EC11_Buttons_HV_Harness/")
+				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
+			)
+			(tstamps "5a10d4ce-7238-5a5b-baff-3109f29f0799")
 			(units
 				(unit
 					(name "A")
@@ -10068,14 +8040,14 @@
 			)
 			(property
 				(name "Sheetname")
-				(value "06_EC11_Rotary_HV_Harness")
+				(value "06_EC11_Buttons_HV_Harness")
 			)
 			(property
 				(name "Sheetfile")
 				(value "sheet_06_rotary_harness.kicad_sch")
 			)
 			(sheetpath
-				(names "/06_EC11_Rotary_HV_Harness/")
+				(names "/06_EC11_Buttons_HV_Harness/")
 				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
 			)
 			(tstamps "d880668e-28b7-5cd5-b8ee-f5d61fbf8e65")
@@ -10100,6 +8072,146 @@
 						)
 						(pin
 							(num "S1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW4")
+			(value "BTN_BACK")
+			(footprint "Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx58-2LFS")
+			(fields
+				(field
+					(name "Manufacturer_Name") "C&K")
+				(field
+					(name "Manufacturer_Part_Number") "PTS645VM58-2 LFS")
+				(field
+					(name "Distributor") "DigiKey")
+				(field
+					(name "Distributor_PN") "CKN10921-ND")
+				(field
+					(name "Footprint") "Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx58-2LFS")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "EspressoUI")
+				(part "SW_Push")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "C&K")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "PTS645VM58-2 LFS")
+			)
+			(property
+				(name "Distributor")
+				(value "DigiKey")
+			)
+			(property
+				(name "Distributor_PN")
+				(value "CKN10921-ND")
+			)
+			(property
+				(name "Sheetname")
+				(value "06_EC11_Buttons_HV_Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sheet_06_rotary_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/06_EC11_Buttons_HV_Harness/")
+				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
+			)
+			(tstamps "4e5cff67-a4e1-5dd1-a5e0-3dc6bd19ccf6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW5")
+			(value "BTN_ACTION")
+			(footprint "Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx58-2LFS")
+			(fields
+				(field
+					(name "Manufacturer_Name") "C&K")
+				(field
+					(name "Manufacturer_Part_Number") "PTS645VM58-2 LFS")
+				(field
+					(name "Distributor") "DigiKey")
+				(field
+					(name "Distributor_PN") "CKN10921-ND")
+				(field
+					(name "Footprint") "Button_Switch_THT:SW_Tactile_SPST_Angled_PTS645Vx58-2LFS")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "EspressoUI")
+				(part "SW_Push")
+				(description "")
+			)
+			(property
+				(name "Manufacturer_Name")
+				(value "C&K")
+			)
+			(property
+				(name "Manufacturer_Part_Number")
+				(value "PTS645VM58-2 LFS")
+			)
+			(property
+				(name "Distributor")
+				(value "DigiKey")
+			)
+			(property
+				(name "Distributor_PN")
+				(value "CKN10921-ND")
+			)
+			(property
+				(name "Sheetname")
+				(value "06_EC11_Buttons_HV_Harness")
+			)
+			(property
+				(name "Sheetfile")
+				(value "sheet_06_rotary_harness.kicad_sch")
+			)
+			(sheetpath
+				(names "/06_EC11_Buttons_HV_Harness/")
+				(tstamps "/2940e316-0d6f-5d3b-93bd-a6e7ab214a59/")
+			)
+			(tstamps "40817442-66a1-50f2-aafd-38540b9988d6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
 						)
 					)
 				)
@@ -11057,42 +9169,6 @@
 		)
 		(libpart
 			(lib "EspressoUI")
-			(part "BAT54S")
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "BAT54S")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "A1")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "K2")
-					(type "passive")
-				)
-				(pin
-					(num "3")
-					(name "COM")
-					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "EspressoUI")
 			(part "Battery_Cell")
 			(fields
 				(field
@@ -11206,12 +9282,12 @@
 		)
 		(libpart
 			(lib "EspressoUI")
-			(part "CTP_I2C_6P")
+			(part "CFAF800480E3_050SN_FPC40")
 			(fields
 				(field
 					(name "Reference") "J")
 				(field
-					(name "Value") "GT911_CTP_6P")
+					(name "Value") "CFAF800480E3_FPC40")
 				(field
 					(name "Footprint")
 				)
@@ -11225,33 +9301,208 @@
 			(pins
 				(pin
 					(num "1")
+					(name "VLED_K")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "VLED_A")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "GND3")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
 					(name "VDD_3V3")
 					(type "power_in")
 				)
 				(pin
-					(num "2")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "3")
-					(name "SDA")
-					(type "bidirectional")
-				)
-				(pin
-					(num "4")
-					(name "SCL")
-					(type "bidirectional")
-				)
-				(pin
 					(num "5")
-					(name "INT_N")
+					(name "R0")
 					(type "bidirectional")
 				)
 				(pin
 					(num "6")
-					(name "RST_N")
+					(name "R1")
 					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "R2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "R3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "9")
+					(name "R4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "10")
+					(name "R5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "11")
+					(name "R6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "12")
+					(name "R7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "13")
+					(name "G0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "14")
+					(name "G1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "15")
+					(name "G2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "16")
+					(name "G3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "17")
+					(name "G4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "18")
+					(name "G5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "19")
+					(name "G6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "20")
+					(name "G7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "21")
+					(name "B0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "22")
+					(name "B1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "23")
+					(name "B2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "24")
+					(name "B3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "25")
+					(name "B4")
+					(type "bidirectional")
+				)
+				(pin
+					(num "26")
+					(name "B5")
+					(type "bidirectional")
+				)
+				(pin
+					(num "27")
+					(name "B6")
+					(type "bidirectional")
+				)
+				(pin
+					(num "28")
+					(name "B7")
+					(type "bidirectional")
+				)
+				(pin
+					(num "29")
+					(name "GND29")
+					(type "power_in")
+				)
+				(pin
+					(num "30")
+					(name "DCLK")
+					(type "bidirectional")
+				)
+				(pin
+					(num "31")
+					(name "DISP")
+					(type "bidirectional")
+				)
+				(pin
+					(num "32")
+					(name "HSYNC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "33")
+					(name "VSYNC")
+					(type "bidirectional")
+				)
+				(pin
+					(num "34")
+					(name "DEN")
+					(type "bidirectional")
+				)
+				(pin
+					(num "35")
+					(name "NC35")
+					(type "passive")
+				)
+				(pin
+					(num "36")
+					(name "GND36")
+					(type "power_in")
+				)
+				(pin
+					(num "37")
+					(name "NC37_XP")
+					(type "passive")
+				)
+				(pin
+					(num "38")
+					(name "NC38_YM")
+					(type "passive")
+				)
+				(pin
+					(num "39")
+					(name "NC39_XM")
+					(type "passive")
+				)
+				(pin
+					(num "40")
+					(name "NC40_YP")
+					(type "passive")
+				)
+				(pin
+					(num "MP")
+					(name "SHIELD_MP")
+					(type "power_in")
 				)
 			)
 		)
@@ -11405,282 +9656,6 @@
 				(pin
 					(num "S2")
 					(name "SW_GND")
-					(type "power_in")
-				)
-			)
-		)
-		(libpart
-			(lib "EspressoUI")
-			(part "ER_TFT070_6_FPC50")
-			(fields
-				(field
-					(name "Reference") "J")
-				(field
-					(name "Value") "ER-TFT070-6_FPC50")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "LED_A1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "2")
-					(name "LED_A2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "3")
-					(name "LED_K1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "4")
-					(name "LED_K2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "5")
-					(name "GND5")
-					(type "power_in")
-				)
-				(pin
-					(num "6")
-					(name "VCOM6")
-					(type "power_in")
-				)
-				(pin
-					(num "7")
-					(name "DVDD_3V3")
-					(type "power_in")
-				)
-				(pin
-					(num "8")
-					(name "MODE_DE")
-					(type "power_in")
-				)
-				(pin
-					(num "9")
-					(name "DE")
-					(type "bidirectional")
-				)
-				(pin
-					(num "10")
-					(name "VSYNC")
-					(type "bidirectional")
-				)
-				(pin
-					(num "11")
-					(name "HSYNC")
-					(type "bidirectional")
-				)
-				(pin
-					(num "12")
-					(name "B7")
-					(type "bidirectional")
-				)
-				(pin
-					(num "13")
-					(name "B6")
-					(type "bidirectional")
-				)
-				(pin
-					(num "14")
-					(name "B5")
-					(type "bidirectional")
-				)
-				(pin
-					(num "15")
-					(name "B4")
-					(type "bidirectional")
-				)
-				(pin
-					(num "16")
-					(name "B3")
-					(type "bidirectional")
-				)
-				(pin
-					(num "17")
-					(name "B2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "18")
-					(name "B1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "19")
-					(name "B0")
-					(type "bidirectional")
-				)
-				(pin
-					(num "20")
-					(name "G7")
-					(type "bidirectional")
-				)
-				(pin
-					(num "21")
-					(name "G6")
-					(type "bidirectional")
-				)
-				(pin
-					(num "22")
-					(name "G5")
-					(type "bidirectional")
-				)
-				(pin
-					(num "23")
-					(name "G4")
-					(type "bidirectional")
-				)
-				(pin
-					(num "24")
-					(name "G3")
-					(type "bidirectional")
-				)
-				(pin
-					(num "25")
-					(name "G2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "26")
-					(name "G1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "27")
-					(name "G0")
-					(type "bidirectional")
-				)
-				(pin
-					(num "28")
-					(name "R7")
-					(type "bidirectional")
-				)
-				(pin
-					(num "29")
-					(name "R6")
-					(type "bidirectional")
-				)
-				(pin
-					(num "30")
-					(name "R5")
-					(type "bidirectional")
-				)
-				(pin
-					(num "31")
-					(name "R4")
-					(type "bidirectional")
-				)
-				(pin
-					(num "32")
-					(name "R3")
-					(type "bidirectional")
-				)
-				(pin
-					(num "33")
-					(name "R2")
-					(type "bidirectional")
-				)
-				(pin
-					(num "34")
-					(name "R1")
-					(type "bidirectional")
-				)
-				(pin
-					(num "35")
-					(name "R0")
-					(type "bidirectional")
-				)
-				(pin
-					(num "36")
-					(name "GND36")
-					(type "power_in")
-				)
-				(pin
-					(num "37")
-					(name "DCLK")
-					(type "bidirectional")
-				)
-				(pin
-					(num "38")
-					(name "GND38")
-					(type "power_in")
-				)
-				(pin
-					(num "39")
-					(name "LR_HI")
-					(type "power_in")
-				)
-				(pin
-					(num "40")
-					(name "UD_LO")
-					(type "power_in")
-				)
-				(pin
-					(num "41")
-					(name "VGH_18V")
-					(type "power_in")
-				)
-				(pin
-					(num "42")
-					(name "VGL_N6V")
-					(type "power_in")
-				)
-				(pin
-					(num "43")
-					(name "AVDD_9V6")
-					(type "power_in")
-				)
-				(pin
-					(num "44")
-					(name "RESET")
-					(type "bidirectional")
-				)
-				(pin
-					(num "45")
-					(name "NC45")
-					(type "passive")
-				)
-				(pin
-					(num "46")
-					(name "VCOM46")
-					(type "power_in")
-				)
-				(pin
-					(num "47")
-					(name "DITHB_HI")
-					(type "power_in")
-				)
-				(pin
-					(num "48")
-					(name "GND48")
-					(type "power_in")
-				)
-				(pin
-					(num "49")
-					(name "NC49")
-					(type "passive")
-				)
-				(pin
-					(num "50")
-					(name "NC50")
-					(type "passive")
-				)
-				(pin
-					(num "MP")
-					(name "SHIELD_MP")
 					(type "power_in")
 				)
 			)
@@ -12075,6 +10050,37 @@
 		)
 		(libpart
 			(lib "EspressoUI")
+			(part "PESD3V3S1BA")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "PESD3V3S1BA")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "EspressoUI")
 			(part "R")
 			(fields
 				(field
@@ -12291,11 +10297,6 @@
 				(pin
 					(num "E7")
 					(name "P209/SWO")
-					(type "bidirectional")
-				)
-				(pin
-					(num "E8")
-					(name "P111/IRQ19")
 					(type "bidirectional")
 				)
 				(pin
@@ -12785,7 +10786,7 @@
 				)
 				(pin
 					(num "P13")
-					(name "P512/SCL1_A*1")
+					(name "P512/IRQ14")
 					(type "bidirectional")
 				)
 				(pin
@@ -12831,11 +10832,6 @@
 				(pin
 					(num "R11")
 					(name "P005/GPIO")
-					(type "bidirectional")
-				)
-				(pin
-					(num "R13")
-					(name "P513/LCD_TCON3_B")
 					(type "bidirectional")
 				)
 				(pin
@@ -12965,7 +10961,7 @@
 				)
 				(pin
 					(num "U15")
-					(name "P511/SDA1_A*1")
+					(name "P511/IRQ15")
 					(type "bidirectional")
 				)
 				(pin
@@ -13150,152 +11146,6 @@
 				(pin
 					(num "5")
 					(name "VIN")
-					(type "power_in")
-				)
-			)
-		)
-		(libpart
-			(lib "EspressoUI")
-			(part "TPS65150RGER_25P")
-			(fields
-				(field
-					(name "Reference") "U")
-				(field
-					(name "Value") "TPS65150RGER")
-				(field
-					(name "Footprint")
-				)
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "COMP")
-					(type "passive")
-				)
-				(pin
-					(num "2")
-					(name "GD")
-					(type "output")
-				)
-				(pin
-					(num "3")
-					(name "FDLY")
-					(type "passive")
-				)
-				(pin
-					(num "4")
-					(name "FB")
-					(type "input")
-				)
-				(pin
-					(num "5")
-					(name "DLY1")
-					(type "passive")
-				)
-				(pin
-					(num "6")
-					(name "DLY2")
-					(type "passive")
-				)
-				(pin
-					(num "7")
-					(name "VIN")
-					(type "power_in")
-				)
-				(pin
-					(num "8")
-					(name "SW1")
-					(type "passive")
-				)
-				(pin
-					(num "9")
-					(name "SW2")
-					(type "passive")
-				)
-				(pin
-					(num "10")
-					(name "PGND1")
-					(type "power_in")
-				)
-				(pin
-					(num "11")
-					(name "PGND2")
-					(type "power_in")
-				)
-				(pin
-					(num "12")
-					(name "SUP")
-					(type "power_in")
-				)
-				(pin
-					(num "13")
-					(name "VCOM")
-					(type "power_out")
-				)
-				(pin
-					(num "14")
-					(name "IN")
-					(type "input")
-				)
-				(pin
-					(num "15")
-					(name "FBP")
-					(type "input")
-				)
-				(pin
-					(num "16")
-					(name "CTRL")
-					(type "input")
-				)
-				(pin
-					(num "17")
-					(name "ADJ")
-					(type "passive")
-				)
-				(pin
-					(num "18")
-					(name "VGH")
-					(type "power_out")
-				)
-				(pin
-					(num "19")
-					(name "CPI")
-					(type "passive")
-				)
-				(pin
-					(num "20")
-					(name "DRVP")
-					(type "passive")
-				)
-				(pin
-					(num "21")
-					(name "DRVN")
-					(type "passive")
-				)
-				(pin
-					(num "22")
-					(name "GND")
-					(type "power_in")
-				)
-				(pin
-					(num "23")
-					(name "REF")
-					(type "passive")
-				)
-				(pin
-					(num "24")
-					(name "FBN")
-					(type "input")
-				)
-				(pin
-					(num "25")
-					(name "EP")
 					(type "power_in")
 				)
 			)
@@ -13579,12 +11429,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C39")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
 				(ref "C4")
 				(pin "1")
 				(pinfunction "1_1")
@@ -13603,6 +11447,18 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C65")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C66")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "C7")
 				(pin "1")
 				(pinfunction "1_1")
@@ -13615,39 +11471,9 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "D4")
-				(pin "5")
-				(pinfunction "VBUS_5")
-				(pintype "power_in")
-			)
-			(node
 				(ref "J1")
-				(pin "39")
-				(pinfunction "LR_HI_39")
-				(pintype "power_in")
-			)
-			(node
-				(ref "J1")
-				(pin "47")
-				(pinfunction "DITHB_HI_47")
-				(pintype "power_in")
-			)
-			(node
-				(ref "J1")
-				(pin "7")
-				(pinfunction "DVDD_3V3_7")
-				(pintype "power_in")
-			)
-			(node
-				(ref "J1")
-				(pin "8")
-				(pinfunction "MODE_DE_8")
-				(pintype "power_in")
-			)
-			(node
-				(ref "J2")
-				(pin "1")
-				(pinfunction "VDD_3V3_1")
+				(pin "4")
+				(pinfunction "VDD_3V3_4")
 				(pintype "power_in")
 			)
 			(node
@@ -13711,18 +11537,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R30")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R31")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
 				(ref "R50")
 				(pin "1")
 				(pinfunction "1_1")
@@ -13748,6 +11562,18 @@
 			)
 			(node
 				(ref "R57")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R58")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R60")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
@@ -13956,12 +11782,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C51")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "C52")
 				(pin "1")
 				(pinfunction "1_1")
@@ -13986,22 +11806,10 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "L4")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
 				(ref "TP1")
 				(pin "1")
 				(pinfunction "1_1")
 				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "7")
-				(pinfunction "VIN_7")
-				(pintype "power_in")
 			)
 			(node
 				(ref "U11")
@@ -14041,375 +11849,6 @@
 		)
 		(net
 			(code "5")
-			(name "AVDD_9V6")
-			(class "Default")
-			(node
-				(ref "C40")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C54")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C55")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D6")
-				(pin "1")
-				(pinfunction "K_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D7")
-				(pin "1")
-				(pinfunction "A1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "43")
-				(pinfunction "AVDD_9V6_43")
-				(pintype "power_in")
-			)
-			(node
-				(ref "R40")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R46")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "12")
-				(pinfunction "SUP_12")
-				(pintype "power_in")
-			)
-		)
-		(net
-			(code "6")
-			(name "BIAS_ADJ")
-			(class "Default")
-			(node
-				(ref "C59")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "17")
-				(pinfunction "ADJ_17")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "7")
-			(name "BIAS_COMP")
-			(class "Default")
-			(node
-				(ref "C47")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "1")
-				(pinfunction "COMP_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "8")
-			(name "BIAS_CPI")
-			(class "Default")
-			(node
-				(ref "C41")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D8")
-				(pin "2")
-				(pinfunction "K2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R42")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "19")
-				(pinfunction "CPI_19")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "9")
-			(name "BIAS_DLY1")
-			(class "Default")
-			(node
-				(ref "C49")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "5")
-				(pinfunction "DLY1_5")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "10")
-			(name "BIAS_DLY2")
-			(class "Default")
-			(node
-				(ref "C50")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "6")
-				(pinfunction "DLY2_6")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "11")
-			(name "BIAS_DRVN")
-			(class "Default")
-			(node
-				(ref "C46")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "21")
-				(pinfunction "DRVN_21")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "12")
-			(name "BIAS_DRVP")
-			(class "Default")
-			(node
-				(ref "C44")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "C45")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "20")
-				(pinfunction "DRVP_20")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "13")
-			(name "BIAS_FB")
-			(class "Default")
-			(node
-				(ref "C55")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R40")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R41")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "4")
-				(pinfunction "FB_4")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "14")
-			(name "BIAS_FBN")
-			(class "Default")
-			(node
-				(ref "R44")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R45")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "24")
-				(pinfunction "FBN_24")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "15")
-			(name "BIAS_FBP")
-			(class "Default")
-			(node
-				(ref "R42")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R43")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "15")
-				(pinfunction "FBP_15")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "16")
-			(name "BIAS_FDLY")
-			(class "Default")
-			(node
-				(ref "C51")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "3")
-				(pinfunction "FDLY_3")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "17")
-			(name "BIAS_REF")
-			(class "Default")
-			(node
-				(ref "C48")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R45")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "23")
-				(pinfunction "REF_23")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "18")
-			(name "BIAS_SW")
-			(class "Default")
-			(node
-				(ref "D6")
-				(pin "2")
-				(pinfunction "A_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "L4")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "8")
-				(pinfunction "SW1_8")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "9")
-				(pinfunction "SW2_9")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "19")
-			(name "BIAS_VCOM_IN")
-			(class "Default")
-			(node
-				(ref "C57")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R46")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R47")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U10")
-				(pin "14")
-				(pinfunction "IN_14")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "20")
 			(name "BLDC_PWM_OUT")
 			(class "Default")
 			(node
@@ -14426,7 +11865,7 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "6")
 			(name "BLDC_TACH_IN")
 			(class "Default")
 			(node
@@ -14443,7 +11882,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "7")
 			(name "BL_SW")
 			(class "Default")
 			(node
@@ -14466,7 +11905,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "8")
 			(name "BOARD_NTC_ADC")
 			(class "Default")
 			(node
@@ -14483,7 +11922,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "9")
 			(name "BOILER_SSR_CTRL")
 			(class "Default")
 			(node
@@ -14500,7 +11939,111 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "10")
+			(name "BTN_ACTION_N")
+			(class "Default")
+			(node
+				(ref "C64")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R61")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "P13")
+				(pinfunction "P512/IRQ14_P13")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "11")
+			(name "BTN_ACTION_RAW")
+			(class "Default")
+			(node
+				(ref "D11")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R60")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R61")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "BTN_BACK_N")
+			(class "Default")
+			(node
+				(ref "C63")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R59")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "U15")
+				(pinfunction "P511/IRQ15_U15")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "13")
+			(name "BTN_BACK_RAW")
+			(class "Default")
+			(node
+				(ref "D10")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R58")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R59")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
 			(name "BUCK_SW")
 			(class "Default")
 			(node
@@ -14523,7 +12066,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "15")
 			(name "BUCK_VBST")
 			(class "Default")
 			(node
@@ -14540,7 +12083,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "16")
 			(name "BUCK_VFB")
 			(class "Default")
 			(node
@@ -14563,7 +12106,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "17")
 			(name "C6_BOOT_N")
 			(class "Default")
 			(node
@@ -14592,7 +12135,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "18")
 			(name "C6_DATA_READY")
 			(class "Default")
 			(node
@@ -14609,7 +12152,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "19")
 			(name "C6_HANDSHAKE")
 			(class "Default")
 			(node
@@ -14626,7 +12169,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "20")
 			(name "C6_HDR_RX")
 			(class "Default")
 			(node
@@ -14643,7 +12186,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "21")
 			(name "C6_HDR_TX")
 			(class "Default")
 			(node
@@ -14660,7 +12203,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "22")
 			(name "C6_IO8_STRAP")
 			(class "Default")
 			(node
@@ -14677,7 +12220,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "23")
 			(name "C6_RESET_N")
 			(class "Default")
 			(node
@@ -14712,7 +12255,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "24")
 			(name "C6_SPI_CS_N")
 			(class "Default")
 			(node
@@ -14729,7 +12272,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "25")
 			(name "C6_SPI_MISO")
 			(class "Default")
 			(node
@@ -14746,7 +12289,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "26")
 			(name "C6_SPI_MOSI")
 			(class "Default")
 			(node
@@ -14763,7 +12306,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "27")
 			(name "C6_SPI_SCK")
 			(class "Default")
 			(node
@@ -14780,7 +12323,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "28")
 			(name "C6_UART_RX")
 			(class "Default")
 			(node
@@ -14797,7 +12340,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "29")
 			(name "C6_UART_TX")
 			(class "Default")
 			(node
@@ -14814,7 +12357,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "30")
 			(name "ENC_A")
 			(class "Default")
 			(node
@@ -14837,7 +12380,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "31")
 			(name "ENC_A_RAW")
 			(class "Default")
 			(node
@@ -14860,7 +12403,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "32")
 			(name "ENC_B")
 			(class "Default")
 			(node
@@ -14883,7 +12426,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "33")
 			(name "ENC_B_RAW")
 			(class "Default")
 			(node
@@ -14906,7 +12449,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "34")
 			(name "ENC_SW_N")
 			(class "Default")
 			(node
@@ -14929,7 +12472,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "35")
 			(name "ENC_SW_RAW")
 			(class "Default")
 			(node
@@ -14952,7 +12495,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "36")
 			(name "GND")
 			(class "Default")
 			(node
@@ -15154,61 +12697,13 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "C39")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "C4")
 				(pin "2")
 				(pinfunction "2_2")
 				(pintype "passive")
 			)
 			(node
-				(ref "C40")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C41")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C42")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C47")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C48")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C49")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "C5")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C50")
 				(pin "2")
 				(pinfunction "2_2")
 				(pintype "passive")
@@ -15221,36 +12716,6 @@
 			)
 			(node
 				(ref "C53")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C54")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C56")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C57")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C58")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "C59")
 				(pin "2")
 				(pinfunction "2_2")
 				(pintype "passive")
@@ -15280,6 +12745,30 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C63")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C64")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C65")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C66")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C7")
 				(pin "2")
 				(pinfunction "2_2")
@@ -15304,16 +12793,28 @@
 				(pintype "power_in")
 			)
 			(node
-				(ref "D4")
+				(ref "D10")
 				(pin "2")
-				(pinfunction "GND_2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D11")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "29")
+				(pinfunction "GND29_29")
 				(pintype "power_in")
 			)
 			(node
-				(ref "D9")
-				(pin "2")
-				(pinfunction "K2_2")
-				(pintype "passive")
+				(ref "J1")
+				(pin "3")
+				(pinfunction "GND3_3")
+				(pintype "power_in")
 			)
 			(node
 				(ref "J1")
@@ -15323,38 +12824,8 @@
 			)
 			(node
 				(ref "J1")
-				(pin "38")
-				(pinfunction "GND38_38")
-				(pintype "power_in")
-			)
-			(node
-				(ref "J1")
-				(pin "40")
-				(pinfunction "UD_LO_40")
-				(pintype "power_in")
-			)
-			(node
-				(ref "J1")
-				(pin "48")
-				(pinfunction "GND48_48")
-				(pintype "power_in")
-			)
-			(node
-				(ref "J1")
-				(pin "5")
-				(pinfunction "GND5_5")
-				(pintype "power_in")
-			)
-			(node
-				(ref "J1")
 				(pin "MP")
 				(pinfunction "SHIELD_MP_MP")
-				(pintype "power_in")
-			)
-			(node
-				(ref "J2")
-				(pin "2")
-				(pinfunction "GND_2")
 				(pintype "power_in")
 			)
 			(node
@@ -15466,12 +12937,6 @@
 				(pintype "passive")
 			)
 			(node
-				(ref "R32")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
 				(ref "R38")
 				(pin "2")
 				(pinfunction "2_2")
@@ -15485,24 +12950,6 @@
 			)
 			(node
 				(ref "R4")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R41")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R43")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R47")
 				(pin "2")
 				(pinfunction "2_2")
 				(pintype "passive")
@@ -15557,6 +13004,18 @@
 			)
 			(node
 				(ref "SW3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW4")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW5")
 				(pin "2")
 				(pinfunction "2_2")
 				(pintype "passive")
@@ -15784,30 +13243,6 @@
 				(pintype "power_in")
 			)
 			(node
-				(ref "U10")
-				(pin "10")
-				(pinfunction "PGND1_10")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U10")
-				(pin "11")
-				(pinfunction "PGND2_11")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U10")
-				(pin "22")
-				(pinfunction "GND_22")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U10")
-				(pin "25")
-				(pinfunction "EP_25")
-				(pintype "power_in")
-			)
-			(node
 				(ref "U11")
 				(pin "2")
 				(pinfunction "GND_2")
@@ -15857,7 +13292,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "37")
 			(name "HV_EN_SENSE_IN")
 			(class "Default")
 			(node
@@ -15874,13 +13309,13 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "38")
 			(name "LCD_B0")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "19")
-				(pinfunction "B0_19")
+				(pin "21")
+				(pinfunction "B0_21")
 				(pintype "bidirectional")
 			)
 			(node
@@ -15891,13 +13326,13 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "39")
 			(name "LCD_B1")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "18")
-				(pinfunction "B1_18")
+				(pin "22")
+				(pinfunction "B1_22")
 				(pintype "bidirectional")
 			)
 			(node
@@ -15908,13 +13343,13 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "40")
 			(name "LCD_B2")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "17")
-				(pinfunction "B2_17")
+				(pin "23")
+				(pinfunction "B2_23")
 				(pintype "bidirectional")
 			)
 			(node
@@ -15925,13 +13360,13 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "41")
 			(name "LCD_B3")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "16")
-				(pinfunction "B3_16")
+				(pin "24")
+				(pinfunction "B3_24")
 				(pintype "bidirectional")
 			)
 			(node
@@ -15942,13 +13377,13 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "42")
 			(name "LCD_B4")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "15")
-				(pinfunction "B4_15")
+				(pin "25")
+				(pinfunction "B4_25")
 				(pintype "bidirectional")
 			)
 			(node
@@ -15959,13 +13394,13 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "43")
 			(name "LCD_B5")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "14")
-				(pinfunction "B5_14")
+				(pin "26")
+				(pinfunction "B5_26")
 				(pintype "bidirectional")
 			)
 			(node
@@ -15976,13 +13411,13 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "44")
 			(name "LCD_B6")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "13")
-				(pinfunction "B6_13")
+				(pin "27")
+				(pinfunction "B6_27")
 				(pintype "bidirectional")
 			)
 			(node
@@ -15993,13 +13428,13 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "45")
 			(name "LCD_B7")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "12")
-				(pinfunction "B7_12")
+				(pin "28")
+				(pinfunction "B7_28")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16010,7 +13445,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "46")
 			(name "LCD_BLEN")
 			(class "Default")
 			(node
@@ -16033,13 +13468,13 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "47")
 			(name "LCD_CLK")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "37")
-				(pinfunction "DCLK_37")
+				(pin "30")
+				(pinfunction "DCLK_30")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16050,13 +13485,13 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "48")
 			(name "LCD_DE")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "9")
-				(pinfunction "DE_9")
+				(pin "34")
+				(pinfunction "DEN_34")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16067,7 +13502,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "49")
 			(name "LCD_EXTCLK")
 			(class "Default")
 			(node
@@ -16084,13 +13519,13 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "50")
 			(name "LCD_G0")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "27")
-				(pinfunction "G0_27")
+				(pin "13")
+				(pinfunction "G0_13")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16101,13 +13536,13 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "51")
 			(name "LCD_G1")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "26")
-				(pinfunction "G1_26")
+				(pin "14")
+				(pinfunction "G1_14")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16118,13 +13553,13 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "52")
 			(name "LCD_G2")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "25")
-				(pinfunction "G2_25")
+				(pin "15")
+				(pinfunction "G2_15")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16135,13 +13570,13 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "53")
 			(name "LCD_G3")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "24")
-				(pinfunction "G3_24")
+				(pin "16")
+				(pinfunction "G3_16")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16152,13 +13587,13 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "54")
 			(name "LCD_G4")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "23")
-				(pinfunction "G4_23")
+				(pin "17")
+				(pinfunction "G4_17")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16169,13 +13604,13 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "55")
 			(name "LCD_G5")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "22")
-				(pinfunction "G5_22")
+				(pin "18")
+				(pinfunction "G5_18")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16186,13 +13621,13 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "56")
 			(name "LCD_G6")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "21")
-				(pinfunction "G6_21")
+				(pin "19")
+				(pinfunction "G6_19")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16203,7 +13638,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "57")
 			(name "LCD_G7")
 			(class "Default")
 			(node
@@ -16220,13 +13655,13 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "58")
 			(name "LCD_HSYNC")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "11")
-				(pinfunction "HSYNC_11")
+				(pin "32")
+				(pinfunction "HSYNC_32")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16237,7 +13672,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "59")
 			(name "LCD_LED_A")
 			(class "LCD_BIAS_HV,Default")
 			(node
@@ -16254,31 +13689,19 @@
 			)
 			(node
 				(ref "J1")
-				(pin "1")
-				(pinfunction "LED_A1_1")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "J1")
 				(pin "2")
-				(pinfunction "LED_A2_2")
+				(pinfunction "VLED_A_2")
 				(pintype "bidirectional")
 			)
 		)
 		(net
-			(code "71")
+			(code "60")
 			(name "LCD_LED_K")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "3")
-				(pinfunction "LED_K1_3")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "J1")
-				(pin "4")
-				(pinfunction "LED_K2_4")
+				(pin "1")
+				(pinfunction "VLED_K_1")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16295,13 +13718,13 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "61")
 			(name "LCD_R0")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "35")
-				(pinfunction "R0_35")
+				(pin "5")
+				(pinfunction "R0_5")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16312,13 +13735,13 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "62")
 			(name "LCD_R1")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "34")
-				(pinfunction "R1_34")
+				(pin "6")
+				(pinfunction "R1_6")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16329,13 +13752,13 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "63")
 			(name "LCD_R2")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "33")
-				(pinfunction "R2_33")
+				(pin "7")
+				(pinfunction "R2_7")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16346,13 +13769,13 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "64")
 			(name "LCD_R3")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "32")
-				(pinfunction "R3_32")
+				(pin "8")
+				(pinfunction "R3_8")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16363,13 +13786,13 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "65")
 			(name "LCD_R4")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "31")
-				(pinfunction "R4_31")
+				(pin "9")
+				(pinfunction "R4_9")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16380,13 +13803,13 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "66")
 			(name "LCD_R5")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "30")
-				(pinfunction "R5_30")
+				(pin "10")
+				(pinfunction "R5_10")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16397,13 +13820,13 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "67")
 			(name "LCD_R6")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "29")
-				(pinfunction "R6_29")
+				(pin "11")
+				(pinfunction "R6_11")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16414,13 +13837,13 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "68")
 			(name "LCD_R7")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "28")
-				(pinfunction "R7_28")
+				(pin "12")
+				(pinfunction "R7_12")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16431,20 +13854,20 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "69")
 			(name "LCD_RST_N")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "44")
-				(pinfunction "RESET_44")
+				(pin "31")
+				(pinfunction "DISP_31")
 				(pintype "bidirectional")
 			)
 			(node
-				(ref "J2")
-				(pin "6")
-				(pinfunction "RST_N_6")
-				(pintype "bidirectional")
+				(ref "R49")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
 			)
 			(node
 				(ref "U1")
@@ -16454,65 +13877,13 @@
 			)
 		)
 		(net
-			(code "81")
-			(name "LCD_TCON3")
-			(class "Default")
-			(node
-				(ref "R49")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "R13")
-				(pinfunction "P513/LCD_TCON3_B_R13")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "U10")
-				(pin "16")
-				(pinfunction "CTRL_16")
-				(pintype "input")
-			)
-		)
-		(net
-			(code "82")
-			(name "LCD_VCOM")
-			(class "Default")
-			(node
-				(ref "C58")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "46")
-				(pinfunction "VCOM46_46")
-				(pintype "power_in")
-			)
-			(node
-				(ref "J1")
-				(pin "6")
-				(pinfunction "VCOM6_6")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U10")
-				(pin "13")
-				(pinfunction "VCOM_13")
-				(pintype "power_out")
-			)
-		)
-		(net
-			(code "83")
+			(code "70")
 			(name "LCD_VSYNC")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "10")
-				(pinfunction "VSYNC_10")
+				(pin "33")
+				(pinfunction "VSYNC_33")
 				(pintype "bidirectional")
 			)
 			(node
@@ -16523,7 +13894,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "71")
 			(name "MAIN_EXTAL")
 			(class "Default")
 			(node
@@ -16546,7 +13917,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "72")
 			(name "MAIN_XTAL")
 			(class "Default")
 			(node
@@ -16569,7 +13940,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "73")
 			(name "MCU_MD_BOOT")
 			(class "Default")
 			(node
@@ -16592,7 +13963,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "74")
 			(name "MCU_RES_N")
 			(class "Default")
 			(node
@@ -16627,7 +13998,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "75")
 			(name "MCU_SW")
 			(class "Default")
 			(node
@@ -16662,7 +14033,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "76")
 			(name "MCU_VCORE")
 			(class "Default")
 			(node
@@ -16823,7 +14194,7 @@
 			)
 		)
 		(net
-			(code "90")
+			(code "77")
 			(name "POEG_HV_FAULT_N")
 			(class "Default")
 			(node
@@ -16840,7 +14211,7 @@
 			)
 		)
 		(net
-			(code "91")
+			(code "78")
 			(name "PRESSURE_ADC_IN")
 			(class "Default")
 			(node
@@ -16857,7 +14228,7 @@
 			)
 		)
 		(net
-			(code "92")
+			(code "79")
 			(name "PUMP_TRIAC_CTRL")
 			(class "Default")
 			(node
@@ -16874,7 +14245,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "80")
 			(name "RTC_XCIN")
 			(class "Default")
 			(node
@@ -16897,7 +14268,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "81")
 			(name "RTC_XCOUT")
 			(class "Default")
 			(node
@@ -16920,7 +14291,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "82")
 			(name "RTD_DRDY_N")
 			(class "Default")
 			(node
@@ -16937,7 +14308,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "83")
 			(name "RTD_SPI_CS_N")
 			(class "Default")
 			(node
@@ -16954,7 +14325,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "84")
 			(name "RTD_SPI_MISO")
 			(class "Default")
 			(node
@@ -16971,7 +14342,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "85")
 			(name "RTD_SPI_MOSI")
 			(class "Default")
 			(node
@@ -16988,7 +14359,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "86")
 			(name "RTD_SPI_SCK")
 			(class "Default")
 			(node
@@ -17005,7 +14376,7 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "87")
 			(name "SAFETY_RELAY_EN")
 			(class "Default")
 			(node
@@ -17022,7 +14393,7 @@
 			)
 		)
 		(net
-			(code "101")
+			(code "88")
 			(name "SCALE_DRDY")
 			(class "Default")
 			(node
@@ -17039,7 +14410,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "89")
 			(name "SCALE_I2C_SCL")
 			(class "Default")
 			(node
@@ -17062,7 +14433,7 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "90")
 			(name "SCALE_I2C_SDA")
 			(class "Default")
 			(node
@@ -17085,7 +14456,7 @@
 			)
 		)
 		(net
-			(code "104")
+			(code "91")
 			(name "SOLENOID_TRIAC_CTRL")
 			(class "Default")
 			(node
@@ -17102,7 +14473,7 @@
 			)
 		)
 		(net
-			(code "105")
+			(code "92")
 			(name "SWCLK")
 			(class "Default")
 			(node
@@ -17125,7 +14496,7 @@
 			)
 		)
 		(net
-			(code "106")
+			(code "93")
 			(name "SWDIO")
 			(class "Default")
 			(node
@@ -17148,7 +14519,7 @@
 			)
 		)
 		(net
-			(code "107")
+			(code "94")
 			(name "SWO")
 			(class "Default")
 			(node
@@ -17165,7 +14536,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "95")
 			(name "SW_BREW_N")
 			(class "Default")
 			(node
@@ -17182,7 +14553,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "96")
 			(name "SW_POWER_N")
 			(class "Default")
 			(node
@@ -17199,7 +14570,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "97")
 			(name "SW_STEAM_N")
 			(class "Default")
 			(node
@@ -17216,88 +14587,7 @@
 			)
 		)
 		(net
-			(code "111")
-			(name "TP_I2C_SCL")
-			(class "Default")
-			(node
-				(ref "D4")
-				(pin "3")
-				(pinfunction "IO2_A_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "J2")
-				(pin "4")
-				(pinfunction "SCL_4")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "R31")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "P13")
-				(pinfunction "P512/SCL1_A*1_P13")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "112")
-			(name "TP_I2C_SDA")
-			(class "Default")
-			(node
-				(ref "D4")
-				(pin "1")
-				(pinfunction "IO1_A_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J2")
-				(pin "3")
-				(pinfunction "SDA_3")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "R30")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "U15")
-				(pinfunction "P511/SDA1_A*1_U15")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "113")
-			(name "TP_INT_N")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "5")
-				(pinfunction "INT_N_5")
-				(pintype "bidirectional")
-			)
-			(node
-				(ref "R32")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U1")
-				(pin "E8")
-				(pinfunction "P111/IRQ19_E8")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "114")
+			(code "98")
 			(name "USBHS_RREF")
 			(class "Default")
 			(node
@@ -17314,7 +14604,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "99")
 			(name "USB_CC1")
 			(class "Default")
 			(node
@@ -17331,7 +14621,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "100")
 			(name "USB_CC2")
 			(class "Default")
 			(node
@@ -17348,9 +14638,9 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "101")
 			(name "USB_DM")
-			(class "Default")
+			(class "USB_90OHM,Default")
 			(node
 				(ref "D1")
 				(pin "4")
@@ -17365,9 +14655,9 @@
 			)
 		)
 		(net
-			(code "118")
+			(code "102")
 			(name "USB_DM_CON")
-			(class "Default")
+			(class "USB_90OHM,Default")
 			(node
 				(ref "D1")
 				(pin "3")
@@ -17388,9 +14678,9 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "103")
 			(name "USB_DP")
-			(class "Default")
+			(class "USB_90OHM,Default")
 			(node
 				(ref "D1")
 				(pin "6")
@@ -17405,9 +14695,9 @@
 			)
 		)
 		(net
-			(code "120")
+			(code "104")
 			(name "USB_DP_CON")
-			(class "Default")
+			(class "USB_90OHM,Default")
 			(node
 				(ref "D1")
 				(pin "1")
@@ -17428,7 +14718,7 @@
 			)
 		)
 		(net
-			(code "121")
+			(code "105")
 			(name "USB_VBUS")
 			(class "Default")
 			(node
@@ -17457,7 +14747,7 @@
 			)
 		)
 		(net
-			(code "122")
+			(code "106")
 			(name "USB_VBUS_5V")
 			(class "Default")
 			(node
@@ -17498,7 +14788,7 @@
 			)
 		)
 		(net
-			(code "123")
+			(code "107")
 			(name "VBATT")
 			(class "Default")
 			(node
@@ -17527,7 +14817,7 @@
 			)
 		)
 		(net
-			(code "124")
+			(code "108")
 			(name "VBATT_CELL")
 			(class "Default")
 			(node
@@ -17544,127 +14834,7 @@
 			)
 		)
 		(net
-			(code "125")
-			(name "VGH_18V")
-			(class "LCD_BIAS_HV,Default")
-			(node
-				(ref "J1")
-				(pin "41")
-				(pinfunction "VGH_18V_41")
-				(pintype "power_in")
-			)
-			(node
-				(ref "U10")
-				(pin "18")
-				(pinfunction "VGH_18")
-				(pintype "power_out")
-			)
-		)
-		(net
-			(code "126")
-			(name "VGH_CP1")
-			(class "LCD_BIAS_HV,Default")
-			(node
-				(ref "C44")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D7")
-				(pin "3")
-				(pinfunction "COM_3")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "127")
-			(name "VGH_CP2")
-			(class "LCD_BIAS_HV,Default")
-			(node
-				(ref "C56")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D7")
-				(pin "2")
-				(pinfunction "K2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D8")
-				(pin "1")
-				(pinfunction "A1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "128")
-			(name "VGH_CP3")
-			(class "LCD_BIAS_HV,Default")
-			(node
-				(ref "C45")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D8")
-				(pin "3")
-				(pinfunction "COM_3")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "129")
-			(name "VGL_CP")
-			(class "LCD_BIAS_HV,Default")
-			(node
-				(ref "C46")
-				(pin "2")
-				(pinfunction "2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "D9")
-				(pin "3")
-				(pinfunction "COM_3")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "130")
-			(name "VGL_N6V")
-			(class "LCD_BIAS_HV,Default")
-			(node
-				(ref "C42")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "D9")
-				(pin "1")
-				(pinfunction "A1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "J1")
-				(pin "42")
-				(pinfunction "VGL_N6V_42")
-				(pintype "power_in")
-			)
-			(node
-				(ref "R44")
-				(pin "1")
-				(pinfunction "1_1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "131")
+			(code "109")
 			(name "VREF_5V_DIV_ADC")
 			(class "Default")
 			(node
@@ -17681,7 +14851,7 @@
 			)
 		)
 		(net
-			(code "132")
+			(code "110")
 			(name "WDT_HEARTBEAT_OUT")
 			(class "Default")
 			(node
@@ -17698,62 +14868,62 @@
 			)
 		)
 		(net
-			(code "133")
-			(name "unconnected-(D4-IO1_B-Pad6)")
-			(class "Default")
-			(node
-				(ref "D4")
-				(pin "6")
-				(pinfunction "IO1_B_6")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "134")
-			(name "unconnected-(D4-IO2_B-Pad4)")
-			(class "Default")
-			(node
-				(ref "D4")
-				(pin "4")
-				(pinfunction "IO2_B_4")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "135")
-			(name "unconnected-(J1-NC45-Pad45)")
+			(code "111")
+			(name "unconnected-(J1-NC35-Pad35)")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "45")
-				(pinfunction "NC45_45")
+				(pin "35")
+				(pinfunction "NC35_35")
 				(pintype "passive+no_connect")
 			)
 		)
 		(net
-			(code "136")
-			(name "unconnected-(J1-NC49-Pad49)")
+			(code "112")
+			(name "unconnected-(J1-NC37_XP-Pad37)")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "49")
-				(pinfunction "NC49_49")
+				(pin "37")
+				(pinfunction "NC37_XP_37")
 				(pintype "passive+no_connect")
 			)
 		)
 		(net
-			(code "137")
-			(name "unconnected-(J1-NC50-Pad50)")
+			(code "113")
+			(name "unconnected-(J1-NC38_YM-Pad38)")
 			(class "Default")
 			(node
 				(ref "J1")
-				(pin "50")
-				(pinfunction "NC50_50")
+				(pin "38")
+				(pinfunction "NC38_YM_38")
 				(pintype "passive+no_connect")
 			)
 		)
 		(net
-			(code "138")
+			(code "114")
+			(name "unconnected-(J1-NC39_XM-Pad39)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "39")
+				(pinfunction "NC39_XM_39")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "115")
+			(name "unconnected-(J1-NC40_YP-Pad40)")
+			(class "Default")
+			(node
+				(ref "J1")
+				(pin "40")
+				(pinfunction "NC40_YP_40")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "116")
 			(name "unconnected-(J3-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -17764,7 +14934,7 @@
 			)
 		)
 		(net
-			(code "139")
+			(code "117")
 			(name "unconnected-(J3-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -17775,7 +14945,7 @@
 			)
 		)
 		(net
-			(code "140")
+			(code "118")
 			(name "unconnected-(J4-KEY_NC-Pad7)")
 			(class "Default")
 			(node
@@ -17786,7 +14956,7 @@
 			)
 		)
 		(net
-			(code "141")
+			(code "119")
 			(name "unconnected-(J4-NC-Pad8)")
 			(class "Default")
 			(node
@@ -17797,7 +14967,7 @@
 			)
 		)
 		(net
-			(code "142")
+			(code "120")
 			(name "unconnected-(J5-SHIELD_DRAIN-Pad34)")
 			(class "Default")
 			(node
@@ -17808,7 +14978,7 @@
 			)
 		)
 		(net
-			(code "143")
+			(code "121")
 			(name "unconnected-(J5-SPARE_1-Pad32)")
 			(class "Default")
 			(node
@@ -17819,7 +14989,7 @@
 			)
 		)
 		(net
-			(code "144")
+			(code "122")
 			(name "unconnected-(J5-SPARE_2-Pad33)")
 			(class "Default")
 			(node
@@ -17830,7 +15000,7 @@
 			)
 		)
 		(net
-			(code "145")
+			(code "123")
 			(name "unconnected-(U1A-MIPI_CL_N-PadU2)")
 			(class "Default")
 			(node
@@ -17841,7 +15011,7 @@
 			)
 		)
 		(net
-			(code "146")
+			(code "124")
 			(name "unconnected-(U1A-MIPI_CL_P-PadT2)")
 			(class "Default")
 			(node
@@ -17852,7 +15022,7 @@
 			)
 		)
 		(net
-			(code "147")
+			(code "125")
 			(name "unconnected-(U1A-MIPI_DL0_N-PadU1)")
 			(class "Default")
 			(node
@@ -17863,7 +15033,7 @@
 			)
 		)
 		(net
-			(code "148")
+			(code "126")
 			(name "unconnected-(U1A-MIPI_DL0_P-PadT1)")
 			(class "Default")
 			(node
@@ -17874,7 +15044,7 @@
 			)
 		)
 		(net
-			(code "149")
+			(code "127")
 			(name "unconnected-(U1A-MIPI_DL1_N-PadU3)")
 			(class "Default")
 			(node
@@ -17885,7 +15055,7 @@
 			)
 		)
 		(net
-			(code "150")
+			(code "128")
 			(name "unconnected-(U1A-MIPI_DL1_P-PadT3)")
 			(class "Default")
 			(node
@@ -17896,7 +15066,7 @@
 			)
 		)
 		(net
-			(code "151")
+			(code "129")
 			(name "unconnected-(U1A-USBHS_DM-PadH17)")
 			(class "Default")
 			(node
@@ -17907,7 +15077,7 @@
 			)
 		)
 		(net
-			(code "152")
+			(code "130")
 			(name "unconnected-(U1A-USBHS_DP-PadH16)")
 			(class "Default")
 			(node
@@ -17918,7 +15088,7 @@
 			)
 		)
 		(net
-			(code "153")
+			(code "131")
 			(name "unconnected-(U2-IO0-Pad8)")
 			(class "Default")
 			(node
@@ -17929,7 +15099,7 @@
 			)
 		)
 		(net
-			(code "154")
+			(code "132")
 			(name "unconnected-(U2-IO1-Pad9)")
 			(class "Default")
 			(node
@@ -17940,7 +15110,7 @@
 			)
 		)
 		(net
-			(code "155")
+			(code "133")
 			(name "unconnected-(U2-IO4-Pad4)")
 			(class "Default")
 			(node
@@ -17951,7 +15121,7 @@
 			)
 		)
 		(net
-			(code "156")
+			(code "134")
 			(name "unconnected-(U2-IO5-Pad5)")
 			(class "Default")
 			(node
@@ -17962,7 +15132,7 @@
 			)
 		)
 		(net
-			(code "157")
+			(code "135")
 			(name "unconnected-(U2-IO12-Pad13)")
 			(class "Default")
 			(node
@@ -17973,7 +15143,7 @@
 			)
 		)
 		(net
-			(code "158")
+			(code "136")
 			(name "unconnected-(U2-IO13-Pad14)")
 			(class "Default")
 			(node
@@ -17984,7 +15154,7 @@
 			)
 		)
 		(net
-			(code "159")
+			(code "137")
 			(name "unconnected-(U2-IO15_STRAP-Pad23)")
 			(class "Default")
 			(node
@@ -17995,7 +15165,7 @@
 			)
 		)
 		(net
-			(code "160")
+			(code "138")
 			(name "unconnected-(U2-IO18-Pad16)")
 			(class "Default")
 			(node
@@ -18006,7 +15176,7 @@
 			)
 		)
 		(net
-			(code "161")
+			(code "139")
 			(name "unconnected-(U2-IO19-Pad17)")
 			(class "Default")
 			(node
@@ -18017,7 +15187,7 @@
 			)
 		)
 		(net
-			(code "162")
+			(code "140")
 			(name "unconnected-(U2-IO20-Pad18)")
 			(class "Default")
 			(node
@@ -18028,7 +15198,7 @@
 			)
 		)
 		(net
-			(code "163")
+			(code "141")
 			(name "unconnected-(U2-IO21-Pad19)")
 			(class "Default")
 			(node
@@ -18039,7 +15209,7 @@
 			)
 		)
 		(net
-			(code "164")
+			(code "142")
 			(name "unconnected-(U2-IO22-Pad20)")
 			(class "Default")
 			(node
@@ -18050,7 +15220,7 @@
 			)
 		)
 		(net
-			(code "165")
+			(code "143")
 			(name "unconnected-(U2-IO23-Pad21)")
 			(class "Default")
 			(node
@@ -18061,7 +15231,7 @@
 			)
 		)
 		(net
-			(code "166")
+			(code "144")
 			(name "unconnected-(U2-NC-Pad22)")
 			(class "Default")
 			(node
@@ -18072,18 +15242,7 @@
 			)
 		)
 		(net
-			(code "167")
-			(name "unconnected-(U10-GD-Pad2)")
-			(class "Default")
-			(node
-				(ref "U10")
-				(pin "2")
-				(pinfunction "GD_2")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "168")
+			(code "145")
 			(name "unconnected-(U12-NC-Pad4)")
 			(class "Default")
 			(node

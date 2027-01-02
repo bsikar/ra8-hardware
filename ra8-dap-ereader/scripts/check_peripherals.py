@@ -54,7 +54,6 @@ SHEETS = [
     "display_epd.kicad_sch",
     "display_touch_frontlight.kicad_sch",
     "radio_esp32.kicad_sch",
-    "camera.kicad_sch",
     "user_controls.kicad_sch",
     "orientation_sensor.kicad_sch",
 ]
@@ -441,14 +440,7 @@ def verify_netlist_contracts(
     if {pnet("R389", "1"), pnet("R389", "2")} != {"+3V3_MCU", "EPD_INT_N"}:
         errors.append("R389 100k pull-up on EPD_INT_N to +3V3_MCU missing")
 
-    # 7. camera RC delay on U318.IN0 and CAM_3V3 supply isolation
-    if pnet("U318", "5") != "CAM_3V3":
-        errors.append(f"camera U318 VCC must be CAM_3V3 (anti-backpower), got {pnet('U318','5')}")
-    r374_nets = {pnet("R374", "1"), pnet("R374", "2")}
-    if r374_nets != {"CAM_PWR_EN", pnet("U318", "3")} or pnet("U318", "3") == "CAM_PWR_EN":
-        errors.append(f"camera MIN: R374 must delay CAM_PWR_EN into U318:3 ({pnet('U318','3')}), got {r374_nets}")
-    if {pnet("C367", "1"), pnet("C367", "2")} != {pnet("U318", "3"), "GND"}:
-        errors.append("camera MIN: C367 must decouple U318:3 RC delay node to GND")
+    # 7. (camera.kicad_sch removed per Rev 1.0 no-camera scope update)
 
     # 8. user_controls: POWER_SW_PB_N has no +3V3_AON pull-up in user_controls
     if ("R359", "1") in pin_to_net or ("R359", "2") in pin_to_net:
@@ -697,8 +689,8 @@ def main() -> int:
         if len(sheets) > 1:
             errors.append(f"Duplicate RefDes {ref} across sheets: {sorted(sheets)}")
     flg_refs = {ref for ref in all_refs if ref.startswith("#FLG")}
-    if flg_refs != {"#FLG3000", "#FLG3100", "#FLG3300"}:
-        errors.append(f"Integrated PWR_FLAG discipline violated: expected {{#FLG3000, #FLG3100, #FLG3300}}, got {sorted(flg_refs)}")
+    if flg_refs != {"#FLG3000", "#FLG3100"}:
+        errors.append(f"Integrated PWR_FLAG discipline violated: expected {{#FLG3000, #FLG3100}}, got {sorted(flg_refs)}")
 
     # Forbidden legacy Rev 0 parts & invalid inductor MPN check
     for name, txt in sheet_texts.items():
@@ -769,30 +761,17 @@ def main() -> int:
     if "Keepout" not in rad_txt:
         errors.append("radio_esp32.kicad_sch missing PCB antenna keepout note")
 
-    # 4. camera
-    cam_txt = sheet_texts["camera.kicad_sch"]
-    cam_syms = {s["ref"]: s for s in sheet_syms["camera.kicad_sch"]}
-    cam_mpns = {s["mpn"] for s in cam_syms.values()}
-    for req in ("1-1734248-5", "TPS7A2033PDBVR", "SN74LVC1G97DBVR", "TPS61052DRCT", "SRN4018-2R2M", "XQEAWT-00-0000-00000HDE5"):
-        if req not in cam_mpns:
-            errors.append(f"camera.kicad_sch missing required MPN {req!r}")
-    if cam_syms.get("L304", {}).get("mpn") != "SRN4018-2R2M":
-        errors.append(f"camera L304 MPN must be SRN4018-2R2M, got {cam_syms.get('L304', {}).get('mpn')}")
-    if "0x33" not in cam_txt or "0x1A" not in cam_txt or "0x0C" not in cam_txt or "IMX708" not in cam_txt or "300 mA" not in cam_txt:
-        errors.append("camera.kicad_sch missing 0x33 / IMX708 0x1A / VCM 0x0C / <= 300 mA flash cap note")
-    if not all(n in cam_txt for n in ("FLASH_SYNC", "ENVM", "100k")):
-        errors.append("camera.kicad_sch missing TPS61052 FLASH_SYNC / ENVM 100k pull-downs")
-    verify_j304_pcam5c(cam_txt, spec_mods, custom_syms.get("1-1734248-5", ""), errors)
+    # 4. (camera.kicad_sch removed per Rev 1.0 no-camera scope update)
 
     # 5. user_controls
     uc_syms = sheet_syms["user_controls.kicad_sch"]
-    if len([s for s in uc_syms if s["lib_id"] == "Switch:SW_Push" and s["mpn"] == "EVQP7A01P" and s["fp"] == "Button_Switch_SMD:SW_SPST_EVQP7A"]) != 6:
-        errors.append("user_controls.kicad_sch must have 6 side-actuated EVQP7A01P tactile switches")
-    if len([s for s in uc_syms if s["mpn"] == "ESD441DPYR"]) != 6:
-        errors.append("user_controls.kicad_sch must have 6 ESD441DPYR TVS diodes")
+    if len([s for s in uc_syms if s["lib_id"] == "Switch:SW_Push" and s["mpn"] == "EVQP7A01P" and s["fp"] == "Button_Switch_SMD:SW_SPST_EVQP7A"]) != 5:
+        errors.append("user_controls.kicad_sch must have 5 side-actuated EVQP7A01P tactile switches (SW305 removed)")
+    if len([s for s in uc_syms if s["mpn"] == "ESD441DPYR"]) != 5:
+        errors.append("user_controls.kicad_sch must have 5 ESD441DPYR TVS diodes (D313 removed with SW305)")
     if any(s["ref"] == "R359" for s in uc_syms):
         errors.append("user_controls.kicad_sch must NOT contain R359 (+3V3_AON pull-up on POWER_SW_PB_N)")
-    for sig in ("PAGE_PREV_N", "PAGE_NEXT_N", "VOL_DOWN_N", "VOL_UP_N", "POWER_SW_PB_N", "CAM_SHUTTER_N"):
+    for sig in ("PAGE_PREV_N", "PAGE_NEXT_N", "VOL_DOWN_N", "VOL_UP_N", "POWER_SW_PB_N"):
         if sig not in parse_global_labels(sheet_texts["user_controls.kicad_sch"]):
             errors.append(f"user_controls.kicad_sch missing global signal {sig!r}")
 
@@ -811,7 +790,7 @@ def main() -> int:
         errors.append("orientation_sensor #PWR3504 (+3V3_MCU) too close to #PWR3505 (GND)")
 
     # Verify global pinmux signal coverage for Peripheral subsystems from ra8p1_pinmux.json
-    p3_subsystems = {"epd", "touch", "frontlight", "radio_esp32", "camera", "buttons_sensors", "i2c_pwr", "i2c_sens"}
+    p3_subsystems = {"epd", "touch", "frontlight", "radio_esp32", "buttons_sensors", "i2c_pwr", "i2c_sens"}
     p3_expected_signals = {
         item["signal"]
         for item in spec_pinmux.get("pinmux", [])

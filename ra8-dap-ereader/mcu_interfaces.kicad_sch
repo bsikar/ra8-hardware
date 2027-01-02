@@ -15440,66 +15440,12 @@
 			)
 		)
 	)
-	(global_label "CAM_CLK_N"
-		(shape input)
-		(at 105.41 198.12 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify left)
-		)
-		(uuid "b830f188-dc09-483d-a1b8-88acdc752f07")
-	)
-	(global_label "CAM_CLK_P"
-		(shape input)
-		(at 105.41 200.66 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify left)
-		)
-		(uuid "450fef0e-33f8-403f-8adf-8cbf298d5980")
-	)
-	(global_label "CAM_D0_N"
-		(shape input)
-		(at 105.41 203.2 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify left)
-		)
-		(uuid "93776152-ec24-4e1a-858d-6b327bb405a9")
-	)
-	(global_label "CAM_D0_P"
-		(shape input)
-		(at 105.41 205.74 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify left)
-		)
-		(uuid "51b117cc-64ad-42aa-b163-bcbd25084acb")
-	)
-	(global_label "CAM_D1_N"
-		(shape input)
-		(at 105.41 208.28 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify left)
-		)
-		(uuid "5a2d649d-300c-44a7-b211-f493bbdc71d1")
-	)
-	(global_label "CAM_D1_P"
-		(shape input)
-		(at 105.41 210.82 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify left)
-		)
-		(uuid "d490a4ce-a697-4242-b3ed-41429c585eb8")
-	)
+	(no_connect (at 105.41 198.12) (uuid "2ba22e63-31f5-5a21-92c3-4b9def745f41"))
+	(no_connect (at 105.41 200.66) (uuid "8c51c0a1-67cc-5e8c-af9a-ae8811a39e00"))
+	(no_connect (at 105.41 203.2) (uuid "7a211411-d529-5dc5-91f0-1dee8d0b0445"))
+	(no_connect (at 105.41 205.74) (uuid "844d51fa-a340-5edb-8056-d35e975af6da"))
+	(no_connect (at 105.41 208.28) (uuid "84a8c802-df92-594e-8461-61ac8b216411"))
+	(no_connect (at 105.41 210.82) (uuid "b0973717-ee86-5630-861e-b42b398208da"))
 	(wire
 		(pts
 			(xy 167.64 81.28)
@@ -16089,16 +16035,7 @@
 		(stroke (width 0) (type default))
 		(uuid "b27154b3-b69d-4fde-b1d7-99ce65c288c1")
 	)
-	(global_label "FLASH_STROBE"
-		(shape output)
-		(at 228.6 50.8 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "a8c36deb-db5f-44b8-b69e-45e28089da68")
-	)
+	(no_connect (at 228.6 50.8) (uuid "eeba0bde-27e7-5da8-8f56-67e98a14eb74"))
 	(wire
 		(pts
 			(xy 264.16 50.8)
@@ -16587,16 +16524,7 @@
 		(stroke (width 0) (type default))
 		(uuid "7ba679cd-0067-4c5e-8733-5d4ac68faa3d")
 	)
-	(global_label "CAM_SCL"
-		(shape bidirectional)
-		(at 365.76 78.74 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify left)
-		)
-		(uuid "2791bae1-be7f-498e-8c58-4f989f35c6d5")
-	)
+	(no_connect (at 365.76 78.74) (uuid "09d838f1-33ad-5511-a39d-f79c91aaa612"))
 	(wire
 		(pts
 			(xy 330.2 81.28)
@@ -16697,16 +16625,7 @@
 		(stroke (width 0) (type default))
 		(uuid "f3e7f496-da87-40f9-94ff-902ea4fdeea5")
 	)
-	(global_label "CAM_PWR_EN"
-		(shape output)
-		(at 325.12 86.36 180)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify right)
-		)
-		(uuid "11c44de7-58c4-4189-93d7-fd20d35f02bc")
-	)
+	(no_connect (at 325.12 86.36) (uuid "86735ebe-d6c3-5ae9-9b4c-45d6df38435b"))
 	(wire
 		(pts
 			(xy 330.2 71.12)
@@ -16787,16 +16706,7 @@
 		(stroke (width 0) (type default))
 		(uuid "be943a7c-f3dd-4b44-8cc0-2e6f50fb395a")
 	)
-	(global_label "CAM_SDA"
-		(shape bidirectional)
-		(at 365.76 76.2 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify left)
-		)
-		(uuid "eb265b9e-954f-4636-b368-c1b489952b76")
-	)
+	(no_connect (at 365.76 76.2) (uuid "4ca38301-e593-5b48-8f9a-f8b50ca91d51"))
 	(wire
 		(pts
 			(xy 40.64 144.78)
@@ -18593,6 +18503,14 @@
 		(pin "2"
 			(uuid "b86ed74d-6cc3-4540-a172-bb9849454611")
 		)
+		(instances
+			(project "ra8-dap-ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/d7bc3faf-d3e9-4239-859b-3950f24bf571"
+					(reference "R96")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -18641,6 +18559,14 @@
 		)
 		(pin "1"
 			(uuid "9fafa4ca-d242-4c8a-afdf-44949e43bbd5")
+		)
+		(instances
+			(project "ra8-dap-ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/d7bc3faf-d3e9-4239-859b-3950f24bf571"
+					(reference "#PWR0906")
+					(unit 1)
+				)
+			)
 		)
 	)
 	(label "MCU_NMI"
@@ -18727,6 +18653,14 @@
 		(pin "2"
 			(uuid "64f0d0f7-6006-45b0-84d8-38f265ab596e")
 		)
+		(instances
+			(project "ra8-dap-ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/d7bc3faf-d3e9-4239-859b-3950f24bf571"
+					(reference "R97")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "power:+3V3")
@@ -18776,6 +18710,14 @@
 		(pin "1"
 			(uuid "4fd2d572-4572-4b07-a88b-8b2bb719c12c")
 		)
+		(instances
+			(project "ra8-dap-ereader_rev1"
+				(path "/0586cc51-9c57-495b-a0c9-c29ba0d48166/d7bc3faf-d3e9-4239-859b-3950f24bf571"
+					(reference "#PWR0907")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(global_label "USBHS_OVRCURA"
 		(shape input)
@@ -18801,16 +18743,7 @@
 		(stroke (width 0) (type default))
 		(uuid "beb4248f-f3de-433c-972f-6bf0e647007b")
 	)
-	(global_label "CAM_SHUTTER_N"
-		(shape bidirectional)
-		(at 172.72 139.7 0)
-		(fields_autoplaced yes)
-		(effects
-			(font (size 1.016 1.016))
-			(justify left)
-		)
-		(uuid "ec58fc74-39a1-4e03-a9de-06c2f7c44726")
-	)
+	(no_connect (at 172.72 139.7) (uuid "028cc0c6-0dd4-5d7c-98a1-603a9336e8ac"))
 	
 	
 

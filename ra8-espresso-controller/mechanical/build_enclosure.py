@@ -3,23 +3,31 @@
 Target machine: Gaggia Classic E24 (SIN035R) — zero drilling into stainless steel.
 
 Assemblies generated:
-  1. Assembly 1 — 2-Piece Bolted Clamshell ER-TFT070-6 Display Head & Flat-Printing E24 Mount
-     - display_front_bezel.step/.stl : Front bezel & un-erased ER-TFT070-6 stepped retention pocket
-       (155.0 x 87.0 mm viewing window), 6x? 4x corner M2.5 heat-set insert bosses, lip seal groove.
-     - display_rear_cover.step/.stl  : Bolted rear electronics shell (total clamshell depth 38.0 mm),
-       UI carrier PCB M2.5 standoffs, rear RF window + rabbet (3.1 mm screw rib), 4x M3 arm bosses
-       (Y_local = +14 / +32 mm, coaxial with twin arms), stepped USB-C DFU shroud (left), raised
-       EC11 rotary encoder bore (right, Y_local = +22 mm / Z_w = +25 mm), downward drip-baffle
-       bottom vents + upper exhaust louvers, and left-side harness exit aligned to cable trough.
+  1. Assembly 1 — 2-Piece Bolted Clamshell 5.0" CFAF800480E3-050SN Display Head & Flat-Print E24 Mount
+     - display_front_bezel.step/.stl : Sleek symmetric 148.0 x 92.0 x 12.0 mm front bezel for 5.0"
+       non-touch 1,000-nit IPS (Crystalfontz CFAF800480E3-050SN / NHD-5.0-800480AF-ASXP, 120.7 x 75.8 x 2.95 mm),
+       opaque 108.4 x 65.2 mm viewing window aligned to Active Area (+2.24 mm up, light-shielding bottom
+       7.74 mm COG IC), stepped 116.0 x 70.6 x 2.4 mm recessed protective clear polycarbonate/acrylic
+       lens rabbet with built-in 0.4 mm anti-Newton-ring air-gap ledge, un-erased 121.4 x 76.5 mm LCD
+       pocket with bottom FPC bend-relief slot (>= 3.5 mm straight relief), 4x corner M2.5 heat-set
+       insert bosses, and moisture-shedding lap-joint groove.
+     - display_rear_cover.step/.stl  : Bolted 148.0 x 92.0 x 22.0 mm rear electronics shell (34.0 mm
+       total clamshell depth), 105 x 70 mm UI PCB M2.5 standoffs, rear RF window + rabbet (3.1 mm screw
+       rib behind ESP32-C6 antenna), 4x M3 arm bosses (X = +/-57.5 mm, Y_local = +23.5 / +36.5 mm,
+       coaxial with twin arms), stepped USB-C DFU shroud aligned to J3 (left, Y_local = -21.5 mm),
+       ergonomic right-side barista control cluster (raised EC11 rotary encoder bore at Y=+13 mm +
+       5.5 mm guided tactile plunger bores for Action Y=-7 mm & Back Y=-21 mm aligned to PCB-mounted
+       C&K PTS645VM58-2 LFS right-angle switches at Z=-20.75 mm), downward drip-baffle bottom vents +
+       upper exhaust louvers, and rear-left 34P Milli-Grid exit.
      - rear_rf_cap.step/.stl         : Mandatory removable RF-transparent ASA/PETG rear cap
        directly behind the ESP32-C6 antenna keepout zone (preserved even with a v2 CNC Al bezel).
      - funnel_mount.step/.stl        : Flat-printing zero-drill E24 top plate (Z=0 flat bottom),
        preserved water-fill slot (118 x 18 mm, 19 mm rear margin), lateral split-lid cable trough
-       bypassing water-fill slot (X = -95..-75 mm, fits 34P Molex Milli-Grid plug), twin gusseted
-       arms at X = +/-68 mm trimmed mathematically flush to display rear cover.
+       bypassing water-fill slot (X = -98..-76 mm, fits 34P Molex Milli-Grid plug), twin gusseted
+       arms at X = +/-58 mm trimmed mathematically flush to display rear cover.
      - funnel_collar.step/.stl       : Flat-printing bolt-on drop-in water-fill locating collar
        and un-notched front stainless lip hook (mates flush under funnel_mount at Z = 0).
-     - trough_lid.step/.stl          : Flat-printing snap/bolted cover for the lateral cable trough.
+     - trough_lid.step/.stl          : Flat-printing removable cover for the lateral cable trough.
      - assembly1_display_head.step/.stl : Complete 6-part mated Assembly 1.
   2. Assembly 2 — External Cradle for Hammond 1591DBK (UL 94 V-0 FRABS)
      - assembly2_hv_bracket.step/.stl : Zero-drill lower-rear E24 cradle sized for Hammond 1591DBK
@@ -76,13 +84,34 @@ E24_FUNNEL_SLOT_Y = 48.0            # Center distance behind front top stainless
 E24_WATER_OPEN_W = 118.0            # Preserved water-fill pour opening width (X = -59..+59)
 E24_WATER_OPEN_D = 18.0             # Preserved water-fill pour opening depth (Y = 39..57)
 
-# --- ER-TFT070-6 7.0" Display Panel Envelope ---
-TFT_PANEL_W = 164.9                 # Outer glass/module width
-TFT_PANEL_H = 100.0                 # Outer glass/module height
-TFT_PANEL_THICK = 5.5               # Panel body + capacitive touch thickness
-TFT_VIEW_W = 155.0                  # Active viewing opening width (+0.46 mm margin over 154.08)
-TFT_VIEW_H = 87.0                   # Active viewing opening height (+0.54 mm margin over 85.92)
+# --- Crystalfontz CFAF800480E3-050SN 5.0" Non-Touch 1,000-nit IPS Envelope ---
+# Verified Rev 1.1 datasheet (2026-04-13, p.4-5); 100% drop-in with NHD-5.0-800480AF-ASXP.
+TFT_PANEL_W = 120.7                 # Outer LCM width (+/- 0.20 mm)
+TFT_PANEL_H = 75.8                  # Outer LCM height (+/- 0.20 mm)
+TFT_PANEL_THICK = 2.95              # LCM body thickness (+/- 0.15 mm)
+TFT_VIEW_W = 108.4                  # Opaque bezel aperture width (+0.20 mm/side over 108.0 AA)
+TFT_VIEW_H = 65.2                   # Opaque bezel aperture height (+0.20 mm/side over 64.8 AA; masks 7.74 mm COG!)
+TFT_AA_OFFSET_Y = 2.24              # Active Area center is +2.24 mm UP from LCM geometric center
 TFT_FIT_CLEARANCE = 0.35            # Per-side FDM print clearance for ASA/PETG
+
+# Symmetric LCM placement in 148.0 x 92.0 mm bezel (equal left/right framing!)
+TFT_LCD_CENTER_X = 0.0
+TFT_LCD_CENTER_Y = 0.5
+TFT_VIEW_CENTER_X = TFT_LCD_CENTER_X
+TFT_VIEW_CENTER_Y = TFT_LCD_CENTER_Y + TFT_AA_OFFSET_Y  # +2.74 mm
+
+# Recessed protective clear polycarbonate/acrylic lens rabbet (seals soft polarizer vs spray/steam!)
+# Holds 115.4 x 70.0 x 2.0 mm optical PC/acrylic lens + 0.4 mm perimeter gasket with 0.4 mm air-gap ledge
+LENS_RABBET_W = 116.0
+LENS_RABBET_H = 70.6
+LENS_RABBET_DEPTH = 2.4             # Z_local = -2.0 .. -4.4 mm (LCD rests on ledge at Z = -4.4 mm!)
+LENS_RABBET_CENTER_Y = TFT_VIEW_CENTER_Y - 0.9  # +1.84 mm (1.61 mm top / 4.29 mm bottom LCD ledge!)
+
+# Bottom FPC tail exit relief notch (datasheet: neck X = 26.92..73.81 mm from LCM left -> 46.89 mm wide)
+# Provides >= 3.5 mm straight relief below LCM bottom edge (>= 2.0 mm + R>=1.5 mm per datasheet §7.6!)
+FPC_RELIEF_X_CENTER = TFT_LCD_CENTER_X - TFT_PANEL_W / 2.0 + (26.92 + 73.81) / 2.0  # -9.985 mm
+FPC_RELIEF_W = 51.0                 # +2.0 mm margin per side over 46.89 mm FPC neck
+FPC_RELIEF_DROP = 3.5               # Extends 3.5 mm below LCM pocket bottom (1.65 mm rib to lap groove)
 
 # --- Carrier PCB Envelope (RA8D2 Zero-SDRAM + ESP32-C6) ---
 UI_PCB_W = 105.0
@@ -94,74 +123,85 @@ UI_PCB_OFFSET_X = 0.0
 UI_PCB_OFFSET_Y = 0.0
 M25_INSERT_BOSS_OD = 7.0            # Boss OD for M2.5x4.0 brass heat-set insert
 M25_INSERT_BORE_ID = 3.8            # Pilot bore ID for M2.5 heat-set insert
-UI_STANDOFF_H = 6.0                 # Standoff height off inner rear bulkhead
+UI_STANDOFF_H = 5.0                 # Standoff height off inner rear bulkhead (fits M2.5x4.0 insert)
 
-# --- 2-Piece Clamshell Display Housing & Ergonomic Tilt ---
+# --- 2-Piece Clamshell Display Housing & Ergonomic Tilt (5.0" Compact Envelope) ---
 HOUSING_WALL = 3.0                  # >= 2.5 mm everywhere for ASA/PETG FDM strength
 HOUSING_BULKHEAD = 3.5              # Rear cover bulkhead thickness
-HOUSING_BEZEL_THICK = 2.6           # Front retaining lip thickness
-HOUSING_OUTER_W = 188.0             # Extra side flange for corner M2.5 clamshell bosses & clear of LCD pocket
-HOUSING_OUTER_H = 111.7             # Preserves exact 443.64 mm total height (< 457.2 mm US cabinet!)
-HOUSING_SPLIT_Z = -14.0             # Split plane: front bezel Z=-14..0, rear cover Z=-38..-14
-HOUSING_DEPTH = 38.0                # Total front-to-back clamshell depth (expanded from 28 mm)
+HOUSING_BEZEL_THICK = 2.0           # Front opaque retaining lip thickness (Z = 0.0 .. -2.0 mm)
+HOUSING_OUTER_W = 148.0             # Sleek symmetric 5.0" width (shrunk from 188.0 mm!)
+HOUSING_OUTER_H = 92.0              # Sleek 5.0" height (shrunk from 111.7 mm -> +30.52 mm cabinet margin!)
+HOUSING_SPLIT_Z = -12.0             # Split plane: front bezel Z=-12..0, rear cover Z=-34..-12
+HOUSING_DEPTH = 34.0                # Total front-to-back clamshell depth (+16.5 mm above UI PCB)
 HOUSING_CORNER_R = 6.0
 LAP_LIP_W = 1.2                     # Stepped moisture-shedding lap joint at split plane
 LAP_LIP_H = 2.0
 
-# Clamshell corner fastener positions (clear of LCD pocket X=+-82.8, USB-C Y=-14, EC11 Y=+22)
+# Ergonomic right-side barista control cluster (EC11 + C&K PTS645VM58-2 LFS Action & Back switches!)
+# PCB top plane Z = -34.0 + 3.5 + 5.0 + 1.6 = -23.9 mm; PTS645 actuator centerline (+3.15 mm) = -20.75 mm!
+EC11_SIDE_Y = 13.0                  # Raised upper-right rotary push-encoder bore (clear of M3 arm boss Y=+23.5!)
+EC11_SIDE_Z = -19.0                 # Centered cleanly inside rear cover right wall
+EC11_BORE_DIA = 7.2                 # Standard M7 EC11 bushing clearance
+BTN_SIDE_Z = -20.75                 # Coaxial with C&K PTS645VM58-2 LFS actuator (3.15 mm above UI PCB!)
+BTN_ACTION_SIDE_Y = -7.0            # Dedicated Action button (20 mm below EC11 -> clears Ø16 mm knob!)
+BTN_BACK_SIDE_Y = -21.0             # Dedicated Back button (14 mm below Action -> crisp thumb cadence!)
+BTN_PLUNGER_BORE_DIA = 6.2          # Crisp guided bore for Ø5.8 mm tactile button plungers (5.5 mm guide!)
+BTN_GUIDE_RIB_THICK = 2.5           # Vertical inner wall thickening (Z=-30.5..-15.0 -> 0.0% overhang!)
+
+# Clamshell corner fastener positions (symmetric, clear of LCD pocket, M3 arms, USB-C & right controls)
 CLAMSHELL_BOLT_PTS = [
-    (-88.5, -42.0),
-    (-88.5, 42.0),
-    (88.5, -42.0),
-    (88.5, 42.0),
+    (-66.8, -35.0),
+    (-66.8, 35.0),
+    (66.8, -35.0),
+    (66.8, 35.0),
 ]
 
 # Display placement in E24 machine frame (Z=0 at E24 top deck, -Y = front/barista)
-# DISPLAY_ORIGIN_Y = -34.0 keeps rear face plane at Y_w = Z_w - 5.26 mm so the 38 mm clamshell
-# clears E24 stainless front face by +5.26 mm at Z=0 while preserving max.Z = 63.64 mm!
+# Rear face plane at Y_w = Z_w - 5.42 mm: clears E24 front face by +5.42 mm & collar hook by +1.62 mm
+# while keeping peak Z = +46.68 mm -> total height 426.68 mm (+30.52 mm under 457.2 mm US cabinets!)
 DISPLAY_TILT_DEG = 45.0
-DISPLAY_ORIGIN_Y = -34.0
-DISPLAY_ORIGIN_Z = 25.0
+DISPLAY_ORIGIN_Y = -38.5
+DISPLAY_ORIGIN_Z = 15.0
 
 # --- Mandatory Removable Rear RF Cap (ESP32-C6 Antenna Keepout) ---
-RF_CAP_CENTER_X = 26.0              # Upper-right quadrant behind ESP32-C6 antenna
-RF_CAP_CENTER_Y = 26.5              # Clears funnel_mount top plate (Z=4.5) by +1.6 mm!
-RF_APERTURE_W = 38.0
-RF_APERTURE_H = 22.0
+RF_CAP_CENTER_X = 20.0              # Upper-right quadrant behind U2 ESP32-C6 antenna (X=+20..+39)
+RF_CAP_CENTER_Y = 31.5              # Clears funnel_mount top plate (Y_local=+19.15) cleanly!
+RF_APERTURE_W = 30.0
+RF_APERTURE_H = 16.0
 RF_RABBET_W = 3.0
 RF_RABBET_DEPTH = 1.5
 RF_CAP_THICK = 3.0
-RF_CAP_SCREW_DX = 48.0              # Screws at X=+2 & +50 -> 3.1 mm solid rib to aperture edge (>=2.5 mm!)
+RF_CAP_SCREW_DX = 40.0              # Screws at X=0 & +40 -> 3.1 mm solid rib to aperture edge (>=2.5 mm!)
 
 # --- Assembly 1C: Flat-Printing Funnel-Plate Mount & Lateral Split-Lid Trough ---
 FUNNEL_PLATE_W = 204.0              # X = -102.0 .. +102.0
-FUNNEL_PLATE_Y_MIN = 0.5            # Strictly behind display rear face (Y_w = -0.76 at Z=4.5)
+FUNNEL_PLATE_Y_MIN = 0.5            # Strictly behind display rear face (Y_w = -0.92 at Z=4.5)
 FUNNEL_PLATE_Y_MAX = 76.0           # 19.0 mm solid rear wall behind water-fill slot (Y=57)
 FUNNEL_PLATE_THICK = 4.5
-MOUNT_ARM_X = 68.0                  # Twin gusseted arms strictly outside water-fill slot (X=+-59)
-MOUNT_ARM_W = 14.0                  # Arms occupy X = +-61 .. +-75
+MOUNT_ARM_X = 57.5                  # Twin gusseted arms strictly outside 105 mm UI PCB (±52.5) & inside 148 mm head!
+MOUNT_ARM_W = 12.0                  # Arms occupy X = ±51.5 .. ±63.5 (strictly in front of water-fill slot Y=39..57)
 
 # Coaxial M3 arm bolt holes in display local frame (verified inside arm body!)
-# Y_local=+14 -> Z_w=8.03, Y_w=+2.77 | Y_local=+32 -> Z_w=20.76, Y_w=+15.50
+# Y_local=+23.5 -> Z_w=7.58, Y_w=+2.16 | Y_local=+36.5 -> Z_w=16.77, Y_w=+11.35
 ARM_BOLT_PTS = [
-    (-MOUNT_ARM_X, 14.0),
-    (-MOUNT_ARM_X, 32.0),
-    (MOUNT_ARM_X, 14.0),
-    (MOUNT_ARM_X, 32.0),
+    (-MOUNT_ARM_X, 23.5),
+    (-MOUNT_ARM_X, 36.5),
+    (MOUNT_ARM_X, 23.5),
+    (MOUNT_ARM_X, 36.5),
 ]
 
-# Lateral split-lid cable trough on -X side (strictly clear of water-fill slot X=-59 & arm X=-75)
+# Lateral split-lid cable trough on -X side (strictly clear of water-fill slot X=-59 & 150 mm head X=-75!)
 # Houses shielded 34P Molex Milli-Grid harness (51110-3451 plug: ~6.4 x 7.0 mm end-on!)
-TROUGH_X_CENTER = -86.0             # Inner channel X = -94.0 .. -78.0 (16.0 mm clear width)
+TROUGH_X_CENTER = -87.0             # Inner channel X = -95.0 .. -79.0 (16.0 mm clear width)
 TROUGH_INNER_W = 16.0
 TROUGH_WALL_T = 3.0
-TROUGH_OUTER_W = TROUGH_INNER_W + 2 * TROUGH_WALL_T  # 22.0 mm (X = -97 .. -75)
+TROUGH_OUTER_W = TROUGH_INNER_W + 2 * TROUGH_WALL_T  # 22.0 mm (X = -98 .. -76 -> 1 mm clear of head!)
 TROUGH_INNER_H = 12.0               # Z = 4.5 .. 16.5 (passes 34P plug & braided sleeve cleanly)
-TROUGH_Y_MIN = 0.5
+TROUGH_Y_MIN = 14.0                 # Open entry mouth facing rear-left harness exit
 TROUGH_Y_MAX = 74.0
 TROUGH_LID_THICK = 3.0              # Removable top lid: Z = 16.5 .. 19.5
-HARNESS_EXIT_X = -86.0              # Left-rear exit slot aligned dead-center with lateral trough
-HARNESS_EXIT_Y_LOCAL = 18.0         # Below M2.5 corner boss (+42) and clear of RF cap (+2..+50)
+HARNESS_EXIT_X = -26.0              # Rear-left exit slot behind J5 (between left arm & RF cap)
+HARNESS_EXIT_Y_LOCAL = 30.5         # Above funnel plate (+19.15) & clear of PCB standoffs/RF cap
 
 # --- Assembly 2: External Cradle for Hammond 1591DBK (UL 94 V-0 FRABS) ---
 # Hammond 1591DBK: 150.0 x 80.0 x 50.0 mm ext / 143.61 x 73.61 x 46.10 mm int (UL 94 V-0!)
@@ -212,40 +252,57 @@ def _display_plane() -> Plane:
 
 
 def build_display_clamshell_and_rf_cap() -> tuple[Compound, Compound, Compound]:
-    """Build the 2-piece bolted clamshell ER-TFT070-6 display head + removable rear RF cap.
+    """Build the 2-piece bolted clamshell 5.0" CFAF800480E3-050SN display head + removable rear RF cap.
 
-    Built in local display coordinates (front bezel at Z=0, split at Z=-14.0, rear bulkhead at Z=-38.0)
+    Built in local display coordinates (front bezel at Z=0, split at Z=-12.0, rear bulkhead at Z=-34.0)
     then transformed cleanly onto _display_plane() in E24 machine coordinates.
     """
-    pocket_w = TFT_PANEL_W + 2 * TFT_FIT_CLEARANCE   # 165.6 mm
-    pocket_h = TFT_PANEL_H + 2 * TFT_FIT_CLEARANCE   # 100.7 mm
-    inner_w = HOUSING_OUTER_W - 2 * HOUSING_WALL     # 182.0 mm
-    inner_h = HOUSING_OUTER_H - 2 * HOUSING_WALL     # 105.7 mm
-    front_h = abs(HOUSING_SPLIT_Z)                   # 14.0 mm
-    rear_h = HOUSING_DEPTH - front_h                 # 24.0 mm
-    bulkhead_inner_z = -HOUSING_DEPTH + HOUSING_BULKHEAD  # -34.5 mm
+    pocket_w = TFT_PANEL_W + 2 * TFT_FIT_CLEARANCE   # 121.4 mm
+    pocket_h = TFT_PANEL_H + 2 * TFT_FIT_CLEARANCE   # 76.5 mm
+    inner_w = HOUSING_OUTER_W - 2 * HOUSING_WALL     # 144.0 mm
+    inner_h = HOUSING_OUTER_H - 2 * HOUSING_WALL     # 86.0 mm
+    front_h = abs(HOUSING_SPLIT_Z)                   # 12.0 mm
+    rear_h = HOUSING_DEPTH - front_h                 # 22.0 mm
+    bulkhead_inner_z = -HOUSING_DEPTH + HOUSING_BULKHEAD  # -30.5 mm
+    lens_seat_z = -(HOUSING_BEZEL_THICK + LENS_RABBET_DEPTH)  # -4.4 mm
 
-    # --- Part 1A: Front Bezel (Z_local = -14.0 .. 0.0) ---
-    # Prints front-bezel-down with ~0% overhang and TRUE un-erased LCD retention pocket!
+    # --- Part 1A: Front Bezel (Z_local = -12.0 .. 0.0) ---
+    # Prints front-bezel-down with 0.0% overhang: each stepped cavity opens wider upward (-Z)!
     with BuildPart() as front_bp:
-        # Outer shell
+        # Outer shell (150.0 x 92.0 x 12.0 mm)
         with BuildSketch(Plane.XY.offset(HOUSING_SPLIT_Z)):
             RectangleRounded(HOUSING_OUTER_W, HOUSING_OUTER_H, HOUSING_CORNER_R)
         extrude(amount=front_h)
 
-        # Active viewing window straight through front bezel lip (155.0 x 87.0 mm)
+        # 1. Opaque Active-Area viewing window (108.4 x 65.2 mm, shifted +2.24 mm up over LCM center
+        #    so bottom 7.74 mm margin masks the exposed COG driver IC from ambient light!)
         with BuildSketch(Plane.XY):
-            RectangleRounded(TFT_VIEW_W, TFT_VIEW_H, 2.0)
+            with Locations((TFT_VIEW_CENTER_X, TFT_VIEW_CENTER_Y)):
+                RectangleRounded(TFT_VIEW_W, TFT_VIEW_H, 1.5)
         extrude(amount=-(HOUSING_BEZEL_THICK + 1.0), mode=Mode.SUBTRACT)
 
-        # TRUE un-erased ER-TFT070-6 pocket (165.6 x 100.7 mm, runs from Z=-2.6 to split plane Z=-14.0)
-        # Retains 2.5 mm solid perimeter wall around all 4 glass edges (never erased!)
+        # 2. Stepped recessed clear protective PC/acrylic lens rabbet (116.0 x 70.6 mm, Z=-2.0..-4.4 mm)
+        #    Holds 115.4 x 70.0 x 2.0 mm lens + 0.4 mm perimeter gasket; LCD rests behind on Z=-4.4 ledge
+        #    giving a built-in 0.4 mm anti-Newton-ring air gap and full coffee-spray/steam seal!
         with BuildSketch(Plane.XY.offset(-HOUSING_BEZEL_THICK)):
-            RectangleRounded(pocket_w, pocket_h, 2.0)
-        extrude(amount=-(front_h - HOUSING_BEZEL_THICK + 1.0), mode=Mode.SUBTRACT)
+            with Locations((TFT_VIEW_CENTER_X, LENS_RABBET_CENTER_Y)):
+                RectangleRounded(LENS_RABBET_W, LENS_RABBET_H, 2.0)
+        extrude(amount=-(LENS_RABBET_DEPTH + 0.5), mode=Mode.SUBTRACT)
 
-        # Corner clearance cutouts around clamshell bosses (left/right cavity stays solid for inserts)
-        # Add stepped lap-joint recess groove at split plane Z=-14.0 (1.4 mm outer wall >= 1.2 mm!)
+        # 3. TRUE un-erased CFAF800480E3-050SN pocket (121.4 x 76.5 mm, Z=-4.4..-12.0 mm)
+        with BuildSketch(Plane.XY.offset(lens_seat_z)):
+            with Locations((TFT_LCD_CENTER_X, TFT_LCD_CENTER_Y)):
+                RectangleRounded(pocket_w, pocket_h, 2.0)
+        extrude(amount=-(front_h + lens_seat_z + 1.0), mode=Mode.SUBTRACT)
+
+        # 4. Bottom FPC exit bend-relief slot (51.0 mm wide x 3.5 mm below LCM bottom edge, §7.6)
+        fpc_y_center = TFT_LCD_CENTER_Y - pocket_h / 2.0 - FPC_RELIEF_DROP / 2.0 + 0.5
+        with BuildSketch(Plane.XY.offset(lens_seat_z)):
+            with Locations((FPC_RELIEF_X_CENTER, fpc_y_center)):
+                RectangleRounded(FPC_RELIEF_W, FPC_RELIEF_DROP + 1.0, 1.0)
+        extrude(amount=-(front_h + lens_seat_z + 1.0), mode=Mode.SUBTRACT)
+
+        # 5. Stepped moisture-shedding lap-joint recess groove at split plane Z=-12.0 (1.4 mm outer wall)
         with BuildSketch(Plane.XY.offset(HOUSING_SPLIT_Z)):
             RectangleRounded(
                 HOUSING_OUTER_W - 2.8,
@@ -260,20 +317,20 @@ def build_display_clamshell_and_rf_cap() -> tuple[Compound, Compound, Compound]:
             )
         extrude(amount=LAP_LIP_H + 0.25, mode=Mode.SUBTRACT)
 
-        # 4x M2.5 heat-set insert pilot bores in solid corner flanges (from split plane forward)
+        # 7. 4x M2.5 heat-set insert pilot bores in solid corner flanges (from split plane forward)
         with BuildSketch(Plane.XY.offset(HOUSING_SPLIT_Z)):
             with Locations(CLAMSHELL_BOLT_PTS):
                 Circle(M25_INSERT_BORE_ID / 2.0)
-        extrude(amount=8.5, mode=Mode.SUBTRACT)
+        extrude(amount=7.5, mode=Mode.SUBTRACT)
 
         # Subtle front bezel outer chamfer for clean barista ergonomics
         front_edges = front_bp.faces().sort_by(Axis.Z)[-1].outer_wire().edges()
         chamfer(front_edges, length=1.2)
 
-    # --- Part 1B: Rear Electronics Cover (Z_local = -38.0 .. -14.0) ---
-    # Prints rear-bulkhead-down with ~0% overhang!
+    # --- Part 1B: Rear Electronics Cover (Z_local = -34.0 .. -12.0) ---
+    # Prints rear-bulkhead-down with < 1.0% overhang!
     with BuildPart() as rear_bp:
-        # Outer shell block: Z = -38.0 .. -14.0
+        # Outer shell block: Z = -34.0 .. -12.0
         with BuildSketch(Plane.XY.offset(-HOUSING_DEPTH)):
             RectangleRounded(HOUSING_OUTER_W, HOUSING_OUTER_H, HOUSING_CORNER_R)
         extrude(amount=rear_h)
@@ -283,7 +340,7 @@ def build_display_clamshell_and_rf_cap() -> tuple[Compound, Compound, Compound]:
             RectangleRounded(inner_w, inner_h, 3.5)
         extrude(amount=-(rear_h - HOUSING_BULKHEAD), mode=Mode.SUBTRACT)
 
-        # Stepped moisture-shedding lap-joint lip rising into front bezel groove (Z=-14..-12)
+        # Stepped moisture-shedding lap-joint lip rising into front bezel groove (Z=-12..-10)
         with BuildSketch(Plane.XY.offset(HOUSING_SPLIT_Z)):
             RectangleRounded(
                 HOUSING_OUTER_W - 3.3,
@@ -298,10 +355,10 @@ def build_display_clamshell_and_rf_cap() -> tuple[Compound, Compound, Compound]:
             )
         extrude(amount=LAP_LIP_H)
 
-        # 4x Corner clamshell screw columns (solid posts inside corners, flush to Z=-14.0)
+        # 4x Corner clamshell screw columns (solid posts inside corners, flush to Z=-12.0)
         with BuildSketch(Plane.XY.offset(bulkhead_inner_z)):
             with Locations(CLAMSHELL_BOLT_PTS):
-                Circle(M25_INSERT_BOSS_OD / 2.0 + 0.5)
+                Circle(M25_INSERT_BOSS_OD / 2.0 + 0.2)
         extrude(amount=rear_h - HOUSING_BULKHEAD)
 
         # M2.5 clearance holes + rear counterbores from exterior rear bulkhead
@@ -327,16 +384,15 @@ def build_display_clamshell_and_rf_cap() -> tuple[Compound, Compound, Compound]:
         with BuildSketch(Plane.XY.offset(bulkhead_inner_z + UI_STANDOFF_H)):
             with Locations(pcb_pts):
                 Circle(M25_INSERT_BORE_ID / 2.0)
-        extrude(amount=-(UI_STANDOFF_H - 1.2), mode=Mode.SUBTRACT)
+        extrude(amount=-(UI_STANDOFF_H - 1.0), mode=Mode.SUBTRACT)
 
-        # Left-rear harness exit slot aligned dead-straight with -X lateral cable trough (X = -86 mm)
-        # Fits 34P Molex Milli-Grid plug end-on (~6.4 x 7.0 mm) & split-grommet sleeve cleanly!
+        # Rear-left harness exit slot behind J5 (passes 34P Molex Milli-Grid plug end-on cleanly!)
         with BuildSketch(Plane.XY.offset(-HOUSING_DEPTH)):
-            with Locations((HARNESS_EXIT_X + 6.0, HARNESS_EXIT_Y_LOCAL)):
+            with Locations((HARNESS_EXIT_X, HARNESS_EXIT_Y_LOCAL)):
                 SlotOverall(16.0, 11.0)
         extrude(amount=HOUSING_BULKHEAD + 2.0, mode=Mode.SUBTRACT)
 
-        # Mandatory Rear RF Window aperture + rabbet behind ESP32-C6 antenna keepout
+        # Mandatory Rear RF Window aperture + rabbet behind U2 ESP32-C6 antenna keepout
         with BuildSketch(Plane.XY.offset(-HOUSING_DEPTH)):
             with Locations((RF_CAP_CENTER_X, RF_CAP_CENTER_Y)):
                 RectangleRounded(RF_APERTURE_W, RF_APERTURE_H, 3.0)
@@ -359,54 +415,70 @@ def build_display_clamshell_and_rf_cap() -> tuple[Compound, Compound, Compound]:
         with BuildSketch(Plane.XY.offset(bulkhead_inner_z)):
             with Locations(rf_screw_pts):
                 Circle(M25_INSERT_BOSS_OD / 2.0)
-        extrude(amount=5.0)
+        extrude(amount=4.5)
         with BuildSketch(Plane.XY.offset(-HOUSING_DEPTH)):
             with Locations(rf_screw_pts):
                 Circle(M25_INSERT_BORE_ID / 2.0)
-        extrude(amount=6.5, mode=Mode.SUBTRACT)
+        extrude(amount=6.0, mode=Mode.SUBTRACT)
 
-        # 4x M3 rear mounting bosses COAXIAL with funnel_mount twin arms (Y_local = +14 / +32 mm!)
+        # 4x M3 rear mounting bosses COAXIAL with funnel_mount twin arms (X=+/-58, Y_local=+23.5/+36.5!)
         with BuildSketch(Plane.XY.offset(bulkhead_inner_z)):
             with Locations(ARM_BOLT_PTS):
                 Circle(HV_M3_BOSS_OD / 2.0)
-        extrude(amount=6.0)
+        extrude(amount=5.5)
         with BuildSketch(Plane.XY.offset(-HOUSING_DEPTH)):
             with Locations(ARM_BOLT_PTS):
                 Circle(HV_M3_BORE_ID / 2.0)
-        extrude(amount=7.0, mode=Mode.SUBTRACT)
+        extrude(amount=6.8, mode=Mode.SUBTRACT)
 
-        # USB-C DFU cutout + stepped plug-overmold shroud on left side wall (X = -HOUSING_OUTER_W / 2)
+        # USB-C DFU cutout + stepped plug-overmold shroud on left side wall aligned to J3 (Y=-21.5 mm)
         left_plane = Plane.YZ.offset(-HOUSING_OUTER_W / 2.0)
         with BuildSketch(left_plane):
-            with Locations((-14.0, -HOUSING_DEPTH + 12.0)):
+            with Locations((-21.5, -HOUSING_DEPTH + 10.5)):
                 SlotOverall(11.0, 5.2)
         extrude(amount=HOUSING_WALL + 4.0, mode=Mode.SUBTRACT)
         with BuildSketch(left_plane):
-            with Locations((-14.0, -HOUSING_DEPTH + 12.0)):
-                SlotOverall(16.0, 10.0)
-        extrude(amount=1.6, mode=Mode.SUBTRACT)
+            with Locations((-21.5, -HOUSING_DEPTH + 10.5)):
+                SlotOverall(15.0, 9.6)
+        extrude(amount=1.4, mode=Mode.SUBTRACT)
 
-        # Raised EC11 Rotary Push-Encoder bore on right side wall (Y_local = +22 mm -> Z_w = +25 mm!)
+        # Ergonomic right-side barista control cluster (EC11 + Action & Back tactile button plungers!)
+        # 1. Vertical inner plunger-guide rib on right wall (extruded from bulkhead up -> 0.0% overhang!)
+        #    Provides 5.5 mm guided bore length coaxial with PCB-mounted C&K PTS645VM58-2 LFS switches!
+        guide_x = inner_w / 2.0 - BTN_GUIDE_RIB_THICK / 2.0 + 0.2
+        guide_yc = (BTN_ACTION_SIDE_Y + BTN_BACK_SIDE_Y) / 2.0
+        guide_len_y = abs(BTN_ACTION_SIDE_Y - BTN_BACK_SIDE_Y) + 14.0  # 29.0 mm (Y = -26.0 .. +3.0)
+        with BuildSketch(Plane.XY.offset(bulkhead_inner_z)):
+            with Locations((guide_x, guide_yc)):
+                Rectangle(BTN_GUIDE_RIB_THICK + 0.4, guide_len_y)
+        extrude(amount=15.5)  # Z = -30.5 .. -15.0 mm (strictly below split plane Z = -12.0!)
+
+        # 2. Raised EC11 Rotary Push-Encoder bore (Y=+18.0 mm) + guided Action (Y=-4.0 mm) & Back (Y=-19.0 mm) bores
         right_plane = Plane.YZ.offset(HOUSING_OUTER_W / 2.0)
         with BuildSketch(right_plane):
-            with Locations((22.0, -HOUSING_DEPTH + 16.0)):
-                Circle(3.6)  # Ø7.2 mm standard EC11 bushing clearance
+            with Locations((EC11_SIDE_Y, EC11_SIDE_Z)):
+                Circle(EC11_BORE_DIA / 2.0)  # Ø7.2 mm M7 EC11 bushing clearance
         extrude(amount=-(HOUSING_WALL + 4.0), mode=Mode.SUBTRACT)
+
+        with BuildSketch(right_plane):
+            with Locations((BTN_ACTION_SIDE_Y, BTN_SIDE_Z), (BTN_BACK_SIDE_Y, BTN_SIDE_Z)):
+                Circle(BTN_PLUNGER_BORE_DIA / 2.0)  # Ø6.2 mm x 5.5 mm guided tactile plunger bore
+        extrude(amount=-(HOUSING_WALL + BTN_GUIDE_RIB_THICK + 4.0), mode=Mode.SUBTRACT)
 
         # Downward drip-baffle intake slots along bottom wall (Y = -HOUSING_OUTER_H / 2)
         bottom_plane = Plane.XZ.offset(-HOUSING_OUTER_H / 2.0)
         with BuildSketch(bottom_plane):
-            for vx in (-56.0, -38.0, -20.0, 20.0, 38.0, 56.0):
-                with Locations((vx, -HOUSING_DEPTH + 12.5)):
-                    SlotOverall(11.0, 2.8)
+            for vx in (-42.0, -22.0, 22.0, 42.0):
+                with Locations((vx, -HOUSING_DEPTH + 10.5)):
+                    SlotOverall(11.0, 2.6)
         extrude(amount=HOUSING_WALL + 4.0, mode=Mode.SUBTRACT)
 
         # Upper exhaust louver slots along top wall (Y = +HOUSING_OUTER_H / 2) for passive convection
         top_plane = Plane.XZ.offset(HOUSING_OUTER_H / 2.0)
         with BuildSketch(top_plane):
-            for vx in (-50.0, -25.0, 25.0, 50.0):
-                with Locations((vx, -HOUSING_DEPTH + 11.5)):
-                    SlotOverall(12.0, 2.8)
+            for vx in (-40.0, -18.0, 18.0, 40.0):
+                with Locations((vx, -HOUSING_DEPTH + 10.5)):
+                    SlotOverall(11.0, 2.6)
         extrude(amount=-(HOUSING_WALL + 4.0), mode=Mode.SUBTRACT)
 
         # Subtle rear outer edge chamfer
@@ -496,18 +568,17 @@ def build_funnel_mount_assembly() -> tuple[Compound, Compound, Compound]:
                 SlotOverall(14.0, 10.0)
         extrude(amount=FUNNEL_PLATE_THICK + 2.0, mode=Mode.SUBTRACT)
 
-        # 4. Twin structural gusseted support arms at X = +/-68 mm (clear of water-fill slot & trough)
-        # Rise UP from plate so tilted mating face faces UP (+45 deg = 0% overhang!)
+        # 4. Twin structural gusseted support arms at X = +/-58 mm (in front of water-fill slot Y=39..57)
+        # Rise UP from plate (Z=4.5..22.5, Y=0.5..20.5 -> strictly below rear cover top Z_w=23.49 mm!)
         for sx in (-1.0, 1.0):
             with BuildSketch(Plane.XY.offset(FUNNEL_PLATE_THICK)):
-                with Locations((sx * MOUNT_ARM_X, 13.0)):
-                    RectangleRounded(MOUNT_ARM_W, 25.0, 2.5)
-            extrude(amount=34.0)
+                with Locations((sx * MOUNT_ARM_X, 10.5)):
+                    RectangleRounded(MOUNT_ARM_W, 20.0, 2.5)
+            extrude(amount=18.0)
 
-        # Trim arms & lateral cable trough walls strictly flush with display_rear_cover rear bulkhead
-        # (0.000 mm gap, 0.000 mm penetration!)
+        # Trim arms strictly flush with display_rear_cover rear bulkhead (0.000 mm gap/penetration!)
         with BuildSketch(rear_face_plane):
-            Rectangle(HOUSING_OUTER_W + 60.0, HOUSING_OUTER_H + 60.0)
+            Rectangle(HOUSING_OUTER_W + 20.0, HOUSING_OUTER_H + 60.0)
         extrude(amount=80.0, mode=Mode.SUBTRACT)
 
         # 4x Coaxial M3 clearance holes through twin arms matching display_rear_cover M3 bosses
@@ -570,8 +641,8 @@ def build_funnel_mount_assembly() -> tuple[Compound, Compound, Compound]:
         extrude(amount=6.0, mode=Mode.SUBTRACT)
 
     # --- Part 1F: Removable Flat-Printing Lateral Cable Trough Lid ---
-    # Square front end at Y=14.5 mm (0.26 mm clear of display rear face at Z=19.5 -> 3.0 mm uniform wall!)
-    lid_y_min = 14.5
+    # Covers full lateral trough cleanly (X = -98..-76 mm, 1.0 mm clear of 150 mm display head!)
+    lid_y_min = TROUGH_Y_MIN
     lid_d = TROUGH_Y_MAX - lid_y_min
     lid_yc = (TROUGH_Y_MAX + lid_y_min) / 2.0
     with BuildPart() as lid_bp:
@@ -836,6 +907,10 @@ def main() -> None:
     export_stl(kit, str(exports_dir / "espresso_full_mechanical_kit.stl"))
 
     summary = {
+        "display_module": "Crystalfontz CFAF800480E3-050SN (5.0 in Non-Touch 1000-nit IPS, 120.7 x 75.8 x 2.95 mm; alt NHD-5.0-800480AF-ASXP)",
+        "protective_lens_mm": [115.4, 70.0, 2.0],
+        "side_controls": "Right-wall ergonomic cluster: EC11 rotary encoder (Y=+13) + guided Action (Y=-7) & Back (Y=-21) tactile plunger bores coaxial with PCB C&K PTS645VM58-2 LFS switches (Z=-20.75 mm)",
+        "housing_outer_mm": [HOUSING_OUTER_W, HOUSING_OUTER_H, HOUSING_DEPTH],
         "e24_deck_height_mm": E24_DECK_HEIGHT_MM,
         "us_cabinet_clearance_mm": US_CABINET_CLEARANCE_MM,
         "display_tilt_deg": DISPLAY_TILT_DEG,

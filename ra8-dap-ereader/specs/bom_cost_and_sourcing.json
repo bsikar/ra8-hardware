@@ -1857,7 +1857,7 @@
       "url": "https://industrial.panasonic.com/ww/products/pt/light-touch/models/EVQP7A01P",
       "provenance": "verified_web_search_dk_mouser",
       "status": "in_stock",
-      "notes": "Panasonic right-angle side-actuated tactile switch (6x incl. SW305 lower-right camera shutter)"
+      "notes": "Panasonic right-angle side-actuated tactile switch (5x; SW305 shutter removed)"
     },
     {
       "mpn": "TPS2553DDBVR",
@@ -5893,19 +5893,6 @@
       "provenance": "verified_vendor_web",
       "status": "in_stock",
       "notes": "Live verified $104.99 USD on ifixit.com (captcha=False). Laminated TT21100 touch + Cool/Warm frontlight."
-    },
-    {
-      "item": "Raspberry Pi Camera Module 3 (Sony IMX708 12MP PDAF AF, Standard 66 deg, 15-pin 1.0mm CSI-2)",
-      "mpn": "SC1223",
-      "manufacturer": "Raspberry Pi",
-      "qty": 1,
-      "unit_price_usd": 25.0,
-      "ext_price_usd": 25.0,
-      "supplier": "DigiKey (2648-SC1223-ND) / Mouser",
-      "url": "https://www.digikey.com/en/products/detail/raspberry-pi/SC1223/17813731",
-      "provenance": "verified_web_search_dk_mouser",
-      "status": "in_stock",
-      "notes": "Verified $25.00 USD at DigiKey (2648-SC1223-ND); replaces Digilent Pcam 5C ($55.00) in Rev 1."
     },
     {
       "item": "2S1P 3500 mAh LiPo Battery Pack (7.4V nom, 25.9 Wh, 86x62x8.5 mm, JST XH 4-pin + 104JT NTC)",

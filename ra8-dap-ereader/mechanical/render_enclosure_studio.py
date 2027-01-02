@@ -481,45 +481,25 @@ def _add_rear_showcase_lights(
             modified_lights.append((lobj, bool(lobj.visible_glossy)))
             lobj.visible_glossy = False
 
-    # 1. Focused overhead softbox illuminating BOTH the engraved battery armor plate & lower gold audio bay
+    # 1. Focused overhead softbox illuminating BOTH the upper RF/MCU zone, battery armor plate & lower audio bay
     ld_top = bpy.data.lights.new("Rear_Showcase_Overhead", type="AREA")
-    ld_top.energy = 1.85
+    ld_top.energy = 2.40
     ld_top.shape = "RECTANGLE"
-    ld_top.size = 0.12
-    ld_top.size_y = 0.12
+    ld_top.size = 0.16
+    ld_top.size_y = 0.20
     if hasattr(ld_top, "spread"):
-        ld_top.spread = math.radians(72.0)
-    ld_top.color = (1.0, 0.96, 0.91)
+        ld_top.spread = math.radians(78.0)
+    ld_top.color = (1.0, 0.97, 0.93)
     obj_top = bpy.data.objects.new("Rear_Showcase_Overhead", ld_top)
     bpy.context.collection.objects.link(obj_top)
-    aim_audio = mathutils.Vector((target.x, target.y - 0.014, target.z))
-    obj_top.location = (aim_audio.x - 0.06, aim_audio.y - 0.09, target.z + 0.30)
+    aim_audio = mathutils.Vector((target.x, target.y, target.z))
+    obj_top.location = (aim_audio.x - 0.06, aim_audio.y - 0.08, target.z + 0.30)
     obj_top.rotation_euler = (aim_audio - obj_top.location).to_track_quat("-Z", "Y").to_euler()
     obj_top.visible_camera = False
     obj_top.visible_glossy = False
     created.append(obj_top)
 
-    # 2. Interior cavity micro-fill strips WITH visible_glossy = True so metallic ENIG gold traces & barrels GLEAM!
-    cx, cy, cz = center_offset.x, center_offset.y, center_offset.z
-    for idx, sx in enumerate((-0.047, 0.047)):
-        ld = bpy.data.lights.new(f"Rear_Cavity_MicroFill_{idx}", type="AREA")
-        ld.energy = 0.085
-        ld.shape = "RECTANGLE"
-        ld.size = 0.010
-        ld.size_y = 0.072
-        ld.color = (1.0, 0.90, 0.72)
-        lobj = bpy.data.objects.new(f"Rear_Cavity_MicroFill_{idx}", ld)
-        bpy.context.collection.objects.link(lobj)
-        lobj.parent = root
-        lobj.location = (sx - cx, -0.045 - cy, 0.0048 - cz)
-        aim_local = mathutils.Vector((0.0 - cx, -0.045 - cy, 0.016 - cz))
-        lobj.rotation_euler = (aim_local - lobj.location).to_track_quat("-Z", "Y").to_euler()
-        lobj.visible_camera = False
-        lobj.visible_glossy = True          # Metallic ENIG gold + gold jacks + CNC bridges catch warm reflections!
-        lobj.visible_transmission = False   # Zero glare on clear PMMA glass!
-        created.append(lobj)
-
-    # 3. Low raking edge strip catching R3.5 palm fillet, knurled lens flutes & champagne-gold accent ring
+    # 2. Low raking edge strip catching R3.5 palm fillet & diamond-cut rear glass aperture chamfer
     ld_rake = bpy.data.lights.new("Rear_Edge_Raker", type="AREA")
     ld_rake.energy = 4.6
     ld_rake.shape = "RECTANGLE"
@@ -560,6 +540,49 @@ def render_hero_rear(
         location=(-0.162, -0.340, target.z + 0.232),
         target=target,
         lens_mm=58.0,
+        dof_fstop=None,
+    )
+    bpy.context.scene.camera = cam
+    bpy.context.scene.render.filepath = str(out_path)
+    bpy.ops.render.render(write_still=True)
+
+    if bg_node is not None and prev_bg_strength is not None:
+        bg_node.inputs["Strength"].default_value = prev_bg_strength
+    for lobj, prev_glossy in modified_lights:
+        lobj.visible_glossy = prev_glossy
+    for lobj in extra_lights:
+        ldata = lobj.data
+        bpy.data.objects.remove(lobj, do_unlink=True)
+        if ldata and ldata.users == 0:
+            bpy.data.lights.remove(ldata)
+    return cam
+
+
+def render_rear_flat(
+    root: bpy.types.Object,
+    all_objs: list[bpy.types.Object],
+    center_offset: mathutils.Vector,
+    out_path: Path,
+) -> bpy.types.Object:
+    root.location = (0.0, 0.0, 0.0)
+    root.rotation_euler = (0.0, math.pi, 0.0)
+    target = _seat_on_floor(root, all_objs, clearance=0.0002)
+
+    bg_node = None
+    prev_bg_strength = None
+    if bpy.context.scene.world and bpy.context.scene.world.use_nodes:
+        bg_node = bpy.context.scene.world.node_tree.nodes.get("Background")
+        if bg_node is not None:
+            prev_bg_strength = float(bg_node.inputs["Strength"].default_value)
+            bg_node.inputs["Strength"].default_value = 0.28
+
+    extra_lights, modified_lights = _add_rear_showcase_lights(root, target, center_offset)
+
+    cam = sc.create_camera_looking_at(
+        "Cam_Rear_Flat",
+        location=(0.0, -0.014, target.z + 0.515),
+        target=target,
+        lens_mm=65.0,
         dof_fstop=None,
     )
     bpy.context.scene.camera = cam
@@ -822,10 +845,12 @@ def main() -> None:
     cam_hero_front = None
     if args.mode == "rear":
         render_hero_rear(root, all_objs, center_offset, out_dir / "hero_rear_showcase.png")
+        render_rear_flat(root, all_objs, center_offset, out_dir / "rear_flat_showcase.png")
 
     if args.mode in ("all", "exterior"):
         cam_hero_front = render_hero_front(root, all_objs, out_dir / "hero_front_34.png")
         render_hero_rear(root, all_objs, center_offset, out_dir / "hero_rear_showcase.png")
+        render_rear_flat(root, all_objs, center_offset, out_dir / "rear_flat_showcase.png")
         render_bottom_io(root, all_objs, out_dir / "bottom_ports.png")
         render_side_controls(root, all_objs, out_dir / "side_controls.png")
 

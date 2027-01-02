@@ -18,6 +18,8 @@ import tempfile
 from pathlib import Path
 
 os.environ.setdefault("PYVISTA_OFF_SCREEN", "true")
+os.environ.setdefault("GEMCAD_CAD_VENV_PYTHON", sys.executable)
+os.environ.setdefault("GEMCAD_DATA_DIR", r"C:\Users\sikar\.gemini\antigravity\plugin_data\cad")
 
 _GEMCAD_RUNTIME = Path(r"C:\Users\sikar\.gemini\config\plugins\cad\runtime")
 _GEMCAD_PYLIB = _GEMCAD_RUNTIME / "gemcad_runtime.pylib"
@@ -191,8 +193,8 @@ def render_hero_kit(
     pl.add_mesh(ssr_disp, color="#d1d5db", smooth_shading=True, specular=0.75, specular_power=45.0)
 
     pl.add_text(
-        "RA8D2 Espresso Controller (Gaggia Classic E24) — Build123d Mechanical Kit (Rev 2)\n"
-        "Front: 2-Piece Clamshell ER-TFT070-6 Housing + RF Cap (Blue) + Flat-Print Funnel Mount + Collar (Teal) + Trough Lid (Amber)\n"
+        "RA8D2 Espresso Controller (Gaggia Classic E24) — Build123d Mechanical Kit (Rev 3 — 5.0\" IPS)\n"
+        "Front: 148x92x34 mm Symmetric Clamshell CFAF800480E3-050SN + PC Lens Rabbet + Right EC11/Action/Back + RF Cap (Blue) + Funnel Mount\n"
         "Rear-Left: Hammond 1591DBK (UL 94 V-0) External Cradle | Rear-Right: 6061-T6 Al Omron G3NA-220B Spreader Plate",
         position="upper_left",
         font_size=10,
@@ -264,10 +266,18 @@ def main() -> None:
         for f in (res.get("findings") or [])[:5]:
             print(f"      Finding: {f.get('severity')} {f.get('check')}: {f.get('message')}")
 
+    passed_count = sum(1 for r in audit_results.values() if r.get("passed"))
+    report_payload = {
+        "verified_via": "gemcad_check_step (step_checker.check_step_file OpenCASCADE B-Rep + process DFM)",
+        "all_passed": all_passed,
+        "passed_count": passed_count,
+        "total_count": len(audit_results),
+        "results": audit_results,
+    }
     (exports_dir / "step_audit_report.json").write_text(
-        json.dumps(audit_results, indent=2, default=str), encoding="utf-8"
+        json.dumps(report_payload, indent=2, default=str), encoding="utf-8"
     )
-    print(f"Audit report saved to exports/step_audit_report.json (all_passed={all_passed})")
+    print(f"Audit report saved to exports/step_audit_report.json ({passed_count}/{len(audit_results)} passed, all_passed={all_passed})")
 
     print("=== Generating Multi-View & Quarter-Section Renders ===")
     tmp_dir = Path(tempfile.mkdtemp(prefix="mech_render_"))

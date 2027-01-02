@@ -12,7 +12,7 @@
 2. **16-Layer Stackup & Impedance Coupons:** Verify fab TDR coupon measurements against the 16-layer controlled-impedance stackup (`JLC16161H-3313`: `F.Cu`–`In1.Cu`..`In14.Cu`–`B.Cu`, `1.6028 mm` nominal, ENIG POFV):
    - Single-ended `50 Ω ± 10%` (SDRAM, Octal NOR, SDIO, EPD parallel bus)
    - Differential `90 Ω ± 10%` (USB 2.0 HS `USB_DP`/`USB_DM`, `USBHS_DP`/`USBHS_DM`, `USB_HUB_P2_DP`/`DM`)
-   - Differential `100 Ω ± 10%` (MIPI CSI-2 `LANE0/1`, `MIPI_CLK`)
+   - *(MIPI CSI-2 camera, rear flash `TPS61052`, and `SW305` shutter removed in Rev 1.0 scope update.)*
 3. **RF Antenna Keepouts:** Visually verify zero copper, soldermask-covered traces, or ground pours under:
    - `U309` (`ESP32-C6-WROOM-1-N8`) top-left antenna keepout
    - `U405` (`FSC-BT1058`) top-right `13.0 × 10.1 mm` all-layer antenna keepout

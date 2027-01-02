@@ -3,6 +3,7 @@
 Reads ra8-dap-ereader_rev1.kicad_pcb strictly READ-ONLY (never calls SaveBoard).
 Generates:
   - exports/ra8-dap-ereader_rev1_bom.csv          (1,162 populated rows, original MPNs, 0 blanks, 0 '?' refs)
+  - exports/ra8-dap-ereader_rev1_cpl.csv          (1,162 populated rows, filtered from kicad-cli pos output)
   - exports/pcba/ra8-dap-ereader_rev1_jlcpcb_bom.csv
   - exports/pcba/ra8-dap-ereader_rev1_jlcpcb_cpl.csv
   - exports/pcba/ra8-dap-ereader_rev1_pcbway_bom.csv
@@ -66,7 +67,6 @@ BASIC_SUBS: dict[tuple[str, str], tuple[str, str, str, str, str]] = {
     ("C_0603_1608Metric", "C0603C104K3RACTU"): ("CL10B104KB8NNNC", "Samsung Electro-Mechanics", "100nF 50V X7R 0603", "C1591", "JLCPCB/LCSC Basic"),
     ("C_0603_1608Metric", "C1608X7R1C104K080AA"): ("CL10B104KB8NNNC", "Samsung Electro-Mechanics", "100nF 50V X7R 0603", "C1591", "JLCPCB/LCSC Basic"),
     ("C_0603_1608Metric", "GRM188R71A474KA61D"): ("CL10B474KA8NNNC", "Samsung Electro-Mechanics", "470nF 25V X7R 0603", "C1623", "JLCPCB/LCSC Basic"),
-    ("C_0603_1608Metric", "C1608X7R1E105K080AB"): ("CL10A105KB8NNNC", "Samsung Electro-Mechanics", "1uF 50V X5R 0603", "C15849", "JLCPCB/LCSC Basic"),
     ("C_0603_1608Metric", "GRM188R61A105KA61D"): ("CL10A105KB8NNNC", "Samsung Electro-Mechanics", "1uF 50V X5R 0603", "C15849", "JLCPCB/LCSC Basic"),
     ("C_0603_1608Metric", "GRM188R61C475KAAJD"): ("CL10A475KO8NNNC", "Samsung Electro-Mechanics", "4.7uF 16V X5R 0603", "C19666", "JLCPCB/LCSC Basic"),
     ("C_0603_1608Metric", "GRM188R61A106KE69D"): ("CL10A106KP8NNNC", "Samsung Electro-Mechanics", "10uF 10V X5R 0603", "C19702", "JLCPCB/LCSC Basic"),
@@ -74,7 +74,6 @@ BASIC_SUBS: dict[tuple[str, str], tuple[str, str, str, str, str]] = {
     # 0805 MLCCs -> Samsung (Basic)
     ("C_0805_2012Metric", "C2012X7R1E105K125AB"): ("CL21B105KBFNNNE", "Samsung Electro-Mechanics", "1uF 50V X7R 0805", "C28323", "JLCPCB/LCSC Basic"),
     ("C_0805_2012Metric", "GRM21BR61E106KA73L"): ("CL21A106KAYNNNE", "Samsung Electro-Mechanics", "10uF 25V X5R 0805", "C15850", "JLCPCB/LCSC Basic"),
-    ("C_0805_2012Metric", "C2012X7R1C106K125AC"): ("CL21A106KAYNNNE", "Samsung Electro-Mechanics", "10uF 25V X5R 0805", "C15850", "JLCPCB/LCSC Basic"),
     ("C_0805_2012Metric", "GRM21BR61C106KE15L"): ("CL21A106KAYNNNE", "Samsung Electro-Mechanics", "10uF 25V X5R 0805", "C15850", "JLCPCB/LCSC Basic"),
 }
 
@@ -115,6 +114,9 @@ PROTECTED_SUBSTRINGS = (
     "ERA-6A",
     "NCP18XH",
     "X7R2A103",
+    # Never downgrade X7R audio/signal/reference caps to X5R
+    "C1608X7R1E105K080AB",
+    "C2012X7R1C106K125AC",
 )
 
 
@@ -343,12 +345,20 @@ def main() -> None:
             jlc_refs.extend(refs)
             w.writerow([c_comment, ",".join(refs), pkg, lcsc])
 
-    # 2b. Write JLCPCB CPL using official kicad-cli pos output (Cartesian -Y & exact bottom rotations)
+    # 2b. Filter Master CPL and write JLCPCB CPL using official kicad-cli pos output
+    #     (Cartesian -Y & exact bottom rotations). Filters out DNP resistors, TP*, and MH*
+    #     so both Master CPL and JLCPCB CPL contain strictly the 1,162 populated parts.
     kcli_cpl_path = PROJECT_ROOT / "exports" / "ra8-dap-ereader_rev1_cpl.csv"
     kcli_cpl: dict[str, dict[str, str]] = {}
+    master_cpl_fieldnames = ["Ref", "Val", "Package", "PosX", "PosY", "Rot", "Side"]
     with kcli_cpl_path.open("r", encoding="utf-8-sig", newline="") as f:
-        for row in csv.DictReader(f):
+        reader = csv.DictReader(f)
+        if reader.fieldnames:
+            master_cpl_fieldnames = list(reader.fieldnames)
+        for row in reader:
             kcli_cpl[row["Ref"].strip()] = row
+    dropped_cpl_refs = sorted(set(kcli_cpl) - {str(d["ref"]) for d in items})
+    filtered_master_rows: list[dict[str, str]] = []
     cpl_refs: list[str] = []
     with JLC_CPL_PATH.open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
@@ -357,6 +367,7 @@ def main() -> None:
             ref = str(d["ref"])
             assert ref in kcli_cpl, f"Missing {ref} in kicad-cli CPL {kcli_cpl_path}"
             kr = kcli_cpl[ref]
+            filtered_master_rows.append(kr)
             cpl_refs.append(ref)
             w.writerow([
                 ref,
@@ -365,6 +376,18 @@ def main() -> None:
                 "Bottom" if kr["Side"].strip().lower() == "bottom" else "Top",
                 f"{float(kr['Rot']) % 360.0:.1f}",
             ])
+    with kcli_cpl_path.open("w", encoding="utf-8", newline="") as f:
+        mw = csv.DictWriter(f, fieldnames=master_cpl_fieldnames)
+        mw.writeheader()
+        for kr in filtered_master_rows:
+            mw.writerow(kr)
+    # Guard: zero DNP, TP*, or MH* leakage in either CPL
+    dnp_set = set(excluded_dnp)
+    for label, refs_chk in (("Master CPL", [r["Ref"].strip() for r in filtered_master_rows]), ("JLCPCB CPL", cpl_refs)):
+        bad_dnp = [r for r in refs_chk if r in dnp_set]
+        bad_nonbom = [r for r in refs_chk if r.startswith(NON_BOM_PREFIXES)]
+        assert not bad_dnp, f"{label} leaked DNP refs: {bad_dnp}"
+        assert not bad_nonbom, f"{label} leaked non-BOM refs: {bad_nonbom[:10]}"
 
     # 2c. Write PCBWay Turnkey BOM
     pcbway_refs: list[str] = []
@@ -416,6 +439,7 @@ Generated from `ra8-dap-ereader_rev1.kicad_pcb` (read-only; SHA256 `{pcb_sha_aft
 ### Protected Parts (Zero Substitutions Applied)
 - All `0.1%` precision thin-film resistors (`TNPW0603*`, `RG1608*`, `RT0603B*` — except `R164` 33R SD clock moved to Basic `0603WAF330JT5E` and `RT0603BRD07200KL` upgraded to `TNPW0603200KBEEA`).
 - All `C0G`/`NP0` capacitors (`*5C*`, `*NP0*`, `*C0G*`, `*5GACTU*`).
+- All audio signal-path & reference `X7R` capacitors: `18× C1608X7R1E105K080AB` (`1 µF 25V X7R`, including `C491/C492` `MIC_MEMS_P/N`, `C495/C496` `ADC_IN1P/M`, `C439..C442`, `C470..C473`, `C497/C498`) and `6× C2012X7R1C106K125AC` (`10 µF 16V X7R`, `C339/C340/C345/C351/C352/C358`) are kept strictly **`X7R`** (never downgraded to `X5R`).
 - All `50V`/`100V` `1206`/`1210` MLCCs, `10nF 100V`, high-power/current-sense resistors (`PMR10*`, `PMR18*`, `WSLP*`, `CRCW080522R0FKEAHP`, `CSR1206*`, `ERA-6A*`), and `NCP18XH103F03RB` NTC.
 - All active ICs, diodes, MOSFETs, inductors, relays, crystals, connectors, and wireless modules.
 - All `6` DNP parts are excluded (`R235B`, `R250`, `R258`, `R259`, `R260`, `R262`).
@@ -445,8 +469,10 @@ Generated from `ra8-dap-ereader_rev1.kicad_pcb` (read-only; SHA256 `{pcb_sha_aft
 4. **Coilcraft Inductors (`XGL4020*` / `XGL4030*` on `L1`, `L300`, `L304`, `L400`, `L405`, `L407–L409`):** Order direct from Coilcraft if DigiKey/LCSC is short. Note `L407`/`L408` (`XGL4030-682MEC`) are `3.0 mm` tall (+1.0 mm Z-clearance vs `XGL4020`).
 
 ## 5. Mandatory Pre-Checkout Checks
-- Run the interactive **3D placement / rotation viewer** after uploading BOM + CPL. Double-check pin-1 orientation on `U1` (BGA-289), `U100` (BGA-54), `U101` (BGA-24), `U310` (DSBGA-6), `U400` (XU316), `U415` (ES9039Q2M), `U213` (BQ25798), `U437` (LT8582), `U108` (SD NAND), all diodes, and `J200`/`J200B` USB-C receptacles.
-- Verify any blank `LCSC Part #` rows in JLCPCB's parts matcher: switch to **Basic** whenever the exact same value/rating/package is offered in Basic (especially the 10 UNI-ROYAL `0603WAF*` and 2 Samsung `CL10B103*` lines left blank here so no unverified C-number is guessed).
+- **JLCPCB Reel Rotation Offsets (Action Required):** `exports/pcba/ra8-dap-ereader_rev1_jlcpcb_cpl.csv` exports **raw KiCad placement angles (`0°` JLCPCB tape-and-reel offset deltas applied)**. Before checkout, inspect EVERY polarized / asymmetric part in the interactive **JLCPCB 3D placement / rotation viewer** and rotate any part whose LCSC tape-and-reel zero-angle differs from KiCad (typically `90°`, `180°`, or `270°` on `SOT-23`, `SOT-23-5/6`, `SOIC`, `VSSOP`/`MSOP`, `QFN`/`DFN`/`UQFN`/`VQFN`, `BGA`/`LGA`, diodes/LEDs, and `USB-C` receptacles).
+  - Double-check pin-1 orientation on `U1` (BGA-289), `U100` (BGA-54), `U101` (BGA-24), `U310` (DSBGA-6), `U400` (XU316), `U415` (ES9039Q2M), `U213` (BQ25798), `U437` (LT8582), `U108` (SD NAND LGA-8), `U429..U436` (BUF634AIDDAR), `U459` (SOT-23-5), all diodes/LEDs, and `J200`/`J200B` USB-C receptacles.
+- Confirm both `exports/ra8-dap-ereader_rev1_cpl.csv` and `exports/pcba/ra8-dap-ereader_rev1_jlcpcb_cpl.csv` show exact `1,162` rows (`0` DNP resistors, `0` `TP*` test points, `0` `MH*` mounting holes).
+- Verify any blank `LCSC Part #` rows in JLCPCB's parts matcher: switch to **Basic** whenever the exact same value/rating/package is offered in Basic (especially the 10 UNI-ROYAL `0603WAF*` and 2 Samsung `CL10B103*` lines left blank here so no unverified C-number is guessed). Do **not** substitute `X5R` for the protected `X7R` audio/signal capacitors.
 - For **1–5 prototype units**, PCBWay Full Turnkey is typically easiest (single invoice, human CAM team orders DigiKey/Mouser parts for you). For **lower cost**, JLCPCB + Parts Manager Global Sourcing works well if you do not mind pre-ordering out-of-library parts and waiting 9–15 business days for them to arrive at JLCPCB's warehouse.
 """
     GUIDE_PATH.write_text(guide, encoding="utf-8")
@@ -456,6 +482,7 @@ Generated from `ra8-dap-ereader_rev1.kicad_pcb` (read-only; SHA256 `{pcb_sha_aft
     print(f"MASTER_BOM={MASTER_BOM_PATH} rows={len(items)} dnp_excluded={len(excluded_dnp)}")
     print(f"JLC_BOM={JLC_BOM_PATH} lines={len(sorted_groups)} placements={len(jlc_refs)}")
     print(f"JLC_CPL={JLC_CPL_PATH} rows={len(cpl_refs)} (Top={top_cnt}, Bottom={bot_cnt})")
+    print(f"MASTER_CPL={kcli_cpl_path} rows={len(filtered_master_rows)} dropped={len(dropped_cpl_refs)}")
     print(f"PCBWAY_BOM={PCBWAY_BOM_PATH} lines={len(sorted_groups)} placements={len(pcbway_refs)}")
     print(f"UNIQUE_MPNS: {len(orig_mpns)} -> {len(new_mpns)} (delta=-{lines_eliminated})")
     print(f"UNIQUE_RC_MPNS: {len(orig_rc_mpns)} -> {len(new_rc_mpns)} (delta=-{len(orig_rc_mpns) - len(new_rc_mpns)})")

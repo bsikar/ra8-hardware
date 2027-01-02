@@ -5,7 +5,7 @@
   "Dual-Mode Portable IEM & Desktop Balanced Headphone Amplifiers",
   sheets: "P21 (audio_headphones.kicad_sch · 113 Components: 24 ICs, 2 Power Diodes, 3 Inductors, 31 Caps, 8 Test Points)",
   summary: [
-    Complete chip-by-chip electrical, analytical, thermal, and physical verification of Sheet P21 (`audio_headphones.kicad_sch`), which implements the RA8 Rev 1.0 dual-mode balanced headphone amplification subsystem. Every active device is verified against the converged XML netlist, live BOM, official vendor datasheets, and closed-loop Ngspice transient simulations: the `U437` `LT8582EDKD#TRPBF` adaptive `±8.50 V / ±12.0 V` dual-rail boost and Figure 7 dual-inductor inverting supply (with Wave 2 upgraded `L407/L408` `XGL4030-682MEC` `3.8 A` inductors, `D400/D401` `B340A-13-F` `3 A / 40 V` Schottky rectifiers, `C515/C516` local decoupling, and `R534/R535` `PMR10EZPJ000` bring-up jumpers); the `U447` + `U440/U445/U446/U449` `AQY212GSX` PhotoMOS rail-step and gain network; the ultra-low-noise `U425/U426` `2× OPA1622IDRCR` portable IEM amplifier with `AUDIO_AUX_PG`-gated `U439` + `R570 = 10 kΩ` `EN`-pin protection; the high-current `U427/U428` `2× OPA1656IDR` + `U429–U436` `8× BUF634AIDDAR` HSOIC-8 PowerPAD (`41.3 °C/W`, `EP = BW = -12V0_HP`) composite balanced desktop stage with `0.22 Ω` current-sharing ballast and Wave 5 `8× 100 nF + 2× 10 µF` supply decoupling; and the `U438/U439/U455–U458` TI `SCES416O`-verified `SN74LVC1G97DBVR` hardware safety interlock fabric with Wave 5 `2× 100 nF` `+3V3_MCU` local decoupling.
+    Complete chip-by-chip electrical, analytical, thermal, and physical verification of Sheet P21 (`audio_headphones.kicad_sch`), which implements the RA8 Rev 1.0 dual-mode balanced headphone amplification subsystem. Every active device is verified against the converged XML netlist, live BOM, official vendor datasheets, and closed-loop Ngspice transient simulations: the `U437` `LT8582EDKD#TRPBF` adaptive `±8.50 V / ±12.0 V` dual-rail boost and Figure 7 dual-inductor inverting supply (with Wave 2 upgraded `L407/L408` `XGL4030-682MEC` `3.8 A` inductors, `D400/D401` `B340A-13-F` `3 A / 40 V` Schottky rectifiers, `C515/C516` local decoupling, and `R534/R535` `PMR10EZPJ000` bring-up jumpers); the `U447` + `U440/U445/U446/U449` `AQY212GSX` PhotoMOS rail-step and gain network; the ultra-low-noise `U425/U426` `2× OPA1622IDRCR` portable IEM amplifier with `AUDIO_AUX_PG`-gated `U439` + `R570 = 10 kΩ` `EN`-pin protection; the high-current `U427/U428` `2× OPA1656IDR` + `U429–U436` `8× BUF634AIDDAR` HSOIC-8 PowerPAD (`41.3 °C/W`, `EP = -12V0_HP`, Pin 1 `BW` floated Low-Power `1.5 mA/IC` per ECO #7) composite balanced desktop stage with `0.22 Ω` current-sharing ballast and Wave 5 `8× 100 nF + 2× 10 µF` supply decoupling; and the `U438/U439/U455–U458` TI `SCES416O`-verified `SN74LVC1G97DBVR` hardware safety interlock fabric with Wave 5 `2× 100 nF` `+3V3_MCU` local decoupling.
   ],
 ) <ch09-audio-headphone-amps>
 
@@ -275,7 +275,7 @@ Crucially, TI `OPA1622` specifies an Absolute Maximum `EN` pin voltage of `(V+) 
 #chip_header(
   "U427–U428 + U429–U436",
   "2× OPA1656IDR + 8× BUF634AIDDAR (HSOIC-8 PowerPAD)",
-  "High-Power Composite Balanced Desktop Headphone Stage (2× BUF634A/Leg, 0.22 Ω Ballast, BW=EP=-12V0_HP, 41.3 °C/W)",
+  "High-Power Composite Balanced Desktop Headphone Stage (2× BUF634A/Leg, 0.22 Ω Ballast, BW floated Low-Power 1.5 mA/IC, EP=-12V0_HP, 41.3 °C/W)",
   "audio_headphones.kicad_sch",
   21,
   "±8.50 V LOW-Z / ±12.0 V HI-Z (±12V0_HP)",
@@ -285,7 +285,7 @@ Crucially, TI `OPA1622` specifies an Absolute Maximum `EN` pin voltage of `(V+) 
 
 To drive demanding low-impedance planar-magnetic headphones (`16–32 Ω`, `1.5 W/ch`) and high-impedance dynamic studio monitors (`300–600 Ω`, up to `694 mW/ch` rail ceiling) with vanishing distortion and rock-solid thermal margin inside a sealed handheld unibody, Sheet P21 deploys a *composite balanced amplifier* per channel:
 - *Precision Voltage-Gain & Error-Correction Core (`U427` Left, `U428` Right — `OPA1656IDR`):* TI's Burr-Brown FET-input audio op-amp (`SBOS900`: `2.9 nV/rtHz` at `10 kHz`, `6 fA/rtHz` negligible current noise, `-131 dB` THD+N, `53 MHz` GBW, `24 V/µs` slew rate, `±18 V` rail rating) encloses the high-current output buffer stage inside its global negative feedback loop (`R475/R478/R481/R484 = 5.49 kΩ 0.1%` Vishay thin-film `TNPW0603`, shared `R485/R486 = 2.0 kΩ`), suppressing buffer harmonic distortion (`-56 dBc` open-loop) by `> 70 dB` across the audio band.
-- *Paralleled High-Current Diamond Output Stage (`U429–U436` — `8× BUF634AIDDAR`):* Each of the four BTL legs (`DESK_L_P`, `DESK_L_N`, `DESK_R_P`, `DESK_R_N`) parallels *two* `BUF634AIDDAR` (`250 mA` continuous each `->` `500 mA` continuous / `1.1 A` short-circuit per leg) through precision `0.22 Ω 1% 0.5 W` metal-strip ballast resistors (`R473/R474`, `R476/R477`, `R479/R480`, `R482/R483` — Vishay `WSLP0805R2200FEA`). All eight buffers tie `Pin 1 (BW)` and `Pin 9 (EP)` directly to `-12V0_HP`, simultaneously engaging *Wide-Bandwidth Mode (`210 MHz` `-3 dB` BW, `3750 V/µs` slew rate, `8.5 mA typ` `I_Q`)* for unconditional composite loop phase margin with the `53 MHz` `OPA1656` and slashing package thermal resistance from `122.9 °C/W` (`SOIC-8 D`) down to *`41.3 °C/W`* (`HSOIC-8 PowerPAD DDA`, `R_thetaJC,bot = 5.3 °C/W`)!
+- *Paralleled High-Current Diamond Output Stage (`U429–U436` — `8× BUF634AIDDAR`):* Each of the four BTL legs (`DESK_L_P`, `DESK_L_N`, `DESK_R_P`, `DESK_R_N`) parallels *two* `BUF634AIDDAR` (`250 mA` continuous each `->` `500 mA` continuous / `1.1 A` short-circuit per leg) through precision `0.22 Ω 1% 0.5 W` metal-strip ballast resistors (`R473/R474`, `R476/R477`, `R479/R480`, `R482/R483` — Vishay `WSLP0805R2200FEA`). Per **ECO Rev 1.0 #7**, all eight buffers **intentionally float `Pin 1 (BW)`** to engage *Low-Power Mode (`1.5 mA/chip` = `0.29 W` total idle on `±12 V`, `35 MHz` BW, `2,000 V/µs` slew rate, matching `specs/power_budget.json`)*, while tying `Pin 4 (V-)` and `Pin 9 (EP)` directly to `-12V0_HP` to slash package thermal resistance from `122.9 °C/W` (`SOIC-8 D`) down to *`41.3 °C/W`* (`HSOIC-8 PowerPAD DDA`, `R_thetaJC,bot = 5.3 °C/W`)!
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U427.png",
@@ -297,7 +297,7 @@ To drive demanding low-impedance planar-magnetic headphones (`16–32 Ω`, `1.5 
 
 #chip_figure_pair(
   "assets/sch_crops/sch_U429.png",
-  [Live P21 schematic crop of `U429`/`U430` (`BUF634AIDDAR`) showing `BW(1) = V-(4) = EP(9) = -12V0_HP` and `R473`/`R474` (`0.22 Ω` `WSLP0805`) ballast summing before the global feedback tap.],
+  [P21 schematic crop of `U429`/`U430` (`BUF634AIDDAR`) showing `V-(4) = EP(9) = -12V0_HP` (`BW(1)` floated per ECO #7, Low-Power `1.5 mA/IC`) and `R473`/`R474` (`0.22 Ω` `WSLP0805`) ballast summing before the global feedback tap.],
   "assets/ds_audio/ds_buf634a_thermal_dda.png",
   [Official TI `BUF634A` (`SBOS948F` Fig. 11-1, p. 22) `DDA` HSOIC-8 PowerPAD thermal-pad PCB etch and `Ø0.254 mm` via array pattern (`R_thetaJA = 41.3 °C/W`, `R_thetaJC,bot = 5.3 °C/W`).],
   caption: [Side-by-side `U429`/`U430` `BUF634AIDDAR` PowerPAD ballast detail and official TI `DDA` thermal via array specification.],
@@ -309,7 +309,8 @@ To drive demanding low-impedance planar-magnetic headphones (`16–32 Ω`, `1.5 
     ([`U427.2/6`, `U428.2/6` (`-IN`)], [FB], [`R475/R478` (`5.49 kΩ 0.1%`) + `R485` (`2 kΩ`) [L]; `R481/R484` + `R486` [R]], [Feedback taken *after* `0.22 Ω` ballast resistors -> suppresses ballast $Z_"out"$ by loop gain $T(f)$!]),
     ([`U427.1/7`, `U428.1/7` (`OUT`)], [DRV], [`U427.1 -> U429/U430.3`, `U427.7 -> U431/U432.3`; `U428.1 -> U433/U434.3`, `U428.7 -> U435/U436.3`], [High-impedance buffer input (`180 MΩ || 5 pF` each `->` `10 pF` total per OPA1656 half)]),
     ([`U429–U436.6` (`OUT`)], [PWR], [`R473/R474 -> DESK_L_P`, `R476/R477 -> DESK_L_N`, `R479/R480 -> DESK_R_P`, `R482/R483 -> DESK_R_N`], [`8× 0.22 Ω` `WSLP0805R2200FEA` ballast -> P22 `K402`/`K403` NO contacts]),
-    ([`U429–U436.1, 4, 9` (`BW, V-, EP`)], [PWR], [All three pins shorted solidly to `-12V0_HP` (`C467`/`C469` + Wave 5 `C529–C532` `4× 100 nF / 50 V` X7R pair bypasses + `C534` `10 µF` `1210` bulk downstream of `R535`)], [Enables `210 MHz` Wide-BW mode & bonds PowerPAD to `-12V0_HP` thermal plane (*NEVER `GND`!*)]),
+    ([`U429–U436.1` (`BW`)], [NC], [Intentionally floated (`unconnected-(U429..U436-BW-Pad1)`) per ECO #7], [Engages Low-Power mode (`1.5 mA/IC`, `0.29 W` total idle on `±12 V`, `35 MHz` BW, `2,000 V/µs` slew)]),
+    ([`U429–U436.4, 9` (`V-, EP`)], [PWR], [Shorted solidly to `-12V0_HP` (`C467`/`C469` + Wave 5 `C529–C532` `4× 100 nF / 50 V` X7R pair bypasses + `C534` `10 µF` `1210` bulk downstream of `R535`)], [Bonds PowerPAD to `-12V0_HP` thermal plane (*NEVER `GND`!*)]),
     ([`U427/428.8`, `U429–436.7` (`V+`)], [PWR], [`+12V0_HP` via `R534` (`PMR10EZPJ000`), `C466`/`C468` + Wave 5 `C525–C528` `4× 100 nF / 50 V` X7R pair bypasses + `C533` `10 µF` `1210` bulk, `TP410`], [`+8.49 V` LOW-Z / `+12.03 V` HI-Z adaptive rail (`±18 V` device rating)]),
   ),
   caption: [Composite desktop amplifier (`U427`/`U428` + `U429–U436`) signal flow and power-rail architecture.],
@@ -329,7 +330,7 @@ To drive demanding low-impedance planar-magnetic headphones (`16–32 Ω`, `1.5 
   - Ballast resistor stress at maximum `250 mA`: $P_"bal" = 0.25^2 times 0.22 = 13.8 " mW"$ (*`36×`* below `500 mW` `WSLP0805R2200FEA` rating).
 
   *3. Loop Stability, Closed-Loop Output Impedance & Damping Factor:*
-  Tying `Pin 1 (BW) = -12V0_HP` places the `BUF634A` internal pole at `210 MHz` (`< 12°` phase lag at `OPA1656`'s `~8 MHz` closed-loop crossover at `G = 6.49`), guaranteeing `> 65°` phase margin without external compensation caps. The open-loop impedance of two paralleled buffers + ballast is $Z_"OL,leg" = (5.0 + 0.22)/2 = 2.61 Omega$. Divided by `OPA1656` loop gain $T(f) = A_"OL"(f)/G_"cl"$ ($T(1 " kHz") approx 8166$, $T(20 " kHz") approx 408$):
+  Per ECO #7, floating `Pin 1 (BW)` configures `BUF634A` in Low-Power mode (`35 MHz` `-3 dB` BW, `1.5 mA/IC` idle, `2,000 V/µs` slew rate; matches `specs/power_budget.json`), keeping idle dissipation across all 8 buffers at `0.29 W` on `±12 V`. The open-loop impedance of two paralleled buffers + ballast is $Z_"OL,leg" = (5.0 + 0.22)/2 = 2.61 Omega$. Divided by `OPA1656` loop gain $T(f) = A_"OL"(f)/G_"cl"$ ($T(1 " kHz") approx 8166$, $T(20 " kHz") approx 408$):
   $ Z_("out,BTL")(1 " kHz") = (2 times 2.61)/(1 + 8166) = 0.64 " m"Omega, quad Z_("out,BTL")(20 " kHz") = (2 times 2.61)/(1 + 408) = 12.8 " m"Omega $
   Thus amplifier-only damping factor exceeds *`2,500`* into `32 Ω` at `20 kHz`. Including the four series `Omron G6K-2F-Y` relay contacts (`~120 mΩ` typ BTL across `K400–K405` on P22) plus `J402` Pentaconn contact (`~50 mΩ`), total jack output impedance is $Z_"jack" approx 0.17 Omega$, giving end-to-end damping factors of *`DF = 188`* (`32 Ω`) and *`DF = 1,765`* (`300 Ω`).
 

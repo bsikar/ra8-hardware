@@ -4,244 +4,246 @@ Item #,Designator,Qty,Manufacturer,MPN,Description,Package,Type,Sourcing_Channel
 3,"R200,R200B,R209,R209B,R216,R216B,R218,R218B,R219,R220,R225,R226,R227,R228,R229,R229B,R230,R230B,R234,R240B,R242A,R242B,R243,R246A,R246B,R249,R249B,R251,R256,R263B,R268,R270,R283,R311,R312,R313,R314,R315,R323,R324,R343,R344,R345,R346,R347,R364,R365,R368,R369,R370,R388,R389,R400,R411,R425,R427,R452,R453,R454,R455,R456,R459,R487,R496,R497,R536,R539,R551,R554,R555,R564,R567",72,UNI-ROYAL,0603WAF1003T5E,100k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
 4,"C304,C321,C322,C327,C329,C330,C331,C332,C341,C343,C346,C349,C350,C359,C360,C361,C365,C366,C369,C370,C371,C372,C373,C374,C375,C376,C377,C378,C379,C380,C381,C382,C484",33,Samsung Electro-Mechanics,CL05B104KO5NNNC,100nF 16V X7R 0402,C_0402_1005Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
 5,"R94,R151,R277,R291,R296,R305,R306,R350,R352,R354,R356,R358,R375,R403,R463,R464,R467,R468,R520,R521,R522",21,UNI-ROYAL,0603WAF1001T5E,1k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-6,"C203,C203B,C285,C417,C419,C439,C440,C441,C442,C470,C471,C472,C473,C488,C489,C491,C492,C495,C496,C497,C498",21,Samsung Electro-Mechanics,CL10A105KB8NNNC,1uF 50V X5R 0603,C_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-7,"R152,R153,R154,R155,R156,R157,R164,R379,R380,R381,R382,R383,R384,R385,R386,R387,R421B,R524,R525,R526",20,UNI-ROYAL,0603WAF330JT5E,33R 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-8,"R141,R158,R159,R160,R161,R162,R165,R166,R167,R168,R169,R338,R339,R340,R341,R342,R418,R420,R422,R424",20,UNI-ROYAL,0603WAF4702T5E,47k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-9,"R7,R8,R363,R378,R390,R409,R410,R412,R413,R414,R415,R416,R417,R419,R421,R423,R431,R556,R559",19,UNI-ROYAL,0603WAF0000T5E,0R 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-10,"C250,C251,C255,C259,C260,C271,C274,C300,C301,C339,C340,C345,C351,C352,C358,C515",16,Samsung Electro-Mechanics,CL21A106KAYNNNE,10uF 25V X5R 0805,C_0805_2012Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-11,"C147,C208,C208B,C210,C210B,C211,C211B,C215,C257,C267,C269,C499,C501",13,Samsung Electro-Mechanics,CL10A106KP8NNNC,10uF 10V X5R 0603,C_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-12,"R307,R308,R319,R320,R360,R361,R404,R405,R540,R547,R557,R558",12,UNI-ROYAL,0603WAF4701T5E,4.7k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-13,"C302,C303,C323,C324,C325,C326,C344,C347,C348,C363,C364,C367",12,Samsung Electro-Mechanics,CL05A105KA5NQNC,1uF 25V X5R 0402,C_0402_1005Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-14,"R238,R241,R257,R288,R445,R447,R449,R451",8,UNI-ROYAL,0603WAF1000T5E,100R 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-15,"R6,R210,R210B,R211,R211B,R213,R214,R523",8,UNI-ROYAL,0603WAF2201T5E,2.2k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-16,"R237,R465,R466,R469,R470,R485,R486",7,UNI-ROYAL,0603WAF2001T5E,2k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-17,"R235,R236,R287,R372,R373,R472,R489",7,UNI-ROYAL,0603WAF4700T5E,470R 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-18,"R366,R367,R391,R392",4,UNI-ROYAL,0603WAF3301T5E,3.3k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-19,"R326,R327,R500",3,UNI-ROYAL,0603WAF100JT5E,10R 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
-20,"R278,R517,R518",3,UNI-ROYAL,0603WAF2002T5E,20k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+6,"R152,R153,R154,R155,R156,R157,R164,R379,R380,R381,R382,R383,R384,R385,R386,R387,R421B,R524,R525,R526",20,UNI-ROYAL,0603WAF330JT5E,33R 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+7,"R141,R158,R159,R160,R161,R162,R165,R166,R167,R168,R169,R338,R339,R340,R341,R342,R418,R420,R422,R424",20,UNI-ROYAL,0603WAF4702T5E,47k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+8,"R7,R8,R363,R378,R390,R409,R410,R412,R413,R414,R415,R416,R417,R419,R421,R423,R431,R556,R559",19,UNI-ROYAL,0603WAF0000T5E,0R 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+9,"C147,C208,C208B,C210,C210B,C211,C211B,C215,C257,C267,C269,C499,C501",13,Samsung Electro-Mechanics,CL10A106KP8NNNC,10uF 10V X5R 0603,C_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+10,"R307,R308,R319,R320,R360,R361,R404,R405,R540,R547,R557,R558",12,UNI-ROYAL,0603WAF4701T5E,4.7k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+11,"C302,C303,C323,C324,C325,C326,C344,C347,C348,C363,C364,C367",12,Samsung Electro-Mechanics,CL05A105KA5NQNC,1uF 25V X5R 0402,C_0402_1005Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+12,"C250,C251,C255,C259,C260,C271,C274,C300,C301,C515",10,Samsung Electro-Mechanics,CL21A106KAYNNNE,10uF 25V X5R 0805,C_0805_2012Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+13,"R238,R241,R257,R288,R445,R447,R449,R451",8,UNI-ROYAL,0603WAF1000T5E,100R 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+14,"R6,R210,R210B,R211,R211B,R213,R214,R523",8,UNI-ROYAL,0603WAF2201T5E,2.2k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+15,"R237,R465,R466,R469,R470,R485,R486",7,UNI-ROYAL,0603WAF2001T5E,2k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+16,"R235,R236,R287,R372,R373,R472,R489",7,UNI-ROYAL,0603WAF4700T5E,470R 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+17,"R366,R367,R391,R392",4,UNI-ROYAL,0603WAF3301T5E,3.3k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+18,"R326,R327,R500",3,UNI-ROYAL,0603WAF100JT5E,10R 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+19,"R278,R517,R518",3,UNI-ROYAL,0603WAF2002T5E,20k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
+20,"C203,C203B,C285",3,Samsung Electro-Mechanics,CL10A105KB8NNNC,1uF 50V X5R 0603,C_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
 21,"C305,C306,C314",3,Samsung Electro-Mechanics,CL10A475KO8NNNC,4.7uF 16V X5R 0603,C_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
 22,R543,1,UNI-ROYAL,0603WAF2202T5E,22k 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
 23,R143,1,UNI-ROYAL,0603WAF3300T5E,330R 1% 0603,R_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
 24,C236,1,Samsung Electro-Mechanics,CL10B474KA8NNNC,470nF 25V X7R 0603,C_0603_1608Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
 25,C288,1,Samsung Electro-Mechanics,CL21B105KBFNNNE,1uF 50V X7R 0805,C_0805_2012Metric,SMD,JLCPCB/LCSC Basic,$0 extended feeder fee
 26,"C3,C108,C109,C139,C276,C277,C291,C292,C401,C425,C427,C429,C430,C434,C436,C460,C461,C474,C475,C476,C477",21,Samsung Electro-Mechanics,CL32B226KAJNNNE,22uF 25V X7R 1210,C_1210_3225Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-27,"D201,D201B,D202,D202B,D206,D206B,D210,D211,D212,D213,D214,D218A,D218B,D218C,D219,D415,D416",17,STMicroelectronics,BAT54JFILM,BAT54 (BAT54JFILM),D_SOD-323,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-28,"C1,C2,C4,C5,C7,C8,C10,C11,C12,C13,C14,C15,C362,C431",14,TDK,C1608X7R1H224K080AB,220nF 50V X7R 0603,C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-29,"D100,D101,D102,D103,D104,D105,D106,D307,D308,D309,D310,D311,D312,D313",14,Texas Instruments,ESD441DPYR,ESD441DPYR,Texas_DPY0002A_0.6x1mm_P0.65mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-30,"R231,R231B,R232,R232B,R266,R267,R268B,R269,R297,R298,R298B,R301,R303",13,UNI-ROYAL,0603WAF1004T5E,1M 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
-31,"Q204,Q204B,Q205,Q205B,Q207,Q207B,Q214,Q221,Q225,Q400,Q401,Q402",12,Diodes Inc.,DMN2056U-7,DMN2056U-7,SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-32,"C205,C205B,C206,C206B,C237,C238,C240,C241,C242,C533,C534,C542",12,Murata Electronics,GRM32ER71H106KA12L,10u 50V (GRM32ER71H106KA12L),C_1210_3225Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-33,"U104,U105,U312,U318,U423,U438,U439,U448,U455,U456,U457,U458",12,Texas Instruments,SN74LVC1G97DBVR,SN74LVC1G97DBVR,SOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-34,"Q206,Q206B,Q212,Q216A,Q216B,Q217A,Q217B,Q218A,Q218B,Q224,Q306",11,onsemi,2N7002LT1G,2N7002LT1G,SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-35,"C43,C132,C136,C137,C400,C402,C413,C420,C424,C478",10,TDK,C3216X7R1V106K160AC,10u (C3216X7R1V106K160AC),C_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-36,"R130,R131,R132,R133,R134,R135,R136,R137,R138,R139",10,YAGEO,RT0603BRD0730RL,30R (RT0603BRD0730RL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-37,"C41,C200,C200B,C201,C201B,C316,C319,C487,C509",9,Samsung Electro-Mechanics,CL10B103KB8NNNC,10nF 50V X7R 0603,C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-38,"R202,R202B,R204,R204B,R207,R207B,R208,R208B",8,UNI-ROYAL,0603WAF4704T5E,4.7M 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
-39,"U429,U430,U431,U432,U433,U434,U435,U436",8,Texas Instruments,BUF634AIDDAR,BUF634AIDDAR,SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-40,"Q202,Q202B,Q203,Q203B,Q208,Q208B,Q213,Q222",8,Diodes Inc.,DMP2035U-7,DMP2035U-7,SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-41,"C307,C308,C309,C310,C311,C312,C313,C459",8,Murata Electronics,GRM32ER71H475KA88L,4.7uF/50V (GRM32ER71H475KA88L),C_1210_3225Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-42,"D409,D410,D411,D412,D413,D417,D418,D419",8,Nexperia,"PESD18VF1BL,315","PESD18VF1BL (PESD18VF1BL,315)",D_SOD-882,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-43,"R284,R285,R286,R532,R533,R534,R535,R568",8,ROHM Semiconductor,PMR10EZPJ000,0R 3A (PMR10EZPJ000),R_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-44,"U305,U306,U327,U410,U412,U413,U414,U443",8,Texas Instruments,SN74AXC1T45DBVR,SN74AXC1T45DBVR,SOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-45,"R473,R474,R476,R477,R479,R480,R482,R483",8,Vishay,WSLP0805R2200FEA,0.22R (WSLP0805R2200FEA),R_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-46,"C245,C333,C336,C480,C481,C482,C483",7,Samsung Electro-Mechanics,CL21B475KAFNNNE,4.7u 25V X7R (CL21B475KAFNNNE),C_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-47,"D405,D406,D407,D408,D420,D421",6,Diodes Incorporated,BAT54S-7-F,BAT54S-7-F,SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-48,"C35,C36,C221,C222,C409,C410",6,TDK,C1005NP01H080D050BA,8p (C1005NP01H080D050BA),C_0402_1005Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-49,"SW300,SW301,SW302,SW303,SW304,SW305",6,Panasonic Electronic Components,EVQP7A01P,EVQP7A01P,SW_SPST_EVQP7A,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-50,"K400,K401,K402,K403,K404,K405",6,Omron,G6K-2F-Y DC3,G6K-2F-Y DC3,Relay_DPDT_Omron_G6K-2F-Y,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-51,"R205,R205B,R206,R206B,R264",5,UNI-ROYAL,0603WAF3302T5E,33k 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
-52,"Q209,Q209B,Q215,Q215B,Q403",5,Nexperia,"BC857B,215","BC857B,215",SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-53,"C432,C445,C447,C451,C453",5,KEMET,C0603C472J5GACTU,4.7n C0G (C0603C472J5GACTU),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-54,"U106,U107,U313,U314,U460",5,Texas Instruments,TMUX1511RSVR,TMUX1511RSVR,UQFN-16_1.8x2.6mm_P0.4mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-55,"R245,R505,R506,R507,R508",5,Vishay,TNPW0603200KBEEA,200k 0.1% 25ppm 0603,R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-56,"U102,U302,U303,U323,U403",5,Texas Instruments,TPS22950CDDCR,TPS22950CDDCR,TSOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-57,"U440,U445,U446,U449",4,Panasonic,AQY212GSX,AQY212GSX,SO-4_4.4x3.6mm_P2.54mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-58,"FB1,FB201,FB400,FB401",4,Murata Electronics,BLM18PG121SN1D,120R @100MHz (BLM18PG121SN1D),L_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-59,"C446,C448,C452,C454",4,KEMET,C0805C153J5GACTU,15n C0G (C0805C153J5GACTU),C_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-60,"C212,C212B,C213,C213B",4,Murata,GRM1885C1H331JA01D,330p 50V (GRM1885C1H331JA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-61,"C202,C202B,C209,C209B",4,Murata Electronics,GRM31CR71H475KA12L,4.7u 50V (GRM31CR71H475KA12L),C_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-62,"D204,D204B,D205,D205B",4,onsemi,MMSZ5245BT1G,15V (MMSZ5245BT1G),D_SOD-123,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-63,"R142,R328,R329,R371",4,YAGEO,RC0603FR-072K21L,2.21k (RC0603FR-072K21L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-64,"R201,R201B,R203,R203B",4,YAGEO,RC0603FR-072R2L,2.2R 1% (RC0603FR-072R2L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-65,"Q200,Q200B,Q201,Q201B",4,Vishay Siliconix,SiS412DN-T1-GE3,SiS412DN-T1-GE3,Vishay_PowerPAK_1212-8_Single,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-66,"U301,U328,U404,U424",4,Texas Instruments,TCA9617BDCUR,TCA9617BDCUR,VSSOP-8_2.3x2mm_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-67,"R444,R446,R448,R450",4,Vishay,TNPW0603200RBEEA,200R 0.1% (TNPW0603200RBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-68,"R475,R478,R481,R484",4,Vishay,TNPW06035K49BEEA,5.49k 0.1% (TNPW06035K49BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-69,"R509,R510,R511,R512",4,Vishay,TNPW060368K1BEEA,68.1k 0.1% (TNPW060368K1BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-70,"R513,R514,R515,R516",4,Vishay,TNPW060382K5BEEA,82.5k 0.1% (TNPW060382K5BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-71,"U206,U207,U208,U216",4,Texas Instruments,TS3USB221ARSER,TS3USB221ARSER,Texas_UQFN-10_1.5x2mm_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-72,"R43,R406,R407",3,UNI-ROYAL,0603WAF220JT5E,22R 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
-73,"R271,R280,R428",3,UNI-ROYAL,0603WAF4703T5E,470k 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
-74,"D402,D403,D414",3,Vishay,1N4148W-E3-08,1N4148W (1N4148W-E3-08),D_SOD-123,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-75,"C493,C494,C517",3,Murata Electronics,GRM1885C1H221JA01D,220p (GRM1885C1H221JA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-76,"C264,C265,C273",3,Murata,GRM21BR61A226ME44L,22u 10V (GRM21BR61A226ME44L),C_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-77,"C246,C247,C248",3,Murata,GRM31CR61E226KE15L,22u 25V (GRM31CR61E226KE15L),C_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-78,"U407,U444,U447",3,Texas Instruments,SN74LVC1G04DBVR,SN74LVC1G04DBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-79,"U204,U204B,U324",3,Texas Instruments,SN74LVC1G07DBVR,SN74LVC1G07DBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-80,"R498,R502,R503",3,Vishay,TNPW06031K00BEEA,1.00k 0.1% (TNPW06031K00BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-81,"U222,U223,U418",3,Texas Instruments,TPS629210DRLR,TPS629210DRLR,SOT-583-8,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-82,"Y1,Y200,Y400",3,Murata Electronics,XRCGB24M000F3M19R0,24MHz (XRCGB24M000F3M19R0),Crystal_SMD_2016-4Pin_2.0x1.6mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-83,"R222,R265",2,UNI-ROYAL,0603WAF1202T5E,12k 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
-84,"R460,R488",2,UNI-ROYAL,0603WAF2700T5E,270R 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
-85,"J200,J200B",2,Amphenol CS,12401610E4#2A,12401610E4#2A,USB_C_Receptacle_Amphenol_12401610E4-2A,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-86,"L211,L212",2,Wurth Elektronik,74438324022,2.2uH 2.45A (74438324022),L_Wuerth_MAPI-2512,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-87,"D400,D401",2,Diodes Incorporated,B340A-13-F,B340A (B340A-13-F),D_SMA,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-88,"D302,D303",2,Nexperia USA Inc.,"BAV99,215","BAV99 (BAV99,215)",SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-89,"C37,C38",2,TDK,C1005NP01H040C050BA,4p (C1005NP01H040C050BA),C_0402_1005Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-90,"C335,C338",2,TDK Corporation,C1005X7R1C224K050BB,220nF (C1005X7R1C224K050BB),C_0402_1005Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-91,"C298,C298B",2,TDK,C1608X7R2A103K080AA,10n 100V (C1608X7R2A103K080AA),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-92,"U202,U202B",2,onsemi,CAT24C512WI-GT3,CAT24C512WI-GT3,SOIC-8_3.9x4.9mm_P1.27mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-93,"C485,C486",2,Murata Electronics,GRM1555C1H470JA01D,47p (GRM1555C1H470JA01D),C_0402_1005Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-94,"C252,C284",2,Murata,GRM1885C1H102JA01D,1n 50V (GRM1885C1H102JA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-95,"C457,C458",2,Murata Electronics,GRM1885C1H222JA01D,2.2n (GRM1885C1H222JA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-96,"C243,C244",2,Murata,GRM188R71C473KA01D,47n 16V (GRM188R71C473KA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-97,"C317,C320",2,Murata Electronics,GRM31CR71H225KA88L,2.2uF/50V (GRM31CR71H225KA88L),C_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-98,"C334,C337",2,Murata Electronics,GRM32ER72A225KA35L,2.2uF/100V (GRM32ER72A225KA35L),C_1210_3225Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-99,"U441,U442",2,Texas Instruments,LM339BPWR,LM339BPWR,TSSOP-14_4.4x5mm_P0.65mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-100,"U23,U422",2,Analog Devices,LT3042IMSE#PBF,LT3042IMSE#PBF,MSOP-10-1EP_3x3mm_P0.5mm_EP1.68x1.88mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-101,"R246,TH300",2,Murata,NCP18XH103F03RB,10k NTC (NCP18XH103F03RB),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-102,"U416,U417",2,Texas Instruments,OPA1612AIDR,OPA1612AIDR,SOIC-8_3.9x4.9mm_P1.27mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-103,"U425,U426",2,Texas Instruments,OPA1622IDRCR,OPA1622IDRCR,Texas_S-PVSON-N10,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-104,"U427,U428",2,Texas Instruments,OPA1656IDR,OPA1656IDR,SOIC-8_3.9x4.9mm_P1.27mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-105,"R243A,R243B",2,YAGEO,RC0603FR-0743K2L,43.2k 1% (RC0603FR-0743K2L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-106,"R74,R402",2,Susumu,RG1608N-203-W-T1,20k (RG1608N-203-W-T1),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-107,"U325,U326",2,Texas Instruments,SN74AXC8T245PWR,SN74AXC8T245PWR,TSSOP-24_4.4x7.8mm_P0.65mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-108,"U408,U409",2,Texas Instruments,SN74CB3Q3253PWR,SN74CB3Q3253PWR,TSSOP-16_4.4x5mm_P0.65mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-109,"L302,L303",2,Bourns Inc.,SRN4018-100M,10uH (SRN4018-100M),L_Bourns-SRN4018,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-110,"L300,L304",2,Bourns Inc.,SRN4018-2R2M,2.2uH (SRN4018-2R2M),L_Bourns-SRN4018,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-111,"D304,D305",2,STMicroelectronics,STPS0560Z,STPS0560Z,D_SOD-123,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-112,"Q210,Q211",2,Vishay Siliconix,SiS406DN-T1-GE3,SiS406DN-T1-GE3,Vishay_PowerPAK_1212-8_Single,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-113,"U214,U215",2,Texas Instruments,TMUXHS221FRSWR,TMUXHS221FRSWR,Texas_RSW0010A_UQFN-10_1.4x1.8mm_P0.4mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-114,"R433,R439",2,Vishay,TNPW0603147KBEEA,147k (TNPW0603147KBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-115,"R432,R438",2,Vishay,TNPW060349K9BEEA,49.9k (TNPW060349K9BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-116,"U200,U200B",2,Texas Instruments,TPD6S300ARUKR,TPD6S300ARUKR,Texas_RUK0020B_WQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-117,"U209A,U209B",2,Texas Instruments,TPS2553DDBVR,TPS2553DDBVR,SOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-118,"U201,U201B",2,Texas Instruments,TPS25751SRSMR,TPS25751SRSMR,VQFN-32-1EP_4x4mm_P0.4mm_EP2.8x2.8mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-119,"U2,U311",2,Texas Instruments,TPS389001DSET,TPS389001DSET,WSON-6_1.5x1.5mm_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-120,"U307,U308",2,Texas Instruments,TPS61165DBVR,TPS61165DBVR,SOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-121,"U317,U406",2,Texas Instruments,TPS7A2033PDBVR,TPS7A2033PDBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-122,"D200,D200B",2,Texas Instruments,TVS2200DRVR,TVS2200DRVR,WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-123,"U315,U411",2,Texas Instruments,TXU0304PWR,TXU0304PWR,TSSOP-14_4.4x5mm_P0.65mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-124,"L407,L408",2,Coilcraft,XGL4030-682MEC,6.8uH 3.8A (XGL4030-682MEC),Coilcraft_XGL4020_4.0x4.0mm,SMD,Coilcraft Direct (L1/L300/L304/L400/L405/L407-L409),Order direct from Coilcraft or verify distributor stock; note L407/L408 XGL4030 height (+1.0 mm)
-125,"R426,R443",2,YAGEO,YC164-FR-07100KL,4x100k (YC164-FR-07100KL),R_Array_Convex_4x0603,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-126,F200,1,Littelfuse,0466005.NR,5A 32V 50A-IR (0466005.NR),Fuse_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-127,R317,1,UNI-ROYAL,0603WAF2003T5E,200k 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
-128,R374,1,UNI-ROYAL,0603WAF2203T5E,220k 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
-129,R273,1,UNI-ROYAL,0603WAF470KT5E,4.7R 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
-130,J304,1,TE Connectivity AMP Connectors,1-1734248-5,1-1734248-5,TE_1-1734248-5_1x15_P1.0mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-131,J1,1,Amphenol ICC,20021221-00010C4LF,20021221-00010C4LF,Amphenol_Minitek127_20021221-00010C4LF_2x05_P1.27mm_Vertical_SMD,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-132,U233,1,Nexperia,"74LVC1G14GW,125","74LVC1G14GW,125",SOT-353_SC-70-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-133,Y2,1,Abracon,ABS07-LR-32.768KHZ-6-1-T,32.768kHz (ABS07-LR-32.768KHZ-6-1-T),ABS07,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-134,J201,1,JST,B4B-XH-A(LF)(SN),2S_LIPO_PACK (B4B-XH-A(LF)(SN)),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,THT,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-135,FB200,1,Murata Electronics,BLM18SG121TN1D,120R@100MHz 3A (BLM18SG121TN1D),L_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-136,U213,1,Texas Instruments,BQ25798RQMR,BQ25798RQMR,Texas_RQM0029A_VQFN-29_4x4mm_P0.4mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-137,U211,1,Texas Instruments,BQ29209DRBR,BQ29209DRBR,Texas_DRB0008A,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-138,C342,1,TDK Corporation,C1005C0G1H102J050BA,1nF NP0 (C1005C0G1H102J050BA),C_0402_1005Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-139,C9,1,KEMET,C1210C476K8RACTU,47u (C1210C476K8RACTU),C_1210_3225Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-140,C437,1,TDK,C1608X7R1C225K080AB,2.2u (C1608X7R1C225K080AB),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-141,R276,1,Vishay Dale,CRCW080522R0FKEAHP,22R 1% 0.5W (CRCW080522R0FKEAHP),R_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-142,R530,1,Stackpole Electronics,CSR1206FK20L0,0.020R 1% (CSR1206FK20L0),R_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-143,J100,1,Hirose,DM3AT-SF-PEJM5,DM3AT-SF-PEJM5,DM3ATSFPEJM5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-144,U322,1,Texas Instruments,DRV5032FADBZR,DRV5032FADBZR,SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-145,C42,1,Panasonic Industry,EEE-FP1A470AR,47u 10V (EEE-FP1A470AR),CP_Elec_4x5.4,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-146,R67,1,Panasonic Industry,ERA-6ARW333V,33k (ERA-6ARW333V),R_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-147,U415,1,ESS Technology,ES9039Q2M,ES9039Q2M,HVQFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-148,U309,1,Espressif Systems,ESP32-C6-WROOM-1-N8,ESP32-C6-WROOM-1-N8,XCVR_ESP32-C6-WROOM-1-N8,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-149,J301,1,Hirose Electric Co Ltd,FH34SRJ-10S-0.5SH(50),FH34SRJ-10S-0.5SH(50),Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-150,J300,1,Hirose Electric Co Ltd,FH34SRJ-34S-0.5SH(50),FH34SRJ-34S-0.5SH(50),Hirose_FH34S-34S-0.5SH_1x34_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-151,J302,1,Hirose Electric Co Ltd,FH34SRJ-6S-0.5SH(50),FH34SRJ-6S-0.5SH(50),Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-152,U405,1,Feasycom,FSC-BT1058,FSC-BT1058,FSC-BT1058,SMD,Feasycom Direct (U405),Order direct from Feasycom / BCD Atlantik (~$14) or consign
-153,C328,1,Murata Electronics,GRM1555C1H101JA01D,100pF (GRM1555C1H101JA01D),C_0402_1005Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-154,C95,1,Murata,GRM1885C1H103JA01D,10n (GRM1885C1H103JA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-155,C520,1,Murata Electronics,GRM1885C1H561JA01D,560p C0G (GRM1885C1H561JA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-156,C262,1,Murata,GRM188R71C333KA01D,33n 16V (GRM188R71C333KA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-157,C234,1,Murata,GRM188R71C334KA01D,330n 16V (GRM188R71C334KA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-158,C281,1,Murata,GRM31CR61A107ME39L,100u 10V (GRM31CR61A107ME39L),C_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-159,J303,1,Sullins Connector Solutions,GRPB061VWVN-RC,C6_UART_SERVICE (GRPB061VWVN-RC),PinHeader_1x06_P1.27mm_Vertical,THT,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-160,MK400,1,Infineon Technologies,IM73A135V01XTSA1,IM73A135V01XTSA1,Infineon_IM73A135V01_LGA5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-161,U453,1,Texas Instruments,INA180A2IDBVR,INA180A2IDBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-162,U101,1,ISSI,IS25LX512M-JHLE,IS25LX512M-JHLE,BGA-24_6x8mm_Layout5x5_P1.0mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-163,U100,1,ISSI,IS42S16320F-6BLI,IS42S16320F-6BLI,ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-164,U320,1,STMicroelectronics,LIS2DTW12TR,LIS2DTW12TR,LGA-12_2x2mm_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-165,U454,1,Texas Instruments,LM393BIDR,LM393BIDR,SOIC-8_3.9x4.9mm_P1.27mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-166,U230,1,Texas Instruments,LM66100DCKR,LM66100DCKR,SOT-363_SC-70-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-167,U420,1,Analog Devices,LT3045IMSE#PBF,LT3045IMSE#PBF,MSOP-12-1EP_3x4.039mm_P0.65mm_EP1.651x2.845mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-168,U421,1,Analog Devices,LT3094EMSE#TRPBF,LT3094EMSE#TRPBF,MSOP-12-1EP_3x4.039mm_P0.65mm_EP1.651x2.845mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-169,U437,1,Analog Devices,LT8582EDKD#TRPBF,LT8582EDKD#TRPBF,DFN-24-1EP_4x7mm_P0.5mm_EP2.64x6.44mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-170,U232,1,Analog Devices,LTC2954ITS8-1,LTC2954ITS8-1,TSOT-23-8,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-171,U212,1,Analog Devices,MAX17261METD+T,MAX17261METD+T,TDFN-14-1EP_3x3mm_P0.4mm_EP1.78x2.35mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-172,D300,1,onsemi,MBR130T1G,MBR130T1G,D_SOD-123,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-173,D301,1,onsemi,MBR140SFT1G,MBR140SFT1G,D_SOD-123F,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-174,D404,1,onsemi,MBRM140T3G,MBRM140T3G,D_Powermite_LargeCathode,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-175,D203,1,onsemi,MM3Z3V3T1G,MM3Z3V3 (MM3Z3V3T1G),D_SOD-323,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-176,J402,1,Nippon Dics,NBA1-24-001,NBA1-24-001,NBA1-24-001,THT,JDM Direct / Pentaconn (J402),Not on DigiKey/Mouser; consign or order via Pentaconn shop / Sengoku (~$19)
-177,Y401,1,NDK,NSC5083D-45.1584M,45.1584MHz (NSC5083D-45.1584M),Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-178,Y402,1,NDK,NSC5083D-49.152M,49.152MHz (NSC5083D-49.152M),Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-179,U321,1,Texas Instruments,OPT4001DTSR,OPT4001DTSR,TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-180,U304,1,Texas Instruments,PCA9306DCUR,PCA9306DCUR,VSSOP-8_2.3x2mm_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-181,D215,1,Nexperia,"PMEG4050EP,115","PMEG4050EP (PMEG4050EP,115)",D_SOD-128,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-182,R299,1,ROHM Semiconductor,PMR18EZPJ000,0R 5A (PMR18EZPJ000),R_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-183,U1,1,Renesas Electronics,R7KA8P1KFLCAC#UC0,R7KA8P1KFLCAC#UC0,BGA289C65P17X17_1200X1200X138,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-184,R239,1,YAGEO,RC0603FR-07160RL,160R 1% (RC0603FR-07160RL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-185,R240,1,YAGEO,RC0603FR-07261RL,261R 1% (RC0603FR-07261RL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-186,R274,1,YAGEO,RC0603FR-0732K4L,32.4k 1% (RC0603FR-0732K4L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-187,R254,1,YAGEO,RC0603FR-07374KL,374k 1% (RC0603FR-07374KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-188,R300,1,YAGEO,RC0603FR-0743KL,43k (RC0603FR-0743KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-189,R302,1,YAGEO,RC0603FR-0747K5L,47.5k (RC0603FR-0747K5L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-190,R304,1,YAGEO,RC0603FR-0752K3L,52.3k (RC0603FR-0752K3L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-191,R253,1,YAGEO,RC0603FR-0768K1L,68.1k 1% (RC0603FR-0768K1L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-192,R252,1,YAGEO,RC0603FR-076K04L,6.04k 1% (RC0603FR-076K04L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-193,R281,1,YAGEO,RC0603FR-0773K2L,73.2k 1% (RC0603FR-0773K2L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-194,R290,1,Susumu,RG1608P-1002-B-T5,10.0k 0.1% 25ppm (RG1608P-1002-B-T5),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-195,R289,1,Susumu,RG1608P-1543-B-T5,154k 0.1% 25ppm (RG1608P-1543-B-T5),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-196,R263,1,YAGEO,RT0603BRD0713KL,13.0k 0.1% (RT0603BRD0713KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-197,R95,1,YAGEO,RT0603BRD0718KL,18k (RT0603BRD0718KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-198,R332,1,YAGEO,RT0603BRD0720KL,20k 0.1% (RT0603BRD0720KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-199,R331,1,YAGEO,RT0603BRD0733KL,33k 0.1% (RT0603BRD0733KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-200,R436,1,YAGEO,RT0603BRD07453KL,453k 0.1% (RT0603BRD07453KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-201,R244,1,YAGEO,RT0603BRD07787KL,787k 0.1% (RT0603BRD07787KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-202,U210,1,ABLIC Inc.,S-8252AAG-M6T1U,S-8252AAG-M6T1U,SOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-203,J401,1,Same Sky,SJ-43516-SMT-TR,SJ-43516-SMT-TR,SJ-43516-SMT-TR,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-204,U205,1,Texas Instruments,SN74LVC1G08DBVR,SN74LVC1G08DBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-205,U459,1,Texas Instruments,SN74LVC1G14DBVR,SN74LVC1G14DBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-206,L1,1,TDK,SPM5020T-2R2M-LR,2.2uH (SPM5020T-2R2M-LR),TDK_SPM5020,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-207,L301,1,Bourns Inc.,SRN4018-4R7M,4.7uH (SRN4018-4R7M),L_Bourns-SRN4018,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-208,L200,1,Bourns,SRP5030T-1R0M,1.0uH 7A (SRP5030T-1R0M),L_Bourns_SRP5030T,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-209,L210,1,Bourns,SRP5030T-2R2M,2.2uH 5.5A (SRP5030T-2R2M),L_Bourns_SRP5030T,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-210,Q223,1,Vishay,SiS413DN-T1-GE3,SiS413DN-T1-GE3,Vishay_PowerPAK_1212-8_Single,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-211,U450,1,Texas Instruments,TLV320ADC5120IRTER,TLV320ADC5120IRTER,WQFN-20_3x3mm_P0.5mm_EP,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-212,U452,1,Texas Instruments,TMP1075DGKR,TMP1075DGKR,VSSOP-8_3x3mm_P0.65mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-213,R437,1,Vishay,TNPW0603100KBEEA,100k 0.1% (TNPW0603100KBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-214,R430,1,Vishay,TNPW060310K0BEEA,10.0k 0.1% (TNPW060310K0BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-215,R457,1,Vishay,TNPW0603130KBEEA,130k 0.1% (TNPW0603130KBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-216,R458,1,Vishay,TNPW0603143KBEEA,143k 0.1% (TNPW0603143KBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-217,R492,1,Vishay,TNPW060320K5BEEA,20.5k 0.1% (TNPW060320K5BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-218,R494,1,Vishay,TNPW060324K0BEEA,24.0k 0.1% (TNPW060324K0BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-219,R461,1,Vishay,TNPW0603267KBEEA,267k 0.1% (TNPW0603267KBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-220,R435,1,Vishay,TNPW060333K2BEEA,33.2k (TNPW060333K2BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-221,R462,1,Vishay,TNPW0603357KBEEA,357k 0.1% (TNPW0603357KBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-222,R429,1,Vishay,TNPW060380K6BEEA,80.6k 0.1% (TNPW060380K6BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-223,U310,1,Texas Instruments,TPS22964CYZPT,TPS22964CYZPT,Texas_DSBGA-6_0.9x1.4mm_Layout2x3_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-224,U231,1,Texas Instruments,TPS3700DDCR,TPS3700DDCR,TSOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-225,U103,1,Texas Instruments,TPS3808G30DBVR,TPS3808G30DBVR,SOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-226,U319,1,Texas Instruments,TPS61052DRCT,TPS61052DRCT,Texas_DRC0010J,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-227,U402,1,Texas Instruments,TPS62825DMQR,TPS62825DMQR,TI_DMQ0006A_VQFN-HR-6_1.5x1.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-228,U221,1,Texas Instruments,TPS62933DRLR,TPS62933DRLR,SOT-583-8,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-229,U419,1,Texas Instruments,TPS63700DRCR,TPS63700DRCR,VSON-10-1EP_3x3mm_P0.5mm_EP1.65x2.4mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-230,U300,1,Texas Instruments,TPS651851RSLR,TPS651851RSLR,TI_VQFN-48-1EP_6x6mm_P0.4mm_EP4.2x4.2mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-231,U220,1,Texas Instruments,TPS7A1633DGNR,TPS7A1633DGNR,Texas_DGN0008B_VSSOP-8-1EP_3x3mm_P0.65mm_EP2x3mm_Mask1.88x1.98mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-232,U451,1,Texas Instruments,TPS7A2025PDBVR,TPS7A2025PDBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-233,U316,1,Texas Instruments,TS5A3166DBVR,TS5A3166DBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-234,U203,1,Microchip Technology,USB2513B-AEZG,USB2513B-AEZG,QFN-36-1EP_6x6mm_P0.5mm_EP4.1x4.1mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-235,L406,1,TDK,VLS3012HBX-4R7M,4.7uH (VLS3012HBX-4R7M),TDK_VLS3012HBX_3.0x3.0mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-236,U401,1,Winbond,W25Q64JVSSIQ,W25Q64JVSSIQ,SOIC-8_5.3x5.3mm_P1.27mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-237,R261,1,Vishay,WSLP1206R0100FEA,10m 1% (WSLP1206R0100FEA),R_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-238,L405,1,Coilcraft,XGL4020-222MEC,2.2uH (XGL4020-222MEC),Coilcraft_XGL4020_4.0x4.0mm,SMD,Coilcraft Direct (L1/L300/L304/L400/L405/L407-L409),Order direct from Coilcraft or verify distributor stock; note L407/L408 XGL4030 height (+1.0 mm)
-239,L400,1,Coilcraft,XGL4020-471MEC,0.47uH (XGL4020-471MEC),Coilcraft_XGL4020_4.0x4.0mm,SMD,Coilcraft Direct (L1/L300/L304/L400/L405/L407-L409),Order direct from Coilcraft or verify distributor stock; note L407/L408 XGL4030 height (+1.0 mm)
-240,L409,1,Coilcraft,XGL4020-682MEC,6.8uH (XGL4020-682MEC),Coilcraft_XGL4020_4.0x4.0mm,SMD,Coilcraft Direct (L1/L300/L304/L400/L405/L407-L409),Order direct from Coilcraft or verify distributor stock; note L407/L408 XGL4030 height (+1.0 mm)
-241,D306,1,CreeLED Inc.,XQEAWT-00-0000-00000HDE5,XQEAWT-4000K-1A (XQEAWT-00-0000-00000HDE5),LED_Cree-XQ,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-242,U400,1,XMOS,XU316-1024-QF60B-C24,XU316-1024-QF60B-C24,QFN_F60B-C24_XMO,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
-243,R504,1,YAGEO,YC164-FR-07100RL,4x100R (YC164-FR-07100RL),R_Array_Convex_4x0603,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-244,R471,1,YAGEO,YC164-FR-0710KL,4x10k (YC164-FR-0710KL),R_Array_Convex_4x0603,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-245,R493,1,YAGEO,YC164-FR-0722KL,4x22k (YC164-FR-0722KL),R_Array_Convex_4x0603,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
-246,U108,1,Zetta,ZDSD64GLGEAG-R,ZDSD64GLGEAG-R,LGA-8_8x6.2mm_P1.27mm,SMD,LCSC / Zetta (U108),8GB SD NAND LGA-8; confirm live LCSC stock before release
+27,"C417,C419,C439,C440,C441,C442,C470,C471,C472,C473,C488,C489,C491,C492,C495,C496,C497,C498",18,TDK,C1608X7R1E105K080AB,1u (C1608X7R1E105K080AB),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+28,"D201,D201B,D202,D202B,D206,D206B,D210,D211,D212,D213,D214,D218A,D218B,D218C,D219,D415,D416",17,STMicroelectronics,BAT54JFILM,BAT54 (BAT54JFILM),D_SOD-323,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+29,"C1,C2,C4,C5,C7,C8,C10,C11,C12,C13,C14,C15,C362,C431",14,TDK,C1608X7R1H224K080AB,220nF 50V X7R 0603,C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+30,"D100,D101,D102,D103,D104,D105,D106,D307,D308,D309,D310,D311,D312,D313",14,Texas Instruments,ESD441DPYR,ESD441DPYR,Texas_DPY0002A_0.6x1mm_P0.65mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+31,"R231,R231B,R232,R232B,R266,R267,R268B,R269,R297,R298,R298B,R301,R303",13,UNI-ROYAL,0603WAF1004T5E,1M 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
+32,"Q204,Q204B,Q205,Q205B,Q207,Q207B,Q214,Q221,Q225,Q400,Q401,Q402",12,Diodes Inc.,DMN2056U-7,DMN2056U-7,SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+33,"C205,C205B,C206,C206B,C237,C238,C240,C241,C242,C533,C534,C542",12,Murata Electronics,GRM32ER71H106KA12L,10u 50V (GRM32ER71H106KA12L),C_1210_3225Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+34,"U104,U105,U312,U318,U423,U438,U439,U448,U455,U456,U457,U458",12,Texas Instruments,SN74LVC1G97DBVR,SN74LVC1G97DBVR,SOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+35,"Q206,Q206B,Q212,Q216A,Q216B,Q217A,Q217B,Q218A,Q218B,Q224,Q306",11,onsemi,2N7002LT1G,2N7002LT1G,SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+36,"C43,C132,C136,C137,C400,C402,C413,C420,C424,C478",10,TDK,C3216X7R1V106K160AC,10u (C3216X7R1V106K160AC),C_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+37,"R130,R131,R132,R133,R134,R135,R136,R137,R138,R139",10,YAGEO,RT0603BRD0730RL,30R (RT0603BRD0730RL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+38,"C41,C200,C200B,C201,C201B,C316,C319,C487,C509",9,Samsung Electro-Mechanics,CL10B103KB8NNNC,10nF 50V X7R 0603,C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+39,"R202,R202B,R204,R204B,R207,R207B,R208,R208B",8,UNI-ROYAL,0603WAF4704T5E,4.7M 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
+40,"U429,U430,U431,U432,U433,U434,U435,U436",8,Texas Instruments,BUF634AIDDAR,BUF634AIDDAR,SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.71x3.4mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+41,"Q202,Q202B,Q203,Q203B,Q208,Q208B,Q213,Q222",8,Diodes Inc.,DMP2035U-7,DMP2035U-7,SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+42,"C307,C308,C309,C310,C311,C312,C313,C459",8,Murata Electronics,GRM32ER71H475KA88L,4.7uF/50V (GRM32ER71H475KA88L),C_1210_3225Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+43,"D409,D410,D411,D412,D413,D417,D418,D419",8,Nexperia,"PESD18VF1BL,315","PESD18VF1BL (PESD18VF1BL,315)",D_SOD-882,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+44,"R284,R285,R286,R532,R533,R534,R535,R568",8,ROHM Semiconductor,PMR10EZPJ000,0R 3A (PMR10EZPJ000),R_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+45,"U305,U306,U327,U410,U412,U413,U414,U443",8,Texas Instruments,SN74AXC1T45DBVR,SN74AXC1T45DBVR,SOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+46,"R473,R474,R476,R477,R479,R480,R482,R483",8,Vishay,WSLP0805R2200FEA,0.22R (WSLP0805R2200FEA),R_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+47,"C245,C333,C336,C480,C481,C482,C483",7,Samsung Electro-Mechanics,CL21B475KAFNNNE,4.7u 25V X7R (CL21B475KAFNNNE),C_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+48,"D405,D406,D407,D408,D420,D421",6,Diodes Incorporated,BAT54S-7-F,BAT54S-7-F,SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+49,"C35,C36,C221,C222,C409,C410",6,TDK,C1005NP01H080D050BA,8p (C1005NP01H080D050BA),C_0402_1005Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+50,"C339,C340,C345,C351,C352,C358",6,TDK Corporation,C2012X7R1C106K125AC,10uF/16V (C2012X7R1C106K125AC),C_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+51,"SW300,SW301,SW302,SW303,SW304,SW305",6,Panasonic Electronic Components,EVQP7A01P,EVQP7A01P,SW_SPST_EVQP7A,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+52,"K400,K401,K402,K403,K404,K405",6,Omron,G6K-2F-Y DC3,G6K-2F-Y DC3,Relay_DPDT_Omron_G6K-2F-Y,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+53,"R205,R205B,R206,R206B,R264",5,UNI-ROYAL,0603WAF3302T5E,33k 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
+54,"Q209,Q209B,Q215,Q215B,Q403",5,Nexperia,"BC857B,215","BC857B,215",SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+55,"C432,C445,C447,C451,C453",5,KEMET,C0603C472J5GACTU,4.7n C0G (C0603C472J5GACTU),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+56,"U106,U107,U313,U314,U460",5,Texas Instruments,TMUX1511RSVR,TMUX1511RSVR,UQFN-16_1.8x2.6mm_P0.4mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+57,"R245,R505,R506,R507,R508",5,Vishay,TNPW0603200KBEEA,200k 0.1% 25ppm 0603,R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+58,"U102,U302,U303,U323,U403",5,Texas Instruments,TPS22950CDDCR,TPS22950CDDCR,TSOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+59,"U440,U445,U446,U449",4,Panasonic,AQY212GSX,AQY212GSX,SO-4_4.4x3.6mm_P2.54mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+60,"FB1,FB201,FB400,FB401",4,Murata Electronics,BLM18PG121SN1D,120R @100MHz (BLM18PG121SN1D),L_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+61,"C446,C448,C452,C454",4,KEMET,C0805C153J5GACTU,15n C0G (C0805C153J5GACTU),C_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+62,"C212,C212B,C213,C213B",4,Murata,GRM1885C1H331JA01D,330p 50V (GRM1885C1H331JA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+63,"C202,C202B,C209,C209B",4,Murata Electronics,GRM31CR71H475KA12L,4.7u 50V (GRM31CR71H475KA12L),C_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+64,"D204,D204B,D205,D205B",4,onsemi,MMSZ5245BT1G,15V (MMSZ5245BT1G),D_SOD-123,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+65,"R142,R328,R329,R371",4,YAGEO,RC0603FR-072K21L,2.21k (RC0603FR-072K21L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+66,"R201,R201B,R203,R203B",4,YAGEO,RC0603FR-072R2L,2.2R 1% (RC0603FR-072R2L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+67,"Q200,Q200B,Q201,Q201B",4,Vishay Siliconix,SiS412DN-T1-GE3,SiS412DN-T1-GE3,Vishay_PowerPAK_1212-8_Single,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+68,"U301,U328,U404,U424",4,Texas Instruments,TCA9617BDCUR,TCA9617BDCUR,VSSOP-8_2.3x2mm_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+69,"R444,R446,R448,R450",4,Vishay,TNPW0603200RBEEA,200R 0.1% (TNPW0603200RBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+70,"R475,R478,R481,R484",4,Vishay,TNPW06035K49BEEA,5.49k 0.1% (TNPW06035K49BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+71,"R509,R510,R511,R512",4,Vishay,TNPW060368K1BEEA,68.1k 0.1% (TNPW060368K1BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+72,"R513,R514,R515,R516",4,Vishay,TNPW060382K5BEEA,82.5k 0.1% (TNPW060382K5BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+73,"U206,U207,U208,U216",4,Texas Instruments,TS3USB221ARSER,TS3USB221ARSER,Texas_UQFN-10_1.5x2mm_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+74,"R43,R406,R407",3,UNI-ROYAL,0603WAF220JT5E,22R 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
+75,"R271,R280,R428",3,UNI-ROYAL,0603WAF4703T5E,470k 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
+76,"D402,D403,D414",3,Vishay,1N4148W-E3-08,1N4148W (1N4148W-E3-08),D_SOD-123,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+77,"C493,C494,C517",3,Murata Electronics,GRM1885C1H221JA01D,220p (GRM1885C1H221JA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+78,"C264,C265,C273",3,Murata,GRM21BR61A226ME44L,22u 10V (GRM21BR61A226ME44L),C_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+79,"C246,C247,C248",3,Murata,GRM31CR61E226KE15L,22u 25V (GRM31CR61E226KE15L),C_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+80,"U407,U444,U447",3,Texas Instruments,SN74LVC1G04DBVR,SN74LVC1G04DBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+81,"U204,U204B,U324",3,Texas Instruments,SN74LVC1G07DBVR,SN74LVC1G07DBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+82,"R498,R502,R503",3,Vishay,TNPW06031K00BEEA,1.00k 0.1% (TNPW06031K00BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+83,"U222,U223,U418",3,Texas Instruments,TPS629210DRLR,TPS629210DRLR,SOT-583-8,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+84,"Y1,Y200,Y400",3,Murata Electronics,XRCGB24M000F3M19R0,24MHz (XRCGB24M000F3M19R0),Crystal_SMD_2016-4Pin_2.0x1.6mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+85,"R222,R265",2,UNI-ROYAL,0603WAF1202T5E,12k 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
+86,"R460,R488",2,UNI-ROYAL,0603WAF2700T5E,270R 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
+87,"J200,J200B",2,Amphenol CS,12401610E4#2A,12401610E4#2A,USB_C_Receptacle_Amphenol_12401610E4-2A,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+88,"L211,L212",2,Wurth Elektronik,74438324022,2.2uH 2.45A (74438324022),L_Wuerth_MAPI-2512,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+89,"D400,D401",2,Diodes Incorporated,B340A-13-F,B340A (B340A-13-F),D_SMA,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+90,"D302,D303",2,Nexperia USA Inc.,"BAV99,215","BAV99 (BAV99,215)",SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+91,"C37,C38",2,TDK,C1005NP01H040C050BA,4p (C1005NP01H040C050BA),C_0402_1005Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+92,"C335,C338",2,TDK Corporation,C1005X7R1C224K050BB,220nF (C1005X7R1C224K050BB),C_0402_1005Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+93,"C298,C298B",2,TDK,C1608X7R2A103K080AA,10n 100V (C1608X7R2A103K080AA),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+94,"U202,U202B",2,onsemi,CAT24C512WI-GT3,CAT24C512WI-GT3,SOIC-8_3.9x4.9mm_P1.27mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+95,"C485,C486",2,Murata Electronics,GRM1555C1H470JA01D,47p (GRM1555C1H470JA01D),C_0402_1005Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+96,"C252,C284",2,Murata,GRM1885C1H102JA01D,1n 50V (GRM1885C1H102JA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+97,"C457,C458",2,Murata Electronics,GRM1885C1H222JA01D,2.2n (GRM1885C1H222JA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+98,"C243,C244",2,Murata,GRM188R71C473KA01D,47n 16V (GRM188R71C473KA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+99,"C317,C320",2,Murata Electronics,GRM31CR71H225KA88L,2.2uF/50V (GRM31CR71H225KA88L),C_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+100,"C334,C337",2,Murata Electronics,GRM32ER72A225KA35L,2.2uF/100V (GRM32ER72A225KA35L),C_1210_3225Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+101,"U441,U442",2,Texas Instruments,LM339BPWR,LM339BPWR,TSSOP-14_4.4x5mm_P0.65mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+102,"U23,U422",2,Analog Devices,LT3042IMSE#PBF,LT3042IMSE#PBF,MSOP-10-1EP_3x3mm_P0.5mm_EP1.68x1.88mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+103,"R246,TH300",2,Murata,NCP18XH103F03RB,10k NTC (NCP18XH103F03RB),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+104,"U416,U417",2,Texas Instruments,OPA1612AIDR,OPA1612AIDR,SOIC-8_3.9x4.9mm_P1.27mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+105,"U425,U426",2,Texas Instruments,OPA1622IDRCR,OPA1622IDRCR,Texas_S-PVSON-N10,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+106,"U427,U428",2,Texas Instruments,OPA1656IDR,OPA1656IDR,SOIC-8_3.9x4.9mm_P1.27mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+107,"R243A,R243B",2,YAGEO,RC0603FR-0743K2L,43.2k 1% (RC0603FR-0743K2L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+108,"R74,R402",2,Susumu,RG1608N-203-W-T1,20k (RG1608N-203-W-T1),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+109,"U325,U326",2,Texas Instruments,SN74AXC8T245PWR,SN74AXC8T245PWR,TSSOP-24_4.4x7.8mm_P0.65mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+110,"U408,U409",2,Texas Instruments,SN74CB3Q3253PWR,SN74CB3Q3253PWR,TSSOP-16_4.4x5mm_P0.65mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+111,"L302,L303",2,Bourns Inc.,SRN4018-100M,10uH (SRN4018-100M),L_Bourns-SRN4018,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+112,"L300,L304",2,Bourns Inc.,SRN4018-2R2M,2.2uH (SRN4018-2R2M),L_Bourns-SRN4018,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+113,"D304,D305",2,STMicroelectronics,STPS0560Z,STPS0560Z,D_SOD-123,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+114,"Q210,Q211",2,Vishay Siliconix,SiS406DN-T1-GE3,SiS406DN-T1-GE3,Vishay_PowerPAK_1212-8_Single,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+115,"U214,U215",2,Texas Instruments,TMUXHS221FRSWR,TMUXHS221FRSWR,Texas_RSW0010A_UQFN-10_1.4x1.8mm_P0.4mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+116,"R433,R439",2,Vishay,TNPW0603147KBEEA,147k (TNPW0603147KBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+117,"R432,R438",2,Vishay,TNPW060349K9BEEA,49.9k (TNPW060349K9BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+118,"U200,U200B",2,Texas Instruments,TPD6S300ARUKR,TPD6S300ARUKR,Texas_RUK0020B_WQFN-20-1EP_3x3mm_P0.4mm_EP1.7x1.7mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+119,"U209A,U209B",2,Texas Instruments,TPS2553DDBVR,TPS2553DDBVR,SOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+120,"U201,U201B",2,Texas Instruments,TPS25751SRSMR,TPS25751SRSMR,VQFN-32-1EP_4x4mm_P0.4mm_EP2.8x2.8mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+121,"U2,U311",2,Texas Instruments,TPS389001DSET,TPS389001DSET,WSON-6_1.5x1.5mm_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+122,"U307,U308",2,Texas Instruments,TPS61165DBVR,TPS61165DBVR,SOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+123,"U317,U406",2,Texas Instruments,TPS7A2033PDBVR,TPS7A2033PDBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+124,"D200,D200B",2,Texas Instruments,TVS2200DRVR,TVS2200DRVR,WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+125,"U315,U411",2,Texas Instruments,TXU0304PWR,TXU0304PWR,TSSOP-14_4.4x5mm_P0.65mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+126,"L407,L408",2,Coilcraft,XGL4030-682MEC,6.8uH 3.8A (XGL4030-682MEC),Coilcraft_XGL4020_4.0x4.0mm,SMD,Coilcraft Direct (L1/L300/L304/L400/L405/L407-L409),Order direct from Coilcraft or verify distributor stock; note L407/L408 XGL4030 height (+1.0 mm)
+127,"R426,R443",2,YAGEO,YC164-FR-07100KL,4x100k (YC164-FR-07100KL),R_Array_Convex_4x0603,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+128,F200,1,Littelfuse,0466005.NR,5A 32V 50A-IR (0466005.NR),Fuse_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+129,R317,1,UNI-ROYAL,0603WAF2003T5E,200k 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
+130,R374,1,UNI-ROYAL,0603WAF2203T5E,220k 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
+131,R273,1,UNI-ROYAL,0603WAF470KT5E,4.7R 1% 0603,R_0603_1608Metric,SMD,LCSC / JLCPCB Extended (verify Basic in portal),Consolidated UNI-ROYAL 0603 value
+132,J304,1,TE Connectivity AMP Connectors,1-1734248-5,1-1734248-5,TE_1-1734248-5_1x15_P1.0mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+133,J1,1,Amphenol ICC,20021221-00010C4LF,20021221-00010C4LF,Amphenol_Minitek127_20021221-00010C4LF_2x05_P1.27mm_Vertical_SMD,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+134,U233,1,Nexperia,"74LVC1G14GW,125","74LVC1G14GW,125",SOT-353_SC-70-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+135,Y2,1,Abracon,ABS07-LR-32.768KHZ-6-1-T,32.768kHz (ABS07-LR-32.768KHZ-6-1-T),ABS07,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+136,J201,1,JST,B4B-XH-A(LF)(SN),2S_LIPO_PACK (B4B-XH-A(LF)(SN)),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,THT,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+137,FB200,1,Murata Electronics,BLM18SG121TN1D,120R@100MHz 3A (BLM18SG121TN1D),L_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+138,U213,1,Texas Instruments,BQ25798RQMR,BQ25798RQMR,Texas_RQM0029A_VQFN-29_4x4mm_P0.4mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+139,U211,1,Texas Instruments,BQ29209DRBR,BQ29209DRBR,Texas_DRB0008A,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+140,C342,1,TDK Corporation,C1005C0G1H102J050BA,1nF NP0 (C1005C0G1H102J050BA),C_0402_1005Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+141,C9,1,KEMET,C1210C476K8RACTU,47u (C1210C476K8RACTU),C_1210_3225Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+142,C437,1,TDK,C1608X7R1C225K080AB,2.2u (C1608X7R1C225K080AB),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+143,R276,1,Vishay Dale,CRCW080522R0FKEAHP,22R 1% 0.5W (CRCW080522R0FKEAHP),R_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+144,R530,1,Stackpole Electronics,CSR1206FK20L0,0.020R 1% (CSR1206FK20L0),R_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+145,J100,1,Hirose,DM3AT-SF-PEJM5,DM3AT-SF-PEJM5,DM3ATSFPEJM5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+146,U322,1,Texas Instruments,DRV5032FADBZR,DRV5032FADBZR,SOT-23,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+147,C42,1,Panasonic Industry,EEE-FP1A470AR,47u 10V (EEE-FP1A470AR),CP_Elec_4x5.4,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+148,R67,1,Panasonic Industry,ERA-6ARW333V,33k (ERA-6ARW333V),R_0805_2012Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+149,U415,1,ESS Technology,ES9039Q2M,ES9039Q2M,HVQFN-32-1EP_5x5mm_P0.5mm_EP3.1x3.1mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+150,U309,1,Espressif Systems,ESP32-C6-WROOM-1-N8,ESP32-C6-WROOM-1-N8,XCVR_ESP32-C6-WROOM-1-N8,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+151,J301,1,Hirose Electric Co Ltd,FH34SRJ-10S-0.5SH(50),FH34SRJ-10S-0.5SH(50),Hirose_FH34SRJ-10S-0.5SH_1x10_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+152,J300,1,Hirose Electric Co Ltd,FH34SRJ-34S-0.5SH(50),FH34SRJ-34S-0.5SH(50),Hirose_FH34S-34S-0.5SH_1x34_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+153,J302,1,Hirose Electric Co Ltd,FH34SRJ-6S-0.5SH(50),FH34SRJ-6S-0.5SH(50),Hirose_FH34SRJ-6S-0.5SH_1x06_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+154,U405,1,Feasycom,FSC-BT1058,FSC-BT1058,FSC-BT1058,SMD,Feasycom Direct (U405),Order direct from Feasycom / BCD Atlantik (~$14) or consign
+155,C328,1,Murata Electronics,GRM1555C1H101JA01D,100pF (GRM1555C1H101JA01D),C_0402_1005Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+156,C95,1,Murata,GRM1885C1H103JA01D,10n (GRM1885C1H103JA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+157,C520,1,Murata Electronics,GRM1885C1H561JA01D,560p C0G (GRM1885C1H561JA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+158,C262,1,Murata,GRM188R71C333KA01D,33n 16V (GRM188R71C333KA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+159,C234,1,Murata,GRM188R71C334KA01D,330n 16V (GRM188R71C334KA01D),C_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+160,C281,1,Murata,GRM31CR61A107ME39L,100u 10V (GRM31CR61A107ME39L),C_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+161,J303,1,Sullins Connector Solutions,GRPB061VWVN-RC,C6_UART_SERVICE (GRPB061VWVN-RC),PinHeader_1x06_P1.27mm_Vertical,THT,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+162,MK400,1,Infineon Technologies,IM73A135V01XTSA1,IM73A135V01XTSA1,Infineon_IM73A135V01_LGA5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+163,U453,1,Texas Instruments,INA180A2IDBVR,INA180A2IDBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+164,U101,1,ISSI,IS25LX512M-JHLE,IS25LX512M-JHLE,BGA-24_6x8mm_Layout5x5_P1.0mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+165,U100,1,ISSI,IS42S16320F-6BLI,IS42S16320F-6BLI,ISSI_TFBGA-54_8x13mm_Layout9x9_P0.8mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+166,U320,1,STMicroelectronics,LIS2DTW12TR,LIS2DTW12TR,LGA-12_2x2mm_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+167,U454,1,Texas Instruments,LM393BIDR,LM393BIDR,SOIC-8_3.9x4.9mm_P1.27mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+168,U230,1,Texas Instruments,LM66100DCKR,LM66100DCKR,SOT-363_SC-70-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+169,U420,1,Analog Devices,LT3045IMSE#PBF,LT3045IMSE#PBF,MSOP-12-1EP_3x4.039mm_P0.65mm_EP1.651x2.845mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+170,U421,1,Analog Devices,LT3094EMSE#TRPBF,LT3094EMSE#TRPBF,MSOP-12-1EP_3x4.039mm_P0.65mm_EP1.651x2.845mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+171,U437,1,Analog Devices,LT8582EDKD#TRPBF,LT8582EDKD#TRPBF,DFN-24-1EP_4x7mm_P0.5mm_EP2.64x6.44mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+172,U232,1,Analog Devices,LTC2954ITS8-1,LTC2954ITS8-1,TSOT-23-8,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+173,U212,1,Analog Devices,MAX17261METD+T,MAX17261METD+T,TDFN-14-1EP_3x3mm_P0.4mm_EP1.78x2.35mm,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+174,D300,1,onsemi,MBR130T1G,MBR130T1G,D_SOD-123,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+175,D301,1,onsemi,MBR140SFT1G,MBR140SFT1G,D_SOD-123F,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+176,D404,1,onsemi,MBRM140T3G,MBRM140T3G,D_Powermite_LargeCathode,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+177,D203,1,onsemi,MM3Z3V3T1G,MM3Z3V3 (MM3Z3V3T1G),D_SOD-323,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+178,J402,1,Nippon Dics,NBA1-24-001,NBA1-24-001,NBA1-24-001,THT,JDM Direct / Pentaconn (J402),Not on DigiKey/Mouser; consign or order via Pentaconn shop / Sengoku (~$19)
+179,Y401,1,NDK,NSC5083D-45.1584M,45.1584MHz (NSC5083D-45.1584M),Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+180,Y402,1,NDK,NSC5083D-49.152M,49.152MHz (NSC5083D-49.152M),Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+181,U321,1,Texas Instruments,OPT4001DTSR,OPT4001DTSR,TI_DTS0008A_SOT5X3-8_2.1x1.9mm_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+182,U304,1,Texas Instruments,PCA9306DCUR,PCA9306DCUR,VSSOP-8_2.3x2mm_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+183,D215,1,Nexperia,"PMEG4050EP,115","PMEG4050EP (PMEG4050EP,115)",D_SOD-128,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+184,R299,1,ROHM Semiconductor,PMR18EZPJ000,0R 5A (PMR18EZPJ000),R_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+185,U1,1,Renesas Electronics,R7KA8P1KFLCAC#UC0,R7KA8P1KFLCAC#UC0,BGA289C65P17X17_1200X1200X138,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+186,R239,1,YAGEO,RC0603FR-07160RL,160R 1% (RC0603FR-07160RL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+187,R240,1,YAGEO,RC0603FR-07261RL,261R 1% (RC0603FR-07261RL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+188,R274,1,YAGEO,RC0603FR-0732K4L,32.4k 1% (RC0603FR-0732K4L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+189,R254,1,YAGEO,RC0603FR-07374KL,374k 1% (RC0603FR-07374KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+190,R300,1,YAGEO,RC0603FR-0743KL,43k (RC0603FR-0743KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+191,R302,1,YAGEO,RC0603FR-0747K5L,47.5k (RC0603FR-0747K5L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+192,R304,1,YAGEO,RC0603FR-0752K3L,52.3k (RC0603FR-0752K3L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+193,R253,1,YAGEO,RC0603FR-0768K1L,68.1k 1% (RC0603FR-0768K1L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+194,R252,1,YAGEO,RC0603FR-076K04L,6.04k 1% (RC0603FR-076K04L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+195,R281,1,YAGEO,RC0603FR-0773K2L,73.2k 1% (RC0603FR-0773K2L),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+196,R290,1,Susumu,RG1608P-1002-B-T5,10.0k 0.1% 25ppm (RG1608P-1002-B-T5),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+197,R289,1,Susumu,RG1608P-1543-B-T5,154k 0.1% 25ppm (RG1608P-1543-B-T5),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+198,R263,1,YAGEO,RT0603BRD0713KL,13.0k 0.1% (RT0603BRD0713KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+199,R95,1,YAGEO,RT0603BRD0718KL,18k (RT0603BRD0718KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+200,R332,1,YAGEO,RT0603BRD0720KL,20k 0.1% (RT0603BRD0720KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+201,R331,1,YAGEO,RT0603BRD0733KL,33k 0.1% (RT0603BRD0733KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+202,R436,1,YAGEO,RT0603BRD07453KL,453k 0.1% (RT0603BRD07453KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+203,R244,1,YAGEO,RT0603BRD07787KL,787k 0.1% (RT0603BRD07787KL),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+204,U210,1,ABLIC Inc.,S-8252AAG-M6T1U,S-8252AAG-M6T1U,SOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+205,J401,1,Same Sky,SJ-43516-SMT-TR,SJ-43516-SMT-TR,SJ-43516-SMT-TR,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+206,U205,1,Texas Instruments,SN74LVC1G08DBVR,SN74LVC1G08DBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+207,U459,1,Texas Instruments,SN74LVC1G14DBVR,SN74LVC1G14DBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+208,L1,1,TDK,SPM5020T-2R2M-LR,2.2uH (SPM5020T-2R2M-LR),TDK_SPM5020,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+209,L301,1,Bourns Inc.,SRN4018-4R7M,4.7uH (SRN4018-4R7M),L_Bourns-SRN4018,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+210,L200,1,Bourns,SRP5030T-1R0M,1.0uH 7A (SRP5030T-1R0M),L_Bourns_SRP5030T,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+211,L210,1,Bourns,SRP5030T-2R2M,2.2uH 5.5A (SRP5030T-2R2M),L_Bourns_SRP5030T,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+212,Q223,1,Vishay,SiS413DN-T1-GE3,SiS413DN-T1-GE3,Vishay_PowerPAK_1212-8_Single,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+213,U450,1,Texas Instruments,TLV320ADC5120IRTER,TLV320ADC5120IRTER,WQFN-20_3x3mm_P0.5mm_EP,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+214,U452,1,Texas Instruments,TMP1075DGKR,TMP1075DGKR,VSSOP-8_3x3mm_P0.65mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+215,R437,1,Vishay,TNPW0603100KBEEA,100k 0.1% (TNPW0603100KBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+216,R430,1,Vishay,TNPW060310K0BEEA,10.0k 0.1% (TNPW060310K0BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+217,R457,1,Vishay,TNPW0603130KBEEA,130k 0.1% (TNPW0603130KBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+218,R458,1,Vishay,TNPW0603143KBEEA,143k 0.1% (TNPW0603143KBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+219,R492,1,Vishay,TNPW060320K5BEEA,20.5k 0.1% (TNPW060320K5BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+220,R494,1,Vishay,TNPW060324K0BEEA,24.0k 0.1% (TNPW060324K0BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+221,R461,1,Vishay,TNPW0603267KBEEA,267k 0.1% (TNPW0603267KBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+222,R435,1,Vishay,TNPW060333K2BEEA,33.2k (TNPW060333K2BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+223,R462,1,Vishay,TNPW0603357KBEEA,357k 0.1% (TNPW0603357KBEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+224,R429,1,Vishay,TNPW060380K6BEEA,80.6k 0.1% (TNPW060380K6BEEA),R_0603_1608Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+225,U310,1,Texas Instruments,TPS22964CYZPT,TPS22964CYZPT,Texas_DSBGA-6_0.9x1.4mm_Layout2x3_P0.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+226,U231,1,Texas Instruments,TPS3700DDCR,TPS3700DDCR,TSOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+227,U103,1,Texas Instruments,TPS3808G30DBVR,TPS3808G30DBVR,SOT-23-6,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+228,U319,1,Texas Instruments,TPS61052DRCT,TPS61052DRCT,Texas_DRC0010J,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+229,U402,1,Texas Instruments,TPS62825DMQR,TPS62825DMQR,TI_DMQ0006A_VQFN-HR-6_1.5x1.5mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+230,U221,1,Texas Instruments,TPS62933DRLR,TPS62933DRLR,SOT-583-8,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+231,U419,1,Texas Instruments,TPS63700DRCR,TPS63700DRCR,VSON-10-1EP_3x3mm_P0.5mm_EP1.65x2.4mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+232,U300,1,Texas Instruments,TPS651851RSLR,TPS651851RSLR,TI_VQFN-48-1EP_6x6mm_P0.4mm_EP4.2x4.2mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+233,U220,1,Texas Instruments,TPS7A1633DGNR,TPS7A1633DGNR,Texas_DGN0008B_VSSOP-8-1EP_3x3mm_P0.65mm_EP2x3mm_Mask1.88x1.98mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+234,U451,1,Texas Instruments,TPS7A2025PDBVR,TPS7A2025PDBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+235,U316,1,Texas Instruments,TS5A3166DBVR,TS5A3166DBVR,SOT-23-5,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+236,U203,1,Microchip Technology,USB2513B-AEZG,USB2513B-AEZG,QFN-36-1EP_6x6mm_P0.5mm_EP4.1x4.1mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+237,L406,1,TDK,VLS3012HBX-4R7M,4.7uH (VLS3012HBX-4R7M),TDK_VLS3012HBX_3.0x3.0mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+238,U401,1,Winbond,W25Q64JVSSIQ,W25Q64JVSSIQ,SOIC-8_5.3x5.3mm_P1.27mm,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+239,R261,1,Vishay,WSLP1206R0100FEA,10m 1% (WSLP1206R0100FEA),R_1206_3216Metric,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+240,L405,1,Coilcraft,XGL4020-222MEC,2.2uH (XGL4020-222MEC),Coilcraft_XGL4020_4.0x4.0mm,SMD,Coilcraft Direct (L1/L300/L304/L400/L405/L407-L409),Order direct from Coilcraft or verify distributor stock; note L407/L408 XGL4030 height (+1.0 mm)
+241,L400,1,Coilcraft,XGL4020-471MEC,0.47uH (XGL4020-471MEC),Coilcraft_XGL4020_4.0x4.0mm,SMD,Coilcraft Direct (L1/L300/L304/L400/L405/L407-L409),Order direct from Coilcraft or verify distributor stock; note L407/L408 XGL4030 height (+1.0 mm)
+242,L409,1,Coilcraft,XGL4020-682MEC,6.8uH (XGL4020-682MEC),Coilcraft_XGL4020_4.0x4.0mm,SMD,Coilcraft Direct (L1/L300/L304/L400/L405/L407-L409),Order direct from Coilcraft or verify distributor stock; note L407/L408 XGL4030 height (+1.0 mm)
+243,D306,1,CreeLED Inc.,XQEAWT-00-0000-00000HDE5,XQEAWT-4000K-1A (XQEAWT-00-0000-00000HDE5),LED_Cree-XQ,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+244,U400,1,XMOS,XU316-1024-QF60B-C24,XU316-1024-QF60B-C24,QFN_F60B-C24_XMO,SMD,DigiKey / Mouser,High-value IC/relay; X-ray required for BGA/QFN/DFN
+245,R504,1,YAGEO,YC164-FR-07100RL,4x100R (YC164-FR-07100RL),R_Array_Convex_4x0603,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+246,R471,1,YAGEO,YC164-FR-0710KL,4x10k (YC164-FR-0710KL),R_Array_Convex_4x0603,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+247,R493,1,YAGEO,YC164-FR-0722KL,4x22k (YC164-FR-0722KL),R_Array_Convex_4x0603,SMD,DigiKey / Mouser,Standard catalog part (or match LCSC equivalent in JLCPCB portal)
+248,U108,1,Zetta,ZDSD64GLGEAG-R,ZDSD64GLGEAG-R,LGA-8_8x6.2mm_P1.27mm,SMD,LCSC / Zetta (U108),8GB SD NAND LGA-8; confirm live LCSC stock before release

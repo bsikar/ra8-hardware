@@ -3072,7 +3072,7 @@
 		)
 		(uuid "88e446e3-27c1-55d6-8bee-a882a79e1b82")
 	)
-	(text "4. DESKTOP BALANCED AMP (2x OPA1656 + 8x BUF634AIDDAR HSOIC-8 POWERPAD, BW=EP=-12V0_HP)"
+	(text "4. DESKTOP BALANCED AMP (2x OPA1656 + 8x BUF634AIDDAR HSOIC-8 POWERPAD, BW floated Low-Power 1.5 mA/IC, EP=-12V0_HP)"
 		(exclude_from_sim no)
 		(at 266.7 171.45 0)
 		(effects

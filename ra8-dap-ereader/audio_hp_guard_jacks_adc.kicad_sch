@@ -1376,7 +1376,7 @@
 					(justify left)
 				)
 			)
-			(property "Description" "TI Single Schmitt-Trigger Buffer, 1.65-5.5V, SOT-23-5"
+			(property "Description" "TI Single Schmitt-Trigger Inverter, 1.65-5.5V, SOT-23-5"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -13651,7 +13651,7 @@
 		(property "Value" "SN74LVC1G14DBVR" (at 535.94 198.755 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 533.4 205.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf" (at 533.4 205.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "TI Single Schmitt-Trigger Buffer, 1.65-5.5V, SOT-23-5" (at 533.4 205.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "TI Single Schmitt-Trigger Inverter, 1.65-5.5V, SOT-23-5" (at 533.4 205.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Manufacturer_Name" "Texas Instruments" (at 533.4 205.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Manufacturer_Part_Number" "SN74LVC1G14DBVR" (at 533.4 205.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "0a5f6557-5a52-5e1f-9637-29d458dd993e"))
@@ -15440,7 +15440,7 @@
 		(property "Value" "10k" (at 439.166 369.189 0) (effects (font (size 1.27 1.27)) (justify left)))
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 436.88 368.3 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "https://www.yageo.com/" (at 436.88 368.3 0) (effects (font (size 1.27 1.27)) (hide yes)))
-		(property "Description" "100 kOhm 1% 0603 SMD Resistor" (at 436.88 368.3 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "10 kOhm 1% 0603 SMD Resistor" (at 436.88 368.3 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Manufacturer_Name" "YAGEO" (at 436.88 368.3 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Manufacturer_Part_Number" "RC0603FR-0710KL" (at 436.88 368.3 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "b4bb29ca-da4e-5e08-9f68-6c244e305ea4"))

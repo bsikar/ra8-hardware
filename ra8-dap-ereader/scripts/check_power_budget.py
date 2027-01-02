@@ -68,10 +68,7 @@ def check_specialty_module_alignment(pb: dict, sm: dict) -> None:
     assert rails["BT_VBAT_IN"]["source"] != "VSYS", "BT_VBAT_IN must NEVER connect to 2S VSYS"
     assert rails["+3V3_AUDIO_DIG"]["max_current_a"] * 1000.0 >= bt_rails["BT_VDD_IO"]["max_current_ma"]
 
-    # Rear Camera Pcam 5C
-    cam_rails = {r["name"]: r for r in mods["rear_camera_csi2"]["rails"]}
-    assert rails["CAM_3V3"]["max_current_a"] * 1000.0 >= cam_rails["CAM_3V3"]["max_current_ma"]
-    assert rails["+1V8_MIPI_HOST"]["max_current_a"] * 1000.0 >= cam_rails["VCC18_MIPI_HOST"]["max_current_ma"]
+    # (Rear camera removed per Rev 1.0 no-camera scope update)
 
     # USB 2.0 HS Hub (USB2512B-AEZG)
     hub_rails = {r["name"]: r for r in mods["usb_c_hs_hub"]["rails"]}
@@ -84,7 +81,7 @@ def check_specialty_module_alignment(pb: dict, sm: dict) -> None:
     assert math.isclose(desk_32["bias_per_leg_ma"], desk_amp["iq_breakdown_ma"]["per_btl_leg"], abs_tol=0.1)
     assert math.isclose(desk_32["pout_per_ch_w"], desk_amp["rated_desktop_targets"]["load_32ohm"]["target_power_w_per_ch"], abs_tol=0.01)
 
-    print("[PASS] Specialty module rail alignment (EPD, Touch, FL, BT, Camera, USB Hub, HP Amp)")
+    print("[PASS] Specialty module rail alignment (EPD, Touch, FL, BT, USB Hub, HP Amp)")
 
 
 def check_rails_and_headroom(pb: dict) -> None:
@@ -148,10 +145,9 @@ def check_rails_and_headroom(pb: dict) -> None:
         f"+3V3_SYS heavy concurrent load {sys33_typical_heavy_a:.3f} A exceeds 3.0 A buck cap"
     )
 
-    # 2. +5V0_PERIPH covers CAM_3V3 + BT_VBAT_IN + TPS651851 HV input
+    # 2. +5V0_PERIPH covers BT_VBAT_IN + TPS651851 HV input (camera removed)
     periph_5v_sum_a = (
-        rails["CAM_3V3"]["allocated_peak_a"]
-        + rails["BT_VBAT_IN"]["allocated_peak_a"]
+        rails["BT_VBAT_IN"]["allocated_peak_a"]
         + (rails["EPD_HV_RAILS"]["nominal_v"] * rails["EPD_HV_RAILS"]["allocated_peak_a"])
         / (rails["EPD_HV_RAILS"]["efficiency"] * rails["+5V0_PERIPH"]["min_v"])
     )

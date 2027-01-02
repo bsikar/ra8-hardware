@@ -233,7 +233,6 @@ def check_pinmux() -> int:
         "VOL_DOWN_N",
         "VOL_UP_N",
         "COVER_INT_N",
-        "CAM_SHUTTER_N",
     ]
     for sig in mandatory_ds_wake:
         if sig not in signal_map:
@@ -336,8 +335,6 @@ def check_pinmux() -> int:
         ("I2C_SENS", "0x42"),  # XU316 +3V3_AUDIO_DIG
         ("I2C_SENS", "0x48"),  # ES9039Q2M +3V3_AUDIO_DIG
         ("I2C_PWR", "0x68"),   # TPS651851 +5V0_PERIPH
-        ("IIC1_CAM", "0x1A"),  # Sony IMX708 RPi Cam 3
-        ("IIC1_CAM", "0x0C"),  # DW9807 VCM AF
     ]
     for key in mandatory_isolated:
         dev = pinmux_i2c_lookup.get(key)
@@ -482,22 +479,7 @@ def check_pinmux() -> int:
         if sig not in signal_map:
             errors.append(f"FSC-BT1058 required signal '{sig}' missing")
 
-    # 6e. Rear Camera Pcam 5C (OV5640 + optional 0x0C VCM reservation)
-    cam = mods["rear_camera_csi2"]
-    cam_sccb = cam["interface"]["i2c_sccb"]
-    cam_addr = norm_hex(cam_sccb["i2c_address_7bit"])
-    if ("IIC1_CAM", cam_addr) not in pinmux_i2c_lookup:
-        errors.append(f"Rear camera ({cam_addr}) missing on IIC1_CAM")
-    elif False: # 0x0C promoted to primary DW9807 VCM device on IIC1_CAM
-        pm_vcm = norm_hex(pinmux_i2c_lookup[("IIC1_CAM", cam_addr)].get("reserved_optional_vcm_7bit", "0x00"))
-        if pm_vcm != norm_hex(cam_sccb["optional_vcm_reserved_7bit"]):
-            errors.append(
-                f"Camera reserved VCM mismatch: pinmux={pm_vcm} vs specialty_modules={cam_sccb['optional_vcm_reserved_7bit']}"
-            )
-    if not i2c_buses.get("IIC1_CAM", {}).get("icfer_fmpe"):
-        errors.append("IIC1_CAM must set icfer_fmpe=true for Pcam 5C 1.5k pull-ups")
-    if pinmux_doc["clock_tree"]["camera_clock"]["host_mclk_required"] != cam["interface"]["host_mclk_required"]:
-        errors.append("Camera host_mclk_required mismatch with specialty_modules.json")
+    # 6e. (Rear camera removed per Rev 1.0 no-camera scope update)
     ded_fns = {d["function"]: d["domain"] for d in ded_entries}
     for mipi_fn in ("MIPI_DL0_P", "MIPI_DL0_N", "MIPI_DL1_P", "MIPI_DL1_N", "MIPI_CL_P", "MIPI_CL_N"):
         if mipi_fn not in ded_fns:
