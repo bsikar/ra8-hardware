@@ -24,7 +24,40 @@ import math
 import pathlib
 import re
 import sys
-from build123d import *
+from build123d import (
+    Align,
+    BoundBox,
+    Box,
+    BuildLine,
+    BuildPart,
+    BuildSketch,
+    Circle,
+    Compound,
+    Cone,
+    Cylinder,
+    FilletPolyline,
+    Hole,
+    Line,
+    Locations,
+    Mode,
+    Plane,
+    Polygon,
+    Pos,
+    Rectangle,
+    RectangleRounded,
+    Rot,
+    Solid,
+    Sphere,
+    Spline,
+    ThreePointArc,
+    Vector,
+    Wire,
+    chamfer,
+    export_stl,
+    extrude,
+    fillet,
+    sweep,
+)
 
 HERE = pathlib.Path(__file__).resolve().parent
 ENV_PATH = HERE / "pcb_mechanical_envelope.json"

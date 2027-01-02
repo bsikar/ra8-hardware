@@ -9,56 +9,20 @@ and R143 = 330 ohm discharge transient.
 from __future__ import annotations
 
 import json
-import os
-import re
-import shutil
-import subprocess
+import sys
 from pathlib import Path
+
+_WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
+if str(_WORKSPACE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_WORKSPACE_ROOT))
+
+from libs.hwcheck.spice_harness import find_ngspice, run_ngspice  # noqa: E402
 
 OUT_DIR = Path(__file__).resolve().parent / "out"
 
 
-def find_ngspice() -> str:
-    env_bin = os.environ.get("NGSPICE_BIN")
-    if env_bin and Path(env_bin).is_file():
-        return env_bin
-    for name in ("ngspice_con.exe", "ngspice_con", "ngspice.exe", "ngspice"):
-        resolved = shutil.which(name)
-        if resolved:
-            return resolved
-    win_default = Path(r"C:\Spice64\bin\ngspice_con.exe")
-    if win_default.is_file():
-        return str(win_default)
-    raise FileNotFoundError("Could not locate ngspice_con.exe")
-
-
 def run_spice(ngspice_bin: str, name: str, netlist: str) -> dict[str, float]:
-    OUT_DIR.mkdir(parents=True, exist_ok=True)
-    cir_path = OUT_DIR / f"{name}.cir"
-    log_path = OUT_DIR / f"{name}.log"
-    cir_path.write_text(netlist.strip() + "\n", encoding="utf-8")
-
-    proc = subprocess.run(
-        [ngspice_bin, "-b", str(cir_path)],
-        cwd=OUT_DIR.parent,
-        capture_output=True,
-        text=True,
-        timeout=120,
-    )
-    log_text = proc.stdout + ("\n" + proc.stderr if proc.stderr else "")
-    log_path.write_text(log_text, encoding="utf-8")
-    lower = log_text.lower()
-    if proc.returncode != 0 or "fatal" in lower or "simulation interrupted" in lower:
-        raise RuntimeError(f"ngspice failed for {name!r} (rc={proc.returncode}); see {log_path}")
-
-    values: dict[str, float] = {}
-    for key, val in re.findall(
-        r"^\s*([a-z_][a-z0-9_]*)\s*=\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)",
-        log_text,
-        re.M | re.I,
-    ):
-        values[key.lower()] = float(val)
-    return values
+    return run_ngspice(ngspice_bin, name, netlist, out_dir=OUT_DIR, timeout=120)
 
 
 def test_microsd_power_cycle(ngspice_bin: str) -> dict[str, object]:

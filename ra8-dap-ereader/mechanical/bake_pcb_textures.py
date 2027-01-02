@@ -9,9 +9,8 @@ for UV projection onto the 3D PCB substrate in Blender Cycles.
 from __future__ import annotations
 
 import argparse
-import os
-import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -19,28 +18,18 @@ import fitz
 import numpy as np
 from PIL import Image
 
+_WORKSPACE_ROOT = Path(__file__).resolve().parents[2]
+if str(_WORKSPACE_ROOT) not in sys.path:
+    sys.path.insert(0, str(_WORKSPACE_ROOT))
+
+from libs.hwcheck.kicad_env import find_kicad_cli as _find_kicad_cli  # noqa: E402
+
 
 def find_kicad_cli(explicit: str = "") -> Path:
-    if explicit:
-        p = Path(explicit)
-        if p.is_file():
-            return p
-    found = shutil.which("kicad-cli")
-    if found:
-        return Path(found)
-    candidates: list[Path] = []
-    local_app = os.environ.get("LOCALAPPDATA", "")
-    prog_files = os.environ.get("PROGRAMFILES", "")
-    for base in (local_app, prog_files):
-        if not base:
-            continue
-        for ver in ("10.0", "9.0", "8.0"):
-            candidates.append(Path(base) / "Programs" / "KiCad" / ver / "bin" / "kicad-cli.exe")
-            candidates.append(Path(base) / "KiCad" / ver / "bin" / "kicad-cli.exe")
-    for cand in candidates:
-        if cand.is_file():
-            return cand
-    raise FileNotFoundError("Could not locate kicad-cli executable; pass --kicad-cli explicitly.")
+    found = _find_kicad_cli(explicit or None)
+    if found is None:
+        raise FileNotFoundError("Could not locate kicad-cli executable; pass --kicad-cli explicitly.")
+    return found
 
 
 def export_layer_svg(

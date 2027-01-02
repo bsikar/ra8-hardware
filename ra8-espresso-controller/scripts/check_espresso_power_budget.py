@@ -3,31 +3,41 @@
 # Copyright (c) 2026 Brighton Sikarskie
 """Validate ra8-espresso-controller/specs/power_budget.json for E24 mains & SELV limits (RA8FW-2088).
 
-Enforces:
-- Worst-case 120 V mains current <= 12.0 A continuous (80% NEC 15 A branch limit)
-- 15 A HRC fuse >= worst-case mains load current
-- 5 V / 3 A SELV PSU thermally derated 2x (<= 7.5 W continuous at 75 degC)
-- Standby / Sleep mains power strictly < 0.50 W with 16 A safety relay OPEN
-- CFAF800480E3-050SN integrated ST7262 bias + TPS61169 backlight (OVP headroom >= 5 V, peak I_L <= 80% switch/Isat)
-- TPS3823 HV_EN watchdog cutoff <= 200 ms and gates relay, optotriacs, and BLDC header
+Reads the reinforced isolation requirement from ``specs/bom_sourcing.json`` instead of
+duplicating isolation thresholds across scripts.
 """
 
 from __future__ import annotations
 
 import argparse
 import copy
-import json
 import sys
 from pathlib import Path
 
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+from libs.hwcheck import load_json_spec  # noqa: E402
+
 DEFAULT_SPECS = Path(__file__).resolve().parent.parent / "specs"
-MIN_ISOLATION_KVAC = 4.0
 MAX_WDT_CUTOFF_MS = 200.0
 MAX_STANDBY_MAINS_W = 0.50
 MIN_LCD_BIAS_MARGIN_V = 5.0
 
 
-def _check_mains_and_psu(data: dict[str, object], errors: list[str]) -> float:
+def _load_min_isolation_kvac(specs_dir: Path = DEFAULT_SPECS) -> float:
+    bom_path = specs_dir / "bom_sourcing.json"
+    bom_data = load_json_spec(bom_path)
+    return float(bom_data["mains_isolation_spec"]["isolation_test_kvac"])
+
+
+def _check_mains_and_psu(
+    data: dict[str, object],
+    errors: list[str],
+    *,
+    min_isolation_kvac: float,
+) -> float:
     machine = data["target_machine"]  # type: ignore[index]
     loads = data["mains_loads"]  # type: ignore[index]
     psu = data["selv_psu"]  # type: ignore[index]
@@ -44,9 +54,9 @@ def _check_mains_and_psu(data: dict[str, object], errors: list[str]) -> float:
     derated_w = float(psu["rated_power_w"]) * float(psu["thermal_derating_factor_75c"])
     if derated_w > float(psu["derated_continuous_power_w"]) + 1e-6:
         errors.append("SELV PSU derated power mismatch")
-    if float(psu["isolation_kvac"]) < MIN_ISOLATION_KVAC:
+    if float(psu["isolation_kvac"]) < min_isolation_kvac:
         errors.append(
-            f"SELV PSU isolation {psu['isolation_kvac']} kVAC < {MIN_ISOLATION_KVAC} kVAC"
+            f"SELV PSU isolation {psu['isolation_kvac']} kVAC < {min_isolation_kvac} kVAC"
         )
     return derated_w
 
@@ -109,41 +119,44 @@ def _check_rails_and_modes(data: dict[str, object], derated_w: float, errors: li
             )
 
 
-def check_power_budget_data(data: dict[str, object]) -> list[str]:
+def check_power_budget_data(
+    data: dict[str, object],
+    *,
+    min_isolation_kvac: float | None = None,
+) -> list[str]:
     """Validate an in-memory power budget dict (empty list means 100% pass)."""
+    iso_kv = min_isolation_kvac if min_isolation_kvac is not None else _load_min_isolation_kvac()
     errors: list[str] = []
-    derated_w = _check_mains_and_psu(data, errors)
+    derated_w = _check_mains_and_psu(data, errors, min_isolation_kvac=iso_kv)
     _check_rails_and_modes(data, derated_w, errors)
     return errors
 
 
 def check_power_budget(budget_path: Path) -> list[str]:
     """Return a list of power-budget validation errors (empty means 100% pass)."""
-    data = json.loads(budget_path.read_text(encoding="utf-8"))
-    return check_power_budget_data(data)
+    specs_dir = budget_path.parent if (budget_path.parent / "bom_sourcing.json").is_file() else DEFAULT_SPECS
+    data = load_json_spec(budget_path)
+    return check_power_budget_data(data, min_isolation_kvac=_load_min_isolation_kvac(specs_dir))
 
 
 def run_selftest(budget_path: Path) -> int:
     """Prove power-budget gate passes on live spec and catches standby/derating/relay violations."""
     failures: list[str] = []
-    live = json.loads(budget_path.read_text(encoding="utf-8"))
+    live = load_json_spec(budget_path)
     live_errors = check_power_budget_data(live)
     if live_errors:
         failures.append(f"Live power_budget failed: {live_errors}")
 
-    # Negative 1: Standby power >= 0.50 W
     bad_standby = copy.deepcopy(live)
     bad_standby["operating_modes"]["standby_sleep"]["selv_loads_w"]["esp32_c6_light_sleep"] = 0.45
     if not check_power_budget_data(bad_standby):
         failures.append("High standby mains power fixture failed to trip gate")
 
-    # Negative 2: Safety relay closed in standby
     bad_relay = copy.deepcopy(live)
     bad_relay["operating_modes"]["standby_sleep"]["safety_relay_closed"] = True
     if not check_power_budget_data(bad_relay):
         failures.append("Closed safety relay in standby fixture failed to trip gate")
 
-    # Negative 3: Active mode exceeds 75 C derated 7.5 W cap
     bad_derate = copy.deepcopy(live)
     bad_derate["operating_modes"]["brew_active"]["selv_loads_w"]["lcd_bias_and_backlight"] = 6.50
     if not check_power_budget_data(bad_derate):

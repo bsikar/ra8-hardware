@@ -23,6 +23,7 @@ jobs:
         with:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /libs/hwcheck/
             /ra8-dap-ereader/scripts/
             /ra8-dap-ereader/specs/
             /ra8-dap-ereader/*.kicad_sch
@@ -65,35 +66,4 @@ jobs:
         run: python3 ra8-dap-ereader/scripts/check_audio.py
 
       - name: DRC zero-error / zero-isolated-copper / zero-real-parity-issue & procurement-hold check
-        run: |
-          python3 - << 'PY'
-          import json
-          import re
-          from pathlib import Path
-
-          drc = json.loads(Path("ra8-dap-ereader/exports/ra8-dap-ereader_rev1_drc.json").read_text(encoding="utf-8"))
-          errors = [v for v in drc.get("violations", []) if v.get("severity") == "error"]
-          shorts = [v for v in drc.get("violations", []) if v.get("type") == "shorting_items"]
-          courtyards = [v for v in drc.get("violations", []) if v.get("type") in ("courtyards_overlap", "courtyard_overlap")]
-          isolated = [v for v in drc.get("violations", []) if v.get("type") == "isolated_copper"]
-          nc_unit_pat = re.compile(
-              r"^Pad net \(unconnected-\(([A-Z]+\d+)[A-Z]+-(.+)\)\) doesn't match net given by schematic \(unconnected-\(\1-\2\)\)$"
-          )
-          real_parity = [p for p in drc.get("schematic_parity", []) if not nc_unit_pat.fullmatch(p.get("description", ""))]
-
-          assert not errors, f"DRC errors present: {errors[:5]}"
-          assert not shorts, f"DRC shorting_items present: {shorts[:5]}"
-          assert not courtyards, f"DRC courtyard overlaps present: {courtyards[:5]}"
-          assert not isolated, f"DRC isolated_copper islands present: {isolated[:5]}"
-          assert not real_parity, f"Real DRC schematic_parity issues present: {real_parity[:5]}"
-          unconnected = drc.get("unconnected_items", [])
-          assert not unconnected, f"DRC unconnected_items present: {unconnected[:5]}"
-
-          bringup = Path("ra8-dap-ereader/docs/bringup_and_validation_plan.md").read_text(encoding="utf-8")
-          assert "purchasing_authorized: false" in bringup, "Missing purchasing_authorized: false gate"
-
-          print(
-              f"DRC PASS: 0 errors, 0 unconnected, 0 shorts, 0 courtyard overlaps, 0 isolated copper, 0 real parity issues "
-              f"(synthetic_nc_unit_parity={len(drc.get('schematic_parity', []))})"
-          )
-          PY
+        run: python3 ra8-dap-ereader/scripts/check_full_board.py --drc-only

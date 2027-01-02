@@ -22,18 +22,6 @@ import pathlib
 import sys
 import time
 
-_CAD_RUNTIME_ENV = os.environ.get("CAD_RUNTIME_DIR")
-if _CAD_RUNTIME_ENV:
-    _rt = pathlib.Path(_CAD_RUNTIME_ENV)
-    for _p in (str(_rt), str(_rt / "runtime.pylib")):
-        if _p not in sys.path:
-            sys.path.insert(0, _p)
-
-try:
-    import step_checker
-except ImportError:
-    step_checker = None
-
 from OCP.Bnd import Bnd_Box
 from OCP.BRepAlgoAPI import BRepAlgoAPI_Common
 from OCP.BRepBndLib import BRepBndLib
@@ -48,6 +36,19 @@ from OCP.STEPControl import STEPControl_Reader
 from OCP.TopAbs import TopAbs_FACE, TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopoDS import TopoDS
+
+_CAD_RUNTIME_ENV = os.environ.get("CAD_RUNTIME_DIR")
+if _CAD_RUNTIME_ENV:
+    _rt = pathlib.Path(_CAD_RUNTIME_ENV)
+    for _p in (str(_rt), str(_rt / "runtime.pylib")):
+        if _p not in sys.path:
+            sys.path.insert(0, _p)
+
+try:
+    import step_checker
+except ImportError:
+    step_checker = None
+
 
 HERE = pathlib.Path(__file__).resolve().parent
 EXPORTS_DIR = HERE / "exports"
