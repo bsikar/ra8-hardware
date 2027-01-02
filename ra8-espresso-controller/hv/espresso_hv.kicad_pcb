@@ -4131,7 +4131,7 @@
 			(uuid "697e7ace-656d-4be1-aeaa-f545523d0179")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuseholder_Clip-6.3x32mm_Littelfuse_122_Inline_P34.21x7.62mm_D2.54mm_Horizontal.step"
+		(model "${KIPRJMOD}/../../libs/3dmodels/Espresso_Custom.3dshapes/fuse_clip_6x32_littelfuse_122.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -8953,7 +8953,7 @@
 			(uuid "ac6bb953-0743-4840-9fe3-b07fd89b7493")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex_Milligrid.3dshapes/Molex_8783234xx_2x17_P2.0mm_Header_Vertical_Polarized.step"
+		(model "${KIPRJMOD}/../../libs/3dmodels/Espresso_Custom.3dshapes/conn_molex_87832_3420_2x17.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -16294,6 +16294,17 @@
 			(uuid "c87acba6-07ae-4a18-9856-0ab414c40db4")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../libs/3dmodels/Espresso_Custom.3dshapes/mov_disc_d14_p7p5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Espresso_HV:RV_Disc_D14mm_W4.5mm_P7.5mm"
 		(layer "F.Cu")
@@ -16464,6 +16475,17 @@
 			(uuid "33c8e0a5-f884-4e2f-a00c-c5ccae2dc23b")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../libs/3dmodels/Espresso_Custom.3dshapes/mov_disc_d14_p7p5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "MountingHole:MountingHole_3.2mm_M3"
 		(layer "F.Cu")
@@ -17949,6 +17971,17 @@
 			(uuid "18db7a09-013f-4804-95a1-5d411e270baa")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../libs/3dmodels/Espresso_Custom.3dshapes/conn_keystone_1287_spade250.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -19755,7 +19788,7 @@
 			(uuid "820cac3d-eff4-426b-a078-d73e63f2f553")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Relay_THT.3dshapes/Relay_SPST_Omron_G2RL-1A-E.step"
+		(model "${KIPRJMOD}/../../libs/3dmodels/Espresso_Custom.3dshapes/relay_omron_g2rl_1a_e.wrl"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22284,6 +22317,17 @@
 			(uuid "b4ba9e56-7238-4972-a13d-1338a4f50bf8")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../libs/3dmodels/Espresso_Custom.3dshapes/mov_disc_d14_p7p5.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_THT:R_Axial_DIN0411_L9.9mm_D3.6mm_P15.24mm_Horizontal"
 		(layer "F.Cu")
@@ -23163,6 +23207,17 @@
 			(uuid "13938ed5-0324-4b0f-b18f-6ab2df519394")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../../libs/3dmodels/Espresso_Custom.3dshapes/psu_recom_rac15_05sk.wrl"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0603_1608Metric"
 		(layer "F.Cu")
@@ -27122,7 +27177,7 @@
 			(uuid "1600d446-d165-47a5-9617-faef20b6ab62")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Fuse.3dshapes/Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal.step"
+		(model "${KIPRJMOD}/../../libs/3dmodels/Espresso_Custom.3dshapes/fuse_clip_5x20_keystone_3517.wrl"
 			(offset
 				(xyz 0 0 0)
 			)

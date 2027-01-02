@@ -1,0 +1,14 @@
+{
+  "Connector_Molex_Milligrid:Molex_8783234xx_2x17_P2.0mm_Header_Vertical_Polarized": "conn_molex_87832_3420_2x17.wrl",
+  "Espresso_HV:Keystone_1287_Spade_250": "conn_keystone_1287_spade250.wrl",
+  "Espresso_HV:RECOM_RAC15-05SK": "psu_recom_rac15_05sk.wrl",
+  "Espresso_HV:RV_Disc_D14mm_W4.5mm_P7.5mm": "mov_disc_d14_p7p5.wrl",
+  "Fuse:Fuseholder_Clip-6.3x32mm_Littelfuse_122_Inline_P34.21x7.62mm_D2.54mm_Horizontal": "fuse_clip_6x32_littelfuse_122.wrl",
+  "Fuse:Fuseholder_Clip-5x20mm_Keystone_3517_Inline_P23.11x6.76mm_D1.70mm_Horizontal": "fuse_clip_5x20_keystone_3517.wrl",
+  "Relay_THT:Relay_SPST_Omron_G2RL-1A-E": "relay_omron_g2rl_1a_e.wrl",
+  "Connector_FFC-FPC:Molex_54132-5033_1x50-1MP_P0.5mm_Horizontal": "conn_molex_54132_5033_fpc50.wrl",
+  "Inductor_SMD:L_7.3x7.3_H3.5": "ind_power_7p3x7p3_h3p5.wrl",
+  "Inductor_SMD:L_Vishay_IFSC-1515AH_4x4x1.8mm": "ind_vishay_ifsc_1515ah_4x4.wrl",
+  "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm": "qfn_vqfn24_4x4_p0p5.wrl",
+  "Rotary_Encoder:RotaryEncoder_Alps_EC11E-Switch_Vertical_H20mm": "sw_alps_ec11e_v_h20.wrl"
+}
